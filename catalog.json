@@ -1,0 +1,18 @@
+{
+ "catalog_version": 5,
+ "lessons": [
+  {
+   "number": 1,
+   "slug": "barcode-scanner",
+   "title": {
+    "pl": "Skaner kodu kreskowego",
+    "en": "Barcode scanner"
+   },
+   "release_date": "2026-12-19",
+   "min_schema_version": 1,
+   "path": "001-barcode-scanner.json",
+   "sha256": "63406df1b5fd05e011846e23841e9e0390d7fd7a4b3566bd9e2c71d6ea9c0f91",
+   "bytes": 10182
+  }
+ ]
+}

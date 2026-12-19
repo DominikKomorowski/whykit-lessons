@@ -1,0 +1,581 @@
+{
+ "min_schema_version": 1,
+ "number": 1,
+ "slug": "barcode-scanner",
+ "release_date": "2026-12-19",
+ "category": "electronics",
+ "difficulty": 1,
+ "fact_check": {
+  "status": "verified",
+  "checked_on": "2026-12-19"
+ },
+ "title": {
+  "pl": "Skaner kodu kreskowego",
+  "en": "Barcode scanner"
+ },
+ "hook": {
+  "text": {
+   "pl": "Skaner nie czyta czarnych pasków. Czyta białe przerwy między nimi.",
+   "en": "A scanner doesn't read the black bars. It reads the white gaps."
+  },
+  "claim_ids": [
+   "c1"
+  ]
+ },
+ "explain": [
+  {
+   "pl": "Laser przesuwa się po kodzie. Biel odbija dużo światła, czerń mało. Czujnik zamienia to na sygnał: dużo światła albo mało.",
+   "en": "A laser sweeps the code. White reflects a lot of light, black very little. A sensor turns that into a signal: lots of light or little."
+  },
+  {
+   "pl": "W kodzie EAN-13 każda cyfra zajmuje 7 wąskich pól: 2 paski i 2 przerwy. Szerokość pasków i przerw razem mówi, jaka to cyfra.",
+   "en": "In an EAN-13 code each digit takes 7 narrow modules: 2 bars and 2 spaces. Together, the widths of bars and spaces tell which digit it is."
+  }
+ ],
+ "canvas": {
+  "width": 1000,
+  "height": 1000
+ },
+ "elements": [
+  {
+   "id": "code",
+   "type": "layer",
+   "shape": "stripes",
+   "frame": [
+    100,
+    250,
+    800,
+    300
+   ],
+   "widths": [
+    2,
+    1,
+    1,
+    2,
+    3,
+    1,
+    2
+   ],
+   "materials": [
+    "ink_dark",
+    "ink_light"
+   ],
+   "label": {
+    "pl": "Kod kreskowy",
+    "en": "Barcode"
+   }
+  },
+  {
+   "id": "smear",
+   "type": "layer",
+   "shape": "rect",
+   "frame": [
+    367,
+    250,
+    133,
+    300
+   ],
+   "material": "ink_dark",
+   "visible": false
+  },
+  {
+   "id": "sensor",
+   "type": "layer",
+   "shape": "rounded_rect",
+   "frame": [
+    40,
+    60,
+    160,
+    60
+   ],
+   "material": "plastic",
+   "label": {
+    "pl": "Skaner",
+    "en": "Scanner"
+   }
+  },
+  {
+   "id": "laser",
+   "type": "beam",
+   "kind": "laser",
+   "from": [
+    100,
+    120
+   ],
+   "to": [
+    100,
+    250
+   ],
+   "intensity": 1
+  },
+  {
+   "id": "reflect",
+   "type": "arrow",
+   "kind": "light",
+   "from": [
+    100,
+    250
+   ],
+   "to": [
+    150,
+    125
+   ],
+   "magnitude": 0
+  },
+  {
+   "id": "signal",
+   "type": "chart",
+   "mode": "binary",
+   "frame": [
+    100,
+    650,
+    800,
+    300
+   ],
+   "x_range": [
+    0,
+    100
+   ],
+   "y_range": [
+    0,
+    1
+   ],
+   "series": "normal",
+   "series_sets": {
+    "normal": [
+     [
+      0,
+      0
+     ],
+     [
+      16.7,
+      1
+     ],
+     [
+      25,
+      0
+     ],
+     [
+      33.3,
+      1
+     ],
+     [
+      50,
+      0
+     ],
+     [
+      75,
+      1
+     ],
+     [
+      83.3,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ],
+    "smudge": [
+     [
+      0,
+      0
+     ],
+     [
+      16.7,
+      1
+     ],
+     [
+      25,
+      0
+     ],
+     [
+      50,
+      0
+     ],
+     [
+      75,
+      1
+     ],
+     [
+      83.3,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ],
+    "red_ink": [
+     [
+      0,
+      1
+     ],
+     [
+      100,
+      1
+     ]
+    ]
+   },
+   "reveal": 0,
+   "label": {
+    "pl": "Sygnał",
+    "en": "Signal"
+   }
+  },
+  {
+   "id": "g1",
+   "type": "glossary",
+   "at": [
+    945,
+    400
+   ],
+   "target": "code",
+   "title": {
+    "pl": "Przerwa",
+    "en": "Space"
+   },
+   "body": {
+    "pl": "Biała przerwa też niesie informację. Liczy się szerokość pasków i przerw.",
+    "en": "A white gap carries information too. Both bar and gap widths count."
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "g2",
+   "type": "glossary",
+   "at": [
+    245,
+    90
+   ],
+   "target": "sensor",
+   "title": {
+    "pl": "Czujnik światła",
+    "en": "Light sensor"
+   },
+   "body": {
+    "pl": "Mierzy, ile światła wraca od kodu. Biel daje silny sygnał, czerń słaby.",
+    "en": "It measures how much light comes back from the code. White gives a strong signal, black a weak one."
+   },
+   "claim_ids": [
+    "c2"
+   ]
+  },
+  {
+   "id": "g3",
+   "type": "glossary",
+   "at": [
+    945,
+    800
+   ],
+   "target": "signal",
+   "title": {
+    "pl": "Zera i jedynki",
+    "en": "Zeros and ones"
+   },
+   "body": {
+    "pl": "Dużo światła to 1, mało to 0. Z długości tych odcinków skaner odczytuje cyfry.",
+    "en": "Lots of light is 1, little is 0. The scanner reads digits from how long each part lasts."
+   },
+   "claim_ids": [
+    "c2",
+    "c1"
+   ]
+  }
+ ],
+ "slider": {
+  "label": {
+   "pl": "Przesuń laser",
+   "en": "Move the laser"
+  },
+  "unit": "%",
+  "min": 0,
+  "max": 100,
+  "default": 0,
+  "step": 1,
+  "mappings": [
+   {
+    "target": "sensor",
+    "property": "offset_x",
+    "keyframes": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      800
+     ]
+    ]
+   },
+   {
+    "target": "g2",
+    "property": "offset_x",
+    "keyframes": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      640
+     ]
+    ]
+   },
+   {
+    "target": "laser",
+    "property": "offset_x",
+    "keyframes": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      800
+     ]
+    ]
+   },
+   {
+    "target": "reflect",
+    "property": "offset_x",
+    "keyframes": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      800
+     ]
+    ]
+   },
+   {
+    "target": "reflect",
+    "property": "magnitude",
+    "follow": "signal"
+   },
+   {
+    "target": "signal",
+    "property": "reveal",
+    "keyframes": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      1
+     ]
+    ]
+   },
+   {
+    "target": "signal",
+    "property": "cursor",
+    "keyframes": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   }
+  ],
+  "haptics_on_series_edge": "signal",
+  "haptics": [
+   {
+    "at": 100,
+    "pattern": "success"
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "id": "smudge",
+   "title": {
+    "pl": "Zamazana przerwa",
+    "en": "Smudged gap"
+   },
+   "description": {
+    "pl": "Brud zakrył jedną przerwę. Skaner widzi jeden gruby pasek, czyli zupełnie inny wzór. Kod się nie odczyta.",
+    "en": "Dirt covers one gap. The scanner sees one thick bar, which is a different pattern. The code won't read."
+   },
+   "claim_ids": [
+    "c3"
+   ],
+   "set": [
+    {
+     "target": "smear",
+     "property": "visible",
+     "value": true
+    },
+    {
+     "target": "signal",
+     "property": "series",
+     "value": "smudge"
+    }
+   ],
+   "on_enter_haptic": "warning"
+  },
+  {
+   "id": "red_ink",
+   "title": {
+    "pl": "Czerwone paski",
+    "en": "Red bars"
+   },
+   "description": {
+    "pl": "Skanery świecą czerwonym światłem. Czerwony pasek odbija je prawie jak biel, więc skaner go nie widzi.",
+    "en": "Scanners use red light. A red bar reflects it almost like white, so the scanner can't see it."
+   },
+   "claim_ids": [
+    "c4"
+   ],
+   "set": [
+    {
+     "target": "code",
+     "property": "materials",
+     "value": [
+      "ink_red",
+      "ink_light"
+     ]
+    },
+    {
+     "target": "signal",
+     "property": "series",
+     "value": "red_ink"
+    }
+   ],
+   "on_enter_haptic": "warning"
+  }
+ ],
+ "quiz": {
+  "question": {
+   "pl": "Co naprawdę mierzy skaner?",
+   "en": "What does the scanner actually measure?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "pl": "Ciepło czarnych pasków",
+     "en": "Heat of the black bars"
+    },
+    "correct": false,
+    "feedback": {
+     "pl": "Nie. Liczy się światło, nie ciepło.",
+     "en": "No. It's about light, not heat."
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "pl": "Ile światła wraca",
+     "en": "How much light comes back"
+    },
+    "correct": true,
+    "feedback": {
+     "pl": "Tak! Przerwy odbijają dużo, paski mało.",
+     "en": "Yes! Gaps reflect a lot, bars little."
+    },
+    "set": [
+     {
+      "target": "reflect",
+      "property": "magnitude",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "id": "c",
+    "text": {
+     "pl": "Grubość farby",
+     "en": "Ink thickness"
+    },
+    "correct": false,
+    "feedback": {
+     "pl": "Nie. Skaner nie dotyka kodu.",
+     "en": "No. The scanner never touches the code."
+    }
+   }
+  ]
+ },
+ "claims": [
+  {
+   "id": "c1",
+   "text": {
+    "pl": "W EAN-13 każda cyfra to 7 pól: 2 paski i 2 przerwy; szerokości pasków i przerw kodują cyfrę.",
+    "en": "In EAN-13 each digit is 7 modules: 2 bars and 2 spaces; the widths of both bars and spaces encode the digit."
+   },
+   "source_ids": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": {
+    "pl": "Biel odbija najwięcej światła, czerń najmniej; czujnik światła zamienia to na impulsy, a układ na cyfry.",
+    "en": "White reflects the most light, black the least; a light sensor turns that into pulses and a circuit into digits."
+   },
+   "source_ids": [
+    "s3"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": {
+    "pl": "Ponieważ cyfrę wyznaczają szerokości pasków i przerw, zlana przerwa zmienia wzór.",
+    "en": "Since bar and space widths define each digit, a filled-in space changes the pattern."
+   },
+   "source_ids": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": {
+    "pl": "Nie drukuje się pasków na czerwono ani w odcieniach czerwieni, bo skanery używają czerwonego światła i takie paski są dla nich niewidoczne.",
+    "en": "Bars should not be printed in red or reddish colours, because scanners use red light and such bars are invisible to them."
+   },
+   "source_ids": [
+    "s4"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "url": "https://grandzebu.net/informatique/codbar/ean13-en.htm",
+   "title": "EAN-13",
+   "publisher": "grandzebu.net",
+   "accessed": "2026-12-19"
+  },
+  {
+   "id": "s2",
+   "url": "https://www.cut-the-knot.org/do_you_know/BarcodeEncoding.shtml",
+   "title": "Barcode Encoding",
+   "publisher": "Cut-the-Knot",
+   "accessed": "2026-12-19"
+  },
+  {
+   "id": "s3",
+   "url": "https://www.explainthatstuff.com/barcodescanners.html",
+   "title": "Barcode scanners",
+   "publisher": "Explain that Stuff",
+   "accessed": "2026-12-19"
+  },
+  {
+   "id": "s4",
+   "url": "https://www.gs1us.org/upcs-barcodes-prefixes/how-to-use-your-upc-barcodes/place-barcodes-on-products",
+   "title": "Barcode Placement & Printing Guidelines",
+   "publisher": "GS1 US",
+   "accessed": "2026-12-19"
+  }
+ ]
+}
