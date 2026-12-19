@@ -15,8 +15,8 @@
  },
  "hook": {
   "text": {
-   "pl": "Skaner nie czyta czarnych pasków. Czyta białe przerwy między nimi.",
-   "en": "A scanner doesn't read the black bars. It reads the white gaps."
+   "pl": "W kodzie kreskowym białe przerwy liczą się tak samo jak czarne paski.",
+   "en": "In a barcode, the white gaps count just as much as the black bars."
   },
   "claim_ids": [
    "c1"
@@ -24,12 +24,27 @@
  },
  "explain": [
   {
-   "pl": "Laser przesuwa się po kodzie. Biel odbija dużo światła, czerń mało. Czujnik zamienia to na sygnał: dużo światła albo mało.",
-   "en": "A laser sweeps the code. White reflects a lot of light, black very little. A sensor turns that into a signal: lots of light or little."
+   "pl": "Skaner przesuwa wiązkę światła po kodzie, często laser. Biel odbija dużo światła, czerń mało. Czujnik zamienia to na sygnał: dużo albo mało światła.",
+   "en": "The scanner sweeps a beam of light across the code, often a laser. White reflects a lot of light, black very little. A sensor turns that into a signal: lots of light or little.",
+   "claim_ids": [
+    "c2"
+   ]
   },
   {
-   "pl": "W kodzie EAN-13 każda cyfra zajmuje 7 wąskich pól: 2 paski i 2 przerwy. Szerokość pasków i przerw razem mówi, jaka to cyfra.",
-   "en": "In an EAN-13 code each digit takes 7 narrow modules: 2 bars and 2 spaces. Together, the widths of bars and spaces tell which digit it is."
+   "pl": "Najwęższy pasek to jeden moduł. W kodzie EAN-13 ze sklepu 12 cyfr zapisano paskami (trzynasta wynika z ich układu). Każda zajmuje 7 modułów: 2 paski i 2 przerwy, a żaden nie jest szerszy niż 4 moduły.",
+   "en": "The narrowest bar is one module. In a shop's EAN-13 code, 12 digits are drawn as bars (the 13th follows from their pattern). Each takes 7 modules: 2 bars and 2 spaces, none wider than 4 modules.",
+   "claim_ids": [
+    "c1",
+    "c3"
+   ]
+  },
+  {
+   "pl": "O cyfrze decyduje szerokość pasków i przerw. Im szerszy pasek, tym dłużej sygnał jest niski. Rysunek jest uproszczony: pokazuje zasadę, nie prawdziwą cyfrę.",
+   "en": "Bar and space widths decide the digit. The wider the bar, the longer the signal stays low. The drawing is simplified: it shows the idea, not a real digit.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ]
   }
  ],
  "canvas": {
@@ -90,8 +105,8 @@
    ],
    "material": "plastic",
    "label": {
-    "pl": "Skaner",
-    "en": "Scanner"
+    "pl": "Czujnik",
+    "en": "Sensor"
    }
   },
   {
@@ -247,8 +262,8 @@
    "id": "g2",
    "type": "glossary",
    "at": [
-    245,
-    90
+    180,
+    160
    ],
    "target": "sensor",
    "title": {
@@ -320,7 +335,7 @@
      ],
      [
       100,
-      640
+      800
      ]
     ]
    },
@@ -402,8 +417,8 @@
     "en": "Smudged gap"
    },
    "description": {
-    "pl": "Brud zakrył jedną przerwę. Skaner widzi jeden gruby pasek, czyli zupełnie inny wzór. Kod się nie odczyta.",
-    "en": "Dirt covers one gap. The scanner sees one thick bar, which is a different pattern. The code won't read."
+    "pl": "Brud zakrył jedną przerwę. Skaner widzi pasek szerszy niż 4 moduły. Taki wzór nie pasuje do kodu, więc skaner zwykle odrzuci odczyt.",
+    "en": "Dirt covers one gap. The scanner sees a bar wider than 4 modules. That pattern doesn't fit the code, so the scanner will usually reject the read."
    },
    "claim_ids": [
     "c3"
@@ -420,7 +435,13 @@
      "value": "smudge"
     }
    ],
-   "on_enter_haptic": "warning"
+   "on_enter_haptic": "warning",
+   "haptics": [
+    {
+     "at": 100,
+     "pattern": "warning"
+    }
+   ]
   },
   {
    "id": "red_ink",
@@ -429,8 +450,8 @@
     "en": "Red bars"
    },
    "description": {
-    "pl": "Skanery świecą czerwonym światłem. Czerwony pasek odbija je prawie jak biel, więc skaner go nie widzi.",
-    "en": "Scanners use red light. A red bar reflects it almost like white, so the scanner can't see it."
+    "pl": "Skanery laserowe świecą czerwonym światłem. Czerwony pasek odbija je prawie jak biel, więc skaner go nie widzi.",
+    "en": "Laser scanners use red light. A red bar reflects it almost like white, so the scanner can't see it."
    },
    "claim_ids": [
     "c4"
@@ -450,56 +471,73 @@
      "value": "red_ink"
     }
    ],
-   "on_enter_haptic": "warning"
+   "on_enter_haptic": "warning",
+   "haptics": [
+    {
+     "at": 100,
+     "pattern": "warning"
+    }
+   ]
   }
  ],
  "quiz": {
   "question": {
-   "pl": "Co naprawdę mierzy skaner?",
-   "en": "What does the scanner actually measure?"
+   "pl": "Kod wydrukowano czerwonym tuszem. Czemu skaner laserowy go nie widzi?",
+   "en": "A barcode is printed in red ink. Why can't a laser scanner see it?"
   },
   "options": [
    {
     "id": "a",
     "text": {
-     "pl": "Ciepło czarnych pasków",
-     "en": "Heat of the black bars"
+     "pl": "Czerwień pochłania całe światło",
+     "en": "Red absorbs all the light"
     },
     "correct": false,
     "feedback": {
-     "pl": "Nie. Liczy się światło, nie ciepło.",
-     "en": "No. It's about light, not heat."
+     "pl": "Nie. Wtedy pasek wyglądałby na czarny i skaner by go odczytał.",
+     "en": "No. Then the bar would look black and the scanner would read it."
     }
    },
    {
     "id": "b",
     "text": {
-     "pl": "Ile światła wraca",
-     "en": "How much light comes back"
+     "pl": "Odbija czerwone światło prawie jak biel",
+     "en": "It reflects red light almost like white"
     },
     "correct": true,
     "feedback": {
-     "pl": "Tak! Przerwy odbijają dużo, paski mało.",
-     "en": "Yes! Gaps reflect a lot, bars little."
+     "pl": "Tak! Skaner laserowy świeci na czerwono, więc czerwony pasek wygląda dla niego jak przerwa.",
+     "en": "Yes! A laser scanner uses red light, so a red bar looks like a gap to it."
     },
     "set": [
      {
-      "target": "reflect",
-      "property": "magnitude",
-      "value": 1
+      "target": "code",
+      "property": "materials",
+      "value": [
+       "ink_red",
+       "ink_light"
+      ]
+     },
+     {
+      "target": "signal",
+      "property": "series",
+      "value": "red_ink"
      }
+    ],
+    "claim_ids": [
+     "c4"
     ]
    },
    {
     "id": "c",
     "text": {
-     "pl": "Grubość farby",
-     "en": "Ink thickness"
+     "pl": "Skaner rozpoznaje tylko kolor czarny",
+     "en": "Scanners only recognise black"
     },
     "correct": false,
     "feedback": {
-     "pl": "Nie. Skaner nie dotyka kodu.",
-     "en": "No. The scanner never touches the code."
+     "pl": "Nie. Skaner nie rozpoznaje kolorów. Mierzy tylko, ile światła wraca.",
+     "en": "No. A scanner doesn't recognise colours. It only measures how much light comes back."
     }
    }
   ]
@@ -508,8 +546,8 @@
   {
    "id": "c1",
    "text": {
-    "pl": "W EAN-13 każda cyfra to 7 pól: 2 paski i 2 przerwy; szerokości pasków i przerw kodują cyfrę.",
-    "en": "In EAN-13 each digit is 7 modules: 2 bars and 2 spaces; the widths of both bars and spaces encode the digit."
+    "pl": "W EAN-13 każda zakodowana cyfra to 7 modułów: 2 paski i 2 przerwy; cyfrę wyznaczają szerokości pasków i przerw.",
+    "en": "In EAN-13 each encoded digit is 7 modules: 2 bars and 2 spaces; the widths of both bars and spaces define the digit."
    },
    "source_ids": [
     "s1",
@@ -529,11 +567,10 @@
   {
    "id": "c3",
    "text": {
-    "pl": "Ponieważ cyfrę wyznaczają szerokości pasków i przerw, zlana przerwa zmienia wzór.",
-    "en": "Since bar and space widths define each digit, a filled-in space changes the pattern."
+    "pl": "Pasek lub przerwa w EAN-13 ma najwyżej 4 moduły, a cyfra kontrolna służy do sprawdzenia, czy kod odczytano poprawnie.",
+    "en": "A bar or space in EAN-13 is at most 4 modules wide, and the check digit is used to verify the code was scanned correctly."
    },
    "source_ids": [
-    "s1",
     "s2"
    ]
   },
@@ -558,9 +595,9 @@
   },
   {
    "id": "s2",
-   "url": "https://www.cut-the-knot.org/do_you_know/BarcodeEncoding.shtml",
-   "title": "Barcode Encoding",
-   "publisher": "Cut-the-Knot",
+   "url": "https://en.wikipedia.org/wiki/International_Article_Number",
+   "title": "International Article Number (EAN)",
+   "publisher": "Wikipedia",
    "accessed": "2026-12-19"
   },
   {

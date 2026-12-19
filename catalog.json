@@ -1,5 +1,5 @@
 {
- "catalog_version": 5,
+ "catalog_version": 7,
  "lessons": [
   {
    "number": 1,
@@ -11,8 +11,8 @@
    "release_date": "2026-12-19",
    "min_schema_version": 1,
    "path": "001-barcode-scanner.json",
-   "sha256": "63406df1b5fd05e011846e23841e9e0390d7fd7a4b3566bd9e2c71d6ea9c0f91",
-   "bytes": 10182
+   "sha256": "cca28f26b29c9735fa5d72358082bce6970341610dbb1383bdf69d3821034cb5",
+   "bytes": 11770
   }
  ]
 }
