@@ -82,9 +82,9 @@ function setToggle(id,v){ const t=toggles[id]; if(!t||t.get()==!!v) return; cons
 // współrzędne jak przy rysowaniu (szerokość 360). Pionowe przesunięcie poza strefami „y” przewija stronę.
 const hots=new Map();
 function hot(cv,list){ if(typeof cv=="string") cv=document.getElementById(cv); hots.set(cv,list);
-  // hides:[id] — kontrolka chowa się wizualnie (zostaje dla VoiceOver); hint — krótka notka pod rysunkiem
+  // hides:[id] — kontrolka chowa się wizualnie (zostaje dla VoiceOver); SUWAKI nigdy się nie chowają (decyzja Dominika 20.12: pod wykresem zawsze suwak); hint — krótka notka pod rysunkiem
   const card=cv.closest(".card")||cv; let box=card.nextElementSibling&&card.nextElementSibling.classList.contains("hints")?card.nextElementSibling:null;
-  list.forEach(z=>{ (z.hides||[]).forEach(id=>{ const el=document.getElementById(id); if(!el) return; el.classList.add("sr-only"); el.setAttribute("tabindex","-1");
+  list.forEach(z=>{ (z.hides||[]).forEach(id=>{ const el=document.getElementById(id); if(!el||el.type=="range") return; el.classList.add("sr-only"); el.setAttribute("tabindex","-1");
       const sc=el.nextElementSibling; if(sc&&sc.classList.contains("scale")) sc.classList.add("sr-only"); });
     if(z.hint){ if(!box){ box=document.createElement("div"); box.className="hints"; box.setAttribute("aria-hidden","true"); card.after(box); }
       const h=document.createElement("div"); h.className="hint"; h.textContent=z.hint; box.append(h); } }); }

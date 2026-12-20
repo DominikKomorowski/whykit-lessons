@@ -1,5 +1,5 @@
 {
- "catalog_version": 33,
+ "catalog_version": 34,
  "lessons": [
   {
    "number": 1,
@@ -817,8 +817,8 @@
  "assets": [
   {
    "path": "kit.js",
-   "sha256": "416fba29604097b669e7c186f0a94b2a8c5fe55c9981f063daddbf45457d0954",
-   "bytes": 28026
+   "sha256": "437e5777d5f162e5e205f6004969cd245f010ab1d01df033e9d7f594b6a79f3c",
+   "bytes": 28128
   },
   {
    "path": "kit.css",
