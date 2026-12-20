@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego niebo jest niebieskie?</title>
+<script type="application/json" id="meta">{"number":21,"slug":"blue-sky","title":{"pl":"Dlaczego niebo jest niebieskie?","en":"Why is the sky blue?"},"release_date":"2026-12-26","icon":"sun.max.fill","category":"Świat"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #021 · Świat</p>
+  <h1>Dlaczego niebo jest niebieskie?</h1>
+  <p>Światło Słońca jest białe, a kosmos jest czarny. Mimo to w pogodny dzień nad głową rozciąga się błękit.</p>
+  <p>Wieczorem niebo przy horyzoncie robi się pomarańczowe. A chmury w południe są białe, choć oświetla je to samo światło. Co więcej, fizyka podpowiada, że niebo powinno być raczej fioletowe. A jednak nie jest.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Krajobraz w dzień albo wieczorem: niebo błękitne albo pomarańczowe"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Pokaż wieczór</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Skąd bierze się błękit nieba w pogodny dzień?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Niebo odbija błękitny kolor mórz i oceanów</button>
+    <button class="opt" data-i="1">Powietrze rozprasza niebieskie światło mocniej niż inne</button>
+    <button class="opt" data-i="2">Powietrze pochłania czerwień i przepuszcza tylko błękit</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za kilka ekranów.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-white" hidden>
+  <h2>Białe, czyli wszystkie kolory</h2>
+  <p>Światło to fala. Jego kolor zależy od długości fali, czyli odległości między kolejnymi grzbietami. Mierzy się ją w nanometrach (nm), milionowych częściach milimetra.</p>
+  <p>Oko widzi fale od ok. 380 nm (fiolet) do ok. 750 nm (czerwień). Światło Słońca zawiera je wszystkie naraz. Taka mieszanka wygląda na białą.</p>
+  <div class="card"><canvas id="cv-white" data-h="0.6" aria-label="Pryzmat rozdziela białe światło na kolory od czerwieni do fioletu"></canvas></div>
+  <p class="sub">Pryzmat rozdziela białe światło, bo każdą długość fali załamuje trochę inaczej.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>Krótsza fala, mocniejsze rozpraszanie</h2>
+  <p>Powietrze to głównie cząsteczki azotu i tlenu. Są dużo mniejsze od długości fali światła.</p>
+  <p>Gdy światło trafia na taką cząsteczkę, jego mała część rozbiega się na boki, we wszystkie strony. To rozpraszanie Rayleigha (czyt. „rejli”).</p>
+  <p>Jego siła mocno zależy od długości fali. Dwa razy krótsza fala rozprasza się aż 16 razy mocniej (2 × 2 × 2 × 2).</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.95" aria-label="Promień jednego koloru i światło rozproszone przez cząsteczki powietrza"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">450 nm</span></div>
+  <input type="range" id="sl-wave" min="400" max="700" step="5" value="450" aria-label="Długość fali światła">
+  <div class="scale"><span>400 nm</span><span>550 nm</span><span>700 nm</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:4.5em"></p>
+  <p class="note">Na suwaku fiolet (400 nm) rozprasza się ok. 9 razy mocniej niż czerwień (700 nm). To nie 16, bo czerwień jest tylko ok. 1,75 raza dłuższa, a nie 2 razy.</p>
+  <details><summary>Głębiej: zapis fizyków i trochę historii</summary><div>
+    <p>Fizycy zapisują tę zależność jako 1/λ⁴ (λ, czyt. „lambda”, to długość fali). Działa dla cząstek dużo mniejszych od fali, takich jak cząsteczki powietrza.</p>
+    <p>Lord Rayleigh opisał to w 1871 roku. Wcześniej John Tyndall pokazał w laboratorium, że drobne cząstki rozpraszają niebieskawe światło. Obaj sądzili najpierw, że błękit nieba robią pył i kropelki wody. Później ustalono, że wystarczą same cząsteczki powietrza.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-sky" hidden>
+  <h2>Błękit z każdej strony</h2>
+  <p>Promień Słońca leci przez powietrze. Po drodze cząsteczki rozpraszają z niego na boki głównie niebieskie światło.</p>
+  <p>Gdziekolwiek spojrzysz w niebo, trafia stamtąd do oka trochę tego rozproszonego światła. Dlatego świeci całe niebo, a nie tylko Słońce. I świeci na niebiesko.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Cząsteczki powietrza rozpraszają niebieskie światło na boki, także w stronę Twoich oczu." data-no="Twój typ: „{typ}”. To nie to. Powietrze nie odbija mórz i nie zabiera czerwieni. Jego cząsteczki mocniej rozpraszają błękit na boki, a ten błękit wpada do oczu z każdej strony nieba."></div>
+  <div class="card"><canvas id="cv-sky" data-h="0.8" aria-label="Promień Słońca, cząsteczki powietrza i rozproszone niebieskie światło, które trafia do oka"></canvas></div>
+  <button class="chip" id="tg-air" aria-pressed="false">Zabierz powietrze</button>
+  <p class="sub" id="tx-sky" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-violet" hidden>
+  <h2>Czemu nie fioletowe?</h2>
+  <p>Fiolet ma krótszą falę niż niebieski, więc rozprasza się jeszcze mocniej. Skoro tak, niebo powinno być fioletowe. Nie jest, głównie z dwóch powodów.</p>
+  <p>Po pierwsze, Słońce wysyła mniej fioletu niż niebieskiego. Po drugie, oko jest na fiolet dużo mniej czułe niż na niebieski.</p>
+  <p>W rozproszonym świetle są też inne kolory. Razem oko odbiera je jako jasny, trochę zbielony błękit.</p>
+  <div class="card"><canvas id="cv-violet" data-h="0.84" aria-label="Porównanie fioletu i niebieskiego: rozpraszanie, światło ze Słońca, czułość oka"></canvas></div>
+  <button class="chip" id="tg-eye" aria-pressed="false">Dodaj Słońce i oko</button>
+  <p class="sub" id="tx-violet" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Słupki są bardzo poglądowe, bez skali.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-sunset" hidden>
+  <h2>Dlaczego zachód jest czerwony</h2>
+  <p>Gdy Słońce stoi wysoko, jego światło przechodzi przez powietrze krótką drogą. Gdy jest nisko, leci ukośnie i ma do pokonania dużo więcej powietrza.</p>
+  <p>Po drodze rozprasza się z niego coraz więcej niebieskiego, a potem zielonego. Prosto od Słońca dociera do oka głównie to, co zostało: żółty, pomarańczowy i czerwony.</p>
+  <p>Niebo przy horyzoncie też świeci rozproszonym światłem Słońca. Ale niebieskiego już w nim prawie nie ma, więc niebo robi się pomarańczowe.</p>
+  <p class="sub">Wysokość Słońca mierzymy w stopniach nad horyzontem: 0° to horyzont, 90° to prosto nad głową.</p>
+  <div class="card"><canvas id="cv-sun" data-h="1.15" aria-label="Słońce nad horyzontem, kolor nieba i to, co dociera prosto od Słońca"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sun">Słońce 45°</span></div>
+  <input type="range" id="sl-sun" min="0" max="60" step="1" value="45" aria-label="Wysokość Słońca nad horyzontem">
+  <div class="scale"><span>0°</span><span>30°</span><span>60°</span></div>
+  <p class="sub" id="tx-sun" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Odczyt „droga ×2” znaczy, że światło leci przez 2 razy więcej powietrza niż przy Słońcu prosto nad głową. Kolory na rysunku są uproszczone. Pył, kropelki wody albo popiół z wulkanu mogą jeszcze wzmocnić kolory wschodu i zachodu.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-clouds" hidden>
+  <h2>Dlaczego chmury są białe</h2>
+  <p>Chmura to mnóstwo drobnych kropelek wody albo kryształków lodu. Kropelka jest dużo większa od cząsteczki powietrza. Ma rozmiar fali światła albo więcej.</p>
+  <p>Takie cząstki rozpraszają wszystkie kolory mniej więcej tak samo. To rozpraszanie Mie (czyt. „mi”). Wszystkie kolory razem dają biel.</p>
+  <div class="card"><canvas id="cv-cloud" data-h="0.72" aria-label="Białe światło trafia w cząsteczkę powietrza albo w kroplę wody i rozprasza się"></canvas></div>
+  <button class="chip" id="tg-drop" aria-pressed="false">Pokaż kroplę wody</button>
+  <p class="sub" id="tx-cloud" style="margin-top:12px;min-height:5em"></p>
+  <p>Gruba chmura przepuszcza mało światła. Dlatego od spodu bywa szara, a nawet prawie czarna.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, skąd się biorą kolory nieba. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Niebo na Księżycu</h2>
+  <p>Astronautka stoi na Księżycu w pełnym słońcu. Jakie niebo widzi nad sobą?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Niebieskie, bo Słońce świeci tam tak samo jak u nas</button>
+    <button class="opt">Białe, bo światło odbija się od jasnego gruntu</button>
+    <button class="opt">Czarne, bo brakuje powietrza, które rozprasza światło</button>
+  </div>
+  <div class="fb" hidden data-ok="Księżyc nie ma prawdziwej atmosfery. Nic nie rozprasza światła na boki, więc niebo jest czarne nawet w dzień." data-no="Samo Słońce nie barwi nieba. Błękit robi powietrze, a Księżyc nie ma prawdziwej atmosfery. Nic nie rozprasza światła na boki, więc niebo jest czarne."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Fiolet przegrywa</h2>
+  <p>Fiolet rozprasza się w powietrzu jeszcze mocniej niż niebieski. Dlaczego mimo to widzimy niebo niebieskie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Słońce daje mniej fioletu, a oko słabo go czuje</button>
+    <button class="opt">Fiolet odbija się od chmur i ucieka w kosmos</button>
+    <button class="opt">Fiolet zmienia się w powietrzu w niebieskie światło</button>
+  </div>
+  <div class="fb" hidden data-ok="Rozproszonego fioletu jest mniej, bo Słońce go mniej wysyła. A oko reaguje na niego dużo słabiej niż na niebieski." data-no="Fiolet nie znika ani nie zmienia koloru. Po prostu Słońce wysyła go mniej niż niebieskiego, a oko jest na niego dużo mniej czułe."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Słońce nad horyzontem</h2>
+  <p>Słońce wisi tuż nad horyzontem i jest pomarańczowe. Dlaczego?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wieczorem Słońce stygnie i świeci słabszą czerwienią</button>
+    <button class="opt">Jego światło ma długą drogę i traci po niej niebieski</button>
+    <button class="opt">Chłodne wieczorne powietrze barwi światło na czerwono</button>
+  </div>
+  <div class="fb" hidden data-ok="Nisko nad horyzontem światło leci przez dużo więcej powietrza. Niebieski i zielony rozpraszają się po drodze, zostają pomarańcz i czerwień." data-no="Słońce świeci tak samo przez cały dzień. Zmienia się droga jego światła: przy horyzoncie jest dużo dłuższa, więc po drodze rozpraszają się niebieski i zielony."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Niebieskie i czerwone</h2>
+  <p>Niebieskie światło (ok. 450 nm) i czerwone (ok. 700 nm) trafia w te same cząsteczki powietrza. Co się stanie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Czerwone rozproszy się mocniej, bo ma dłuższą falę</button>
+    <button class="opt">Oba rozproszą się mniej więcej tak samo mocno</button>
+    <button class="opt">Niebieskie rozproszy się kilka razy mocniej</button>
+  </div>
+  <div class="fb" hidden data-ok="Krótsza fala rozprasza się dużo mocniej. Dla 450 i 700 nm wychodzi ok. 6 razy." data-no="Działa to odwrotnie: im krótsza fala, tym mocniej się rozprasza. Niebieskie (450 nm) rozprasza się ok. 6 razy mocniej niż czerwone (700 nm)."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Mgła o poranku</h2>
+  <p>Mgła to chmura tuż przy ziemi, z drobnych kropelek wody. Jakiego koloru jest w słoneczny poranek?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Niebieska, bo kropelki rozpraszają błękit jak powietrze</button>
+    <button class="opt">Biała, bo kropelki rozpraszają wszystkie kolory podobnie</button>
+    <button class="opt">Czerwona, bo kropelki zatrzymują niebieskie światło</button>
+  </div>
+  <div class="fb" hidden data-ok="Kropelki są podobne do długości fali albo większe. Rozpraszają wszystkie kolory mniej więcej tak samo, a razem dają biel." data-no="Kropelki wody są dużo większe od cząsteczek powietrza. Rozpraszają wszystkie kolory mniej więcej tak samo, a razem dają biel."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Na Marsie zachody Słońca bywają niebieskie. Łazik Curiosity sfotografował taki zachód 15 kwietnia 2015 roku.</p>
+  <p>W marsjańskim powietrzu unosi się bardzo drobny pył. Ma taką wielkość, że niebieskie światło przechodzi przez tamtejszą atmosferę trochę łatwiej niż czerwone. Dlatego wokół zachodzącego Słońca robi się niebieska poświata.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Już wiesz, skąd biorą się kolory nieba."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Białe światło Słońca to mieszanka wszystkich kolorów. Kolor zależy od długości fali.</li>
+    <li>Cząsteczki powietrza rozpraszają światło na boki, krótkie fale dużo mocniej: dwa razy krótsza fala rozprasza się 16 razy mocniej.</li>
+    <li>Rozproszony błękit wpada do oka z całego nieba. Bez powietrza niebo jest czarne.</li>
+    <li>Fiolet rozprasza się jeszcze mocniej, ale Słońce daje go mniej, a oko słabo go czuje.</li>
+    <li>Nisko nad horyzontem światło leci przez dużo więcej powietrza i traci niebieski, więc Słońce i zachód są pomarańczowe.</li>
+    <li>Krople w chmurach i we mgle rozpraszają wszystkie kolory podobnie, więc są białe.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Rozpraszanie Rayleigha ~1/λ⁴ dla cząstek dużo mniejszych od fali; fiolet rozprasza się mocniej, ale oko jest mniej czułe na fiolet, a w świetle Słońca jest go mniej; czerwony zachód; Tyndall i Rayleigh (1871): https://en.wikipedia.org/wiki/Rayleigh_scattering</p>
+    <p>Światło Słońca zawiera wszystkie kolory; zachód; chmury i mgiełka białe, bo duże cząstki rozpraszają wszystkie kolory podobnie; wcześniejsze przypuszczenia o pyle i kropelkach: https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html</p>
+    <p>Cząsteczki gazów w powietrzu są mniejsze od fali światła; Słońce wysyła więcej niebieskiego niż fioletu; dłuższa droga o wschodzie i zachodzie; pył, kropelki wody i popiół wulkaniczny wzmacniają kolory wschodu i zachodu: https://www.weather.gov/fgz/SkyBlue</p>
+    <p>Kolor nieba jak błękit zmieszany z bielą; zachód: rozproszony niebieski i zielony; krople w chmurach rozpraszają wszystkie kolory podobnie: https://en.wikipedia.org/wiki/Diffuse_sky_radiation</p>
+    <p>Rozpraszanie Mie: cząstki podobne do długości fali, wszystkie kolory rozpraszane podobnie, chmury białe lub szare: https://en.wikipedia.org/wiki/Mie_scattering</p>
+    <p>Gruba chmura od spodu jasnoszara do bardzo ciemnej, zależnie od grubości: https://en.wikipedia.org/wiki/Cloud</p>
+    <p>Zakres światła widzialnego ok. 380–750 nm i pasma kolorów: https://en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Droga przez atmosferę: ok. 2 razy dłuższa przy Słońcu 30° nad horyzontem, ok. 38 razy przy horyzoncie: https://en.wikipedia.org/wiki/Air_mass_(astronomy)</p>
+    <p>Na Księżycu nie ma atmosfery, więc nic nie rozprasza światła i niebo jest czarne: https://www.astronomy.com/observing/how-is-it-that-in-space-despite-the-suns-presence-the-surroundings-look-black-apollo-photos-show-a-black-sky-even-with-strong-sunlight-on-the-surface/</p>
+    <p>Niebieski zachód Słońca na Marsie, Curiosity, 15.04.2015, drobny pył: https://www.jpl.nasa.gov/images/pia19400-sunset-in-mars-gale-crater/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const rgb=a=>`rgb(${a.map(v=>Math.round(clamp(v,0,255))).join(",")})`;
+const rgba=(a,al)=>`rgba(${a.map(v=>Math.round(clamp(v,0,255))).join(",")},${al})`;
+const mixA=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],clamp(t,0,1)));
+const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- kolor fali (przybliżenie) ----------
+function wlRGB(l){ let r=0,g=0,b=0;
+  if(l<440){ r=(440-l)/60; b=1; } else if(l<490){ g=(l-440)/50; b=1; } else if(l<510){ g=1; b=(510-l)/20; }
+  else if(l<580){ r=(l-510)/70; g=1; } else if(l<645){ r=1; g=(645-l)/65; } else r=1;
+  const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;
+  return [r,g,b].map(v=>255*Math.pow(v*f,.8)); }
+// siła rozpraszania Rayleigha względem fali 700 nm
+const rayleigh=l=>Math.pow(700/l,4);
+const BANDS=[[450,"fiolet"],[485,"niebieski"],[500,"niebieskozielony"],[565,"zielony"],[590,"żółty"],[625,"pomarańczowy"],[999,"czerwony"]];
+const band=l=>BANDS.findIndex(b=>l<b[0]);
+
+// ---------- Słońce, droga przez powietrze, kolory nieba (model poglądowy) ----------
+// masa powietrza wg wzoru Kastena i Younga (e = wysokość Słońca w stopniach)
+const airMass=e=>1/(Math.sin(e*Math.PI/180)+0.50572*Math.pow(e+6.07995,-1.6364));
+const TAU=l=>0.1*Math.pow(550/l,4); // grubość optyczna Rayleigha przy pionie (ok. 0,1 dla 550 nm)
+const trans=(l,e)=>Math.exp(-TAU(l)*airMass(e));
+function sunRGB(e){ const t=[640,550,460].map(l=>trans(l,e)), m=Math.max(...t); return t.map(v=>255*(.08+.92*v/m)); }
+const ZEN_DAY=[64,124,210], ZEN_DUSK=[58,72,128], HOR_DAY=[184,212,240], GROUND=[142,153,166], GROUND2=[120,131,144], DUSK_G=[78,84,96];
+function scene(ctx,R,e,{cloud=true}={}){ const g=1-smooth(e/22), sun=sunRGB(e);
+  const clip=rr(R.x,R.y,R.w,R.h,16); ctx.save(); ctx.clip(clip);
+  const gr=ctx.createLinearGradient(0,R.y,0,R.hz);
+  gr.addColorStop(0,rgb(mixA(ZEN_DAY,ZEN_DUSK,g))); gr.addColorStop(.6,rgb(mixA(mixA(ZEN_DAY,HOR_DAY,.55),mixA(ZEN_DUSK,sun,.45),g)));
+  gr.addColorStop(1,rgb(mixA(HOR_DAY,sun,g*.92)));
+  ctx.fillStyle=gr; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  const sx=R.x+R.w*(.78-.33*e/60), sy=R.hz-7-e/60*(R.hz-R.y-48);
+  const rg=ctx.createRadialGradient(sx,sy,8,sx,sy,90); rg.addColorStop(0,rgba(sun,.55)); rg.addColorStop(1,rgba(sun,0));
+  ctx.fillStyle=rg; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  ctx.beginPath(); ctx.arc(sx,sy,13,0,7); ctx.fillStyle=rgb(mixA(sun,[255,250,236],.35+.15*(1-g))); ctx.fill(); ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; ctx.stroke();
+  if(cloud){ const cx=R.x+R.w*.26, cy=R.y+(R.hz-R.y)*.32, cc=mixA([250,251,253],mixA(sun,[255,140,90],.2),g*.75);
+    const p=new Path2D(); p.arc(cx-20,cy+4,13,0,7); p.arc(cx,cy-4,18,0,7); p.arc(cx+22,cy+3,14,0,7); p.addPath(rr(cx-33,cy+3,69,14,7));
+    ctx.fillStyle=rgb(cc); ctx.fill(p); ctx.fillStyle=rgba(mixA([150,160,175],[90,80,110],g),.25); ctx.fill(rr(cx-31,cy+10,65,7,4)); }
+  // ziemia: płaski horyzont i wzgórze po lewej
+  ctx.fillStyle=rgb(mixA(GROUND,DUSK_G,g*.6)); ctx.fillRect(R.x,R.hz,R.w,R.y+R.h-R.hz);
+  ctx.beginPath(); ctx.moveTo(R.x,R.hz-24); ctx.bezierCurveTo(R.x+R.w*.18,R.hz-40,R.x+R.w*.32,R.hz-6,R.x+R.w*.5,R.hz); ctx.lineTo(R.x,R.hz); ctx.closePath();
+  ctx.fillStyle=rgb(mixA(GROUND2,DUSK_G,g*.7)); ctx.fill();
+  ctx.restore(); return {sx,sy,sun}; }
+
+// ---------- haczyk: dzień przechodzi w zachód i z powrotem ----------
+function drawHook(cv,e){ const ctx=setup(cv); if(!ctx) return; const H=360*.62;
+  scene(ctx,{x:6,y:6,w:348,h:H-12,hz:H-46},e); }
+
+// ---------- pryzmat ----------
+function drawWhite(cv){ const ctx=setup(cv); if(!ctx) return;
+  const P={x:168,y:112}, tri=new Path2D(); tri.moveTo(P.x,P.y-62); tri.lineTo(P.x+54,P.y+34); tri.lineTo(P.x-54,P.y+34); tri.closePath();
+  // biały promień
+  ctx.lineCap="round"; ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(20,128); ctx.lineTo(P.x-26,P.y+4); ctx.stroke();
+  ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=6; ctx.stroke();
+  // wachlarz kolorów
+  const X1=268, ya=58, yb=170;
+  for(let l=700;l>=400;l-=6){ const y=lerp(ya,yb,(700-l)/300); ctx.beginPath(); ctx.moveTo(P.x+22,P.y+2); ctx.lineTo(X1,y); ctx.strokeStyle=rgb(wlRGB(l)); ctx.lineWidth=3; ctx.stroke(); }
+  emboss(ctx,tri,"rgba(232,236,241,.92)",4); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1.2; ctx.stroke(tri);
+  text(ctx,"czerwień",X1+8,ya,{size:12.5,color:C.ink}); text(ctx,"fiolet",X1+8,yb,{size:12.5,color:C.ink});
+  text(ctx,"700 nm",X1+8,ya+16,{size:12,weight:500,color:C.sub}); text(ctx,"400 nm",X1+8,yb-16,{size:12,weight:500,color:C.sub});
+  text(ctx,"Białe światło",20,106,{size:12.5}); text(ctx,"Pryzmat",P.x,P.y+56,{size:12.5,align:"center"}); }
+
+// ---------- rozpraszanie: długość fali → siła ----------
+const SX0=30, SX1=330, SY=22, SH=26, XL=l=>SX0+(l-400)/300*(SX1-SX0);
+function drawWave(cv,l){ const ctx=setup(cv); if(!ctx) return; const col=wlRGB(l), s=rayleigh(l)/rayleigh(400);
+  // pasek widma z uchwytem
+  inset(ctx,SX0-14,SY-8,SX1-SX0+28,SH+16,14);
+  for(let x=SX0;x<=SX1;x++){ ctx.fillStyle=rgb(wlRGB(400+(x-SX0)/(SX1-SX0)*300)); ctx.fillRect(x,SY,1.5,SH); }
+  const hx=XL(l); emboss(ctx,rr(hx-9,SY-6,18,SH+12,7),C.shell,3); ctx.fillStyle=rgb(col); ctx.fill(rr(hx-4,SY+2,8,SH-4,3));
+  text(ctx,"400 nm",SX0,SY+SH+22,{size:12,color:C.sub}); text(ctx,"700 nm",SX1,SY+SH+22,{size:12,color:C.sub,align:"right"});
+  // promień i cząsteczki
+  const BY=176; ctx.lineCap="round"; ctx.strokeStyle=rgb(col); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(18,BY); ctx.lineTo(332,BY); ctx.stroke();
+  arrow(ctx,320,BY,342,BY,rgb(col),5);
+  const L=8+36*s;
+  for(const mx of [120,210,300]){ for(const a of [-140,-90,-40,40,90,140]){ const r=a*Math.PI/180;
+      ctx.globalAlpha=.35+.65*s; arrow(ctx,mx+9*Math.cos(r),BY+9*Math.sin(r),mx+(9+L)*Math.cos(r),BY+(9+L)*Math.sin(r),rgb(col),2); ctx.globalAlpha=1; }
+    ctx.beginPath(); ctx.arc(mx,BY,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  text(ctx,"Promień",18,BY+18,{size:12.5,color:C.sub});
+  // siła rozpraszania
+  inset(ctx,12,250,336,80,16);
+  text(ctx,"SIŁA ROZPRASZANIA",26,268,{size:12,weight:700,color:C.sub});
+  text(ctx,`×${fmt(rayleigh(l))} (czerwień = ×1)`,334,268,{size:12.5,weight:700,align:"right",color:C.ink});
+  inset(ctx,26,284,308,18,9); ctx.fillStyle=rgb(col); ctx.fill(rr(28,286,Math.max(14,304*s),14,7));
+  text(ctx,"Nie w skali: cząsteczki są dużo mniejsze od fali.",26,318,{size:12,weight:500,color:C.sub});
+  return band(l); }
+
+// ---------- niebo z powietrzem i bez ----------
+const SKY={x:10,y:10,w:340,h:268,hz:236}, SUN={x:58,y:56}, EYE={x:270,y:190};
+function drawSky(cv,noAir){ const ctx=setup(cv); if(!ctx) return; const blue=[70,130,220];
+  const clip=rr(SKY.x,SKY.y,SKY.w,SKY.h,16); ctx.save(); ctx.clip(clip);
+  if(noAir){ ctx.fillStyle="#15181D"; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  else { const g=ctx.createLinearGradient(0,SKY.y,0,SKY.hz); g.addColorStop(0,"#5E97DE"); g.addColorStop(1,"#B9D5F1"); ctx.fillStyle=g; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  ctx.fillStyle=noAir?"#9AA0A8":"#8E99A6"; ctx.fillRect(SKY.x,SKY.hz,SKY.w,SKY.h);
+  // Słońce
+  const rg=ctx.createRadialGradient(SUN.x,SUN.y,10,SUN.x,SUN.y,noAir?26:60); rg.addColorStop(0,"rgba(255,246,214,.8)"); rg.addColorStop(1,"rgba(255,246,214,0)");
+  ctx.fillStyle=rg; ctx.fillRect(SKY.x,SKY.y,200,140); ctx.beginPath(); ctx.arc(SUN.x,SUN.y,16,0,7); ctx.fillStyle="#FFF6D6"; ctx.fill();
+  // promień: widać go tylko, gdy jest co rozpraszać
+  const B1={x:350,y:150}, at=t=>({x:lerp(SUN.x,B1.x,t),y:lerp(SUN.y,B1.y,t)});
+  if(!noAir){ ctx.strokeStyle="rgba(255,250,232,.9)"; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(SUN.x+16,SUN.y+6); ctx.lineTo(B1.x,B1.y); ctx.stroke();
+    const ms=[.3,.55,.8].map(at);
+    ms.forEach((m,i)=>{ for(const a of [-140,-90,-40,70,120,160]){ const r=a*Math.PI/180; arrow(ctx,m.x+7*Math.cos(r),m.y+7*Math.sin(r),m.x+34*Math.cos(r),m.y+34*Math.sin(r),rgba(blue,.8),2.2); } });
+    // do oka
+    const m=ms[1], d=Math.hypot(EYE.x-m.x,EYE.y-m.y), ux=(EYE.x-m.x)/d, uy=(EYE.y-m.y)/d;
+    arrow(ctx,m.x+8*ux,m.y+8*uy,EYE.x-13*ux,EYE.y-13*uy,"#2F63B8",3);
+    ms.forEach(m=>{ ctx.beginPath(); ctx.arc(m.x,m.y,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); });
+  }
+  // obserwator
+  ctx.fillStyle=noAir?"#E8EAED":C.darkpart; ctx.beginPath(); ctx.arc(EYE.x,EYE.y,9,0,7); ctx.fill(); ctx.fill(rr(EYE.x-9,EYE.y+12,18,SKY.hz-EYE.y-8,7));
+  ctx.restore();
+  text(ctx,noAir?"BEZ POWIETRZA: CZARNE NIEBO":"Z POWIETRZEM",SKY.x+SKY.w-12,SKY.y+18,{size:12,weight:700,align:"right",color:noAir?"#E8EAED":"#1F3B66"});
+  if(!noAir) text(ctx,"Rozproszony błękit",150,212,{size:12.5,align:"center",color:"#1F3B66"});
+  text(ctx,"Słońce",SUN.x+24,SUN.y-18,{size:12.5,color:noAir?"#E8EAED":C.ink}); }
+
+// ---------- fiolet kontra niebieski ----------
+const VIO=[150,80,230], BLU=[50,110,230];
+function drawViolet(cv,all){ const ctx=setup(cv); if(!ctx) return;
+  const sc=rayleigh(410)/rayleigh(410), sb=rayleigh(470)/rayleigh(410); // 1 i ok. 0,58
+  const rows=[["Rozpraszanie",sc,sb,true],["Światło ze Słońca",.8,1,all],["Czułość oka",.04,1,all]];
+  const tv=rows.reduce((p,r)=>p*(r[3]?r[1]:1),1), tb=rows.reduce((p,r)=>p*(r[3]?r[2]:1),1), m=Math.max(tv,tb);
+  rows.push(["Razem",tv/m,tb/m,true]);
+  // legenda
+  ctx.fillStyle=rgb(VIO); ctx.fill(rr(16,12,14,14,4)); text(ctx,"fiolet (ok. 410 nm)",36,19,{size:12.5});
+  ctx.fillStyle=rgb(BLU); ctx.fill(rr(184,12,14,14,4)); text(ctx,"niebieski (ok. 470 nm)",204,19,{size:12.5});
+  const X0=136, W=206;
+  rows.forEach((r,i)=>{ const y=56+i*64+(i==3?10:0), on=r[3];
+    if(i==3){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(16,y-22); ctx.lineTo(344,y-22); ctx.stroke(); }
+    text(ctx,r[0],16,y+12,{size:12.5,weight:i==3?800:600,color:on?C.ink:C.edge});
+    inset(ctx,X0,y,W,14,7); inset(ctx,X0,y+20,W,14,7);
+    if(on){ ctx.fillStyle=rgb(VIO); ctx.fill(rr(X0+2,y+2,Math.max(10,(W-4)*r[1]),10,5));
+      ctx.fillStyle=rgb(BLU); ctx.fill(rr(X0+2,y+22,Math.max(10,(W-4)*r[2]),10,5)); }
+    else text(ctx,"?",X0+W/2,y+17,{size:14,weight:700,align:"center",color:C.edge}); });
+}
+
+// ---------- zachód: wysokość Słońca → droga i kolory ----------
+const SR={x:10,y:10,w:340,h:256,hz:230};
+function drawSun(cv,e){ const ctx=setup(cv); if(!ctx) return;
+  scene(ctx,SR,e);
+  inset(ctx,10,280,340,124,16);
+  text(ctx,"CO DOCIERA PROSTO OD SŁOŃCA",24,298,{size:12,weight:700,color:C.sub});
+  [["Niebieskie",460],["Zielone",550],["Czerwone",640]].forEach(([lab,l],i)=>{ const y=318+i*28, t=trans(l,e);
+    text(ctx,lab,24,y+7,{size:12.5}); inset(ctx,112,y,224,14,7);
+    ctx.fillStyle=rgb(wlRGB(l)); ctx.fill(rr(114,y+2,Math.max(10,220*t),10,5)); });
+}
+function pathTxt(e){ const m=airMass(e); return m<9.5?`×${fmt(m)}`:`×${Math.round(m)}`; }
+
+// ---------- chmura: cząsteczka kontra kropla ----------
+function drawCloud(cv,drop){ const ctx=setup(cv); if(!ctx) return; const H=360*.72, P={x:186,y:118};
+  ctx.fillStyle="#27303B"; ctx.fill(rr(8,8,344,H-16,16));
+  const cols=[[230,70,60],[80,200,90],[70,120,240]];
+  // białe światło jako trzy kolory obok siebie
+  cols.forEach((c,i)=>{ ctx.strokeStyle=rgb(c); ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(24,P.y-5+i*5); ctx.lineTo(P.x-(drop?36:10),P.y-5+i*5); ctx.stroke(); });
+  text(ctx,"Białe światło",24,P.y-22,{size:12.5,color:"#E8EAED"});
+  const dirs=[-150,-105,-60,-20,20,60,105,150, 0];
+  if(drop){ ctx.beginPath(); ctx.arc(P.x,P.y,30,0,7); ctx.fillStyle="rgba(150,190,235,.35)"; ctx.fill(); ctx.strokeStyle="rgba(200,225,250,.8)"; ctx.lineWidth=1.5; ctx.stroke();
+    dirs.forEach(a=>{ const r=a*Math.PI/180, L=Math.abs(a)<25?68:Math.abs(a)<70?50:36; // więcej do przodu
+      arrow(ctx,P.x+34*Math.cos(r),P.y+34*Math.sin(r),P.x+(34+L)*Math.cos(r),P.y+(34+L)*Math.sin(r),"#F4F6F8",2.5); });
+    text(ctx,"Kropla wody",P.x,P.y+H*.0+92,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"Wszystkie kolory po równo: biel",180,H-26,{size:12.5,weight:700,align:"center",color:"#FFFFFF"}); }
+  else { dirs.forEach(a=>{ const r=a*Math.PI/180;
+      [[0,12],[1,26],[2,48]].forEach(([ci,L],k)=>{ const o=(k-1)*.09, rr2=r+o;
+        arrow(ctx,P.x+8*Math.cos(rr2),P.y+8*Math.sin(rr2),P.x+(8+L)*Math.cos(rr2),P.y+(8+L)*Math.sin(rr2),rgb(cols[ci]),2); }); });
+    ctx.beginPath(); ctx.arc(P.x,P.y,4,0,7); ctx.fillStyle="#E8EAED"; ctx.fill();
+    text(ctx,"Cząsteczka powietrza",P.x,P.y+70,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"Najwięcej niebieskiego",180,H-26,{size:12.5,weight:700,align:"center",color:"#9CC0FF"}); }
+}
+
+// ---------- ekrany ----------
+// haczyk: statyczny; stuknięcie przełącza dzień/wieczór (jedno przejście, bez pętli)
+const HOOK_DAY=40, HOOK_EVE=1; let hookE=HOOK_DAY, hookRaf=0;
+const hookEve=K.toggle("tg-hook",["Pokaż wieczór","Pokaż dzień"],on=>animHook(on?HOOK_EVE:HOOK_DAY));
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=document.getElementById("cv-hook");
+  if(K.reduced()||document.getElementById("s-hook").hidden){ hookE=target; drawHook(cv,hookE); return; }
+  const from=hookE, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1600,0,1); hookE=lerp(from,target,smooth(f)); drawHook(cv,hookE); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:224,tap:()=>document.getElementById("tg-hook").click(),hides:["tg-hook"],hint:"Stuknij niebo: dzień albo wieczór"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookE=hookEve()?HOOK_EVE:HOOK_DAY; drawHook(document.getElementById("cv-hook"),hookE); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-white"]=()=>drawWhite(document.getElementById("cv-white"));
+
+const TX_WAVE=[
+  "Fiolet: najkrótsze fale, jakie widzi oko. Rozpraszają się najmocniej, ok. 6–9 razy mocniej niż czerwień.",
+  "Niebieski: rozprasza się ok. 4–6 razy mocniej niż czerwień. Dużo tego światła leci na boki.",
+  "Niebieskozielony: rozprasza się ok. 4 razy mocniej niż czerwień.",
+  "Zielony: rozprasza się słabiej niż niebieski, ale wciąż ok. 2–4 razy mocniej niż czerwień.",
+  "Żółty: rozprasza się już tylko ok. 2 razy mocniej niż czerwień.",
+  "Pomarańcz i czerwień: długie fale. Rozpraszają się najsłabiej i prawie całe światło leci dalej prosto.",
+  "Pomarańcz i czerwień: długie fale. Rozpraszają się najsłabiej i prawie całe światło leci dalej prosto."];
+let lastBand=-1; const slWave=document.getElementById("sl-wave");
+function updWave(){ const l=+slWave.value; document.getElementById("ro-wave").textContent=`${l} nm · ${BANDS[band(l)][1]}`;
+  const b=drawWave(document.getElementById("cv-wave"),l); const bb=band(l);
+  if(b!==undefined&&lastBand>=0&&bb!=lastBand) haptic("selection"); lastBand=bb;
+  document.getElementById("tx-wave").textContent=TX_WAVE[bb]; }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:84,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Przesuń znacznik po kolorach"}]);
+K.bind("sl-wave",updWave); K.onShow["s-scatter"]=updWave;
+
+const airOff=K.toggle("tg-air",["Zabierz powietrze","Przywróć powietrze"],off=>{
+  document.getElementById("tx-sky").textContent = off
+    ? "Bez powietrza nic nie rozprasza światła na boki. Słońce świeci jasno, ale niebo jest czarne. Tak wygląda niebo bez atmosfery, nawet w dzień."
+    : "Niebieskie strzałki to światło rozproszone na boki. Część z nich trafia prosto do oka, z każdego miejsca nieba.";
+  drawSky(document.getElementById("cv-sky"),off); });
+K.hot("cv-sky",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-air").click(),hides:["tg-air"],hint:"Stuknij niebo, żeby zabrać lub oddać powietrze"}]);
+K.onShow["s-sky"]=()=>{ const off=airOff();
+  document.getElementById("tx-sky").textContent = off
+    ? "Bez powietrza nic nie rozprasza światła na boki. Słońce świeci jasno, ale niebo jest czarne. Tak wygląda niebo bez atmosfery, nawet w dzień."
+    : "Niebieskie strzałki to światło rozproszone na boki. Część z nich trafia prosto do oka, z każdego miejsca nieba.";
+  drawSky(document.getElementById("cv-sky"),off); };
+
+const TXV=["Samo rozpraszanie: fiolet wygrywa. Gdyby liczyło się tylko ono, niebo byłoby fioletowe.",
+  "Słońce daje mniej fioletu, a oko słabo go czuje. Do wrażenia koloru dużo więcej wnosi niebieski, więc niebo widzimy jako błękitne."];
+const eyeOn=K.toggle("tg-eye",["Dodaj Słońce i oko","Pokaż samo rozpraszanie"],on=>{
+  document.getElementById("tx-violet").textContent=TXV[on?1:0]; drawViolet(document.getElementById("cv-violet"),on); });
+K.hot("cv-violet",[{x:0,y:0,w:360,h:303,tap:()=>document.getElementById("tg-eye").click(),hides:["tg-eye"],hint:"Stuknij, żeby dodać albo zabrać Słońce i oko"}]);
+K.onShow["s-violet"]=()=>{ document.getElementById("tx-violet").textContent=TXV[eyeOn()?1:0]; drawViolet(document.getElementById("cv-violet"),eyeOn()); };
+
+let lastSunPh=-1; const slSun=document.getElementById("sl-sun");
+function updSun(){ const e=+slSun.value, ph=e>=25?0:e>=8?1:e>=2?2:3;
+  document.getElementById("ro-sun").textContent=`Słońce ${e}° · droga ${pathTxt(e)}`;
+  drawSun(document.getElementById("cv-sun"),e);
+  if(lastSunPh>=0&&ph!=lastSunPh) haptic("selection"); lastSunPh=ph;
+  document.getElementById("tx-sun").textContent=[
+    "Słońce wysoko. Droga przez powietrze jest krótka, światło Słońca dociera prawie białe, a niebo jest błękitne.",
+    "Słońce niżej. Droga przez powietrze jest wyraźnie dłuższa. Po drodze ubywa niebieskiego, więc Słońce robi się żółtawe.",
+    "Słońce nisko. Niebieskiego prawie nie zostało, ubywa też zielonego. Słońce i niebo przy horyzoncie robią się pomarańczowe.",
+    "Słońce przy samym horyzoncie. Światło leci przez kilkadziesiąt razy więcej powietrza niż przy Słońcu nad głową (na samym horyzoncie ok. 38 razy). Zostaje głównie czerwień."][ph]; }
+K.hot("cv-sun",[{x:0,y:0,w:360,h:270,drag:{slider:"sl-sun",axis:"y",invert:true},hides:["sl-sun"],hint:"Przesuń Słońce palcem w górę lub w dół"}]);
+K.bind("sl-sun",updSun); K.onShow["s-sunset"]=updSun;
+
+const TXC=["Cząsteczka powietrza jest dużo mniejsza od fali. Najmocniej rozprasza niebieskie światło, słabo czerwone.",
+  "Kropla ma rozmiar fali albo więcej. Rozprasza wszystkie kolory mniej więcej po równo (najwięcej do przodu). Razem dają biel."];
+const dropOn=K.toggle("tg-drop",["Pokaż kroplę wody","Pokaż cząsteczkę powietrza"],on=>{
+  document.getElementById("tx-cloud").textContent=TXC[on?1:0]; drawCloud(document.getElementById("cv-cloud"),on); });
+K.hot("cv-cloud",[{x:0,y:0,w:360,h:260,tap:()=>document.getElementById("tg-drop").click(),hides:["tg-drop"],hint:"Stuknij, żeby zamienić cząsteczkę na kroplę"}]);
+K.onShow["s-clouds"]=()=>{ document.getElementById("tx-cloud").textContent=TXC[dropOn()?1:0]; drawCloud(document.getElementById("cv-cloud"),dropOn()); };
+
+K.start();
+</script>
+</body></html>

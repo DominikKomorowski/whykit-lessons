@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Vacuum flask</title>
+<script type="application/json" id="meta">{"number":5,"slug":"thermos","title":{"pl":"Termos","en":"Vacuum flask"},"release_date":"2026-12-05","icon":"waterbottle.fill","category":"Home"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #005 · Home</p>
+  <h1>How does a vacuum flask keep heat without power?</h1>
+  <p>Pour boiling water into a mug and into a vacuum flask. After an hour the tea in the mug is lukewarm, and in the flask it’s still hot.</p>
+  <p>The flask has no heating element and no battery. And the same flask keeps cold lemonade cold for a long time too.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="A mug of lukewarm tea and a flask of hot tea after an hour"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>A flask doesn’t heat. It can only slow down the escape of heat. What in it does that best?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">A thick layer of foam hidden under the casing</button>
+    <button class="opt">An empty, airless space between the walls</button>
+    <button class="opt">A thick steel wall that stores heat</button>
+  </div>
+  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it when we get to how the walls are built.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-ways" hidden>
+  <h2>Three ways heat escapes</h2>
+  <p>Heat flows on its own only from warmer to cooler. Hot tea in a mug loses it in three ways.</p>
+  <p><b>Conduction:</b> vibrating molecules push their neighbors, so heat passes through a material, for example through the wall of a mug.</p>
+  <p><b>Convection:</b> heated air and steam rise and carry heat with them.</p>
+  <p><b>Radiation:</b> every warm object emits invisible thermal radiation (infrared).</p>
+  <div class="card"><canvas id="cv-ways" data-h="0.86" aria-label="A mug of tea and three arrows of escaping heat"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ways">Tea: 80 °C</span></div>
+  <input type="range" id="sl-ways" min="20" max="95" value="80" step="1" aria-label="Tea temperature">
+  <div class="scale"><span>20 °C (room temperature)</span><span>95 °C</span></div>
+  <p class="sub" id="tx-ways" style="margin-top:12px;min-height:6em">Slide your finger up or down on the mug and watch the arrows.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-vacuum" hidden>
+  <h2>There’s no air between the walls</h2>
+  <p>A flask has two walls, one inside the other. They join only at the top, at the neck. The air has been pumped out of the gap between them.</p>
+  <p>Conduction and convection need molecules: they have to collide or carry heat along. Without molecules, both routes are closed.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Check in the drawing how much air has to be removed." data-no="Your guess: “{typ}”. Foam insulates a bit, and steel conducts heat well. An airless gap works better. Check in the drawing how much air has to be removed."></div>
+  <div class="card"><canvas id="cv-gap" data-h="0.9" aria-label="Cross-section of the flask walls and air molecules in the gap"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gap">Pressure: 1013 hPa</span></div>
+  <input type="range" id="sl-gap" min="0" max="600" value="0" step="1" aria-label="Pumping air out of the gap">
+  <div class="scale"><span>1013 hPa</span><span>1 hPa</span><span>0.001 hPa</span></div>
+  <p class="sub" id="tx-gap" style="margin-top:12px;min-height:6em">Slide your finger to the right across the gap to pump the air out.</p>
+  <p class="note">hPa (hectopascal) is a unit of pressure. The air around us is at about 1013 hPa.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-mirror" hidden>
+  <h2>A mirror for radiation</h2>
+  <p>Radiation doesn’t need molecules. That’s how the Sun’s heat reaches Earth across empty space. A vacuum won’t stop it.</p>
+  <p>That’s why the walls facing the gap are shiny: silvered in glass flasks, polished in steel ones. A shiny surface reflects thermal radiation back.</p>
+  <div class="card"><canvas id="cv-mirror" data-h="0.84" aria-label="Thermal radiation in the gap with and without a mirror"></canvas></div>
+  <button class="chip" id="tg-mirror" aria-pressed="false"></button>
+  <p class="sub" id="tx-mirror" style="margin-top:12px;min-height:6em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-neck" hidden>
+  <h2>The weakest spot: the neck and the stopper</h2>
+  <p>The two walls have to join somewhere. They do it at the neck. There, heat flows through the material itself, by conduction.</p>
+  <p>The neck is closed with a stopper or a cap. There’s no vacuum under them. That’s exactly why the most heat escapes through the neck and stopper.</p>
+  <div class="card"><canvas id="cv-neck" data-h="1.0" aria-label="Cross-section of a flask: stopper, neck, vacuum and shiny walls"></canvas></div>
+  <p>When a flask stands open, steam and warm air escape upward through the opening. Convection then works unhindered.</p>
+  <details><summary>Deeper: why rinse a flask with boiling water?</summary><div>
+    <p>A cold inner wall first takes some heat from the tea. If you rinse the flask with hot water before pouring, the wall is already warm and the tea stays hot longer.</p>
+    <p>With a cold drink it works the other way around: it’s worth chilling the flask with ice water first.</p>
+  </div></details>
+  <details><summary>Deeper: a flask in the laboratory</summary><div>
+    <p>Scientists call such a double-walled vessel with a vacuum a Dewar flask. It’s used to store, for example, liquid nitrogen, which boils at −196 °C. It works the same as a tea flask, only the heat flows inward.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-time" hidden>
+  <h2>Hot and cold: the same trick</h2>
+  <p>A flask doesn’t know whether there’s tea or lemonade inside. It slows heat in both directions: from a hot drink to the room, and from the warm room to a cold drink.</p>
+  <p>A manufacturer tests it like this: it pours in water at 95 °C (or 4 °C), closes the flask and leaves it for 6 hours in a 20 °C room.</p>
+  <div class="card"><canvas id="cv-time" data-h="0.86" aria-label="Graph of the drink’s temperature in a mug and in a flask over 6 hours"></canvas></div>
+  <div class="center"><span class="readout" id="ro-time">Time: 0 h 0 min</span></div>
+  <input type="range" id="sl-time" min="0" max="360" value="0" step="5" aria-label="Time since pouring">
+  <div class="scale"><span>0 h</span><span>3 h</span><span>6 h</span></div>
+  <button class="chip" id="tg-cold" aria-pressed="false"></button>
+  <p class="sub" id="tx-time" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">The curves are a simplified model. Mug: based on a measurement of a mug of water cooling. Flask: based on the manufacturer’s data for a 0.5 L flask.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a vacuum flask works. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Let’s go</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A flask after a fall</h2>
+  <p>A flask fell onto concrete. Now when you pour in tea, its casing quickly gets hot. What most likely happened?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The shiny layer wore off the casing</button>
+    <button class="opt">The stopper stopped sealing tightly</button>
+    <button class="opt">Air got into the gap between the walls</button>
+  </div>
+  <div class="fb" hidden data-ok="The casing used to be cool because the vacuum cut off conduction and convection. With air in the gap, heat passes to the casing along its whole height." data-no="The shiny walls are inside, in the gap, and a leaky stopper would heat only the top. A casing that’s hot all over means there’s air in the gap."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>An open flask</h2>
+  <p>You leave a flask of tea open for an hour. Where does the most heat escape?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Through the opening: steam and warm air go up</button>
+    <button class="opt">Through the vacuum between the walls, sideways</button>
+    <button class="opt">Through the bottom, because the walls are thinnest there</button>
+  </div>
+  <div class="fb" hidden data-ok="Above the opening there is no vacuum or mirror. Steam and warm air rise and carry heat away: that’s convection." data-no="The vacuum works on the sides and the bottom. Above the opening nothing replaces it, so steam and warm air carry heat upward: that’s convection."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Lemonade in a hot car</h2>
+  <p>A flask of cold lemonade is left in a hot car. What will happen to the lemonade?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will warm up faster than in a mug</button>
+    <button class="opt">It will warm up, but much slower than in a mug</button>
+    <button class="opt">It will stay cold because a vacuum doesn’t let heat through</button>
+  </div>
+  <div class="fb" hidden data-ok="A flask slows heat in both directions. Heat from the car enters slowly, mainly through the neck and stopper." data-no="A flask only slows heat, and in both directions. Heat from the car will get in anyway, even if just through the neck and stopper, but much slower than into a mug."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A spaceship in space</h2>
+  <p>There is a vacuum around a spaceship. How can a hot spaceship release heat to its surroundings?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Only by radiation</button>
+    <button class="opt">By convection, because a vacuum strengthens it</button>
+    <button class="opt">Not at all; a vacuum stops all heat</button>
+  </div>
+  <div class="fb" hidden data-ok="With no molecules around, there’s no conduction or convection. What remains is radiation, which travels through empty space, like the Sun’s heat to Earth." data-no="A vacuum shuts off conduction and convection because it has no molecules. Radiation travels through it, like the Sun’s heat to Earth."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Half the air</h2>
+  <p>A factory pumped only half of the air out of the gap. How well will such a flask insulate?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Twice as well as with all the air</button>
+    <button class="opt">Perfectly, because half is enough for a vacuum</button>
+    <button class="opt">Almost as poorly as with all the air</button>
+  </div>
+  <div class="fb" hidden data-ok="Half the molecules is still a huge crowd. Each one travels farther between collisions, so the gas conducts almost the same. Nearly all the air has to be removed." data-no="When there are fewer molecules, each one travels farther between collisions and the result barely changes. Conduction drops only when very little air is left."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The Scottish scientist James Dewar built such a vessel in 1892 for research on liquefied gases and didn’t patent it. In 1904 two German glassblowers began selling it under the name Thermos. Dewar later lost a lawsuit against their company over rights to the invention.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. A vacuum flask holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Heat escapes in three ways: conduction, convection and radiation. On its own it always flows from warmer to cooler.</li>
+    <li>The vacuum between the walls shuts off conduction and convection. Nearly all the air has to be removed; half isn’t enough. When air gets into the gap, the casing gets hot.</li>
+    <li>Radiation travels through a vacuum (that’s how the Sun heats us), so the walls are shiny and reflect it back.</li>
+    <li>Most heat escapes through the neck and stopper. A flask slows heat in both directions, so it keeps cold too.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Flask design, silvered walls, the neck as the main route of heat loss, liquid nitrogen (77 K, i.e. −196 °C), Dewar 1892, Thermos 1904, the lawsuit: en.wikipedia.org/wiki/Vacuum_flask</p>
+    <p>Three routes of heat loss, polished walls reflect infrared, cool casing, rinsing the flask before use: thermos.com/blogs/news/how-vacuum-insulation-works-the-science-behind-thermos%C2%AE-products</p>
+    <p>Manufacturer test (95 °C or 4 °C, room 20 °C) and the result after 6 hours for the 0.5 L JNL-506 flask: at least 68 °C, at most 10 °C: thermos.jp/product/catalogue/2024/book/pdf/14.pdf; test conditions: thermos.jp/product/catalogue/professional/book/pdf/32.pdf</p>
+    <p>Mug cooling (the temperature difference halves in about 15–20 minutes): web.mae.ufl.edu/uhk/COOLING-COFFEE.pdf</p>
+    <p>Distance a molecule travels between collisions (about 68 nm at 1013 hPa, longer at lower pressure): en.wikipedia.org/wiki/Mean_free_path</p>
+    <p>Conduction through a gas barely depends on pressure and drops only in a very thin gas: en.wikipedia.org/wiki/Thermal_conductivity_and_resistivity</p>
+    <p>Thermal radiation needs no medium: en.wikipedia.org/wiki/Thermal_radiation</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const ROOM=20;
+// ---------- temperature colors ----------
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const NEUTRAL=hex("#B7BDC5"), HOT=hex("#E07A3C"), COLD=hex("#5A8BC8");
+function tempColor(T){ const a=T>=ROOM?Math.min(1,(T-ROOM)/75):Math.min(1,(ROOM-T)/16), b=T>=ROOM?HOT:COLD;
+  return `rgb(${NEUTRAL.map((v,i)=>Math.round(v+(b[i]-v)*a)).join(",")})`; }
+const pl=s=>String(s);
+function dot(ctx,x,y,f){ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); }
+function status(ctx,s,col){ dot(ctx,20,14,col); text(ctx,s.toUpperCase(),30,14,{size:12.5,weight:700}); }
+// fala promieniowania (poziomo), zakończona grotem
+function wave(ctx,x1,y,x2,color,w=2){ const dir=Math.sign(x2-x1), L=Math.abs(x2-x1)-10; if(L<6) return;
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath();
+  for(let s=0;s<=L;s+=1){ const yy=y+Math.sin(s/14*Math.PI*2)*4.5; s?ctx.lineTo(x1+dir*s,yy):ctx.moveTo(x1,yy); } ctx.stroke(); ctx.restore();
+  arrow(ctx,x1+dir*L,y,x2,y,color,w); }
+// wznosząca się fala (konwekcja), zakończona grotem
+function rise(ctx,x,y1,y2,color,w=2){ const L=y1-y2-10; if(L<6) return;
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath();
+  for(let s=0;s<=L;s++){ const xx=x+Math.sin(s/26*Math.PI*2)*5; s?ctx.lineTo(xx,y1-s):ctx.moveTo(xx,y1); } ctx.stroke(); ctx.restore();
+  arrow(ctx,x,y1-L,x,y2,color,w); }
+
+// ---------- haczyk: kubek i termos po godzinie ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"AFTER AN HOUR",180,14,{size:12.5,weight:700,color:C.sub,align:"center"});
+  // kubek
+  const handle=new Path2D(); handle.arc(140,148,20,-Math.PI/2,Math.PI/2); handle.arc(140,148,11,Math.PI/2,-Math.PI/2,true); handle.closePath();
+  emboss(ctx,handle,C.shell,3);
+  emboss(ctx,rr(60,104,84,92,12),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(68,112,68,76,7));
+  ctx.fillStyle=tempColor(42); ctx.fill(rr(68,124,68,64,[0,0,7,7]));
+  // termos
+  emboss(ctx,rr(196,58,70,138,20),C.shell,6);
+  emboss(ctx,rr(210,42,42,22,6),C.metal,3);
+  emboss(ctx,rr(204,24,54,24,8),C.darkpart,3);
+  // kubeczek z gorącą herbatą
+  emboss(ctx,rr(276,150,44,46,8),C.shell,4);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(282,156,32,34,5)); ctx.fillStyle=tempColor(88); ctx.fill(rr(282,164,32,26,[0,0,5,5]));
+  // para
+  ctx.save(); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=2; ctx.lineCap="round";
+  for(let k=0;k<3;k++){ const x0=288+k*10; ctx.beginPath();
+    for(let s=0;s<=40;s++){ const y=144-s, x=x0+Math.sin(s/10+ph+k*1.7)*3.5; s?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  ctx.restore();
+  text(ctx,"Mug · lukewarm",100,212,{size:12.5,align:"center"});
+  text(ctx,"Flask · hot",258,212,{size:12.5,align:"center"}); }
+
+// ---------- trzy drogi: kubek ----------
+const MUG={x:120,y:112,w:104,h:132};
+function drawWays(cv,T){ const ctx=setup(cv); if(!ctx) return;
+  const a=(T-ROOM)/75, K4=t=>Math.pow(t+273.15,4), r=(K4(T)-K4(ROOM))/(K4(95)-K4(ROOM));
+  // podstawka (stół)
+  ctx.fillStyle=C.edge; ctx.fillRect(40,MUG.y+MUG.h+2,280,3);
+  const handle=new Path2D(); handle.arc(MUG.x+MUG.w,MUG.y+46,24,-Math.PI/2,Math.PI/2); handle.arc(MUG.x+MUG.w,MUG.y+46,13,Math.PI/2,-Math.PI/2,true); handle.closePath();
+  emboss(ctx,handle,C.shell,3);
+  emboss(ctx,rr(MUG.x,MUG.y,MUG.w,MUG.h,14),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(MUG.x+10,MUG.y+10,MUG.w-20,MUG.h-20,8));
+  ctx.fillStyle=tempColor(T); ctx.fill(rr(MUG.x+10,MUG.y+26,MUG.w-20,MUG.h-36,[0,0,8,8]));
+  const col=C.hot;
+  if(a>0.01){
+    // konwekcja: w górę znad herbaty
+    const L=16+44*a, w=1.2+3.3*a;
+    rise(ctx,MUG.x+36,MUG.y-6,MUG.y-6-L,col,w); rise(ctx,MUG.x+68,MUG.y-6,MUG.y-6-L*.85,col,w);
+    // przewodzenie: przez ściankę w prawo, pod uchem
+    const Lc=14+46*a; arrow(ctx,MUG.x+MUG.w-6,MUG.y+100,MUG.x+MUG.w+4+Lc,MUG.y+100,col,1.2+3.3*a); }
+  if(r>0.01){ const Lr=18+58*r, w=1.2+3.3*r;
+    wave(ctx,MUG.x-4,MUG.y+56,MUG.x-4-Lr,col,w); wave(ctx,MUG.x-4,MUG.y+96,MUG.x-4-Lr,col,w); }
+  text(ctx,"Convection",MUG.x+52,22,{align:"center"});
+  text(ctx,"Radiation",58,MUG.y+20,{align:"center"});
+  text(ctx,"Conduction",296,MUG.y+120,{align:"center"});
+  text(ctx,"Thicker arrow: faster heat loss",180,296,{size:12.5,weight:600,color:C.sub,align:"center"});
+  return a; }
+
+// ---------- przekrój ścianek (próżnia i lustro) ----------
+const W={liq0:10,iw0:50,iw1:64,ow0:296,ow1:310,top:34,bot:226};
+function wallBase(ctx,{outerWarm=false,mirror=false}={}){
+  ctx.fillStyle=tempColor(90); ctx.fill(rr(W.liq0,W.top,W.iw0-W.liq0+4,W.bot-W.top,[10,0,0,10]));
+  ctx.fillStyle=C.cavity; ctx.fillRect(W.iw1,W.top,W.ow0-W.iw1,W.bot-W.top);
+  emboss(ctx,rr(W.iw0,W.top,W.iw1-W.iw0,W.bot-W.top,3),C.metal,3);
+  emboss(ctx,rr(W.ow0,W.top,W.ow1-W.ow0,W.bot-W.top,3),outerWarm?"#E3B595":C.metal,3);
+  if(mirror){ ctx.fillStyle=C.accent; ctx.fillRect(W.iw1-1,W.top,3,W.bot-W.top); ctx.fillRect(W.ow0-2,W.top,3,W.bot-W.top); }
+  text(ctx,"Tea",30,244,{align:"center",size:12.5});
+  text(ctx,"Gap between the walls",180,244,{align:"center",size:12.5});
+  text(ctx,"Room",330,244,{align:"center",size:12.5}); }
+// cząsteczki: stałe pozycje (powtarzalne losowanie)
+const MOL=(()=>{ let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647, out=[];
+  for(let i=0;i<60;i++) out.push([W.iw1+10+rnd()*(W.ow0-W.iw1-20),W.top+8+rnd()*(W.bot-W.top-16)]); return out; })();
+const GAP=0.005; // szerokość szczeliny w modelu: 5 mm
+const pOf=s=>1013*Math.pow(10,-s/100);           // hPa
+const lambdaOf=p=>68e-9*1013/p;                   // m
+const gasOf=p=>1/(1+2*lambdaOf(p)/GAP);           // udział przewodzenia przez gaz
+function fmtP(p){ return p>=10?String(Math.round(p)):p>=1?pl(p.toFixed(1)):pl(String(+p.toPrecision(1))); }
+function fmtL(l){ return l<1e-6?Math.round(l*1e9)+" nm":l<1e-3?pl(String(+(l*1e6).toPrecision(2)))+" µm":l<1e-2?pl((l*1e3).toFixed(1))+" mm":pl((l*1e2).toFixed(1))+" cm"; }
+function drawGap(cv,p){ const ctx=setup(cv); if(!ctx) return; const g=gasOf(p);
+  status(ctx,"In the gap: "+(p>=100?"air":g>0.3?"thin air":"almost a vacuum"),p>=100?C.edge:g>0.3?C.edge:C.accent);
+  wallBase(ctx);
+  if(g>0.03){ ctx.save(); ctx.globalAlpha=.25+.75*g; for(const y of [80,130,180]) arrow(ctx,W.iw1+6,y,W.ow0-6,y,C.hot,1+4*g); ctx.restore(); }
+  const n=Math.round(MOL.length*p/1013); ctx.fillStyle=C.darkpart;
+  for(let i=0;i<n;i++){ ctx.beginPath(); ctx.arc(MOL[i][0],MOL[i][1],2.6,0,7); ctx.fill(); }
+  text(ctx,"HEAT THROUGH THE GAS IN THE GAP",20,268,{size:12.5,weight:700,color:C.sub});
+  text(ctx,Math.round(g*100)+"%",340,268,{size:12.5,weight:700,align:"right"});
+  inset(ctx,20,280,320,18,9); if(g>0.02){ ctx.fillStyle=C.hot; ctx.fill(rr(22,282,316*g,14,7)); }
+  text(ctx,"Distance between collisions: "+fmtL(lambdaOf(p)),180,316,{size:12.5,weight:600,align:"center"});
+  return g; }
+function drawMirror(cv,off){ const ctx=setup(cv); if(!ctx) return;
+  status(ctx,off?"No mirror: radiation passes through":"The mirror reflects radiation",off?C.bad:C.accent);
+  wallBase(ctx,{outerWarm:off,mirror:!off});
+  for(const y of [80,150]){
+    if(off){ wave(ctx,W.iw1+4,y,348,C.hot,3); }
+    else { wave(ctx,W.iw1+6,y,W.ow0-6,C.hot,2); ctx.save(); ctx.globalAlpha=.55; wave(ctx,W.ow0-8,y+30,W.iw1+8,C.hot,2); ctx.restore(); } }
+  text(ctx,"HEAT THROUGH RADIATION",20,268,{size:12.5,weight:700,color:C.sub});
+  text(ctx,off?"A LOT":"LITTLE",340,268,{size:12.5,weight:700,align:"right",color:off?C.bad:C.ink});
+  inset(ctx,20,280,320,18,9); ctx.fillStyle=C.hot; ctx.fill(rr(22,282,off?316:34,14,7)); }
+
+// ---------- przekrój całego termosu ----------
+function drawNeck(cv){ const ctx=setup(cv); if(!ctx) return;
+  const cx=160;
+  emboss(ctx,rr(cx-64,100,128,250,28),C.shell,6);                 // ścianka zewnętrzna
+  ctx.fillStyle="#EEF0F3"; ctx.fill(rr(cx-56,108,112,234,22));      // próżnia
+  ctx.fillStyle=C.metal; ctx.fill(rr(cx-46,118,92,214,16));         // ścianka wewnętrzna
+  ctx.fillStyle=C.accent; ctx.lineWidth=2.5; ctx.strokeStyle=C.accent;
+  ctx.stroke(rr(cx-46,118,92,214,16)); ctx.stroke(rr(cx-56,108,112,234,22)); // lśniące powierzchnie od strony szczeliny
+  ctx.fillStyle=tempColor(88); ctx.fill(rr(cx-38,132,76,192,10));    // napój
+  emboss(ctx,rr(cx-46,72,92,52,6),C.shell,3);                        // szyjka: ścianki złączone
+  ctx.fillStyle=C.cavity; ctx.fillRect(cx-32,96,64,36);              // powietrze nad napojem
+  emboss(ctx,rr(cx-38,50,76,52,8),C.darkpart,3);                     // korek
+  // ciepło uciekające szyjką i korkiem
+  arrow(ctx,cx,46,cx,14,C.hot,3); arrow(ctx,cx+48,98,cx+86,88,C.hot,3); arrow(ctx,cx-48,98,cx-86,88,C.hot,3);
+  callout(ctx,"Stopper",290,40,cx+36,62);
+  callout(ctx,"Neck",42,130,cx-44,112);
+  callout(ctx,"Vacuum",300,170,cx+51,190);
+  callout(ctx,"Shiny walls",290,250,cx+46,262);
+  callout(ctx,"Drink",42,250,cx-30,262); }
+
+// ---------- stygnięcie w czasie ----------
+const KMUG=0.045, KTH=Math.log(75/48)/360, KTHC=Math.log(16/10)/360; // na minutę
+function temps(t,cold){ return cold?{mug:ROOM-16*Math.exp(-KMUG*t),th:ROOM-16*Math.exp(-KTHC*t)}:{mug:ROOM+75*Math.exp(-KMUG*t),th:ROOM+75*Math.exp(-KTH*t)}; }
+const P={x0:52,x1:340,y0:24,y1:220};
+const px=t=>P.x0+(P.x1-P.x0)*t/360, py=T=>P.y1-(P.y1-P.y0)*T/100;
+function drawTime(cv,t,cold){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,P.x0-8,P.y0-12,P.x1-P.x0+16,P.y1-P.y0+24,12);
+  ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1;
+  for(let T=0;T<=100;T+=20){ ctx.beginPath(); ctx.moveTo(P.x0,py(T)); ctx.lineTo(P.x1,py(T)); ctx.stroke(); text(ctx,T+"°",P.x0-14,py(T),{size:12,color:C.sub,align:"right"}); }
+  for(let h=0;h<=6;h++) text(ctx,h+" h",px(h*60),P.y1+24,{size:12,color:C.sub,align:"center"});
+  ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle=C.sub; ctx.beginPath(); ctx.moveTo(P.x0,py(ROOM)); ctx.lineTo(P.x1,py(ROOM)); ctx.stroke(); ctx.restore();
+  text(ctx,"room",P.x1-4,py(ROOM)-10,{size:12,color:C.sub,align:"right"});
+  const series=[["mug",C.darkpart],["th",C.accent]];
+  for(const [k,col] of series){ for(const [a,b,al,w] of [[0,360,.25,2],[0,t,1,3]]){ if(b<=a) continue;
+    ctx.save(); ctx.globalAlpha=al; ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.beginPath();
+    for(let s=a;s<=b;s+=2){ const x=px(s), y=py(temps(s,cold)[k]); s==a?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); ctx.restore(); } }
+  ctx.save(); ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(px(t),P.y0-4); ctx.lineTo(px(t),P.y1+4); ctx.stroke(); ctx.restore();
+  const v=temps(t,cold);
+  for(const [k,col] of series){ ctx.beginPath(); ctx.arc(px(t),py(v[k]),5,0,7); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1.5; ctx.stroke(); }
+  // legenda z odczytem
+  const leg=(x,col,s)=>{ ctx.fillStyle=col; ctx.fill(rr(x,268,18,6,3)); text(ctx,s,x+26,271,{size:13,weight:700}); };
+  leg(36,C.accent,`Flask: ${Math.round(v.th)} °C`); leg(200,C.darkpart,`Mug: ${Math.round(v.mug)} °C`);
+  return v; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let waysZone=-1; const slWays=document.getElementById("sl-ways");
+function updWays(){ const T=+slWays.value; document.getElementById("ro-ways").textContent=`Tea: ${T} °C`;
+  drawWays(document.getElementById("cv-ways"),T);
+  const z=T<=ROOM?0:T<50?1:2; if(waysZone>=0&&z!=waysZone) haptic("selection"); waysZone=z;
+  document.getElementById("tx-ways").textContent = z==0
+    ? "The tea is at room temperature. There is no temperature difference, so heat escapes nowhere and the arrows disappear."
+    : z==1 ? "The temperature difference is small, so heat escapes slowly. The arrows are thin."
+    : "The bigger the temperature difference, the faster heat escapes. All three arrows grow. A flask has to block all three routes."; }
+K.hot("cv-ways",[{x:110,y:100,w:150,h:150,drag:{slider:"sl-ways",axis:"y",invert:true},hides:["sl-ways"],hint:"Slide your finger along the mug"}]);
+K.bind("sl-ways",updWays); K.onShow["s-ways"]=updWays;
+
+let gapZone=-1; const slGap=document.getElementById("sl-gap");
+function updGap(){ const p=pOf(+slGap.value); document.getElementById("ro-gap").textContent=`Pressure: ${fmtP(p)} hPa`;
+  const g=drawGap(document.getElementById("cv-gap"),p); if(g===undefined) return;
+  const z=p>=100?0:g>0.9?1:g>0.3?2:3; if(gapZone>=0&&z!=gapZone) haptic(z==3?"success":"selection"); gapZone=z;
+  document.getElementById("tx-gap").textContent = [
+    "The dots are air molecules. As they thin out, heat through the gas flows almost the same: there are fewer molecules, but each one travels farther between collisions.",
+    "You can barely see any dots, but the gap still holds an enormous number of molecules. Heat through the gas flows almost the same as at the start.",
+    "Now a molecule flies without a collision a distance similar to the width of the gap. Only here does heat through the gas clearly drop.",
+    "Almost a vacuum. There are so few molecules that conduction and convection in the gap almost vanish. This is how it is in a flask."][z]; }
+K.hot("cv-gap",[{x:0,y:0,w:360,h:324,drag:{slider:"sl-gap",axis:"x"},hides:["sl-gap"],hint:"Slide your finger to the right"}]);
+K.bind("sl-gap",updGap); K.onShow["s-vacuum"]=updGap;
+
+const mirrorOff=K.toggle("tg-mirror",["Remove the mirror","Put the mirror back"],()=>updMirror());
+function updMirror(){ const off=mirrorOff(); drawMirror(document.getElementById("cv-mirror"),off);
+  document.getElementById("tx-mirror").textContent = off
+    ? "Without the mirror, radiation passes through the vacuum and heats the outer wall. From there the heat escapes into the room."
+    : "The shiny surfaces reflect radiation back toward the drink. Little of it gets across the gap."; }
+K.hot("cv-mirror",[{x:50,y:34,w:262,h:192,tap:()=>document.getElementById("tg-mirror").click(),hides:["tg-mirror"],hint:"Tap the mirror"}]);
+K.onShow["s-mirror"]=updMirror;
+
+K.onShow["s-neck"]=()=>drawNeck(document.getElementById("cv-neck"));
+
+let timeZone=-1; const slTime=document.getElementById("sl-time");
+const isCold=K.toggle("tg-cold",["Pour a cold drink (4 °C)","Pour a hot drink (95 °C)"],()=>{ timeZone=-1; updTime(); });
+function updTime(){ const t=+slTime.value, cold=isCold(); document.getElementById("ro-time").textContent=`Time: ${Math.floor(t/60)} h ${t%60} min`;
+  drawTime(document.getElementById("cv-time"),t,cold);
+  const z=t==0?0:t<=45?1:t<360?2:3; if(timeZone>=0&&z!=timeZone) haptic(z==3?"success":"selection"); timeZone=z;
+  document.getElementById("tx-time").textContent = (cold?[
+    "At the start both drinks are at 4 °C. Now heat flows from the room into the drink.",
+    "Heat from the room enters the mug quickly, so the drink warms up fast.",
+    "The mug is already almost at room temperature. Heat enters the flask slowly, mainly through the neck and stopper.",
+    "After 6 hours the drink in a 0.5 L flask is, according to the manufacturer, at most 10 °C."]:[
+    "At the start both drinks are at 95 °C.",
+    "The mug loses heat quickly: after about 15–20 minutes the difference between the drink and the room drops by roughly half.",
+    "The mug is already almost at room temperature. The flask loses heat slowly, mainly through the neck and stopper.",
+    "After 6 hours the water in a 0.5 L flask is, according to the manufacturer, at least 68 °C. The mug went cold long ago."])[z]; }
+K.hot("cv-time",[{x:40,y:14,w:310,h:216,drag:{slider:"sl-time",axis:"x"},hides:["sl-time"],hint:"Slide your finger along the graph"}]);
+K.bind("sl-time",updTime); K.onShow["s-time"]=updTime;
+
+K.start();
+</script>
+</body></html>

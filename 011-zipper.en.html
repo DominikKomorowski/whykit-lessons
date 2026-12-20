@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Zipper</title>
+<script type="application/json" id="meta">{"number":11,"slug":"zipper","title":{"pl":"Zamek błyskawiczny","en":"Zipper"},"release_date":"2026-12-11","icon":"jacket.fill","category":"Clothes"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #011 · Clothes</p>
+  <h1>Why can’t you open a zipper by pulling on the edges?</h1>
+  <p>A zipped jacket can take a hard yank on both sides. Yet one light tug on the small slider and the teeth come apart, one after another.</p>
+  <p>The slider has no spring and no motor. It’s a piece of metal with a channel inside.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="A slider moves along a zipper and closes it"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Yanking the edges doesn’t open the zipper, but a light move of the slider does. What does the slider do?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Squeezes the teeth until they briefly get narrower</button>
+    <button class="opt">Bends the rows at an angle so the teeth unhook</button>
+    <button class="opt">Heats the teeth by friction so they soften and let go</button>
+  </div>
+  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it when the teeth unhook.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-teeth" hidden>
+  <h2>Two rows of teeth</h2>
+  <p>A zipper is two strips of fabric. A row of teeth is attached to the edge of each.</p>
+  <p>Each tooth has a wider head at the tip and a narrower neck closer to the tape. So between the necks of two neighboring teeth there is a dip. The head of a tooth from the other side fits into it.</p>
+  <p>For this to work, the rows are offset by half a tooth. A tooth from the left lands exactly in a gap on the right, and the other way around.</p>
+  <p class="sub">In the drawings we look at the zipper from above, in a simplified way.</p>
+  <div class="card"><canvas id="cv-teeth" data-h="0.95" aria-label="Interlocked teeth from two tapes, top view"></canvas></div>
+  <button class="chip" id="tg-pull" aria-pressed="false"></button>
+  <p class="sub" id="tx-teeth" style="margin-top:12px;min-height:5em">Drag a tape sideways with your finger, like yanking the sides of a jacket.</p>
+  <details><summary>Deeper: a real metal tooth</summary><div>
+    <p>In a metal zipper, the head is a bump on the top face of the tooth, and the dip is underneath. Teeth from the two tapes alternate, one next to another, and each bump fits into the dip of its neighbor.</p>
+    <p>This is how Gideon Sundbäck described it in his 1917 patent: each tooth has a rounded dip on one side and a matching bump on the other. The principle is the same as in the drawing: hooked teeth hold each other.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-angle" hidden>
+  <h2>They only unhook at an angle</h2>
+  <p>The head is wider than the gap between two heads on the other side. That’s why pulling straight sideways does nothing.</p>
+  <p>It’s different when the row bends. The teeth then fan out, and the gap between their heads grows.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Use your finger on the drawing to see at what bend the head comes out." data-no="Your guess: “{typ}”. The teeth don’t change shape and don’t soften. Only their arrangement changes: the row bends at an angle. Try it with your finger on the drawing."></div>
+  <div class="card"><canvas id="cv-angle" data-h="0.83" aria-label="Two teeth from a bent row and a head from the other side, close-up"></canvas></div>
+  <div class="center"><span class="readout" id="ro-angle">Row bend: 0°</span></div>
+  <input type="range" id="sl-angle" min="0" max="20" step="0.5" value="0" aria-label="Bend of the tooth row">
+  <div class="scale"><span>0°</span><span>10°</span><span>20°</span></div>
+  <p class="sub" id="tx-angle" style="margin-top:12px;min-height:6em">The row is straight. You’re pulling the blue tooth to the right, but its head doesn’t fit through the gap. Drag the left tape to the left to bend the row.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-slider" hidden>
+  <h2>The slider: a Y-shaped channel</h2>
+  <p>Inside the slider there’s a Y-shaped channel. The two rows enter it separately at the top and leave as one at the bottom.</p>
+  <p>The channel walls are curved, so inside the slider both rows bend too. Only there do the teeth sit at an angle and can hook or unhook.</p>
+  <p>In the upper part of the channel, between the rows, a wedge sticks out: a triangular ridge.</p>
+  <div class="card"><canvas id="cv-slider" data-h="1" aria-label="Zipper from above, slider with the channel and wedge visible"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slider">Zipped: 0%</span></div>
+  <input type="range" id="sl-slider" min="0" max="100" value="0" aria-label="Slider position">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-slider" style="margin-top:12px;min-height:6em">The slider is at the bottom. Both rows are open. Drag the zipper slider up with your finger.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-wear" hidden>
+  <h2>When the zipper opens behind the slider</h2>
+  <p>The slider has to press the rows together all the way. Only then do the heads sit in the dips.</p>
+  <p>A worn or spread slider has an exit that’s too wide. It slides over the teeth but doesn’t join them, and the zipper opens right behind it.</p>
+  <div class="card"><canvas id="cv-wear" data-h="1" aria-label="Zipper with a worn slider, teeth coming apart behind it"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wear">Slider wear: 0%</span></div>
+  <input type="range" id="sl-wear" min="0" max="100" value="0" aria-label="Slider wear">
+  <div class="scale"><span>new</span><span>spread open</span></div>
+  <p class="sub" id="tx-wear" style="margin-top:12px;min-height:6em">A new slider presses the rows together all the way. The heads snap into the dips, and below the slider the zipper is closed. Drag the slider to the right to spread it open.</p>
+  <details><summary>Deeper: fixing it with pliers</summary><div>
+    <p>A slider has two plates: top and bottom. The channel is between them. When the plates spread apart, the slider stops pressing the teeth together.</p>
+    <p>Repair guides suggest gently squeezing the plates with pliers, a little at a time and from both sides. Squeezing too hard makes the slider stiff. If the metal is badly worn, it’s better to replace the slider.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Check yourself</h2>
+  <p>5 short questions about how a zipper works. It takes about 2 minutes.</p>
+  <p class="sub">It’s optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Yanking the sides</h2>
+  <p>The jacket is zipped. Someone pulls both sides hard, outward. What happens to the teeth?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">They come apart from the bottom, like with the slider</button>
+    <button class="opt">The heads press against neighboring teeth and hold</button>
+    <button class="opt">They bend until the whole zipper bursts at once</button>
+  </div>
+  <div class="fb" hidden data-ok="The row stays straight, and the gap between the heads is narrower than a head. Pulling sideways only presses the heads harder against their neighbors." data-no="Pulling sideways doesn’t bend the row. The gap between the heads stays narrower than a head, so the heads press against their neighbors and the zipper holds."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Teeth face to face</h2>
+  <p>At the factory the tapes were sewn so that the teeth on both sides sit exactly opposite each other. What happens when you zip it?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The heads collide head-on and the zipper won’t close</button>
+    <button class="opt">The zipper will close, just a bit stiffer</button>
+    <button class="opt">The zipper will close, but the slider will move harder</button>
+  </div>
+  <div class="fb" hidden data-ok="A head has to land in the gap between two teeth on the other side. That’s why the rows are offset by half a tooth." data-no="Without the half-tooth offset a head has no gap to enter. It hits another head head-on and the zipper won’t close."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>The zipper keeps opening</h2>
+  <p>You pull the slider up, but right behind it the teeth come apart again. What’s the most likely cause?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The tapes are sewn too tightly to the jacket</button>
+    <button class="opt">The teeth are pressed together too hard</button>
+    <button class="opt">The slider has spread open and doesn’t press the rows together</button>
+  </div>
+  <div class="fb" hidden data-ok="A spread or worn slider has an exit that’s too wide. The rows don’t come together, so the heads don’t enter the dips." data-no="This is a typical slider fault. When its channel is too wide, the rows don’t come together and the heads don’t enter the dips."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Slider on one row</h2>
+  <p>The slider came off the right row and rides only on the left one. You pull it up. What happens to the zipper?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will close, just slower than usual</button>
+    <button class="opt">Nothing will close, because the other row is missing</button>
+    <button class="opt">It will close, because the left row pulls in the right one</button>
+  </div>
+  <div class="fb" hidden data-ok="Only the channel closes it, guiding both rows at once and bringing them together at an angle. The right row is outside the slider, so nothing presses it in." data-no="The rows don’t attract each other. It’s the slider’s channel that closes the zipper, guiding both rows at once. The right row is outside it, so nothing closes."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A zipper without a slider</h2>
+  <p>You have a piece of closed zipper, but with no slider. What’s the easiest way to open it by hand?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Yank both edges hard sideways</button>
+    <button class="opt">Squeeze the teeth so the heads shrink</button>
+    <button class="opt">Peel the rows apart from the end, tooth by tooth</button>
+  </div>
+  <div class="fb" hidden data-ok="Peeling the rows apart at the end does the same thing as the slider’s wedge: the teeth tilt to an angle and the heads leave the dips one by one." data-no="Yanking sideways only presses the heads in, and squeezing doesn’t change their shape. You have to do what the wedge does: bend the rows apart at an angle, tooth by tooth."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The name “zipper” didn’t come from the inventor. In 1923 the B. F. Goodrich company coined it after sewing such a fastener into its new rubber boots. The name stuck.</p>
+  <p>The fastener itself had already been on sale for 10 years. Gideon Sundbäck raised the number of teeth from 4 to 10 or 11 per inch, which is 2.54 cm.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The zipper holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A zipper is two rows of teeth offset by half a tooth. The head of each tooth fits into the dip between two teeth on the other side.</li>
+    <li>Hooked heads hold when you pull sideways. They only unhook when the row bends at an angle.</li>
+    <li>The slider has a Y-shaped channel. Its walls bring the rows together at an angle when zipping, and the wedge in the middle spreads them when unzipping.</li>
+    <li>A worn or spread slider doesn’t press the rows together, and the zipper opens right behind it.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Two rows of alternating teeth, slider with a Y-shaped channel, worn slider doesn’t join the teeth, on sale since 1913, from 4 to 10–11 teeth per inch, the name “zipper” (B. F. Goodrich, 1923): https://en.wikipedia.org/wiki/Zipper</p>
+    <p>Tooth with a dip on one side and a bump on the other, teeth of both tapes alternating, slider with Y channels and a blade between them (G. Sundbäck’s patent, 1917): https://patents.google.com/patent/US1219881A/en</p>
+    <p>The slider’s wedge turns the teeth and separates them; closed teeth are very hard to separate by pulling the tapes: https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm</p>
+    <p>The slider bends the zipper slightly so the teeth go into place: https://blog.ubiquity.acm.org/zipper-extraordinary-ordinary-things/</p>
+    <p>Zipper opening behind the slider, squeezing the slider plates with pliers a little at a time: https://www.ifixit.com/Guide/Repairing+Zipper+Slider/35496</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,text,arrow,callout,setup,haptic}=K;
+// ---------- geometria ząbka (jednostki rysunku przy skali 1) ----------
+const P=16, E=22, L=27, R=4.6, NW=2.6;   // skok ząbków, brzeg taśmy od osi, ząbek do środka główki, promień główki, pół szyjki
+const TW=34, SH=32, S0=18, SMAX=48, KUP=0.55; // taśma, pół wysokości suwaka, rozchył na wejściu suwaka, maks. rozchył, nachylenie V
+const LOCK=2.7;                            // rozsunięcie, przy którym główki już nie siedzą we wgłębieniach
+const TILT=0.5; // ząbki w zakręcie pochylone łagodniej, żeby się nie nakładały na rysunku
+const ROW=["#B7BDC5","#9AA3AE"];
+const TOOTH=(()=>{ const k=Math.sqrt(R*R-NW*NW), al=Math.asin(NW/R), p=new Path2D(); // ząbek wzdłuż osi x, główka w (L,0)
+  p.moveTo(-4,NW); p.lineTo(L-k,NW); p.arc(L,0,R,Math.PI-al,-Math.PI+al,true); p.lineTo(-4,-NW); p.closePath(); return p; })();
+function tooth(ctx,bx,by,a,s,col){ const q=new Path2D(); q.addPath(TOOTH,new DOMMatrix().translate(bx,by).rotate(a*180/Math.PI).scale(s));
+  emboss(ctx,q,col,Math.min(3,1.4*s)); return {hx:bx+Math.cos(a)*L*s, hy:by+Math.sin(a)*L*s}; }
+function status(ctx,s,col,y=12){ ctx.beginPath(); ctx.arc(20,y,4.5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s.toUpperCase(),30,y,{size:12.5,weight:700}); }
+
+// ---------- zamek z góry: taśmy, ząbki, suwak z kanałem Y i klinem ----------
+function exitGap(w){ return w<0.3? w*9 : 7.6+(w-0.3)*9; } // rozchył rzędów na wyjściu suwaka
+function makeSp(ys,yB,wear){ const g0=exitGap(wear), seated=g0<LOCK, yJr=ys+SH+40+Math.max(0,wear-0.3)/0.7*140, yJ=yB-10-Math.ceil((yB-10-yJr)/(P/2))*(P/2)+2;
+  return y=>{ y=Math.min(y,yB);
+    if(y>ys+SH) return seated?0: y<yJ? g0 : Math.max(0,g0*(1-(y-yJ)/4));
+    if(y>=ys-SH){ const u=(ys+SH-y)/(2*SH); return g0+(S0-g0)*u*u; }
+    return Math.min(SMAX,S0+KUP*(ys-SH-y)); }; }
+function drawZip(ctx,{yT,yB,ys,wear=0,cx=180}){
+  const sp=makeSp(ys,yB,wear), sp0=makeSp(ys,yB,0), xl=y=>cx-E-sp(y), xr=y=>cx+E+sp(y);
+  // taśmy
+  for(const [xe,sg] of [[xl,-1],[xr,1]]){ const p=new Path2D(); p.moveTo(xe(yT),yT);
+    for(let y=yT;y<=yB+8;y+=3) p.lineTo(xe(y),y); for(let y=yB+8;y>=yT;y-=3) p.lineTo(xe(y)+sg*TW,y); p.closePath(); emboss(ctx,p,C.warm,3);
+    ctx.beginPath(); for(let y=yT;y<=yB+8;y+=3){ const x=xe(y)+sg*9; y==yT?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(); ctx.setLineDash([]); }
+  // korpus suwaka i kanał
+  emboss(ctx,rr(cx-48,ys-SH,96,2*SH,10),C.shell,5);
+  const ch=new Path2D(); ch.moveTo(xl(ys-SH)-3,ys-SH); for(let y=ys-SH;y<=ys+SH;y+=2) ch.lineTo(xl(y)-3,y);
+  for(let y=ys+SH;y>=ys-SH;y-=2) ch.lineTo(xr(y)+3,y); ch.closePath(); ctx.fillStyle=C.cavity; ctx.fill(ch);
+  // ząbki: lewy rząd i prawy przesunięty o pół ząbka
+  let loose=0;
+  for(let y0=yB-10;y0>yT+2;y0-=P) for(const [y,side] of [[y0,0],[y0-P/2,1]]){ if(y<yT+2) continue;
+    const inS=Math.abs(y-ys)<SH, bad=y>ys+SH&&sp(y)>LOCK; if(bad) loose++;
+    const col=bad?C.bad:inS?C.accent:ROW[side];
+    if(side==0){ const sl=(xl(y+1)-xl(y-1))/2; tooth(ctx,xl(y),y,Math.atan(-sl*TILT),1,col); }
+    else { const sr=(xr(y+1)-xr(y-1))/2; tooth(ctx,xr(y),y,Math.PI-Math.atan(sr*TILT),1,col); } }
+  // klin: tam, gdzie między główkami jest miejsce
+  const wl=[]; for(let y=ys-SH;y<=ys+SH;y+=1){ const hw=Math.min(sp(y),sp0(y))-5-R-1.5; if(hw<=0.3) break; wl.push([y,hw]); }
+  if(wl.length>1){ const w=new Path2D(); wl.forEach(([y,h],i)=>i?w.lineTo(cx-h,y):w.moveTo(cx-h,y)); for(let i=wl.length-1;i>=0;i--) w.lineTo(cx+wl[i][1],wl[i][0]); w.closePath(); emboss(ctx,w,C.darkpart,2); }
+  // stoper na dole
+  emboss(ctx,rr(cx-16,yB-3,32,9,3),C.metal,2);
+  return {loose, wedgeY: wl.length?wl[0][0]+4:ys-SH+4};
+}
+
+// ---------- haczyk ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const yT=8, yB=200, a=yT+SH+18, b=yB-SH-6;
+  drawZip(ctx,{yT,yB,ys:a+(b-a)*(Math.cos(ph)*.5+.5)}); }
+
+// ---------- ząbki z bliska + ciągnięcie taśm ----------
+function drawTeeth(cv,pull){ const ctx=setup(cv); if(!ctx) return; const s=2.2, cx=180, d=pull?2.7*s:0, tw=36, y0=34, yEnd=312;
+  const xl=cx-E*s-d, xr=cx+E*s+d;
+  emboss(ctx,rr(xl-tw,22,tw,yEnd-22,6),C.warm,3); emboss(ctx,rr(xr,22,tw,yEnd-22,6),C.warm,3);
+  const lefts=[], rights=[];
+  for(let i=0;i<7;i++) lefts.push(y0+i*P*s); for(let i=0;i<8;i++) rights.push(y0+P*s/2+i*P*s);
+  lefts.forEach(y=>tooth(ctx,xl,y,0,s,ROW[0])); rights.forEach(y=>tooth(ctx,xr,y,Math.PI,s,ROW[1]));
+  if(pull){ lefts.forEach(y=>{ for(const dy of [-P*s/2,P*s/2]){ if(!rights.some(r=>Math.abs(r-(y+dy))<1)) continue; const hx1=xl+L*s, hx2=xr-L*s; const mx=(hx1+hx2)/2, my=y+dy/2;
+      ctx.beginPath(); ctx.arc(mx,my,3.2,0,7); ctx.fillStyle=C.bad; ctx.fill(); } });
+    arrow(ctx,xl-tw/2,170,xl-tw/2-30,170,C.bad,2.5); arrow(ctx,xr+tw/2,170,xr+tw/2+30,170,C.bad,2.5); }
+  // pół ząbka
+  const yA=lefts[1], yB=rights[1], bx=58;
+  ctx.setLineDash([2,3]); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1; ctx.beginPath();
+  ctx.moveTo(bx,yA); ctx.lineTo(xl-tw-2,yA); ctx.moveTo(bx,yB); ctx.lineTo(xl-tw-2,yB); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(bx,yA); ctx.lineTo(bx,yB); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"half a",28,yA+4,{size:12.5,align:"center",color:C.accent}); text(ctx,"tooth",28,yB+2,{size:12.5,align:"center",color:C.accent});
+  callout(ctx,"Tape",40,150,xl-tw/2,190);
+  callout(ctx,"Head",252,12,xl+L*s+4,y0-R*s+2);
+  const py=rights[6]+P*s/2; callout(ctx,"Dip",300,330,cx+5*s+4,py+R*s-2);
+  ctx.beginPath(); ctx.arc(cx+5*s,py,R*s,0,7); ctx.setLineDash([3,3]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); ctx.setLineDash([]); }
+
+// ---------- kąt: dwa ząbki zgiętego rzędu i główka z drugiej strony ----------
+const S4=4;
+function gapAt(deg){ const h=deg*Math.PI/360; return 2*(L*Math.sin(h)+P/2*Math.cos(h))-2*R; } // szczelina między główkami (skala 1)
+let THR=0; while(gapAt(THR)<2*R+0.5) THR+=0.1;
+function drawAngle(cv,deg){ const ctx=setup(cv); if(!ctx) return; const s=S4, h=deg*Math.PI/360, M={x:46,y:162}, free=deg>=THR;
+  status(ctx,free?"Head comes out":"Head hooked",free?C.ok:C.bad);
+  for(const sg of [-1,1]){ ctx.save(); ctx.translate(M.x,M.y); ctx.rotate(sg*h);
+    emboss(ctx,rr(-30,sg<0?-104:0,30,104,sg<0?[6,0,0,6]:[0,6,6,0]),C.warm,3);
+    tooth(ctx,0,sg*P/2*s,0,s,ROW[0]); ctx.restore(); }
+  const po=Math.max(0,Math.min(1,(deg-THR)/4))*50, rhx=M.x+L*s-10*s+po, rbx=rhx+L*s;
+  emboss(ctx,rr(rbx,M.y-44,30,88,6),C.warm,3); tooth(ctx,rbx,M.y,Math.PI,s,C.accent);
+  arrow(ctx,rbx+38,M.y,rbx+62,M.y,C.accent,2.5);
+  // szczelina między główkami
+  const hx=M.x+L*s*Math.cos(h)-P/2*s*Math.sin(h), hy=L*s*Math.sin(h)+P/2*s*Math.cos(h), gx=hx+R*s+10, gy1=M.y-hy+R*s, gy2=M.y+hy-R*s;
+  const gc=free?C.ok:C.bad; ctx.strokeStyle=gc; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(gx,gy1); ctx.lineTo(gx,gy2); ctx.moveTo(gx-5,gy1); ctx.lineTo(gx+5,gy1); ctx.moveTo(gx-5,gy2); ctx.lineTo(gx+5,gy2); ctx.stroke();
+  text(ctx,"gap",gx+10,M.y-hy-R*s-8,{size:12.5,color:gc});
+  return free; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1100); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,1.2); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+const pulled=K.toggle("tg-pull",["Pull the tapes sideways","Release the tapes"],()=>updTeeth());
+function updTeeth(){ drawTeeth(document.getElementById("cv-teeth"),pulled());
+  document.getElementById("tx-teeth").textContent=pulled()
+    ? "The tapes moved apart only a tiny bit. Each head is pressed against two heads on the other side (red dots) and can’t go any further."
+    : "Drag a tape sideways with your finger, like yanking the sides of a jacket."; }
+K.onShow["s-teeth"]=updTeeth;
+const pullTg=()=>{ if(!pulled()) document.getElementById("tg-pull").click(); }, tapTg=()=>document.getElementById("tg-pull").click();
+K.hot("cv-teeth",[{x:78,y:20,w:60,h:296,hides:["tg-pull"],hint:"Drag the tape sideways",tap:tapTg,pull:{axis:"x",dist:-20,fn:pullTg}},{x:222,y:20,w:60,h:296,tap:tapTg,pull:{axis:"x",dist:20,fn:pullTg}}]);
+
+let wasFree=false; const slAngle=document.getElementById("sl-angle");
+function updAngle(){ const deg=+slAngle.value; document.getElementById("ro-angle").textContent=`Row bend: ${deg}°`;
+  const free=drawAngle(document.getElementById("cv-angle"),deg); if(free===undefined) return;
+  if(free!==wasFree) haptic("selection"); wasFree=free;
+  document.getElementById("tx-angle").textContent = deg==0
+    ? "The row is straight. You’re pulling the blue tooth to the right, but its head doesn’t fit through the gap. Drag the left tape to the left to bend the row."
+    : !free ? "The row bends a little and the gap grows, but it’s still narrower than the head. The tooth still holds."
+    : "The bent row fans the teeth out. The gap is now wider than the head and the tooth slides out with no effort."; }
+K.hot("cv-angle",[{x:0,y:40,w:72,h:252,hides:["sl-angle"],hint:"Drag the tape sideways",drag:{slider:"sl-angle",axis:"x",invert:true}}]);
+K.bind("sl-angle",updAngle); K.onShow["s-angle"]=updAngle;
+
+let lastP=0; const slSlider=document.getElementById("sl-slider");
+function updSlider(){ const p=+slSlider.value, cv=document.getElementById("cv-slider"); document.getElementById("ro-slider").textContent=`Zipped: ${p}%`;
+  const ctx=setup(cv); if(!ctx) return; const yT=14, yB=344, ys=yB-10-SH-p/100*(yB-yT-10-2*SH);
+  const r=drawZip(ctx,{yT,yB,ys});
+  callout(ctx,"Wedge",322,ys-16,181,r.wedgeY); callout(ctx,"Y channel",322,ys+18,180+E+4,ys+SH-8);
+  if((p==100||p==0)&&p!=lastP) haptic("success");
+  document.getElementById("tx-slider").textContent = p>=100 ? "The zipper is fully closed. Below the slider all the teeth sit in a straight line, so they hold."
+    : p<=0 ? "The slider is at the bottom. Both rows are open. Drag the zipper slider up with your finger."
+    : p>lastP ? "The slider moves up. The channel walls guide both rows at an angle and bring them together. The heads snap into the dips, and below the slider the row straightens."
+    : p<lastP ? "The slider moves down. The wedge goes between the rows and spreads them at an angle. The heads slide out of the dips, tooth by tooth."
+    : document.getElementById("tx-slider").textContent;
+  lastP=p; }
+K.hot("cv-slider",[{x:126,y:0,w:108,h:360,hides:["sl-slider"],hint:"Drag the zipper slider",drag:{slider:"sl-slider",axis:"y",invert:true}}]);
+K.bind("sl-slider",updSlider); K.onShow["s-slider"]=updSlider;
+
+let wasLoose=false; const slWear=document.getElementById("sl-wear");
+function updWear(){ const w=+slWear.value/100; document.getElementById("ro-wear").textContent=`Slider wear: ${Math.round(w*100)}%`;
+  const ctx=setup(document.getElementById("cv-wear")); if(!ctx) return; const yT=34, yB=344, ys=yT+SH+4;
+  const r=drawZip(ctx,{yT,yB,ys,wear:w}), loose=r.loose>0;
+  status(ctx,loose?"Teeth coming apart":"Teeth hooked",loose?C.bad:C.ok);
+  callout(ctx,"Channel exit",300,ys+SH+40,180+E+exitGap(w)+4,ys+SH-3);
+  if(loose!==wasLoose) haptic("selection"); wasLoose=loose;
+  document.getElementById("tx-wear").textContent = w==0 ? "A new slider presses the rows together all the way. The heads snap into the dips, and below the slider the zipper is closed. Drag the slider to the right to spread it open."
+    : !loose ? "The channel is a little wider, but the rows still come together enough for the heads to snap into the dips. The zipper still closes."
+    : "The channel exit is too wide. The rows don’t come together, the heads don’t enter the dips, and the zipper opens right behind the slider."; }
+K.hot("cv-wear",[{x:126,y:34,w:108,h:72,hides:["sl-wear"],hint:"Spread the slider sideways",drag:{slider:"sl-wear",axis:"x"}}]);
+K.bind("sl-wear",updWear); K.onShow["s-wear"]=updWear;
+
+K.start();
+</script>
+</body></html>

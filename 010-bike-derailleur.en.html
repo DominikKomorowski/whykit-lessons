@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bike derailleur</title>
+<script type="application/json" id="meta">{"number":10,"slug":"bike-derailleur","title":{"pl":"Przerzutka rowerowa","en":"Bike derailleur"},"release_date":"2026-12-10","icon":"bicycle","category":"Transport"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #010 · Transport</p>
+  <h1>Why does a bike need gears?</h1>
+  <p>Your legs prefer to turn the pedals at a similar pace. But a bike sometimes climbs a hill and sometimes speeds along the flat. How do you reconcile the two?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Bike drivetrain from the side: chainring by the pedals, chain, rear sprockets and derailleur"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>You click the shifter (the lever by the handlebars) and the chain moves to a different sprocket at the back. What moves it there?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">The sprockets slide sideways under the chain</button>
+    <button class="opt" data-i="1">The derailleur (the part under the sprockets) pushes the chain sideways, and the teeth catch it</button>
+    <button class="opt" data-i="2">The chain unclips and clips onto another sprocket</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we look at the derailleur itself.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-ratio" hidden>
+  <h2>Gear ratio: front teeth divided by rear teeth</h2>
+  <p>A chain connects the chainring by the pedals to the sprocket on the rear wheel. One turn of the crank moves the chain by as many links as the chainring has teeth.</p>
+  <p>With 40 teeth at the front and 20 at the back, the rear sprocket, and the wheel with it, turns 2 times. That number is the gear ratio: 40 : 20 = 2.</p>
+  <p class="sub">Our bike has 9 sprockets at the back, from 11 to 34 teeth. A wheel with a 700×28C tire has a circumference of about 2.14 m.</p>
+  <div class="card"><canvas id="cv-ratio" data-h="1.08" aria-label="Drivetrain with the chosen sprocket, wheel turns and distance per crank turn"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ratio">Rear: 34 teeth</span></div>
+  <input type="range" id="sl-ratio" min="0" max="8" value="0" step="1" aria-label="Choice of rear sprocket">
+  <div class="scale"><span>34 teeth</span><span>20 teeth</span><span>11 teeth</span></div>
+  <p class="sub" id="tx-ratio" style="min-height:6em">Slide your finger up or down over the rear sprockets and see how the distance per crank turn changes.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-effort" hidden>
+  <h2>Easy or fast, never both at once</h2>
+  <p>To get up a hill, you have to put the same amount of energy into the pedals in every gear. The gear only changes how you spread it out.</p>
+  <p>On a big sprocket at the back (34 teeth), one crank turn gives about 2.5 m of distance. Each turn takes little force, but you need many turns. That's a low gear, good for climbing.</p>
+  <p>On a small sprocket (11 teeth), one turn gives about 7.8 m. Each turn takes a lot of force, but the bike goes fast. That's a high gear, good on the flat and downhill.</p>
+  <details><summary>Deeper: development</summary><div>
+    <p>The distance per crank turn is called the development. You work it out like this: wheel circumference times gear ratio.</p>
+    <p>For 40 teeth at the front and 11 at the back: 2.136 m × 40 : 11 ≈ 7.77 m. For 34 teeth at the back: 2.136 m × 40 : 34 ≈ 2.51 m.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-shift" hidden>
+  <h2>The derailleur moves the cage sideways</h2>
+  <p>The derailleur hangs under the sprockets. Its heart is a parallelogram: four sides on hinges, where opposite sides always stay parallel. That way the cage with its two small wheels moves sideways without tilting.</p>
+  <p>The cable from the shifter pulls the cage toward the big sprockets. A spring pulls it back toward the small ones.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. The derailleur guides the moving chain sideways, and the teeth pick it up by themselves. Check it with the slider." data-no="Your guess: “{typ}”. The sprockets stay in place and the chain doesn't unclip. It's the cage that pushes the moving chain sideways. Check it with the slider."></div>
+  <div class="card"><canvas id="cv-shift" data-h="0.86" aria-label="View from behind: sprockets, the derailleur parallelogram and the cage with its wheels"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shift">Cable tension: 0%</span></div>
+  <input type="range" id="sl-shift" min="0" max="800" value="0" aria-label="Derailleur cable tension">
+  <div class="scale"><span>slack</span><span>50%</span><span>taut</span></div>
+  <p class="sub" id="tx-shift" style="min-height:6em">Drag the cage to the left: the cable will pull it toward the big sprockets.</p>
+  <details><summary>Deeper: ramps on the teeth</summary><div>
+    <p>On the sides of the sprockets there are cut-outs and slopes, called ramps. When the cage pushes the chain onto a bigger sprocket, a ramp lifts it, and for a moment the chain holds on to both sprockets at once. Without ramps it would have to climb over the tips of the teeth.</p>
+    <p>The shifter has clicks. Each click pulls or releases the cable by just enough to put the cage exactly under the next sprocket.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-slack" hidden>
+  <h2>The cage keeps the chain taut</h2>
+  <p>The chain has a fixed length. A big sprocket at the back wraps more links than a small one. The extra chain has to go somewhere.</p>
+  <p>The cage takes it up. A spring turns it backward, and the chain pulls it forward. The lower wheel, the tensioner, keeps the chain straight in every gear.</p>
+  <div class="card"><canvas id="cv-slack" data-h="0.72" aria-label="Drivetrain from the side: the derailleur cage swings as the sprocket changes"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slack">Rear: 34 teeth</span></div>
+  <input type="range" id="sl-slack" min="0" max="8" value="0" step="1" aria-label="Choice of rear sprocket">
+  <div class="scale"><span>34 teeth</span><span>20 teeth</span><span>11 teeth</span></div>
+  <button class="chip" id="tg-spring" aria-pressed="false">Turn the spring off</button>
+  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Rotate the cage under the sprockets with your finger and watch what the chain does.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-pedal" hidden>
+  <h2>Shift while you pedal</h2>
+  <p>The cage only nudges the chain sideways. The motion itself makes the jump: successive links run onto the new sprocket and the teeth catch them.</p>
+  <p>When the bike is standing, the chain doesn't move, so there's nothing to shift. The cage will move, but the chain stays on the old sprocket. It will jump only once you start moving, often with a clunk.</p>
+  <p>That's why, before stopping, for example at a traffic light, it's worth shifting to an easier gear. It's easier to start off then.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how gears and the derailleur work. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A steep climb</h2>
+  <p>A steep hill is ahead, and your legs already hurt. Which rear sprocket do you pick?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The smallest, with 11 teeth</button>
+    <button class="opt">The middle one, with 20 teeth</button>
+    <button class="opt">The biggest, with 34 teeth</button>
+  </div>
+  <div class="fb" hidden data-ok="A big sprocket at the back gives a low gear ratio. Each crank turn takes less force, though the bike goes slower." data-no="The easiest gear comes from the biggest sprocket at the back. The ratio is then small, so each crank turn takes the least force."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Count the teeth</h2>
+  <p>There are 40 teeth on the front chainring and 20 on the rear sprocket. How many times does the rear wheel turn per crank turn?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Twice</button>
+    <button class="opt">Half a turn</button>
+    <button class="opt">Twenty times</button>
+  </div>
+  <div class="fb" hidden data-ok="The gear ratio is front teeth divided by rear teeth: 40 : 20 = 2. The chain moves by 40 links, which is two full turns of a 20-tooth sprocket." data-no="The gear ratio is front teeth divided by rear teeth: 40 : 20 = 2. So the wheel turns twice."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A snapped cable</h2>
+  <p>In an ordinary derailleur, the spring pulls the cage toward the small sprockets. Suddenly the cable snaps. Which gear do you end up in?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The one you were in</button>
+    <button class="opt">The smallest sprocket, the highest gear</button>
+    <button class="opt">The biggest sprocket, the lowest gear</button>
+  </div>
+  <div class="fb" hidden data-ok="The cable no longer holds the cage, so the spring pulls it all the way to the smallest sprocket. That's the highest gear." data-no="The cage stays put only because the cable and the spring balance each other. Without the cable, the spring pulls it to the smallest sprocket, which is the highest gear."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A click at a red light</h2>
+  <p>You're stopped at a light and click the shifter without pedaling. What happens to the chain?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">It stays on the old sprocket</button>
+    <button class="opt">It jumps to the new one right away</button>
+    <button class="opt">It falls off the sprockets onto the ground</button>
+  </div>
+  <div class="fb" hidden data-ok="The cage moves, but the chain stands still. The chain's motion makes the jump, so it will happen only once you start moving." data-no="The cage only nudges the chain sideways. Without motion the chain won't move onto the new sprocket; it stays on the old one until you start off."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A weak spring</h2>
+  <p>The spring that turns the cage has almost stopped working. What will you see when you shift to the smallest rear sprocket?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The chain taut as always</button>
+    <button class="opt">The chain hanging loose underneath</button>
+    <button class="opt">The chain too short to wrap the sprocket</button>
+  </div>
+  <div class="fb" hidden data-ok="A small sprocket wraps few links, so there's extra chain. Without the spring, the cage doesn't take it up and the chain hangs." data-no="A small sprocket wraps few links, so there's too much chain, not too little. It's the cage spring that takes up that slack. Without it, the chain hangs."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>Derailleurs were allowed in the Tour de France only in 1937. Before that, to change gear a rider had to stop and take off the rear wheel.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. You're ready for any hill."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>The gear ratio is front teeth divided by rear teeth. It tells you how many times the wheel turns per crank turn.</li>
+    <li>A big sprocket at the back is a low gear: less force, but slower. A small one is a high gear: more force, but faster.</li>
+    <li>The cable pulls the cage onto the big sprockets, the spring onto the small ones. The cage moves sideways thanks to the parallelogram.</li>
+    <li>The cage keeps a chain of fixed length taut. The chain jumps only while it's moving, so shift while pedaling.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Gear ratio (front and rear teeth), development, low gear for climbing: en.wikipedia.org/wiki/Bicycle_gearing</p>
+    <p>Derailleur construction (parallelogram, cable, spring, cage wheels, chain tensioning), shifting only while pedaling, Tour de France 1937: en.wikipedia.org/wiki/Derailleur_gears</p>
+    <p>The spring pulls the cage one way, the cable the other: sheldonbrown.com/gloss_l.html (entry “Low Normal”)</p>
+    <p>Wheel circumference 700×28C (2136 mm): sheldonbrown.com/cyclecomputer-calibration.html</p>
+    <p>9-speed cassette 11–34 (11-13-15-17-20-23-26-30-34): bike-components.de/en/Shimano/XT-CS-M770-9-speed-Cassette-p16322/</p>
+    <p>Ramps on the teeth, chain on two sprockets at once: bike.shimano.com/en-NA/technologies/details/hg-cassette.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+// ---------- dane ----------
+const COGS=[34,30,26,23,20,17,15,13,11], FRONT=40, CIRC=2.136;
+const teeth=n=>n+" teeth";
+const pl=(x,k=2)=>x.toFixed(k);
+
+// ---------- napęd z boku: geometria ----------
+const S=0.62, RAD=n=>n*12.7/(2*Math.PI)*S;          // promień zębatki w px (podziałka łańcucha 12,7 mm)
+const RC={x:92,y:118}, FC={x:272,y:122}, RF=RAD(FRONT), CAGE=62, RP=7, CRANK=48;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function cagePts(n,th){ const r=RAD(n), J={x:RC.x+6,y:RC.y+r+16}; return {r,J,T:{x:J.x+CAGE*Math.sin(th),y:J.y+CAGE*Math.cos(th)}}; }
+function chainLen(n,th){ const {r,J,T}=cagePts(n,th);
+  return dist({x:FC.x,y:FC.y-RF},{x:RC.x,y:RC.y-r})+Math.PI*r+dist({x:RC.x,y:RC.y+r},J)+CAGE+dist(T,{x:FC.x,y:FC.y+RF}); }
+const L0=chainLen(34,50*Math.PI/180);               // łańcuch dobrany do największej zębatki
+function solveTh(n){ let lo=-1.5,hi=1.4; for(let i=0;i<40;i++){ const m=(lo+hi)/2; if(chainLen(n,m)>L0) lo=m; else hi=m; } return (lo+hi)/2; }
+
+function gearPath(cx,cy,N,r,rot){ const p=new Path2D(), w=2*Math.PI/N;
+  for(let i=0;i<N;i++){ const a=rot+i*w; const pts=[[r-1.4,a-.5*w],[r+2.6,a-.18*w],[r+2.6,a+.18*w],[r-1.4,a+.5*w]];
+    pts.forEach(([q,b],j)=>{ const x=cx+q*Math.cos(b), y=cy+q*Math.sin(b); (i==0&&j==0)?p.moveTo(x,y):p.lineTo(x,y); }); }
+  p.closePath(); return p; }
+
+// rysuje napęd w pasie 0..255; zwraca kąt wózka i zwis
+function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
+  const n=COGS[ci], free=solveTh(n), th=spring?free:Math.max(free,0), {r,J,T}=cagePts(n,th);
+  const slack=Math.max(0,L0-chainLen(n,th));
+  // rama: tylny widelec
+  ctx.save(); ctx.strokeStyle=C.edge; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x,RC.y); ctx.lineTo(FC.x-30,FC.y-6); ctx.stroke(); ctx.restore();
+  // kaseta: wszystkie zębatki, aktywna na niebiesko
+  COGS.forEach((m,i)=>{ const p=gearPath(RC.x,RC.y,m,RAD(m),phase*FRONT/n); ctx.fillStyle=i%2?"#C4C9D0":"#B3B9C2"; ctx.fill(p);
+    ctx.strokeStyle=i==ci?C.accent:"rgba(94,104,118,.35)"; ctx.lineWidth=i==ci?2:.7; ctx.stroke(p); });
+  ctx.beginPath(); ctx.arc(RC.x,RC.y,6,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // zębatka przednia
+  const ring=gearPath(FC.x,FC.y,FRONT,RF,phase); emboss(ctx,ring,C.metal,3);
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,RF-11,0,7); ctx.fillStyle=C.bg; ctx.fill();
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,12,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // łańcuch
+  const D={x:FC.x,y:FC.y+RF}, Tb={x:T.x,y:T.y+RP};
+  const ch=new Path2D(); ch.moveTo(FC.x,FC.y-RF); ch.lineTo(RC.x,RC.y-r); ch.arc(RC.x,RC.y,r,-Math.PI/2,Math.PI/2,true);
+  ch.lineTo(J.x+RP,J.y); ch.lineTo(T.x-RP,T.y); ch.arc(T.x,T.y,RP,Math.PI,Math.PI/2,true);
+  if(slack>0.5){ const s=dist(Tb,D), sag=Math.min(24,Math.sqrt(3*s*slack/8)); ch.quadraticCurveTo((Tb.x+D.x)/2,(Tb.y+D.y)/2+2*sag,D.x,D.y); }
+  else ch.lineTo(D.x,D.y);
+  ch.arc(FC.x,FC.y,RF,Math.PI/2,-Math.PI/2,true); ch.closePath();
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=4.5; ctx.lineJoin="round"; ctx.stroke(ch);
+  ctx.setLineDash([3,3.3]); ctx.lineDashOffset=-phase*RF; ctx.strokeStyle="#9AA2AD"; ctx.lineWidth=1.6; ctx.stroke(ch); ctx.restore();
+  // przerzutka: hak i wózek
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x+16,RC.y+8); ctx.lineTo(J.x+3,J.y-4); ctx.stroke(); ctx.beginPath(); ctx.arc(RC.x+16,RC.y+8,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=17; ctx.beginPath(); ctx.moveTo(J.x,J.y); ctx.lineTo(T.x,T.y); ctx.stroke(); ctx.restore();
+  for(const P of [J,T]){ const g=gearPath(P.x,P.y,11,RP-1.5,phase*RF/RP); emboss(ctx,g,C.darkpart,1.5); ctx.beginPath(); ctx.arc(P.x,P.y,1.8,0,7); ctx.fillStyle=C.metal; ctx.fill(); }
+  // korba
+  const a=phase+Math.PI/3, px=FC.x+CRANK*Math.cos(a), py=FC.y+CRANK*Math.sin(a);
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(FC.x,FC.y); ctx.lineTo(px,py); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(px-11,py-4,22,8,3),C.ink,1.5);
+  if(labels){ callout(ctx,"Rear: "+teeth(n),92,16,RC.x,RC.y-RAD(34)-6);
+    callout(ctx,"Front: "+teeth(FRONT),268,16,FC.x,FC.y-RF-5);
+    callout(ctx,"Derailleur cage",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
+  return {th,slack}; }
+
+// ---------- ekran: przełożenie ----------
+function drawRatio(cv,ci){ const ctx=setup(cv); if(!ctx) return; const n=COGS[ci], ratio=FRONT/n, dev=ratio*CIRC;
+  drawSide(ctx,ci);
+  const y0=262; inset(ctx,8,y0,344,118,16);
+  text(ctx,`1 crank turn = ${pl(ratio)} wheel turns`.toUpperCase(),180,y0+20,{size:12.5,weight:700,align:"center"});
+  const bar=(label,y,frac,val)=>{ text(ctx,label,22,y,{size:12.5,weight:700,color:C.sub});
+    ctx.fillStyle=C.bg; ctx.fill(rr(86,y-7,186,14,7)); ctx.fillStyle=C.accent; ctx.fill(rr(86,y-7,Math.max(14,186*frac),14,7));
+    text(ctx,val,340,y,{size:13,weight:700,align:"right"}); };
+  bar("DISTANCE",y0+56,dev/8,pl(dev)+" m");
+  const f=ratio/(FRONT/11);
+  bar("FORCE",y0+90,f,f<.45?"low":f<.75?"medium":"high");
+  return {ratio,dev}; }
+
+// ---------- ekran: przerzutka od tyłu ----------
+const AX=110, CX0=96, DX=20, cogX=i=>CX0+i*DX, cogH=i=>RAD(COGS[i])*1.5*2;
+let chainCog=8;
+function drawShift(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  const i0=Math.floor(p), i1=Math.min(8,i0+1), f=p-i0, cx=CX0+p*DX;
+  const bottom=AX+(cogH(i0)*(1-f)+cogH(i1)*f)/2, jy=bottom+21;
+  const near=Math.round(p); if(Math.abs(p-near)<.3) chainCog=near;
+  const aligned=Math.abs(cogX(chainCog)-cx)<6;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=aligned?C.ok:C.bad; ctx.fill();
+  text(ctx,(aligned?"Chain on: "+teeth(COGS[chainCog]):"Cage between sprockets").toUpperCase(),30,14,{size:12.5,weight:700});
+  // rama (hak) i oś
+  emboss(ctx,rr(290,66,24,100,8),C.shell,4);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(70,AX); ctx.lineTo(302,AX); ctx.stroke();
+  // zębatki
+  COGS.forEach((m,i)=>{ const h=cogH(i), x=cogX(i); const on=i==chainCog;
+    ctx.fillStyle=on?C.accent:(i%2?"#C4C9D0":"#B3B9C2"); ctx.fill(rr(x-4,AX-h/2,8,h,3));
+    text(ctx,String(m),x,36,{size:12,weight:on?800:600,align:"center",color:on?C.accent:C.sub}); });
+  // łańcuch: z zębatki do kółka wózka
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(cogX(chainCog),AX-cogH(chainCog)/2); ctx.lineTo(cogX(chainCog),AX+cogH(chainCog)/2); ctx.lineTo(cx,jy-11); ctx.stroke(); ctx.restore();
+  // korpus stały i równoległobok
+  emboss(ctx,rr(282,150,34,42,8),C.metal,3);
+  const mx=cx+16, links=[[160,jy-8],[182,jy+14]];
+  ctx.save(); ctx.lineCap="round";
+  links.forEach(([fy,my])=>{ ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(292,fy); ctx.lineTo(mx,my); ctx.stroke(); });
+  // sprężyna między ramionami (zygzak)
+  const sx0=mx+ (292-mx)*.3, sx1=mx+(292-mx)*.7; ctx.strokeStyle=C.sub; ctx.lineWidth=1.4; ctx.beginPath();
+  for(let k=0;k<=10;k++){ const t=k/10, x=sx0+(sx1-sx0)*t, ya=160+(jy-8-160)*((x-292)/(mx-292||1)), yb=182+(jy+14-182)*((x-292)/(mx-292||1)); const y=(k%2? ya+4: yb-4); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  if(mx<270) ctx.stroke();
+  // linka: z pancerza do wózka
+  ctx.strokeStyle=C.ink; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(346,30); ctx.quadraticCurveTo(340,150,316,166); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(316,166); ctx.lineTo(mx,jy+3); ctx.stroke();
+  ctx.restore();
+  for(const [fy,my] of links){ for(const [x,y] of [[292,fy],[mx,my]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fillStyle=C.metal; ctx.fill(); } }
+  // wózek z kółkami
+  emboss(ctx,rr(cx+4,jy-14,16,32,5),C.metal,2);
+  ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(cx-8,jy-14,16,68,7)); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.stroke(rr(cx-8,jy-14,16,68,7));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(cx-4,jy-11,8,22,3)); ctx.fill(rr(cx-4,jy+29,8,22,3));
+  ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,jy+11); ctx.lineTo(cx,jy+29); ctx.stroke();
+  // legenda
+  arrow(ctx,48,270,20,270,C.accent); text(ctx,"Cable pulls to the big sprockets",58,270,{size:12.5});
+  arrow(ctx,20,294,48,294,C.sub); text(ctx,"Spring pulls to the small ones",58,294,{size:12.5});
+  return {aligned}; }
+
+// ---------- haczyk ----------
+let hookRaf=0;
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph}); }
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
+  drawHook(cv,0); if(!K.reduced()) hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- przełożenie ----------
+let lastR=-1; const slR=document.getElementById("sl-ratio");
+function updRatio(){ const ci=+slR.value, n=COGS[ci]; document.getElementById("ro-ratio").textContent="Rear: "+teeth(n);
+  const r=drawRatio(document.getElementById("cv-ratio"),ci); if(lastR>=0&&ci!=lastR) haptic("selection"); lastR=ci; if(!r) return;
+  document.getElementById("tx-ratio").textContent = ci<=2
+    ? `Low gear. Per crank turn the wheel turns ${pl(r.ratio)} times and the bike travels ${pl(r.dev)} m. You pedal with little force, but slowly.`
+    : ci>=6 ? `High gear. Per crank turn the wheel turns ${pl(r.ratio)} times and the bike travels ${pl(r.dev)} m. You go fast, but each turn takes a lot of force.`
+    : `Middle gear. Per crank turn the wheel turns ${pl(r.ratio)} times and the bike travels ${pl(r.dev)} m. The smaller the rear sprocket, the farther you go, but the harder it is.`; }
+K.hot("cv-ratio",[{x:40,y:60,w:110,h:110,drag:{slider:"sl-ratio",axis:"y"},hides:["sl-ratio"],hint:"Slide over the sprockets"}]);
+K.bind("sl-ratio",updRatio); K.onShow["s-ratio"]=updRatio;
+
+// ---------- przerzutka ----------
+const slS=document.getElementById("sl-shift"); let lastCog=-1;
+function updShift(){ const v=+slS.value, p=8-v/100; document.getElementById("ro-shift").textContent=`Cable tension: ${Math.round(v/8)}%`;
+  const r=drawShift(document.getElementById("cv-shift"),p); if(!r) return;
+  if(lastCog>=0&&chainCog!=lastCog) haptic("selection"); lastCog=chainCog;
+  document.getElementById("tx-shift").textContent = !r.aligned
+    ? "The cage sits between sprockets. The chain runs at an angle, rubs and rattles. That's why the shifter has clicks: each one is a full step."
+    : v<20 ? "Cable slack: the spring holds the cage at the smallest sprocket. That's the highest gear."
+    : v>780 ? "Cable fully taut: the cage sits under the biggest sprocket. That's the lowest gear."
+    : `The cage sits under the ${COGS[chainCog]}-tooth sprocket. The chain moved onto it because it was running, and the teeth caught it.`; }
+K.hot("cv-shift",[{x:80,y:128,w:206,h:126,drag:{slider:"sl-shift",axis:"x",invert:true},hides:["sl-shift"],hint:"Drag the cage left"}]);
+K.bind("sl-shift",updShift); K.onShow["s-shift"]=updShift;
+
+// ---------- napinanie ----------
+const slK=document.getElementById("sl-slack"); let lastK=-1;
+const springOff=K.toggle("tg-spring",["Turn the spring off","Turn the spring on"],()=>updSlack());
+function updSlack(){ const ci=+slK.value, n=COGS[ci], off=springOff(); document.getElementById("ro-slack").textContent="Rear: "+teeth(n);
+  const ctx=setup("cv-slack"); if(lastK>=0&&ci!=lastK) haptic("selection"); lastK=ci; if(!ctx) return;
+  const r=drawSide(ctx,ci,{spring:!off});
+  const deg=Math.round(r.th*180/Math.PI);
+  document.getElementById("tx-slack").textContent = off
+    ? (r.slack>1 ? "Without the spring, nothing takes up the slack. On a small sprocket the chain hangs and may fall off." : "On a big sprocket the chain itself pulls the cage forward, so it's still taut. Rotate the cage backward with your finger.")
+    : deg>=0 ? "A big sprocket takes a lot of chain. The cage swings forward and gives it the slack."
+    : "A small sprocket takes little chain. The spring swings the cage backward, and the lower wheel takes up the slack."; }
+K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Slide over the sprockets"},{x:30,y:132,w:140,h:112,drag:{slider:"sl-slack",axis:"rot",cx:98,cy:163,a0:40,a1:140},tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Rotate the cage, tap: spring"}]);
+K.bind("sl-slack",updSlack); K.onShow["s-slack"]=updSlack;
+
+K.start();
+</script>
+</body></html>

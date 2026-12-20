@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Zamek błyskawiczny</title>
+<script type="application/json" id="meta">{"number":11,"slug":"zipper","title":{"pl":"Zamek błyskawiczny","en":"Zipper"},"release_date":"2026-12-11","icon":"jacket.fill","category":"Ubrania"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #011 · Ubrania</p>
+  <h1>Czemu zamka nie rozepniesz, ciągnąc za brzegi?</h1>
+  <p>Zapięta kurtka wytrzyma mocne szarpnięcie za poły. A wystarczy lekko pociągnąć mały suwak i ząbki rozchodzą się jeden po drugim.</p>
+  <p>Suwak nie ma sprężyny ani silnika. To kawałek metalu z kanałem w środku.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Suwak jeździ po zamku i zapina go"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Szarpnięcie za brzegi nie rozpina zamka, a lekki ruch suwaka tak. Co robi suwak?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Ściska ząbki, aż na chwilę robią się węższe</button>
+    <button class="opt">Wygina rzędy pod kątem i ząbki się wyczepiają</button>
+    <button class="opt">Grzeje ząbki tarciem, więc miękną i puszczają</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy wyczepianiu ząbków.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-teeth" hidden>
+  <h2>Dwa rzędy ząbków</h2>
+  <p>Zamek to dwie taśmy z materiału. Do brzegu każdej przyczepiony jest rząd ząbków.</p>
+  <p>Każdy ząbek ma na końcu szerszą główkę, a bliżej taśmy węższą szyjkę. Między szyjkami dwóch sąsiednich ząbków zostaje więc wgłębienie. Pasuje do niego główka ząbka z drugiej strony.</p>
+  <p>Żeby to działało, rzędy są przesunięte o pół ząbka. Ząbek z lewej trafia dokładnie w lukę po prawej, i odwrotnie.</p>
+  <p class="sub">Na rysunkach patrzymy na zamek z góry i w uproszczeniu.</p>
+  <div class="card"><canvas id="cv-teeth" data-h="0.95" aria-label="Zazębione ząbki z dwóch taśm, widok z góry"></canvas></div>
+  <button class="chip" id="tg-pull" aria-pressed="false"></button>
+  <p class="sub" id="tx-teeth" style="margin-top:12px;min-height:5em">Pociągnij palcem taśmę na bok, jak przy szarpaniu za poły kurtki.</p>
+  <details><summary>Głębiej: prawdziwy ząbek metalowy</summary><div>
+    <p>W metalowym zamku główka to wypukłość na górnej ściance ząbka, a wgłębienie jest pod spodem. Ząbki z obu taśm leżą na zmianę, jeden przy drugim, a wypukłość każdego wchodzi we wgłębienie sąsiada.</p>
+    <p>Tak opisał to Gideon Sundbäck w patencie z 1917 roku: każdy ząbek ma z jednej strony zaokrąglone wgłębienie, a z drugiej pasującą wypukłość. Zasada jest ta sama co na rysunku: zaczepione ząbki trzymają się nawzajem.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-angle" hidden>
+  <h2>Wyczepić można tylko pod kątem</h2>
+  <p>Główka jest szersza niż szczelina między dwiema główkami z drugiej strony. Dlatego ciągnięcie prosto na boki nic nie daje.</p>
+  <p>Co innego, gdy rząd się zegnie. Ząbki rozchylają się wtedy jak wachlarz, a szczelina między ich główkami rośnie.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sprawdź palcem na rysunku, przy jakim zgięciu główka wychodzi." data-no="Twój typ: „{typ}”. Ząbki nie zmieniają kształtu i nie miękną. Zmienia się tylko ich ułożenie: rząd wygina się pod kątem. Sprawdź palcem na rysunku."></div>
+  <div class="card"><canvas id="cv-angle" data-h="0.83" aria-label="Dwa ząbki z zagiętego rzędu i główka z drugiej strony, widok z bliska"></canvas></div>
+  <div class="center"><span class="readout" id="ro-angle">Zgięcie rzędu: 0°</span></div>
+  <input type="range" id="sl-angle" min="0" max="20" step="0.5" value="0" aria-label="Zgięcie rzędu ząbków">
+  <div class="scale"><span>0°</span><span>10°</span><span>20°</span></div>
+  <p class="sub" id="tx-angle" style="margin-top:12px;min-height:6em">Rząd jest prosty. Ciągniesz niebieski ząbek w prawo, ale jego główka nie mieści się w szczelinie. Przeciągnij palcem lewą taśmę w lewo, żeby zgiąć rząd.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-slider" hidden>
+  <h2>Suwak: kanał w kształcie litery Y</h2>
+  <p>W środku suwaka jest kanał w kształcie litery Y. Górą wchodzą do niego dwa rzędy osobno, a dołem wychodzą jako jeden.</p>
+  <p>Ścianki kanału są wygięte, więc w środku suwaka oba rzędy też się wyginają. Tylko tam ząbki stoją pod kątem i mogą się zaczepić albo wyczepić.</p>
+  <p>W górnej części kanału, między rzędami, sterczy klin: trójkątny występ.</p>
+  <div class="card"><canvas id="cv-slider" data-h="1" aria-label="Zamek z góry, suwak z widocznym kanałem i klinem"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slider">Zapięte: 0%</span></div>
+  <input type="range" id="sl-slider" min="0" max="100" value="0" aria-label="Położenie suwaka">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-slider" style="margin-top:12px;min-height:6em">Suwak stoi na dole. Oba rzędy są rozpięte. Przesuń suwak zamka palcem w górę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-wear" hidden>
+  <h2>Gdy zamek rozjeżdża się za suwakiem</h2>
+  <p>Suwak musi docisnąć rzędy do samego końca. Dopiero wtedy główki siedzą we wgłębieniach.</p>
+  <p>Zużyty albo rozgięty suwak ma za szerokie wyjście kanału. Przesuwa się po ząbkach, ale ich nie łączy, i zamek otwiera się zaraz za nim.</p>
+  <div class="card"><canvas id="cv-wear" data-h="1" aria-label="Zamek z zużytym suwakiem, ząbki za suwakiem się rozchodzą"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wear">Zużycie suwaka: 0%</span></div>
+  <input type="range" id="sl-wear" min="0" max="100" value="0" aria-label="Zużycie suwaka">
+  <div class="scale"><span>nowy</span><span>rozgięty</span></div>
+  <p class="sub" id="tx-wear" style="margin-top:12px;min-height:6em">Nowy suwak dociska rzędy do końca. Główki wskakują we wgłębienia i pod suwakiem zamek jest zapięty. Przeciągnij suwak palcem w prawo, żeby go rozgiąć.</p>
+  <details><summary>Głębiej: naprawa szczypcami</summary><div>
+    <p>Suwak ma dwie płytki: górną i dolną. Kanał jest między nimi. Gdy płytki się rozchylą, suwak przestaje dociskać ząbki.</p>
+    <p>Poradniki napraw radzą delikatnie ścisnąć płytki szczypcami, po trochu i z obu stron. Za mocne ściśnięcie sprawi, że suwak będzie chodził ciężko. Gdy metal jest bardzo zużyty, lepiej wymienić suwak.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa zamek błyskawiczny. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Szarpnięcie za poły</h2>
+  <p>Kurtka jest zapięta. Ktoś mocno ciągnie obie poły na boki. Co dzieje się z ząbkami?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Rozchodzą się od dołu, jak przy suwaku</button>
+    <button class="opt">Główki opierają się o sąsiednie ząbki i trzymają</button>
+    <button class="opt">Wyginają się, aż cały zamek pęka naraz</button>
+  </div>
+  <div class="fb" hidden data-ok="Rząd zostaje prosty, a szczelina między główkami jest węższa niż główka. Ciągnięcie na boki tylko mocniej dociska główki do sąsiadów." data-no="Ciągnięcie na boki nie zgina rzędu. Szczelina między główkami zostaje węższa niż główka, więc główki opierają się o sąsiadów i zamek trzyma."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Ząbki naprzeciw siebie</h2>
+  <p>W fabryce przyszyto taśmy tak, że ząbki z obu stron stoją dokładnie naprzeciw siebie. Co się stanie przy zapinaniu?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Główki zderzą się czołami i zamek się nie zapnie</button>
+    <button class="opt">Zamek się zapnie, tylko będzie trochę sztywniejszy</button>
+    <button class="opt">Zamek się zapnie, ale suwak będzie chodził ciężej</button>
+  </div>
+  <div class="fb" hidden data-ok="Główka musi trafić w lukę między dwoma ząbkami z drugiej strony. Dlatego rzędy są przesunięte o pół ząbka." data-no="Bez przesunięcia o pół ząbka główka nie ma luki, w którą mogłaby wejść. Trafia czołem w główkę z drugiej strony i zamek się nie zapina."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Zamek się rozjeżdża</h2>
+  <p>Ciągniesz suwak w górę, ale zaraz za nim ząbki znowu się rozchodzą. Co jest najbardziej prawdopodobną przyczyną?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Taśmy są przyszyte zbyt ciasno do kurtki</button>
+    <button class="opt">Ząbki są za mocno dociśnięte do siebie</button>
+    <button class="opt">Suwak się rozgiął i nie dociska rzędów</button>
+  </div>
+  <div class="fb" hidden data-ok="Rozgięty lub zużyty suwak ma za szerokie wyjście kanału. Rzędy nie dochodzą do siebie, więc główki nie wchodzą we wgłębienia." data-no="To typowa usterka suwaka. Gdy jego kanał jest za szeroki, rzędy nie dochodzą do siebie i główki nie wchodzą we wgłębienia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Suwak na jednym rzędzie</h2>
+  <p>Suwak wypadł z prawego rzędu i jedzie tylko po lewym. Ciągniesz go w górę. Co z zamkiem?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zapnie się, tylko wolniej niż zwykle</button>
+    <button class="opt">Nic się nie zapnie, bo brak drugiego rzędu</button>
+    <button class="opt">Zapnie się, bo lewy rząd przyciągnie prawy</button>
+  </div>
+  <div class="fb" hidden data-ok="Zapina dopiero kanał, który prowadzi oba rzędy naraz i zbliża je pod kątem. Prawy rząd jest poza suwakiem, więc nic go nie dociska." data-no="Rzędy same się nie przyciągają. Zapina kanał suwaka, który prowadzi oba rzędy naraz. Prawy rząd jest poza nim, więc nic się nie zapina."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Zamek bez suwaka</h2>
+  <p>Masz kawałek zapiętego zamka, ale bez suwaka. Jak najłatwiej rozpiąć go rękami?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Mocno szarpnąć oba brzegi na boki</button>
+    <button class="opt">Ścisnąć ząbki, żeby zmalały główki</button>
+    <button class="opt">Odginać rzędy od końca, ząbek po ząbku</button>
+  </div>
+  <div class="fb" hidden data-ok="Odgięcie rzędów na końcu robi to samo co klin suwaka: ząbki ustawiają się pod kątem i główki wychodzą z wgłębień jedna po drugiej." data-no="Szarpanie na boki tylko dociska główki, a ściskanie nie zmienia ich kształtu. Trzeba zrobić to co klin: odgiąć rzędy pod kątem, ząbek po ząbku."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Angielska nazwa „zipper” nie pochodzi od wynalazcy. W 1923 roku nadała ją firma B. F. Goodrich, która wszyła taki zamek do nowych gumowych kaloszy. Nazwa się przyjęła.</p>
+  <p>Sam zamek był wtedy w sprzedaży już od 10 lat. Gideon Sundbäck zwiększył w nim liczbę ząbków z 4 do 10 lub 11 na cal, czyli na 2,54 cm.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Zamek nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Zamek to dwa rzędy ząbków przesunięte o pół ząbka. Główka każdego ząbka wchodzi we wgłębienie między dwoma ząbkami z drugiej strony.</li>
+    <li>Zaczepione główki trzymają przy ciągnięciu na boki. Wyczepić je można tylko wtedy, gdy rząd zegnie się pod kątem.</li>
+    <li>Suwak ma kanał w kształcie Y. Ścianki zbliżają rzędy pod kątem przy zapinaniu, a klin w środku rozchyla je przy rozpinaniu.</li>
+    <li>Zużyty lub rozgięty suwak nie dociska rzędów i zamek rozjeżdża się zaraz za nim.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Dwa rzędy ząbków na zmianę, suwak z kanałem w kształcie Y, zużyty suwak nie łączy ząbków, sprzedaż od 1913, z 4 do 10–11 ząbków na cal, nazwa „zipper” (B. F. Goodrich, 1923): https://en.wikipedia.org/wiki/Zipper</p>
+    <p>Ząbek z wgłębieniem z jednej strony i wypukłością z drugiej, ząbki obu taśm na zmianę, suwak z kanałami Y i ostrzem między nimi (patent G. Sundbäcka, 1917): https://patents.google.com/patent/US1219881A/en</p>
+    <p>Klin suwaka obraca ząbki i je rozdziela, zapiętych ząbków bardzo trudno rozdzielić ciągnięciem taśm: https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm</p>
+    <p>Suwak lekko wygina zamek, żeby ząbki weszły na swoje miejsca: https://blog.ubiquity.acm.org/zipper-extraordinary-ordinary-things/</p>
+    <p>Zamek rozchodzący się za suwakiem, ściskanie płytek suwaka szczypcami po trochu: https://www.ifixit.com/Guide/Repairing+Zipper+Slider/35496</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,text,arrow,callout,setup,haptic}=K;
+// ---------- geometria ząbka (jednostki rysunku przy skali 1) ----------
+const P=16, E=22, L=27, R=4.6, NW=2.6;   // skok ząbków, brzeg taśmy od osi, ząbek do środka główki, promień główki, pół szyjki
+const TW=34, SH=32, S0=18, SMAX=48, KUP=0.55; // taśma, pół wysokości suwaka, rozchył na wejściu suwaka, maks. rozchył, nachylenie V
+const LOCK=2.7;                            // rozsunięcie, przy którym główki już nie siedzą we wgłębieniach
+const TILT=0.5; // ząbki w zakręcie pochylone łagodniej, żeby się nie nakładały na rysunku
+const ROW=["#B7BDC5","#9AA3AE"];
+const TOOTH=(()=>{ const k=Math.sqrt(R*R-NW*NW), al=Math.asin(NW/R), p=new Path2D(); // ząbek wzdłuż osi x, główka w (L,0)
+  p.moveTo(-4,NW); p.lineTo(L-k,NW); p.arc(L,0,R,Math.PI-al,-Math.PI+al,true); p.lineTo(-4,-NW); p.closePath(); return p; })();
+function tooth(ctx,bx,by,a,s,col){ const q=new Path2D(); q.addPath(TOOTH,new DOMMatrix().translate(bx,by).rotate(a*180/Math.PI).scale(s));
+  emboss(ctx,q,col,Math.min(3,1.4*s)); return {hx:bx+Math.cos(a)*L*s, hy:by+Math.sin(a)*L*s}; }
+function status(ctx,s,col,y=12){ ctx.beginPath(); ctx.arc(20,y,4.5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s.toUpperCase(),30,y,{size:12.5,weight:700}); }
+
+// ---------- zamek z góry: taśmy, ząbki, suwak z kanałem Y i klinem ----------
+function exitGap(w){ return w<0.3? w*9 : 7.6+(w-0.3)*9; } // rozchył rzędów na wyjściu suwaka
+function makeSp(ys,yB,wear){ const g0=exitGap(wear), seated=g0<LOCK, yJr=ys+SH+40+Math.max(0,wear-0.3)/0.7*140, yJ=yB-10-Math.ceil((yB-10-yJr)/(P/2))*(P/2)+2;
+  return y=>{ y=Math.min(y,yB);
+    if(y>ys+SH) return seated?0: y<yJ? g0 : Math.max(0,g0*(1-(y-yJ)/4));
+    if(y>=ys-SH){ const u=(ys+SH-y)/(2*SH); return g0+(S0-g0)*u*u; }
+    return Math.min(SMAX,S0+KUP*(ys-SH-y)); }; }
+function drawZip(ctx,{yT,yB,ys,wear=0,cx=180}){
+  const sp=makeSp(ys,yB,wear), sp0=makeSp(ys,yB,0), xl=y=>cx-E-sp(y), xr=y=>cx+E+sp(y);
+  // taśmy
+  for(const [xe,sg] of [[xl,-1],[xr,1]]){ const p=new Path2D(); p.moveTo(xe(yT),yT);
+    for(let y=yT;y<=yB+8;y+=3) p.lineTo(xe(y),y); for(let y=yB+8;y>=yT;y-=3) p.lineTo(xe(y)+sg*TW,y); p.closePath(); emboss(ctx,p,C.warm,3);
+    ctx.beginPath(); for(let y=yT;y<=yB+8;y+=3){ const x=xe(y)+sg*9; y==yT?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(); ctx.setLineDash([]); }
+  // korpus suwaka i kanał
+  emboss(ctx,rr(cx-48,ys-SH,96,2*SH,10),C.shell,5);
+  const ch=new Path2D(); ch.moveTo(xl(ys-SH)-3,ys-SH); for(let y=ys-SH;y<=ys+SH;y+=2) ch.lineTo(xl(y)-3,y);
+  for(let y=ys+SH;y>=ys-SH;y-=2) ch.lineTo(xr(y)+3,y); ch.closePath(); ctx.fillStyle=C.cavity; ctx.fill(ch);
+  // ząbki: lewy rząd i prawy przesunięty o pół ząbka
+  let loose=0;
+  for(let y0=yB-10;y0>yT+2;y0-=P) for(const [y,side] of [[y0,0],[y0-P/2,1]]){ if(y<yT+2) continue;
+    const inS=Math.abs(y-ys)<SH, bad=y>ys+SH&&sp(y)>LOCK; if(bad) loose++;
+    const col=bad?C.bad:inS?C.accent:ROW[side];
+    if(side==0){ const sl=(xl(y+1)-xl(y-1))/2; tooth(ctx,xl(y),y,Math.atan(-sl*TILT),1,col); }
+    else { const sr=(xr(y+1)-xr(y-1))/2; tooth(ctx,xr(y),y,Math.PI-Math.atan(sr*TILT),1,col); } }
+  // klin: tam, gdzie między główkami jest miejsce
+  const wl=[]; for(let y=ys-SH;y<=ys+SH;y+=1){ const hw=Math.min(sp(y),sp0(y))-5-R-1.5; if(hw<=0.3) break; wl.push([y,hw]); }
+  if(wl.length>1){ const w=new Path2D(); wl.forEach(([y,h],i)=>i?w.lineTo(cx-h,y):w.moveTo(cx-h,y)); for(let i=wl.length-1;i>=0;i--) w.lineTo(cx+wl[i][1],wl[i][0]); w.closePath(); emboss(ctx,w,C.darkpart,2); }
+  // stoper na dole
+  emboss(ctx,rr(cx-16,yB-3,32,9,3),C.metal,2);
+  return {loose, wedgeY: wl.length?wl[0][0]+4:ys-SH+4};
+}
+
+// ---------- haczyk ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const yT=8, yB=200, a=yT+SH+18, b=yB-SH-6;
+  drawZip(ctx,{yT,yB,ys:a+(b-a)*(Math.cos(ph)*.5+.5)}); }
+
+// ---------- ząbki z bliska + ciągnięcie taśm ----------
+function drawTeeth(cv,pull){ const ctx=setup(cv); if(!ctx) return; const s=2.2, cx=180, d=pull?2.7*s:0, tw=36, y0=34, yEnd=312;
+  const xl=cx-E*s-d, xr=cx+E*s+d;
+  emboss(ctx,rr(xl-tw,22,tw,yEnd-22,6),C.warm,3); emboss(ctx,rr(xr,22,tw,yEnd-22,6),C.warm,3);
+  const lefts=[], rights=[];
+  for(let i=0;i<7;i++) lefts.push(y0+i*P*s); for(let i=0;i<8;i++) rights.push(y0+P*s/2+i*P*s);
+  lefts.forEach(y=>tooth(ctx,xl,y,0,s,ROW[0])); rights.forEach(y=>tooth(ctx,xr,y,Math.PI,s,ROW[1]));
+  if(pull){ lefts.forEach(y=>{ for(const dy of [-P*s/2,P*s/2]){ if(!rights.some(r=>Math.abs(r-(y+dy))<1)) continue; const hx1=xl+L*s, hx2=xr-L*s; const mx=(hx1+hx2)/2, my=y+dy/2;
+      ctx.beginPath(); ctx.arc(mx,my,3.2,0,7); ctx.fillStyle=C.bad; ctx.fill(); } });
+    arrow(ctx,xl-tw/2,170,xl-tw/2-30,170,C.bad,2.5); arrow(ctx,xr+tw/2,170,xr+tw/2+30,170,C.bad,2.5); }
+  // pół ząbka
+  const yA=lefts[1], yB=rights[1], bx=58;
+  ctx.setLineDash([2,3]); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1; ctx.beginPath();
+  ctx.moveTo(bx,yA); ctx.lineTo(xl-tw-2,yA); ctx.moveTo(bx,yB); ctx.lineTo(xl-tw-2,yB); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(bx,yA); ctx.lineTo(bx,yB); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"pół",28,yA+4,{size:12.5,align:"center",color:C.accent}); text(ctx,"ząbka",28,yB+2,{size:12.5,align:"center",color:C.accent});
+  callout(ctx,"Taśma",40,150,xl-tw/2,190);
+  callout(ctx,"Główka",252,12,xl+L*s+4,y0-R*s+2);
+  const py=rights[6]+P*s/2; callout(ctx,"Wgłębienie",300,330,cx+5*s+4,py+R*s-2);
+  ctx.beginPath(); ctx.arc(cx+5*s,py,R*s,0,7); ctx.setLineDash([3,3]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); ctx.setLineDash([]); }
+
+// ---------- kąt: dwa ząbki zgiętego rzędu i główka z drugiej strony ----------
+const S4=4;
+function gapAt(deg){ const h=deg*Math.PI/360; return 2*(L*Math.sin(h)+P/2*Math.cos(h))-2*R; } // szczelina między główkami (skala 1)
+let THR=0; while(gapAt(THR)<2*R+0.5) THR+=0.1;
+function drawAngle(cv,deg){ const ctx=setup(cv); if(!ctx) return; const s=S4, h=deg*Math.PI/360, M={x:46,y:162}, free=deg>=THR;
+  status(ctx,free?"Główka wychodzi":"Główka zaczepiona",free?C.ok:C.bad);
+  for(const sg of [-1,1]){ ctx.save(); ctx.translate(M.x,M.y); ctx.rotate(sg*h);
+    emboss(ctx,rr(-30,sg<0?-104:0,30,104,sg<0?[6,0,0,6]:[0,6,6,0]),C.warm,3);
+    tooth(ctx,0,sg*P/2*s,0,s,ROW[0]); ctx.restore(); }
+  const po=Math.max(0,Math.min(1,(deg-THR)/4))*50, rhx=M.x+L*s-10*s+po, rbx=rhx+L*s;
+  emboss(ctx,rr(rbx,M.y-44,30,88,6),C.warm,3); tooth(ctx,rbx,M.y,Math.PI,s,C.accent);
+  arrow(ctx,rbx+38,M.y,rbx+62,M.y,C.accent,2.5);
+  // szczelina między główkami
+  const hx=M.x+L*s*Math.cos(h)-P/2*s*Math.sin(h), hy=L*s*Math.sin(h)+P/2*s*Math.cos(h), gx=hx+R*s+10, gy1=M.y-hy+R*s, gy2=M.y+hy-R*s;
+  const gc=free?C.ok:C.bad; ctx.strokeStyle=gc; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(gx,gy1); ctx.lineTo(gx,gy2); ctx.moveTo(gx-5,gy1); ctx.lineTo(gx+5,gy1); ctx.moveTo(gx-5,gy2); ctx.lineTo(gx+5,gy2); ctx.stroke();
+  text(ctx,"szczelina",gx+10,M.y-hy-R*s-8,{size:12.5,color:gc});
+  return free; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1100); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,1.2); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+const pulled=K.toggle("tg-pull",["Pociągnij taśmy na boki","Puść taśmy"],()=>updTeeth());
+function updTeeth(){ drawTeeth(document.getElementById("cv-teeth"),pulled());
+  document.getElementById("tx-teeth").textContent=pulled()
+    ? "Taśmy rozsunęły się tylko odrobinę. Każda główka oparła się o dwie główki z drugiej strony (czerwone punkty) i dalej nie przejdzie."
+    : "Pociągnij palcem taśmę na bok, jak przy szarpaniu za poły kurtki."; }
+K.onShow["s-teeth"]=updTeeth;
+const pullTg=()=>{ if(!pulled()) document.getElementById("tg-pull").click(); }, tapTg=()=>document.getElementById("tg-pull").click();
+K.hot("cv-teeth",[{x:78,y:20,w:60,h:296,hides:["tg-pull"],hint:"Pociągnij taśmę w bok",tap:tapTg,pull:{axis:"x",dist:-20,fn:pullTg}},{x:222,y:20,w:60,h:296,tap:tapTg,pull:{axis:"x",dist:20,fn:pullTg}}]);
+
+let wasFree=false; const slAngle=document.getElementById("sl-angle");
+function updAngle(){ const deg=+slAngle.value; document.getElementById("ro-angle").textContent=`Zgięcie rzędu: ${String(deg).replace(".",",")}°`;
+  const free=drawAngle(document.getElementById("cv-angle"),deg); if(free===undefined) return;
+  if(free!==wasFree) haptic("selection"); wasFree=free;
+  document.getElementById("tx-angle").textContent = deg==0
+    ? "Rząd jest prosty. Ciągniesz niebieski ząbek w prawo, ale jego główka nie mieści się w szczelinie. Przeciągnij palcem lewą taśmę w lewo, żeby zgiąć rząd."
+    : !free ? "Rząd lekko się zgina i szczelina rośnie, ale wciąż jest węższa niż główka. Ząbek dalej trzyma."
+    : "Zgięty rząd rozchyla ząbki jak wachlarz. Szczelina jest już szersza niż główka i ząbek wysuwa się bez wysiłku."; }
+K.hot("cv-angle",[{x:0,y:40,w:72,h:252,hides:["sl-angle"],hint:"Pociągnij taśmę w bok",drag:{slider:"sl-angle",axis:"x",invert:true}}]);
+K.bind("sl-angle",updAngle); K.onShow["s-angle"]=updAngle;
+
+let lastP=0; const slSlider=document.getElementById("sl-slider");
+function updSlider(){ const p=+slSlider.value, cv=document.getElementById("cv-slider"); document.getElementById("ro-slider").textContent=`Zapięte: ${p}%`;
+  const ctx=setup(cv); if(!ctx) return; const yT=14, yB=344, ys=yB-10-SH-p/100*(yB-yT-10-2*SH);
+  const r=drawZip(ctx,{yT,yB,ys});
+  callout(ctx,"Klin",322,ys-16,181,r.wedgeY); callout(ctx,"Kanał Y",322,ys+18,180+E+4,ys+SH-8);
+  if((p==100||p==0)&&p!=lastP) haptic("success");
+  document.getElementById("tx-slider").textContent = p>=100 ? "Zamek zapięty do końca. Pod suwakiem wszystkie ząbki stoją w prostej linii, więc trzymają."
+    : p<=0 ? "Suwak stoi na dole. Oba rzędy są rozpięte. Przesuń suwak zamka palcem w górę."
+    : p>lastP ? "Suwak jedzie w górę. Ścianki kanału prowadzą oba rzędy pod kątem i zbliżają je. Główki wskakują we wgłębienia, a pod suwakiem rząd się prostuje."
+    : p<lastP ? "Suwak jedzie w dół. Klin wchodzi między rzędy i rozchyla je pod kątem. Główki wysuwają się z wgłębień, ząbek po ząbku."
+    : document.getElementById("tx-slider").textContent;
+  lastP=p; }
+K.hot("cv-slider",[{x:126,y:0,w:108,h:360,hides:["sl-slider"],hint:"Przesuń suwak zamka",drag:{slider:"sl-slider",axis:"y",invert:true}}]);
+K.bind("sl-slider",updSlider); K.onShow["s-slider"]=updSlider;
+
+let wasLoose=false; const slWear=document.getElementById("sl-wear");
+function updWear(){ const w=+slWear.value/100; document.getElementById("ro-wear").textContent=`Zużycie suwaka: ${Math.round(w*100)}%`;
+  const ctx=setup(document.getElementById("cv-wear")); if(!ctx) return; const yT=34, yB=344, ys=yT+SH+4;
+  const r=drawZip(ctx,{yT,yB,ys,wear:w}), loose=r.loose>0;
+  status(ctx,loose?"Ząbki się rozchodzą":"Ząbki zaczepione",loose?C.bad:C.ok);
+  callout(ctx,"Wyjście kanału",300,ys+SH+40,180+E+exitGap(w)+4,ys+SH-3);
+  if(loose!==wasLoose) haptic("selection"); wasLoose=loose;
+  document.getElementById("tx-wear").textContent = w==0 ? "Nowy suwak dociska rzędy do końca. Główki wskakują we wgłębienia i pod suwakiem zamek jest zapięty. Przeciągnij suwak palcem w prawo, żeby go rozgiąć."
+    : !loose ? "Kanał jest trochę szerszy, ale rzędy wciąż dochodzą do siebie na tyle, że główki wskakują we wgłębienia. Zamek jeszcze się zapina."
+    : "Wyjście kanału jest za szerokie. Rzędy nie dochodzą do siebie, główki nie wchodzą we wgłębienia i zamek rozjeżdża się zaraz za suwakiem."; }
+K.hot("cv-wear",[{x:126,y:34,w:108,h:72,hides:["sl-wear"],hint:"Rozgiń suwak w bok",drag:{slider:"sl-wear",axis:"x"}}]);
+K.bind("sl-wear",updWear); K.onShow["s-wear"]=updWear;
+
+K.start();
+</script>
+</body></html>

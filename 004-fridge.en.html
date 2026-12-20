@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Fridge</title>
+<script type="application/json" id="meta">{"number":4,"slug":"fridge","title":{"pl":"Lodówka","en":"Fridge"},"release_date":"2026-12-04","icon":"refrigerator.fill","category":"Kitchen"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #004 · Kitchen</p>
+  <h1>Where does a fridge get its cold from?</h1>
+  <p>There is no block of ice or stock of cold inside a fridge. Yet around the clock it keeps about 4 °C (39 °F) inside, even though the kitchen is much warmer.</p>
+  <p>Even stranger: the grille on the back of the fridge is warm.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Cross-section of a fridge: cold inside and a warm grille on the back"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Food in a fridge cools down, meaning it loses heat. What happens to that heat?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">It vanishes: electricity turns it into cold</button>
+    <button class="opt">It flows through tubes and ends up in the kitchen</button>
+    <button class="opt">It stays inside, covered by the cold</button>
+  </div>
+  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it when we get to the loop of tubes.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>A fridge doesn’t make cold</h2>
+  <p>Cold is simply a lack of heat. A fridge doesn’t add cold. It carries heat from the inside to the outside.</p>
+  <p>Heat flows on its own from warmer to colder. The kitchen is warmer, so its heat keeps seeping into the fridge through the walls and door seals.</p>
+  <p>To carry it back out, it has to be pushed “uphill”: from cold to warm. It won’t flow that way by itself. A compressor does it: a pump driven by electricity. A clever fluid that evaporates and condenses helps it.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-evap" hidden>
+  <h2>Evaporation takes heat away</h2>
+  <p>After you get out of a pool, wet skin feels cold. The water evaporates, and evaporating takes heat. It takes it from your skin.</p>
+  <p>Refrigerant circulates in the fridge’s tubes: a liquid that evaporates very easily. Often it is isobutane. At ordinary air pressure (about 1 bar) it already boils at about −12 °C.</p>
+  <p>The boiling point depends on pressure. High in the mountains the pressure is lower, so water boils there below 100 °C.</p>
+  <p>It’s the same with isobutane. At about 0.6 bar it boils at about −25 °C, and at about 5.3 bar only at about 40 °C. That is the whole secret of the fridge.</p>
+  <details><summary>Deeper: what isobutane is</summary><div>
+    <p>Isobutane is a gas similar to the one in lighters. In fridges it is labeled R-600a. It has been used since 1993 because it doesn’t destroy the ozone layer.</p>
+    <p>It is flammable, so the loop of tubes is sealed tight. It must never be punctured or damaged.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-cycle" hidden>
+  <h2>The loop in four steps</h2>
+  <p>The refrigerant circulates in a closed loop of tubes. The loop has two sides: low pressure inside the fridge and high pressure outside. The boundaries are set by the compressor and the capillary tube (a very thin tube).</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. The refrigerant picks up heat inside and releases it to the kitchen at the back of the fridge. Trace it in the drawing." data-no="Your guess: “{typ}”. The heat doesn’t vanish and doesn’t stay inside. The refrigerant picks it up inside and releases it to the kitchen at the back of the fridge. Trace it in the drawing."></div>
+  <div class="card"><canvas id="cv-cycle" data-h="1.1" aria-label="Cross-section of a fridge with a loop of tubes: evaporator, compressor, condenser and capillary tube"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cycle">Loop: 0%</span></div>
+  <input type="range" id="sl-cycle" min="0" max="1000" value="0" aria-label="Position of a portion of refrigerant in the loop">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-cycle" style="margin-top:12px;min-height:6em">Slide your finger sideways across the drawing: a portion of refrigerant will travel around the whole loop.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-door" hidden>
+  <h2>The thermostat and an open door</h2>
+  <p>A thermostat is a temperature sensor with a switch. It turns the compressor on when it gets too warm inside and off when it’s cold enough. The recommended fridge temperature is about 4 °C.</p>
+  <p>The electricity the compressor uses also ends up as heat in the kitchen. So the condenser gives the kitchen more heat than the evaporator took from inside.</p>
+  <p class="sub">Switch the door and compare. The numbers in the drawing are an example, not a measurement.</p>
+  <div class="card"><canvas id="cv-door" data-h="1.0" aria-label="Fridge, a graph of the inside temperature, and the kitchen’s heat balance"></canvas></div>
+  <div class="center"><span class="readout" id="ro-door">Time: 0 min</span></div>
+  <input type="range" id="sl-door" min="0" max="60" value="0" step="1" aria-label="Fridge running time in minutes">
+  <div class="scale"><span>0 min</span><span>30 min</span><span>60 min</span></div>
+  <button class="chip" id="tg-door" aria-pressed="false">Open the door</button>
+  <p class="sub" id="tx-door" style="margin-top:12px;min-height:6em">The door is closed. Slide your finger along the graph and watch when the compressor runs.</p>
+  <details><summary>Deeper: an air conditioner is the same trick</summary><div>
+    <p>An air conditioner works like a fridge. The evaporator is in the room, and the condenser is outside the building.</p>
+    <p>That’s why its hot part sits outside the window. If it sat in the room, it would give the heat right back to it.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a fridge works. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Let’s go</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A tight alcove</h2>
+  <p>A fridge was pushed into an alcove so its back is right against the wall and air barely circulates behind it. What will happen?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It will cool better because it’s sheltered</button>
+    <button class="opt">Nothing, because the condenser doesn’t need air</button>
+    <button class="opt">It will release heat less well and run longer</button>
+  </div>
+  <div class="fb" hidden data-ok="The condenser gives heat to the air. When the air is still, it gets warm around the condenser and heat release slows down. The fridge cools worse and the compressor runs longer." data-no="The condenser has to give heat to the air in the kitchen. Without airflow it gets warm around it, so the fridge cools worse and the compressor runs longer."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A heat wave and an open fridge</h2>
+  <p>It’s a heat wave. Someone closes the windows and the room door and leaves the fridge open all night to cool the room. What will happen?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The room will warm up a little</button>
+    <button class="opt">The room will cool by a few degrees</button>
+    <button class="opt">The room temperature won’t change</button>
+  </div>
+  <div class="fb" hidden data-ok="The heat taken from the room returns to it through the condenser, and heat from the electricity is added on top. The balance is positive, so the room warms up." data-no="A fridge only moves heat from the room into the same room. On top of that, the compressor’s electricity also turns into heat, so the room warms up a bit."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Pressure at the compressor</h2>
+  <p>A technician measures the pressure in the tube just before the compressor and just after it. What will they see?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The same pressure in both places</button>
+    <button class="opt">Higher pressure after the compressor</button>
+    <button class="opt">Higher pressure before the compressor</button>
+  </div>
+  <div class="fb" hidden data-ok="The compressor squeezes the vapor from the evaporator. After it the pressure is high (in our example about 5.3 bar), and before it low (about 0.6 bar)." data-no="The compressor squeezes the vapor, so the pressure after it is high and before it low. That’s exactly why the gas after the compressor is hot."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A pot of warm soup</h2>
+  <p>Someone puts a big pot of warm soup in the fridge. What will the thermostat do?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Turn the compressor off so the soup cools by itself</button>
+    <button class="opt">Nothing, because the thermostat works by a clock</button>
+    <button class="opt">Turn the compressor on, and it will run longer</button>
+  </div>
+  <div class="fb" hidden data-ok="The soup warms the inside, the thermostat senses it’s too warm, and turns the compressor on. It will turn it off only when it’s cold enough inside again." data-no="A thermostat responds to temperature, not to a clock. The warm soup warms the inside, so the thermostat turns the compressor on and keeps it on longer."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>No pressure drop</h2>
+  <p>Imagine the evaporator had the same high pressure as the condenser (about 5.3 bar). What happens to the cooling?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The refrigerant would boil at about 40 °C and wouldn’t cool</button>
+    <button class="opt">It would cool harder because the pressure is higher</button>
+    <button class="opt">Nothing would change; only the compressor matters</button>
+  </div>
+  <div class="fb" hidden data-ok="At about 5.3 bar, isobutane boils only at about 40 °C. So it couldn’t evaporate and take heat inside the fridge. That’s why the capillary tube is needed." data-no="The boiling point depends on pressure. At about 5.3 bar the refrigerant boils only at about 40 °C, so in the cold interior it wouldn’t evaporate or take heat."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>Albert Einstein also invented a refrigerator. Together with his former student Leó Szilárd, he patented in the US a refrigerator with no moving parts (a 1930 patent).</p>
+  <p>They were motivated by reports from Berlin about a family poisoned by gas from a leaking fridge. Their device had no seals that could fail.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. A fridge holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A fridge doesn’t make cold. It carries heat from the inside to the kitchen, and the work is done by an electrically powered compressor.</li>
+    <li>An evaporating liquid takes heat away. At low pressure the refrigerant boils at a very low temperature, at high pressure only at a high one.</li>
+    <li>The loop: evaporator (liquid evaporates and takes heat), compressor (squeezes the vapor, which heats up), condenser (gives heat to the kitchen air), capillary tube (pressure drops).</li>
+    <li>The thermostat turns the compressor on when it’s too warm inside. An open fridge won’t cool a room, it will warm it slightly.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Compression cycle, compression raises temperature, capillary tube as the expansion element: en.wikipedia.org/wiki/Vapor-compression_refrigeration</p>
+    <p>Fridge design, thermostat, recommended about 4 °C (FDA, 3–5 °C): en.wikipedia.org/wiki/Refrigerator</p>
+    <p>Isobutane (R-600a): boiling at about −12 °C, flammability, used in fridges since 1993: en.wikipedia.org/wiki/Isobutane</p>
+    <p>Pressure vs. boiling point of isobutane (about 0.6 bar at −25 °C, about 5.3 bar at 40 °C): refrigeranthq.com/r-600a-isobutane-refrigerant-pt-chart/</p>
+    <p>Capillary tube as the simplest and most common expansion element in fridges: patents.google.com/patent/US5655387A/en</p>
+    <p>Air pressure about 1 bar: en.wikipedia.org/wiki/Atmospheric_pressure; water boiling in the mountains: en.wikipedia.org/wiki/Boiling_point</p>
+    <p>An open fridge warms the room: van.physics.illinois.edu/ask/listing/1790</p>
+    <p>Air conditioner, evaporator in the room and condenser outside: explainthatstuff.com/airconditioner.html</p>
+    <p>The Einstein–Szilárd refrigerator (US patent 1,781,541, 1930): en.wikipedia.org/wiki/Einstein_refrigerator</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,arrow,setup,haptic}=K;
+const HOT_DIM="rgba(224,122,60,.3)", COLD_DIM="rgba(90,139,200,.3)";
+const fmt=v=>v.toFixed(1);
+
+// ---------- common ----------
+function pipe(ctx,pts,color,w){ ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+function polyAt(pts,u){ const seg=[]; let tot=0;
+  for(let i=1;i<pts.length;i++){ const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(l); tot+=l; }
+  let d=Math.max(0,Math.min(1,u))*tot;
+  for(let i=0;i<seg.length;i++){ if(d<=seg[i]||i==seg.length-1){ const k=seg[i]?Math.min(1,d/seg[i]):0;
+      return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k, pts[i][1]+(pts[i+1][1]-pts[i][1])*k]; } d-=seg[i]; } }
+
+// ---------- haczyk: lodówka w przekroju, ciepła kratka z tyłu ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"Kitchen",52,108,{align:"center",color:C.sub});
+  emboss(ctx,rr(100,18,140,186,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(112,30,116,162,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [96,146]){ ctx.beginPath(); ctx.moveTo(114,y); ctx.lineTo(226,y); ctx.stroke(); }
+  emboss(ctx,rr(122,70,26,26,4),"#C9CFD6",2); emboss(ctx,rr(160,62,22,34,6),C.warm,2); emboss(ctx,rr(124,124,44,22,6),"#C9CFD6",2);
+  emboss(ctx,rr(180,118,32,28,6),C.warm,2); emboss(ctx,rr(130,170,80,16,4),"#C9CFD6",2);
+  text(ctx,"4 °C",192,44,{size:18,weight:700,color:C.cold,align:"center"});
+  // kratka z tyłu (skraplacz)
+  const cond=[]; for(let k=0;k<8;k++){ const y=180-k*20, x=k%2?246:262; cond.push([k%2?262:246,y],[x,y]); }
+  pipe(ctx,cond,C.metal,4);
+  // ciepło unoszące się od kratki
+  ctx.strokeStyle=C.hot; ctx.lineWidth=2; ctx.lineCap="round";
+  for(const [x0,o] of [[282,0],[304,2.1],[326,4.2]]){ ctx.beginPath();
+    for(let y=186;y>=28;y-=4){ const x=x0+4*Math.sin(y/16+ph+o); y==186?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.globalAlpha=.7; ctx.stroke(); ctx.globalAlpha=1; }
+  text(ctx,"Heat",304,204,{align:"center",color:C.hot,weight:700}); }
+
+// ---------- obieg czynnika ----------
+const EVAP=[[44,70],[160,70],[160,86],[44,86],[44,102],[160,102]];
+const SUCT=[[160,102],[204,102],[204,255]];
+const COMP=[[204,255],[248,255],[262,255],[262,230]];
+const COND=[[262,230]]; for(let k=0;k<8;k++){ const y=230-20*k, x=k%2?262:318; COND.push([x,y]); if(k<7) COND.push([x,y-20]); }
+const CAP=[[262,90],[262,33],[44,33],[44,70]];
+const P_LO=0.6, P_HI=5.3;
+const STAGES=[
+  {id:"evap",pts:EVAP,share:.30,name:"Evaporator (inside the fridge)"},
+  {id:"suct",pts:SUCT,share:.10,name:"Tube to the compressor"},
+  {id:"comp",pts:COMP,share:.15,name:"Compressor"},
+  {id:"cond",pts:COND,share:.30,name:"Condenser (at the back of the fridge)"},
+  {id:"cap", pts:CAP, share:.15,name:"Capillary tube"}];
+function stageAt(f){ let a=0; for(const s of STAGES){ if(f<a+s.share||s.id=="cap") return {s,u:Math.min(1,(f-a)/s.share)}; a+=s.share; } }
+// stan porcji: faza (0 ciecz, 1 para, pomiędzy: mieszanina), ciśnienie, temperatura (tekst), czy gorąca
+function parcel(id,u){
+  if(id=="evap") return {gas:Math.min(1,.15+u),stan:u<.85?"liquid + vapor":"vapor",p:P_LO,T:"about −25 °C",hot:false};
+  if(id=="suct") return {gas:1,stan:"vapor",p:P_LO,T:"below 0 °C",hot:false};
+  if(id=="comp") return {gas:1,stan:"vapor",p:P_LO+(P_HI-P_LO)*u,T:u<.85?"rising ↑":"above 40 °C",hot:u>.5};
+  if(id=="cond") return {gas:u<.2?1:u>.9?0:1-(u-.2)/.7,stan:u<.2?"hot vapor":u>.9?"liquid":"vapor → liquid",p:P_HI,T:u<.2?"above 40 °C":"about 40 °C",hot:true};
+  return {gas:u<.3?0:.15,stan:u<.3?"liquid":"liquid + vapor",p:P_HI-(P_HI-P_LO)*u,T:u<.95?"falling ↓":"about −25 °C",hot:u<.5}; }
+const TX={
+  evap:"Evaporator: at low pressure (about 0.6 bar) the refrigerant already boils at about −25 °C. As it evaporates, it takes heat from the air and food inside.",
+  suct:"Cold vapor flows through the tube to the compressor. It carries the heat taken from inside the fridge.",
+  comp:"The compressor squeezes the vapor. The pressure rises to about 5.3 bar, and the compressed gas gets hot, warmer than the air in the kitchen.",
+  cond:"Condenser: the hot vapor gives heat to the kitchen air and condenses into liquid. That’s why the grille on the back of the fridge is warm.",
+  cap:"The capillary tube strongly throttles the flow. After it the pressure drops, some of the liquid evaporates at once and the refrigerant becomes very cold. It returns to the evaporator."};
+
+function drawCycle(cv,f){ const ctx=setup(cv); if(!ctx) return; const {s,u}=stageAt(f), st=parcel(s.id,u), on=id=>s.id==id;
+  // obudowa i wnętrze
+  emboss(ctx,rr(14,40,176,240,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(28,54,148,212,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,200); ctx.lineTo(174,200); ctx.stroke();
+  emboss(ctx,rr(38,176,30,24,4),"#C9CFD6",2); emboss(ctx,rr(84,170,28,30,6),C.warm,2); emboss(ctx,rr(134,182,36,18,5),"#C9CFD6",2);
+  text(ctx,"Inside: about 4 °C",102,236,{align:"center",color:C.sub,size:12});
+  // ciepło: z jedzenia do parownika, ze skraplacza do kuchni
+  const ev=on("evap"), cd=on("cond");
+  arrow(ctx,53,172,53,112,ev?C.hot:HOT_DIM); arrow(ctx,152,178,152,112,ev?C.hot:HOT_DIM);
+  for(const y of [130,160,190]) arrow(ctx,326,y,350,y,cd?C.hot:HOT_DIM);
+  // rurki
+  pipe(ctx,CAP,C.edge,2);
+  pipe(ctx,EVAP,C.cold,5); pipe(ctx,SUCT,C.cold,5);
+  pipe(ctx,COMP.slice(1),C.hot,5); pipe(ctx,COND,C.hot,5);
+  emboss(ctx,rr(196,236,52,38,14),C.darkpart,3);
+  // podpisy (aktywny na niebiesko)
+  const lab=(t,x,y,id,al="center")=>text(ctx,t,x,y,{align:al,weight:700,color:on(id)?C.accent:C.ink});
+  lab("Evaporator",102,124,"evap"); lab("Compressor",222,290,"comp"); lab("Condenser",300,250,"cond"); lab("Capillary tube",150,13,"cap");
+  text(ctx,"Kitchen",344,13,{align:"right",color:C.sub});
+  // porcja czynnika
+  const [px,py]=polyAt(s.pts,u), col=st.hot?C.hot:C.cold;
+  ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.lineWidth=2.5; ctx.strokeStyle=col; ctx.stroke();
+  const liq=1-st.gas; if(liq>0){ ctx.save(); ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.clip(); ctx.fillStyle=col; ctx.fillRect(px-9,py+9-18*liq,18,18*liq); ctx.restore(); }
+  if(st.gas>.5){ ctx.fillStyle=col; for(const [dx,dy] of [[-3,-3],[3,-2],[0,3]]){ ctx.beginPath(); ctx.arc(px+dx,py+dy,1.4,0,7); ctx.fill(); } }
+  // panel stanu
+  const y0=302; inset(ctx,8,y0,344,86,16);
+  text(ctx,s.name.toUpperCase(),22,y0+17,{size:12.5,weight:700,color:C.accent});
+  const cols=[["State",st.stan,22],["Pressure","about "+fmt(st.p)+" bar",140],["Temperature",st.T,250]];
+  for(const [h,v,x] of cols){ text(ctx,h,x,y0+42,{size:12,color:C.sub}); text(ctx,v,x,y0+64,{size:14,weight:700}); }
+  return s.id; }
+
+// ---------- termostat i drzwi: prosty model (przykład) ----------
+const DT=0.05, TMAX=60, T_KITCHEN=22;
+function simulate(open){ let T=4, on=false, Qin=0, W=0; const out=[];
+  for(let i=0;i<=TMAX/DT;i++){ out.push({T,on,Qin,W});
+    if(open) T+=(0.15*(T_KITCHEN-T)-(on?1.5:0))*DT; else T+=(on?-0.25:0.125)*DT;
+    if(T>=5) on=true; if(T<=3) on=false;
+    if(on){ Qin+=2*DT; W+=1*DT; } }
+  return out; }
+const SIM=[simulate(false),simulate(true)];
+const at=(open,t)=>SIM[open?1:0][Math.round(t/DT)];
+
+function drawDoor(cv,t,open){ const ctx=setup(cv); if(!ctx) return; const S=at(open,t), sim=SIM[open?1:0];
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=S.on?C.accent:C.edge; ctx.fill();
+  text(ctx,(S.on?"Compressor: running":"Compressor: idle").toUpperCase(),30,14,{weight:700});
+  text(ctx,`INSIDE: ${Math.round(S.T)} °C`,342,14,{weight:700,align:"right"});
+  // lodówka z przodu
+  if(!open){ emboss(ctx,rr(30,40,80,134,10),C.shell,5); emboss(ctx,rr(38,80,5,40,2.5),C.darkpart,1.5); }
+  else { emboss(ctx,rr(30,40,80,134,10),C.shell,5); ctx.fillStyle=C.cavity; ctx.fill(rr(38,48,64,118,6));
+    ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [90,130]){ ctx.beginPath(); ctx.moveTo(40,y); ctx.lineTo(100,y); ctx.stroke(); }
+    emboss(ctx,rr(46,70,18,20,3),"#C9CFD6",2); emboss(ctx,rr(70,110,22,20,4),C.warm,2);
+    const door=new Path2D(); door.moveTo(110,40); door.lineTo(132,52); door.lineTo(132,162); door.lineTo(110,174); door.closePath(); emboss(ctx,door,C.shell,3);
+    arrow(ctx,6,62,52,62,C.hot); arrow(ctx,52,152,6,152,C.cold); }
+  // wykres temperatury w środku
+  inset(ctx,142,34,210,146,14);
+  text(ctx,"Inside the fridge (example)",154,50,{size:12,color:C.sub});
+  const X0=178, X1=338, Y0=146, Y1=66, tx=v=>X0+(X1-X0)*v/TMAX, ty=v=>Y0-(Y0-Y1)*v/15;
+  ctx.fillStyle="rgba(90,139,200,.14)"; ctx.fillRect(X0,ty(5),X1-X0,ty(3)-ty(5));
+  for(const v of [0,5,10,15]){ text(ctx,v+"°",172,ty(v),{size:12,color:C.sub,align:"right"});
+    ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X0,ty(v)); ctx.lineTo(X1,ty(v)); ctx.stroke(); }
+  ctx.fillStyle=C.cavity; ctx.fillRect(X0,152,X1-X0,6);
+  const n=Math.round(t/DT);
+  ctx.fillStyle=C.accent; for(let i=0;i<n;i++) if(sim[i].on) ctx.fillRect(tx(i*DT),152,tx(DT)-tx(0)+.3,6);
+  if(n>0){ ctx.beginPath(); for(let i=0;i<=n;i++){ const x=tx(i*DT), y=ty(sim[i].T); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(tx(t),ty(S.T),4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"0",X0,168,{size:12,color:C.sub,align:"center"}); text(ctx,"30",(X0+X1)/2,168,{size:12,color:C.sub,align:"center"});
+  text(ctx,"60 min",X1,168,{size:12,color:C.sub,align:"right"});
+  // bilans ciepła kuchni
+  const y0=192; inset(ctx,8,y0,344,160,16);
+  text(ctx,`HEAT BALANCE AFTER ${t} MIN`,22,y0+18,{weight:700,color:C.sub});
+  const BX=22, BW=316, k=BW/180, bar=(y,parts)=>{ ctx.fillStyle=C.cavity; ctx.fill(rr(BX,y,BW,12,6));
+    let x=BX; for(const [v,c] of parts){ const w=v*k; if(w>.5){ ctx.fillStyle=c; ctx.fill(rr(x,y,w,12,Math.min(6,w/2))); } x+=w; } };
+  text(ctx,"Heat carried out from inside",BX,y0+40); bar(y0+50,[[S.Qin,C.hot]]);
+  text(ctx,"Electricity used by the compressor",BX,y0+78); bar(y0+88,[[S.W,C.accent]]);
+  text(ctx,"Heat given to the kitchen by the condenser",BX,y0+116); bar(y0+126,[[S.Qin,C.hot],[S.W,C.accent]]);
+  return S; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,-(now-t0)/400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastStage=""; const slCycle=document.getElementById("sl-cycle");
+function updCycle(){ const v=+slCycle.value, f=Math.min(.999,v/1000);
+  document.getElementById("ro-cycle").textContent=`Loop: ${Math.round(v/10)}%`;
+  const id=drawCycle(document.getElementById("cv-cycle"),f); if(!id) return;
+  if(lastStage&&id!=lastStage) haptic("selection"); lastStage=id;
+  document.getElementById("tx-cycle").textContent= v==0 ? "Slide your finger sideways across the drawing: a portion of refrigerant will travel around the whole loop. The circle shows its state: filled means liquid, empty with dots means vapor." : TX[id]; }
+K.hot("cv-cycle",[{x:0,y:0,w:360,h:396,drag:{slider:"sl-cycle",axis:"x"},hides:["sl-cycle"],hint:"Slide your finger across the drawing"}]);
+K.bind("sl-cycle",updCycle); K.onShow["s-cycle"]=updCycle;
+
+const slDoor=document.getElementById("sl-door"); let lastOn=null;
+const doorOpen=K.toggle("tg-door",["Open the door","Close the door"],()=>{ lastOn=null; updDoor(); });
+function updDoor(){ const t=+slDoor.value, open=doorOpen();
+  document.getElementById("ro-door").textContent=`Time: ${t} min`;
+  const S=drawDoor(document.getElementById("cv-door"),t,open); if(!S) return;
+  if(lastOn!==null&&S.on!=lastOn) haptic("selection"); lastOn=S.on;
+  document.getElementById("tx-door").textContent = !open
+    ? (t==0 ? "The door is closed. Slide your finger along the graph and watch when the compressor runs (the blue bar under the graph)."
+       : "Heat from the kitchen slowly seeps through the walls. In this example the thermostat turns the compressor on at about 5 °C and off at about 3 °C. That’s why the fridge runs in cycles.")
+    : (t==0 ? "The door is open. Slide your finger along the graph and watch the kitchen’s heat balance."
+       : "Warm air from the kitchen keeps flowing in, so the thermostat never turns the compressor off. The heat carried out from inside returns to the kitchen, and heat from the electricity is added. The kitchen won’t cool, it will warm slightly."); }
+K.hot("cv-door",[{x:24,y:34,w:112,h:146,tap:()=>document.getElementById("tg-door").click(),hides:["tg-door"],hint:"Tap the fridge door"},{x:142,y:34,w:212,h:146,drag:{slider:"sl-door",axis:"x"},hides:["sl-door"],hint:"Slide your finger along the graph"}]);
+K.bind("sl-door",updDoor); K.onShow["s-door"]=updDoor;
+
+K.start();
+</script>
+</body></html>

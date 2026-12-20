@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Historia zamka błyskawicznego</title>
+<script type="application/json" id="meta">{"number":22,"slug":"zipper-history","title":{"pl":"Historia zamka błyskawicznego","en":"History of the zipper"},"release_date":"2026-12-27","icon":"clock.arrow.circlepath","category":"Historia"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #022 · Historia</p>
+  <h1>Czemu zamek błyskawiczny potrzebował ponad 60 lat?</h1>
+  <p>Pomysł zapięcia przesuwanego przypisuje się Eliasowi Howe’owi, który dostał na nie patent w 1851 roku. Zamek, który naprawdę trzymał, zbudowano dopiero w 1913 roku, ponad 60 lat później.</p>
+  <p>Po drodze były kolejne wersje. Jedne się zacinały, inne same się rozpinały. A w spodniach upowszechnił się dopiero w latach 30.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.68" aria-label="Dwa zamki zapinane suwakiem: z haczykami z 1893 roku, który się rozpina i zacina, oraz z ząbkami z 1913 roku, który trzyma"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>W 1893 roku powstało zapięcie z haczykami na jednym brzegu i oczkami na drugim. Suwak łączył je po kolei. Przy jakim ustawieniu, według patentu, zapięte części dawały się rozłączyć?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Gdy leżały w jednej linii i ciągnięto je w przeciwne strony</button>
+    <button class="opt" data-i="1">Gdy jedna część była odgięta od drugiej o około 90°</button>
+    <button class="opt" data-i="2">Gdy jedna część była odgięta od drugiej o około 30°</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy haczyku Judsona.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-howe" hidden>
+  <h2>1851: pomysł, którego nikt nie nosił</h2>
+  <p>Elias Howe, wynalazca maszyny do szycia, dostał w 1851 roku patent na „ulepszenie zapięć do ubrań”.</p>
+  <p>Na brzegach ubrania były żeberka, czyli wąskie listewki. Po nich jeździły klamerki. Pociągnięcie sznurka przesuwało je w górę lub w dół. Przypominało to raczej ściągacz na sznurek niż dzisiejszy zamek.</p>
+  <div class="card"><canvas id="cv-howe" data-h="0.72" aria-label="Zapięcie Howe’a: dwa żeberka, pary klamerek z łącznikami i sznurek"></canvas></div>
+  <p class="sub">Howe nie próbował poważnie sprzedawać tego zapięcia, być może dlatego, że zarabiał już na maszynie do szycia. W praktyce nikt go nie nosił.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-judson" hidden>
+  <h2>1893: haczyki i suwak</h2>
+  <p>Whitcomb Judson z Chicago opatentował w 1893 roku „clasp locker” (czyt. „klasp loker”): zapięcie do butów zamiast długich sznurowadeł.</p>
+  <p>Na jednym brzegu były haczyki, na drugim oczka. Suwak miał z przodu dwa kanały, które łączyły się w jeden. Przesuwany w górę, wsuwał haczyki w oczka po kolei.</p>
+  <p>Haczyk i oczko tworzą razem parę. Według patentu części zapięcia trzymają, gdy brzegi buta ciągną się na boki, w poprzek zapięcia. Rozłączają się dopiero po odgięciu o około 90°.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Ciągnięcie brzegów na boki, w poprzek zapięcia, tylko dociska haczyk do oczka. Sprawdź to na rysunku." data-no="Twój typ: „{typ}”. Według patentu części zapięcia rozłączają się dopiero po odgięciu o około 90°. Ciągnięcie brzegów na boki, w poprzek zapięcia, tylko dociska haczyk do oczka. Sprawdź to na rysunku."></div>
+  <div class="card"><canvas id="cv-judson" data-h="0.8" aria-label="Haczyk w oczku z boku: zginanie prawej części, aż haczyk wypada"></canvas></div>
+  <div class="center"><span class="readout" id="ro-judson">Zgięcie: 0°</span></div>
+  <input type="range" id="sl-bend" min="0" max="90" step="1" value="0" aria-label="Kąt zgięcia między haczykiem a oczkiem">
+  <div class="scale"><span>0°</span><span>45°</span><span>90°</span></div>
+  <p class="sub" id="tx-judson" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">Pokaz na wystawie światowej w Chicago w 1893 roku przeszedł bez echa. Zapięcie często się zacinało i potrafiło samo się rozpiąć. Haczyki były ostre i darły materiał.</p>
+  <p class="note">Źródła nie mówią, dlaczego dokładnie zapięcie się rozpinało. Prawdopodobne wyjaśnienie: na zginającym się bucie albo ubraniu para mogła ustawić się pod dużym kątem.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-sundback" hidden>
+  <h2>1913: ząbki zamiast haczyków</h2>
+  <p>Judson z Lewisem Walkerem założył firmę, która przez lata ulepszała zapięcie. W 1905 roku wypuściła wersję na ubrania o nazwie C-curity (czyt. „sikjuriti”). Ta wersja też potrafiła się sama rozpiąć.</p>
+  <p>W 1906 roku firma zatrudniła Gideona Sundbäcka, inżyniera ze Szwecji. W 1913 roku zbudował on zamek bez haczyków, a patent na niego dostał w 1917 roku.</p>
+  <p>Każdy ząbek ma z jednej strony wypukłość, a z drugiej wgłębienie. Wypukłość ząbka z jednego rzędu wchodzi we wgłębienie ząbka z drugiego rzędu. Dzięki temu cały rząd trzyma się razem.</p>
+  <p>Wypukłość siedzi we wgłębieniu, więc ząbek nie ma którędy się wysunąć, nawet gdy zamek się zgina. Według patentu trzyma nawet zgięty prawie wpół. Suwak z dwoma kanałami łączącymi się w jeden Sundbäck zostawił jak u Judsona. Zmienił to, co suwak łączy.</p>
+  <div class="card"><canvas id="cv-run" data-h="0.6" aria-label="Porównanie: suwak przesuwany przez haczyki Judsona i przez ząbki Sundbäcka"></canvas></div>
+  <button class="chip" id="tg-kind" aria-pressed="false">Haczyki Judsona</button>
+  <div class="center"><span class="readout" id="ro-run">Zapięte: 0%</span></div>
+  <input type="range" id="sl-run" min="0" max="100" step="1" value="0" aria-label="Położenie suwaka">
+  <div class="scale"><span>Rozpięte</span><span>Zapięte</span></div>
+  <p class="sub" id="tx-run" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Rysunek jest uproszczony. Pokazuje, co mogło pójść nie tak, a nie konkretny egzemplarz.</p>
+  <details><summary>Głębiej: 1913 czy 1917?</summary><div>
+    <p>W 1913 roku Sundbäck dostał patent na wniosek złożony jeszcze w 1908 roku. Opisywał on wciąż haczyki i oczka.</p>
+    <p>Zamek z ząbkami zbudował w 1913 roku. Do urzędu zgłosił go w 1914 roku, a patent wydano 20 marca 1917 roku. Dlatego mówimy: zamek z 1913 roku, patent z 1917 roku.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-time" hidden>
+  <h2>Długa droga do spodni</h2>
+  <p>Dobry zamek to jeszcze nie sukces. W 1917 roku zamki kupowano głównie do pasów na pieniądze dla marynarzy USA, bo ich mundury nie miały kieszeni. Do mody zamek trafił dopiero w połowie lat 30.</p>
+  <p>Nawet nazwę dostał późno. Angielskie słowo „zipper” (czyt. „zyper”) wymyśliła w 1923 roku firma B. F. Goodrich dla swoich gumowych kaloszy z zamkiem. Potem nazwa przeszła na sam zamek.</p>
+  <div class="card"><canvas id="cv-time" data-h="0.6" aria-label="Oś czasu zamka błyskawicznego od 1851 do 1937 roku"></canvas></div>
+  <div class="center"><span class="readout" id="ro-time">Rok: 1851</span></div>
+  <input type="range" id="sl-year" min="1851" max="1937" step="1" value="1851" aria-label="Rok na osi czasu">
+  <div class="scale"><span>1851</span><span>1937</span></div>
+  <p class="sub" id="tx-time" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o historię zamka błyskawicznego. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Patent to nie wszystko</h2>
+  <p>Co stało się z zapięciem, na które Elias Howe dostał patent w 1851 roku?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Sprzedawało się dobrze, ale tylko w Ameryce</button>
+    <button class="opt">Zarobił na nim więcej niż na maszynie do szycia</button>
+    <button class="opt">Nie próbował go poważnie sprzedawać, nie przyjęło się</button>
+  </div>
+  <div class="fb" hidden data-ok="Howe nie próbował poważnie sprzedawać zapięcia, więc w praktyce nikt go nie nosił. Sam patent nie wystarczył." data-no="Howe miał patent, ale nie próbował poważnie sprzedawać zapięcia, więc w praktyce nikt go nie nosił. Zarabiał na maszynie do szycia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Róg torby</h2>
+  <p>Zamek z ząbkami Sundbäcka biegnie dookoła zaokrąglonego rogu torby. Dlaczego nie rozpina się na tym zgięciu?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Każdy ząbek siedzi we wgłębieniu ząbka z drugiego rzędu</button>
+    <button class="opt">Ząbki są z twardszego metalu niż haczyki Judsona</button>
+    <button class="opt">Suwak zostaje na rogu i przez cały czas dociska ząbki</button>
+  </div>
+  <div class="fb" hidden data-ok="Wypukłość ząbka wchodzi we wgłębienie ząbka z drugiego rzędu. Ząbki trzymają się nawzajem, więc cały rząd trzyma się razem." data-no="Liczy się kształt, nie metal ani suwak. Wypukłość ząbka wchodzi we wgłębienie ząbka z drugiego rzędu, więc ząbki trzymają się nawzajem."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Pierwsi klienci</h2>
+  <p>W 1917 roku zamki Sundbäcka trafiały głównie do pasów na pieniądze dla marynarzy USA. Dlaczego taki pas był im potrzebny?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zamki były wtedy modne w codziennych ubraniach</button>
+    <button class="opt">Ich mundury nie miały kieszeni na pieniądze</button>
+    <button class="opt">Pas chronił zamek przed rdzą w morskiej wodzie</button>
+  </div>
+  <div class="fb" hidden data-ok="Mundury marynarzy nie miały kieszeni, a pas z zamkiem bezpiecznie trzymał pieniądze. Zamek najpierw przydał się tam, gdzie liczyła się wygoda." data-no="Do mody zamek trafił dopiero w połowie lat 30., a źródła mówią o braku kieszeni, nie o wodzie. Marynarze kupowali pasy, bo ich mundury nie miały kieszeni."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Co zostało po Judsonie</h2>
+  <p>Sundbäck wymienił haczyki na ząbki. Który pomysł Judsona przetrwał w jego zamku?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Sznurek, który przesuwa klamerki</button>
+    <button class="opt">Oczka przyszyte na jednym brzegu</button>
+    <button class="opt">Suwak z dwoma kanałami łączącymi się w jeden</button>
+  </div>
+  <div class="fb" hidden data-ok="Suwak, który prowadzi dwa rzędy i łączy je po kolei, był już u Judsona. Sundbäck zmienił to, co suwak łączy." data-no="Sznurek to pomysł Howe’a, a oczek Sundbäck się pozbył. Z Judsona został suwak z dwoma kanałami, które łączą się w jeden."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Skąd „zipper”</h2>
+  <p>Ktoś twierdzi, że angielską nazwę „zipper” wymyślił sam Sundbäck. Co na to historia?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zgadza się, tak nazwał zamek w patencie z 1917 roku</button>
+    <button class="opt">Nazwa pochodzi od kaloszy firmy B. F. Goodrich z 1923 roku</button>
+    <button class="opt">Tak nazywał swoje zapięcie już Judson w 1893 roku</button>
+  </div>
+  <div class="fb" hidden data-ok="Firma B. F. Goodrich nazwała tak w 1923 roku gumowe kalosze z tym zamkiem. Nazwa przeszła potem na sam zamek." data-no="Nazwę „zipper” nadała w 1923 roku firma B. F. Goodrich swoim gumowym kaloszom z tym zamkiem. Nazwa przeszła potem na sam zamek."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Firma Walkera, w której pracował Sundbäck, nazywała się Hookless Fastener Company, czyli „firma zapięć bez haczyków”. W 1937 roku zmieniła nazwę na Talon. Po angielsku to „szpon”, czyli zakrzywiony pazur ptaka drapieżnego.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Znasz całą drogę zamka od patentu do spodni."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Pomysł zapięcia przesuwanego przypisuje się Eliasowi Howe’owi (patent z 1851 roku). Nie próbował go poważnie sprzedawać, więc w praktyce nikt go nie nosił.</li>
+    <li>Zapięcie Judsona (1893) trzymało, gdy brzegi ciągnęły się na boki, a rozłączało się po odgięciu o około 90°.</li>
+    <li>Ząbki Sundbäcka (1913) siedzą wypukłością we wgłębieniu sąsiada, więc trzymają także na zgięciu. Suwak został po Judsonie.</li>
+    <li>Pierwsze zamki trafiły do pasów marynarzy bez kieszeni (1917). Nazwa „zipper” pochodzi od kaloszy z 1923 roku.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Patent Howe’a nr 8540 z 1851 r., klamerki na żeberkach przesuwane sznurkiem: https://patents.google.com/patent/US8540A/en</p>
+    <p>Howe nie próbował poważnie sprzedawać zapięcia, być może przez sukces maszyny do szycia: https://en.wikipedia.org/wiki/Elias_Howe</p>
+    <p>Patent Judsona nr 504038 (29.08.1893): części zapięcia łączą się i rozłączają tylko pod kątem ok. 90°, nie da się ich rozpiąć ruchem wzdłużnym, suwak z dwoma kanałami łączącymi się w jeden, zapięcie do butów: https://patents.google.com/patent/US504038A/en</p>
+    <p>Pokaz w Chicago w 1893 r. bez zainteresowania, częste zacinanie się, zamiast sznurowadeł w butach: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>Firma Judsona założona z Lewisem Walkerem (i H. Earle’em); C-curity z 1905 r. samo się rozpinało, producenci ubrań niezainteresowani: https://en.wikipedia.org/wiki/Whitcomb_L._Judson</p>
+    <p>Pomysł zapięcia przesuwanego przypisywany Howe’owi; ostre haczyki darły materiał i się rozpinały; Sundbäck zatrudniony w 1906 r.; pasy na pieniądze dla marynarzy bez kieszeni w 1917 r.; zamówienie marynarki USA na 10 000 kombinezonów lotniczych w 1918 r.: https://daily.jstor.org/how-wwi-made-the-zipper-a-success/</p>
+    <p>Zapięcie Judsona z haczykami, oczkami i suwakiem; Hookless Fastener Company (firma Walkera); Hookless No. 2 z ząbkami w 1913 r.; nazwa Talon po śmierci Walkera w 1937 r. (od szponów ptaków drapieżnych): https://en.wikipedia.org/wiki/Talon_Zipper</p>
+    <p>Patent Sundbäcka nr 1060378 (zgłoszony 1908, wydany 29.04.1913) z haczykami i oczkami: https://patents.google.com/patent/US1060378A/en</p>
+    <p>Patent Sundbäcka nr 1219881 (zgłoszony 1914, wydany 20.03.1917): ząbki z wypukłością i wgłębieniem wchodzące jeden w drugi, trzymają nawet zgięte prawie wpół, suwak z kanałami łączącymi się w jeden: https://patents.google.com/patent/US1219881A/en</p>
+    <p>Sundbäck: Szwed, w USA od 1905 r.: https://en.wikipedia.org/wiki/Gideon_Sundback</p>
+    <p>Zapięcie Howe’a bliższe ściągaczowi na sznurek, nazwa „zipper” od kaloszy B. F. Goodrich (1923), zamek wygrywa z guzikami w spodniach w 1937 r.: https://en.wikipedia.org/wiki/Zipper</p>
+    <p>Moda przyjęła zamek w połowie lat 30.: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>Zamek w spodniach roboczych Lee już w latach 1926–27 (więc w latach 30. raczej się upowszechnił, niż pojawił): https://www.lee.com/lee-101.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const TAPE="#C9CED6", TAPE_EDGE="#AEB4BD";
+
+// ---------- łańcuch zamka: haczyki Judsona (kind 0) albo ząbki Sundbäcka (kind 1) ----------
+const X0=20, X1=340, SX0=52, SX1=316;
+const PJ=24, NJ=13, JX=i=>X0+12+i*PJ;          // pary haczyk–oczko
+const BEND0=96, BEND1=170;                        // tu materiał się zgina
+const JAM_I=10, JAM_X=JX(JAM_I), SX_JAM=JAM_X-24; // tu haczyk nie trafia w oczko
+const PS=12, NS=27, SXT=i=>X0+6+i*PS;             // ząbki
+const gapAt=(x,sx)=>x<=sx?0:Math.min(14,(x-sx)*.3);
+const posX=v=>lerp(SX0,SX1,v/100);
+// stan łańcucha dla położenia v (0–100)
+function chainState(kind,v){ const want=posX(v);
+  if(kind==1) return {sx:want, jam:false, popped:[]};
+  const sx=Math.min(want,SX_JAM), jam=want>SX_JAM+2, popped=[];
+  for(let i=0;i<NJ;i++){ const x=JX(i); if(x>=BEND0&&x<=BEND1&&sx>x+34) popped.push(i); }
+  return {sx, jam, popped}; }
+function tape(ctx,yc,sx,side){ // side −1 górna, +1 dolna
+  ctx.beginPath(); for(let x=X0;x<=X1;x+=4){ const y=yc+side*(12+gapAt(x,sx)); x==X0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  for(let x=X1;x>=X0;x-=4) ctx.lineTo(x,yc+side*(27+gapAt(x,sx)));
+  ctx.closePath(); ctx.fillStyle=TAPE; ctx.fill(); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(); }
+function drawChain(ctx,yc,kind,v,showBend){ const st=chainState(kind,v), sx=st.sx;
+  tape(ctx,yc,sx,-1); tape(ctx,yc,sx,1);
+  if(kind==1){
+    for(let i=0;i<NS;i++){ const xt=SXT(i), xb=xt+PS/2, gt=gapAt(xt,sx), gb=gapAt(xb,sx);
+      for(const [x,y] of [[xt,yc-14-gt],[xb,yc-3+gb]]){ if(x>X1-4) continue; const p=rr(x-3,y,6.5,17,2.5);
+        ctx.fillStyle=C.metal; ctx.fill(p); ctx.strokeStyle="#8E959F"; ctx.lineWidth=1; ctx.stroke(p); } } }
+  else {
+    if(showBend){ ctx.fillStyle="rgba(217,71,59,.08)"; ctx.fill(rr(BEND0-12,yc-34,BEND1-BEND0+24,68,10)); }
+    for(let i=0;i<NJ;i++){ const x=JX(i), pop=st.popped.includes(i), g=pop?7:gapAt(x,sx), col=pop?C.bad:C.darkpart;
+      ctx.lineCap="round"; ctx.lineJoin="round";
+      // oczko (dolny brzeg)
+      ctx.strokeStyle=pop?C.bad:"#7E8691"; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.moveTo(x+1,yc+13+g); ctx.lineTo(x+1,yc+7+g); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x+1,yc+2.5+g,4.5,0,7); ctx.stroke();
+      // haczyk (górny brzeg)
+      ctx.save(); if(i==JAM_I){ ctx.translate(x,yc-12); ctx.rotate(.55); ctx.translate(-x,-(yc-12)); }
+      ctx.strokeStyle=(i==JAM_I&&st.jam)?C.bad:col; ctx.lineWidth=2.6;
+      ctx.beginPath(); ctx.moveTo(x,yc-13-g); ctx.lineTo(x,yc+3-g); ctx.quadraticCurveTo(x+1,yc+8-g,x+5,yc+4-g); ctx.stroke(); ctx.restore(); } }
+  // suwak
+  emboss(ctx,rr(sx-40,yc-6,26,12,6),C.darkpart,3);
+  emboss(ctx,rr(sx-16,yc-21,32,42,9),st.jam?"#D9A9A4":C.metal,4);
+  ctx.fillStyle="rgba(42,51,64,.25)"; ctx.fill(rr(sx+4,yc-14,8,28,4));
+  return st; }
+
+// ---------- okładka: dwa zamki zapinane w pętli ----------
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  const v=clamp(t*1.25,0,1)*100;
+  text(ctx,"1893 · HACZYKI JUDSONA",X0,18,{size:12.5,weight:700,color:C.sub});
+  const a=drawChain(ctx,80,0,v,false);
+  if(a.jam) text(ctx,"Zaciął się",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  else if(a.popped.length) text(ctx,"Rozpina się",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  text(ctx,"1913 · ZĄBKI SUNDBÄCKA",X0,134,{size:12.5,weight:700,color:C.sub});
+  drawChain(ctx,190,1,v,false);
+  if(v>=100) text(ctx,"Trzyma",X1,134,{size:12.5,weight:700,align:"right",color:C.ok}); }
+
+// ---------- Howe 1851 ----------
+function drawHowe(cv){ const ctx=setup(cv); if(!ctx) return;
+  const L=150, R=210, ys=[64,104,144,184];
+  for(const x of [L,R]){ ctx.fillStyle=TAPE; ctx.fill(rr(x+(x==L?-70:10),24,60,216,8)); emboss(ctx,rr(x-4,24,8,216,4),C.metal,3); }
+  // sznurek
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(180,40); ys.forEach((y,i)=>ctx.lineTo(180+(i%2?-5:5),y)); ctx.lineTo(180,226); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,30,9,10,0,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,236,9,10,0,0,7); ctx.stroke();
+  for(const y of ys){ ctx.fillStyle=C.darkpart; ctx.fill(rr(L+8,y-3,R-L-16,6,3));
+    for(const x of [L,R]) emboss(ctx,rr(x-10,y-9,20,18,6),C.shell,3);
+    ctx.beginPath(); ctx.arc(180,y,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  callout(ctx,"Żeberko",60,40,L-4,48);
+  callout(ctx,"Klamerka",60,124,L-10,104);
+  callout(ctx,"Sznurek",304,36,186,30);
+  callout(ctx,"Łącznik",304,164,196,144); }
+
+// ---------- Judson: haczyk w oczku, zginanie ----------
+const P={x:160,y:186}, REL0=55, REL1=80;
+function rot(a,x,y){ const c=Math.cos(a), s=Math.sin(a); return [P.x+x*c+y*s, P.y-x*s+y*c]; }
+function drawJudson(cv,deg){ const ctx=setup(cv); if(!ctx) return; const a=deg*Math.PI/180;
+  const slip=smooth((deg-REL0)/(REL1-REL0)), out=deg>=REL1;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=out?C.bad:C.accent; ctx.fill();
+  text(ctx,(out?"Haczyk wypadł z oczka":slip>0?"Haczyk się wysuwa":"Para trzyma").toUpperCase(),30,14,{size:12.5,weight:700,color:out?C.bad:C.ink});
+  // lewa część z oczkiem
+  ctx.fillStyle=TAPE; ctx.fill(rr(24,P.y-8,P.x-34,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(24,P.y-8,P.x-34,16,5));
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(P.x-14,P.y); ctx.lineTo(P.x-11,P.y); ctx.stroke();
+  ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*1.02,Math.PI*1.98); ctx.stroke(); // tylna połowa oczka
+  // kąt
+  if(deg>0){ ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.5; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(P.x+20,P.y); ctx.lineTo(P.x+120,P.y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(P.x,P.y,64,-a,0); ctx.stroke();
+    if(deg>=20){ const [tx,ty]=[P.x+84*Math.cos(a/2),P.y-84*Math.sin(a/2)]; text(ctx,`${deg}°`,tx,ty,{size:13,weight:700,align:"center",color:C.accent}); } }
+  // prawa część z haczykiem (obrócona, przy wysuwaniu przesunięta)
+  ctx.save(); ctx.translate(P.x,P.y); ctx.rotate(-a); ctx.translate(26*slip,-22*slip);
+  const hc=out?C.bad:C.darkpart;
+  ctx.fillStyle=TAPE; ctx.fill(rr(22,-8,118,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(22,-8,118,16,5));
+  ctx.strokeStyle=hc; ctx.lineWidth=5; ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.beginPath(); ctx.moveTo(26,0); ctx.lineTo(0,0); ctx.quadraticCurveTo(-9,1,-6,11); ctx.quadraticCurveTo(-3,16,4,14); ctx.stroke();
+  ctx.restore();
+  // przednia połowa oczka (haczyk przechodzi przez nie)
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*.02,Math.PI*.98); ctx.stroke();
+  // siła w linii
+  if(deg<10){ arrow(ctx,64,P.y-34,22,P.y-34,C.accent); arrow(ctx,266,P.y-34,308,P.y-34,C.accent);
+    text(ctx,"ciągnięcie w poprzek zapięcia",165,P.y-34,{size:12.5,align:"center",color:C.sub}); }
+  callout(ctx,"Oczko",70,P.y+64,P.x-6,P.y+11);
+  const [hx,hy]=rot(a,26*slip+120,-22*slip-8); callout(ctx,"Haczyk",310,44,hx,hy); }
+
+// ---------- porównanie: suwak przez haczyki i ząbki ----------
+function drawRun(cv,kind,v){ const ctx=setup(cv); if(!ctx) return;
+  const segs=[{x:20,l:"Judson, 1893"},{x:184,l:"Sundbäck, 1913"}];
+  segs.forEach((s,i)=>{ const on=i==kind; if(on){ emboss(ctx,rr(s.x,8,156,32,16),C.accent,3); }
+    else inset(ctx,s.x,8,156,32,16);
+    text(ctx,s.l,s.x+78,24,{size:13,weight:700,align:"center",color:on?"#fff":C.sub}); });
+  const st=drawChain(ctx,118,kind,v,kind==0);
+  if(kind==0) text(ctx,"tu materiał się zgina",(BEND0+BEND1)/2,60,{size:12,weight:600,align:"center",color:C.bad});
+  let msg="", col=C.sub;
+  if(kind==0){ if(st.jam){ msg="Suwak stanął na krzywym haczyku"; col=C.bad; } else if(st.popped.length){ msg="Za suwakiem haczyki puszczają"; col=C.bad; } }
+  else if(v>0){ msg=v>=100?"Wszystkie ząbki trzymają":"Za suwakiem ząbki trzymają"; col=C.ok; }
+  if(msg) text(ctx,msg,180,178,{size:13,weight:700,align:"center",color:col});
+  return st; }
+
+// ---------- oś czasu ----------
+const EV=[
+  {y:1851,lab:"1851",t:"Patent Eliasa Howe’a",d:"Pomysł zapięcia przesuwanego przypisuje się Howe’owi. Klamerki jeździły po żeberkach, przesuwane sznurkiem. Howe nie próbował poważnie sprzedawać zapięcia."},
+  {y:1893,lab:"1893",t:"„Clasp locker” Judsona",d:"Patent na zapięcie do butów: haczyki, oczka i suwak. Pokaz na wystawie światowej w Chicago przechodzi bez echa."},
+  {y:1905,lab:"1905",t:"Zapięcie C-curity",d:"Ulepszona wersja na ubrania. Nadal potrafi się sama rozpiąć, więc producenci ubrań nie są zainteresowani."},
+  {y:1906,lab:"1906",t:"Sundbäck w firmie",d:"Gideon Sundbäck, inżynier ze Szwecji, zaczyna pracę w firmie Judsona i Walkera."},
+  {y:1913,lab:"1913",t:"Ząbki zamiast haczyków",d:"Sundbäck buduje zamek z ząbkami, które wchodzą jeden w drugi. Tym razem zamek naprawdę trzyma."},
+  {y:1917,lab:"1917",t:"Patent i pierwsze zamówienia",d:"Sundbäck dostaje patent na nowy zamek. Zamki trafiają do pasów na pieniądze dla marynarzy USA, których mundury nie miały kieszeni."},
+  {y:1918,lab:"1918",t:"Kombinezony lotników",d:"Marynarka wojenna USA zamawia zamki do 10 000 kombinezonów lotniczych."},
+  {y:1923,lab:"1923",t:"Kalosze „Zipper”",d:"Firma B. F. Goodrich wszywa zamki do gumowych kaloszy i nazywa je „Zipper”. Nazwa przechodzi potem na sam zamek."},
+  {y:1937,lab:"1937",t:"Zamek wygrywa z guzikami",d:"Zamek wygrywa z guzikami w rozporkach męskich spodni. Firma Walkera, w której pracował Sundbäck, przyjmuje nazwę Talon."}];
+const TY0=1846, TY1=1942, AX0=24, AX1=336, AY=150, TX=y=>AX0+(y-TY0)/(TY1-TY0)*(AX1-AX0);
+const evAt=y=>{ let k=0; EV.forEach((e,i)=>{ if(e.y<=y) k=i; }); return k; };
+function drawTime(cv,year){ const ctx=setup(cv); if(!ctx) return; const k=evAt(year), e=EV[k];
+  text(ctx,e.lab,180,42,{size:34,weight:800,align:"center",color:C.ink});
+  text(ctx,e.t,180,84,{size:15,weight:700,align:"center",color:C.accent});
+  inset(ctx,AX0-12,AY-18,AX1-AX0+24,36,18);
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(AX1,AY); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(TX(year),AY); ctx.stroke();
+  EV.forEach((ev,i)=>{ ctx.beginPath(); ctx.arc(TX(ev.y),AY,i==k?5:3.5,0,7); ctx.fillStyle=i<=k?C.accent:C.edge; ctx.fill(); });
+  emboss(ctx,(()=>{ const p=new Path2D(); p.arc(TX(year),AY,11,0,7); return p; })(),C.shell,3);
+  ctx.beginPath(); ctx.arc(TX(year),AY,4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  for(const d of [1850,1870,1890,1910,1930]) text(ctx,String(d),TX(d),AY+34,{size:12,align:"center",color:C.sub});
+  return k; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/6000)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,1); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-howe"]=()=>drawHowe(document.getElementById("cv-howe"));
+
+let lastOut=null; const slBend=document.getElementById("sl-bend");
+function updJudson(){ const d=+slBend.value, out=d>=REL1;
+  document.getElementById("ro-judson").textContent=`Zgięcie: ${d}°`;
+  drawJudson(document.getElementById("cv-judson"),d);
+  if(lastOut!==null&&out!==lastOut) haptic(out?"success":"selection"); lastOut=out;
+  document.getElementById("tx-judson").textContent = d<10
+    ? "Para leży płasko. Ciągnięcie brzegów na boki, w poprzek zapięcia, tylko dociska haczyk do oczka, więc trzyma. Zegnij prawą część palcem w górę."
+    : d<REL0 ? "Lekkie zgięcie. Haczyk wciąż siedzi w oczku. Tak wygląda zapięcie na płaskim fragmencie buta."
+    : !out ? "Duży kąt. Haczyk zaczyna się wysuwać z oczka. Na zginającym się bucie para mogła ustawić się podobnie."
+    : "Około 90°. Haczyk wypada z oczka i ta para jest rozpięta. Według patentu dopiero przy takim kącie części zapięcia Judsona się rozłączają."; }
+K.hot("cv-judson",[{x:150,y:24,w:210,h:236,drag:{slider:"sl-bend",axis:"rot",cx:P.x,cy:P.y,a0:0,a1:-90},hides:["sl-bend"],hint:"Zegnij haczyk palcem w górę"}]);
+K.bind("sl-bend",updJudson); K.onShow["s-judson"]=updJudson;
+
+const slRun=document.getElementById("sl-run"); let lastRun="";
+function updRun(){ const v=+slRun.value, kind=isSund()?1:0;
+  const st=drawRun(document.getElementById("cv-run"),kind,v), eff=kind==0?Math.round((chainState(0,v).sx-SX0)/(SX1-SX0)*100):v;
+  document.getElementById("ro-run").textContent=`Zapięte: ${eff}%`;
+  const key=kind+(st?(st.jam?"j":st.popped.length?"p":"o"):"");
+  if(lastRun&&key!=lastRun&&st&&(st.jam||st.popped.length)) haptic("selection"); lastRun=key;
+  document.getElementById("tx-run").textContent = kind==1
+    ? (v<100 ? "Ząbki Sundbäcka: suwak łączy rzędy, a każdy ząbek wchodzi we wgłębienie sąsiada. Zgięcie ich nie rozdziela." : "Zapięte do końca. Ząbki trzymają się nawzajem na całej długości, także tam, gdzie materiał się zgina.")
+    : st&&st.jam ? "Haczyki Judsona: suwak stanął na krzywym haczyku. To jedna z możliwych przyczyn częstego zacinania się, o którym piszą źródła."
+    : st&&st.popped.length ? "Haczyki Judsona: za suwakiem pary na zgięciu wyskoczyły z oczek. Tak mogło wyglądać samo rozpinanie się zapięcia."
+    : "Haczyki Judsona: przeciągnij suwak w prawo przez zgięcie materiału. Potem stuknij „Sundbäck, 1913” i porównaj."; }
+const isSund=K.toggle("tg-kind",["Haczyki Judsona","Ząbki Sundbäcka"],()=>updRun());
+const tgKind=document.getElementById("tg-kind");
+K.hot("cv-run",[
+  {x:20,y:4,w:156,h:40,tap:()=>{ if(isSund()) tgKind.click(); },hides:["tg-kind"],hint:"Stuknij Judsona albo Sundbäcka"},
+  {x:184,y:4,w:156,h:40,tap:()=>{ if(!isSund()) tgKind.click(); }},
+  {x:0,y:48,w:360,h:168,drag:{slider:"sl-run",axis:"x"},hides:["sl-run"],hint:"Przeciągnij suwak zamka w prawo"}]);
+K.bind("sl-run",updRun); K.onShow["s-sundback"]=updRun;
+
+const slYear=document.getElementById("sl-year"); let lastEv=-1;
+function updTime(){ const y=+slYear.value; document.getElementById("ro-time").textContent=`Rok: ${y}`;
+  drawTime(document.getElementById("cv-time"),y); const k=evAt(y);
+  if(lastEv>=0&&k!=lastEv) haptic("selection"); lastEv=k;
+  document.getElementById("tx-time").textContent=EV[k].d; }
+K.hot("cv-time",[{x:0,y:100,w:360,h:116,drag:{slider:"sl-year",axis:"x"},hides:["sl-year"],hint:"Przeciągnij po osi czasu"}]);
+K.bind("sl-year",updTime); K.onShow["s-time"]=updTime;
+
+K.start();
+</script>
+</body></html>

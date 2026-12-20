@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Touchscreen gloves</title>
+<script type="application/json" id="meta">{"number":7,"slug":"touchscreen-gloves","title":{"pl":"Rękawiczki do ekranu","en":"Touchscreen gloves"},"release_date":"2026-12-07","icon":"hand.raised.fill","category":"Clothing"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #007 · Clothing</p>
+  <h1>Why can't a screen feel a finger in a glove?</h1>
+  <p>On a freezing day you tap the screen in a wool glove and nothing happens. The phone acts like you aren't there.</p>
+  <p>In a “touchscreen” glove, the screen responds right away. And from the outside, the two look almost the same.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Two phones: a touch with a regular glove and with a touchscreen glove"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>A touchscreen glove is knitted too. Why does the screen sense it, but not a regular one?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">It has thinner fingertips, so your finger is closer to the glass</button>
+    <button class="opt" data-i="1">It has threads in the fingertips that conduct electricity</button>
+    <button class="opt" data-i="2">Its fingertips are rough and rub harder on the glass</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we look at the threads in the fingertips.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-field" hidden>
+  <h2>The screen looks for a conductor</h2>
+  <p>A quick reminder from the touchscreen lesson. Under the glass lies a grid of transparent electrodes, strips that conduct electricity. The controller (a small chip) constantly measures the electric field between them.</p>
+  <p>Your body conducts electricity. A finger near the glass takes over part of the field, and the controller sees that drop. The screen doesn't measure pressure.</p>
+  <p>That's why a sausage held in your hand works too. It's moist and salty, so it conducts electricity much like a finger. A plastic pen doesn't conduct and barely changes the field.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-layer" hidden>
+  <h2>Wool is an insulator, and a gap</h2>
+  <p>Wool and polyester don't conduct electricity. They're insulators. Between their fibers there's also air, which doesn't conduct either.</p>
+  <p>So the glove pushes your finger away from the glass, and nothing connects it to the glass. The farther the finger, the less it changes the field. The controller counts a touch only when the change crosses a threshold.</p>
+  <div class="card"><canvas id="cv-layer" data-h="0.96" aria-label="Cross-section: a gloved finger above the screen glass, and the signal strength"></canvas></div>
+  <div class="center"><span class="readout" id="ro-layer">Thickness: 0 mm</span></div>
+  <input type="range" id="sl-layer" min="0" max="40" value="0" step="1" aria-label="Glove thickness">
+  <div class="scale"><span>0 mm</span><span>2 mm</span><span>4 mm</span></div>
+  <button class="chip" id="tg-thread" aria-pressed="false"></button>
+  <p class="sub" id="tx-layer" style="margin-top:12px;min-height:6em">Pull the finger in the drawing upward to put on a thicker and thicker glove.</p>
+  <p class="note">The numbers in the drawing are illustrative.</p>
+  <details><summary>Deeper: why distance hurts so much</summary><div>
+    <p>The electrode under the glass and the finger act like two plates of a capacitor. The capacitance of such a pair drops as the plates move apart. In a simple model of two flat plates, twice the gap gives half the capacitance.</p>
+    <p>So the glove's thickness adds to the glass's thickness. The finger is farther away, its effect on the field weakens, and the change may not reach the threshold.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-threads" hidden>
+  <h2>Threads that conduct</h2>
+  <p>Touchscreen gloves have conductive threads woven into the fingertips. Often it's nylon coated with a thin layer of silver. Yarn with copper or carbon fiber is used too.</p>
+  <p>Such a thread touches your skin on the inside and the glass on the outside. It forms a conductive bridge. To the screen, the fingertip becomes an extension of your finger.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Use the slider to see what these threads do." data-no="Your guess: “{typ}”. The screen doesn't measure pressure or friction, and thinner wool is still an insulator. What matters is a conductive bridge from finger to glass. See it on the slider."></div>
+  <div class="card"><canvas id="cv-threads" data-h="0.82" aria-label="Magnified glove fingertip: regular and conductive threads"></canvas></div>
+  <div class="center"><span class="readout" id="ro-threads">Conductive threads: 0%</span></div>
+  <input type="range" id="sl-threads" min="0" max="100" value="0" step="5" aria-label="Share of conductive threads in the fingertip">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-threads" style="margin-top:12px;min-height:6em">Slide your finger to the right across the fingertip to weave in more and more conductive threads.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-practice" hidden>
+  <h2>Touchscreen gloves in practice</h2>
+  <p>Often the conductive threads are only in the thumb and index finger, because those are what you use most on a phone.</p>
+  <p>What matters is that the conductive material goes all the way through: from the finger side to the screen side. A patch stuck only on the outside, over a thick lining, doesn't connect to your skin. So it may work poorly.</p>
+  <p>Some phones have a higher screen sensitivity setting, for example for gloves. The controller then lowers the threshold and catches a weaker signal. It helps with thin gloves, but the screen reacts more often to accidental touches.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how touchscreen gloves work. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Thin or thick</h2>
+  <p>You have a thin and a thick wool glove. Neither has conductive threads. With which one will the screen get a stronger signal?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The thick one, because it presses harder on the glass</button>
+    <button class="opt">The same with both, because it's the same wool</button>
+    <button class="opt">The thin one, because the finger is closer to the glass</button>
+  </div>
+  <div class="fb" hidden data-ok="Wool doesn't conduct, so what matters is the distance from finger to glass. A thinner layer pushes it away less, so the signal weakens less. Whether it crosses the threshold is a separate matter." data-no="Wool doesn't conduct electricity, so the distance from finger to glass decides. A thinner layer means the finger is closer to the glass and the signal is stronger."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Instead of a stylus</h2>
+  <p>You have no stylus, and your fingers are in regular gloves. Which of these, held in your hand, will the screen sense like a finger?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">A sausage straight from the fridge</button>
+    <button class="opt">A plastic teaspoon</button>
+    <button class="opt">A rubber eraser</button>
+  </div>
+  <div class="fb" hidden data-ok="A sausage is moist and salty, so it conducts electricity. It steals the field like a finger. Plastic and rubber are insulators." data-no="Plastic and rubber are insulators and barely change the field. A sausage is moist and salty, so it conducts electricity like a finger."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Worn fingertips</h2>
+  <p>After two winters, the conductive threads in the fingertip have worn away. Few are left. What happens?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The screen responds better, because the fingertip is thinner</button>
+    <button class="opt">The signal weakens and the screen may stop responding</button>
+    <button class="opt">Nothing changes if you press harder</button>
+  </div>
+  <div class="fb" hidden data-ok="Fewer threads means fewer conductive bridges from finger to glass. The signal weakens and may drop below the threshold." data-no="The screen doesn't measure pressure. Fewer conductive threads means a weaker bridge from finger to glass, so the signal may drop below the threshold."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Higher sensitivity</h2>
+  <p>You turn on higher screen sensitivity in your phone's settings. What changes?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The screen starts measuring how hard you press</button>
+    <button class="opt">The wool starts conducting electricity</button>
+    <button class="opt">A weaker signal is enough for a touch</button>
+  </div>
+  <div class="fb" hidden data-ok="Higher sensitivity means a lower threshold. A weak signal through a thin glove can cross it. The price is more accidental touches." data-no="The glove doesn't change, and pressure still doesn't count. The threshold changes: the controller accepts a weaker signal than usual as a touch."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A patch on the outside</h2>
+  <p>Someone stuck a conductive patch on the outside of a thick glove with a warm lining. How will it work?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Possibly poorly: nothing conductive connects the patch to the finger</button>
+    <button class="opt">Like a bare finger, because the patch itself conducts</button>
+    <button class="opt">Better than a bare finger, because the patch is wider</button>
+  </div>
+  <div class="fb" hidden data-ok="The patch conducts, but a thick lining, an insulator, separates it from the finger. The conductive bridge has to run from the skin all the way to the glass." data-no="The patch alone isn't enough. A thick lining, an insulator, separates it from the finger. The conductive bridge has to run from the skin all the way to the glass."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In the winter of 2010, sales of frozen sausages from the company CJ jumped in South Korea. The media reported that shoppers used them as an iPhone stylus, so they wouldn't have to take off their gloves in the cold.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. Winter doesn't scare you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A phone touchscreen responds to a conductor connected to your body: a finger, a stylus with a conductive tip, even a sausage in your hand. Plastic and rubber don't work, and pressure does nothing.</li>
+    <li>Wool and polyester are insulators. They push the finger away from the glass, so the signal weakens. The thicker the layer, the weaker the signal.</li>
+    <li>A touchscreen glove has conductive threads in the fingertips, such as silver-plated nylon. They must connect skin to glass. When they wear out, the signal weakens.</li>
+    <li>Higher screen sensitivity means a lower threshold. It helps with thin gloves, but the screen reacts by accident more often.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>A capacitive screen responds to a conductor, the body conducts, ordinary gloves don't work, conductive styluses and gloves, higher sensitivity and false touches: en.wikipedia.org/wiki/Touchscreen</p>
+    <p>Capacitance drops as the plate spacing grows (C = εA/d): en.wikipedia.org/wiki/Capacitor</p>
+    <p>Silver-plated nylon, threads in the thumb and index finger, conduction from the finger side outward, drawbacks of stick-on patches: patent US8528117B2 (patents.google.com/patent/US8528117B2)</p>
+    <p>Copper yarn in the fingertips: gearpatrol.com/outdoors/smartphone-compatible-gloves-explained</p>
+    <p>Carbon fibers in the fingertips, regular gloves made of insulating materials: franz-mensch.de/en/faq/touchscreen-gloves</p>
+    <p>CJ sausages as a stylus in South Korea, 2010: engadget.com/2010/03/05/sausage-stylus-comes-to-the-us</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const GLASS="rgba(191,214,238,.95)", FABRIC="#D9D0C4", FIBER="rgba(140,124,104,.45)", THR=40;
+const fmt=v=>v.toFixed(1);
+
+// ---------- wspólne: status, panel sygnału, szkło z elektrodami ----------
+function status(ctx,on,txt){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.ok:C.edge; ctx.fill();
+  text(ctx,txt.toUpperCase(),30,14,{size:12.5,weight:700}); }
+function panel(ctx,y0,s){ inset(ctx,8,y0,344,64,16);
+  text(ctx,"SIGNAL AT THE MEASURING POINT",22,y0+16,{size:12.5,weight:700,color:C.sub});
+  text(ctx,`${Math.round(s)}%`,338,y0+16,{size:13,weight:700,align:"right",mono:true,color:s>=THR?C.accent:C.sub});
+  const bx=22, bw=316, by=y0+28; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
+  if(s>0.5){ ctx.fillStyle=s>=THR?C.accent:C.edge; ctx.fill(rr(bx,by,Math.max(12,bw*s/100),12,6)); }
+  const tx=bx+bw*THR/100; ctx.beginPath(); ctx.moveTo(tx,by-3); ctx.lineTo(tx,by+15); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"threshold",tx,y0+54,{size:12,weight:600,align:"center",color:C.sub}); }
+// szkło od gy do gy+gh, pod nim komora z elektrodami; zwraca y elektrod
+const ELX=[60,120,180,240,300];
+function screenBase(ctx,gy,gh,lit){ const by=gy+gh;
+  emboss(ctx,rr(14,by,332,30,8),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(22,by+4,316,20,5));
+  ctx.fillStyle=GLASS; const g=rr(14,gy,332,gh,3); ctx.fill(g); ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=1; ctx.stroke(g);
+  const ey=by+11; ELX.forEach(x=>{ const a=lit(x); ctx.fillStyle=a>0?`rgba(90,139,200,${.35+.65*a})`:"#8E96A1"; ctx.fill(rr(x-18,ey,36,6,2)); });
+  return ey; }
+// tekstura dzianiny w ścieżce
+function knit(ctx,path){ ctx.save(); ctx.fillStyle=FABRIC; ctx.fill(path); ctx.clip(path); ctx.strokeStyle=FIBER; ctx.lineWidth=1.2;
+  for(let y=0;y<400;y+=7) for(let x=(y/7%2)*5;x<360;x+=10){ ctx.beginPath(); ctx.arc(x,y,3.2,Math.PI*.15,Math.PI*.85); ctx.stroke(); }
+  ctx.restore(); }
+
+// ---------- haczyk: dwa telefony, dwie rękawiczki ----------
+const PH=[{cx:95,label:"Regular glove",works:false},{cx:265,label:"Touchscreen glove",works:true}];
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  const touchY=132, k=(Math.sin(ph)*.5+.5), tip=touchY-34*(1-Math.min(1,k*1.25)), touching=tip>=touchY-0.5;
+  PH.forEach(p=>{ const x=p.cx-58;
+    emboss(ctx,rr(x,26,116,172,20),C.shell,6); ctx.fillStyle=C.darkpart; ctx.fill(rr(x+8,36,100,152,12));
+    const lit=p.works&&touching;
+    ctx.fillStyle=lit?"#3D5F8C":"#4A525D"; ctx.fill(rr(x+12,40,92,144,9));
+    for(let i=0;i<3;i++){ ctx.fillStyle="rgba(255,255,255,.18)"; ctx.fill(rr(x+22,56+i*22,72-i*18,8,4)); }
+    if(lit){ for(let r=10;r<=34;r+=12){ ctx.beginPath(); ctx.arc(p.cx,touchY,r,0,7); ctx.strokeStyle=`rgba(191,214,238,${.9-r/45})`; ctx.lineWidth=2; ctx.stroke(); } }
+    // palec w rękawiczce z góry
+    const f=rr(p.cx-20,-30,40,tip+30,[0,0,20,20]); knit(ctx,f); ctx.strokeStyle="rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(f);
+    text(ctx,p.label,p.cx,222,{size:12.5,weight:700,align:"center",color:lit?C.accent:C.ink}); });
+  return touching; }
+
+// ---------- warstwa: palec w rękawiczce nad szkłem ----------
+const GY=226, GH=14, S=14, FX=120, FW=120, FTOP=60;
+function signalLayer(th,thread){ if(thread&&th>0) return 95-th*1.5; return 100/(1+th/0.8); }
+function drawLayer(cv,th,thread){ const ctx=setup(cv); if(!ctx) return null;
+  const s=signalLayer(th,thread), on=s>=THR, t=th*S, fb=GY-t;
+  status(ctx,on,on?"Touch detected":"Signal too weak: no touch");
+  const lit=x=>x==180?(s/100):0;
+  const ey=screenBase(ctx,GY,GH,lit);
+  // rękawiczka (otacza palec, grubość t)
+  if(t>0.5){ const g=rr(FX-t,FTOP,FW+2*t,GY-FTOP,[0,0,55+t,55+t]); knit(ctx,g);
+    ctx.strokeStyle="rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(g);
+    if(thread){ ctx.save(); ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.lineCap="round";
+      for(let x=FX+28;x<=FX+FW-28;x+=16){ ctx.beginPath(); for(let y=fb;y<=GY;y+=1){ const xx=x+2.2*Math.sin((y-fb)/3); y==fb?ctx.moveTo(xx,y):ctx.lineTo(xx,y); } ctx.stroke(); }
+      ctx.restore(); } }
+  // palec
+  emboss(ctx,rr(FX,FTOP,FW,fb-FTOP,[0,0,55,55]),C.warm,5);
+  // pole: od elektrody pomiarowej w górę
+  const reach=thread&&t>0.5?GY:fb;
+  ctx.save(); ctx.setLineDash([4,4]); ctx.lineWidth=2; ctx.strokeStyle=`rgba(90,139,200,${.15+.85*s/100})`;
+  [-30,0,30].forEach(dx=>{ ctx.beginPath(); ctx.moveTo(180+dx*.4,ey-2); ctx.lineTo(180+dx,reach); ctx.stroke(); });
+  ctx.restore();
+  // etykiety
+  callout(ctx,"Finger",180,40,180,FTOP+30);
+  if(t>0.5) callout(ctx,"Glove",62,40,FX-t/2,FTOP+40);
+  if(thread&&t>4) callout(ctx,"Conductive threads",290,40,FX+FW-28,GY-t/2);
+  callout(ctx,"Glass",322,190,306,GY+5);
+  callout(ctx,"Electrodes",44,196,60,ey+3);
+  panel(ctx,278,s);
+  return {s,on}; }
+
+// ---------- opuszka w powiększeniu: udział nitek przewodzących ----------
+const NC=20, X0=36, DX=16, ROWS=[106,122,138,154], SKIN=[36,92], TG=170, TGH=16, BASE=100/(1+2/0.8);
+function condCols(k){ const set=new Set(); for(let j=0;j<k;j++) set.add(Math.round((j+.5)*NC/k-.5)); return set; }
+function signalThreads(k){ return BASE+(95-BASE)*(1-Math.exp(-k/3)); }
+function drawThreads(cv,p){ const ctx=setup(cv); if(!ctx) return null;
+  const k=Math.round(p/100*NC), cols=condCols(k), s=signalThreads(k), on=s>=THR;
+  status(ctx,on,on?"Touch detected":"Signal too weak: no touch");
+  // skóra
+  emboss(ctx,rr(14,SKIN[0],332,SKIN[1]-SKIN[0],[4,4,10,10]),C.warm,4);
+  text(ctx,"FINGER SKIN",28,SKIN[0]+16,{size:12.5,weight:700,color:C.sub});
+  // tkanina: tło i przekroje nitek
+  ctx.fillStyle="rgba(217,208,196,.55)"; ctx.fill(rr(14,SKIN[1]+4,332,TG-SKIN[1]-8,6));
+  const lit=x=>{ let n=0; cols.forEach(c=>{ const cx=X0+c*DX; if(Math.abs(cx-x)<30) n++; }); return n?Math.min(1,.4+.2*n):0; };
+  for(let c=0;c<NC;c++){ const x=X0+c*DX, cond=cols.has(c);
+    if(cond){ ctx.beginPath(); ctx.moveTo(x,SKIN[1]-2); ctx.lineTo(x,TG+1); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(); }
+    ROWS.forEach(y=>{ ctx.beginPath(); ctx.arc(x,y,6.5,0,7); ctx.fillStyle=cond?C.accent:"#C9BCAB"; ctx.fill();
+      ctx.strokeStyle=cond?"#3F6FA8":"rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(); }); }
+  const ey=screenBase(ctx,TG,TGH,lit);
+  text(ctx,"GLASS",28,TG+TGH/2,{size:12,weight:700,color:"#3F6FA8"});
+  panel(ctx,228,s);
+  return {s,on,k}; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/600); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,Math.PI/2); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastLayerOn=null; const slLayer=document.getElementById("sl-layer");
+const hasThread=K.toggle("tg-thread",["Weave in conductive threads","Remove conductive threads"],()=>updLayer());
+function updLayer(){ const th=slLayer.value/10, thread=hasThread();
+  const r=drawLayer(document.getElementById("cv-layer"),th,thread); if(!r) return;
+  document.getElementById("ro-layer").textContent=`Thickness: ${th==0?"0":fmt(th)} mm`;
+  if(lastLayerOn!==null&&r.on!==lastLayerOn) haptic("selection"); lastLayerOn=r.on;
+  document.getElementById("tx-layer").textContent = th==0
+    ? "Bare finger: it touches the glass and the signal is strongest. Pull the finger in the drawing upward to put on a glove."
+    : thread ? "Conductive threads run through the fabric from finger to glass. Thickness almost stops mattering: the signal is close to that of a bare finger."
+    : r.on ? "A thin layer weakens the signal, but it still crosses the threshold. That's why very thin gloves sometimes work."
+    : "The layer is too thick. The finger is far from the glass and nothing connects it to the glass. The signal doesn't reach the threshold, so the screen sees nothing."; }
+K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},tap:()=>{ if(+slLayer.value>0||hasThread()) document.getElementById("tg-thread").click(); },hides:["sl-layer","tg-thread"],hint:"Pull the finger up"},{x:0,y:0,w:0,h:0,hint:"Tap the glove: threads"}]);
+K.bind("sl-layer",updLayer); K.onShow["s-layer"]=updLayer;
+
+let lastThrOn=null; const slThr=document.getElementById("sl-threads");
+function updThreads(){ const p=+slThr.value; const r=drawThreads(document.getElementById("cv-threads"),p); if(!r) return;
+  document.getElementById("ro-threads").textContent=`Conductive threads: ${p}%`;
+  if(lastThrOn!==null&&r.on!==lastThrOn) haptic("selection"); lastThrOn=r.on;
+  document.getElementById("tx-threads").textContent = r.k==0
+    ? "Without conductive threads, the fingertip is just an insulator. The finger is too far from the glass, so the signal doesn't reach the threshold."
+    : r.k<=3 ? "Even a few threads form a bridge from skin to glass. The signal crosses the threshold, but it's still weak."
+    : "The more conductive threads touch the glass, the larger the conductive area. The signal grows and approaches that of a bare finger."; }
+K.hot("cv-threads",[{x:14,y:SKIN[0],w:332,h:TG+TGH-SKIN[0],drag:{slider:"sl-threads",axis:"x"},hides:["sl-threads"],hint:"Slide the finger right"}]);
+K.bind("sl-threads",updThreads); K.onShow["s-threads"]=updThreads;
+
+K.start();
+</script>
+</body></html>

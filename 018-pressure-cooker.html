@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Szybkowar</title>
+<script type="application/json" id="meta">{"number":18,"slug":"pressure-cooker","title":{"pl":"Szybkowar","en":"Pressure cooker"},"release_date":"2026-12-18","icon":"gauge.with.needle.fill","category":"Kuchnia"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #018 · Kuchnia</p>
+  <h1>Jak szybkowar skraca gotowanie, skoro palnik grzeje tak samo?</h1>
+  <p>Podkręć gaz pod zwykłym garnkiem na maksimum. Woda zawrze mocniej, ale termometr dalej pokaże około 100 °C.</p>
+  <p>A w szybkowarze na tym samym palniku ziemniaki miękną kilka razy szybciej.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Otwarty garnek z wrzącą wodą i termometrem pokazującym 100 stopni"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Szybkowar ma szczelną pokrywę. Dlaczego jedzenie gotuje się w nim szybciej?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Para pod pokrywą jest gorętsza od wody i dogrzewa jedzenie z góry</button>
+    <button class="opt" data-i="1">Wyższe ciśnienie sprawia, że woda wrze dopiero w wyższej temperaturze</button>
+    <button class="opt" data-i="2">Ciśnienie wciska gorącą wodę głęboko w jedzenie i rozmiękcza je od środka</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy szczelnej pokrywie.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-stuck" hidden>
+  <h2>Dlaczego woda utyka na 100 °C</h2>
+  <p>Gdy woda się nagrzewa, część cząsteczek ucieka z niej jako para. Im cieplej, tym para mocniej się rozpycha.</p>
+  <p>Wrzenie zaczyna się, gdy bańki pary w głębi wody są w stanie rozepchnąć wodę i powietrze, które naciskają na nie z góry. Nad morzem dzieje się to przy około 100 °C.</p>
+  <p>Potem każde dodatkowe ciepło idzie na zamianę wody w parę, a nie na podgrzewanie. Mocniejszy ogień daje więcej pary, ale nie wyższą temperaturę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-curve" hidden>
+  <h2>Temperatura wrzenia zależy od ciśnienia</h2>
+  <p>Ciśnienie to siła, z jaką gaz naciska na każdy kawałek powierzchni. Mierzy się je w barach. Powietrze nad morzem naciska z siłą około 1 bara.</p>
+  <p>Mniejszy nacisk z góry: bańki pary powstają łatwiej i woda wrze w niższej temperaturze. Większy nacisk: woda musi być gorętsza, żeby zawrzeć.</p>
+  <div class="card"><canvas id="cv-curve" data-h="0.8" aria-label="Wykres: temperatura wrzenia wody zależnie od ciśnienia"></canvas></div>
+  <div class="center"><span class="readout" id="ro-curve">1,01 bara · 100 °C</span></div>
+  <input type="range" id="sl-curve" min="50" max="210" value="101" aria-label="Ciśnienie nad wodą">
+  <div class="scale"><span>0,5 bara</span><span>1,3 bara</span><span>2,1 bara</span></div>
+  <p class="sub" id="tx-curve" style="min-height:6em">Przeciągnij niebieską kropkę po wykresie w bok i zobacz, przy jakiej temperaturze woda zacznie wrzeć.</p>
+  <details><summary>Głębiej: skąd te liczby</summary><div>
+    <p>Krzywa na wykresie powstała z tablic: dla każdej temperatury podają one ciśnienie pary wodnej. Woda wrze tam, gdzie to ciśnienie zrówna się z ciśnieniem nad wodą.</p>
+    <p>Dokładnie nad morzem ciśnienie wynosi średnio 1,013 bara. Szybkowary pracują zwykle przy 0,8–1 bara więcej niż na zewnątrz, czyli razem około 1,8–2 barów.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-lid" hidden>
+  <h2>Szczelna pokrywa zatrzymuje parę</h2>
+  <p>Pokrywa szybkowaru zamyka się na gumowej lub silikonowej uszczelce. Para nie ma którędy uciec, więc zbiera się nad wodą. Im więcej pary w tej samej przestrzeni, tym większe ciśnienie.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Zobacz na rysunku, jak to się dzieje." data-no="Twój typ: „{typ}”. To nie to: para i wrząca woda mają tę samą temperaturę, a jedzenie mięknie od ciepła, nie od nacisku. Chodzi o to, że wyższe ciśnienie podnosi temperaturę wrzenia. Zobacz na rysunku."></div>
+  <div class="card"><canvas id="cv-lid" data-h="1.06" aria-label="Przekrój szybkowaru: woda, para, zawory, uszczelka i blokada"></canvas></div>
+  <div class="center"><span class="readout" id="ro-lid">Czas grzania: 0%</span></div>
+  <input type="range" id="sl-lid" min="0" max="100" value="0" aria-label="Czas grzania">
+  <div class="scale"><span>Start</span><span>Wrzenie</span><span>Pełne ciśnienie</span></div>
+  <p class="sub" id="tx-lid" style="min-height:6em">Przesuń suwak: palnik grzeje zamknięty szybkowar.</p>
+  <p>Ciśnienie rośnie do około 1 bara więcej niż na zewnątrz. Woda wrze wtedy dopiero w około 120 °C. Tak gorąca woda gotuje znacznie szybciej: czas często spada do mniej więcej jednej trzeciej.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-valves" hidden>
+  <h2>Zawory pilnują ciśnienia</h2>
+  <p>Zawór roboczy to mały otwór w pokrywie przykryty ciężarkiem albo zamknięty sprężyną. Para podnosi ciężarek dopiero wtedy, gdy jej ciśnienie pokona jego ciężar. Wtedy nadmiar pary uchodzi z sykiem, a ciśnienie zostaje na stałym poziomie.</p>
+  <p>Cięższy ciężarek lub mocniejsza sprężyna oznacza wyższe ciśnienie w garnku, a więc i wyższą temperaturę.</p>
+  <p>Zawór bezpieczeństwa to zapas: otwiera się przy trochę wyższym ciśnieniu, na przykład gdy zawór roboczy zatka się kawałkiem jedzenia.</p>
+  <p>Blokada pokrywy nie pozwala zdjąć pokrywy, dopóki w garnku jest ciśnienie. Pokrywę otwiera się, gdy ciśnienie spadnie, tak jak opisuje instrukcja danego szybkowaru.</p>
+  <details><summary>Głębiej: jak zejść z ciśnieniem</summary><div>
+    <p>Po gotowaniu można odstawić garnek i poczekać, aż sam ostygnie. Para skrapla się wtedy z powrotem w wodę i ciśnienie powoli spada.</p>
+    <p>Można też wypuścić parę zaworem albo schłodzić pokrywę, jeśli pozwala na to instrukcja. Wybór sposobu wpływa na to, jak długo jedzenie jeszcze się gotuje.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-mountain" hidden>
+  <h2>W górach woda wrze niżej</h2>
+  <p>Im wyżej, tym mniej powietrza nad nami i tym słabiej ono naciska. Woda w otwartym garnku wrze więc w niższej temperaturze, a makaron czy ziemniaki gotują się dłużej.</p>
+  <p>Zawór roboczy szybkowaru trzyma ciśnienie o stałą wartość wyższe niż na zewnątrz. W górach szybkowar też jest więc trochę chłodniejszy niż nad morzem, ale wciąż dużo gorętszy niż otwarty garnek.</p>
+  <div class="card"><canvas id="cv-alt" data-h="0.92" aria-label="Wysokość w górach i temperatura wrzenia w garnku oraz w szybkowarze"></canvas></div>
+  <div class="center"><span class="readout" id="ro-alt">Wysokość: 0 m</span></div>
+  <input type="range" id="sl-alt" min="0" max="5000" value="0" step="100" aria-label="Wysokość nad poziomem morza">
+  <div class="scale"><span>0 m</span><span>2500 m</span><span>5000 m</span></div>
+  <p class="sub" id="tx-alt" style="min-height:6em">Przeciągnij kropkę po zboczu w górę i wejdź wyżej.</p>
+  <p class="sub">Na szczycie Mount Everestu (8848 m) woda w otwartym garnku wrze już w około 71 °C.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa szybkowar. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Więcej gazu</h2>
+  <p>Woda w otwartym garnku nad morzem już wrze. Podkręcasz gaz na maksimum. Co się zmieni?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Woda nagrzeje się do około 110 °C</button>
+    <button class="opt">Woda przestanie wrzeć i zacznie stygnąć</button>
+    <button class="opt">Szybciej zamieni się w parę, dalej około 100 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="Wrząca woda zużywa dodatkowe ciepło na zamianę w parę. Bez wyższego ciśnienia nie zrobi się gorętsza." data-no="Wrząca woda zużywa dodatkowe ciepło na zamianę w parę. Temperatura zostaje przy około 100 °C, bo ciśnienie się nie zmieniło."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Pęknięta uszczelka</h2>
+  <p>Uszczelka w pokrywie pękła i para uchodzi szczeliną. Jak będzie się gotować?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Jak w zwykłym garnku, w około 100 °C</button>
+    <button class="opt">Szybciej, bo para krąży po całym garnku</button>
+    <button class="opt">Jak w szybkowarze, bo pokrywa leży na miejscu</button>
+  </div>
+  <div class="fb" hidden data-ok="Para ucieka, więc ciśnienie nie rośnie. Bez wyższego ciśnienia woda wrze w około 100 °C, jak w zwykłym garnku." data-no="Sama pokrywa nie wystarczy. Para ucieka szczeliną, ciśnienie nie rośnie i woda wrze w około 100 °C, jak w zwykłym garnku."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Cięższy ciężarek</h2>
+  <p>Na zaworze roboczym kładziesz cięższy ciężarek (pasujący do tego modelu). Co się stanie w garnku?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nic, ciężarek nie wpływa na ciśnienie</button>
+    <button class="opt">Ciśnienie i temperatura wzrosną</button>
+    <button class="opt">Para zacznie uchodzić wcześniej</button>
+  </div>
+  <div class="fb" hidden data-ok="Para musi pokonać większy ciężar, zanim ucieknie. Ciśnienie rośnie wyżej, więc woda wrze w wyższej temperaturze." data-no="Para podnosi ciężarek dopiero, gdy pokona jego ciężar. Cięższy ciężarek oznacza wyższe ciśnienie, a więc wyższą temperaturę wrzenia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Schronisko na 3000 m</h2>
+  <p>Gotujesz makaron w otwartym garnku w schronisku na wysokości 3000 m. Czego się spodziewać?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wrze w 100 °C, jak wszędzie</button>
+    <button class="opt">Wrze wyżej, bo jest zimniej</button>
+    <button class="opt">Wrze w około 90 °C i gotuje się dłużej</button>
+  </div>
+  <div class="fb" hidden data-ok="Powietrze naciska tam słabiej, więc woda wrze w około 90 °C. Chłodniejsza woda gotuje wolniej." data-no="Liczy się ciśnienie, nie temperatura powietrza. Na 3000 m powietrze naciska słabiej, więc woda wrze w około 90 °C i makaron gotuje się dłużej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Szybkowar na 5000 m</h2>
+  <p>Ten sam szybkowar zabierasz na wysokość 5000 m. W jakiej temperaturze zawrze w nim woda?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Około 112 °C: mniej niż nad morzem</button>
+    <button class="opt">Około 120 °C: tyle samo co nad morzem</button>
+    <button class="opt">Około 83 °C: tyle co w otwartym garnku</button>
+  </div>
+  <div class="fb" hidden data-ok="Zawór dodaje stałą wartość do ciśnienia na zewnątrz. Na zewnątrz jest go mniej, więc w środku też trochę mniej, ale i tak dużo więcej niż w otwartym garnku." data-no="Zawór trzyma ciśnienie o stałą wartość wyższe niż na zewnątrz. W górach na zewnątrz jest niższe, więc w szybkowarze woda wrze w około 112 °C."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Przodka szybkowaru zbudował francuski fizyk Denis Papin. W 1679 roku przedstawił w Londynie, w Royal Society, swój „parowy rozkładacz” (ang. steam digester): szczelny kocioł z zaworem bezpieczeństwa, który miał skracać gotowanie.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Szybkowar nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Temperatura wrzenia zależy od ciśnienia. W otwartym garnku nad morzem woda nie przekroczy około 100 °C, nawet na mocnym ogniu.</li>
+    <li>Szczelna pokrywa z uszczelką zatrzymuje parę. Ciśnienie rośnie do około 1 bara więcej niż na zewnątrz, a woda wrze w około 120 °C.</li>
+    <li>Zawór roboczy wypuszcza nadmiar pary i trzyma stałe ciśnienie. Cięższy ciężarek daje wyższe ciśnienie. Zawór bezpieczeństwa jest zapasem, a blokada trzyma pokrywę, dopóki jest ciśnienie.</li>
+    <li>W górach woda wrze niżej (na 3000 m około 90 °C). Szybkowar też jest tam trochę chłodniejszy, ale wciąż dużo gorętszy od garnka.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Ciśnienie pracy 0,8–1 bara ponad otoczenie (ok. 1,8–2 bara razem), woda wrze w ok. 120–121 °C, czas gotowania zwykle ok. 1/3, uszczelka, zawór roboczy z ciężarkiem lub sprężyną, zawory bezpieczeństwa, blokada pokrywy, sposoby zejścia z ciśnieniem, dłuższe gotowanie w górach, Papin 1679: https://en.wikipedia.org/wiki/Pressure_cooking</p>
+    <p>Wrzenie przy 100 °C nad morzem, temperatura wrzenia zależnie od wysokości (2000 m: 93,4 °C; 3000 m: 90,0 °C; 5000 m: 82,8 °C), Mount Everest 8848 m i ok. 71 °C: https://en.wikipedia.org/wiki/Boiling_point</p>
+    <p>Ciśnienie pary wodnej w 60–100 °C (krzywa na wykresie): https://en.wikipedia.org/wiki/Vapour_pressure_of_water</p>
+    <p>Temperatura wrzenia wody powyżej 1,013 bara (krzywa na wykresie): https://www.engineeringtoolbox.com/boiling-point-water-d_926.html</p>
+    <p>Ciśnienie powietrza na wysokości 0–5000 m (atmosfera standardowa): https://www.engineeringtoolbox.com/standard-atmosphere-d_604.html</p>
+    <p>Średnie ciśnienie nad morzem 1013,25 hPa: https://en.wikipedia.org/wiki/Atmospheric_pressure</p>
+    <p>Denis Papin, parowy rozkładacz z zaworem bezpieczeństwa, Royal Society 1679: https://en.wikipedia.org/wiki/Denis_Papin</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const fmt=(v,d)=>v.toFixed(d).replace(".",",");
+
+// ---------- fizyka: krzywa wrzenia i ciśnienie w górach (dane ze źródeł) ----------
+// [°C, kPa]: 60–100 °C ciśnienie pary wodnej (Wikipedia), 107–129 °C tablica Engineering ToolBox
+const BOIL=[[60,19.95],[70,31.20],[80,47.41],[90,70.18],[100,101.42],[107,131.0],[112,151.7],[117,179.3],[121,206.8],[125,234.4],[129,262.0]];
+function boilT(kPa){ const P=BOIL; if(kPa<=P[0][1]) return P[0][0]; if(kPa>=P[P.length-1][1]) return P[P.length-1][0];
+  for(let i=0;i<P.length-1;i++){ const [t1,p1]=P[i],[t2,p2]=P[i+1]; if(kPa<=p2){ const f=(Math.log(kPa)-Math.log(p1))/(Math.log(p2)-Math.log(p1)); return t1+f*(t2-t1); } } }
+// [m, kPa]: atmosfera standardowa
+const ALT=[[0,101.3],[1000,89.88],[2000,79.50],[3000,70.12],[4000,61.66],[5000,54.05]];
+function altP(h){ for(let i=0;i<ALT.length-1;i++){ const [h1,p1]=ALT[i],[h2,p2]=ALT[i+1]; if(h<=h2){ const f=(h-h1)/(h2-h1); return Math.exp(Math.log(p1)+f*(Math.log(p2)-Math.log(p1))); } } return ALT[ALT.length-1][1]; }
+const GAUGE=100; // kPa: zawór roboczy trzyma ok. 1 bar ponad otoczenie
+const SEA=101.3;
+
+// ---------- wspólne: płomienie ----------
+function flames(ctx,x0,x1,y,ph,power){ const n=Math.round((x1-x0)/20);
+  for(let i=0;i<=n;i++){ const x=x0+i*(x1-x0)/n, h=(10+6*power)*(0.8+0.2*Math.sin(ph*3+i*1.7));
+    ctx.beginPath(); ctx.moveTo(x-5,y); ctx.quadraticCurveTo(x-4,y-h*0.6,x,y-h); ctx.quadraticCurveTo(x+4,y-h*0.6,x+5,y); ctx.closePath();
+    ctx.fillStyle="rgba(90,139,200,.75)"; ctx.fill(); } }
+
+// ---------- haczyk: otwarty garnek, termometr ----------
+const HP={x0:80,x1:240,top:70,bot:176,water:96};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // palnik
+  emboss(ctx,rr(60,196,200,12,5),C.darkpart,3);
+  flames(ctx,HP.x0+16,HP.x1-16,194,ph,1);
+  // garnek w przekroju
+  const body=new Path2D(); body.moveTo(HP.x0-6,HP.top); body.lineTo(HP.x0-6,HP.bot+4); body.quadraticCurveTo(HP.x0-6,HP.bot+10,HP.x0,HP.bot+10);
+  body.lineTo(HP.x1,HP.bot+10); body.quadraticCurveTo(HP.x1+6,HP.bot+10,HP.x1+6,HP.bot+4); body.lineTo(HP.x1+6,HP.top); body.closePath();
+  emboss(ctx,body,C.metal,4); ctx.fillStyle=C.cavity; ctx.fillRect(HP.x0,HP.top,HP.x1-HP.x0,HP.bot-HP.top+4);
+  emboss(ctx,rr(HP.x0-26,HP.top+12,22,9,4),C.darkpart,2); emboss(ctx,rr(HP.x1+4,HP.top+12,22,9,4),C.darkpart,2);
+  // woda i bąble
+  ctx.fillStyle=C.water; ctx.fillRect(HP.x0,HP.water,HP.x1-HP.x0,HP.bot-HP.water+4);
+  for(let i=0;i<14;i++){ const s=(ph*0.35+i*0.137)%1, x=HP.x0+14+((i*53)%(HP.x1-HP.x0-28)), y=HP.bot-4-s*(HP.bot-HP.water-8);
+    ctx.beginPath(); ctx.arc(x+Math.sin(ph*2+i)*2,y,2+s*3,0,7); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.4; ctx.stroke(); }
+  // para
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(let i=0;i<4;i++){ const x=HP.x0+30+i*34, s=(ph*0.25+i*0.3)%1, y=HP.top-6-s*40; ctx.globalAlpha=1-s;
+    ctx.beginPath(); ctx.moveTo(x,y+14); ctx.bezierCurveTo(x-8,y+8,x+8,y+4,x,y-4); ctx.stroke(); }
+  ctx.globalAlpha=1;
+  // termometr z sondą
+  inset(ctx,264,22,84,40,12); text(ctx,"100 °C",306,42,{size:16,weight:700,align:"center",mono:true,color:C.hot});
+  ctx.beginPath(); ctx.moveTo(276,62); ctx.quadraticCurveTo(250,70,226,100); ctx.lineTo(214,150); ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; ctx.stroke();
+  callout(ctx,"Gaz na maksimum",300,150,240,186);
+}
+
+// ---------- wykres: temperatura wrzenia od ciśnienia ----------
+const G={x0:58,x1:340,y0:24,y1:232,p0:.4,p1:2.2,t0:75,t1:130};
+const gx=p=>G.x0+(p-G.p0)/(G.p1-G.p0)*(G.x1-G.x0), gy=t=>G.y1-(t-G.t0)/(G.t1-G.t0)*(G.y1-G.y0);
+function drawCurve(cv,p){ const ctx=setup(cv); if(!ctx) return; const T=boilT(p*100);
+  ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1;
+  for(let t=80;t<=130;t+=10){ ctx.beginPath(); ctx.moveTo(G.x0,gy(t)); ctx.lineTo(G.x1,gy(t)); ctx.stroke(); text(ctx,String(t),G.x0-8,gy(t),{size:12,align:"right",color:C.sub}); }
+  for(const v of [.5,1,1.5,2]){ ctx.beginPath(); ctx.moveTo(gx(v),G.y0); ctx.lineTo(gx(v),G.y1); ctx.stroke(); text(ctx,fmt(v,1),gx(v),G.y1+14,{size:12,align:"center",color:C.sub}); }
+  text(ctx,"°C",G.x0-8,10,{size:12,align:"right",color:C.sub,weight:700});
+  text(ctx,"Ciśnienie nad wodą (bar)",(G.x0+G.x1)/2,G.y1+34,{size:12.5,align:"center",color:C.sub});
+  // krzywa
+  ctx.beginPath(); for(let i=0;i<=120;i++){ const pp=G.p0+(G.p1-G.p0)*i/120, x=gx(pp), y=gy(boilT(pp*100)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.ink; ctx.lineWidth=2.2; ctx.stroke();
+  // punkty odniesienia
+  const mark=(pp,lab,lx,ly,al)=>{ const x=gx(pp), y=gy(boilT(pp*100)); ctx.beginPath(); ctx.arc(x,y,3.5,0,7); ctx.fillStyle=C.sub; ctx.fill(); text(ctx,lab,lx,ly,{size:12,color:C.sub,align:al}); };
+  mark(altP(5000)/100,"5000 m",gx(altP(5000)/100)+8,gy(83)+16,"left");
+  mark(SEA/100,"Nad morzem",gx(SEA/100)-8,gy(100)-16,"right");
+  mark((SEA+GAUGE)/100,"Szybkowar",gx((SEA+GAUGE)/100)-6,gy(120)-18,"right");
+  // bieżący punkt
+  const x=gx(p), y=gy(T); ctx.setLineDash([4,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(x,G.y1); ctx.lineTo(x,y); ctx.lineTo(G.x0,y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(x,y,7,0,7); ctx.fillStyle="rgba(90,139,200,.25)"; ctx.fill(); ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  return T; }
+
+// ---------- przekrój szybkowaru ----------
+const PC={x0:74,x1:246,rim:150,bot:292,water:226,vx:140,sx:192};
+function lidState(s){ // s: 0..1 czasu grzania
+  const boilAt=.3, full=.75; let g=0, T;
+  if(s<boilAt){ T=20+80*s/boilAt; } else { g=Math.min(1,(s-boilAt)/(full-boilAt))*GAUGE; T=boilT(SEA+g); }
+  return {g,T,p:(SEA+g)/100,venting:s>=full,boiling:s>=boilAt}; }
+function drawLid(cv,s,ph){ const ctx=setup(cv); if(!ctx) return; const st=lidState(s), k=st.g/GAUGE;
+  // palnik i płomienie
+  emboss(ctx,rr(54,312,212,12,5),C.darkpart,3); flames(ctx,PC.x0+14,PC.x1-14,310,ph,1);
+  // korpus
+  const body=new Path2D(); body.moveTo(PC.x0-7,PC.rim); body.lineTo(PC.x0-7,PC.bot+4); body.quadraticCurveTo(PC.x0-7,PC.bot+11,PC.x0,PC.bot+11);
+  body.lineTo(PC.x1,PC.bot+11); body.quadraticCurveTo(PC.x1+7,PC.bot+11,PC.x1+7,PC.bot+4); body.lineTo(PC.x1+7,PC.rim); body.closePath();
+  emboss(ctx,body,C.metal,4); ctx.fillStyle=C.cavity; ctx.fillRect(PC.x0,PC.rim-12,PC.x1-PC.x0,PC.bot-PC.rim+16);
+  // uchwyty
+  emboss(ctx,rr(PC.x0-40,PC.rim+6,34,11,5),C.darkpart,2); emboss(ctx,rr(PC.x1+6,PC.rim+6,58,11,5),C.darkpart,2);
+  // para w środku (gęstość = ciśnienie)
+  const dots=Math.round(10+60*k); for(let i=0;i<dots;i++){ const hs=n=>{ const v=Math.sin(n)*43758.5453; return v-Math.floor(v); }, fx=hs(i*12.99+1), fy=hs(i*78.23+7);
+    const x=PC.x0+6+fx*(PC.x1-PC.x0-12)+Math.sin(ph*2+i)*2, y=PC.rim-8+fy*(PC.water-PC.rim+2);
+    ctx.beginPath(); ctx.arc(x,y,1.8,0,7); ctx.fillStyle=`rgba(90,139,200,${.35+.45*k})`; ctx.fill(); }
+  // woda, ziemniaki, bąble
+  ctx.fillStyle=C.water; ctx.fillRect(PC.x0,PC.water,PC.x1-PC.x0,PC.bot-PC.water+4);
+  for(const [x,y,rx,ry] of [[120,268,22,14],[168,272,20,13],[208,264,19,14]]){ const e=new Path2D(); e.ellipse(x,y,rx,ry,0,0,7); emboss(ctx,e,C.warm,2); }
+  if(st.boiling) for(let i=0;i<9;i++){ const s2=(ph*0.35+i*0.21)%1, x=PC.x0+12+((i*41)%(PC.x1-PC.x0-24)), y=PC.bot-2-s2*(PC.bot-PC.water-6);
+    ctx.beginPath(); ctx.arc(x,y,1.5+s2*2.5,0,7); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.3; ctx.stroke(); }
+  // pokrywa (kopuła) + uszczelka
+  const lid=new Path2D(); lid.moveTo(PC.x0-10,PC.rim-8); lid.quadraticCurveTo((PC.x0+PC.x1)/2,PC.rim-56,PC.x1+10,PC.rim-8); lid.lineTo(PC.x1+10,PC.rim-2); lid.lineTo(PC.x0-10,PC.rim-2); lid.closePath();
+  emboss(ctx,lid,C.shell,4);
+  emboss(ctx,rr(PC.x1+6,PC.rim-12,58,9,4),C.darkpart,2); // uchwyt pokrywy
+  ctx.fillStyle=C.darkpart; ctx.fillRect(PC.x0-8,PC.rim-3,9,6); ctx.fillRect(PC.x1-1,PC.rim-3,9,6);
+  const lidY=x=>{ const t=(x-(PC.x0-10))/(PC.x1-PC.x0+20); return (1-t)*(1-t)*(PC.rim-8)+2*t*(1-t)*(PC.rim-56)+t*t*(PC.rim-8); };
+  // zawór roboczy: rurka + ciężarek, unosi się przy pełnym ciśnieniu
+  const vy=lidY(PC.vx), lift=st.venting?3+1.5*Math.sin(ph*12):0;
+  emboss(ctx,rr(PC.vx-3,vy-14,6,14,2),C.metal,1);
+  emboss(ctx,rr(PC.vx-11,vy-30-lift,22,18,6),st.venting?C.accent:C.darkpart,2);
+  if(st.venting){ ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=3; ctx.lineCap="round";
+    for(let i=0;i<3;i++){ const s3=(ph*0.6+i/3)%1, y=vy-36-s3*38, x=PC.vx+(i-1)*7; ctx.globalAlpha=1-s3;
+      ctx.beginPath(); ctx.moveTo(x,y+10); ctx.bezierCurveTo(x-6,y+5,x+6,y+2,x,y-6); ctx.stroke(); } ctx.globalAlpha=1; }
+  // zawór bezpieczeństwa
+  const sy=lidY(PC.sx); emboss(ctx,rr(PC.sx-7,sy-11,14,11,4),C.red,2);
+  // blokada pokrywy na uchwycie
+  const locked=st.g>3; emboss(ctx,rr(PC.x1+30,PC.rim-22,10,10,3),locked?C.accent:C.edge,2);
+  // opisy
+  callout(ctx,"Zawór roboczy",70,22,PC.vx-8,vy-26);
+  callout(ctx,"Zawór bezpieczeństwa",262,52,PC.sx+4,sy-8);
+  callout(ctx,locked?"Blokada: zamknięta":"Blokada: otwarta",262,90,PC.x1+35,PC.rim-22);
+  callout(ctx,"Uszczelka",40,196,PC.x0-4,PC.rim);
+  text(ctx,"Para",(PC.x0+PC.x1)/2,PC.rim+30,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Woda",PC.x0+22,PC.water+14,{size:12.5,color:C.sub});
+  // panel: ciśnienie i temperatura
+  const y0=334; inset(ctx,8,y0,344,46,14);
+  text(ctx,"CIŚNIENIE",22,y0+15,{size:12,weight:700,color:C.sub}); text(ctx,"WODA",250,y0+15,{size:12,weight:700,color:C.sub});
+  const bx=22, bw=200; ctx.fillStyle="rgba(94,104,118,.18)"; ctx.fill(rr(bx,y0+26,bw,9,4.5));
+  ctx.fillStyle=C.accent; ctx.fill(rr(bx,y0+26,Math.max(9,bw*(st.p-1)/1.1+bw*0.08),9,4.5));
+  text(ctx,`${fmt(st.p,2)} bara`,bx+bw,y0+15,{size:12.5,weight:700,align:"right",mono:true});
+  text(ctx,`${Math.round(st.T)} °C`,338,y0+30,{size:16,weight:700,align:"right",mono:true,color:C.hot});
+  return st; }
+
+// ---------- góry: garnek vs szybkowar ----------
+const M={base:300,top:50,hMax:5000};
+const my=h=>M.base-h/M.hMax*(M.base-M.top);
+const TH={y0:60,y1:270,t0:70,t1:130,xa:228,xb:312};
+const ty=t=>TH.y1-(t-TH.t0)/(TH.t1-TH.t0)*(TH.y1-TH.y0);
+function thermo(ctx,x,T,name){ inset(ctx,x-10,TH.y0-6,20,TH.y1-TH.y0+20,10);
+  const b=new Path2D(); b.arc(x,TH.y1+22,15,0,7); emboss(ctx,b,C.hot,2);
+  ctx.fillStyle=C.hot; ctx.fill(rr(x-5,ty(T),10,TH.y1+14-ty(T),5));
+  text(ctx,`${Math.round(T)} °C`,x,TH.y0-24,{size:15,weight:700,align:"center",mono:true,color:C.hot});
+  text(ctx,name,x,TH.y1+50,{size:12.5,weight:600,align:"center"}); }
+function drawAlt(cv,h){ const ctx=setup(cv); if(!ctx) return; const p=altP(h), To=boilT(p), Tc=boilT(p+GAUGE);
+  // góra
+  const peak={x:100,y:M.top-6}; const mtn=new Path2D(); mtn.moveTo(8,M.base); mtn.lineTo(60,M.base-120); mtn.lineTo(76,M.base-140); mtn.lineTo(peak.x,peak.y); mtn.lineTo(130,M.base-170); mtn.lineTo(178,M.base); mtn.closePath();
+  emboss(ctx,mtn,C.shell,4);
+  const snow=new Path2D(); snow.moveTo(peak.x,peak.y); snow.lineTo(112,peak.y+40); snow.lineTo(100,peak.y+34); snow.lineTo(90,peak.y+44); snow.lineTo(84,peak.y+30); snow.closePath(); ctx.fillStyle="#fff"; ctx.fill(snow);
+  // linia wysokości
+  const y=my(h); ctx.setLineDash([4,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(8,y); ctx.lineTo(186,y); ctx.stroke(); ctx.setLineDash([]);
+  // punkt na lewym zboczu
+  const slope=[[8,M.base],[60,M.base-120],[76,M.base-140],[peak.x,peak.y]]; let px=8;
+  for(let i=0;i<slope.length-1;i++){ const [x1,y1]=slope[i],[x2,y2]=slope[i+1]; if(y<=y1&&y>=y2){ px=x1+(y1-y)/(y1-y2)*(x2-x1); break; } }
+  ctx.beginPath(); ctx.arc(px,y,6,0,7); ctx.fillStyle=C.accent; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,`${fmt(p/100,2)} bara`,186,y-11,{size:12,align:"right",color:C.sub,weight:700});
+  text(ctx,"poziom morza",12,M.base+14,{size:12,color:C.sub});
+  // termometry i podziałka
+  for(const t of [80,100,120]){ ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(TH.xa+12,ty(t)); ctx.lineTo(TH.xa+24,ty(t)); ctx.moveTo(TH.xb-24,ty(t)); ctx.lineTo(TH.xb-12,ty(t)); ctx.stroke();
+    text(ctx,String(t),(TH.xa+TH.xb)/2,ty(t),{size:12,align:"center",color:C.sub}); }
+  thermo(ctx,TH.xa,To,"Garnek"); thermo(ctx,TH.xb,Tc,"Szybkowar");
+  return {p,To,Tc}; }
+
+// ---------- ekrany ----------
+let raf=0; const stop=()=>cancelAnimationFrame(raf);
+function animate(fn){ stop(); if(K.reduced()){ fn(0); return; } fn(0); const t0=performance.now(); const loop=now=>{ if(fn((now-t0)/700)===false) return; raf=requestAnimationFrame(loop); }; raf=requestAnimationFrame(loop); }
+
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); animate(ph=>{ drawHook(cv,ph); }); };
+K.onHide["s-hook"]=stop;
+
+let lastZone=-1; const slCurve=document.getElementById("sl-curve");
+function updCurve(){ const p=slCurve.value/100, T=drawCurve(document.getElementById("cv-curve"),p);
+  document.getElementById("ro-curve").textContent=`${fmt(p,2)} bara · ${Math.round(T)} °C`;
+  const zone=p<.95?0:p<=1.07?1:p<1.9?2:3; if(lastZone>=0&&zone!=lastZone) haptic("selection"); lastZone=zone;
+  document.getElementById("tx-curve").textContent=[
+    `Słabszy nacisk z góry, jak wysoko w górach: woda wrze już w około ${Math.round(T)} °C.`,
+    "Tyle naciska powietrze nad morzem: woda wrze w około 100 °C. Tak jest w otwartym garnku.",
+    `Większe ciśnienie: bańki pary trudniej się rozpychają, więc woda wrze dopiero w około ${Math.round(T)} °C.`,
+    `Około 2 barów, jak w szybkowarze: woda wrze dopiero w około ${Math.round(T)} °C.`][zone]; }
+K.hot("cv-curve",[{x:40,y:16,w:312,h:228,drag:{slider:"sl-curve",axis:"x"},hides:["sl-curve"],hint:"Przeciągnij niebieską kropkę"}]);
+K.bind("sl-curve",updCurve); K.onShow["s-curve"]=updCurve;
+
+const slLid=document.getElementById("sl-lid"); let lidPhase=-1;
+function lidText(st,s){ document.getElementById("ro-lid").textContent=`Czas grzania: ${Math.round(s*100)}%`;
+  const phase=!st.boiling?0:!st.venting?1:2; if(lidPhase>=0&&phase!=lidPhase) haptic("selection"); lidPhase=phase;
+  document.getElementById("tx-lid").textContent=[
+    "Woda się nagrzewa. Jeszcze nie wrze, więc pary jest mało, a ciśnienie w środku jest takie jak na zewnątrz.",
+    `Woda wrze, ale para nie ma wyjścia. Zbiera się pod pokrywą i podnosi ciśnienie. Woda musi być coraz gorętsza, żeby wrzeć: teraz około ${Math.round(st.T)} °C. Blokada trzyma pokrywę.`,
+    `Ciśnienie doszło do około 1 bara więcej niż na zewnątrz. Para unosi ciężarek zaworu roboczego i nadmiar uchodzi z sykiem. Ciśnienie i temperatura (około ${Math.round(st.T)} °C) już nie rosną.`][phase]; }
+function updLid(){ const s=slLid.value/100, cv=document.getElementById("cv-lid"); stop();
+  const st=lidState(s); lidText(st,s); animate(ph=>{ drawLid(cv,s,ph); }); }
+K.bind("sl-lid",updLid); K.onShow["s-lid"]=updLid; K.onHide["s-lid"]=stop;
+
+const slAlt=document.getElementById("sl-alt"); let lastK=-1;
+function updAlt(){ const h=+slAlt.value, r=drawAlt(document.getElementById("cv-alt"),h); if(!r) return;
+  document.getElementById("ro-alt").textContent=`Wysokość: ${h} m`;
+  const k=Math.floor(h/1000); if(lastK>=0&&k!=lastK) haptic("selection"); lastK=k;
+  const o=Math.round(r.To), c=Math.round(r.Tc);
+  document.getElementById("tx-alt").textContent = h<300
+    ? `Nad morzem: otwarty garnek około ${o} °C, szybkowar około ${c} °C.`
+    : `Na ${h} m: otwarty garnek tylko około ${o} °C, szybkowar około ${c} °C. Różnica to ${c-o} °C, więc w górach szybkowar przydaje się szczególnie.`; }
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-alt",[{x:0,y:36,w:194,h:276,drag:dragY("sl-alt",M.base,M.top),hides:["sl-alt"],hint:"Przeciągnij kropkę w górę"}]);
+K.bind("sl-alt",updAlt); K.onShow["s-mountain"]=updAlt;
+
+K.start();
+</script>
+</body></html>

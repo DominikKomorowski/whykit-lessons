@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Toilet cistern</title>
+<script type="application/json" id="meta">{"number":8,"slug":"toilet-cistern","title":{"pl":"Spłuczka","en":"Toilet cistern"},"release_date":"2026-12-08","icon":"toilet.fill","category":"Home"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #008 · Home</p>
+  <h1>How does a toilet tank know when to stop filling?</h1>
+  <p>You press the button, the water drains into the bowl, and the tank starts to refill. After a while the hissing fades. The water stops at the same height every time, even though nobody turns off a tap.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.96" aria-label="Cross-section of a toilet tank: the water drains and refills"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Water flows into the tank from a pipe that is always under pressure. What shuts off the flow exactly when the tank is full?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">A valve counts a fixed time and then closes</button>
+    <button class="opt" data-i="1">A spring under the tank senses the weight of the water</button>
+    <button class="opt" data-i="2">Something floating on the water rises and closes it</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we get to the float.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>What's inside the tank</h2>
+  <p>A toilet tank is a box of water above the bowl, or hidden inside the wall. Inside are two valves.</p>
+  <p>The fill valve lets in water from the plumbing in your home. The flush valve at the bottom lets it out into the bowl. On top of it stands the overflow tube: a hollow pipe whose upper end sticks out above the water.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.96" aria-label="Cross-section of the tank with labeled parts"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-float" hidden>
+  <h2>The float watches the level</h2>
+  <p>The float is a light, hollow ball or cup. It floats on the water like a cork. An arm connects it to the fill valve.</p>
+  <p>When the water drops, the float drops with it and opens the valve. When the water returns, the float rises and presses the valve harder and harder until it shuts.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. The float shuts off the flow. Check it with the slider." data-no="Your guess: “{typ}”. The tank doesn't measure time or the weight of the water. The flow is shut off by the float, which rises with the water. Check it with the slider."></div>
+  <div class="card"><canvas id="cv-float" data-h="0.96" aria-label="Water level, float and fill valve"></canvas></div>
+  <div class="center"><span class="readout" id="ro-float">Water level: 4 cm</span></div>
+  <input type="range" id="sl-float" min="0" max="21" value="4" step="1" aria-label="Water level in the tank">
+  <div class="scale"><span>0 cm</span><span>10 cm</span><span>21 cm</span></div>
+  <p class="sub" id="tx-float" style="margin-top:12px;min-height:6em">Drag the water up with your finger to add more.</p>
+  <details><summary>Deeper: feedback</summary><div>
+    <p>The higher the water, the weaker the inflow. The result of the action slows the action itself. This is called feedback. A thermostat works on the same principle when it switches off the heating once it gets warm.</p>
+    <p>The float valve in its modern form was described in 1790 by the Mexican scholar José Antonio de Alzate y Ramírez. In 1797 the Englishman Edmund Cartwright patented it for steam engines.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-flush" hidden>
+  <h2>The small and big buttons</h2>
+  <p>The button lifts the flush valve. The opening in the bottom is uncovered and the water drops into the bowl.</p>
+  <p>Many newer tanks have two buttons. The big one releases about 6 liters, for example, and the small one about 3 liters: the flush valve drops back sooner.</p>
+  <p>The float doesn't know which button was pressed. It lets in water until it returns to the same height, which is exactly as much as was lost.</p>
+  <div class="card"><canvas id="cv-flush" data-h="0.96" aria-label="Flushing and refilling the tank"></canvas></div>
+  <div class="center"><span class="readout" id="ro-flush">Drained: 0.0 L</span></div>
+  <input type="range" id="sl-flush" min="0" max="100" value="0" step="1" aria-label="Time since the button was pressed">
+  <div class="scale"><span>press</span><span>flush</span><span>full</span></div>
+  <button class="chip" id="tg-big" aria-pressed="false">Switch to the big button</button>
+  <p class="sub" id="tx-flush" style="margin-top:12px;min-height:6em">Press the small button on the lid with your finger, then slide your finger to the right across the drawing.</p>
+  <details><summary>Deeper: the siphon cistern</summary><div>
+    <p>In the UK, until 1 January 2001, cisterns had to use a siphon instead of a valve at the bottom. A siphon is a bent pipe. A lever pushes a portion of water over its bend, and from there the water pulls the rest of the tank out by itself.</p>
+    <p>A siphon has no seal that could wear out and leak.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-set" hidden>
+  <h2>How high the water stops</h2>
+  <p>The float can be adjusted, for example by sliding it along its rod or turning a screw. That decides how much water the tank holds.</p>
+  <p>The top end of the overflow tube is lower than the rim of the tank. When the water reaches it, it runs down the pipe straight into the bowl instead of onto the floor.</p>
+  <div class="card"><canvas id="cv-set" data-h="0.96" aria-label="Float setting, water level and overflow"></canvas></div>
+  <div class="center"><span class="readout" id="ro-set">Float shuts off at: 21 cm</span></div>
+  <input type="range" id="sl-set" min="14" max="30" value="21" step="1" aria-label="Height at which the float closes the valve">
+  <div class="scale"><span>14 cm</span><span>22 cm</span><span>30 cm</span></div>
+  <p class="sub" id="tx-set" style="margin-top:12px;min-height:6em">Move the float up or down with your finger.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-leak" hidden>
+  <h2>Why a toilet tank leaks</h2>
+  <p>The first common cause is a float set too high. The water reaches the overflow tube before the float shuts off the flow. So it runs into the bowl endlessly, and the valve keeps hissing.</p>
+  <p>The second is a worn seal on the flush valve. Water seeps into the bowl and the level slowly drops. The float sinks, so every so often the valve tops up the water by itself.</p>
+  <p>Plumbers advise setting the water about 1–2.5 cm below the top of the overflow tube. Too low is bad too: there's less water in the tank and the flush gets weaker.</p>
+  <p class="sub">Studies in the UK found that 5–8% of toilet cisterns leak. A single leaking cistern loses 215 to 400 liters of water per day.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a toilet tank works. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>The float got stuck</h2>
+  <p>After a flush, the float snagged on the wall and stayed up even though the water dropped. What happens?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The tank won't refill, because the inflow is shut</button>
+    <button class="opt">Water will keep flowing until it escapes through the overflow</button>
+    <button class="opt">The tank will fill halfway and then stop</button>
+  </div>
+  <div class="fb" hidden data-ok="A snagged float holds the valve shut, as if the tank were full. No water will flow in until the float drops." data-no="The valve only listens to the float. A float that's up means “full” to it, so the inflow stays shut and the tank stays empty."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A quiet leak</h2>
+  <p>The flush valve seal lets a thin trickle of water into the bowl. What will you hear every so often?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">A loud flush, as if you'd pressed the button</button>
+    <button class="opt">Nothing, because the float has shut the tank for good</button>
+    <button class="opt">A short hiss of water refilling the tank</button>
+  </div>
+  <div class="fb" hidden data-ok="Water is lost, the float drops and opens the inflow. The valve tops up what's missing and closes again. Over and over." data-no="The float only shuts the inflow, while water keeps escaping from below. The level drops, the float opens the valve, and every so often you hear a short refill."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Float set too low</h2>
+  <p>Someone moved the float much lower than it was. How will the tank work now?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Water will start escaping through the overflow into the bowl</button>
+    <button class="opt">There will be less water in the tank, and the flush will be weaker</button>
+    <button class="opt">The tank will fill endlessly</button>
+  </div>
+  <div class="fb" hidden data-ok="The float will shut off the inflow earlier, so the water will stop lower. There's less of it in the tank and the flush may be too weak." data-no="A float set lower closes the inflow at a lower level. The water won't reach the overflow, but there will be less of it in the tank and the flush will weaken."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>The valve broke</h2>
+  <p>The fill valve is broken and doesn't close at all. Where does the extra water go?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Onto the floor, over the rim of the tank</button>
+    <button class="opt">Through the overflow into the bowl</button>
+    <button class="opt">Back into the pipe in the wall</button>
+  </div>
+  <div class="fb" hidden data-ok="The top end of the overflow tube is lower than the rim of the tank. Water goes into it first and runs into the bowl, so the floor stays dry." data-no="That's what the overflow tube is for. Its top end is lower than the rim of the tank, so the extra water runs down it into the bowl before it spills over."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>The small button</h2>
+  <p>You press the small button and about 3 liters of water flow out. How much water will the fill valve add afterward?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">About 3 liters, which is as much as was lost</button>
+    <button class="opt">6 liters, a full portion of water</button>
+    <button class="opt">None, only the big button turns the inflow on</button>
+  </div>
+  <div class="fb" hidden data-ok="The float shuts off the inflow when the water returns to its height. 3 liters escaped, so 3 liters come back." data-no="The buttons only control the flush. The float controls the inflow: it shuts it when the water returns to its height, after about 3 liters are added."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The first practical dual-flush toilet was designed in 1980 by the Australian company Caroma. It released 11 liters or 5.5 liters of water. After changes in 1994 it came down to 6 and 3 liters. Many toilets use those amounts today.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The toilet tank holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>The float rises with the water and, through its arm, closes the fill valve. When the water drops, the float opens the inflow. That's feedback: the effect slows its own cause.</li>
+    <li>The top of the overflow tube is lower than the rim of the tank. Extra water runs down it into the bowl, not onto the floor.</li>
+    <li>The big button usually releases about 6 liters, the small one about 3 liters. The float refills as much as was lost.</li>
+    <li>A tank leaks continuously when the float is set too high (water escapes through the overflow) or when the flush valve seal leaks. A float set too low means a weak flush.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Float valve: the float rises and shuts off the inflow; history (1790, 1797): en.wikipedia.org/wiki/Ballcock</p>
+    <p>The float drops with the water and opens the valve, rises and closes it: explainthatstuff.com/howtoiletswork.html</p>
+    <p>Flush valve, siphon in the UK until 1 Jan 2001, siphon without a seal, 5–8% of cisterns leaking and 215–400 L per day: en.wikipedia.org/wiki/Flush_toilet</p>
+    <p>Two buttons of about 6 and 3 liters, Caroma 1980 (11 and 5.5 L), change in 1994: en.wikipedia.org/wiki/Dual_flush_toilet</p>
+    <p>The overflow tube carries excess water to the bowl; water in the overflow means the float is set too high: greatersudbury.ca/live/water-wastewater-treatment-compliance/water/water-efficiency-and-conservation/water-efficiency-and-conservation-accordion-2-toilet-leaks/overflow-tubes/</p>
+    <p>Water about 1/2–1 inch (about 1–2.5 cm) below the top of the overflow; too high means constant refilling, too low means a weak flush: hometips.com/repair-fix/adjust-toilet-fill-valve.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,text,callout,arrow,setup,haptic}=K;
+// ---------- geometria zbiornika (cm → px) ----------
+const PX=6, TB=270, TANK_CM=32, TY=TB-TANK_CM*PX, TX=100, TW=180;   // wnętrze zbiornika
+const FVX=126, HEAD_CM=27, OVX=258, OV_CM=24;                       // zawór napełniający, przelew
+const ARM=95, BALL_R=13, BALL_MIN=12, CLOSE_BAND=2;                 // ramię i pływak
+const S_DEF=21, L_PER_CM=0.375;                                     // ustawienie domyślne, litry na 1 cm
+const yOf=cm=>TB-cm*PX, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const PIV={x:FVX+12,y:yOf(HEAD_CM)};
+// pływak: na wodzie, ale nie niżej niż pozwala ramię
+const ballCm=level=>Math.max(level,BALL_MIN);
+const openness=(level,S)=>clamp((S-ballCm(level))/CLOSE_BAND,0,1);
+const fmt=v=>v.toFixed(1);
+
+function label2(ctx,l1,l2,x,y,qx,qy){ ctx.beginPath(); ctx.moveTo(x,qy<y?y-9:y+24); ctx.lineTo(qx,qy);
+  ctx.strokeStyle="rgba(94,104,118,.6)"; ctx.lineWidth=1; ctx.stroke(); ctx.beginPath(); ctx.arc(qx,qy,2.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  text(ctx,l1,x,y,{align:"center"}); text(ctx,l2,x,y+15,{align:"center"}); }
+function status(ctx,left,dot,right){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=dot; ctx.fill();
+  text(ctx,left.toUpperCase(),30,14,{weight:700}); if(right) text(ctx,right.toUpperCase(),342,14,{weight:700,align:"right"}); }
+
+// st: {level, S, lift (px), big (który przycisk wciśnięty), pressed, sLine, labels}
+function drawCistern(ctx,st){
+  const {level,S,lift=0,pressed=false,big=false,sLine=false,labels=false}=st;
+  const op=openness(level,S), spill=level>=OV_CM-0.01&&op>0;
+  // rura z sieci i odpływ do muszli (pod zbiornikiem)
+  emboss(ctx,rr(18,TB+26,FVX-12,12,6),C.metal,3); emboss(ctx,rr(FVX-6,TB+4,12,34,4),C.metal,3);
+  emboss(ctx,rr(OVX-14,TB+4,28,48,4),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(OVX-8,TB+4,16,48,2));
+  // obudowa i wnętrze
+  emboss(ctx,rr(TX-8,TY-14,TW+16,TB-TY+22,10),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(TX,TY,TW,TB-TY,4)); ctx.fillRect(OVX-8,TB-2,16,8);
+  // woda
+  ctx.save(); ctx.beginPath(); ctx.rect(TX,TY,TW,TB-TY); ctx.clip();
+  if(level>0){ ctx.fillStyle=C.water; ctx.fillRect(TX,yOf(level),TW,level*PX); ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(TX,yOf(level)-1,TW,2); }
+  ctx.restore();
+  const outFlow=lift>2||spill;
+  if(outFlow){ ctx.fillStyle=lift>2?"rgba(90,139,200,.55)":"rgba(90,139,200,.75)"; ctx.fillRect(OVX-8,TB-2,16,54); }
+  // linia ustawienia pływaka
+  if(sLine){ ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(TX,yOf(S)); ctx.lineTo(TX+TW,yOf(S)); ctx.stroke(); ctx.restore(); }
+  // zawór napełniający: rurka, głowica, strumień
+  emboss(ctx,rr(FVX-6,yOf(HEAD_CM),12,TB-yOf(HEAD_CM),3),C.metal,3);
+  emboss(ctx,rr(FVX-13,yOf(HEAD_CM)-12,26,22,6),C.shell,3);
+  ctx.fillStyle=op>0?C.accent:C.darkpart; ctx.fill(rr(FVX+5,yOf(HEAD_CM)-5,6,8,2));
+  if(op>0.01){ const w=1.5+3.5*op, top=yOf(HEAD_CM)+10, bot=Math.max(top,yOf(level)); ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(FVX-11-w/2,top,w,bot-top);
+    ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(FVX-2,TB+4,4,34); ctx.fillRect(18,TB+30,FVX-14,4); }
+  // przelew + zawór spustowy (podnoszą się razem)
+  const tubeTop=yOf(OV_CM)-lift, sealY=TB-8-lift;
+  emboss(ctx,rr(OVX-7,tubeTop,14,sealY-tubeTop,3),C.shell,3); ctx.fillStyle=spill?"rgba(90,139,200,.75)":C.cavity; ctx.fill(rr(OVX-3,tubeTop+2,6,sealY-tubeTop-2,2));
+  emboss(ctx,rr(OVX-18,sealY,36,8,3),C.darkpart,2);
+  if(spill){ ctx.fillStyle="rgba(90,139,200,.75)"; ctx.fillRect(OVX-7,tubeTop-3,14,4); }
+  if(lift>2){ arrow(ctx,OVX-24,TB-14,OVX-6,TB+4,C.accent,1.6); arrow(ctx,OVX+24,TB-14,OVX+6,TB+4,C.accent,1.6); }
+  if(outFlow) arrow(ctx,OVX,TB+40,OVX,TB+58,C.accent,2);
+  // przycisk na pokrywie i cięgno
+  ctx.beginPath(); ctx.moveTo(OVX,TY-13); ctx.lineTo(OVX,tubeTop); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.5; ctx.stroke();
+  emboss(ctx,rr(OVX-24,TY-25,48,11,4),C.shell,2);
+  if(pressed){ ctx.fillStyle=C.accent; ctx.fill(big?rr(OVX-1,TY-24,24,9,3):rr(OVX-23,TY-24,22,9,3)); }
+  ctx.beginPath(); ctx.moveTo(OVX,TY-25); ctx.lineTo(OVX,TY-14); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke();
+  // ramię i pływak
+  const bc=ballCm(level), by=yOf(bc), dy=by-PIV.y, bx=PIV.x+Math.sqrt(Math.max(0,ARM*ARM-dy*dy));
+  ctx.beginPath(); ctx.moveTo(PIV.x,PIV.y); ctx.lineTo(bx,by); ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; ctx.lineCap="round"; ctx.stroke();
+  ctx.beginPath(); ctx.arc(PIV.x,PIV.y,3.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  const ball=new Path2D(); ball.arc(bx,by,BALL_R,0,7); emboss(ctx,ball,"#CFE0F3",3); ctx.strokeStyle=C.accent; ctx.lineWidth=1.2; ctx.stroke(ball);
+  if(labels){
+    label2(ctx,"Fill","valve",50,150,FVX-13,yOf(HEAD_CM)-2);
+    callout(ctx,"Float",bx-30,yOf(level)+44,bx,by+BALL_R);
+    callout(ctx,"Overflow",322,90,OVX+7,tubeTop+6);
+    label2(ctx,"Flush","valve",322,214,OVX+18,sealY+4);
+    callout(ctx,"Button",322,48,OVX+24,TY-20);
+    text(ctx,"Water from the plumbing",22,TB+52,{align:"left",color:C.sub});
+    text(ctx,"To the bowl",OVX,TB+70,{align:"center",color:C.sub});
+  } else {
+    text(ctx,"To the bowl",OVX,TB+70,{align:"center",color:C.sub,size:12});
+  }
+  return {op,spill,bx,by};
+}
+
+// ---------- haczyk: spłukanie i napełnianie w pętli ----------
+function hookState(t){ // t w sekundach, cykl 9 s
+  const c=t%9, low=5;
+  if(c<1) return {level:S_DEF,lift:0};
+  if(c<2.6){ const k=(c-1)/1.6; return {level:S_DEF-(S_DEF-low)*k,lift:22,pressed:true,big:true}; }
+  if(c<7.4){ const k=(c-2.6)/4.8; return {level:low+(S_DEF-low)*Math.min(1,k*1.05),lift:0}; }
+  return {level:S_DEF,lift:0}; }
+let hookRaf=0;
+function drawHook(t){ const ctx=setup("cv-hook"); if(!ctx) return; const s=hookState(t);
+  const r=drawCistern(ctx,{...s,S:S_DEF});
+  status(ctx,s.lift?"Flushing":r.op>0?"Filling":"Full, quiet",s.lift||r.op>0?C.accent:C.ok,`Water: ${Math.round(s.level)} cm`); }
+K.onShow["s-hook"]=()=>{ const t0=performance.now(); drawHook(0);
+  const loop=now=>{ drawHook((now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- części ----------
+K.onShow["s-parts"]=()=>{ const ctx=setup("cv-parts"); if(!ctx) return; drawCistern(ctx,{level:S_DEF,S:S_DEF,labels:true}); };
+
+// ---------- suwak: poziom wody ----------
+const slFloat=document.getElementById("sl-float"); let wasClosed=null;
+function updFloat(){ const lv=+slFloat.value, ctx=setup("cv-float"), op=openness(lv,S_DEF), pct=Math.round(op*100);
+  document.getElementById("ro-float").textContent=`Water level: ${lv} cm · inflow: ${pct}%`;
+  if(ctx){ drawCistern(ctx,{level:lv,S:S_DEF});
+    status(ctx,op>0?`Inflow open: ${pct}%`:"Inflow closed",op>0?C.accent:C.ok,`Water: ${lv} cm`); }
+  const closed=op==0; if(wasClosed!==null&&closed!=wasClosed) haptic(closed?"success":"selection"); wasClosed=closed;
+  document.getElementById("tx-float").textContent =
+    lv<BALL_MIN ? "The water is low. The float hangs on its arm above the water, and the valve is wide open. Water pours in at full flow."
+    : op>=1 ? "The water has reached the float and lifts it. The arm swings upward, but the valve is still fully open."
+    : op>0 ? "Almost full. The float presses the valve harder and harder, so the inflow weakens. The stream gets thinner."
+    : "The float has reached its set height and closed the valve. The inflow has stopped, and the tank has gone quiet."; }
+K.hot("cv-float",[{x:TX,y:TY,w:TW,h:TB-TY,drag:{slider:"sl-float",axis:"y",invert:true},hides:["sl-float"],hint:"Drag the water"}]);
+K.bind("sl-float",updFloat); K.onShow["s-float"]=updFloat;
+
+// ---------- suwak: spłukiwanie małym / dużym przyciskiem ----------
+const slFlush=document.getElementById("sl-flush"); let flushPhase=-1;
+const isBig=K.toggle("tg-big",["Switch to the big button","Switch to the small button"],()=>{ flushPhase=-1; updFlush(); });
+function flushState(t,big){ // t: 0..1
+  const D=big?16:8, td=big?0.5:0.25, low=S_DEF-D, rate=D/td;   // ten sam przepływ przy spuszczaniu i dolewaniu
+  if(t<=0) return {level:S_DEF,lift:0,out:0,inn:0,phase:0};
+  if(t<td){ const k=t/td; return {level:S_DEF-D*k,lift:22,out:D*k*L_PER_CM,inn:0,phase:1}; }
+  const lv=Math.min(S_DEF,low+rate*(t-td)); return {level:lv,lift:0,out:D*L_PER_CM,inn:(lv-low)*L_PER_CM,phase:lv>=S_DEF?3:2}; }
+function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big), ctx=setup("cv-flush");
+  document.getElementById("ro-flush").textContent = s.phase<2 ? `Drained: ${fmt(s.out)} L` : `Drained: ${fmt(s.out)} L · refilled: ${fmt(s.inn)} L`;
+  if(ctx){ const r=drawCistern(ctx,{level:s.level,S:S_DEF,lift:s.lift,pressed:s.phase==1,big});
+    status(ctx,s.phase==1?(big?"Big button":"Small button"):r.op>0?"Filling":"Full",s.phase==3||s.phase==0?C.ok:C.accent,`Water: ${Math.round(s.level)} cm`); }
+  if(flushPhase>=0&&s.phase!=flushPhase) haptic(s.phase==3?"success":"selection"); flushPhase=s.phase;
+  const n=big?"6":"3";
+  document.getElementById("tx-flush").textContent =
+    s.phase==0 ? `Press the ${big?"big":"small"} button on the lid with your finger, then slide your finger to the right across the drawing.`
+    : s.phase==1 ? `The flush valve is lifted and water drops into the bowl. The float is already sinking and opening the inflow, but the drain empties much faster.`
+    : s.phase==2 ? `The flush valve dropped after about ${n} liters. Now only the fill valve is working, and the float slowly rises back up.`
+    : `The water is back at 21 cm and the float has shut off the inflow. As much was added as drained: about ${n} liters.`; }
+function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=10; slFlush.dispatchEvent(new Event("input")); }
+K.hot("cv-flush",[{x:OVX-36,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(false)},hides:["tg-big"],hint:"Press the button on the lid"},{x:OVX,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(true)}}]);
+K.bind("sl-flush",updFlush); K.onShow["s-flush"]=updFlush;
+
+// ---------- suwak: ustawienie pływaka i przelew ----------
+const slSet=document.getElementById("sl-set"); let lastSpill=null;
+function updSet(){ const S=+slSet.value, lv=Math.min(S,OV_CM), op=openness(lv,S), spill=lv>=OV_CM&&op>0, ctx=setup("cv-set");
+  document.getElementById("ro-set").textContent=`Float shuts off at: ${S} cm`;
+  if(ctx){ drawCistern(ctx,{level:lv,S,sLine:true});
+    status(ctx,spill?"Water escapes via overflow":"Inflow closed",spill?C.bad:C.ok,`Water: ${lv} cm`);
+    text(ctx,"float",46,yOf(S)-8,{align:"center",color:C.accent,size:12}); text(ctx,`shuts off: ${S} cm`,46,yOf(S)+8,{align:"center",color:C.accent,size:12});
+    label2(ctx,"Overflow","24 cm",322,150,OVX+7,yOf(OV_CM)+4); }
+  if(lastSpill!==null&&spill!=lastSpill) haptic("selection"); lastSpill=spill;
+  document.getElementById("tx-set").textContent =
+    spill ? "The float is set higher than the top of the overflow tube. Water goes into the overflow before the float closes the valve. The inflow never stops, and water runs into the bowl nonstop."
+    : S>=OV_CM ? "The water stops level with the top of the overflow tube. That's right on the edge: a tiny change and the water will start escaping."
+    : S<=16 ? `The water stops at ${S} cm, far below the overflow. Nothing leaks, but there's little water in the tank, so the flush will be weak.`
+    : `The water stops at ${S} cm, below the overflow. The float shuts off the inflow and nothing leaks.`; }
+K.hot("cv-set",[{x:20,y:yOf(31),w:TX+TW-20,h:yOf(13)-yOf(31),drag:{slider:"sl-set",axis:"y",invert:true},hides:["sl-set"],hint:"Move the float"}]);
+K.bind("sl-set",updSet); K.onShow["s-set"]=updSet;
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Żarówka LED</title>
+<script type="application/json" id="meta">{"number":16,"slug":"led-bulb","title":{"pl":"Żarówka LED","en":"LED bulb"},"release_date":"2026-12-16","icon":"lightbulb.led.fill","category":"Elektronika"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #016 · Elektronika</p>
+  <h1>Jak 8 W świeci tak samo jak 60 W?</h1>
+  <p>Żarówka LED bierze z gniazdka około 8 watów. Świeci tak jasno jak zwykła żarówka 60 W. To ponad 7 razy mniej prądu przy tej samej ilości światła.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Zwykła żarówka 60 W i żarówka LED 8 W obok siebie"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Na co zwykła żarówka marnuje prąd, którego LED nie potrzebuje? Co robi LED inaczej?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Ma w środku lusterko, które skupia światło</button>
+    <button class="opt" data-i="1">Robi światło bez rozgrzewania się do białości</button>
+    <button class="opt" data-i="2">Oddaje część prądu z powrotem do sieci</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy diodzie.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-hot" hidden>
+  <h2>Zwykła żarówka to grzałka, która przy okazji świeci</h2>
+  <p>W zwykłej żarówce prąd płynie przez cieniutki drucik z wolframu (metalu, który bardzo trudno stopić). Drucik rozgrzewa się do około 1700–3000 °C (zależnie od żarówki) i zaczyna świecić, jak rozżarzony pogrzebacz.</p>
+  <p>Kłopot w tym, że gorący drut świeci głównie podczerwienią, czyli niewidzialnym ciepłem. Mniej niż 5% prądu zamienia się w światło, które widzimy.</p>
+  <div class="card"><canvas id="cv-hot" data-h="0.42" aria-label="Na co zwykła żarówka zużywa prąd: mniej niż 5% światła, reszta ciepło"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-diode" hidden>
+  <h2>Dioda: elektron spada i oddaje światło</h2>
+  <p>LED to dioda świecąca: mały kawałek półprzewodnika (materiału, który przewodzi prąd tylko w określonych warunkach). Ma dwie warstwy. W jednej są wolne elektrony, w drugiej „dziury”, czyli wolne miejsca na elektrony.</p>
+  <p>Elektrony siedzą na wyższym poziomie energii niż dziury. Gdy elektron przejdzie do dziury, spada niżej, a różnicę energii oddaje jako porcję światła. Nic nie musi się rozżarzyć.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Dioda robi światło wprost z prądu, bez etapu grzania. Sprawdź to na wykresie." data-no="Twój typ: „{typ}”. To nie to. Różnica jest w samym sposobie robienia światła: dioda nie musi niczego rozgrzewać. Sprawdź to na wykresie."></div>
+  <div class="card"><canvas id="cv-diode" data-h="1.0" aria-label="Dioda: elektrony, dziury i wykres jasności od napięcia"></canvas></div>
+  <div class="center"><span class="readout" id="ro-diode">Napięcie: 0,0 V</span></div>
+  <input type="range" id="sl-diode" min="0" max="36" value="0" step="1" aria-label="Napięcie na diodzie">
+  <div class="scale"><span>0 V</span><span>1,8 V</span><span>3,6 V</span></div>
+  <p class="sub" id="tx-diode" style="min-height:6em">Przeciągnij kropkę na wykresie w prawo, żeby podnieść napięcie na niebieskiej diodzie.</p>
+  <details><summary>Głębiej: skąd się bierze kolor</summary><div>
+    <p>Kolor światła zależy od tego, jak głęboko spada elektron. To z kolei zależy od materiału diody. Duży spadek daje światło niebieskie, mniejszy zielone, jeszcze mniejszy czerwone.</p>
+    <p>Dlatego czerwona dioda zaczyna świecić przy niższym napięciu niż niebieska. Jedna dioda świeci jednym kolorem, a nie białym.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-white" hidden>
+  <h2>Skąd białe światło z niebieskiej diody</h2>
+  <p>Dioda w żarówce świeci na niebiesko. Przykrywa się ją warstwą luminoforu, czyli proszku, który pochłania część niebieskiego światła i oddaje je jako żółte.</p>
+  <p>Niebieskie i żółte światło razem nasze oko widzi jako białe. Ile niebieskiego przejdzie, a ile zamieni się na żółte, zależy od luminoforu.</p>
+  <div class="card"><canvas id="cv-white" data-h="0.95" aria-label="Niebieska dioda pod warstwą luminoforu i widmo światła"></canvas></div>
+  <div class="center"><span class="readout" id="ro-white">Luminofor: 0%</span></div>
+  <input type="range" id="sl-white" min="0" max="100" value="0" aria-label="Grubość warstwy luminoforu">
+  <div class="scale"><span>brak</span><span>cienka</span><span>gruba</span></div>
+  <p class="sub" id="tx-white" style="min-height:6em">Przeciągnij palcem w górę nad diodą, żeby dołożyć luminoforu.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-inside" hidden>
+  <h2>Co jeszcze jest w żarówce</h2>
+  <p>W gniazdku jest prąd przemienny o napięciu 230 V: płynie raz w jedną, raz w drugą stronę, wiele razy na sekundę. Dioda potrzebuje kilku woltów i prądu płynącego w jedną stronę. Dlatego w trzonku siedzi zasilacz.</p>
+  <p>Zasilacz zamienia prąd przemienny na stały i pilnuje, żeby przez diody płynął prąd o stałym natężeniu. Pod diodami jest radiator (metalowa część, która odbiera ciepło), bo dioda też się grzeje, choć dużo mniej niż drucik. A gorąca dioda świeci słabiej i szybciej się zużywa.</p>
+  <div class="card"><canvas id="cv-inside" data-h="1.05" aria-label="Przekrój żarówki LED: klosz, diody, radiator, zasilacz, gwint"></canvas></div>
+  <details><summary>Głębiej: dlaczego dioda nie lubi ciepła</summary><div>
+    <p>Im cieplejsza dioda, tym słabiej świeci i tym krócej żyje. Ciepło trzeba więc odprowadzić od diod do radiatora, a z niego do powietrza.</p>
+    <p>Dlatego żarówka LED zamknięta w ciasnej, szczelnej lampie może szybciej się zepsuć. Zwykła żarówka grzeje się dużo mocniej, ale drutowi to nie przeszkadza: on musi być gorący.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-compare" hidden>
+  <h2>Ile prądu na tę samą jasność</h2>
+  <p>Ilość światła mierzy się w lumenach (lm). Zwykła żarówka daje około 13 lumenów z każdego wata prądu. Dobra żarówka LED daje około 100.</p>
+  <div class="card"><canvas id="cv-compare" data-h="0.78" aria-label="Moc zwykłej żarówki i żarówki LED przy tej samej jasności"></canvas></div>
+  <div class="center"><span class="readout" id="ro-compare">Jasność: 800 lm</span></div>
+  <input type="range" id="sl-compare" min="100" max="1600" value="800" step="50" aria-label="Potrzebna jasność w lumenach">
+  <div class="scale"><span>100 lm</span><span>850 lm</span><span>1600 lm</span></div>
+  <p class="sub" id="tx-compare" style="min-height:6em">800 lm to jasność zwykłej żarówki 60 W.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa żarówka LED. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Jedna bateria</h2>
+  <p>Ktoś podłącza samą niebieską diodę do jednego paluszka 1,5 V. Co się stanie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Zaświeci, ale słabiej niż w żarówce</button>
+    <button class="opt">Zaświeci na czerwono zamiast na niebiesko</button>
+    <button class="opt">Nie zaświeci, bo napięcie jest za niskie</button>
+  </div>
+  <div class="fb" hidden data-ok="Niebieska dioda ma próg około 2,5 V. Poniżej progu elektrony nie przechodzą do dziur, więc nie ma światła." data-no="Poniżej progu, około 2,5 V dla niebieskiej diody, elektrony nie przechodzą do dziur. Nie ma ani słabego, ani innego światła. Kolor zależy od materiału, nie od napięcia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Mniej proszku</h2>
+  <p>W tańszej żarówce dano cieńszą warstwę luminoforu. Jakie będzie jej światło?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Bardziej niebieskawe</button>
+    <button class="opt">Bardziej żółtawe</button>
+    <button class="opt">Tej samej barwy, tylko ciemniejsze</button>
+  </div>
+  <div class="fb" hidden data-ok="Cieńsza warstwa zamienia mniej niebieskiego na żółte. Więcej niebieskiego przechodzi na zewnątrz, więc światło robi się chłodniejsze." data-no="Luminofor zamienia niebieskie na żółte. Gdy jest go mniej, więcej niebieskiego przechodzi bez zmiany, więc światło robi się bardziej niebieskawe."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Szczelna lampa</h2>
+  <p>Żarówkę LED wkręcono do małej, szczelnie zamkniętej lampy. Powietrze w środku prawie się nie wymienia. Czym to grozi?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Niczym, bo LED wcale się nie grzeje</button>
+    <button class="opt">Diody się przegrzeją i szybciej zestarzeją</button>
+    <button class="opt">Żarówka zacznie świecić jaśniej niż zwykle</button>
+  </div>
+  <div class="fb" hidden data-ok="Radiator nie ma gdzie oddać ciepła, więc diody robią się coraz cieplejsze. Gorąca dioda świeci słabiej i żyje krócej." data-no="LED grzeje się mniej niż zwykła żarówka, ale trochę ciepła zawsze powstaje. W szczelnej lampie radiator nie ma gdzie go oddać, a gorąca dioda świeci słabiej i żyje krócej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Ciepło przy dłoni</h2>
+  <p>Trzymasz dłoń kilka centymetrów pod zwykłą żarówką 60 W, a potem pod żarówką LED o tej samej jasności. Zwykła grzeje dużo mocniej. Dlaczego?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Większość prądu zamienia w ciepło, nie w światło</button>
+    <button class="opt">Daje dużo więcej światła niż żarówka LED</button>
+    <button class="opt">Jej szklany klosz zatrzymuje ciepło w środku</button>
+  </div>
+  <div class="fb" hidden data-ok="Mniej niż 5% prądu w zwykłej żarówce staje się widocznym światłem. Reszta to głównie podczerwień, którą czujesz na dłoni jako ciepło." data-no="Obie dają tyle samo światła. Różnica jest w tym, że zwykła żarówka zamienia w światło mniej niż 5% prądu, a resztę głównie w podczerwień, czyli ciepło."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Podwójna jasność</h2>
+  <p>Potrzebujesz 1600 lm, czyli tyle światła, ile dają dwie zwykłe żarówki 60 W. Żarówka LED daje około 100 lm z wata. Ile watów będzie brać?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Około 60 W</button>
+    <button class="opt">Około 120 W</button>
+    <button class="opt">Około 16 W</button>
+  </div>
+  <div class="fb" hidden data-ok="1600 lm podzielone przez 100 lm z wata to 16 W. Dwie zwykłe żarówki wzięłyby razem około 120 W." data-no="Liczy się lumeny z wata: 1600 lm podzielone przez 100 lm z wata to około 16 W. 120 W wzięłyby dwie zwykłe żarówki."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Czerwone diody świeciły już w 1962 roku. Na jasną niebieską trzeba było czekać do początku lat 90. Bez niej nie byłoby białych żarówek LED.</p>
+  <p>Za jej wynalezienie Isamu Akasaki, Hiroshi Amano i Shuji Nakamura dostali w 2014 roku Nagrodę Nobla z fizyki.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Żarówka LED nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Zwykła żarówka świeci rozgrzanym drutem. Mniej niż 5% prądu staje się widocznym światłem, reszta to głównie ciepło.</li>
+    <li>W diodzie elektron spada na niższy poziom energii i oddaje porcję światła. Poniżej progu napięcia (dla niebieskiej ok. 2,5 V) dioda nie świeci.</li>
+    <li>Białe światło to niebieska dioda pod żółtym luminoforem. Mniej luminoforu daje światło bardziej niebieskawe.</li>
+    <li>Zasilacz daje diodom stały prąd, a radiator odbiera ciepło. Przegrzana dioda świeci słabiej i żyje krócej.</li>
+    <li>Zwykła żarówka daje ok. 13 lm z wata, LED ok. 100 lm. Dlatego 800 lm to 60 W albo ok. 8 W.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Temperatura drucika (2000–3300 K, czyli ok. 1700–3000 °C), mniej niż 5% mocy jako światło widzialne, reszta głównie podczerwień: en.wikipedia.org/wiki/Incandescent_light_bulb</p>
+    <p>Zwykła żarówka 60 W daje ok. 800 lm: energystar.gov/products/light_bulbs/learn-about-brightness</p>
+    <p>Żarówka LED 8 W, 806 lm, odpowiednik 60 W, 100 lm/W: karta katalogowa Philips CorePro LEDbulb 8W 827 E27 (929002306262), signify.com; podobnie LEDVANCE LED STAR CLASSIC A 60 8,5 W, 806 lm: ledvance.com</p>
+    <p>Elektrony i dziury, kolor zależny od materiału, napięcie progowe niebieskich diod (ok. 2,5–3,7 V), biała dioda = niebieska + żółty luminofor, wpływ ciepła i radiator: en.wikipedia.org/wiki/Light-emitting_diode</p>
+    <p>Pierwsza czerwona dioda (1962), jasna niebieska dioda (1993) i Nagroda Nobla 2014 za niebieską diodę: en.wikipedia.org/wiki/Light-emitting_diode; nobelprize.org/prizes/physics/2014/summary</p>
+    <p>Pierwsza czerwona dioda świecąca (Nick Holonyak, General Electric, 1962): https://en.wikipedia.org/wiki/Nick_Holonyak</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const YEL="#F2C94C", GLASS="rgba(255,255,255,.6)";
+const pl=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- żarówka (zwykła albo LED) ----------
+function bulb(ctx,cx,cy,led){
+  const R=48;
+  // poświata
+  const g=ctx.createRadialGradient(cx,cy,10,cx,cy,R+22);
+  g.addColorStop(0,led?"rgba(255,248,225,.9)":"rgba(255,214,130,.85)"); g.addColorStop(1,"rgba(255,230,170,0)");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R+22,0,7); ctx.fill();
+  // klosz
+  const glass=new Path2D(); glass.arc(cx,cy,R,Math.PI*0.72,Math.PI*2.28);
+  glass.lineTo(cx+22,cy+66); glass.lineTo(cx-22,cy+66); glass.closePath();
+  ctx.fillStyle=led?"rgba(255,255,255,.85)":GLASS; ctx.fill(glass); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(glass);
+  if(led){ // radiator zamiast szklanej szyjki
+    const hs=new Path2D(); hs.moveTo(cx-32,cy+36); hs.lineTo(cx+32,cy+36); hs.lineTo(cx+22,cy+66); hs.lineTo(cx-22,cy+66); hs.closePath();
+    emboss(ctx,hs,C.metal,3);
+    ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; for(let y=cy+44;y<cy+64;y+=6){ ctx.beginPath(); ctx.moveTo(cx-26+(y-cy-36)*.3,y); ctx.lineTo(cx+26-(y-cy-36)*.3,y); ctx.stroke(); }
+    emboss(ctx,rr(cx-26,cy+28,52,6,2),"#C5CCD4",2);
+    for(let i=0;i<3;i++){ ctx.fillStyle=YEL; ctx.fill(rr(cx-17+i*13,cy+22,8,6,1.5)); }
+  } else {
+    ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(cx-6,cy+60); ctx.lineTo(cx-18,cy-2); ctx.moveTo(cx+6,cy+60); ctx.lineTo(cx+18,cy-2); ctx.stroke();
+    ctx.beginPath(); for(let i=0;i<=36;i++){ const x=cx-18+i, y=cy-2+Math.sin(i*1.4)*3.5; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.hot; ctx.lineWidth=2.4; ctx.stroke();
+  }
+  // trzonek z gwintem
+  emboss(ctx,rr(cx-20,cy+66,40,28,4),C.metal,3);
+  ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.2; for(let y=cy+72;y<cy+92;y+=6){ ctx.beginPath(); ctx.moveTo(cx-20,y); ctx.lineTo(cx+20,y+3); ctx.stroke(); }
+  emboss(ctx,rr(cx-8,cy+94,16,6,2),C.darkpart,2);
+}
+function heatWave(ctx,x,y0,y1){ ctx.beginPath(); for(let y=y0;y>=y1;y-=2){ const x2=x+Math.sin((y0-y)/6)*4; y==y0?ctx.moveTo(x2,y):ctx.lineTo(x2,y); }
+  ctx.strokeStyle="rgba(224,122,60,.75)"; ctx.lineWidth=2; ctx.lineCap="round"; ctx.stroke(); }
+
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"Tyle samo światła",180,12,{size:13,weight:700,align:"center",color:C.sub});
+  const A=90, B=270, cy=82;
+  bulb(ctx,A,cy,false); bulb(ctx,B,cy,true);
+  for(const dx of [-64,64]) heatWave(ctx,A+dx,cy+20,cy-34);
+  text(ctx,"Zwykła: 60 W",A,200,{size:14,weight:700,align:"center"});
+  text(ctx,"LED: 8 W",B,200,{size:14,weight:700,align:"center",color:C.accent});
+}
+
+// ---------- na co idzie prąd w zwykłej żarówce ----------
+function drawHot(cv){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"ZWYKŁA ŻARÓWKA 60 W: GDZIE IDZIE PRĄD",180,12,{size:12.5,weight:700,align:"center",color:C.sub});
+  const x=20,y=34,w=320,h=36, lw=Math.round(w*0.05);
+  inset(ctx,x-4,y-4,w+8,h+8,12);
+  ctx.fillStyle=YEL; ctx.fill(rr(x,y,lw,h,[8,0,0,8]));
+  ctx.fillStyle=C.hot; ctx.fill(rr(x+lw,y,w-lw,h,[0,8,8,0]));
+  callout(ctx,"Światło: mniej niż 5%",86,100,x+lw/2,y+h-4);
+  callout(ctx,"Reszta: głównie ciepło",246,100,230,y+h-4);
+  text(ctx,"Drucik: ok. 1700–3000 °C",180,136,{size:13,weight:600,align:"center",color:C.sub});
+}
+
+// ---------- dioda: próg napięcia ----------
+const VT=2.5, VMAX=3.6;
+const bright=v=> v<VT?0:Math.min(1,(Math.exp((v-VT)/0.4)-1)/(Math.exp((VMAX-VT)/0.4)-1));
+function drawDiode(cv,v){ const ctx=setup(cv); if(!ctx) return; const b=bright(v), on=b>0;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Dioda świeci":"Za niskie napięcie: ciemno").toUpperCase(),30,14,{size:12.5,weight:700});
+  // kostka półprzewodnika
+  const X0=24,X1=336,Y0=36,Y1=176,MID=180;
+  emboss(ctx,rr(X0,Y0,X1-X0,Y1-Y0,14),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(X0+8,Y0+8,MID-X0-10,Y1-Y0-16,10)); ctx.fill(rr(MID+2,Y0+8,X1-MID-10,Y1-Y0-16,10));
+  if(on){ ctx.fillStyle=`rgba(90,139,200,${.08+.32*b})`; ctx.fill(rr(X0+8,Y0+8,X1-X0-16,Y1-Y0-16,10)); }
+  // poziomy energii
+  const UP=86, LO=146;
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(44,UP); ctx.lineTo(200,UP); ctx.moveTo(160,LO); ctx.lineTo(316,LO); ctx.stroke();
+  // elektrony (pełne) i dziury (puste)
+  for(let i=0;i<6;i++){ ctx.beginPath(); ctx.arc(56+i*22,UP-8,6,0,7); ctx.fillStyle=C.accent; ctx.fill(); }
+  for(let i=0;i<6;i++){ ctx.beginPath(); ctx.arc(194+i*22,LO-8,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.5; ctx.stroke(); }
+  if(on){
+    arrow(ctx,180,UP+4,180,LO-18,C.ink,2);
+    // porcja światła: falka
+    ctx.save(); ctx.globalAlpha=.35+.65*b; ctx.beginPath();
+    const sx=192,sy=116,ex=262,ey=64, L=Math.hypot(ex-sx,ey-sy), ux=(ex-sx)/L, uy=(ey-sy)/L;
+    for(let s=0;s<=L-8;s+=1.5){ const o=Math.sin(s/4)*4; const x=sx+ux*s-uy*o, y=sy+uy*s+ux*o; s?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+    arrow(ctx,ex-ux*10,ey-uy*10,ex,ey,C.accent,2);
+    text(ctx,"światło",270,60,{size:12.5,weight:700,color:C.accent});
+  } else {
+    text(ctx,"elektrony nie przechodzą",180,116,{size:12.5,weight:600,align:"center",color:C.sub});
+  }
+  text(ctx,"Warstwa z elektronami",102,192,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Warstwa z dziurami",258,192,{size:12.5,align:"center",color:C.sub});
+  // wykres jasności od napięcia
+  const PY0=208, PH=146; inset(ctx,8,PY0,344,PH,16);
+  const gx0=46,gx1=330,gy0=PY0+30,gy1=PY0+PH-30, vx=u=>gx0+u/VMAX*(gx1-gx0), by=q=>gy1-q*(gy1-gy0);
+  text(ctx,"JASNOŚĆ",22,PY0+16,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,gy0); ctx.lineTo(gx0,gy1); ctx.lineTo(gx1,gy1); ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(vx(VT),gy0); ctx.lineTo(vx(VT),gy1); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"próg ok. 2,5 V",vx(VT)-6,PY0+16,{size:12.5,weight:600,align:"right",color:C.sub});
+  ctx.beginPath(); for(let u=0;u<=VMAX+1e-9;u+=0.02){ const x=vx(u),y=by(bright(u)); u?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(vx(v),by(b),6,0,7); ctx.fillStyle=on?C.accent:C.darkpart; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"0 V",gx0,gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"3,6 V",gx1,gy1+16,{size:12.5,align:"right",color:C.sub});
+  text(ctx,"napięcie",188,gy1+16,{size:12.5,align:"center",color:C.sub});
+  return b;
+}
+
+// ---------- luminofor: barwa światła ----------
+const conv=t=>1-Math.exp(-2.2*t);
+function mixColor(f){ const B=[60,110,255], Y=[255,205,70]; const c=B.map((x,i)=>x*(1-f)+Y[i]*f*1.15); const m=Math.max(...c);
+  return c.map(x=>Math.round(x/m*255)); }
+function colorName(f){ return f<0.25?"niebieska":f<0.45?"chłodna biała":f<0.7?"biała":"żółtawa biała"; }
+function drawWhite(cv,t){ const ctx=setup(cv); if(!ctx) return; const f=conv(t), th=Math.round(t*44), col=mixColor(f);
+  // obudowa i dioda
+  const CX=150, CHIP_Y=148;
+  emboss(ctx,rr(CX-80,CHIP_Y+16,160,20,5),C.darkpart,3);
+  ctx.fillStyle=C.accent; ctx.fill(rr(CX-22,CHIP_Y,44,16,3));
+  if(th>0){ ctx.fillStyle="rgba(242,201,76,.85)"; ctx.fill(rr(CX-52,CHIP_Y-th,104,th+16,[8,8,0,0])); ctx.fillStyle=C.accent; ctx.fill(rr(CX-22,CHIP_Y,44,16,3)); }
+  // promienie: niebieskie przechodzą, część zamienia się na żółte
+  const top=CHIP_Y-th-6, N=5;
+  for(let i=0;i<N;i++){ const a=-Math.PI/2+(i-2)*0.32, x1=CX+(i-2)*14, y1=top, len=Math.min(70,top-30);
+    const ord=[2,0,4,1,3].indexOf(i); const isY=th>0 && (ord+0.5)/N<f;
+    arrow(ctx,x1,y1,x1+Math.cos(a)*len,y1+Math.sin(a)*len,isY?"#D9A520":C.accent,2.5); }
+  callout(ctx,"Niebieska dioda",62,192,CX-14,CHIP_Y+8);
+  if(th>0) callout(ctx,"Luminofor",48,96,CX-46,CHIP_Y-th/2);
+  // barwa wyjściowa
+  ctx.beginPath(); ctx.arc(300,92,34,0,7); ctx.fillStyle=`rgb(${col})`; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke();
+  text(ctx,"Barwa:",300,142,{size:12.5,align:"center",color:C.sub});
+  text(ctx,colorName(f),300,160,{size:12.5,weight:700,align:"center"});
+  // widmo
+  const PY0=210, PH=128; inset(ctx,8,PY0,344,PH,16);
+  text(ctx,"CO WYCHODZI Z ŻARÓWKI",22,PY0+16,{size:12.5,weight:700,color:C.sub});
+  const gx0=30,gx1=330,gy1=PY0+PH-30,gh=62, wx=l=>gx0+(l-400)/300*(gx1-gx0);
+  const blue=l=>(1-f)*Math.exp(-(((l-450)/12)**2)), yel=l=>f*0.75*Math.exp(-(((l-565)/55)**2));
+  for(const [fn,c] of [[yel,"rgba(242,201,76,.9)"],[blue,"rgba(90,139,200,.9)"]]){ ctx.beginPath(); ctx.moveTo(wx(400),gy1);
+    for(let l=400;l<=700;l+=2) ctx.lineTo(wx(l),gy1-fn(l)*gh); ctx.lineTo(wx(700),gy1); ctx.closePath(); ctx.fillStyle=c; ctx.fill(); }
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,gy1); ctx.lineTo(gx1,gy1); ctx.stroke();
+  text(ctx,"niebieskie",wx(450),gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"żółte",wx(575),gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"czerwone",wx(660),gy1+16,{size:12.5,align:"center",color:C.sub});
+  return f;
+}
+
+// ---------- przekrój żarówki LED ----------
+function drawInside(cv){ const ctx=setup(cv); if(!ctx) return; const cx=180;
+  const dome=new Path2D(); dome.arc(cx,112,82,Math.PI*0.86,Math.PI*2.14); dome.closePath();
+  ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill(dome); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(dome);
+  // płytka z diodami
+  emboss(ctx,rr(cx-70,158,140,10,3),"#C5CCD4",2);
+  for(let i=0;i<5;i++){ ctx.fillStyle=YEL; ctx.fill(rr(cx-58+i*26,150,12,8,2)); }
+  // radiator
+  const hs=new Path2D(); hs.moveTo(cx-78,170); hs.lineTo(cx+78,170); hs.lineTo(cx+50,252); hs.lineTo(cx-50,252); hs.closePath();
+  emboss(ctx,hs,C.metal,4);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(cx-38,178,76,70,8));
+  // zasilacz
+  emboss(ctx,rr(cx-30,186,60,56,4),"#7FA88A",2);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(cx-22,194,14,10,2)); ctx.fill(rr(cx+4,194,18,18,3));
+  ctx.beginPath(); ctx.arc(cx-12,224,8,0,7); ctx.fillStyle="#3E4650"; ctx.fill();
+  ctx.fillStyle=C.shell; ctx.fill(rr(cx+6,220,12,16,2));
+  // gwint
+  emboss(ctx,rr(cx-34,254,68,50,5),C.metal,3);
+  ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.4; for(let y=262;y<300;y+=8){ ctx.beginPath(); ctx.moveTo(cx-34,y); ctx.lineTo(cx+34,y+4); ctx.stroke(); }
+  emboss(ctx,rr(cx-12,306,24,8,2),C.darkpart,2);
+  // ciepło z radiatora
+  for(const y of [196,222]) arrow(ctx,cx+70,y,cx+98,y+6,C.hot,2);
+  callout(ctx,"Klosz",48,52,cx-62,72);
+  callout(ctx,"Diody LED",52,134,cx-52,152);
+  callout(ctx,"Zasilacz",48,214,cx-30,210);
+  callout(ctx,"Gwint",56,282,cx-34,280);
+  callout(ctx,"Radiator",306,160,cx+66,178);
+  text(ctx,"ciepło",cx+104,246,{size:12.5,weight:600,color:C.hot});
+  text(ctx,"Prąd: gwint → zasilacz → diody",180,340,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Ciepło: diody → radiator → powietrze",180,360,{size:12.5,align:"center",color:C.sub});
+}
+
+// ---------- porównanie mocy ----------
+const EFF_INC=800/60, EFF_LED=100, PMAX=1600/EFF_INC;
+const fmtW=p=>p<10&&Math.abs(p-Math.round(p))>0.05?pl(p):String(Math.round(p));
+function drawCompare(cv,lm){ const ctx=setup(cv); if(!ctx) return; const pi=lm/EFF_INC, pd=lm/EFF_LED;
+  const x=16,w=328;
+  const row=(y,label,p,col,lcol)=>{ text(ctx,label,x+4,y,{size:13,weight:700,color:lcol});
+    text(ctx,`${fmtW(p)} W`,x+w-4,y,{size:13,weight:700,align:"right",color:lcol});
+    inset(ctx,x,y+14,w,30,10); const bw=Math.max(6,(w-8)*p/PMAX); ctx.fillStyle=col; ctx.fill(rr(x+4,y+18,bw,22,7)); };
+  row(14,"Zwykła żarówka",pi,C.hot,C.ink);
+  row(80,"Żarówka LED",pd,C.accent,C.accent);
+  const PY0=148,PH=124; inset(ctx,8,PY0,344,PH,16);
+  text(ctx,"PO 1000 GODZIN ŚWIECENIA",22,PY0+18,{size:12.5,weight:700,color:C.sub});
+  text(ctx,`${fmtW(pi)} kWh`,95,PY0+58,{size:24,weight:800,align:"center",color:C.hot});
+  text(ctx,"zwykła",95,PY0+88,{size:12.5,align:"center",color:C.sub});
+  text(ctx,`${fmtW(pd)} kWh`,265,PY0+58,{size:24,weight:800,align:"center",color:C.accent});
+  text(ctx,"LED",265,PY0+88,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"kWh: tyle prądu liczy licznik",180,PY0+110,{size:12.5,align:"center",color:C.sub});
+}
+
+// ---------- ekrany ----------
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+K.onShow["s-hot"]=()=>drawHot(document.getElementById("cv-hot"));
+
+const slDiode=document.getElementById("sl-diode"); let wasOn=false;
+function updDiode(){ const v=slDiode.value/10; document.getElementById("ro-diode").textContent=`Napięcie: ${pl(v)} V`;
+  const b=drawDiode(document.getElementById("cv-diode"),v); if(b===undefined) return; const on=b>0;
+  if(on!==wasOn) haptic("selection"); wasOn=on;
+  document.getElementById("tx-diode").textContent = !on
+    ? (v<0.05 ? "Przeciągnij kropkę na wykresie w prawo, żeby podnieść napięcie na niebieskiej diodzie." : "Za małe napięcie. Elektrony nie mają dość energii, żeby przejść do drugiej warstwy, więc dioda jest ciemna. Nie świeci nawet słabo.")
+    : b<0.3 ? "Próg przekroczony. Elektrony przechodzą do dziur i przy każdym spadku powstaje porcja niebieskiego światła."
+    : v<3.35 ? "Kawałek wyżej i prąd rośnie bardzo szybko, a z nim jasność. Mała zmiana napięcia daje dużą zmianę prądu."
+    : "Przy jeszcze wyższym napięciu prąd skoczyłby tak mocno, że dioda by się przegrzała. Dlatego w żarówce coś musi pilnować prądu."; }
+K.hot("cv-diode",[{x:8,y:208,w:344,h:146,drag:{slider:"sl-diode",axis:"x"},hides:["sl-diode"],hint:"Przeciągnij kropkę w prawo"}]);
+K.bind("sl-diode",updDiode); K.onShow["s-diode"]=updDiode;
+
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-white",[{x:84,y:84,w:132,h:104,drag:dragY("sl-white",148,104),hides:["sl-white"],hint:"Przeciągnij w górę nad diodą"}]);
+const slWhite=document.getElementById("sl-white"); let lastName="";
+function updWhite(){ const t=slWhite.value/100; document.getElementById("ro-white").textContent=`Luminofor: ${slWhite.value}%`;
+  const f=drawWhite(document.getElementById("cv-white"),t); if(f===undefined) return; const n=colorName(f);
+  if(lastName&&n!==lastName) haptic("selection"); lastName=n;
+  document.getElementById("tx-white").textContent = t<0.02
+    ? "Bez luminoforu wychodzi samo niebieskie światło. W widmie jest jeden wąski szczyt."
+    : f<0.45 ? "Luminofor zamienia część niebieskiego na żółte. Niebieskiego wciąż jest dużo, więc światło wydaje się chłodne."
+    : f<0.7 ? "Niebieskiego i żółtego jest tyle, że oko widzi biel. Tak wygląda światło typowej białej żarówki LED."
+    : "Gruba warstwa zamienia prawie całe niebieskie światło na żółte. Światło robi się żółtawe."; }
+K.bind("sl-white",updWhite); K.onShow["s-white"]=updWhite;
+
+K.onShow["s-inside"]=()=>drawInside(document.getElementById("cv-inside"));
+
+const slCmp=document.getElementById("sl-compare");
+function updCompare(){ const lm=+slCmp.value; document.getElementById("ro-compare").textContent=`Jasność: ${lm} lm`;
+  drawCompare(document.getElementById("cv-compare"),lm);
+  const pi=lm/EFF_INC, pd=lm/EFF_LED;
+  document.getElementById("tx-compare").textContent = lm==800
+    ? "800 lm to jasność zwykłej żarówki 60 W. Żarówka LED daje to samo z około 8 W. Przeciągnij paski palcem w bok, żeby zmienić jasność."
+    : `Na ${lm} lm zwykła żarówka potrzebuje ok. ${fmtW(pi)} W, a LED ok. ${fmtW(pd)} W. Przy każdej jasności LED bierze ponad 7 razy mniej prądu.`; }
+K.hot("cv-compare",[{x:8,y:6,w:344,h:132,drag:{slider:"sl-compare",axis:"x"},hides:["sl-compare"],hint:"Przeciągnij paski w bok"}]);
+K.bind("sl-compare",updCompare); K.onShow["s-compare"]=updCompare;
+
+K.start();
+</script>
+</body></html>

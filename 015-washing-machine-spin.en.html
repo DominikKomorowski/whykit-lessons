@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Washing machine spin</title>
+<script type="application/json" id="meta">{"number":15,"slug":"washing-machine-spin","title":{"pl":"Wirowanie w pralce","en":"Washing machine spin"},"release_date":"2026-12-15","icon":"washer.fill","category":"Home"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #015 · Home</p>
+  <h1>How does a washing machine wring water out of clothes?</h1>
+  <p>After the last rinse the clothes are soaked. A few minutes later you take them out merely damp.</p>
+  <p>The machine has no rollers to wring them out. The fast spin of the drum does it all.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="A washing machine with a spinning drum full of laundry"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>The drum wall is full of small holes. During the spin, water escapes through them while the clothes stay inside. What throws the water out?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Swirling air sucks it out through the holes</button>
+    <button class="opt" data-i="1">The water wants to fly straight, and nothing turns it back</button>
+    <button class="opt" data-i="2">The drum heats up from friction and the water evaporates</button>
+  </div>
+  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it at the droplets at the holes.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-drum" hidden>
+  <h2>A drum inside a drum</h2>
+  <p>A washing machine has two drums, one inside the other. The inner one, with holes, spins along with the laundry. The outer one is the tub: it stays in place, collects the water, and a pump sends it to the drain.</p>
+  <p>While washing, the drum turns slowly and the clothes tumble in the water. During the spin it speeds up a lot: home machines usually reach 1,000–1,400 revolutions per minute, the fastest 1,600 and more.</p>
+  <p>1,400 revolutions per minute is more than 23 revolutions per second. A drum wall about half a meter across then moves at around 130 km/h.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-spin" hidden>
+  <h2>Water wants to fly straight</h2>
+  <p>A moving object flies straight until something turns it. That’s inertia. Clothes in the drum go around in a circle only because the wall keeps pushing them toward the center. That’s why they’re pressed against it.</p>
+  <p>The water in the clothes wants to fly straight too. Above a hole there’s no wall to turn it. So the droplet shoots straight ahead, in the direction it was just moving, and lands in the tub.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Check it in the drawing: watch how the droplets fly." data-no="Your guess: “{typ}”. It’s not air or heat. The water is thrown out by its own inertia: it wants to fly straight, and above a hole nothing turns it back. Check it in the drawing."></div>
+  <div class="card"><canvas id="cv-spin" data-h="1" aria-label="Cross-section of the drum and tub, droplets flying out through the holes"></canvas></div>
+  <div class="center"><span class="readout" id="ro-spin">0 rpm · drum is still</span></div>
+  <input type="range" id="sl-spin" min="0" max="1600" step="100" value="0" aria-label="Drum speed in revolutions per minute">
+  <div class="scale"><span>0</span><span>800</span><span>1600 rpm</span></div>
+  <p class="sub" id="tx-spin" style="margin-top:12px;min-height:6em">The drum is still, and the wet laundry lies at the bottom. Spin the drum up: slide your finger across it to the right.</p>
+  <p class="sub">Acceleration is often counted in g. A freely falling stone has 1 g. A drum wall about half a meter across at 1,400 rpm has about 550 g, more than 500 times as much.</p>
+  <details><summary>Deeper: what about centrifugal force?</summary><div>
+    <p>From the clothes’ point of view, it looks as if something is pushing them away from the center. This apparent force is called centrifugal force.</p>
+    <p>It’s the same in a sharp turn in a car, when you feel something pressing you into the door. In reality your body wants to go straight, and the door turns it along with the car.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Faster means drier laundry</h2>
+  <p>The faster the drum spins, the harder the wall has to turn the laundry, and the more easily water tears free of the fabric.</p>
+  <p>Acceleration grows with the square of the speed. Spinning twice as fast means four times the acceleration. A bigger drum helps too, but less: the acceleration grows only by as many times as the diameter does.</p>
+  <p>According to manufacturer data (6 kg of cotton), after spinning at 1,000 rpm about 55% of the water remains, at 1,400 about 49%, and at 1,600 about 46%. Spinning won’t get clothes fully dry: water that clings tightly to the fibers is only removed by drying.</p>
+  <details><summary>Deeper: spin class and the dryer</summary><div>
+    <p>The EU label on a washing machine has a spin class from A to G. Class A means less than 45% of the water remains, class B 45 to 54%.</p>
+    <p>Drier laundry dries faster. In a condenser dryer, 6 kg of cotton spun at 1,000 rpm needs about 3.6 kWh, and after 1,600 rpm about 2.9 kWh.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-shake" hidden>
+  <h2>Why the machine jumps</h2>
+  <p>When the laundry lies evenly around the drum, each part pulls in a different direction and those tugs cancel out.</p>
+  <p>When it bunches into a clump on one side, the wall has to turn only that clump. It pulls the drum its way, and that heavy spot circles along with the drum. The whole tub sways and shakes the cabinet.</p>
+  <div class="card"><canvas id="cv-shake" data-h="1.06" aria-label="Washing machine in cross-section: tub on springs and dampers, a clump of laundry in the drum"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shake">0 rpm</span></div>
+  <input type="range" id="sl-shake" min="0" max="1400" step="100" value="0" aria-label="Drum speed in revolutions per minute">
+  <div class="scale"><span>0</span><span>700</span><span>1400 rpm</span></div>
+  <button class="chip" id="tg-spread" aria-pressed="false">Spread out the laundry</button>
+  <p class="sub" id="tx-shake" style="margin-top:12px;min-height:6em">The drum is still. A clump of wet laundry lies at the bottom. Spin the drum up: slide your finger across it to the right.</p>
+  <details><summary>Deeper: where those kilograms come from</summary><div>
+    <p>A 1 kg clump of wet laundry at the wall of a drum about half a meter across has the same acceleration as the wall. At 1,400 rpm that’s about 550 g.</p>
+    <p>To turn it, the wall has to pull with a force equal to the weight of about 550 kg. The clump yanks the drum with the same force, in a different direction on every turn.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-protect" hidden>
+  <h2>How the machine defends itself</h2>
+  <p>The tub with the drum isn’t bolted down rigidly. In front-loading machines it hangs on springs, and dampers (vibration absorbers, like in a car) support it from below. They quiet the swaying before it reaches the cabinet.</p>
+  <p>A heavy block of concrete, often about 25 kg, is also bolted to the tub. A heavy object is harder to set swinging, so the same tug from the clump moves it less.</p>
+  <p>New machines check how the laundry is distributed before spinning. When they sense an imbalance, they try several times to spread the laundry out. If that doesn’t help, they slow down or don’t spin at all. The laundry then stays wetter.</p>
+  <p class="sub">That’s why a single heavy item, such as a blanket on its own, often spins worse than a full drum of small clothes.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Check yourself</h2>
+  <p>5 short questions about how a washing machine spins. It takes about 2 minutes.</p>
+  <p class="sub">It’s optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Twice as fast</h2>
+  <p>Machine A spins at 700 rpm, and machine B at 1,400 rpm. The drums have the same diameter. What is the acceleration of the wall of drum B?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Twice as large, like the speed</button>
+    <button class="opt">The same, because the drums are the same</button>
+    <button class="opt">Four times larger than in machine A</button>
+  </div>
+  <div class="fb" hidden data-ok="Acceleration grows with the square of the speed: 2 × 2 = 4. That’s why faster spinning dries laundry so noticeably." data-no="Acceleration grows with the square of the speed. Spinning twice as fast gives 2 × 2, which is four times the acceleration."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A drum with no holes</h2>
+  <p>Someone made a drum from solid sheet metal, with no holes, and started the spin. What happens to the water in the laundry?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">It stays in the laundry, pressed against the wall</button>
+    <button class="opt">It gathers in the middle of the drum, by the axis</button>
+    <button class="opt">It evaporates from the heat of rubbing on the wall</button>
+  </div>
+  <div class="fb" hidden data-ok="The water wants to fly straight, but a solid wall turns it along with the laundry. It has no way to escape, so the laundry stays wet." data-no="The water wants to fly straight, which means outward, not toward the center. A solid wall turns it back, so the water stays in the laundry against the wall."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Just a blanket</h2>
+  <p>There’s only one heavy blanket in the machine. It has rolled into a bundle on one side of the drum. What will a new machine do before spinning?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will spin up to full speed as usual</button>
+    <button class="opt">It will try to spread the laundry out, and slow down if needed</button>
+    <button class="opt">It will spin the other way to shake off the bundle</button>
+  </div>
+  <div class="fb" hidden data-ok="The machine senses the imbalance and tries several times to spread the laundry out. When that doesn’t help, it slows down or doesn’t spin, to avoid damaging itself." data-no="The direction of rotation won’t change anything, and full speed with a clump would mean violent jerks. The machine tries to spread the laundry out, and when that fails, it slows down."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>No concrete</h2>
+  <p>Someone removed the concrete block from the tub. The clump of laundry is the same as before. What changes during the spin?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The machine will be quieter, because it’s lighter</button>
+    <button class="opt">The drum will speed up faster and dry better</button>
+    <button class="opt">The tub will shake harder</button>
+  </div>
+  <div class="fb" hidden data-ok="A lighter tub is easier to set swinging. The same tug from the clump moves it more, so the vibrations grow." data-no="The concrete doesn’t get in the way of spinning; it just weighs the tub down. Without it, the same tug from the clump sets the lighter tub swinging harder."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A droplet above a hole</h2>
+  <p>A droplet is moving along with the wall and has just reached a hole. Which way will it fly?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Straight ahead, where it was just heading</button>
+    <button class="opt">Along the radius, straight away from the drum’s center</button>
+    <button class="opt">Along the curve, together with the rotating wall</button>
+  </div>
+  <div class="fb" hidden data-ok="Nothing turns it anymore, so it flies straight in the direction it was moving. That straight line takes it out of the drum, into the tub." data-no="It moved along the curve only because the wall kept turning it. Above a hole nothing turns it, so it flies straight ahead, in the direction it was just moving."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In many washing machines there’s a balancing ring on the edge of the drum. Inside it is a liquid, for example salt water with calcium chloride. It helps balance the drum during the spin.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The spin cycle holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A drum with holes usually spins at 1,000–1,400 rpm. Water wants to fly straight (inertia). Above a hole nothing turns it, so it flies straight ahead into the tub. Without holes it would stay in the laundry.</li>
+    <li>Acceleration grows with the square of the speed: twice as fast means four times as much. At 1,400 rpm that’s about 550 g.</li>
+    <li>More revolutions means drier laundry: about 55% of the water at 1,000 rpm, about 46% at 1,600.</li>
+    <li>A clump of laundry yanks the drum and the machine shakes. Springs, dampers and heavy concrete soften this. The machine tries to spread the laundry out, and slows down if that fails.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Spin speeds (usually 1,000–1,600, home machines 1,000–1,400 rpm), drum with holes inside a tub, concrete about 25 kg, higher acceleration removes more water, balancing rings with a calcium chloride solution: https://en.wikipedia.org/wiki/Washing_machine</p>
+    <p>Moisture left in laundry after spinning (1,000: about 55%, 1,400: about 49%, 1,600: about 46%; 6 kg of cotton) and dryer energy (about 3.6 and about 2.9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/</p>
+    <p>Spin classes A–G on the EU label (A below 45%, B 45–54%): https://www.legislation.gov.uk/eur/2019/2014/annexes/adopted</p>
+    <p>Example drum diameter about half a meter (8 kg machine): https://www.panasonic.com/my/support/product-archives/consumer/home-appliances/washers-dryer/front-load-washer/na-148vg4.specs.html</p>
+    <p>Acceleration in circular motion a = ω²·r (grows with the square of the speed, linearly with the radius); from this: about 550 g, about 130 km/h and about 550 kg for a drum about half a meter across at 1,400 rpm: https://en.wikipedia.org/wiki/Centripetal_force</p>
+    <p>Inertia and apparent centrifugal force: https://en.wikipedia.org/wiki/Centrifugal_force</p>
+    <p>Tub on springs, dampers, concrete counterweights, unevenly distributed laundry: https://www.ifixit.com/Wiki/Washing_Machine_Shaking</p>
+    <p>Several attempts to redistribute the laundry, slowing down or skipping the spin: https://www.bosch-home.com/us/owner-support/get-support/washing-machine-not-spinning</p>
+    <p>Checking how the laundry is distributed before spinning: https://support.aeg.co.uk/support-articles/article/washing-machine-does-not-spin</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,setup,haptic}=K;
+// ---------- fizyka ----------
+const R_DRUM=0.25;                        // promień bębna w metrach (średnica 50 cm)
+const omega=rpm=>rpm*2*Math.PI/60;        // rad/s
+const gOf=rpm=>omega(rpm)**2*R_DRUM/9.81; // przyspieszenie ścianki w g
+const MOIST=[[1000,55],[1200,52],[1400,49],[1600,46]]; // whitegoodshelp, 6 kg bawełny
+function moist(rpm){ if(rpm<1000) return null; for(let i=1;i<MOIST.length;i++){ const [a,ma]=MOIST[i-1],[b,mb]=MOIST[i];
+  if(rpm<=b) return Math.round(ma+(mb-ma)*(rpm-a)/(b-a)); } return MOIST[MOIST.length-1][1]; }
+const fmtG=g=>g<10?String(Math.round(g)):String(Math.round(g/10)*10);
+const visSpeed=rpm=>rpm>0?0.6+rpm/1600*5:0; // prędkość obrotu na rysunku (rad/s), umowna
+
+// ---------- rysunek: pomocnicze ----------
+const TAU=Math.PI*2, CLOTH="#D6C3A3";
+const circ=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,TAU); return p; };
+function ring(x,y,r1,r2){ const p=new Path2D(); p.arc(x,y,r2,0,TAU); p.moveTo(x+r1,y); p.arc(x,y,r1,TAU,0,true); return p; }
+function dot(ctx,x,y,f){ ctx.beginPath(); ctx.arc(x,y,4.5,0,TAU); ctx.fillStyle=f; ctx.fill(); }
+function drumRing(ctx,x,y,r,ph,n){ emboss(ctx,ring(x,y,r,r+6),C.metal,2); ctx.fillStyle=C.darkpart;
+  for(let k=0;k<n;k++){ const a=ph+k*TAU/n; ctx.fill(circ(x+(r+3)*Math.cos(a),y+(r+3)*Math.sin(a),1.6)); } }
+// pranie przyciśnięte do ścianki: pierścień + grudki
+function pressedLaundry(ctx,x,y,r,b,ph,wet){ const p=ring(x,y,r-b,r);
+  for(let k=0;k<7;k++){ const a=ph+k*TAU/7+.3; p.addPath(circ(x+(r-b)*Math.cos(a),y+(r-b)*Math.sin(a),6)); }
+  ctx.fillStyle=CLOTH; ctx.fill(p); ctx.fillStyle=`rgba(90,139,200,${(.42*wet).toFixed(3)})`; ctx.fill(p); }
+// pranie leżące na dnie
+function heapLaundry(ctx,x,y,r,wet){ ctx.save(); ctx.clip(circ(x,y,r)); const p=new Path2D(); p.ellipse(x,y+r-6,r*.78,r*.42,0,0,TAU);
+  for(let k=-2;k<=2;k++) p.addPath(circ(x+k*18,y+r-r*.4+Math.abs(k)*5,10));
+  ctx.fillStyle=CLOTH; ctx.fill(p); ctx.fillStyle=`rgba(90,139,200,${(.42*wet).toFixed(3)})`; ctx.fill(p); ctx.restore(); }
+
+// ---------- haczyk: pralka z wirującym bębnem ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  const cx=180, cy=126;
+  emboss(ctx,rr(96,8,168,206,18),C.shell,7);
+  emboss(ctx,rr(108,18,144,26,9),C.bg,3);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(118,25,56,12,4));
+  emboss(ctx,circ(234,31,8),C.metal,2);
+  emboss(ctx,circ(cx,cy,68),"#CDD2D8",5);
+  ctx.fillStyle=C.cavity; ctx.fill(circ(cx,cy,56));
+  ctx.fillStyle="#DEE1E5"; ctx.fill(circ(cx,cy,46));
+  pressedLaundry(ctx,cx,cy,46,12,ph,.8);
+  drumRing(ctx,cx,cy,46,ph,30);
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(cx,cy,52,-2.6,-1.9); ctx.stroke();
+  // strzałki obrotu po bokach
+  ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=2.5; ctx.lineCap="round";
+  for(const s of [0,Math.PI]){ ctx.beginPath(); ctx.arc(cx,cy,82,s-.55,s+.55); ctx.stroke();
+    const a=s+.55, ex=cx+82*Math.cos(a), ey=cy+82*Math.sin(a), tx=-Math.sin(a), ty=Math.cos(a);
+    ctx.beginPath(); ctx.moveTo(ex+tx*8,ey+ty*8); ctx.lineTo(ex-ty*5,ey+tx*5); ctx.lineTo(ex+ty*5,ey-tx*5); ctx.closePath(); ctx.fill(); } }
+
+// ---------- wirowanie: przekrój bębna i zbiornika ----------
+function drawSpin(cv,rpm,ph,tp){ const ctx=setup(cv); if(!ctx) return;
+  const cx=180, cy=154, RT=106, RD=84, B=15, m=moist(rpm), pressed=rpm>=100;
+  const wet=rpm==0?1:m===null?1-rpm/1000*.4:m/100;
+  dot(ctx,20,14,pressed?C.accent:C.edge);
+  text(ctx,(pressed?"Laundry pressed against the wall":"Drum is still, laundry lies at the bottom").toUpperCase(),30,14,{weight:700});
+  // zbiornik
+  emboss(ctx,circ(cx,cy,RT+7),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(circ(cx,cy,RT));
+  ctx.save(); ctx.clip(circ(cx,cy,RT)); ctx.fillStyle=C.water; ctx.fillRect(cx-RT,cy+RT-16,2*RT,16); ctx.restore();
+  // bęben i pranie
+  ctx.fillStyle="#DEE1E5"; ctx.fill(circ(cx,cy,RD));
+  if(pressed) pressedLaundry(ctx,cx,cy,RD,B,ph,wet); else heapLaundry(ctx,cx,cy,RD,wet);
+  drumRing(ctx,cx,cy,RD,ph,40);
+  // krople: lecą po stycznej (prosto) od ścianki do zbiornika
+  if(rpm>=200){ const N=rpm>=800?12:8, r0=RD+6, d=Math.sqrt(RT*RT-r0*r0)-3;
+    for(let k=0;k<N;k++){ const b=k*TAU/N+.2, p=(tp+k*.618)%1, sx=cx+r0*Math.cos(b), sy=cy+r0*Math.sin(b), dx=-Math.sin(b), dy=Math.cos(b);
+      if(k%4==0){ ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.2;
+        ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(sx+dx*d,sy+dy*d); ctx.stroke(); ctx.restore(); }
+      ctx.beginPath(); ctx.arc(sx+dx*d*p,sy+dy*d*p,3.2,0,TAU); ctx.fillStyle=`rgba(90,139,200,${(.95-.4*p).toFixed(3)})`; ctx.fill(); } }
+  // etykiety
+  const at=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  let [x,y]=at(RT+3,-2.45); callout(ctx,"Tub",46,44,x,y);
+  [x,y]=at(RD+3,-.75); callout(ctx,"Drum with holes",292,44,x,y);
+  if(pressed) [x,y]=at(RD-8,.85); else [x,y]=[cx+34,cy+RD-14];
+  callout(ctx,"Laundry",318,268,x,y);
+  // panel: ile wody zostaje
+  const y0=284; inset(ctx,8,y0,344,70,16);
+  text(ctx,"WATER IN LAUNDRY AFTER SPIN",22,y0+17,{weight:700,color:C.sub});
+  text(ctx,rpm==0?"dripping":m===null?"over 55%":`about ${m}%`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
+  const bx=22, bw=316, by=y0+31; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
+  if(m===null){ ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(bx,by,bw,12,6)); if(rpm>0){ ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*.55,12,6)); } }
+  else { ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*m/100,12,6)); }
+  text(ctx,"0%",bx,y0+57,{size:12,weight:600,color:C.sub});
+  text(ctx,"100%",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
+
+// ---------- drgania: pralka w przekroju ----------
+function spring(ctx,x1,y1,x2,y2){ const n=9, L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L;
+  ctx.beginPath(); ctx.moveTo(x1,y1); for(let i=1;i<n;i++){ const s=i/n*L, w=(i%2?5:-5); ctx.lineTo(x1+ux*s-uy*w,y1+uy*s+ux*w); } ctx.lineTo(x2,y2);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.8; ctx.lineJoin="round"; ctx.stroke(); }
+function damper(ctx,bx,by,tx,ty){ const mx=bx+(tx-bx)*.58, my=by+(ty-by)*.58; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(tx,ty); ctx.strokeStyle=C.metal; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(mx,my); ctx.strokeStyle=C.darkpart; ctx.lineWidth=9; ctx.stroke(); }
+const F_MAX=gOf(1400); // szarpnięcie 1 kg kłębka przy 1400 obr./min, w „kg ciężaru”
+function drawShake(cv,rpm,spread,ph){ const ctx=setup(cv); if(!ctx) return;
+  const F=spread?0:gOf(rpm), u=Math.min(1,F/F_MAX)**.6;
+  const ca=Math.cos(ph), sa=Math.sin(ph);
+  const hx=3.5*u*ca, hy=-2*u*Math.abs(sa);        // obudowa
+  const tx=hx+9*u*ca, ty=hy+6*u*sa;               // zbiornik (na sprężynach)
+  const calm=spread||rpm<100;
+  dot(ctx,20,14,calm?C.ok:(u>.5?C.bad:C.accent));
+  text(ctx,(rpm<100?"Drum is still":spread?"Balanced: machine stays calm":u>.5?"Unbalanced: machine jumps":"Unbalanced: machine sways").toUpperCase(),30,14,{weight:700});
+  // podłoga
+  ctx.fillStyle=C.edge; ctx.fillRect(16,306,328,2);
+  // obudowa
+  ctx.save(); ctx.translate(hx,hy);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(104,296,18,10,3)); ctx.fill(rr(238,296,18,10,3));
+  emboss(ctx,rr(92,32,176,266,14),C.shell,6);
+  emboss(ctx,rr(100,38,160,24,8),C.bg,2); emboss(ctx,circ(240,50,7),C.metal,2);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(100,68,160,222,8));
+  ctx.restore();
+  // zbiornik: środek i punkty mocowania
+  const cx=180+tx-hx, cy=178+ty-hy, RT=66, RD=54;
+  const P=(a,r=RT)=>[cx+r*Math.cos(a)+hx,cy+r*Math.sin(a)+hy];
+  ctx.save(); ctx.translate(hx,hy);
+  // sprężyny od górnej części obudowy do zbiornika
+  let [sx,sy]=P(-2.6); spring(ctx,108,70,sx-hx,sy-hy); [sx,sy]=P(-.54); spring(ctx,252,70,sx-hx,sy-hy);
+  // amortyzatory od dna do zbiornika
+  let [dx1,dy1]=P(2.15); damper(ctx,128,288,dx1-hx,dy1-hy); let [dx2,dy2]=P(.99); damper(ctx,232,288,dx2-hx,dy2-hy);
+  emboss(ctx,circ(cx,cy,RT),C.shell,5);
+  emboss(ctx,rr(cx-30,cy-RT-17,60,20,5),"#A3A9B1",3);
+  text(ctx,"CONCRETE",cx,cy-RT-7,{size:12,weight:800,align:"center",color:"#fff"});
+  ctx.fillStyle=C.cavity; ctx.fill(circ(cx,cy,RT-7));
+  ctx.fillStyle="#DEE1E5"; ctx.fill(circ(cx,cy,RD));
+  let lx, ly;
+  if(rpm<100){ heapLaundry(ctx,cx,cy,RD,.8); lx=cx+20; ly=cy+RD-12; }
+  else if(spread){ pressedLaundry(ctx,cx,cy,RD,11,ph,.7); lx=cx+(RD-6)*Math.cos(.9); ly=cy+(RD-6)*Math.sin(.9); }
+  else { const kx=cx+(RD-15)*ca, ky=cy+(RD-15)*sa, p=circ(kx,ky,15);
+    p.addPath(circ(kx-9*sa,ky+9*ca,9)); p.addPath(circ(kx+9*sa,ky-9*ca,9));
+    ctx.save(); ctx.clip(circ(cx,cy,RD)); ctx.fillStyle=CLOTH; ctx.fill(p); ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(p); ctx.restore();
+    lx=kx; ly=ky; }
+  drumRing(ctx,cx,cy,RD,ph,32);
+  ctx.restore();
+  // kreski drgań przy obudowie
+  if(!calm&&u>.15){ ctx.strokeStyle="rgba(217,71,59,.7)"; ctx.lineWidth=2; ctx.lineCap="round"; const n=u>.6?3:u>.35?2:1;
+    for(let i=0;i<n;i++){ for(const [x0,dir] of [[86,-1],[274,1]]){ ctx.beginPath(); ctx.moveTo(x0+dir*i*6,166+i*3); ctx.lineTo(x0+dir*i*6,198-i*3); ctx.stroke(); } } }
+  // etykiety
+  callout(ctx,"Spring",45,96,(108+P(-2.6)[0]-hx)/2+hx,(70+P(-2.6)[1]-hy)/2+hy);
+  callout(ctx,"Damper",45,262,(128+dx1-hx)/2+hx-2,(288+dy1-hy)/2+hy);
+  const [rx,ry]=P(-.6,RD+3); callout(ctx,"Drum",316,124,rx,ry);
+  callout(ctx,rpm<100||spread?"Laundry":"Clump",316,236,lx+hx,ly+hy);
+  // panel: siła szarpnięcia
+  const y0=320; inset(ctx,8,y0,344,56,16);
+  text(ctx,"TUG OF A 1 KG CLUMP",22,y0+17,{weight:700,color:C.sub});
+  const val=rpm<100?"none":spread?"almost zero":`like ${fmtG(F)} kg`;
+  text(ctx,val,338,y0+17,{weight:700,align:"right",color:calm?C.sub:(u>.5?C.bad:C.accent)});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(22,y0+32,316,12,6));
+  if(!calm&&F>0){ ctx.fillStyle=u>.5?C.bad:C.accent; ctx.fill(rr(22,y0+32,Math.max(12,316*F/F_MAX),12,6)); }
+  return F; }
+
+// ---------- animacje ----------
+function animate(secId,draw,upd){ let raf=0, last=0, ph=0, tp=0;
+  K.onShow[secId]=()=>{ cancelAnimationFrame(raf); upd(); draw(.9,.5); if(K.reduced()) return; last=performance.now(); ph=.9; tp=.5;
+    const loop=now=>{ const dt=Math.min(.05,(now-last)/1000); last=now; const v=curSpeed[secId]();
+      ph=(ph+visSpeed(v)*dt)%TAU; tp=(tp+dt*(.6+v/1600*1.2))%1; draw(ph,tp); raf=requestAnimationFrame(loop); };
+    raf=requestAnimationFrame(loop); };
+  K.onHide[secId]=()=>cancelAnimationFrame(raf); }
+const curSpeed={};
+
+// haczyk
+curSpeed["s-hook"]=()=>1000;
+animate("s-hook",ph=>drawHook(document.getElementById("cv-hook"),ph),()=>{});
+
+// wirowanie
+const slSpin=document.getElementById("sl-spin"); let lastSpin=0;
+curSpeed["s-spin"]=()=>+slSpin.value;
+const drawSpinNow=(ph,tp)=>drawSpin(document.getElementById("cv-spin"),+slSpin.value,ph,tp);
+function updSpin(){ const rpm=+slSpin.value, m=moist(rpm), g=gOf(rpm);
+  document.getElementById("ro-spin").textContent=rpm==0?"0 rpm · drum is still":`${rpm} rpm · about ${fmtG(g)} g`;
+  for(const th of [100,1000]) if((lastSpin<th)!=(rpm<th)) haptic("selection"); lastSpin=rpm;
+  document.getElementById("tx-spin").textContent = rpm==0
+    ? "The drum is still, and the wet laundry lies at the bottom. Spin the drum up: slide your finger across it to the right."
+    : m===null
+    ? `The wall has an acceleration of about ${fmtG(g)} g. The laundry clings to it all around. Droplets above the holes fly straight ahead into the tub, but a lot of water still remains in the laundry.`
+    : `The wall has an acceleration of about ${fmtG(g)} g. Nothing turns the droplets above a hole, so they fly straight into the tub. About ${m}% of the water remains (6 kg of cotton, manufacturer data).`;
+  if(K.reduced()) drawSpinNow(.9,.5); }
+K.hot("cv-spin",[{x:60,y:34,w:240,h:240,hides:["sl-spin"],hint:"Spin the drum with your finger",drag:{slider:"sl-spin",axis:"x"}}]);
+K.bind("sl-spin",updSpin);
+animate("s-spin",drawSpinNow,updSpin);
+
+// drgania
+const slShake=document.getElementById("sl-shake"); let lastStrong=false;
+const isSpread=K.toggle("tg-spread",["Spread out the laundry","Bunch the laundry into a clump"],()=>updShake());
+curSpeed["s-shake"]=()=>+slShake.value;
+const drawShakeNow=ph=>drawShake(document.getElementById("cv-shake"),+slShake.value,isSpread(),ph);
+function updShake(){ const rpm=+slShake.value, spread=isSpread(), F=spread?0:gOf(rpm);
+  document.getElementById("ro-shake").textContent=`${rpm} rpm`;
+  const strong=F>F_MAX/2; if(strong!=lastStrong) haptic("selection"); lastStrong=strong;
+  document.getElementById("tx-shake").textContent = rpm<100
+    ? (spread?"The drum is still. The laundry lies at the bottom. Spin the drum up: slide your finger across it to the right.":"The drum is still. A clump of wet laundry lies at the bottom. Spin the drum up: slide your finger across it to the right.")
+    : spread
+    ? "The laundry lies evenly all around. The tugs from every side cancel out, so the drum spins calmly even at high speed."
+    : F<F_MAX/4
+    ? "The clump circles with the drum and pulls it its way. Springs and dampers soften the swaying. Speed up and see what happens."
+    : "The tug grows with the square of the speed. The dampers can’t keep up and the cabinet shakes. A real machine won’t allow this: it will slow down or try to spread the laundry out.";
+  if(K.reduced()) drawShakeNow(.9); }
+K.hot("cv-shake",[{x:100,y:100,w:160,h:160,hides:["sl-shake"],hint:"Spin the drum with your finger",drag:{slider:"sl-shake",axis:"x"},tap:()=>document.getElementById("tg-spread").click()},{x:100,y:100,w:160,h:160,hides:["tg-spread"],hint:"Tap the laundry"}]);
+K.bind("sl-shake",updShake);
+animate("s-shake",ph=>drawShakeNow(ph),updShake);
+
+K.start();
+</script>
+</body></html>

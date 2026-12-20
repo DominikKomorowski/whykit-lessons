@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Hair dryer</title>
+<script type="application/json" id="meta">{"number":17,"slug":"hair-dryer","title":{"pl":"Suszarka do włosów","en":"Hair dryer"},"release_date":"2026-12-17","icon":"wind","category":"Home"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #017 · Home</p>
+  <h1>Why does a hair dryer stop heating on its own?</h1>
+  <p>When the grille at the back of a hair dryer is covered or clogged with dust, after a while cool air comes out instead of hot. Sometimes the dryer goes completely silent. Nobody pressed a button.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Cross-section of a hair dryer with warm air coming out"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>The grille at the back of the dryer is covered. After a while the heating switches off. What switches it off?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Without air, the motor slows down and cuts power to the heater</button>
+    <button class="opt" data-i="1">The heater overheats and a heat sensor switches it off</button>
+    <button class="opt" data-i="2">A sensor in the grille detects the obstruction and cuts the power</button>
+  </div>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it when we cover the inlet.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Inside: a fan and a heater</h2>
+  <p>At the back is the inlet grille. Behind it a small motor spins a fan. The fan sucks in air from the room and pushes it forward, through the barrel of the dryer.</p>
+  <p>In the barrel is the heating element: a coiled resistance wire, usually made of nichrome (an alloy of nickel and chromium). Current heats it strongly. The wire is wound on sheets of mica, a mineral that does not conduct electricity and withstands high temperatures.</p>
+  <p>Air flows around the hot wire, picks up its heat and leaves through the nozzle. A home hair dryer usually has a power of about 1600–2000 W.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.67" aria-label="Cross-section of a hair dryer: grille, fan, motor, heater, bimetal strip, thermal fuse and nozzle"></canvas></div>
+  <p class="sub">Behind the heater are two more temperature guards: a bimetal strip and a thermal fuse. We will come back to them in a moment.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Why warm air dries</h2>
+  <p>Wet hair dries because water evaporates: water molecules break away from the surface and escape into the air. The warmer the water, the faster this happens.</p>
+  <p>Air movement matters just as much. Right next to wet hair the air quickly becomes humid, and in humid air water evaporates more slowly.</p>
+  <p>The blast pushes that humid layer away and brings in dry air from the room. That is why hair also dries on a cold blast, just more slowly.</p>
+  <details><summary>Deeper: evaporation takes away heat</summary><div>
+    <p>For water to evaporate, you have to supply it with heat. Evaporating 1 g of water takes over 2 kJ, which is more than heating that gram from ice-cold to boiling.</p>
+    <p>Without a supply of heat, evaporating water cools down and evaporates more and more slowly. The warm air from the dryer keeps replacing that heat.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>How hot is the air from the nozzle</h2>
+  <p>The heater gives off the same amount of heat every second. That heat is shared among all the air that passes through it in that second.</p>
+  <p>A lot of air: each liter warms up a little. Little air: the same heat goes into less air, so each liter gets hotter.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.95" aria-label="Cross-section of a hair dryer with a readout of airflow and air temperature"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fan">Flow: 25 L/s</span></div>
+  <input type="range" id="sl-fan" min="12" max="25" value="25" step="1" aria-label="Fan strength, airflow">
+  <div class="scale"><span>12 L/s</span><span>25 L/s</span></div>
+  <button class="chip" id="tg-power" aria-pressed="false"></button>
+  <button class="chip" id="tg-cool" aria-pressed="false"></button>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Drag sideways across the fan to change its strength. Tap the blue button on the handle for a cold blast. Tap the heater to change its power.</p>
+  <p class="sub">The numbers are an example from a simple calculation, not data for a specific dryer.</p>
+  <details><summary>Deeper: the calculation</summary><div>
+    <p>A liter of air weighs about 1.2 g. Heating 1 g of air by 1 °C takes about 1 J. A power of 2000 W is 2000 J every second.</p>
+    <p>At 25 liters per second we heat about 30 g of air, so each gram warms by about 2000 ÷ 30, which is almost 70 °C. Air from the room (20 °C) therefore leaves at about 85–90 °C. At half the flow the rise is twice as large.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-block" hidden>
+  <h2>A covered inlet</h2>
+  <p>When something covers the inlet grille, the fan moves less air. The heater still gives off the same heat, so the air around it gets hotter and hotter.</p>
+  <p>Next to the heater sits a bimetal strip: a strip of two bonded metals that expand by different amounts when warm. When the strip heats up, it bends and pulls the contacts apart. Current stops flowing to the heater.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. See it in the drawing." data-no="Your guess: “{typ}”. Neither the motor nor the grille measures anything here. A temperature sensor next to the heater switches the heating off. See it in the drawing."></div>
+  <div class="card"><canvas id="cv-block" data-h="0.95" aria-label="Hair dryer with a covered inlet, a bimetal strip and the air temperature"></canvas></div>
+  <div class="center"><span class="readout" id="ro-block">Covered inlet: 0%</span></div>
+  <input type="range" id="sl-block" min="0" max="100" value="0" step="1" aria-label="How much of the air inlet is covered">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-block" style="margin-top:12px;min-height:6em">Drag the hand down over the inlet grille with your finger: it will start to cover it.</p>
+  <p>After cooling, the bimetal strip returns to its old shape, the contacts touch again and the heating restarts. Depending on the model, the dryer blows cold air in the meantime or shuts off completely.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guard" hidden>
+  <h2>A second guard and the cool shot</h2>
+  <p>The bimetal strip can fail. For that case there is a thermal fuse: an insert that melts at too high a temperature and permanently breaks the heater circuit.</p>
+  <p>This protection works only once. It does not repair itself: the heater stays without power until someone replaces the fuse.</p>
+  <p>The cool shot button (often labeled “cool shot”) cuts power to the heater only. The fan keeps blowing room air.</p>
+  <details><summary>Deeper: why the fuse is behind the heater</summary><div>
+    <p>Air passes along the whole heater and is hottest only behind it. A sensor there “feels” overheating anywhere in the heater.</p>
+    <p>If it stood in front of the heater or halfway along it, it could miss a hot spot farther down.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a hair dryer works. It takes about 2 minutes.</p>
+  <p class="sub">It is optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Weak airflow, strong heating</h2>
+  <p>You set the weakest airflow and leave the heating at maximum. What will the air from the nozzle be like?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Cooler, because it flows around the heater more slowly</button>
+    <button class="opt">Just as warm, because the heater power does not change</button>
+    <button class="opt">Hotter, because the same heat goes into less air</button>
+  </div>
+  <div class="fb" hidden data-ok="The heater gives off the same heat every second, and less air passes through. So each liter gets more heat." data-no="The heater power does not change, but it is shared among less air. That is why each liter leaves hotter."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Dust in the grille</h2>
+  <p>The inlet grille is clogged with dust and hair. The dryer keeps stopping heating, then heats again after a few minutes. What is happening?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The bimetal strip heats up, cuts off the heater and switches it back on after cooling</button>
+    <button class="opt">The thermal fuse melts and then repairs itself</button>
+    <button class="opt">Dust slows the fan, and the motor keeps stalling</button>
+  </div>
+  <div class="fb" hidden data-ok="There is little air, so it gets too hot near the heater. The bimetal strip opens the contacts, cools down and closes them again. Cleaning the grille usually helps." data-no="A thermal fuse works only once. It is the bimetal strip that cuts off the heater when it overheats and turns it back on after cooling, and the overheating comes from low airflow."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Blows but does not heat</h2>
+  <p>The dryer blows, but since yesterday it does not heat at all, even though it has cooled for a long time and the grille is clean. Which explanation fits best?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The bimetal strip is still too warm and you need to wait longer</button>
+    <button class="opt">The one-time thermal fuse has blown</button>
+    <button class="opt">Cold air from the room cools the heater too much</button>
+  </div>
+  <div class="fb" hidden data-ok="A bimetal strip resets on its own after cooling. If the heating does not come back, the thermal fuse may have blown. It works only once and has to be replaced." data-no="After long cooling the bimetal strip would have reset long ago, and room air always flows. The thermal fuse fits: it works only once and has to be replaced."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Cool shot</h2>
+  <p>You press the cool shot button. What happens inside?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The fan starts spinning the other way</button>
+    <button class="opt">The heater heats less and the fan runs faster</button>
+    <button class="opt">The heater loses power and the fan keeps blowing</button>
+  </div>
+  <div class="fb" hidden data-ok="The button cuts off only the heater. The fan keeps pushing air, so room-temperature air comes out of the nozzle." data-no="The fan runs as usual. The button cuts power to the heater, so the air is not heated and leaves at room temperature."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>No heat</h2>
+  <p>Someone dries their hair with only a cold blast. Does it dry at all?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Yes, because moving air pushes the humid layer away</button>
+    <button class="opt">No, because water evaporates only in hot air</button>
+    <button class="opt">Yes, because the fan itself heats the air a lot</button>
+  </div>
+  <div class="fb" hidden data-ok="Water also evaporates at room temperature. The blast pushes humid air away and brings in dry air, so hair dries, just more slowly than with heat." data-no="Water also evaporates at room temperature, just more slowly. The blast pushes humid air away and brings in dry air, and the fan hardly heats it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The first hair dryer was built in 1888 by the French hairdresser Alexandre Godefroy. You could not hold it in your hand: you sat under a large hood, and the heat came through a pipe from a gas stove.</p>
+  <p>Handheld dryers from the 1920s had a power of about 100 W. Today's have up to 2000 W, roughly twenty times more.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The hair dryer holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A fan sucks air in through the grille at the back, and a heater made of resistance wire (nichrome on mica sheets) warms it.</li>
+    <li>Water evaporates faster in warmth, and moving air pushes the humid layer away. That is why a cold blast also dries, just more slowly.</li>
+    <li>The same power and less air means hotter air. A covered or dusty inlet overheats the area around the heater.</li>
+    <li>A bimetal strip switches the heater off when it overheats and on again after cooling. A thermal fuse works only once. The cool shot cuts off only the heater.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Fan with a motor, nichrome wire on mica insulators, cool shot button, power today up to about 2000 W and about 100 W in the 1920s, Godefroy 1888: https://en.wikipedia.org/wiki/Hair_dryer</p>
+    <p>Example of a 1600 W home hair dryer: https://www.philips.pl/c-p/BHD308_10/3000-series-suszarka-do-wlosow</p>
+    <p>Nichrome: a nickel-chromium alloy for heating wires: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Mica: an electrical insulator, heat-resistant, used to support the wire in heaters: https://en.wikipedia.org/wiki/Mica</p>
+    <p>Evaporation is faster in warmth and with moving air, slower in humid air: https://en.wikipedia.org/wiki/Evaporation</p>
+    <p>Heat of vaporization of water about 2.26 kJ per gram: https://en.wikipedia.org/wiki/Latent_heat</p>
+    <p>Specific heat of air about 1 J per gram per degree: https://en.wikipedia.org/wiki/Table_of_specific_heat_capacities</p>
+    <p>Density of air about 1.2 g per liter: https://en.wikipedia.org/wiki/Density_of_air</p>
+    <p>Bimetal strip: two metals with different expansion, it bends when warm: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>A thermal cutoff resets after cooling, a thermal fuse is one-time and used in hair dryers: https://en.wikipedia.org/wiki/Thermal_cutoff</p>
+    <p>A blocked inlet raises the temperature, a fuse behind the heater as a backup for the bimetal strip: https://patents.google.com/patent/US9986810</p>
+    <p>After overheating, the dryer switches to cool air; the inlets need cleaning: https://help.na.panasonic.com/answers/why-does-my-hair-dryer-stop-emitting-hot-air-and-switch-to-cool-air</p>
+    <p>After overheating, the dryer shuts off completely; the grilles need checking (Philips BHD321 manual): https://www.documents.philips.com/assets/20240703/80496ce9272e4d1bb3cab1a200889d12.pdf</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+
+// ---------- model: ile stopni zyskuje powietrze ----------
+const ROOM=20, TRIP=200, QMAX=25, PMAX=2000, JPL=1.2*1.005; // J na litr i stopień
+const rise=(P,q)=>q>0?P/(JPL*q):Infinity;
+const fmtQ=q=>String(Math.round(q*10)/10);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mix(a,b,t){ const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)), pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  return `rgb(${pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(",")})`; }
+
+// ---------- geometria suszarki ----------
+const G={cy:96, top:56, bot:136, b1:48, b2:276, gr1:38, gr2:50, fanX:80, coil1:138, coil2:220, lanes:[80,96,112]};
+const handBottom=b=>60+b*72;
+
+// s: {t, q, P, T, block, tripped, cool, labels, panel, status}
+function drawDryer(cv,s){
+  const ctx=setup(cv); if(!ctx) return;
+  if(s.shift) ctx.translate(0,s.shift);
+  const heatOn=s.P>0, dTa=heatOn&&s.q>0?s.T-ROOM:0;
+  // statusy
+  if(s.status){ const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+    dot(16,14,heatOn?C.hot:C.edge); text(ctx,heatOn?"HEATER: ON":"HEATER: OFF",26,14,{weight:700});
+    const lab=s.tripped?"CONTACTS: OPEN":"CONTACTS: CLOSED"; text(ctx,lab,344,14,{weight:700,align:"right"});
+    const tw=ctx.measureText(lab).width; dot(344-tw-10,14,s.tripped?C.bad:C.ok); }
+  // rękojeść, dysza, korpus
+  const handle=new Path2D(); handle.moveTo(152,128); handle.lineTo(204,128); handle.lineTo(184,224); handle.quadraticCurveTo(164,232,146,224); handle.closePath();
+  emboss(ctx,handle,C.shell,5);
+  emboss(ctx,rr(178,142,14,9,4.5),s.cool?C.accent:"#C5CCD4",2);
+  emboss(ctx,rr(266,68,42,56,9),C.shell,5);
+  emboss(ctx,rr(G.b1,G.top,G.b2-G.b1,G.bot-G.top,16),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(56,64,212,64,12)); ctx.fill(rr(260,76,42,40,6));
+  // kratka wlotu
+  emboss(ctx,rr(G.gr1,60,G.gr2-G.gr1,72,4),C.metal,2);
+  ctx.fillStyle="#8E96A1"; for(let y=66;y<128;y+=8) ctx.fill(rr(G.gr1+3,y,G.gr2-G.gr1-6,3,1.5));
+  // powietrze: kropki płynące od wlotu do dyszy
+  const hb=handBottom(s.block||0);
+  if(s.q>0){ const sp=22, off=(s.t*s.q*5)%sp, hotT=clamp(dTa/120,0,1);
+    for(const ly of G.lanes) for(let x=10+off;x<354;x+=sp){
+      if(x<G.gr2 && s.block>0 && ly<hb+2) continue;
+      let a=.85; if(x>G.coil2&&hotT>0) a=.45+.5*hotT; if(x>306) a*=clamp(1-(x-306)/48,0,1); if(x<G.gr1) a*=.6;
+      ctx.beginPath(); ctx.arc(x,ly,2.4,0,7); ctx.globalAlpha=a;
+      ctx.fillStyle=x>G.coil2&&hotT>0?C.hot:C.cold; ctx.fill(); ctx.globalAlpha=1; } }
+  // silniczek i wentylator
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(96,G.cy); ctx.stroke();
+  emboss(ctx,rr(96,84,26,24,5),C.darkpart,2);
+  const rot=s.t*s.q*.6;
+  for(let i=0;i<3;i++){ const a=rot+i*2.094, y=G.cy+24*Math.sin(a), d=Math.cos(a);
+    ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(G.fanX+4*d,y); ctx.strokeStyle=d>0?"#9AA2AC":C.edge; ctx.lineWidth=6; ctx.lineCap="round"; ctx.stroke(); }
+  const hub=new Path2D(); hub.arc(G.fanX,G.cy,6.5,0,7); emboss(ctx,hub,C.metal,2);
+  // grzałka: płytka z miki i zwinięty drut
+  ctx.fillStyle=C.warm; ctx.fill(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2)); ctx.strokeStyle=C.edge; ctx.lineWidth=.8; ctx.stroke(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2));
+  const glow=heatOn?clamp(.35+dTa/220,.35,1):0, n=12, st=(G.coil2-G.coil1)/n;
+  ctx.beginPath(); for(let i=0;i<=n;i++){ const x=G.coil1+i*st, y=i%2?118:74; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=mix("#8E96A1",C.hot,glow); ctx.lineWidth=2.4; ctx.lineJoin="round"; ctx.stroke();
+  // bimetal: kotwica, pasek z dwóch metali, styki
+  emboss(ctx,rr(226,66,7,12,2),C.darkpart,1.5);
+  const ey=s.tripped?68:76;
+  for(const [col,dy] of [["#C98A4B",-1.3],["#8E96A1",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
+    ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.lineCap="butt"; ctx.stroke(); }
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(257,81,2.6,0,7); ctx.fill();
+  ctx.fillStyle=s.tripped?C.bad:C.darkpart; ctx.beginPath(); ctx.arc(256,ey+.5,2.6,0,7); ctx.fill();
+  // bezpiecznik termiczny za grzałką
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(230,120); ctx.lineTo(260,120); ctx.stroke();
+  emboss(ctx,rr(237,116,16,8,4),C.metal,1.5);
+  // dłoń zasłaniająca wlot
+  if(s.block>0){ emboss(ctx,rr(8,56,30,hb-56+2,10),"#E3CDBF",4);
+    ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; for(let y=70;y<hb-6;y+=14){ ctx.beginPath(); ctx.moveTo(14,y); ctx.lineTo(32,y); ctx.stroke(); } }
+  // podpisy
+  if(s.labels){
+    callout(ctx,"Fan",80,34,G.fanX,72); callout(ctx,"Heater",180,34,180,74);
+    callout(ctx,"Bimetal",256,34,244,70); callout(ctx,"Nozzle",322,34,300,72);
+    if(s.block>0) callout(ctx,"Hand",23,34,23,60);
+    callout(ctx,"Inlet grille",44,162,44,134); callout(ctx,"Motor",104,186,109,108);
+    callout(ctx,"Thermal fuse",277,162,245,124); }
+  // panel z odczytami
+  if(s.panel){ const y0=240; inset(ctx,8,y0,344,96,16);
+    const cols=[[66,"FLOW",`${fmtQ(s.q)} l/s`,C.ink],[180,"BEHIND HEATER",s.q>0?`${Math.round(s.T)} °C`:"no motion",heatOn?C.hot:C.ink],
+      [294,"HEATER",heatOn?`${s.P} W`:"off",heatOn?C.ink:(s.tripped?C.bad:C.sub)]];
+    for(const [x,cap,val,col] of cols){ text(ctx,cap,x,y0+18,{size:12,weight:700,color:C.sub,align:"center"}); text(ctx,val,x,y0+40,{size:16,weight:700,color:col,align:"center"}); }
+    const bx=22, bw=316, by=y0+60, TMAX=250;
+    ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,8,4));
+    const tt=s.q>0?clamp((s.T)/TMAX,0,1):0; if(tt>0){ ctx.fillStyle=heatOn?C.hot:C.cold; ctx.fill(rr(bx,by,Math.max(8,bw*tt),8,4)); }
+    const tx=bx+bw*TRIP/TMAX; ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+12); ctx.stroke();
+    text(ctx,"0 °C",bx,y0+82,{size:12,color:C.sub});
+    text(ctx,`bimetal limit ${TRIP} °C (example)`,tx+40,y0+82,{size:12,color:C.sub,align:"right"}); }
+}
+
+// ---------- animacja wspólna ----------
+let raf=0, state=null, curCv=null;
+function stopAnim(){ cancelAnimationFrame(raf); raf=0; }
+function runAnim(cv,getState){ stopAnim(); curCv=cv; state=getState;
+  if(K.reduced()){ drawDryer(cv,{...getState(),t:0}); return; }
+  const t0=performance.now(); const loop=now=>{ drawDryer(cv,{...getState(),t:(now-t0)/1000}); raf=requestAnimationFrame(loop); }; raf=requestAnimationFrame(loop); }
+function redrawStill(){ if(K.reduced()&&curCv&&state) drawDryer(curCv,{...state(),t:0}); }
+
+// ---------- ekrany ----------
+const normal=()=>({q:QMAX,P:PMAX,T:ROOM+rise(PMAX,QMAX),block:0,tripped:false,cool:false});
+K.onShow["s-hook"]=()=>runAnim(document.getElementById("cv-hook"),()=>({...normal(),shift:-34}));
+K.onShow["s-parts"]=()=>runAnim(document.getElementById("cv-parts"),()=>({...normal(),labels:true}));
+for(const id of ["s-hook","s-parts","s-heat","s-block"]) K.onHide[id]=stopAnim;
+
+// suwak 1: wentylator, moc, zimny nadmuch
+const slFan=document.getElementById("sl-fan");
+const lowPower=K.toggle("tg-power",["Heating: 2000 W","Heating: 1000 W"],()=>updHeat());
+const coolOn=K.toggle("tg-cool",["Cool shot: off","Cool shot: on"],()=>updHeat());
+function heatState(){ const q=+slFan.value, cool=coolOn(), P=cool?0:(lowPower()?1000:2000);
+  return {q,P,T:ROOM+rise(P,q),block:0,tripped:false,cool,labels:true,panel:true,status:true}; }
+function updHeat(){ const s=heatState(); document.getElementById("ro-fan").textContent=`Flow: ${s.q} L/s`;
+  const r=Math.round(s.T-ROOM);
+  document.getElementById("tx-heat").textContent = s.cool
+    ? "Cool shot: the heater gets no power and the fan keeps blowing. Room-temperature air, about 20 °C, comes out of the nozzle."
+    : `${s.P} W is shared among ${s.q} L of air per second. Each liter warms by about ${r} °C.` +
+      (s.q<=15?" Little air, so it comes out very hot.":s.q>=23?" A lot of air, so each liter gets less heat.":"");
+  redrawStill(); }
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Tap the blue button"},
+  {x:40,y:56,w:92,h:80,drag:{slider:"sl-fan",axis:"x"},hides:["sl-fan"],hint:"Drag the fan sideways"},
+  {x:136,y:68,w:88,h:56,tap:()=>document.getElementById("tg-power").click(),hides:["tg-power"],hint:"Tap the heater to change its power"}]);
+K.bind("sl-fan",updHeat);
+K.onShow["s-heat"]=()=>{ updHeat(); runAnim(document.getElementById("cv-heat"),heatState); };
+
+// suwak 2: zasłanianie wlotu
+const slBlock=document.getElementById("sl-block"); let wasTripped=false;
+function blockState(){ const b=+slBlock.value/100, q=QMAX*(1-b), Tc=ROOM+rise(PMAX,q), tripped=Tc>=TRIP;
+  return {q,P:tripped?0:PMAX,T:tripped?ROOM:Tc,block:b,tripped,cool:false,labels:true,panel:true,status:true}; }
+function updBlock(){ const s=blockState(), pct=Math.round(s.block*100);
+  document.getElementById("ro-block").textContent=`Covered inlet: ${pct}%`;
+  if(s.tripped!==wasTripped) haptic("selection"); wasTripped=s.tripped;
+  const qs=fmtQ(s.q);
+  document.getElementById("tx-block").textContent =
+      s.q<=0 ? "Inlet fully covered: no air flows and nothing carries heat away from the wire. The bimetal strip heats up quickly and cuts off the heater."
+    : s.tripped ? `At ${qs} L/s the air behind the heater would pass the limit. The bimetal strip bent and opened the contacts, so the heater gets no power. The fan keeps blowing, now cold air.`
+    : pct==0 ? `The inlet is clear. The fan moves ${qs} L/s, and the air behind the heater is about ${Math.round(s.T)} °C.`
+    : `Only ${qs} L/s now flows through the heater. The same heat goes into less air, so behind the heater it is about ${Math.round(s.T)} °C.`;
+  redrawStill(); }
+K.hot("cv-block",[{x:0,y:46,w:60,h:100,drag:dragY("sl-block",60,132),hides:["sl-block"],hint:"Drag the hand down"}]);
+K.bind("sl-block",updBlock);
+K.onShow["s-block"]=()=>{ wasTripped=blockState().tripped; updBlock(); runAnim(document.getElementById("cv-block"),blockState); };
+
+K.start();
+</script>
+</body></html>

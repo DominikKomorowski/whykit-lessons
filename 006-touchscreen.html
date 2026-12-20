@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ekran dotykowy</title>
+<script type="application/json" id="meta">{"number":6,"slug":"touchscreen","title":{"pl":"Ekran dotykowy","en":"Touchscreen"},"release_date":"2026-12-06","icon":"hand.tap.fill","category":"Elektronika"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #006 · Elektronika</p>
+  <h1>Skąd telefon wie, gdzie jest Twój palec?</h1>
+  <p>Pod szkłem ekranu nie ma żadnych przycisków. A telefon trafia w małą literę na klawiaturze, choć opuszka palca jest od niej szersza.</p>
+  <p>Za to plastikowa zatyczka długopisu nic nie zdziała, nawet przy mocnym nacisku.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Telefon, którego ekran dotyka palec"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Zwykły ekran telefonu reaguje na palec, a na plastik nie. Co tak naprawdę wyczuwa?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Jak mocno szkło ugina się pod palcem</button>
+    <button class="opt" data-i="1">Jak palec zmienia pole elektryczne pod szkłem</button>
+    <button class="opt" data-i="2">Cień palca, małymi czujnikami światła</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy pomiarze pod szkłem.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-grid" hidden>
+  <h2>Pod szkłem jest niewidzialna siatka</h2>
+  <p>Pod szybką leżą cienkie paski, które przewodzą prąd. To elektrody. Robi się je zwykle z tlenku indu i cyny (w skrócie ITO). Ten materiał przewodzi prąd, a przy tym jest przezroczysty, więc nie zasłania obrazu.</p>
+  <p>Jedne paski biegną poziomo (rzędy), drugie pionowo (kolumny). Tam, gdzie się krzyżują, powstaje punkt pomiaru.</p>
+  <div class="card"><canvas id="cv-grid" data-h="0.8" aria-label="Siatka rzędów i kolumn pod szkłem, sprawdzana rząd po rzędzie"></canvas></div>
+  <p>Mały układ elektroniczny, kontroler, sprawdza punkty rząd po rzędzie, wiele razy na sekundę. Na przykład iPhone X robi to 120 razy na sekundę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-field" hidden>
+  <h2>Palec podbiera pole</h2>
+  <p>Kontroler wysyła na rząd szybkie impulsy napięcia. Pole elektryczne przenosi część z nich na kolumnę. Ile dociera, zależy od pojemności: tego, jak mocno te dwie elektrody „czują się” przez pole.</p>
+  <p>Ciało zawiera dużo wody i przewodzi prąd. Palec blisko szkła przejmuje część pola, więc do kolumny dociera mniej. Pojemność w tym punkcie spada. Ten spadek kontroler wykrywa.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Zobacz na suwaku, jak palec podbiera pole." data-no="Twój typ: „{typ}”. Ekran nie mierzy nacisku i nie patrzy na palec. Mierzy, jak palec zmienia pole elektryczne między elektrodami. Zobacz to na suwaku."></div>
+  <div class="card"><canvas id="cv-field" data-h="1.0" aria-label="Przekrój ekranu: pole między rzędem a kolumną i palec nad szkłem"></canvas></div>
+  <div class="center"><span class="readout" id="ro-field">Palec 6 mm nad szkłem</span></div>
+  <input type="range" id="sl-field" min="0" max="10" step="0.5" value="6" aria-label="Odległość palca od szkła">
+  <div class="scale"><span>na szkle</span><span>5 mm</span><span>10 mm</span></div>
+  <button class="chip" id="tg-stylus" aria-pressed="false">Zamień palec na plastikowy rysik</button>
+  <p class="sub" id="tx-field" style="margin-top:12px;min-height:6em">Przesuń palec na rysunku w dół, do szkła.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-map" hidden>
+  <h2>Mapa sygnałów</h2>
+  <p>Po każdym przejściu przez siatkę kontroler ma mapę: liczbę dla każdego punktu. Palec zmienia sygnał najmocniej w punkcie pod sobą, a słabiej w sąsiednich.</p>
+  <p>Miejsce dotyku kontroler liczy z kilku sąsiednich punktów, trochę jak środek ciężkości. Dlatego wynik jest dokładniejszy niż odstęp siatki, który ma zwykle kilka milimetrów.</p>
+  <div class="card"><canvas id="cv-map" data-h="0.86" aria-label="Mapa sygnałów w punktach siatki i wyliczony punkt dotyku"></canvas></div>
+  <div class="center"><span class="readout" id="ro-map">Palec: 8 mm od lewej</span></div>
+  <input type="range" id="sl-map" min="1" max="24" step="0.5" value="8" aria-label="Położenie palca nad siatką">
+  <div class="scale"><span>1 mm</span><span>12 mm</span><span>24 mm</span></div>
+  <button class="chip" id="tg-two" aria-pressed="false">Dodaj drugi palec</button>
+  <p class="sub" id="tx-map" style="margin-top:12px;min-height:6em">Przeciągaj palcem kółko palca w bok i patrz na liczby.</p>
+  <details><summary>Głębiej: dlaczego siatka nie jest gęstsza</summary><div>
+    <p>Odstęp między elektrodami dobiera się do wielkości opuszki palca. Projektanci przyjmują zwykle około połowy jej szerokości, czyli ok. 5–7 mm.</p>
+    <p>Gęstsza siatka mało by pomogła, bo i tak liczy się położenie z kilku punktów. Wymagałaby za to więcej połączeń i więcej pomiarów.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-trouble" hidden>
+  <h2>Plastik i mokry ekran</h2>
+  <p>Plastik nie przewodzi prądu. Pole przechodzi przez niego prawie tak, jakby go nie było, więc kontroler nie widzi zmiany. Rysiki do takich ekranów mają przewodzący trzon i miękką, przewodzącą końcówkę. Działają jak przedłużenie palca.</p>
+  <p>Woda też przewodzi prąd. Krople deszczu albo potu mogą stworzyć dodatkową drogę między elektrodami. Kontroler widzi wtedy zmianę podobną do palca. Ekran „klika” sam albo gubi prawdziwy dotyk.</p>
+  <details><summary>Głębiej: dwa sposoby pomiaru</summary><div>
+    <p>Pomiar z tej lekcji sprawdza każde skrzyżowanie rzędu i kolumny. Dobrze widzi kilka palców naraz, ale łatwo myli krople z dotykiem.</p>
+    <p>Drugi sposób mierzy każdą elektrodę osobno: ile pola ucieka z niej do rzeczy połączonych z otoczeniem, np. do Twojego ciała. Kropla na szkle nie jest z niczym połączona, więc ten pomiar prawie jej nie widzi. Słabo za to radzi sobie z kilkoma palcami. Dlatego w telefonach łączy się oba sposoby.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa ekran dotykowy. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Zatyczka długopisu</h2>
+  <p>Dotykasz ekranu plastikową zatyczką długopisu i mocno naciskasz. Co zrobi telefon?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nic: plastik nie podbiera pola</button>
+    <button class="opt">Zareaguje, bo nacisk jest mocny</button>
+    <button class="opt">Zareaguje, ale w złym miejscu</button>
+  </div>
+  <div class="fb" hidden data-ok="Ekran nie mierzy nacisku. Plastik nie przewodzi prądu, więc pole między elektrodami prawie się nie zmienia." data-no="Ekran nie mierzy nacisku, tylko zmianę pola. Plastik nie przewodzi prądu i pola nie podbiera, więc kontroler nic nie widzi."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Deszcz na ekranie</h2>
+  <p>Na ekran spadło kilka kropli deszczu. Telefon sam przewija stronę. Co się dzieje?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zimna woda zmienia kształt szkła</button>
+    <button class="opt">Krople przewodzą i zmieniają pole</button>
+    <button class="opt">Woda zasłania obraz wyświetlacza</button>
+  </div>
+  <div class="fb" hidden data-ok="Woda przewodzi prąd, więc krople zmieniają pole między elektrodami podobnie jak palec. Kontroler może wziąć je za dotyk." data-no="Ekran nie patrzy na obraz ani nie czuje kształtu szkła. Woda przewodzi prąd i zmienia pole między elektrodami podobnie jak palec."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Między punktami</h2>
+  <p>Palec dotyka szkła dokładnie pośrodku między czterema skrzyżowaniami siatki. Co zrobi kontroler?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wybierze najbliższe skrzyżowanie</button>
+    <button class="opt">Nie zauważy dotyku, bo tam nie mierzy</button>
+    <button class="opt">Policzy środek z sygnałów sąsiadów</button>
+  </div>
+  <div class="fb" hidden data-ok="Cztery sąsiednie punkty dostają podobnie silny sygnał. Z ich porównania wychodzi środek między nimi, czyli prawdziwe miejsce palca." data-no="Palec zmienia sygnał w kilku sąsiednich punktach naraz. Kontroler porównuje je i liczy położenie dokładniej niż odstęp siatki."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Dwa palce</h2>
+  <p>Rozsuwasz dwa palce, żeby powiększyć zdjęcie. Skąd telefon wie, gdzie jest każdy z nich?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Na mapie są dwie osobne górki sygnału</button>
+    <button class="opt">Liczy jeden punkt pośrodku obu palców</button>
+    <button class="opt">Drugi palec wyczuwa osobny czujnik</button>
+  </div>
+  <div class="fb" hidden data-ok="Kontroler mierzy każde skrzyżowanie osobno. Dwa palce zmieniają sygnał w dwóch miejscach, a środek każdej górki liczy się osobno." data-no="Nie ma osobnego czujnika i nie ma jednego punktu. Każde skrzyżowanie jest mierzone osobno, więc dwa palce dają na mapie dwie górki."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Palec tuż nad szkłem</h2>
+  <p>Trzymasz palec kilka milimetrów nad ekranem i go nie dotykasz. Co widzi kontroler?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nic, dopóki palec nie dotknie szkła</button>
+    <button class="opt">Pełny dotyk, bo palec jest blisko</button>
+    <button class="opt">Słabą zmianę, poniżej progu dotyku</button>
+  </div>
+  <div class="fb" hidden data-ok="Pole sięga trochę ponad szkło, więc bliski palec już je zmienia. Zmiana jest jednak mała i nie przekracza progu dotyku." data-no="Pole sięga trochę ponad szkło, więc palec zmienia je, zanim dotknie. Im bliżej, tym większa zmiana, a dotyk liczy się dopiero powyżej progu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Pierwszy ekran dotykowy obsługiwany palcem opisał w 1965 roku Eric Johnson z brytyjskiego ośrodka Royal Radar Establishment. Działał na tej samej zasadzie co ekran Twojego telefonu: mierzył pojemność.</p>
+  <p>Kilka lat później inżynierowie z CERN zbudowali przezroczysty ekran dotykowy. Zaczęto go używać w 1973 roku.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Ekran dotykowy nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Pod szkłem jest przezroczysta siatka elektrod (np. z ITO): rzędy i kolumny. Kontroler mierzy każde skrzyżowanie wiele razy na sekundę.</li>
+    <li>Palec przewodzi prąd i przejmuje część pola, więc pojemność w pobliskich punktach spada. Ekran nie mierzy nacisku, a plastik pola nie podbiera.</li>
+    <li>Pole sięga trochę ponad szkło. Palec tuż nad ekranem daje słabą zmianę, a dotyk liczy się dopiero powyżej progu.</li>
+    <li>Miejsce dotyku liczy się z kilku sąsiednich punktów, dokładniej niż odstęp siatki. Dwa palce to dwie górki na mapie.</li>
+    <li>Woda też przewodzi prąd, dlatego krople mogą udawać dotyk.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Budowa ekranu pojemnościowego, ITO, siatka rzędów i kolumn, palec zmienia pole i pojemność, wielodotyk, wykrywanie palca tuż nad szkłem, przewodzące rysiki, Johnson 1965 i CERN 1973: en.wikipedia.org/wiki/Touchscreen</p>
+    <p>ITO jako przezroczysty przewodnik: en.wikipedia.org/wiki/Indium_tin_oxide</p>
+    <p>120 pomiarów dotyku na sekundę w iPhone X: macworld.com/article/3235709/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html</p>
+    <p>Położenie liczone z kilku sąsiednich punktów, dokładniej niż odstęp elektrod: patent US20100097329A1 (patents.google.com/patent/US20100097329A1)</p>
+    <p>Odstęp elektrod ok. 5–7 mm, połowa szerokości opuszki: patent US9116582B2 (patents.google.com/patent/US9116582B2); Texas Instruments, CapTIvate trackpad electrode design (e2e.ti.com)</p>
+    <p>Woda a ekran dotykowy, dwa sposoby pomiaru: popsci.com/why-does-drop-water-confuse-my-touchscreen; aip.org/inside-science/why-does-water-confuse-my-touch-screen</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const FINGER="#E9C9AE", NAIL="#F6E9DD";
+const fmt=v=>(Math.round(v*10)/10).toString().replace(".",",");
+
+// ---------- haczyk: telefon i stuknięcia ----------
+const TAPS=[[152,62],[206,98],[162,146],[212,168]];
+function drawFinger(ctx,x,y,ang,len=150){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  emboss(ctx,rr(-16,-4,32,len,16),FINGER,4); ctx.fillStyle=NAIL; ctx.fill(rr(-10,8,20,22,8)); ctx.restore(); }
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(110,8,140,200,24),C.shell,7); ctx.fillStyle="#3A4350"; ctx.fill(rr(119,20,122,176,14));
+  for(let r=0;r<4;r++) for(let c=0;c<3;c++){ ctx.fillStyle="rgba(255,255,255,.18)"; ctx.fill(rr(132+c*34,34+r*36,24,24,6)); }
+  const per=1400, k=Math.floor(t/per)%TAPS.length, p=(t%per)/per, [x,y]=TAPS[k];
+  if(p<.7){ const q=p/.7; ctx.beginPath(); ctx.arc(x,y,5+q*20,0,7); ctx.strokeStyle=`rgba(90,139,200,${1-q})`; ctx.lineWidth=3; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x,y,5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  drawFinger(ctx,x+10,y+14,-0.5); }
+
+// ---------- siatka: rząd po rzędzie ----------
+const GRID={x:30,y:34,w:180,h:216,cols:6,rows:8};
+function drawGrid(cv,active){ const ctx=setup(cv); if(!ctx) return; const g=GRID, cw=g.w/g.cols, rh=g.h/g.rows;
+  text(ctx,"Kolumny: paski pionowe",g.x+g.w/2,14,{align:"center",color:C.sub});
+  inset(ctx,g.x-8,g.y-8,g.w+16,g.h+16,12);
+  for(let j=0;j<g.rows;j++){ const y=g.y+(j+.5)*rh; ctx.fillStyle=j==active?C.accent:"rgba(169,174,182,.55)"; ctx.fill(rr(g.x,y-3,g.w,6,3)); }
+  for(let i=0;i<g.cols;i++){ const x=g.x+(i+.5)*cw; ctx.fillStyle="rgba(120,130,145,.35)"; ctx.fill(rr(x-3,g.y,6,g.h,3)); }
+  const ay=g.y+(active+.5)*rh;
+  for(let i=0;i<g.cols;i++){ const x=g.x+(i+.5)*cw; ctx.beginPath(); ctx.arc(x,ay,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke(); }
+  arrow(ctx,g.x+g.w+34,ay,g.x+g.w+10,ay,C.accent);
+  text(ctx,"rząd nadaje",g.x+g.w+40,ay,{color:C.ink});
+  text(ctx,"Kółka: punkty pomiaru w tym rzędzie",180,276,{align:"center",color:C.sub}); }
+
+// ---------- przekrój: pole między rzędem a kolumną ----------
+const F={GT:196,GB:212,EY:222,DY:236,TX:120,RX:240,MM:10,ARCS:[14,28,44,62,82,104],TH:.9};
+const fieldSignal=(d,stylus)=>stylus?0:Math.max(0,1-d/8)**2;
+function drawField(cv,d,stylus){ const ctx=setup(cv); if(!ctx) return; const s=fieldSignal(d,stylus), touch=s>=F.TH, FB=F.GT-d*F.MM;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=touch?C.ok:C.edge; ctx.fill();
+  text(ctx,(touch?"Dotyk":"Brak dotyku").toUpperCase(),30,14,{weight:700});
+  text(ctx,"MODEL POGLĄDOWY",342,14,{weight:700,align:"right",color:C.sub});
+  // wyświetlacz i elektrody
+  ctx.fillStyle="#3A4350"; ctx.fill(rr(16,F.DY,328,18,4)); text(ctx,"Wyświetlacz",28,F.DY+9,{size:12,color:"#C9D0D9"});
+  emboss(ctx,rr(F.TX-22,F.EY-4,44,8,3),touch?C.accent:"#8FA6C2",2); emboss(ctx,rr(F.RX-22,F.EY-4,44,8,3),"#8FA6C2",2);
+  const holder=!stylus;
+  if(stylus){ ctx.save(); ctx.beginPath(); ctx.rect(0,28,360,F.GT); ctx.clip(); ctx.globalAlpha=.9; emboss(ctx,rr(166,FB-220,28,220,12),"#C3C9D1",3); ctx.restore(); }
+  // linie pola
+  F.ARCS.forEach(h=>{ const top=F.EY-h, taken=holder&&top<FB; ctx.beginPath(); ctx.ellipse(180,F.EY,60,h,0,Math.PI,2*Math.PI);
+    ctx.strokeStyle=taken?"rgba(94,104,118,.45)":C.accent; ctx.lineWidth=taken?1.5:2; ctx.setLineDash(taken?[4,4]:[]); ctx.stroke(); ctx.setLineDash([]); });
+  // szkło
+  ctx.fillStyle="rgba(191,214,238,.45)"; ctx.fill(rr(16,F.GT,328,F.GB-F.GT,3)); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(rr(16,F.GT,328,F.GB-F.GT,3));
+  text(ctx,"Szkło",28,(F.GT+F.GB)/2,{size:12,color:C.sub});
+  // palec
+  if(holder){ ctx.save(); ctx.beginPath(); ctx.rect(0,28,360,F.GT); ctx.clip();
+    const fp=new Path2D(); fp.roundRect(110,FB-240,140,240,[0,0,50,50]); emboss(ctx,fp,FINGER,5); ctx.restore(); }
+  // odległość
+  if(d>=2){ arrow(ctx,290,FB+2,290,F.GT-2,C.sub,1.5); arrow(ctx,290,F.GT-2,290,FB+2,C.sub,1.5); text(ctx,fmt(d)+" mm",298,(FB+F.GT)/2,{color:C.sub}); }
+  callout(ctx,"Rząd: nadaje",F.TX,276,F.TX,F.EY+5); callout(ctx,"Kolumna: odbiera",F.RX,276,F.RX,F.EY+5);
+  // panel sygnału
+  const y0=292; inset(ctx,8,y0,344,60,14);
+  text(ctx,`ZMIANA SYGNAŁU: ${Math.round(s*100)}%`,22,y0+16,{weight:700,color:C.sub});
+  text(ctx,"próg dotyku",338,y0+16,{align:"right",color:C.sub,size:12});
+  const bx=22,bw=316,by=y0+32; ctx.fillStyle="rgba(169,174,182,.45)"; ctx.fill(rr(bx,by,bw,14,7));
+  if(s>0.005){ ctx.fillStyle=touch?C.ok:C.accent; ctx.fill(rr(bx,by,Math.max(14,bw*s),14,7)); }
+  const tx=bx+bw*F.TH; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+18); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  return {s,touch}; }
+
+// ---------- mapa sygnałów ----------
+const M={x0:72,y0:46,P:44,cols:6,rows:5,mm:5,sig:3,y1:6.5,f2:[21,17]};
+const mx=x=>M.x0+x/M.mm*M.P, my=y=>M.y0+y/M.mm*M.P;
+function mapValues(fingers){ const v=[]; for(let j=0;j<M.rows;j++){ v.push([]); for(let i=0;i<M.cols;i++){ let s=0;
+  for(const [fx,fy] of fingers){ const dx=i*M.mm-fx, dy=j*M.mm-fy; s+=Math.exp(-(dx*dx+dy*dy)/(2*M.sig*M.sig)); } v[j].push(Math.min(1,s)); } } return v; }
+function peaks(v){ const out=[];
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const c=v[j][i]; if(c<.3) continue; let best=true;
+    for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ if(!a&&!b) continue; const jj=j+b, ii=i+a; if(jj<0||ii<0||jj>=M.rows||ii>=M.cols) continue;
+      const n=v[jj][ii]; if(n>c||(n==c&&(b<0||(b==0&&a<0)))) best=false; }
+    if(!best) continue; let sw=0,sx=0,sy=0;
+    for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ const jj=j+b, ii=i+a; if(jj<0||ii<0||jj>=M.rows||ii>=M.cols) continue; const w=v[jj][ii]; sw+=w; sx+=w*ii*M.mm; sy+=w*jj*M.mm; }
+    out.push([sx/sw,sy/sw]); }
+  return out; }
+function drawMap(cv,x,two){ const ctx=setup(cv); if(!ctx) return; const fingers=[[x,M.y1]]; if(two) fingers.push(M.f2);
+  const v=mapValues(fingers), pk=peaks(v), W=(M.cols-1)*M.P, H=(M.rows-1)*M.P;
+  inset(ctx,M.x0-30,M.y0-30,W+60,H+60,14);
+  for(let i=0;i<M.cols;i++){ text(ctx,"K"+(i+1),mx(i*M.mm),M.y0-38,{size:12,align:"center",color:C.sub}); ctx.fillStyle="rgba(120,130,145,.3)"; ctx.fillRect(mx(i*M.mm)-2,M.y0-22,4,H+44); }
+  for(let j=0;j<M.rows;j++){ text(ctx,"R"+(j+1),M.x0-44,my(j*M.mm),{size:12,align:"center",color:C.sub}); ctx.fillStyle="rgba(169,174,182,.45)"; ctx.fillRect(M.x0-22,my(j*M.mm)-2,W+44,4); }
+  for(const [fx,fy] of fingers){ ctx.beginPath(); ctx.arc(mx(fx),my(fy),26,0,7); ctx.fillStyle="rgba(233,201,174,.55)"; ctx.fill(); ctx.setLineDash([5,4]); ctx.strokeStyle="#B8763F"; ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]); }
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const s=v[j][i], cx=mx(i*M.mm), cy=my(j*M.mm), p=rr(cx-16,cy-16,32,32,8);
+    ctx.fillStyle="#fff"; ctx.fill(p); ctx.fillStyle=`rgba(90,139,200,${s})`; ctx.fill(p); }
+  for(const [px,py] of pk){ const X=mx(px), Y=my(py); ctx.beginPath(); ctx.arc(X,Y,13,0,7); ctx.strokeStyle="#fff"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.stroke(); }
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const s=v[j][i];
+    text(ctx,String(Math.round(s*99)),mx(i*M.mm),my(j*M.mm)+1,{size:12,weight:700,mono:true,align:"center",color:s>.55?"#fff":C.ink}); }
+  // legenda i wynik
+  const ly=M.y0+H+48; ctx.beginPath(); ctx.arc(28,ly,7,0,7); ctx.fillStyle="rgba(233,201,174,.55)"; ctx.fill(); ctx.setLineDash([3,3]); ctx.strokeStyle="#B8763F"; ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"palec",42,ly,{color:C.sub}); ctx.beginPath(); ctx.arc(110,ly,6,0,7); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"wyliczony punkt",122,ly,{color:C.sub}); text(ctx,"siatka co 5 mm",342,ly,{align:"right",color:C.sub});
+  const first=pk.reduce((b,p)=>!b||Math.hypot(p[0]-x,p[1]-M.y1)<Math.hypot(b[0]-x,b[1]-M.y1)?p:b,null);
+  text(ctx,`Palec: ${fmt(x)} mm · wyliczono: ${first?fmt(first[0]):"?"} mm`,180,ly+26,{align:"center",weight:700});
+  return {n:pk.length}; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  if(K.reduced()){ drawHook(cv,400); return; }
+  const loop=now=>{ drawHook(cv,now-t0); hookRaf=requestAnimationFrame(loop); }; hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let gridTimer=0, gridRow=0;
+K.onShow["s-grid"]=()=>{ const cv=document.getElementById("cv-grid"); clearInterval(gridTimer);
+  if(K.reduced()){ drawGrid(cv,2); return; }
+  drawGrid(cv,gridRow); gridTimer=setInterval(()=>{ gridRow=(gridRow+1)%GRID.rows; drawGrid(cv,gridRow); },450); };
+K.onHide["s-grid"]=()=>clearInterval(gridTimer);
+
+const slField=document.getElementById("sl-field"); let lastTouch=false;
+const isStylus=K.toggle("tg-stylus",["Zamień palec na plastikowy rysik","Wróć do palca"],()=>updField());
+function updField(){ const d=+slField.value, st=isStylus(), who=st?"Rysik":"Palec";
+  document.getElementById("ro-field").textContent=d==0?`${who} na szkle`:`${who} ${fmt(d)} mm nad szkłem`;
+  const r=drawField(document.getElementById("cv-field"),d,st); if(!r) return;
+  if(r.touch&&!lastTouch) haptic("success"); lastTouch=r.touch;
+  document.getElementById("tx-field").textContent = st
+    ? "Plastik nie przewodzi prądu. Pole przechodzi przez rysik prawie tak, jakby go nie było, więc do kolumny dociera tyle co zwykle. Kontroler nic nie widzi."
+    : r.touch ? "Palec na szkle przejmuje dużo pola. Zmiana przekracza próg, więc kontroler uznaje: tu jest dotyk."
+    : r.s>0.02 ? "Palec jest blisko. Kontroler widzi już słabą zmianę, ale jest za mała, żeby uznać ją za dotyk."
+    : "Palec jest daleko. Prawie całe pole z rzędu dochodzi do kolumny, więc sygnał się nie zmienia."; }
+K.hot("cv-field",[{x:100,y:28,w:160,h:F.GT-28,drag:{slider:"sl-field",axis:"y",invert:true},tap:()=>document.getElementById("tg-stylus").click(),hides:["sl-field","tg-stylus"],hint:"Przesuń palec w dół"},{x:0,y:0,w:0,h:0,hint:"Stuknij palec, by wziąć rysik"}]);
+K.bind("sl-field",updField); K.onShow["s-field"]=updField;
+
+const slMap=document.getElementById("sl-map"); let lastCol=-1;
+const isTwo=K.toggle("tg-two",["Dodaj drugi palec","Usuń drugi palec"],()=>updMap());
+function updMap(){ const x=+slMap.value, two=isTwo();
+  document.getElementById("ro-map").textContent=`Palec: ${fmt(x)} mm od lewej`;
+  const r=drawMap(document.getElementById("cv-map"),x,two); if(!r) return;
+  const col=Math.round(x/M.mm); if(lastCol>=0&&col!=lastCol) haptic("selection"); lastCol=col;
+  const near=Math.abs(x-col*M.mm)<=0.5, a=Math.floor(x/M.mm)+1;
+  document.getElementById("tx-map").textContent = two
+    ? `Dwa palce dają na mapie dwie osobne górki. Kontroler liczy środek każdej z nich osobno. Tak działa wielodotyk: widzi ${r.n==2?"oba palce":"palce"} naraz.`
+    : near ? `Palec jest prawie nad kolumną K${col+1}. Najmocniejszy sygnał ma punkt pod nim, a sąsiedzi po bokach mają słabszy i podobny.`
+    : `Palec jest między kolumnami K${a} i K${a+1}. Żaden punkt nie leży dokładnie pod nim. Kontroler porównuje sygnały sąsiadów i liczy, gdzie palec jest naprawdę.`; }
+K.hot("cv-map",[{x:50,y:72,w:262,h:64,drag:{slider:"sl-map",axis:"x"},hides:["sl-map","tg-two"],hint:"Przesuń palec w bok"},{x:40,y:150,w:280,h:100,tap:()=>document.getElementById("tg-two").click(),hint:"Stuknij siatkę: drugi palec"}]);
+K.bind("sl-map",updMap); K.onShow["s-map"]=updMap;
+
+K.start();
+</script>
+</body></html>

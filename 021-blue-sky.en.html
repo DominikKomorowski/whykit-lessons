@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why is the sky blue?</title>
+<script type="application/json" id="meta">{"number":21,"slug":"blue-sky","title":{"pl":"Dlaczego niebo jest niebieskie?","en":"Why is the sky blue?"},"release_date":"2026-12-26","icon":"sun.max.fill","category":"World"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #021 · World</p>
+  <h1>Why is the sky blue?</h1>
+  <p>Sunlight is white, and space is black. Yet on a clear day a blue sky stretches overhead.</p>
+  <p>In the evening the sky near the horizon turns orange. And clouds at noon are white, even though the same light shines on them. What's more, physics suggests the sky should really be violet. And yet it isn't.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="A landscape by day or in the evening: the sky is blue or orange"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Show evening</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Where does the blue of the sky come from on a clear day?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">The sky reflects the blue color of seas and oceans</button>
+    <button class="opt" data-i="1">Air scatters blue light more strongly than other colors</button>
+    <button class="opt" data-i="2">Air absorbs red and lets only blue through</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a few screens.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-white" hidden>
+  <h2>White means all the colors</h2>
+  <p>Light is a wave. Its color depends on its wavelength, the distance between successive crests. It is measured in nanometers (nm), millionths of a millimeter.</p>
+  <p>The eye sees waves from about 380 nm (violet) to about 750 nm (red). Sunlight contains all of them at once. Such a mixture looks white.</p>
+  <div class="card"><canvas id="cv-white" data-h="0.6" aria-label="A prism splits white light into colors from red to violet"></canvas></div>
+  <p class="sub">A prism splits white light because it bends each wavelength a little differently.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>Shorter wave, stronger scattering</h2>
+  <p>Air is mostly nitrogen and oxygen molecules. They are much smaller than the wavelength of light.</p>
+  <p>When light hits such a molecule, a small part of it spreads out sideways, in all directions. This is Rayleigh scattering (pronounced “RAY-lee”).</p>
+  <p>Its strength depends heavily on wavelength. A wave half as long scatters as much as 16 times more strongly (2 × 2 × 2 × 2).</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.95" aria-label="A beam of one color and light scattered by air molecules"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">450 nm</span></div>
+  <input type="range" id="sl-wave" min="400" max="700" step="5" value="450" aria-label="Wavelength of light">
+  <div class="scale"><span>400 nm</span><span>550 nm</span><span>700 nm</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:4.5em"></p>
+  <p class="note">On the slider, violet (400 nm) scatters about 9 times more strongly than red (700 nm). That is not 16, because red is only about 1.75 times longer, not 2 times.</p>
+  <details><summary>Deeper: the physicists' formula and a bit of history</summary><div>
+    <p>Physicists write this relationship as 1/λ⁴ (λ, pronounced “lambda,” is the wavelength). It works for particles much smaller than the wave, such as air molecules.</p>
+    <p>Lord Rayleigh described it in 1871. Earlier, John Tyndall had shown in the lab that tiny particles scatter bluish light. At first, both thought the blue of the sky was made by dust and water droplets. Later it was established that air molecules alone are enough.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-sky" hidden>
+  <h2>Blue from every direction</h2>
+  <p>A ray of sunlight travels through the air. On the way, molecules scatter mostly blue light out of it, sideways.</p>
+  <p>Wherever you look in the sky, some of this scattered light reaches your eye from there. That is why the whole sky glows, not just the Sun. And it glows blue.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Air molecules scatter blue light sideways, including toward your eyes." data-no="Your guess: “{typ}”. Not quite. Air doesn't reflect the seas and doesn't take away red. Its molecules scatter blue more strongly sideways, and that blue reaches your eyes from every part of the sky."></div>
+  <div class="card"><canvas id="cv-sky" data-h="0.8" aria-label="A ray of sunlight, air molecules, and scattered blue light that reaches the eye"></canvas></div>
+  <button class="chip" id="tg-air" aria-pressed="false">Remove the air</button>
+  <p class="sub" id="tx-sky" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-violet" hidden>
+  <h2>Why not violet?</h2>
+  <p>Violet has a shorter wavelength than blue, so it scatters even more strongly. If so, the sky should be violet. It isn't, mainly for two reasons.</p>
+  <p>First, the Sun sends out less violet than blue. Second, the eye is much less sensitive to violet than to blue.</p>
+  <p>The scattered light also contains other colors. Together, the eye sees them as a bright, slightly whitened blue.</p>
+  <div class="card"><canvas id="cv-violet" data-h="0.84" aria-label="Comparing violet and blue: scattering, light from the Sun, eye sensitivity"></canvas></div>
+  <button class="chip" id="tg-eye" aria-pressed="false">Add the Sun and the eye</button>
+  <p class="sub" id="tx-violet" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The bars are only illustrative, with no scale.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-sunset" hidden>
+  <h2>Why sunsets are red</h2>
+  <p>When the Sun is high, its light passes through the air along a short path. When it is low, the light travels at a slant and has much more air to cross.</p>
+  <p>Along the way, more and more blue is scattered out of it, and then green. What reaches the eye directly from the Sun is mostly what is left: yellow, orange, and red.</p>
+  <p>The sky near the horizon also glows with scattered sunlight. But there is almost no blue left in it, so the sky turns orange.</p>
+  <p class="sub">We measure the Sun's height in degrees above the horizon: 0° is the horizon, 90° is straight overhead.</p>
+  <div class="card"><canvas id="cv-sun" data-h="1.15" aria-label="The Sun above the horizon, the color of the sky, and what reaches us directly from the Sun"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sun">Sun 45°</span></div>
+  <input type="range" id="sl-sun" min="0" max="60" step="1" value="45" aria-label="Height of the Sun above the horizon">
+  <div class="scale"><span>0°</span><span>30°</span><span>60°</span></div>
+  <p class="sub" id="tx-sun" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">The “path ×2” readout means the light travels through 2 times more air than with the Sun straight overhead. The colors in the drawing are simplified. Dust, water droplets, or volcanic ash can make the colors of sunrise and sunset even stronger.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-clouds" hidden>
+  <h2>Why clouds are white</h2>
+  <p>A cloud is a huge number of tiny water droplets or ice crystals. A droplet is much bigger than an air molecule. It is about the size of a light wave or larger.</p>
+  <p>Such particles scatter all colors about equally. This is Mie scattering (pronounced “mee”). All the colors together make white.</p>
+  <div class="card"><canvas id="cv-cloud" data-h="0.72" aria-label="White light hits an air molecule or a water droplet and scatters"></canvas></div>
+  <button class="chip" id="tg-drop" aria-pressed="false">Show a water droplet</button>
+  <p class="sub" id="tx-cloud" style="margin-top:12px;min-height:5em"></p>
+  <p>A thick cloud lets little light through. That is why its underside can be gray, or even almost black.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about where the colors of the sky come from. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can go straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Sky on the Moon</h2>
+  <p>An astronaut stands on the Moon in full sunlight. What sky does she see overhead?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Blue, because the Sun shines there just as it does here</button>
+    <button class="opt">White, because light bounces off the bright ground</button>
+    <button class="opt">Black, because there is no air to scatter the light</button>
+  </div>
+  <div class="fb" hidden data-ok="The Moon has no real atmosphere. Nothing scatters light sideways, so the sky is black even in the daytime." data-no="The Sun alone doesn't color the sky. The blue is made by air, and the Moon has no real atmosphere. Nothing scatters light sideways, so the sky is black."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Violet loses</h2>
+  <p>Violet scatters in air even more strongly than blue. Why do we still see a blue sky?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The Sun gives off less violet, and the eye barely senses it</button>
+    <button class="opt">Violet bounces off clouds and escapes into space</button>
+    <button class="opt">Violet turns into blue light in the air</button>
+  </div>
+  <div class="fb" hidden data-ok="There is less scattered violet, because the Sun sends out less of it. And the eye responds to it much more weakly than to blue." data-no="Violet doesn't vanish or change color. The Sun simply sends out less of it than of blue, and the eye is much less sensitive to it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Sun above the horizon</h2>
+  <p>The Sun hangs just above the horizon and looks orange. Why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">In the evening the Sun cools down and shines with a weaker red</button>
+    <button class="opt">Its light has a long path and loses its blue along the way</button>
+    <button class="opt">Cool evening air tints the light red</button>
+  </div>
+  <div class="fb" hidden data-ok="Low near the horizon, light travels through much more air. Blue and green get scattered along the way, leaving orange and red." data-no="The Sun shines the same all day. What changes is the path of its light: near the horizon it is much longer, so blue and green get scattered along the way."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Blue and red</h2>
+  <p>Blue light (about 450 nm) and red light (about 700 nm) hit the same air molecules. What happens?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Red scatters more, because it has a longer wavelength</button>
+    <button class="opt">Both scatter about equally strongly</button>
+    <button class="opt">Blue scatters several times more strongly</button>
+  </div>
+  <div class="fb" hidden data-ok="The shorter wave scatters much more strongly. For 450 and 700 nm, it comes out to about 6 times." data-no="It works the other way around: the shorter the wave, the more strongly it scatters. Blue (450 nm) scatters about 6 times more strongly than red (700 nm)."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Morning fog</h2>
+  <p>Fog is a cloud right at ground level, made of tiny water droplets. What color is it on a sunny morning?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Blue, because the droplets scatter blue like air does</button>
+    <button class="opt">White, because the droplets scatter all colors similarly</button>
+    <button class="opt">Red, because the droplets stop blue light</button>
+  </div>
+  <div class="fb" hidden data-ok="The droplets are about the size of the wavelength or larger. They scatter all colors about equally, and together they make white." data-no="Water droplets are much bigger than air molecules. They scatter all colors about equally, and together they make white."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>On Mars, sunsets can be blue. The Curiosity rover photographed one on April 15, 2015.</p>
+  <p>Very fine dust floats in the Martian air. It is a size that lets blue light pass through that atmosphere a bit more easily than red. That is why a blue glow forms around the setting Sun.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. Now you know where the colors of the sky come from."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>White sunlight is a mixture of all colors. Color depends on wavelength.</li>
+    <li>Air molecules scatter light sideways, short waves much more strongly: a wave half as long scatters 16 times more strongly.</li>
+    <li>Scattered blue reaches the eye from the whole sky. Without air, the sky is black.</li>
+    <li>Violet scatters even more strongly, but the Sun gives off less of it, and the eye barely senses it.</li>
+    <li>Low near the horizon, light travels through much more air and loses its blue, so the Sun and the sunset look orange.</li>
+    <li>Droplets in clouds and fog scatter all colors similarly, so they look white.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Rayleigh scattering ~1/λ⁴ for particles much smaller than the wave; violet scatters more, but the eye is less sensitive to violet and there is less of it in sunlight; red sunset; Tyndall and Rayleigh (1871): https://en.wikipedia.org/wiki/Rayleigh_scattering</p>
+    <p>Sunlight contains all colors; sunset; clouds and haze are white because large particles scatter all colors similarly; earlier assumptions about dust and droplets: https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html</p>
+    <p>Gas molecules in the air are smaller than the wavelength of light; the Sun emits more blue than violet; longer path at sunrise and sunset; dust, water droplets, and volcanic ash strengthen the colors of sunrise and sunset: https://www.weather.gov/fgz/SkyBlue</p>
+    <p>Sky color like blue mixed with white; sunset: scattered blue and green; droplets in clouds scatter all colors similarly: https://en.wikipedia.org/wiki/Diffuse_sky_radiation</p>
+    <p>Mie scattering: particles similar to the wavelength, all colors scattered similarly, clouds white or gray: https://en.wikipedia.org/wiki/Mie_scattering</p>
+    <p>A thick cloud from below, light gray to very dark, depending on thickness: https://en.wikipedia.org/wiki/Cloud</p>
+    <p>Visible light range about 380–750 nm and color bands: https://en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Path through the atmosphere: about 2 times longer with the Sun 30° above the horizon, about 38 times at the horizon: https://en.wikipedia.org/wiki/Air_mass_(astronomy)</p>
+    <p>The Moon has no atmosphere, so nothing scatters light and the sky is black: https://www.astronomy.com/observing/how-is-it-that-in-space-despite-the-suns-presence-the-surroundings-look-black-apollo-photos-show-a-black-sky-even-with-strong-sunlight-on-the-surface/</p>
+    <p>Blue sunset on Mars, Curiosity, April 15, 2015, fine dust: https://www.jpl.nasa.gov/images/pia19400-sunset-in-mars-gale-crater/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const rgb=a=>`rgb(${a.map(v=>Math.round(clamp(v,0,255))).join(",")})`;
+const rgba=(a,al)=>`rgba(${a.map(v=>Math.round(clamp(v,0,255))).join(",")},${al})`;
+const mixA=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],clamp(t,0,1)));
+const fmt=(v,d=1)=>v.toFixed(d);
+
+// ---------- wave color (approximation) ----------
+function wlRGB(l){ let r=0,g=0,b=0;
+  if(l<440){ r=(440-l)/60; b=1; } else if(l<490){ g=(l-440)/50; b=1; } else if(l<510){ g=1; b=(510-l)/20; }
+  else if(l<580){ r=(l-510)/70; g=1; } else if(l<645){ r=1; g=(645-l)/65; } else r=1;
+  const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;
+  return [r,g,b].map(v=>255*Math.pow(v*f,.8)); }
+// Rayleigh scattering strength relative to 700 nm
+const rayleigh=l=>Math.pow(700/l,4);
+const BANDS=[[450,"violet"],[485,"blue"],[500,"blue-green"],[565,"green"],[590,"yellow"],[625,"orange"],[999,"red"]];
+const band=l=>BANDS.findIndex(b=>l<b[0]);
+
+// ---------- Sun, path through air, sky colors (illustrative model) ----------
+// air mass by the Kasten and Young formula (e = Sun height in degrees)
+const airMass=e=>1/(Math.sin(e*Math.PI/180)+0.50572*Math.pow(e+6.07995,-1.6364));
+const TAU=l=>0.1*Math.pow(550/l,4); // Rayleigh optical depth at zenith (about 0.1 for 550 nm)
+const trans=(l,e)=>Math.exp(-TAU(l)*airMass(e));
+function sunRGB(e){ const t=[640,550,460].map(l=>trans(l,e)), m=Math.max(...t); return t.map(v=>255*(.08+.92*v/m)); }
+const ZEN_DAY=[64,124,210], ZEN_DUSK=[58,72,128], HOR_DAY=[184,212,240], GROUND=[142,153,166], GROUND2=[120,131,144], DUSK_G=[78,84,96];
+function scene(ctx,R,e,{cloud=true}={}){ const g=1-smooth(e/22), sun=sunRGB(e);
+  const clip=rr(R.x,R.y,R.w,R.h,16); ctx.save(); ctx.clip(clip);
+  const gr=ctx.createLinearGradient(0,R.y,0,R.hz);
+  gr.addColorStop(0,rgb(mixA(ZEN_DAY,ZEN_DUSK,g))); gr.addColorStop(.6,rgb(mixA(mixA(ZEN_DAY,HOR_DAY,.55),mixA(ZEN_DUSK,sun,.45),g)));
+  gr.addColorStop(1,rgb(mixA(HOR_DAY,sun,g*.92)));
+  ctx.fillStyle=gr; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  const sx=R.x+R.w*(.78-.33*e/60), sy=R.hz-7-e/60*(R.hz-R.y-48);
+  const rg=ctx.createRadialGradient(sx,sy,8,sx,sy,90); rg.addColorStop(0,rgba(sun,.55)); rg.addColorStop(1,rgba(sun,0));
+  ctx.fillStyle=rg; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  ctx.beginPath(); ctx.arc(sx,sy,13,0,7); ctx.fillStyle=rgb(mixA(sun,[255,250,236],.35+.15*(1-g))); ctx.fill(); ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; ctx.stroke();
+  if(cloud){ const cx=R.x+R.w*.26, cy=R.y+(R.hz-R.y)*.32, cc=mixA([250,251,253],mixA(sun,[255,140,90],.2),g*.75);
+    const p=new Path2D(); p.arc(cx-20,cy+4,13,0,7); p.arc(cx,cy-4,18,0,7); p.arc(cx+22,cy+3,14,0,7); p.addPath(rr(cx-33,cy+3,69,14,7));
+    ctx.fillStyle=rgb(cc); ctx.fill(p); ctx.fillStyle=rgba(mixA([150,160,175],[90,80,110],g),.25); ctx.fill(rr(cx-31,cy+10,65,7,4)); }
+  // ground: flat horizon and a hill on the left
+  ctx.fillStyle=rgb(mixA(GROUND,DUSK_G,g*.6)); ctx.fillRect(R.x,R.hz,R.w,R.y+R.h-R.hz);
+  ctx.beginPath(); ctx.moveTo(R.x,R.hz-24); ctx.bezierCurveTo(R.x+R.w*.18,R.hz-40,R.x+R.w*.32,R.hz-6,R.x+R.w*.5,R.hz); ctx.lineTo(R.x,R.hz); ctx.closePath();
+  ctx.fillStyle=rgb(mixA(GROUND2,DUSK_G,g*.7)); ctx.fill();
+  ctx.restore(); return {sx,sy,sun}; }
+
+// ---------- hook: day turns into sunset and back ----------
+function drawHook(cv,e){ const ctx=setup(cv); if(!ctx) return; const H=360*.62;
+  scene(ctx,{x:6,y:6,w:348,h:H-12,hz:H-46},e); }
+
+// ---------- prism ----------
+function drawWhite(cv){ const ctx=setup(cv); if(!ctx) return;
+  const P={x:168,y:112}, tri=new Path2D(); tri.moveTo(P.x,P.y-62); tri.lineTo(P.x+54,P.y+34); tri.lineTo(P.x-54,P.y+34); tri.closePath();
+  // white beam
+  ctx.lineCap="round"; ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(20,128); ctx.lineTo(P.x-26,P.y+4); ctx.stroke();
+  ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=6; ctx.stroke();
+  // fan of colors
+  const X1=268, ya=58, yb=170;
+  for(let l=700;l>=400;l-=6){ const y=lerp(ya,yb,(700-l)/300); ctx.beginPath(); ctx.moveTo(P.x+22,P.y+2); ctx.lineTo(X1,y); ctx.strokeStyle=rgb(wlRGB(l)); ctx.lineWidth=3; ctx.stroke(); }
+  emboss(ctx,tri,"rgba(232,236,241,.92)",4); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1.2; ctx.stroke(tri);
+  text(ctx,"red",X1+8,ya,{size:12.5,color:C.ink}); text(ctx,"violet",X1+8,yb,{size:12.5,color:C.ink});
+  text(ctx,"700 nm",X1+8,ya+16,{size:12,weight:500,color:C.sub}); text(ctx,"400 nm",X1+8,yb-16,{size:12,weight:500,color:C.sub});
+  text(ctx,"White light",20,106,{size:12.5}); text(ctx,"Prism",P.x,P.y+56,{size:12.5,align:"center"}); }
+
+// ---------- scattering: wavelength → strength ----------
+const SX0=30, SX1=330, SY=22, SH=26, XL=l=>SX0+(l-400)/300*(SX1-SX0);
+function drawWave(cv,l){ const ctx=setup(cv); if(!ctx) return; const col=wlRGB(l), s=rayleigh(l)/rayleigh(400);
+  // spectrum bar with handle
+  inset(ctx,SX0-14,SY-8,SX1-SX0+28,SH+16,14);
+  for(let x=SX0;x<=SX1;x++){ ctx.fillStyle=rgb(wlRGB(400+(x-SX0)/(SX1-SX0)*300)); ctx.fillRect(x,SY,1.5,SH); }
+  const hx=XL(l); emboss(ctx,rr(hx-9,SY-6,18,SH+12,7),C.shell,3); ctx.fillStyle=rgb(col); ctx.fill(rr(hx-4,SY+2,8,SH-4,3));
+  text(ctx,"400 nm",SX0,SY+SH+22,{size:12,color:C.sub}); text(ctx,"700 nm",SX1,SY+SH+22,{size:12,color:C.sub,align:"right"});
+  // beam and molecules
+  const BY=176; ctx.lineCap="round"; ctx.strokeStyle=rgb(col); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(18,BY); ctx.lineTo(332,BY); ctx.stroke();
+  arrow(ctx,320,BY,342,BY,rgb(col),5);
+  const L=8+36*s;
+  for(const mx of [120,210,300]){ for(const a of [-140,-90,-40,40,90,140]){ const r=a*Math.PI/180;
+      ctx.globalAlpha=.35+.65*s; arrow(ctx,mx+9*Math.cos(r),BY+9*Math.sin(r),mx+(9+L)*Math.cos(r),BY+(9+L)*Math.sin(r),rgb(col),2); ctx.globalAlpha=1; }
+    ctx.beginPath(); ctx.arc(mx,BY,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  text(ctx,"Beam",18,BY+18,{size:12.5,color:C.sub});
+  // scattering strength
+  inset(ctx,12,250,336,80,16);
+  text(ctx,"SCATTERING STRENGTH",26,268,{size:12,weight:700,color:C.sub});
+  text(ctx,`×${fmt(rayleigh(l))} (red = ×1)`,334,268,{size:12.5,weight:700,align:"right",color:C.ink});
+  inset(ctx,26,284,308,18,9); ctx.fillStyle=rgb(col); ctx.fill(rr(28,286,Math.max(14,304*s),14,7));
+  text(ctx,"Not to scale: molecules are much smaller than the wave.",26,318,{size:12,weight:500,color:C.sub});
+  return band(l); }
+
+// ---------- sky with and without air ----------
+const SKY={x:10,y:10,w:340,h:268,hz:236}, SUN={x:58,y:56}, EYE={x:270,y:190};
+function drawSky(cv,noAir){ const ctx=setup(cv); if(!ctx) return; const blue=[70,130,220];
+  const clip=rr(SKY.x,SKY.y,SKY.w,SKY.h,16); ctx.save(); ctx.clip(clip);
+  if(noAir){ ctx.fillStyle="#15181D"; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  else { const g=ctx.createLinearGradient(0,SKY.y,0,SKY.hz); g.addColorStop(0,"#5E97DE"); g.addColorStop(1,"#B9D5F1"); ctx.fillStyle=g; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  ctx.fillStyle=noAir?"#9AA0A8":"#8E99A6"; ctx.fillRect(SKY.x,SKY.hz,SKY.w,SKY.h);
+  // Sun
+  const rg=ctx.createRadialGradient(SUN.x,SUN.y,10,SUN.x,SUN.y,noAir?26:60); rg.addColorStop(0,"rgba(255,246,214,.8)"); rg.addColorStop(1,"rgba(255,246,214,0)");
+  ctx.fillStyle=rg; ctx.fillRect(SKY.x,SKY.y,200,140); ctx.beginPath(); ctx.arc(SUN.x,SUN.y,16,0,7); ctx.fillStyle="#FFF6D6"; ctx.fill();
+  // beam: visible only when there is something to scatter
+  const B1={x:350,y:150}, at=t=>({x:lerp(SUN.x,B1.x,t),y:lerp(SUN.y,B1.y,t)});
+  if(!noAir){ ctx.strokeStyle="rgba(255,250,232,.9)"; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(SUN.x+16,SUN.y+6); ctx.lineTo(B1.x,B1.y); ctx.stroke();
+    const ms=[.3,.55,.8].map(at);
+    ms.forEach((m,i)=>{ for(const a of [-140,-90,-40,70,120,160]){ const r=a*Math.PI/180; arrow(ctx,m.x+7*Math.cos(r),m.y+7*Math.sin(r),m.x+34*Math.cos(r),m.y+34*Math.sin(r),rgba(blue,.8),2.2); } });
+    // to the eye
+    const m=ms[1], d=Math.hypot(EYE.x-m.x,EYE.y-m.y), ux=(EYE.x-m.x)/d, uy=(EYE.y-m.y)/d;
+    arrow(ctx,m.x+8*ux,m.y+8*uy,EYE.x-13*ux,EYE.y-13*uy,"#2F63B8",3);
+    ms.forEach(m=>{ ctx.beginPath(); ctx.arc(m.x,m.y,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); });
+  }
+  // observer
+  ctx.fillStyle=noAir?"#E8EAED":C.darkpart; ctx.beginPath(); ctx.arc(EYE.x,EYE.y,9,0,7); ctx.fill(); ctx.fill(rr(EYE.x-9,EYE.y+12,18,SKY.hz-EYE.y-8,7));
+  ctx.restore();
+  text(ctx,noAir?"NO AIR: BLACK SKY":"WITH AIR",SKY.x+SKY.w-12,SKY.y+18,{size:12,weight:700,align:"right",color:noAir?"#E8EAED":"#1F3B66"});
+  if(!noAir) text(ctx,"Scattered blue",150,212,{size:12.5,align:"center",color:"#1F3B66"});
+  text(ctx,"Sun",SUN.x+24,SUN.y-18,{size:12.5,color:noAir?"#E8EAED":C.ink}); }
+
+// ---------- violet vs. blue ----------
+const VIO=[150,80,230], BLU=[50,110,230];
+function drawViolet(cv,all){ const ctx=setup(cv); if(!ctx) return;
+  const sc=rayleigh(410)/rayleigh(410), sb=rayleigh(470)/rayleigh(410); // 1 i ok. 0,58
+  const rows=[["Scattering",sc,sb,true],["Sunlight",.8,1,all],["Eye sensitivity",.04,1,all]];
+  const tv=rows.reduce((p,r)=>p*(r[3]?r[1]:1),1), tb=rows.reduce((p,r)=>p*(r[3]?r[2]:1),1), m=Math.max(tv,tb);
+  rows.push(["Total",tv/m,tb/m,true]);
+  // legenda
+  ctx.fillStyle=rgb(VIO); ctx.fill(rr(16,12,14,14,4)); text(ctx,"violet (about 410 nm)",36,19,{size:12.5});
+  ctx.fillStyle=rgb(BLU); ctx.fill(rr(184,12,14,14,4)); text(ctx,"blue (about 470 nm)",204,19,{size:12.5});
+  const X0=136, W=206;
+  rows.forEach((r,i)=>{ const y=56+i*64+(i==3?10:0), on=r[3];
+    if(i==3){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(16,y-22); ctx.lineTo(344,y-22); ctx.stroke(); }
+    text(ctx,r[0],16,y+12,{size:12.5,weight:i==3?800:600,color:on?C.ink:C.edge});
+    inset(ctx,X0,y,W,14,7); inset(ctx,X0,y+20,W,14,7);
+    if(on){ ctx.fillStyle=rgb(VIO); ctx.fill(rr(X0+2,y+2,Math.max(10,(W-4)*r[1]),10,5));
+      ctx.fillStyle=rgb(BLU); ctx.fill(rr(X0+2,y+22,Math.max(10,(W-4)*r[2]),10,5)); }
+    else text(ctx,"?",X0+W/2,y+17,{size:14,weight:700,align:"center",color:C.edge}); });
+}
+
+// ---------- sunset: Sun height → path and colors ----------
+const SR={x:10,y:10,w:340,h:256,hz:230};
+function drawSun(cv,e){ const ctx=setup(cv); if(!ctx) return;
+  scene(ctx,SR,e);
+  inset(ctx,10,280,340,124,16);
+  text(ctx,"WHAT REACHES US DIRECTLY FROM THE SUN",24,298,{size:12,weight:700,color:C.sub});
+  [["Blue",460],["Green",550],["Red",640]].forEach(([lab,l],i)=>{ const y=318+i*28, t=trans(l,e);
+    text(ctx,lab,24,y+7,{size:12.5}); inset(ctx,112,y,224,14,7);
+    ctx.fillStyle=rgb(wlRGB(l)); ctx.fill(rr(114,y+2,Math.max(10,220*t),10,5)); });
+}
+function pathTxt(e){ const m=airMass(e); return m<9.5?`×${fmt(m)}`:`×${Math.round(m)}`; }
+
+// ---------- cloud: molecule vs. droplet ----------
+function drawCloud(cv,drop){ const ctx=setup(cv); if(!ctx) return; const H=360*.72, P={x:186,y:118};
+  ctx.fillStyle="#27303B"; ctx.fill(rr(8,8,344,H-16,16));
+  const cols=[[230,70,60],[80,200,90],[70,120,240]];
+  // white light as three colors side by side
+  cols.forEach((c,i)=>{ ctx.strokeStyle=rgb(c); ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(24,P.y-5+i*5); ctx.lineTo(P.x-(drop?36:10),P.y-5+i*5); ctx.stroke(); });
+  text(ctx,"White light",24,P.y-22,{size:12.5,color:"#E8EAED"});
+  const dirs=[-150,-105,-60,-20,20,60,105,150, 0];
+  if(drop){ ctx.beginPath(); ctx.arc(P.x,P.y,30,0,7); ctx.fillStyle="rgba(150,190,235,.35)"; ctx.fill(); ctx.strokeStyle="rgba(200,225,250,.8)"; ctx.lineWidth=1.5; ctx.stroke();
+    dirs.forEach(a=>{ const r=a*Math.PI/180, L=Math.abs(a)<25?68:Math.abs(a)<70?50:36; // more forward
+      arrow(ctx,P.x+34*Math.cos(r),P.y+34*Math.sin(r),P.x+(34+L)*Math.cos(r),P.y+(34+L)*Math.sin(r),"#F4F6F8",2.5); });
+    text(ctx,"Water droplet",P.x,P.y+H*.0+92,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"All colors equally: white",180,H-26,{size:12.5,weight:700,align:"center",color:"#FFFFFF"}); }
+  else { dirs.forEach(a=>{ const r=a*Math.PI/180;
+      [[0,12],[1,26],[2,48]].forEach(([ci,L],k)=>{ const o=(k-1)*.09, rr2=r+o;
+        arrow(ctx,P.x+8*Math.cos(rr2),P.y+8*Math.sin(rr2),P.x+(8+L)*Math.cos(rr2),P.y+(8+L)*Math.sin(rr2),rgb(cols[ci]),2); }); });
+    ctx.beginPath(); ctx.arc(P.x,P.y,4,0,7); ctx.fillStyle="#E8EAED"; ctx.fill();
+    text(ctx,"Air molecule",P.x,P.y+70,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"Mostly blue",180,H-26,{size:12.5,weight:700,align:"center",color:"#9CC0FF"}); }
+}
+
+// ---------- screens ----------
+// hook: static; a tap toggles day/evening (one transition, no loop)
+const HOOK_DAY=40, HOOK_EVE=1; let hookE=HOOK_DAY, hookRaf=0;
+const hookEve=K.toggle("tg-hook",["Show evening","Show day"],on=>animHook(on?HOOK_EVE:HOOK_DAY));
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=document.getElementById("cv-hook");
+  if(K.reduced()||document.getElementById("s-hook").hidden){ hookE=target; drawHook(cv,hookE); return; }
+  const from=hookE, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1600,0,1); hookE=lerp(from,target,smooth(f)); drawHook(cv,hookE); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:224,tap:()=>document.getElementById("tg-hook").click(),hides:["tg-hook"],hint:"Tap the sky: day or evening"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookE=hookEve()?HOOK_EVE:HOOK_DAY; drawHook(document.getElementById("cv-hook"),hookE); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-white"]=()=>drawWhite(document.getElementById("cv-white"));
+
+const TX_WAVE=[
+  "Violet: the shortest waves the eye can see. They scatter the most, about 6–9 times more strongly than red.",
+  "Blue: scatters about 4–6 times more strongly than red. A lot of this light goes sideways.",
+  "Blue-green: scatters about 4 times more strongly than red.",
+  "Green: scatters less than blue, but still about 2–4 times more strongly than red.",
+  "Yellow: scatters only about 2 times more strongly than red.",
+  "Orange and red: long waves. They scatter the least, and almost all the light keeps going straight.",
+  "Orange and red: long waves. They scatter the least, and almost all the light keeps going straight."];
+let lastBand=-1; const slWave=document.getElementById("sl-wave");
+function updWave(){ const l=+slWave.value; document.getElementById("ro-wave").textContent=`${l} nm · ${BANDS[band(l)][1]}`;
+  const b=drawWave(document.getElementById("cv-wave"),l); const bb=band(l);
+  if(b!==undefined&&lastBand>=0&&bb!=lastBand) haptic("selection"); lastBand=bb;
+  document.getElementById("tx-wave").textContent=TX_WAVE[bb]; }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:84,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Slide the marker along the colors"}]);
+K.bind("sl-wave",updWave); K.onShow["s-scatter"]=updWave;
+
+const airOff=K.toggle("tg-air",["Remove the air","Restore the air"],off=>{
+  document.getElementById("tx-sky").textContent = off
+    ? "Without air, nothing scatters light sideways. The Sun shines brightly, but the sky is black. This is what the sky looks like without an atmosphere, even in the daytime."
+    : "The blue arrows are light scattered sideways. Some of them go straight to the eye, from every part of the sky.";
+  drawSky(document.getElementById("cv-sky"),off); });
+K.hot("cv-sky",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-air").click(),hides:["tg-air"],hint:"Tap the sky to remove or restore the air"}]);
+K.onShow["s-sky"]=()=>{ const off=airOff();
+  document.getElementById("tx-sky").textContent = off
+    ? "Without air, nothing scatters light sideways. The Sun shines brightly, but the sky is black. This is what the sky looks like without an atmosphere, even in the daytime."
+    : "The blue arrows are light scattered sideways. Some of them go straight to the eye, from every part of the sky.";
+  drawSky(document.getElementById("cv-sky"),off); };
+
+const TXV=["Scattering alone: violet wins. If only that counted, the sky would be violet.",
+  "The Sun gives off less violet, and the eye barely senses it. Blue contributes much more to the color we see, so we see the sky as blue."];
+const eyeOn=K.toggle("tg-eye",["Add the Sun and the eye","Show scattering only"],on=>{
+  document.getElementById("tx-violet").textContent=TXV[on?1:0]; drawViolet(document.getElementById("cv-violet"),on); });
+K.hot("cv-violet",[{x:0,y:0,w:360,h:303,tap:()=>document.getElementById("tg-eye").click(),hides:["tg-eye"],hint:"Tap to add or remove the Sun and the eye"}]);
+K.onShow["s-violet"]=()=>{ document.getElementById("tx-violet").textContent=TXV[eyeOn()?1:0]; drawViolet(document.getElementById("cv-violet"),eyeOn()); };
+
+let lastSunPh=-1; const slSun=document.getElementById("sl-sun");
+function updSun(){ const e=+slSun.value, ph=e>=25?0:e>=8?1:e>=2?2:3;
+  document.getElementById("ro-sun").textContent=`Sun ${e}° · path ${pathTxt(e)}`;
+  drawSun(document.getElementById("cv-sun"),e);
+  if(lastSunPh>=0&&ph!=lastSunPh) haptic("selection"); lastSunPh=ph;
+  document.getElementById("tx-sun").textContent=[
+    "Sun high. The path through the air is short, sunlight arrives almost white, and the sky is blue.",
+    "Sun lower. The path through the air is clearly longer. Blue is lost along the way, so the Sun turns yellowish.",
+    "Sun low. Almost no blue is left, and green is fading too. The Sun and the sky near the horizon turn orange.",
+    "Sun right at the horizon. The light travels through dozens of times more air than with the Sun overhead (about 38 times at the horizon itself). Mostly red is left."][ph]; }
+K.hot("cv-sun",[{x:0,y:0,w:360,h:270,drag:{slider:"sl-sun",axis:"y",invert:true},hides:["sl-sun"],hint:"Drag the Sun up or down with your finger"}]);
+K.bind("sl-sun",updSun); K.onShow["s-sunset"]=updSun;
+
+const TXC=["An air molecule is much smaller than the wave. It scatters blue light the most and red light only weakly.",
+  "A droplet is the size of the wave or larger. It scatters all colors about equally (most of it forward). Together they make white."];
+const dropOn=K.toggle("tg-drop",["Show a water droplet","Show an air molecule"],on=>{
+  document.getElementById("tx-cloud").textContent=TXC[on?1:0]; drawCloud(document.getElementById("cv-cloud"),on); });
+K.hot("cv-cloud",[{x:0,y:0,w:360,h:260,tap:()=>document.getElementById("tg-drop").click(),hides:["tg-drop"],hint:"Tap to swap the molecule for a droplet"}]);
+K.onShow["s-clouds"]=()=>{ document.getElementById("tx-cloud").textContent=TXC[dropOn()?1:0]; drawCloud(document.getElementById("cv-cloud"),dropOn()); };
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Spłuczka</title>
+<script type="application/json" id="meta">{"number":8,"slug":"toilet-cistern","title":{"pl":"Spłuczka","en":"Toilet cistern"},"release_date":"2026-12-08","icon":"toilet.fill","category":"Dom"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #008 · Dom</p>
+  <h1>Skąd spłuczka wie, kiedy przestać nalewać?</h1>
+  <p>Naciskasz przycisk, woda spływa do muszli, a zbiornik zaczyna się napełniać. Po chwili szum cichnie. Woda staje za każdym razem na tej samej wysokości, choć nikt nie zakręca kranu.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.96" aria-label="Przekrój zbiornika spłuczki: woda spływa i napełnia się ponownie"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Do zbiornika wpływa woda z rury, w której cały czas jest ciśnienie. Co zamyka dopływ dokładnie wtedy, gdy zbiornik jest pełny?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Zawór odmierza stały czas i wtedy się zamyka</button>
+    <button class="opt" data-i="1">Sprężyna pod zbiornikiem wyczuwa ciężar wody</button>
+    <button class="opt" data-i="2">Coś, co pływa po wodzie, unosi się i go zamyka</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy pływaku.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Co jest w zbiorniku</h2>
+  <p>Zbiornik spłuczki to skrzynka na wodę nad muszlą albo schowana w ścianie. W środku są dwa zawory.</p>
+  <p>Zawór napełniający wpuszcza wodę z instalacji w domu. Zawór spustowy na dnie wypuszcza ją do muszli. Na nim stoi przelew: pusta w środku rura, której górny koniec wystaje ponad wodę.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.96" aria-label="Przekrój zbiornika z opisanymi częściami"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-float" hidden>
+  <h2>Pływak pilnuje poziomu</h2>
+  <p>Pływak to lekka, pusta w środku kula albo kubek. Unosi się na wodzie jak korek. Ramię łączy go z zaworem napełniającym.</p>
+  <p>Gdy woda opada, pływak opada razem z nią i otwiera zawór. Gdy woda wraca, pływak idzie w górę i coraz mocniej dociska zawór, aż go zamknie.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. To pływak zamyka dopływ. Sprawdź to suwakiem." data-no="Twój typ: „{typ}”. Spłuczka nie mierzy czasu ani ciężaru wody. Dopływ zamyka pływak, który unosi się razem z wodą. Sprawdź to suwakiem."></div>
+  <div class="card"><canvas id="cv-float" data-h="0.96" aria-label="Poziom wody, pływak i zawór napełniający"></canvas></div>
+  <div class="center"><span class="readout" id="ro-float">Poziom wody: 4 cm</span></div>
+  <input type="range" id="sl-float" min="0" max="21" value="4" step="1" aria-label="Poziom wody w zbiorniku">
+  <div class="scale"><span>0 cm</span><span>10 cm</span><span>21 cm</span></div>
+  <p class="sub" id="tx-float" style="margin-top:12px;min-height:6em">Pociągnij wodę palcem w górę, żeby jej dolać.</p>
+  <details><summary>Głębiej: sprzężenie zwrotne</summary><div>
+    <p>Im wyżej stoi woda, tym słabszy jest dopływ. Skutek działania sam je hamuje. Takie urządzenie nazywa się sprzężeniem zwrotnym. Na tej samej zasadzie termostat wyłącza grzanie, gdy zrobi się ciepło.</p>
+    <p>Zawór z pływakiem w dzisiejszej postaci opisał w 1790 roku meksykański uczony José Antonio de Alzate y Ramírez. W 1797 roku Anglik Edmund Cartwright opatentował go do maszyn parowych.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-flush" hidden>
+  <h2>Mały i duży przycisk</h2>
+  <p>Przycisk podnosi zawór spustowy. Otwór w dnie się odsłania i woda spada do muszli.</p>
+  <p>Wiele nowych spłuczek ma dwa przyciski. Duży wypuszcza np. ok. 6 litrów, mały ok. 3 litrów: zawór spustowy opada wtedy wcześniej.</p>
+  <p>Pływak nie wie, który przycisk wciśnięto. Dolewa wodę, aż wróci ona na tę samą wysokość, czyli dokładnie tyle, ile ubyło.</p>
+  <div class="card"><canvas id="cv-flush" data-h="0.96" aria-label="Spłukiwanie i ponowne napełnianie zbiornika"></canvas></div>
+  <div class="center"><span class="readout" id="ro-flush">Wypłynęło: 0,0 l</span></div>
+  <input type="range" id="sl-flush" min="0" max="100" value="0" step="1" aria-label="Czas od naciśnięcia przycisku">
+  <div class="scale"><span>naciśnięcie</span><span>spłukanie</span><span>pełny</span></div>
+  <button class="chip" id="tg-big" aria-pressed="false">Przełącz na duży przycisk</button>
+  <p class="sub" id="tx-flush" style="margin-top:12px;min-height:6em">Naciśnij palcem mały przycisk na pokrywie, potem przesuwaj palcem w prawo po rysunku.</p>
+  <details><summary>Głębiej: spłuczka z syfonem</summary><div>
+    <p>W Wielkiej Brytanii do 1 stycznia 2001 roku spłuczki musiały mieć syfon zamiast zaworu na dnie. Syfon to wygięta rura. Dźwignia przerzuca porcję wody przez jej zakręt, a dalej woda sama wysysa resztę zbiornika.</p>
+    <p>Syfon nie ma uszczelki, która mogłaby się zużyć i przeciekać.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-set" hidden>
+  <h2>Na jakiej wysokości staje woda</h2>
+  <p>Pływak można przestawić, np. przesunąć go na drążku albo przekręcić śrubę. Od tego zależy, ile wody zmieści zbiornik.</p>
+  <p>Górny koniec przelewu jest niżej niż brzeg zbiornika. Gdy woda do niego dojdzie, spływa rurą prosto do muszli, a nie na podłogę.</p>
+  <div class="card"><canvas id="cv-set" data-h="0.96" aria-label="Ustawienie pływaka a poziom wody i przelew"></canvas></div>
+  <div class="center"><span class="readout" id="ro-set">Pływak zamyka przy: 21 cm</span></div>
+  <input type="range" id="sl-set" min="14" max="30" value="21" step="1" aria-label="Wysokość, na której pływak zamyka zawór">
+  <div class="scale"><span>14 cm</span><span>22 cm</span><span>30 cm</span></div>
+  <p class="sub" id="tx-set" style="margin-top:12px;min-height:6em">Przesuń pływak palcem wyżej albo niżej.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-leak" hidden>
+  <h2>Dlaczego spłuczka cieknie</h2>
+  <p>Pierwsza częsta przyczyna to pływak ustawiony za wysoko. Woda dochodzi do przelewu, zanim pływak zamknie dopływ. Płynie więc do muszli bez końca, a zawór ciągle szumi.</p>
+  <p>Druga to zużyta uszczelka zaworu spustowego. Woda sączy się do muszli i poziom powoli opada. Pływak opuszcza się, więc zawór co jakiś czas sam dolewa wody.</p>
+  <p>Fachowcy radzą, żeby woda stawała ok. 1–2,5 cm poniżej górnego końca przelewu. Za nisko też źle: w zbiorniku jest wtedy mniej wody i spłukanie słabnie.</p>
+  <p class="sub">Badania w Wielkiej Brytanii wykazały, że cieknie 5–8% spłuczek. Jedna taka spłuczka traci od 215 do 400 litrów wody na dobę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa spłuczka. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Pływak się zaciął</h2>
+  <p>Po spłukaniu pływak zaczepił o ściankę i został na górze, choć woda opadła. Co się stanie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Zbiornik się nie napełni, bo dopływ jest zamknięty</button>
+    <button class="opt">Woda będzie lecieć, aż zacznie uciekać przelewem</button>
+    <button class="opt">Zbiornik napełni się do połowy i wtedy stanie</button>
+  </div>
+  <div class="fb" hidden data-ok="Zaczepiony pływak trzyma zawór zamknięty, jakby zbiornik był pełny. Woda nie wpłynie, dopóki pływak nie opadnie." data-no="Zawór słucha tylko pływaka. Pływak na górze oznacza dla niego „pełno”, więc dopływ zostaje zamknięty, a zbiornik pusty."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Cichy przeciek</h2>
+  <p>Uszczelka zaworu spustowego przepuszcza do muszli cienką strużkę wody. Co usłyszysz co jakiś czas?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Głośne spłukanie, jak po naciśnięciu przycisku</button>
+    <button class="opt">Nic, bo pływak zamknął zbiornik na dobre</button>
+    <button class="opt">Krótki szum dolewania wody do zbiornika</button>
+  </div>
+  <div class="fb" hidden data-ok="Woda ubywa, pływak opada i otwiera dopływ. Zawór dolewa ubytek i znów się zamyka. I tak w kółko." data-no="Pływak zamyka tylko dopływ, a woda dalej ucieka dołem. Poziom opada, pływak otwiera zawór i co jakiś czas słychać krótkie dolewanie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Pływak za nisko</h2>
+  <p>Ktoś przestawił pływak dużo niżej, niż był. Jak będzie teraz działać spłuczka?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Woda zacznie uciekać przelewem do muszli</button>
+    <button class="opt">W zbiorniku będzie mniej wody, spłukanie osłabnie</button>
+    <button class="opt">Zbiornik będzie się napełniać bez końca</button>
+  </div>
+  <div class="fb" hidden data-ok="Pływak zamknie dopływ wcześniej, więc woda stanie niżej. W zbiorniku jest jej mniej i spłukanie bywa za słabe." data-no="Niżej ustawiony pływak zamyka dopływ przy niższym poziomie. Do przelewu woda nie dojdzie, ale w zbiorniku będzie jej mniej i spłukanie osłabnie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Zawór się zepsuł</h2>
+  <p>Zawór napełniający się zepsuł i wcale się nie zamyka. Gdzie trafi nadmiar wody?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Na podłogę, przez brzeg zbiornika</button>
+    <button class="opt">Przez przelew do muszli</button>
+    <button class="opt">Z powrotem do rury w ścianie</button>
+  </div>
+  <div class="fb" hidden data-ok="Górny koniec przelewu jest niżej niż brzeg zbiornika. Woda wpada do niego wcześniej i spływa do muszli, więc podłoga zostaje sucha." data-no="Po to jest przelew. Jego górny koniec jest niżej niż brzeg zbiornika, więc nadmiar wody spływa nim do muszli, zanim się przeleje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Mały przycisk</h2>
+  <p>Naciskasz mały przycisk i wypływa ok. 3 litrów wody. Ile wody doleje potem zawór napełniający?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Ok. 3 litrów, czyli tyle, ile ubyło</button>
+    <button class="opt">6 litrów, czyli pełną porcję wody</button>
+    <button class="opt">Nic, dopływ włącza tylko duży przycisk</button>
+  </div>
+  <div class="fb" hidden data-ok="Pływak zamyka dopływ, gdy woda wróci na swoją wysokość. Uciekły 3 litry, więc tyle wraca." data-no="Przyciski sterują tylko spustem. Dopływem rządzi pływak: zamyka go, gdy woda wróci na swoją wysokość, czyli po dolaniu ok. 3 litrów."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Pierwszą praktyczną spłuczkę z dwoma przyciskami zaprojektowano w 1980 roku w australijskiej firmie Caroma. Wypuszczała 11 litrów albo 5,5 litra wody. Po zmianach w 1994 roku zeszła do 6 i 3 litrów. Takie porcje ma dziś wiele spłuczek.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Spłuczka nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Pływak unosi się z wodą i przez ramię zamyka zawór napełniający. Gdy woda opada, pływak otwiera dopływ. To sprzężenie zwrotne: skutek hamuje przyczynę.</li>
+    <li>Górny koniec przelewu jest niżej niż brzeg zbiornika. Nadmiar wody spływa nim do muszli, a nie na podłogę.</li>
+    <li>Duży przycisk wypuszcza zwykle ok. 6 litrów, mały ok. 3 litrów. Pływak dolewa tyle, ile ubyło.</li>
+    <li>Spłuczka ciągle cieknie, gdy pływak stoi za wysoko (woda ucieka przelewem) albo gdy przepuszcza uszczelka spustu. Pływak za nisko to słabe spłukanie.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Zawór z pływakiem: pływak unosi się i zamyka dopływ; historia (1790, 1797): en.wikipedia.org/wiki/Ballcock</p>
+    <p>Pływak opada z wodą i otwiera zawór, unosi się i go zamyka: explainthatstuff.com/howtoiletswork.html</p>
+    <p>Zawór spustowy, syfon w Wielkiej Brytanii do 1.01.2001, syfon bez uszczelki, 5–8% cieknących spłuczek i 215–400 l na dobę: en.wikipedia.org/wiki/Flush_toilet</p>
+    <p>Dwa przyciski ok. 6 i 3 litrów, Caroma 1980 (11 i 5,5 l), zmiana w 1994 roku: en.wikipedia.org/wiki/Dual_flush_toilet</p>
+    <p>Przelew odprowadza nadmiar wody do muszli; woda w przelewie oznacza za wysoko ustawiony pływak: greatersudbury.ca/live/water-wastewater-treatment-compliance/water/water-efficiency-and-conservation/water-efficiency-and-conservation-accordion-2-toilet-leaks/overflow-tubes/</p>
+    <p>Woda ok. 1/2–1 cala (ok. 1–2,5 cm) poniżej góry przelewu; za wysoko ciągłe dolewanie, za nisko słabe spłukanie: hometips.com/repair-fix/adjust-toilet-fill-valve.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,text,callout,arrow,setup,haptic}=K;
+// ---------- geometria zbiornika (cm → px) ----------
+const PX=6, TB=270, TANK_CM=32, TY=TB-TANK_CM*PX, TX=100, TW=180;   // wnętrze zbiornika
+const FVX=126, HEAD_CM=27, OVX=258, OV_CM=24;                       // zawór napełniający, przelew
+const ARM=95, BALL_R=13, BALL_MIN=12, CLOSE_BAND=2;                 // ramię i pływak
+const S_DEF=21, L_PER_CM=0.375;                                     // ustawienie domyślne, litry na 1 cm
+const yOf=cm=>TB-cm*PX, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const PIV={x:FVX+12,y:yOf(HEAD_CM)};
+// pływak: na wodzie, ale nie niżej niż pozwala ramię
+const ballCm=level=>Math.max(level,BALL_MIN);
+const openness=(level,S)=>clamp((S-ballCm(level))/CLOSE_BAND,0,1);
+const fmt=v=>v.toFixed(1).replace(".",",");
+
+function label2(ctx,l1,l2,x,y,qx,qy){ ctx.beginPath(); ctx.moveTo(x,qy<y?y-9:y+24); ctx.lineTo(qx,qy);
+  ctx.strokeStyle="rgba(94,104,118,.6)"; ctx.lineWidth=1; ctx.stroke(); ctx.beginPath(); ctx.arc(qx,qy,2.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  text(ctx,l1,x,y,{align:"center"}); text(ctx,l2,x,y+15,{align:"center"}); }
+function status(ctx,left,dot,right){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=dot; ctx.fill();
+  text(ctx,left.toUpperCase(),30,14,{weight:700}); if(right) text(ctx,right.toUpperCase(),342,14,{weight:700,align:"right"}); }
+
+// st: {level, S, lift (px), big (który przycisk wciśnięty), pressed, sLine, labels}
+function drawCistern(ctx,st){
+  const {level,S,lift=0,pressed=false,big=false,sLine=false,labels=false}=st;
+  const op=openness(level,S), spill=level>=OV_CM-0.01&&op>0;
+  // rura z sieci i odpływ do muszli (pod zbiornikiem)
+  emboss(ctx,rr(18,TB+26,FVX-12,12,6),C.metal,3); emboss(ctx,rr(FVX-6,TB+4,12,34,4),C.metal,3);
+  emboss(ctx,rr(OVX-14,TB+4,28,48,4),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(OVX-8,TB+4,16,48,2));
+  // obudowa i wnętrze
+  emboss(ctx,rr(TX-8,TY-14,TW+16,TB-TY+22,10),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(TX,TY,TW,TB-TY,4)); ctx.fillRect(OVX-8,TB-2,16,8);
+  // woda
+  ctx.save(); ctx.beginPath(); ctx.rect(TX,TY,TW,TB-TY); ctx.clip();
+  if(level>0){ ctx.fillStyle=C.water; ctx.fillRect(TX,yOf(level),TW,level*PX); ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(TX,yOf(level)-1,TW,2); }
+  ctx.restore();
+  const outFlow=lift>2||spill;
+  if(outFlow){ ctx.fillStyle=lift>2?"rgba(90,139,200,.55)":"rgba(90,139,200,.75)"; ctx.fillRect(OVX-8,TB-2,16,54); }
+  // linia ustawienia pływaka
+  if(sLine){ ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(TX,yOf(S)); ctx.lineTo(TX+TW,yOf(S)); ctx.stroke(); ctx.restore(); }
+  // zawór napełniający: rurka, głowica, strumień
+  emboss(ctx,rr(FVX-6,yOf(HEAD_CM),12,TB-yOf(HEAD_CM),3),C.metal,3);
+  emboss(ctx,rr(FVX-13,yOf(HEAD_CM)-12,26,22,6),C.shell,3);
+  ctx.fillStyle=op>0?C.accent:C.darkpart; ctx.fill(rr(FVX+5,yOf(HEAD_CM)-5,6,8,2));
+  if(op>0.01){ const w=1.5+3.5*op, top=yOf(HEAD_CM)+10, bot=Math.max(top,yOf(level)); ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(FVX-11-w/2,top,w,bot-top);
+    ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(FVX-2,TB+4,4,34); ctx.fillRect(18,TB+30,FVX-14,4); }
+  // przelew + zawór spustowy (podnoszą się razem)
+  const tubeTop=yOf(OV_CM)-lift, sealY=TB-8-lift;
+  emboss(ctx,rr(OVX-7,tubeTop,14,sealY-tubeTop,3),C.shell,3); ctx.fillStyle=spill?"rgba(90,139,200,.75)":C.cavity; ctx.fill(rr(OVX-3,tubeTop+2,6,sealY-tubeTop-2,2));
+  emboss(ctx,rr(OVX-18,sealY,36,8,3),C.darkpart,2);
+  if(spill){ ctx.fillStyle="rgba(90,139,200,.75)"; ctx.fillRect(OVX-7,tubeTop-3,14,4); }
+  if(lift>2){ arrow(ctx,OVX-24,TB-14,OVX-6,TB+4,C.accent,1.6); arrow(ctx,OVX+24,TB-14,OVX+6,TB+4,C.accent,1.6); }
+  if(outFlow) arrow(ctx,OVX,TB+40,OVX,TB+58,C.accent,2);
+  // przycisk na pokrywie i cięgno
+  ctx.beginPath(); ctx.moveTo(OVX,TY-13); ctx.lineTo(OVX,tubeTop); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.5; ctx.stroke();
+  emboss(ctx,rr(OVX-24,TY-25,48,11,4),C.shell,2);
+  if(pressed){ ctx.fillStyle=C.accent; ctx.fill(big?rr(OVX-1,TY-24,24,9,3):rr(OVX-23,TY-24,22,9,3)); }
+  ctx.beginPath(); ctx.moveTo(OVX,TY-25); ctx.lineTo(OVX,TY-14); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke();
+  // ramię i pływak
+  const bc=ballCm(level), by=yOf(bc), dy=by-PIV.y, bx=PIV.x+Math.sqrt(Math.max(0,ARM*ARM-dy*dy));
+  ctx.beginPath(); ctx.moveTo(PIV.x,PIV.y); ctx.lineTo(bx,by); ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; ctx.lineCap="round"; ctx.stroke();
+  ctx.beginPath(); ctx.arc(PIV.x,PIV.y,3.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  const ball=new Path2D(); ball.arc(bx,by,BALL_R,0,7); emboss(ctx,ball,"#CFE0F3",3); ctx.strokeStyle=C.accent; ctx.lineWidth=1.2; ctx.stroke(ball);
+  if(labels){
+    label2(ctx,"Zawór","napełniający",50,150,FVX-13,yOf(HEAD_CM)-2);
+    callout(ctx,"Pływak",bx-30,yOf(level)+44,bx,by+BALL_R);
+    callout(ctx,"Przelew",322,90,OVX+7,tubeTop+6);
+    label2(ctx,"Zawór","spustowy",322,214,OVX+18,sealY+4);
+    callout(ctx,"Przycisk",322,48,OVX+24,TY-20);
+    text(ctx,"Woda z instalacji",22,TB+52,{align:"left",color:C.sub});
+    text(ctx,"Do muszli",OVX,TB+70,{align:"center",color:C.sub});
+  } else {
+    text(ctx,"Do muszli",OVX,TB+70,{align:"center",color:C.sub,size:12});
+  }
+  return {op,spill,bx,by};
+}
+
+// ---------- haczyk: spłukanie i napełnianie w pętli ----------
+function hookState(t){ // t w sekundach, cykl 9 s
+  const c=t%9, low=5;
+  if(c<1) return {level:S_DEF,lift:0};
+  if(c<2.6){ const k=(c-1)/1.6; return {level:S_DEF-(S_DEF-low)*k,lift:22,pressed:true,big:true}; }
+  if(c<7.4){ const k=(c-2.6)/4.8; return {level:low+(S_DEF-low)*Math.min(1,k*1.05),lift:0}; }
+  return {level:S_DEF,lift:0}; }
+let hookRaf=0;
+function drawHook(t){ const ctx=setup("cv-hook"); if(!ctx) return; const s=hookState(t);
+  const r=drawCistern(ctx,{...s,S:S_DEF});
+  status(ctx,s.lift?"Spłukiwanie":r.op>0?"Napełnianie":"Pełny, cisza",s.lift||r.op>0?C.accent:C.ok,`Woda: ${Math.round(s.level)} cm`); }
+K.onShow["s-hook"]=()=>{ const t0=performance.now(); drawHook(0);
+  const loop=now=>{ drawHook((now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- części ----------
+K.onShow["s-parts"]=()=>{ const ctx=setup("cv-parts"); if(!ctx) return; drawCistern(ctx,{level:S_DEF,S:S_DEF,labels:true}); };
+
+// ---------- suwak: poziom wody ----------
+const slFloat=document.getElementById("sl-float"); let wasClosed=null;
+function updFloat(){ const lv=+slFloat.value, ctx=setup("cv-float"), op=openness(lv,S_DEF), pct=Math.round(op*100);
+  document.getElementById("ro-float").textContent=`Poziom wody: ${lv} cm · dopływ: ${pct}%`;
+  if(ctx){ drawCistern(ctx,{level:lv,S:S_DEF});
+    status(ctx,op>0?`Dopływ otwarty: ${pct}%`:"Dopływ zamknięty",op>0?C.accent:C.ok,`Woda: ${lv} cm`); }
+  const closed=op==0; if(wasClosed!==null&&closed!=wasClosed) haptic(closed?"success":"selection"); wasClosed=closed;
+  document.getElementById("tx-float").textContent =
+    lv<BALL_MIN ? "Woda jest nisko. Pływak wisi na ramieniu nad wodą, a zawór jest otwarty na całego. Woda leje się pełnym strumieniem."
+    : op>=1 ? "Woda dosięgła pływaka i podnosi go. Ramię obraca się w górę, ale zawór jest jeszcze w pełni otwarty."
+    : op>0 ? "Prawie pełno. Pływak dociska zawór coraz mocniej, więc dopływ słabnie. Strumień robi się cieńszy."
+    : "Pływak doszedł do ustawionej wysokości i zamknął zawór. Dopływ stoi, w zbiorniku zrobiło się cicho."; }
+K.hot("cv-float",[{x:TX,y:TY,w:TW,h:TB-TY,drag:{slider:"sl-float",axis:"y",invert:true},hides:["sl-float"],hint:"Przesuń wodę palcem"}]);
+K.bind("sl-float",updFloat); K.onShow["s-float"]=updFloat;
+
+// ---------- suwak: spłukiwanie małym / dużym przyciskiem ----------
+const slFlush=document.getElementById("sl-flush"); let flushPhase=-1;
+const isBig=K.toggle("tg-big",["Przełącz na duży przycisk","Przełącz na mały przycisk"],()=>{ flushPhase=-1; updFlush(); });
+function flushState(t,big){ // t: 0..1
+  const D=big?16:8, td=big?0.5:0.25, low=S_DEF-D, rate=D/td;   // ten sam przepływ przy spuszczaniu i dolewaniu
+  if(t<=0) return {level:S_DEF,lift:0,out:0,inn:0,phase:0};
+  if(t<td){ const k=t/td; return {level:S_DEF-D*k,lift:22,out:D*k*L_PER_CM,inn:0,phase:1}; }
+  const lv=Math.min(S_DEF,low+rate*(t-td)); return {level:lv,lift:0,out:D*L_PER_CM,inn:(lv-low)*L_PER_CM,phase:lv>=S_DEF?3:2}; }
+function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big), ctx=setup("cv-flush");
+  document.getElementById("ro-flush").textContent = s.phase<2 ? `Wypłynęło: ${fmt(s.out)} l` : `Wypłynęło: ${fmt(s.out)} l · dolano: ${fmt(s.inn)} l`;
+  if(ctx){ const r=drawCistern(ctx,{level:s.level,S:S_DEF,lift:s.lift,pressed:s.phase==1,big});
+    status(ctx,s.phase==1?(big?"Duży przycisk":"Mały przycisk"):r.op>0?"Napełnianie":"Pełny",s.phase==3||s.phase==0?C.ok:C.accent,`Woda: ${Math.round(s.level)} cm`); }
+  if(flushPhase>=0&&s.phase!=flushPhase) haptic(s.phase==3?"success":"selection"); flushPhase=s.phase;
+  const n=big?"6":"3";
+  document.getElementById("tx-flush").textContent =
+    s.phase==0 ? `Naciśnij palcem ${big?"duży":"mały"} przycisk na pokrywie, potem przesuwaj palcem w prawo po rysunku.`
+    : s.phase==1 ? `Zawór spustowy jest podniesiony, woda spada do muszli. Pływak już opada i otwiera dopływ, ale spust wylewa dużo szybciej.`
+    : s.phase==2 ? `Zawór spustowy opadł po ok. ${n} litrach. Teraz pracuje tylko zawór napełniający, a pływak powoli wraca w górę.`
+    : `Woda wróciła na 21 cm i pływak zamknął dopływ. Dolano tyle, ile wypłynęło: ok. ${n} litrów.`; }
+function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=10; slFlush.dispatchEvent(new Event("input")); }
+K.hot("cv-flush",[{x:OVX-36,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(false)},hides:["tg-big"],hint:"Naciśnij przycisk na pokrywie"},{x:OVX,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(true)}}]);
+K.bind("sl-flush",updFlush); K.onShow["s-flush"]=updFlush;
+
+// ---------- suwak: ustawienie pływaka i przelew ----------
+const slSet=document.getElementById("sl-set"); let lastSpill=null;
+function updSet(){ const S=+slSet.value, lv=Math.min(S,OV_CM), op=openness(lv,S), spill=lv>=OV_CM&&op>0, ctx=setup("cv-set");
+  document.getElementById("ro-set").textContent=`Pływak zamyka przy: ${S} cm`;
+  if(ctx){ drawCistern(ctx,{level:lv,S,sLine:true});
+    status(ctx,spill?"Woda ucieka przelewem":"Dopływ zamknięty",spill?C.bad:C.ok,`Woda: ${lv} cm`);
+    text(ctx,"pływak",46,yOf(S)-8,{align:"center",color:C.accent,size:12}); text(ctx,`zamyka: ${S} cm`,46,yOf(S)+8,{align:"center",color:C.accent,size:12});
+    label2(ctx,"Przelew","24 cm",322,150,OVX+7,yOf(OV_CM)+4); }
+  if(lastSpill!==null&&spill!=lastSpill) haptic("selection"); lastSpill=spill;
+  document.getElementById("tx-set").textContent =
+    spill ? "Pływak ustawiono wyżej niż koniec przelewu. Woda wpada do przelewu, zanim pływak zamknie zawór. Dopływ nie staje, a woda bez przerwy płynie do muszli."
+    : S>=OV_CM ? "Woda staje równo z końcem przelewu. To na granicy: wystarczy drobna zmiana i woda zacznie uciekać."
+    : S<=16 ? `Woda staje na ${S} cm, daleko pod przelewem. Nic nie cieknie, ale w zbiorniku jest mało wody, więc spłukanie będzie słabe.`
+    : `Woda staje na ${S} cm, poniżej przelewu. Pływak zamyka dopływ i nic nie cieknie.`; }
+K.hot("cv-set",[{x:20,y:yOf(31),w:TX+TW-20,h:yOf(13)-yOf(31),drag:{slider:"sl-set",axis:"y",invert:true},hides:["sl-set"],hint:"Przesuń pływak palcem"}]);
+K.bind("sl-set",updSet); K.onShow["s-set"]=updSet;
+
+K.start();
+</script>
+</body></html>

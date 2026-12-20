@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Suszarka do włosów</title>
+<script type="application/json" id="meta">{"number":17,"slug":"hair-dryer","title":{"pl":"Suszarka do włosów","en":"Hair dryer"},"release_date":"2026-12-17","icon":"wind","category":"Dom"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #017 · Dom</p>
+  <h1>Dlaczego suszarka sama przestaje grzać?</h1>
+  <p>Gdy kratka z tyłu suszarki jest zasłonięta albo zapchana kurzem, po chwili zamiast gorącego powietrza leci chłodne. Czasem suszarka całkiem milknie. Nikt nie nacisnął przycisku.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Suszarka w przekroju, z której wylatuje ciepłe powietrze"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Kratka z tyłu suszarki jest zasłonięta. Po chwili grzanie się wyłącza. Co je wyłącza?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Silnik bez powietrza zwalnia i odcina prąd grzałce</button>
+    <button class="opt" data-i="1">Grzałka się przegrzewa, a czujnik ciepła ją wyłącza</button>
+    <button class="opt" data-i="2">Czujnik w kratce wyczuwa przeszkodę i odcina prąd</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy zasłanianiu wlotu.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>W środku: wentylator i grzałka</h2>
+  <p>Z tyłu jest kratka wlotu. Za nią mały silniczek kręci wentylatorem (wiatraczkiem). Wentylator zasysa powietrze z pokoju i pcha je do przodu, przez rurę suszarki.</p>
+  <p>W rurze jest grzałka: zwinięty drut oporowy, zwykle z nichromu (stopu niklu i chromu). Prąd mocno go nagrzewa. Drut jest nawinięty na płytki z miki, minerału, który nie przewodzi prądu i znosi wysoką temperaturę.</p>
+  <p>Powietrze opływa gorący drut, zabiera od niego ciepło i wylatuje dyszą. Domowa suszarka ma zwykle moc ok. 1600–2000 W.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.67" aria-label="Przekrój suszarki: kratka, wentylator, silniczek, grzałka, bimetal, bezpiecznik i dysza"></canvas></div>
+  <p class="sub">Za grzałką są jeszcze dwa strażniki temperatury: bimetal i bezpiecznik termiczny. Wrócimy do nich za chwilę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Czemu ciepłe powietrze suszy</h2>
+  <p>Mokre włosy schną, bo woda paruje: cząsteczki wody odrywają się od powierzchni i ulatują w powietrze. Im cieplejsza woda, tym szybciej to idzie.</p>
+  <p>Równie ważny jest ruch powietrza. Tuż przy mokrych włosach powietrze szybko robi się wilgotne, a w wilgotnym powietrzu woda paruje wolniej.</p>
+  <p>Nadmuch odsuwa tę wilgotną warstwę i podstawia suche powietrze z pokoju. Dlatego na zimnym nadmuchu włosy też schną, tylko wolniej.</p>
+  <details><summary>Głębiej: parowanie zabiera ciepło</summary><div>
+    <p>Żeby woda wyparowała, trzeba jej dostarczyć ciepła. Na odparowanie 1 g wody potrzeba ponad 2 kJ, czyli więcej niż na podgrzanie tego grama od lodowato zimnego do wrzenia.</p>
+    <p>Bez dopływu ciepła parująca woda się ochładza i paruje coraz wolniej. Ciepłe powietrze z suszarki stale to ciepło uzupełnia.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Ile stopni ma powietrze z dyszy</h2>
+  <p>Grzałka daje co sekundę tyle samo ciepła. To ciepło rozkłada się na całe powietrze, które w tej sekundzie przez nią przeleci.</p>
+  <p>Dużo powietrza: każdy litr nagrzewa się trochę. Mało powietrza: to samo ciepło trafia do mniejszej ilości, więc każdy litr robi się gorętszy.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.95" aria-label="Suszarka w przekroju z odczytem przepływu i temperatury powietrza"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fan">Przepływ: 25 l/s</span></div>
+  <input type="range" id="sl-fan" min="12" max="25" value="25" step="1" aria-label="Siła wentylatora, przepływ powietrza">
+  <div class="scale"><span>12 l/s</span><span>25 l/s</span></div>
+  <button class="chip" id="tg-power" aria-pressed="false"></button>
+  <button class="chip" id="tg-cool" aria-pressed="false"></button>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Przeciągnij palcem w bok po wentylatorze: zmienisz jego siłę. Stuknij niebieski przycisk na rączce: zimny nadmuch. Stuknij grzałkę: zmienisz jej moc.</p>
+  <p class="sub">Liczby to przykład z prostego rachunku, nie dane konkretnej suszarki.</p>
+  <details><summary>Głębiej: rachunek</summary><div>
+    <p>Litr powietrza waży ok. 1,2 g. Żeby ogrzać 1 g powietrza o 1 °C, trzeba ok. 1 J. Moc 2000 W to 2000 J co sekundę.</p>
+    <p>Przy 25 litrach na sekundę grzejemy ok. 30 g powietrza, więc każdy gram nagrzewa się o ok. 2000 ÷ 30, czyli prawie o 70 °C. Powietrze z pokoju (20 °C) wylatuje więc z temperaturą ok. 85–90 °C. Przy połowie przepływu przyrost jest dwa razy większy.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-block" hidden>
+  <h2>Zasłonięty wlot</h2>
+  <p>Gdy coś zasłania kratkę wlotu, wentylator przepycha mniej powietrza. Grzałka dalej daje tyle samo ciepła, więc powietrze przy niej robi się coraz gorętsze.</p>
+  <p>Przy grzałce siedzi bimetal: pasek z dwóch złączonych metali, które w cieple wydłużają się w różnym stopniu. Gdy pasek się nagrzeje, wygina się i rozsuwa styki. Prąd przestaje płynąć do grzałki.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Zobacz to na rysunku." data-no="Twój typ: „{typ}”. Ani silnik, ani kratka niczego tu nie mierzą. Grzanie wyłącza czujnik temperatury przy grzałce. Zobacz to na rysunku."></div>
+  <div class="card"><canvas id="cv-block" data-h="0.95" aria-label="Suszarka z zasłoniętym wlotem, bimetal i temperatura powietrza"></canvas></div>
+  <div class="center"><span class="readout" id="ro-block">Zasłonięty wlot: 0%</span></div>
+  <input type="range" id="sl-block" min="0" max="100" value="0" step="1" aria-label="Jak bardzo zasłonięty jest wlot powietrza">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-block" style="margin-top:12px;min-height:6em">Przeciągnij dłoń palcem w dół po kratce wlotu: zacznie ją zasłaniać.</p>
+  <p>Po ostygnięciu bimetal wraca do dawnego kształtu, styki znów się stykają i grzanie rusza. Zależnie od modelu suszarka w tym czasie dmucha zimnym powietrzem albo wyłącza się całkiem.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guard" hidden>
+  <h2>Drugi strażnik i zimny nadmuch</h2>
+  <p>Bimetal może się zepsuć. Na taki wypadek jest bezpiecznik termiczny: wkładka, która w zbyt wysokiej temperaturze się topi i na stałe przerywa obwód grzałki.</p>
+  <p>To zabezpieczenie jednorazowe. Samo się nie naprawi: grzałka zostaje bez prądu, dopóki ktoś nie wymieni bezpiecznika.</p>
+  <p>Przycisk zimnego nadmuchu (często podpisany „cool shot”) odcina prąd tylko grzałce. Wentylator dalej dmucha powietrzem z pokoju.</p>
+  <details><summary>Głębiej: dlaczego bezpiecznik jest za grzałką</summary><div>
+    <p>Powietrze przelatuje przez całą grzałkę i dopiero za nią jest najgorętsze. Czujnik w tym miejscu „czuje” przegrzanie w dowolnym miejscu grzałki.</p>
+    <p>Gdyby stał przed grzałką albo w jej połowie, mógłby przegapić gorący punkt położony dalej.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa suszarka. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Słaby nadmuch, mocne grzanie</h2>
+  <p>Ustawiasz najsłabszy nadmuch, a grzanie zostawiasz na maksimum. Jakie będzie powietrze z dyszy?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Chłodniejsze, bo wolniej opływa grzałkę</button>
+    <button class="opt">Tak samo ciepłe, bo moc grzałki się nie zmienia</button>
+    <button class="opt">Gorętsze, bo to samo ciepło dostaje mniej powietrza</button>
+  </div>
+  <div class="fb" hidden data-ok="Grzałka daje co sekundę tyle samo ciepła, a powietrza przelatuje mniej. Każdy litr dostaje więc więcej ciepła." data-no="Moc grzałki się nie zmienia, ale dzieli się na mniej powietrza. Dlatego każdy litr wylatuje gorętszy."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Kurz w kratce</h2>
+  <p>Kratka wlotu jest zapchana kurzem i włosami. Suszarka co chwilę przestaje grzać, a po paru minutach grzeje znowu. Co się dzieje?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Bimetal się nagrzewa, odcina grzałkę i po ostygnięciu ją włącza</button>
+    <button class="opt">Bezpiecznik termiczny się topi, a potem sam się naprawia</button>
+    <button class="opt">Kurz hamuje wentylator, a silnik co chwilę staje</button>
+  </div>
+  <div class="fb" hidden data-ok="Mało powietrza, więc przy grzałce robi się za gorąco. Bimetal rozsuwa styki, stygnie i znów je zwiera. Zwykle pomaga oczyszczenie kratki." data-no="Bezpiecznik termiczny działa tylko raz. To bimetal odcina grzałkę przy przegrzaniu i włącza ją po ostygnięciu, a przegrzanie bierze się z małego przepływu powietrza."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Dmucha, ale nie grzeje</h2>
+  <p>Suszarka dmucha, ale od wczoraj wcale nie grzeje, choć długo stygła, a kratka jest czysta. Które wyjaśnienie pasuje najlepiej?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Bimetal jest wciąż za ciepły i trzeba dłużej poczekać</button>
+    <button class="opt">Zadziałał jednorazowy bezpiecznik termiczny</button>
+    <button class="opt">Zimne powietrze z pokoju za mocno chłodzi grzałkę</button>
+  </div>
+  <div class="fb" hidden data-ok="Bimetal po ostygnięciu wraca sam. Skoro grzanie nie wraca, możliwe, że zadziałał bezpiecznik termiczny. On działa tylko raz i trzeba go wymienić." data-no="Po długim stygnięciu bimetal już dawno by wrócił, a powietrze z pokoju płynie zawsze. Pasuje bezpiecznik termiczny: działa tylko raz i trzeba go wymienić."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Zimny nadmuch</h2>
+  <p>Wciskasz przycisk zimnego nadmuchu. Co dzieje się w środku?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wentylator zaczyna kręcić się w drugą stronę</button>
+    <button class="opt">Grzałka grzeje słabiej, a wentylator szybciej</button>
+    <button class="opt">Grzałka traci prąd, a wentylator dalej dmucha</button>
+  </div>
+  <div class="fb" hidden data-ok="Przycisk odcina tylko grzałkę. Wentylator dalej pcha powietrze, więc z dyszy leci powietrze o temperaturze pokoju." data-no="Wentylator pracuje jak zwykle. Przycisk odcina prąd grzałce, więc powietrze nie jest ogrzewane i wylatuje z temperaturą pokoju."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Bez grzania</h2>
+  <p>Ktoś suszy włosy tylko zimnym nadmuchem. Czy one w ogóle schną?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Tak, bo ruch powietrza odsuwa wilgotną warstwę</button>
+    <button class="opt">Nie, bo woda paruje tylko w gorącym powietrzu</button>
+    <button class="opt">Tak, bo wentylator sam mocno ogrzewa powietrze</button>
+  </div>
+  <div class="fb" hidden data-ok="Woda paruje też w temperaturze pokoju. Nadmuch odsuwa wilgotne powietrze i podstawia suche, więc włosy schną, tylko wolniej niż w cieple." data-no="Woda paruje też w temperaturze pokoju, tylko wolniej. Nadmuch odsuwa wilgotne powietrze i podstawia suche, a wentylator prawie go nie ogrzewa."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Pierwszą suszarkę do włosów zbudował w 1888 roku francuski fryzjer Alexandre Godefroy. Nie dało się jej trzymać w ręku: siedziało się pod dużym kapturem, a ciepło szło rurą od pieca gazowego.</p>
+  <p>Ręczne suszarki z lat 20. XX wieku miały moc ok. 100 W. Dzisiejsze mają nawet 2000 W, czyli mniej więcej dwadzieścia razy więcej.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Suszarka nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Wentylator zasysa powietrze przez kratkę z tyłu, a grzałka z drutu oporowego (nichrom na płytkach z miki) je ogrzewa.</li>
+    <li>Woda paruje szybciej w cieple, a ruch powietrza odsuwa wilgotną warstwę. Dlatego zimny nadmuch też suszy, tylko wolniej.</li>
+    <li>Ta sama moc i mniej powietrza to gorętsze powietrze. Zasłonięty albo zakurzony wlot przegrzewa okolice grzałki.</li>
+    <li>Bimetal wyłącza grzałkę przy przegrzaniu i włącza ją po ostygnięciu. Bezpiecznik termiczny działa tylko raz. Zimny nadmuch odcina tylko grzałkę.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Wentylator z silniczkiem, drut nichromowy na izolatorach z miki, przycisk zimnego nadmuchu, moc dziś do ok. 2000 W, a w latach 20. ok. 100 W, Godefroy 1888: https://en.wikipedia.org/wiki/Hair_dryer</p>
+    <p>Przykładowa suszarka domowa o mocy 1600 W: https://www.philips.pl/c-p/BHD308_10/3000-series-suszarka-do-wlosow</p>
+    <p>Nichrom: stop niklu i chromu na druty grzejne: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Mika: izolator elektryczny, odporna na ciepło, podpora drutu w grzałkach: https://en.wikipedia.org/wiki/Mica</p>
+    <p>Parowanie szybsze w cieple i przy ruchu powietrza, wolniejsze w wilgotnym: https://en.wikipedia.org/wiki/Evaporation</p>
+    <p>Ciepło parowania wody ok. 2,26 kJ na gram: https://en.wikipedia.org/wiki/Latent_heat</p>
+    <p>Ciepło właściwe powietrza ok. 1 J na gram i stopień: https://en.wikipedia.org/wiki/Table_of_specific_heat_capacities</p>
+    <p>Gęstość powietrza ok. 1,2 g na litr: https://en.wikipedia.org/wiki/Density_of_air</p>
+    <p>Bimetal: dwa metale o różnej rozszerzalności, wygina się w cieple: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Termik wraca po ostygnięciu, bezpiecznik termiczny jest jednorazowy i stosowany w suszarkach: https://en.wikipedia.org/wiki/Thermal_cutoff</p>
+    <p>Zatkany wlot podnosi temperaturę, bezpiecznik za grzałką jako zapas dla bimetalu: https://patents.google.com/patent/US9986810</p>
+    <p>Po przegrzaniu suszarka przechodzi na zimny nadmuch, trzeba oczyścić wloty: https://help.na.panasonic.com/answers/why-does-my-hair-dryer-stop-emitting-hot-air-and-switch-to-cool-air</p>
+    <p>Po przegrzaniu suszarka wyłącza się całkiem, trzeba sprawdzić kratki (instrukcja Philips BHD321): https://www.documents.philips.com/assets/20240703/80496ce9272e4d1bb3cab1a200889d12.pdf</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+
+// ---------- model: ile stopni zyskuje powietrze ----------
+const ROOM=20, TRIP=200, QMAX=25, PMAX=2000, JPL=1.2*1.005; // J na litr i stopień
+const rise=(P,q)=>q>0?P/(JPL*q):Infinity;
+const fmtQ=q=>String(Math.round(q*10)/10).replace(".",",");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mix(a,b,t){ const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)), pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  return `rgb(${pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(",")})`; }
+
+// ---------- geometria suszarki ----------
+const G={cy:96, top:56, bot:136, b1:48, b2:276, gr1:38, gr2:50, fanX:80, coil1:138, coil2:220, lanes:[80,96,112]};
+const handBottom=b=>60+b*72;
+
+// s: {t, q, P, T, block, tripped, cool, labels, panel, status}
+function drawDryer(cv,s){
+  const ctx=setup(cv); if(!ctx) return;
+  if(s.shift) ctx.translate(0,s.shift);
+  const heatOn=s.P>0, dTa=heatOn&&s.q>0?s.T-ROOM:0;
+  // statusy
+  if(s.status){ const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+    dot(16,14,heatOn?C.hot:C.edge); text(ctx,heatOn?"GRZAŁKA: GRZEJE":"GRZAŁKA: WYŁ.",26,14,{weight:700});
+    const lab=s.tripped?"STYKI: ROZWARTE":"STYKI: ZWARTE"; text(ctx,lab,344,14,{weight:700,align:"right"});
+    const tw=ctx.measureText(lab).width; dot(344-tw-10,14,s.tripped?C.bad:C.ok); }
+  // rękojeść, dysza, korpus
+  const handle=new Path2D(); handle.moveTo(152,128); handle.lineTo(204,128); handle.lineTo(184,224); handle.quadraticCurveTo(164,232,146,224); handle.closePath();
+  emboss(ctx,handle,C.shell,5);
+  emboss(ctx,rr(178,142,14,9,4.5),s.cool?C.accent:"#C5CCD4",2);
+  emboss(ctx,rr(266,68,42,56,9),C.shell,5);
+  emboss(ctx,rr(G.b1,G.top,G.b2-G.b1,G.bot-G.top,16),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(56,64,212,64,12)); ctx.fill(rr(260,76,42,40,6));
+  // kratka wlotu
+  emboss(ctx,rr(G.gr1,60,G.gr2-G.gr1,72,4),C.metal,2);
+  ctx.fillStyle="#8E96A1"; for(let y=66;y<128;y+=8) ctx.fill(rr(G.gr1+3,y,G.gr2-G.gr1-6,3,1.5));
+  // powietrze: kropki płynące od wlotu do dyszy
+  const hb=handBottom(s.block||0);
+  if(s.q>0){ const sp=22, off=(s.t*s.q*5)%sp, hotT=clamp(dTa/120,0,1);
+    for(const ly of G.lanes) for(let x=10+off;x<354;x+=sp){
+      if(x<G.gr2 && s.block>0 && ly<hb+2) continue;
+      let a=.85; if(x>G.coil2&&hotT>0) a=.45+.5*hotT; if(x>306) a*=clamp(1-(x-306)/48,0,1); if(x<G.gr1) a*=.6;
+      ctx.beginPath(); ctx.arc(x,ly,2.4,0,7); ctx.globalAlpha=a;
+      ctx.fillStyle=x>G.coil2&&hotT>0?C.hot:C.cold; ctx.fill(); ctx.globalAlpha=1; } }
+  // silniczek i wentylator
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(96,G.cy); ctx.stroke();
+  emboss(ctx,rr(96,84,26,24,5),C.darkpart,2);
+  const rot=s.t*s.q*.6;
+  for(let i=0;i<3;i++){ const a=rot+i*2.094, y=G.cy+24*Math.sin(a), d=Math.cos(a);
+    ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(G.fanX+4*d,y); ctx.strokeStyle=d>0?"#9AA2AC":C.edge; ctx.lineWidth=6; ctx.lineCap="round"; ctx.stroke(); }
+  const hub=new Path2D(); hub.arc(G.fanX,G.cy,6.5,0,7); emboss(ctx,hub,C.metal,2);
+  // grzałka: płytka z miki i zwinięty drut
+  ctx.fillStyle=C.warm; ctx.fill(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2)); ctx.strokeStyle=C.edge; ctx.lineWidth=.8; ctx.stroke(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2));
+  const glow=heatOn?clamp(.35+dTa/220,.35,1):0, n=12, st=(G.coil2-G.coil1)/n;
+  ctx.beginPath(); for(let i=0;i<=n;i++){ const x=G.coil1+i*st, y=i%2?118:74; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=mix("#8E96A1",C.hot,glow); ctx.lineWidth=2.4; ctx.lineJoin="round"; ctx.stroke();
+  // bimetal: kotwica, pasek z dwóch metali, styki
+  emboss(ctx,rr(226,66,7,12,2),C.darkpart,1.5);
+  const ey=s.tripped?68:76;
+  for(const [col,dy] of [["#C98A4B",-1.3],["#8E96A1",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
+    ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.lineCap="butt"; ctx.stroke(); }
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(257,81,2.6,0,7); ctx.fill();
+  ctx.fillStyle=s.tripped?C.bad:C.darkpart; ctx.beginPath(); ctx.arc(256,ey+.5,2.6,0,7); ctx.fill();
+  // bezpiecznik termiczny za grzałką
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(230,120); ctx.lineTo(260,120); ctx.stroke();
+  emboss(ctx,rr(237,116,16,8,4),C.metal,1.5);
+  // dłoń zasłaniająca wlot
+  if(s.block>0){ emboss(ctx,rr(8,56,30,hb-56+2,10),"#E3CDBF",4);
+    ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; for(let y=70;y<hb-6;y+=14){ ctx.beginPath(); ctx.moveTo(14,y); ctx.lineTo(32,y); ctx.stroke(); } }
+  // podpisy
+  if(s.labels){
+    callout(ctx,"Wentylator",80,34,G.fanX,72); callout(ctx,"Grzałka",180,34,180,74);
+    callout(ctx,"Bimetal",256,34,244,70); callout(ctx,"Dysza",322,34,300,72);
+    if(s.block>0) callout(ctx,"Dłoń",23,34,23,60);
+    callout(ctx,"Kratka wlotu",44,162,44,134); callout(ctx,"Silniczek",104,186,109,108);
+    callout(ctx,"Bezpiecznik termiczny",277,162,245,124); }
+  // panel z odczytami
+  if(s.panel){ const y0=240; inset(ctx,8,y0,344,96,16);
+    const cols=[[66,"PRZEPŁYW",`${fmtQ(s.q)} l/s`,C.ink],[180,"ZA GRZAŁKĄ",s.q>0?`${Math.round(s.T)} °C`:"brak ruchu",heatOn?C.hot:C.ink],
+      [294,"GRZAŁKA",heatOn?`${s.P} W`:"wyłączona",heatOn?C.ink:(s.tripped?C.bad:C.sub)]];
+    for(const [x,cap,val,col] of cols){ text(ctx,cap,x,y0+18,{size:12,weight:700,color:C.sub,align:"center"}); text(ctx,val,x,y0+40,{size:16,weight:700,color:col,align:"center"}); }
+    const bx=22, bw=316, by=y0+60, TMAX=250;
+    ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,8,4));
+    const tt=s.q>0?clamp((s.T)/TMAX,0,1):0; if(tt>0){ ctx.fillStyle=heatOn?C.hot:C.cold; ctx.fill(rr(bx,by,Math.max(8,bw*tt),8,4)); }
+    const tx=bx+bw*TRIP/TMAX; ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+12); ctx.stroke();
+    text(ctx,"0 °C",bx,y0+82,{size:12,color:C.sub});
+    text(ctx,`próg bimetalu ${TRIP} °C (przykład)`,tx+40,y0+82,{size:12,color:C.sub,align:"right"}); }
+}
+
+// ---------- animacja wspólna ----------
+let raf=0, state=null, curCv=null;
+function stopAnim(){ cancelAnimationFrame(raf); raf=0; }
+function runAnim(cv,getState){ stopAnim(); curCv=cv; state=getState;
+  if(K.reduced()){ drawDryer(cv,{...getState(),t:0}); return; }
+  const t0=performance.now(); const loop=now=>{ drawDryer(cv,{...getState(),t:(now-t0)/1000}); raf=requestAnimationFrame(loop); }; raf=requestAnimationFrame(loop); }
+function redrawStill(){ if(K.reduced()&&curCv&&state) drawDryer(curCv,{...state(),t:0}); }
+
+// ---------- ekrany ----------
+const normal=()=>({q:QMAX,P:PMAX,T:ROOM+rise(PMAX,QMAX),block:0,tripped:false,cool:false});
+K.onShow["s-hook"]=()=>runAnim(document.getElementById("cv-hook"),()=>({...normal(),shift:-34}));
+K.onShow["s-parts"]=()=>runAnim(document.getElementById("cv-parts"),()=>({...normal(),labels:true}));
+for(const id of ["s-hook","s-parts","s-heat","s-block"]) K.onHide[id]=stopAnim;
+
+// suwak 1: wentylator, moc, zimny nadmuch
+const slFan=document.getElementById("sl-fan");
+const lowPower=K.toggle("tg-power",["Grzanie: 2000 W","Grzanie: 1000 W"],()=>updHeat());
+const coolOn=K.toggle("tg-cool",["Zimny nadmuch: wył.","Zimny nadmuch: wł."],()=>updHeat());
+function heatState(){ const q=+slFan.value, cool=coolOn(), P=cool?0:(lowPower()?1000:2000);
+  return {q,P,T:ROOM+rise(P,q),block:0,tripped:false,cool,labels:true,panel:true,status:true}; }
+function updHeat(){ const s=heatState(); document.getElementById("ro-fan").textContent=`Przepływ: ${s.q} l/s`;
+  const r=Math.round(s.T-ROOM);
+  document.getElementById("tx-heat").textContent = s.cool
+    ? "Zimny nadmuch: grzałka nie dostaje prądu, a wentylator dalej dmucha. Z dyszy leci powietrze o temperaturze pokoju, ok. 20 °C."
+    : `${s.P} W rozkłada się na ${s.q} l powietrza na sekundę. Każdy litr nagrzewa się o ok. ${r} °C.` +
+      (s.q<=15?" Mało powietrza, więc wylatuje bardzo gorące.":s.q>=23?" Dużo powietrza, więc każdy litr dostaje mniej ciepła.":"");
+  redrawStill(); }
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Stuknij niebieski przycisk"},
+  {x:40,y:56,w:92,h:80,drag:{slider:"sl-fan",axis:"x"},hides:["sl-fan"],hint:"Przeciągnij wentylator w bok"},
+  {x:136,y:68,w:88,h:56,tap:()=>document.getElementById("tg-power").click(),hides:["tg-power"],hint:"Stuknij grzałkę, żeby zmienić moc"}]);
+K.bind("sl-fan",updHeat);
+K.onShow["s-heat"]=()=>{ updHeat(); runAnim(document.getElementById("cv-heat"),heatState); };
+
+// suwak 2: zasłanianie wlotu
+const slBlock=document.getElementById("sl-block"); let wasTripped=false;
+function blockState(){ const b=+slBlock.value/100, q=QMAX*(1-b), Tc=ROOM+rise(PMAX,q), tripped=Tc>=TRIP;
+  return {q,P:tripped?0:PMAX,T:tripped?ROOM:Tc,block:b,tripped,cool:false,labels:true,panel:true,status:true}; }
+function updBlock(){ const s=blockState(), pct=Math.round(s.block*100);
+  document.getElementById("ro-block").textContent=`Zasłonięty wlot: ${pct}%`;
+  if(s.tripped!==wasTripped) haptic("selection"); wasTripped=s.tripped;
+  const qs=fmtQ(s.q);
+  document.getElementById("tx-block").textContent =
+      s.q<=0 ? "Wlot zasłonięty całkiem: powietrze nie płynie i nic nie odbiera ciepła od drutu. Bimetal szybko się nagrzewa i odcina grzałkę."
+    : s.tripped ? `Przy ${qs} l/s powietrze za grzałką przekroczyłoby próg. Bimetal wygiął się i rozsunął styki, więc grzałka nie dostaje prądu. Wentylator dmucha dalej, już zimnym powietrzem.`
+    : pct==0 ? `Wlot jest wolny. Wentylator przepycha ${qs} l/s, a powietrze za grzałką ma ok. ${Math.round(s.T)} °C.`
+    : `Przez grzałkę płynie już tylko ${qs} l/s. To samo ciepło trafia do mniejszej ilości powietrza, więc za grzałką jest ok. ${Math.round(s.T)} °C.`;
+  redrawStill(); }
+K.hot("cv-block",[{x:0,y:46,w:60,h:100,drag:dragY("sl-block",60,132),hides:["sl-block"],hint:"Przeciągnij dłoń w dół"}]);
+K.bind("sl-block",updBlock);
+K.onShow["s-block"]=()=>{ wasTripped=blockState().tripped; updBlock(); runAnim(document.getElementById("cv-block"),blockState); };
+
+K.start();
+</script>
+</body></html>

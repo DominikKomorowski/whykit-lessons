@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>TV remote</title>
+<script type="application/json" id="meta">{"number":19,"slug":"tv-remote","title":{"pl":"Pilot do telewizora","en":"TV remote"},"release_date":"2026-12-19","icon":"av.remote.fill","category":"Electronics"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #019 · Electronics</p>
+  <h1>How does a remote tell the TV which button you pressed?</h1>
+  <p>You press “Volume up” and the TV gets louder right away. No cable, no sound, and you cannot even see a flash from the remote.</p>
+  <p>And yet the room is full of sunlight and lamps. Still, the TV does not mistake them for the remote.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.55" aria-label="A remote sends an invisible signal to the TV"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>The remote shines invisible light. The sun and lamps give off such light too. How does the receiver in the TV know it is the remote?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">The remote shines into it much more strongly than the sun</button>
+    <button class="opt" data-i="1">The remote's light blinks very fast in a steady rhythm</button>
+    <button class="opt" data-i="2">The remote shines in a color that the sun does not have</button>
+  </div>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it when we look at the blinking diode.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-ir" hidden>
+  <h2>Light you cannot see</h2>
+  <p>At the front of the remote is an LED, but not an ordinary one. It shines in infrared: light with a wavelength of about 940 nm (nanometers, millionths of a millimeter).</p>
+  <p>The eye sees wavelengths from about 380 to 750 nm. Infrared lies beyond red, so it is invisible to the eye.</p>
+  <div class="card"><canvas id="cv-ir" data-h="0.4" aria-label="The range of visible light and the remote's 940 nm wave"></canvas></div>
+  <p>The sensor in a phone camera picks up a wider range than the eye. That is why through the camera you can often see the diode flash, usually purple.</p>
+  <p class="sub">Not every camera will show it: some have a filter that blocks infrared. In that case try the phone's other camera, such as the front one.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-carrier" hidden>
+  <h2>The remote blinks 38,000 times a second</h2>
+  <p>The sun and light bulbs give off infrared too. If the receiver reacted to any such light, the TV would switch by itself.</p>
+  <p>That is why the diode does not shine steadily but blinks very fast. Most often 38,000 times a second, that is, at a frequency of 38 kHz (kilohertz). The receiver has a filter that lets through only such blinking.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. The receiver does not look at brightness alone, but at rhythm. Check on the curve how narrowly it “listens”." data-no="Your guess: “{typ}”. The sun is much brighter than the remote and has infrared too. Something else counts: fast blinking in a steady rhythm. Check it on the curve."></div>
+  <div class="card"><canvas id="cv-carrier" data-h="0.86" aria-label="Diode blinking and the sensitivity of a receiver tuned to 38 kHz"></canvas></div>
+  <div class="center"><span class="readout" id="ro-carrier">Diode blinking: 38 kHz</span></div>
+  <input type="range" id="sl-carrier" min="20" max="60" step="0.5" value="38" aria-label="Diode blinking frequency">
+  <div class="scale"><span>20 kHz</span><span>40 kHz</span><span>60 kHz</span></div>
+  <p class="sub" id="tx-carrier" style="min-height:6em">At 38 kHz the receiver hears the remote best. Drag the dot on the curve sideways and watch how the sensitivity changes.</p>
+  <details><summary>Deeper: other frequencies</summary><div>
+    <p>38 kHz is the frequency of the popular NEC code. Other companies use other ones: for example, Philips' RC-5 and RC-6 codes blink at 36 kHz. They are usually values from about 33 to 40 kHz or from 50 to 60 kHz.</p>
+    <p>A receiver tuned to 38 kHz will also accept slightly different blinking, but more weakly. With a difference of about 2 kHz its sensitivity already drops by roughly 30%. The curve in the drawing is simplified.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-code" hidden>
+  <h2>A code of short and long gaps</h2>
+  <p>Blinking alone only says: “this is a remote”. It also has to say which button was pressed. So the remote sends bursts of blinking (flashes) and gaps between them.</p>
+  <p>In the popular NEC code each flash lasts about 0.56 ms (a thousandth of a second). What matters is the gap after it: a short one (0.56 ms) is bit 0, a long one (1.69 ms) is bit 1. A bit is a single digit: 0 or 1.</p>
+  <p>First comes a long start flash (9 ms) and a 4.5 ms gap. Then 32 bits: the address, which is the device number, the command, which is the button number, and inverted copies of both (the same bits, but with zeros swapped for ones and vice versa).</p>
+  <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="A series of flashes and gaps for one button and the bits read from it"></canvas></div>
+  <div class="center"><span class="readout" id="ro-code">Time: 0.0 ms</span></div>
+  <input type="range" id="sl-code" min="0" max="690" value="0" aria-label="Time since the button was pressed">
+  <div class="scale"><span>0 ms</span><span>34 ms</span><span>69 ms</span></div>
+  <button class="chip" id="tg-btn" aria-pressed="false"></button>
+  <p class="sub" id="tx-code" style="margin-top:12px;min-height:6em">Drag the line on the top bar to the right: you will see what the remote sends after a button is pressed.</p>
+  <details><summary>Deeper: why inverted copies</summary><div>
+    <p>An inverted copy is the same bits the other way round: where there was a 0, there is a 1, and vice versa. The receiver compares the original with the copy. When they do not match because something disturbed the signal, it discards the burst.</p>
+    <p>As a bonus, every burst lasts the same time, about 68 ms, because there are always equal numbers of zeros and ones in total. When you hold the button, the remote does not repeat the whole burst, but sends a short “still holding” signal every 110 ms.</p>
+    <p>Each 0.56 ms flash is about 21 blinks of the diode at 38 kHz.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-receiver" hidden>
+  <h2>The receiver in the TV</h2>
+  <p>Behind the little window on the TV frame sits a small receiver. Its housing is made of dark plastic that acts as a filter: it lets infrared through and blocks much of the ordinary light.</p>
+  <p>Inside, a photodiode (a light sensor) turns light into current. An amplifier boosts that weak current, and a 38 kHz filter lets through only the fast blinking. A demodulator (a circuit that recovers the code) turns bursts of blinking into simple pulses: either there is a flash or there is not.</p>
+  <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="The signal at three points in the receiver: before the filter, after the filter and after the demodulator"></canvas></div>
+  <p>The TV's processor measures the gaps, assembles bits from them and checks the copies. Only then does it turn the volume up.</p>
+  <details><summary>Deeper: the receiver sets its own sensitivity</summary><div>
+    <p>When there is a lot of interference around, for example from lamps, the receiver lowers its own sensitivity so as not to pick up false signals. That is why in a very bright room the remote may work from a shorter distance.</p>
+    <p>In the dark the range is long: one manufacturer gives a typical 30 m for its receiver and test diode.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-wall" hidden>
+  <h2>Through a reflection yes, through a wall no</h2>
+  <p>Infrared behaves like ordinary light and bounces off things, for example off a mirror. Some reflected light reaches the TV. The receiver is so sensitive that this is often enough.</p>
+  <div class="card"><canvas id="cv-wall" data-h="0.72" aria-label="Top view: light reflected off a wall reaches the TV, while the wall between rooms blocks it"></canvas></div>
+  <p>Light does not pass through a wall, just as you cannot see a lamp through it. That is why a remote in the kitchen will not change the TV in the living room.</p>
+  <p>Newer remotes, for example for some smart TVs, also use radio waves, such as Bluetooth. You do not have to aim those.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a remote works. It takes about 2 minutes.</p>
+  <p class="sub">It is optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>The camera test</h2>
+  <p>The TV does not respond to the remote. You look at the diode through a phone camera, press a button and see blinking light. What follows from that?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The batteries in the remote are completely dead</button>
+    <button class="opt">The remote is transmitting, look for the problem at the TV</button>
+    <button class="opt">The diode shines ordinary, visible light</button>
+  </div>
+  <div class="fb" hidden data-ok="The camera showed infrared flashes, so the remote is transmitting the code. It is worth checking whether anything is covering the receiver window on the TV." data-no="If the camera sees flashes, the remote has power and is sending infrared that the eye cannot see. The problem is more likely on the TV side, for example a covered receiver window."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A foreign remote</h2>
+  <p>A remote from other equipment blinks at 56 kHz. The receiver in the TV is tuned to 38 kHz. What will happen?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It will respond faster, because the blinking is faster</button>
+    <button class="opt">It will accept the code, because that is infrared too</button>
+    <button class="opt">It will not respond, because the filter will reject that blinking</button>
+  </div>
+  <div class="fb" hidden data-ok="56 kHz is far from 38 kHz. The filter in the receiver lets through only blinking close to its own frequency, so this signal hardly reaches it." data-no="The receiver does not respond to every infrared light. Its filter lets through only blinking close to 38 kHz, and 56 kHz is far from that."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Sun on the window</h2>
+  <p>The sun shines straight into the receiver window, and it contains a lot of infrared. Why does the TV not change channels by itself?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The sun shines steadily, and the filter looks for 38 kHz blinking</button>
+    <button class="opt">The sun gives only visible light, no infrared</button>
+    <button class="opt">The receiver window blocks all the infrared from the sun</button>
+  </div>
+  <div class="fb" hidden data-ok="Brightness is not enough for the receiver. It needs blinking at 38 kHz, and the sun shines steadily. Very strong sun can at most reduce the remote's range." data-no="The sun gives a lot of infrared, and the window lets it through. The filter saves the day: it responds only to 38 kHz blinking, and the sun shines steadily."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Remote at the ceiling</h2>
+  <p>You are sitting sideways to the TV and aiming the remote at a bright ceiling. The TV still turns up the volume. How did the signal reach it?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The receiver picks up the remote from every direction, like a radio</button>
+    <button class="opt">The remote sent a second burst straight at the TV by itself</button>
+    <button class="opt">The ceiling scattered the light and some of it reached the receiver</button>
+  </div>
+  <div class="fb" hidden data-ok="Infrared bounces like ordinary light. A bright ceiling scatters it sideways, and the sensitive receiver picks up even the part that reached it." data-no="An infrared remote does not work like a radio and does not aim itself. The bright ceiling scattered its light, and the sensitive receiver caught the part that reached it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A disturbed burst</h2>
+  <p>A lamp disturbed the signal. The receiver got the command and its copy, but the copy is not the inverse of the command. What will the TV do?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will carry out the command from the first part of the burst</button>
+    <button class="opt">It will discard the burst and wait for the next one</button>
+    <button class="opt">It will pick whichever of the two has more ones</button>
+  </div>
+  <div class="fb" hidden data-ok="The copy has to be an exact inverse. When it does not match, there is no way to know which part is wrong, so the burst goes in the bin. You just press the button again." data-no="The receiver does not guess. When the copy is not the inverse, there is no way to know which part is wrong, so the whole burst is discarded."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>Before infrared, remotes “spoke” with ultrasound, which is sound too high for the ear. In the Zenith remote of the 1950s, a button struck an aluminum rod with a little hammer, and the rod rang like a tuning fork. The TV recognized the pitch of that sound.</p>
+  <p>Such a remote needed no batteries. Ultrasonic remotes were used with TVs for about 25 years, until infrared replaced them.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The remote holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A remote shines infrared of about 940 nm. The eye cannot see it, but many phone cameras can.</li>
+    <li>The diode most often blinks at 38 kHz. The filter in the receiver lets through only such blinking, so neither the sun, which shines steadily, nor lamps, which flicker at a different rhythm, fool it.</li>
+    <li>The code is flashes and gaps. In the NEC code a short gap is 0 and a long one is 1. The address and command travel together with inverted copies, and the receiver discards a burst with a mismatched copy.</li>
+    <li>Infrared bounces off bright walls and ceilings, but does not pass through a wall. You do not have to aim radio remotes, for example Bluetooth ones.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>940 nm diode, infrared visible in a camera, reflection like ordinary light, radio remotes (Bluetooth, RF4CE), 1956 Zenith ultrasonic remote: en.wikipedia.org/wiki/Remote_control</p>
+    <p>Carrier frequencies (33–40 kHz, 50–60 kHz), NEC 38 kHz, RC-5 and RC-6 36 kHz, data in gap lengths: en.wikipedia.org/wiki/Consumer_IR</p>
+    <p>NEC code: 0.56 ms flash (about 21 blinks), bit 0 = 1.125 ms, bit 1 = 2.25 ms, start 9 ms + 4.5 ms, inverted copies, repeat every 110 ms, constant burst time: sbprojects.net/knowledge/ir/nec.php</p>
+    <p>Receiver: infrared filter in the housing, photodiode, amplifier, band-pass filter, demodulator, automatic sensitivity, immunity to lamps, bandwidth f0/10, range 30 m: vishay.com/docs/82491/tsop382.pdf</p>
+    <p>Checking a remote with a phone camera, infrared filter in some cameras: sony.co.in/electronics/support/televisions-projectors-lcd-tvs/kd-65x7002e/articles/00025283</p>
+    <p>Range of visible light about 380–750 nm: en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Zenith remote: rods struck by a hammer, no batteries, ultrasound for about 25 years: en.wikipedia.org/wiki/Robert_Adler</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const IR="rgba(90,139,200,.55)";
+const fmt=(v,d=1)=>v.toFixed(d);
+
+// ---------- pilot (mały, z góry) ----------
+function drawRemote(ctx,x,y,ang,len=46){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  emboss(ctx,rr(-len/2,-8,len,16,7),C.shell,3); ctx.beginPath(); ctx.arc(len/2-3,0,3,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.fillStyle=C.edge; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(-len/2+9+k*8,0,2,0,7); ctx.fill(); } ctx.restore(); }
+
+// ---------- haczyk ----------
+const LED={x:142,y:135}, RCV={x:326,y:114};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // telewizor
+  emboss(ctx,rr(196,16,150,106,10),C.shell,6);
+  ctx.fillStyle="#39424E"; ctx.fill(rr(204,24,134,80,5));
+  const vol=Math.floor(ph/1.6)%8+1;
+  text(ctx,"VOLUME",218,46,{size:12,weight:700,color:"#C9D3DF"});
+  for(let k=0;k<8;k++){ ctx.fillStyle=k<vol?C.accent:"rgba(201,211,223,.25)"; ctx.fill(rr(218+k*14,60,10,28,2)); }
+  ctx.fillStyle="#5A3A44"; ctx.fill(rr(RCV.x-8,RCV.y-4,16,8,3));
+  emboss(ctx,rr(256,122,30,10,3),C.metal,2); emboss(ctx,rr(236,132,70,8,4),C.metal,2);
+  // pilot
+  emboss(ctx,rr(16,118,120,34,16),C.shell,5);
+  ctx.fillStyle=C.edge; for(let k=0;k<4;k++){ ctx.beginPath(); ctx.arc(36+k*18,135,4,0,7); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(110,135,6,0,7); ctx.fillStyle=C.red; ctx.fill();
+  emboss(ctx,rr(134,128,10,14,5),C.darkpart,2);
+  // promień: niewidzialny, więc przerywany
+  ctx.save(); ctx.setLineDash([3,5]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(LED.x+4,LED.y); ctx.lineTo(RCV.x,RCV.y); ctx.stroke(); ctx.restore();
+  const p=(ph%1.6)/1.2; // paczka leci przez 1,2 s, potem przerwa
+  if(p<=1){ const dx=RCV.x-LED.x, dy=RCV.y-LED.y, L=Math.hypot(dx,dy), pat=[0,4,6,8,10,13,15,18,20,22];
+    ctx.strokeStyle=IR; ctx.lineWidth=4; ctx.lineCap="round";
+    pat.forEach((o,k)=>{ const s=p*L-o*4, e=s-(k==0?14:4); const a=Math.max(0,Math.min(L,e)), b=Math.max(0,Math.min(L,s)); if(b<=a) return;
+      ctx.beginPath(); ctx.moveTo(LED.x+dx*a/L,LED.y+dy*a/L); ctx.lineTo(LED.x+dx*b/L,LED.y+dy*b/L); ctx.stroke(); }); }
+  callout(ctx,"Diode",150,180,140,143); callout(ctx,"Receiver",296,166,RCV.x,RCV.y+5);
+  text(ctx,"the eye cannot see this",88,104,{size:12,color:C.sub}); }
+
+// ---------- widmo ----------
+function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-350)/700*320;
+  ctx.fillStyle=C.warm; ctx.fill(rr(X(380),40,X(750)-X(380),56,6));
+  text(ctx,"The eye sees",(X(380)+X(750))/2,62,{size:13,weight:700,align:"center"});
+  text(ctx,"violet",X(380)+8,84,{size:12,color:C.sub}); text(ctx,"red",X(750)-8,84,{size:12,color:C.sub,align:"right"});
+  text(ctx,"infrared",(X(750)+X(940))/2+2,84,{size:12,color:C.sub,align:"center"});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,100); ctx.lineTo(340,100); ctx.stroke();
+  [400,600,800,1000].forEach(n=>{ ctx.beginPath(); ctx.moveTo(X(n),100); ctx.lineTo(X(n),105); ctx.stroke(); text(ctx,n==1000?"1000 nm":String(n),X(n),116,{size:12,color:C.sub,align:"center"}); });
+  const x=X(940); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,40); ctx.lineTo(x,100); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,40,5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"Remote: 940 nm",x,24,{size:13,weight:700,align:"center",color:C.accent});
+  text(ctx,"wavelength",180,136,{size:12,color:C.sub,align:"center"}); }
+
+// ---------- nośna i czułość ----------
+const F0=38, Q=10;
+const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
+const status=h=>h>=0.7?0:h>=0.25?1:2;
+const ST=["RECEIVER: HEARS FROM FAR","RECEIVER: ONLY FROM CLOSE","RECEIVER: HEARS NOTHING"];
+function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
+  text(ctx,"REMOTE DIODE (0.2 MS SLICE)",16,12,{size:12.5,weight:700,color:C.sub});
+  inset(ctx,8,24,344,60,14);
+  const n=f*0.2, per=320/n, base=72, top=36;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,base); ctx.lineTo(340,base); ctx.stroke();
+  ctx.fillStyle=C.accent; for(let x=20;x<340-0.1;x+=per){ const w=Math.min(per/3,340-x); ctx.fillRect(x,top,w,base-top); }
+  // krzywa
+  const PX=f=>40+(f-20)/40*300, PT=122, PB=236, PY=v=>PB-v*(PB-PT);
+  text(ctx,"38 KHZ RECEIVER SENSITIVITY",16,100,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(40,PT-4); ctx.lineTo(40,PB); ctx.lineTo(340,PB); ctx.stroke();
+  [20,30,40,50,60].forEach(v=>{ ctx.beginPath(); ctx.moveTo(PX(v),PB); ctx.lineTo(PX(v),PB+5); ctx.stroke();
+    text(ctx,v==60?"60 kHz":String(v),v==60?352:PX(v),PB+16,{size:12,color:C.sub,align:v==60?"right":"center"}); });
+  const curve=new Path2D(); for(let x=40;x<=340;x++){ const fv=20+(x-40)/300*40; x==40?curve.moveTo(x,PY(resp(fv))):curve.lineTo(x,PY(resp(fv))); }
+  const area=new Path2D(curve); area.lineTo(340,PB); area.lineTo(40,PB); area.closePath(); ctx.fillStyle=C.water; ctx.fill(area);
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(curve);
+  const mx=PX(f), my=PY(h);
+  ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(mx,PB); ctx.lineTo(mx,my); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(mx,my,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  const lab=`sensitivity ${Math.round(h*100)}%`, right=mx<200, ly=Math.max(116,Math.min(PB-14,my-14));
+  text(ctx,lab,right?mx+12:mx-12,ly,{size:12.5,weight:700,align:right?"left":"right"});
+  // stan
+  const col=[C.ok,C.hot,C.bad][s]; ctx.beginPath(); ctx.arc(20,284,5,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,ST[s],32,284,{size:13,weight:700});
+  return s; }
+
+// ---------- kod NEC ----------
+const ADDR=0x20, CMDS=[0x02,0x03], NAMES=["Volume up","Volume down"];
+const ROWS=["Address","Address inv.","Command","Command inv."];
+function nec(addr,cmd){ const bytes=[addr,~addr&255,cmd,~cmd&255], bursts=[], bits=[]; let t=0;
+  bursts.push([0,9]); t=13.5;
+  bytes.forEach((b,r)=>{ for(let i=0;i<8;i++){ const v=(b>>i)&1; bursts.push([t,t+0.5625]); t+=0.5625; const e=t+(v?1.6875:0.5625); bits.push({v,r,s:t,e}); t=e; } });
+  bursts.push([t,t+0.5625]); t+=0.5625; return {bursts,bits,T:t}; }
+function part(F,t){ if(t<=0) return -1; if(t<9) return 0; if(t<13.5) return 1;
+  for(let r=0;r<4;r++){ if(t<F.bits[r*8+7].e) return 2+r; } return t<F.T?6:7; }
+const PARTS=["START: LONG FLASH","GAP AFTER START","ADDRESS","ADDRESS INVERTED","COMMAND","COMMAND INVERTED","FINAL FLASH","WHOLE BURST"];
+function drawCode(cv,t,btn){ const ctx=setup(cv); if(!ctx) return; const F=nec(ADDR,CMDS[btn]), p=part(F,t);
+  text(ctx,p<0?"PILOT CZEKA NA PRZYCISK":PARTS[p],16,12,{size:12.5,weight:700,color:p<0?C.sub:C.ink});
+  // cały ciąg
+  inset(ctx,8,24,344,42,12); const OX=20, OW=320, OS=OW/69, ox=ms=>OX+ms*OS;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(OX,56); ctx.lineTo(OX+OW,56); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ ctx.fillStyle=a<t?C.accent:"rgba(94,104,118,.22)"; const e=Math.min(b,Math.max(a,t));
+    ctx.fillRect(ox(a),34,Math.max(1.2,(b-a)*OS),22); if(a<t&&e<b){ ctx.fillStyle="rgba(94,104,118,.22)"; ctx.fillRect(ox(e),34,(b-e)*OS,22); } });
+  ctx.fillStyle=C.ink; ctx.fillRect(ox(Math.min(t,69))-1,28,2,34);
+  // powiększenie
+  const ZW=12, left=t-9, zx=ms=>20+(ms-left)/ZW*320, ZT=100, ZB=142;
+  inset(ctx,8,76,344,98,14);
+  text(ctx,"CLOSE-UP: LAST 9 MS",20,90,{size:12,weight:700,color:C.sub});
+  ctx.save(); ctx.beginPath(); ctx.rect(20,76,320,98); ctx.clip();
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,ZB); ctx.lineTo(zx(t),ZB); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ if(a>=t||b<left) return; const e=Math.min(b,t); emboss(ctx,rr(zx(a),ZT,Math.max(2,zx(e)-zx(a)),ZB-ZT,2),C.accent,2); });
+  if(t>1.5&&left<8){ const a=Math.max(left,0), b=Math.min(t,9); if(zx(b)-zx(a)>44) text(ctx,"start",(zx(a)+zx(b))/2,ZT+21,{size:12.5,weight:700,color:"#fff",align:"center"}); }
+  F.bits.forEach(b=>{ if(b.e>t||b.e<left) return; const cx=(zx(b.s)+zx(b.e))/2; if(cx<28) return; text(ctx,String(b.v),cx,ZB+16,{size:14,weight:700,mono:true,align:"center",color:b.v?C.accent:C.ink}); });
+  ctx.restore();
+  ctx.fillStyle=C.ink; ctx.fillRect(zx(t)-1,96,2,62);
+  // tabela bitów
+  const got=F.bits.filter(b=>b.e<=t).length;
+  ROWS.forEach((name,r)=>{ const y=192+r*28, active=got>=r*8&&got<r*8+8&&p>=2;
+    text(ctx,name,16,y,{size:12.5,weight:active?700:600,color:active?C.ink:C.sub});
+    for(let i=0;i<8;i++){ const k=r*8+i, x=124+i*25, has=k<got, cell=rr(x,y-11,21,22,5);
+      if(has){ ctx.fillStyle="#fff"; ctx.fill(cell); text(ctx,String(F.bits[k].v),x+10.5,y+1,{size:13,weight:700,mono:true,align:"center",color:F.bits[k].v?C.accent:C.ink}); }
+      else { ctx.strokeStyle="rgba(94,104,118,.3)"; ctx.lineWidth=1; ctx.stroke(cell); } }
+    if((r==1||r==3)&&got>=r*8+8) text(ctx,"✓",336,y+1,{size:15,weight:800,color:C.ok,align:"center"}); });
+  const done=t>=F.T;
+  text(ctx,done?`TV: ${NAMES[btn].toUpperCase()}`:"TV IS WAITING FOR THE WHOLE BURST",16,310,{size:13,weight:700,color:done?C.accent:C.sub});
+  return {got,done,p}; }
+
+// ---------- odbiornik: sygnał w trzech miejscach ----------
+const BURSTS=[[24,92],[108,122],[144,158],[196,210],[232,246],[286,300]];
+const inB=x=>BURSTS.some(([a,b])=>x>=a&&x<=b);
+function drawRx(cv){ const ctx=setup(cv); if(!ctx) return;
+  const rows=[["AT THE PHOTODIODE: REMOTE + SUN + LAMPS",0],["AFTER THE 38 KHZ FILTER",1],["AFTER THE DEMODULATOR",2]];
+  rows.forEach(([lab,k],r)=>{ const y0=r*72; inset(ctx,8,y0,344,64,14); text(ctx,lab,20,y0+14,{size:12,weight:700,color:C.sub});
+    const mid=y0+42; ctx.beginPath();
+    for(let x=20;x<=340;x+=1){ let y;
+      if(k==0){ const nz=Math.sin(x*12.9898)*43758.5453; y=mid+6-4*Math.sin(x/9)-4*(nz-Math.floor(nz)) - (inB(x)?(x%3<1.5?14:2):0); }
+      else if(k==1){ y=mid-(inB(x)?(x%3<1.5?10:-10):0); }
+      else { y=mid+8-(inB(x)?18:0); }
+      x==20?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle=k==2?C.accent:k==1?C.accent:C.darkpart; ctx.lineWidth=k==2?2:1.2; ctx.lineJoin="round"; ctx.stroke(); }); }
+
+// ---------- ściana ----------
+function drawWall(cv){ const ctx=setup(cv); if(!ctx) return; const T=14,B=238,L=14,R=346,W=252;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=8; ctx.lineJoin="round"; ctx.strokeRect(L,T,R-L,B-T); ctx.beginPath(); ctx.moveTo(W,T); ctx.lineTo(W,B); ctx.stroke();
+  // telewizor przy dolnej ścianie
+  emboss(ctx,rr(80,222,100,10,3),C.darkpart,2); ctx.fillStyle="#5A3A44"; ctx.fill(rr(158,218,12,5,2));
+  text(ctx,"TV",130,250,{size:12.5,weight:700,align:"center"});
+  // odbicie od górnej ściany
+  const H={x:200,y:22}, P={x:62,y:118};
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(P.x+20,P.y-14); ctx.lineTo(H.x,H.y); ctx.stroke();
+  [[100,214],[132,214],[196,214],[228,200]].forEach(([x,y])=>{ ctx.strokeStyle="rgba(90,139,200,.25)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(H.x,H.y); ctx.lineTo(x,y); ctx.stroke(); });
+  arrow(ctx,H.x,H.y,164,214,C.accent,2);
+  drawRemote(ctx,P.x,P.y,Math.atan2(H.y-P.y,H.x-P.x));
+  text(ctx,"The wall scatters",24,42,{size:12.5,weight:700});
+  text(ctx,"light",24,58,{size:12.5,weight:700});
+  // drugi pokój
+  drawRemote(ctx,312,130,Math.PI);
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(288,130); ctx.lineTo(264,130); ctx.stroke();
+  ctx.strokeStyle=C.bad; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(260,124); ctx.lineTo(268,136); ctx.moveTo(268,124); ctx.lineTo(260,136); ctx.stroke();
+  text(ctx,"Behind the wall",299,44,{size:12.5,weight:700,align:"center"}); text(ctx,"it will not arrive",299,60,{size:12.5,weight:700,align:"center"}); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0.6); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
+
+let lastSt=-1; const slCar=document.getElementById("sl-carrier");
+const CAR_TX=["The receiver hears this blinking well. The filter lets it through almost without loss, so the remote works even from the other end of the room.",
+  "The blinking is a bit too fast or too slow. The filter lets through only part of the signal, so the remote will work at best from close up.",
+  "Too far from 38 kHz. The filter rejects this blinking as if it were noise. It rejects the steady light of the sun in the same way, since it does not blink at all."];
+function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`Diode blinking: ${f%1?fmt(f):f} kHz`;
+  const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
+  if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }
+K.hot("cv-carrier",[{x:28,y:108,w:324,h:146,drag:{slider:"sl-carrier",axis:"x"},hides:["sl-carrier"],hint:"Drag the dot sideways"}]);
+K.bind("sl-carrier",updCarrier); K.onShow["s-carrier"]=updCarrier;
+
+let lastGot=0, lastDone=false; const slCode=document.getElementById("sl-code");
+const btnB=K.toggle("tg-btn",["Switch button to: Volume down","Switch button to: Volume up"],()=>{ lastGot=0; lastDone=false; updCode(); });
+const CODE_TX=["Start: a long 9 ms flash. It wakes the receiver and says: a code is coming.",
+  "After the start comes a 4.5 ms gap. The bits begin in a moment.",
+  "Address: the device number. Thanks to it, the TV remote does not control, say, a stereo. A short gap after a flash is 0, a long one is 1.",
+  "Inverted copy of the address: every 0 becomes a 1 and vice versa. The receiver will compare it with the original.",
+  "Command: the button number. Switch the button under the drawing: for “Volume up” and “Volume down” only the first bit differs.",
+  "Inverted copy of the command. If something disturbs it and it does not match, the receiver discards the burst.",
+  "A last short flash closes the burst: only after it do we know how long the last gap was.",
+  "The whole burst lasted about 68 ms. Both copies match, so the TV carries out the command."];
+function updCode(){ const t=slCode.value/10, b=btnB()?1:0;
+  document.getElementById("ro-code").textContent=`${NAMES[b]} · ${fmt(t)} ms`;
+  const r=drawCode(document.getElementById("cv-code"),t,b); if(!r) return;
+  if(r.done&&!lastDone) haptic("success"); else if(r.got!=lastGot) haptic("selection"); lastGot=r.got; lastDone=r.done;
+  document.getElementById("tx-code").textContent=r.p<0?"Drag the line on the top bar to the right: you will see what the remote sends after a button is pressed.":CODE_TX[r.p]; }
+K.hot("cv-code",[{x:8,y:20,w:344,h:50,drag:{slider:"sl-code",axis:"x"},hides:["sl-code"],hint:"Drag the line to the right"}]);
+K.bind("sl-code",updCode); K.onShow["s-code"]=updCode;
+
+K.onShow["s-receiver"]=()=>drawRx(document.getElementById("cv-rx"));
+K.onShow["s-wall"]=()=>drawWall(document.getElementById("cv-wall"));
+
+K.start();
+</script>
+</body></html>

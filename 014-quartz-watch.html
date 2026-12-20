@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Zegarek kwarcowy</title>
+<script type="application/json" id="meta">{"number":14,"slug":"quartz-watch","title":{"pl":"Zegarek kwarcowy","en":"Quartz watch"},"release_date":"2026-12-14","icon":"watch.analog","category":"Elektronika"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #014 · Elektronika</p>
+  <h1>Skąd zegarek wie, ile trwa sekunda?</h1>
+  <p>Nawet tani zegarek kwarcowy myli się zwykle o około 15 sekund na miesiąc. To około pół sekundy na dobę.</p>
+  <p>Nie ma w nim wahadła. Jest bateria, mały układ elektroniczny i jedna część, która nadaje rytm.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.611" aria-label="Zegarek, którego wskazówka sekundowa skacze co sekundę"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Coś w środku musi „tykać” w równym tempie, zawsze tak samo. Co nadaje ten rytm?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Bateria, która podaje prąd w stałym rytmie</button>
+    <button class="opt">Kawałek kryształu, który drga w stałym rytmie</button>
+    <button class="opt">Silniczek, który kręci się ze stałą prędkością</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy drganiach kryształu.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-piezo" hidden>
+  <h2>Kryształ, który czuje prąd</h2>
+  <p>Kwarc to twardy, przezroczysty minerał. Ma dziwną cechę: gdy go ścisnąć albo wygiąć, na jego powierzchni pojawia się napięcie elektryczne.</p>
+  <p>Działa to też w drugą stronę: napięcie podane na kryształ lekko go wygina. To efekt piezoelektryczny (od greckiego słowa „naciskać”). Odkryli go w 1880 roku bracia Jacques i Pierre Curie.</p>
+  <p>W zegarku kryształ ma kształt maleńkich widełek, jak kamerton do strojenia instrumentów. Na jego bokach są cienkie warstwy metalu, czyli elektrody. Przez nie podaje się napięcie.</p>
+  <div class="card"><canvas id="cv-piezo" data-h="0.75" aria-label="Kryształ w kształcie widełek wygina się pod napięciem"></canvas></div>
+  <div class="center"><span class="readout" id="ro-piezo">Napięcie: 0,0 V</span></div>
+  <input type="range" id="sl-piezo" min="-15" max="15" value="0" step="1" aria-label="Napięcie na elektrodach">
+  <div class="scale"><span>−1,5 V</span><span>0 V</span><span>+1,5 V</span></div>
+  <p class="sub" id="tx-piezo" style="min-height:6em">Przeciągnij palcem ramię widełek w prawo albo w lewo.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-loop" hidden>
+  <h2>Obwód dopycha drgania</h2>
+  <p>Trącone widełki drgają we własnym rytmie, jak kamerton. Ten rytm zależy od kształtu i wielkości kryształu, a nie od baterii.</p>
+  <p>Same drgania szybko by jednak wygasły. Dlatego mały obwód elektroniczny odbiera słabe napięcie z drgającego kryształu i odsyła je wzmocnione, zawsze w dobrej chwili. Tak jak przy pchaniu huśtawki.</p>
+  <p>Kryształ w zegarku drga 32 768 razy na sekundę.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Rytm nadaje drgający kryształ, a bateria tylko dostarcza energię." data-no="Twój typ: „{typ}”. Rytm nadaje drgający kryształ kwarcu. Bateria tylko dostarcza energię, a silniczek wykonuje polecenia. Zobacz, co się dzieje bez obwodu."></div>
+  <div class="card"><canvas id="cv-loop" data-h="0.75" aria-label="Widełki kwarcu połączone z obwodem, pod spodem wykres drgań"></canvas></div>
+  <button class="chip" id="tg-loop" aria-pressed="false"></button>
+  <p class="sub" id="tx-loop" style="margin-top:12px;min-height:6em">Obwód dopycha widełki w rytmie ich drgań, więc drgania mają stałą siłę. Na rysunku są bardzo spowolnione. Stuknij palcem obwód, żeby go odłączyć.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-divide" hidden>
+  <h2>Piętnaście razy na pół</h2>
+  <p>32 768 impulsów na sekundę to za szybko dla wskazówki. Zegarek musi ten rytm zwolnić, i to bez żadnego błędu.</p>
+  <p>Robi to łańcuch przerzutników. Przerzutnik to prosty układ, który z każdych dwóch impulsów przepuszcza jeden. Dzieli więc rytm przez 2.</p>
+  <p>32 768 to 2 pomnożone przez siebie 15 razy (2¹⁵). Po 15 przerzutnikach zostaje więc dokładnie 1 impuls na sekundę, czyli 1 Hz (herc to jeden impuls lub drganie na sekundę).</p>
+  <div class="card"><canvas id="cv-div" data-h="0.889" aria-label="Łańcuch 15 przerzutników i impulsy na wyjściu"></canvas></div>
+  <div class="center"><span class="readout" id="ro-div">Podziały: 0 · 32 768 Hz</span></div>
+  <input type="range" id="sl-div" min="0" max="15" value="0" step="1" aria-label="Liczba podziałów przez 2">
+  <div class="scale"><span>0</span><span>5</span><span>10</span><span>15</span></div>
+  <p class="sub" id="tx-div" style="min-height:6em">Bez dzielenia: 32 768 impulsów na sekundę. Wskazówka nie może skakać tak szybko. Stuknij palcem przerzutnik, żeby włączyć podziały.</p>
+  <details><summary>Głębiej: dlaczego akurat 32 768?</summary><div>
+    <p>Liczba musi być potęgą dwójki, żeby same podziały przez 2 doszły dokładnie do 1 impulsu na sekundę.</p>
+    <p>Z potęg dwójki wybrano tę, która leży tuż nad granicą ludzkiego słuchu (ok. 20 000 Hz). Niższa, 16 384 Hz, mieści się jeszcze w zakresie, który ucho może usłyszeć.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-motor" hidden>
+  <h2>Impuls rusza wskazówkę</h2>
+  <p>Raz na sekundę układ wysyła krótki impuls prądu do cewki (zwiniętego drutu) w silniczku krokowym. Cewka na chwilę staje się magnesem.</p>
+  <p>Żelazna ramka prowadzi to pole do małego magnesu w środku silniczka. Magnes obraca się o kawałek obrotu i staje. Zębate kółka przesuwają wtedy wskazówkę o jedną kreskę.</p>
+  <p>Następny impuls płynie w drugą stronę, więc magnes obraca się dalej w tym samym kierunku.</p>
+  <div class="card"><canvas id="cv-motor" data-h="0.56" aria-label="Silniczek krokowy: cewka, ramka, magnes i wskazówka"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-temp" hidden>
+  <h2>Ciepło i zimno</h2>
+  <p>Z temperaturą kryształ trochę się zmienia, więc zmienia się też jego rytm. Widełki do zegarków tnie się tak, żeby drgały najszybciej w okolicy 25 °C.</p>
+  <p>Gdy jest cieplej albo zimniej, drgają wolniej. Wolniejsze drgania to mniej impulsów, więc zegarek się spóźnia. Wykres pokazuje sam wpływ temperatury.</p>
+  <div class="card"><canvas id="cv-temp" data-h="0.75" aria-label="Wykres spóźnienia zegarka zależnie od temperatury"></canvas></div>
+  <div class="center"><span class="readout" id="ro-temp">Temperatura: 25 °C</span></div>
+  <input type="range" id="sl-temp" min="-10" max="50" value="25" step="1" aria-label="Temperatura kryształu">
+  <div class="scale"><span>−10 °C</span><span>20 °C</span><span>50 °C</span></div>
+  <p class="sub" id="tx-temp" style="min-height:6em">Blisko 25 °C kryształ drga najszybciej. Mała zmiana temperatury prawie nic tu nie zmienia.</p>
+  <details><summary>Głębiej: zegarek na ręce</summary><div>
+    <p>Na ręce zegarek grzeje się od ciała, więc zwykle pracuje w temperaturze, w której kryształ myli się mało. Zegarek zostawiony w zimnym samochodzie spóźnia się bardziej.</p>
+    <p>Dokładniejsze zegarki kwarcowe mierzą swoją temperaturę i same poprawiają rytm.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa zegarek kwarcowy. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Szybszy kryształ</h2>
+  <p>Konstruktor wziął kryształ, który drga 65 536 razy na sekundę, czyli dwa razy szybciej niż zwykle. Ile podziałów przez 2 trzeba, żeby dostać 1 impuls na sekundę?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">15, tak jak zwykle</button>
+    <button class="opt">30, dwa razy więcej</button>
+    <button class="opt">16, o jeden więcej</button>
+  </div>
+  <div class="fb" hidden data-ok="Pierwszy podział zamienia 65 536 na 32 768. Dalej wystarcza zwykłe 15 podziałów, razem 16." data-no="Jeden dodatkowy podział przez 2 zamienia 65 536 na 32 768. Potem wystarcza zwykłe 15 podziałów, więc razem jest ich 16."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Noc w zimnym aucie</h2>
+  <p>Zegarek przeleżał kilka dni w samochodzie, w temperaturze około −5 °C. Co się z nim stało?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Spóźnia się trochę bardziej</button>
+    <button class="opt">Spieszy się trochę bardziej</button>
+    <button class="opt">Chodzi dokładnie tak samo</button>
+  </div>
+  <div class="fb" hidden data-ok="Z dala od 25 °C kryształ drga wolniej. Mniej drgań to mniej impulsów, więc zegarek zostaje w tyle." data-no="Kryształ czuje temperaturę. Z dala od 25 °C drga wolniej, więc impulsów jest mniej i zegarek się spóźnia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Dwa pokoje</h2>
+  <p>Dwa takie same zegarki leżą przez tydzień: jeden w pokoju o temperaturze 15 °C, drugi w 35 °C. Który spóźni się bardziej przez temperaturę?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ten w 15 °C, bo zimno spowalnia</button>
+    <button class="opt">Oba spóźnią się prawie tyle samo</button>
+    <button class="opt">Ten w 35 °C, bo ciepło spowalnia</button>
+  </div>
+  <div class="fb" hidden data-ok="Oba są o 10 °C od najlepszej temperatury, 25 °C. Krzywa jest prawie symetryczna, więc spóźnienia są podobne." data-no="Liczy się odległość od 25 °C, a nie to, czy jest zimniej, czy cieplej. Oba zegarki są o 10 °C od niej, więc spóźnią się podobnie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Bez obwodu</h2>
+  <p>W zegarku przerwało się połączenie między kryształem a obwodem. Bateria jest pełna. Co stanie się z drganiami kryształu?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Będą trwać, bo kryształ drga sam</button>
+    <button class="opt">Przyspieszą, bo nic ich nie hamuje</button>
+    <button class="opt">Szybko wygasną i zegarek stanie</button>
+  </div>
+  <div class="fb" hidden data-ok="Bez dopychania w rytmie drgania słabną jak niepchana huśtawka. Nie ma impulsów, więc wskazówka stoi." data-no="Kryształ sam nie podtrzyma drgań. Bez obwodu, który go dopycha, drgania słabną i gasną, więc zegarek staje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Brakujący przerzutnik</h2>
+  <p>Przez błąd w fabryce sygnał z kryształu przechodzi tylko przez 14 przerzutników zamiast 15. Co zrobi wskazówka sekundowa?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Będzie skakać 2 razy na sekundę</button>
+    <button class="opt">Będzie skakać raz na 2 sekundy</button>
+    <button class="opt">Będzie skakać raz na sekundę</button>
+  </div>
+  <div class="fb" hidden data-ok="Po 14 podziałach zostają 2 impulsy na sekundę. Każdy rusza wskazówkę, więc minuta minie na tarczy w 30 sekund." data-no="Po 14 podziałach zostają 2 impulsy na sekundę, bo brakuje ostatniego dzielenia przez 2. Każdy impuls to jeden skok wskazówki."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Pierwszy kwarcowy zegarek na rękę, Seiko Quartz Astron, trafił do sprzedaży w Tokio 25 grudnia 1969 roku. Kosztował 450 000 jenów i mylił się najwyżej o 5 sekund na miesiąc.</p>
+  <p>Jego kryształ drgał wolniej niż dzisiejsze: 8192 razy na sekundę. To 2¹³, więc wystarczało 13 podziałów przez 2.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Wiesz już, co tyka w zegarku."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Kwarc jest piezoelektryczny: wygięty daje napięcie, a napięcie go wygina. Obwód dopycha kryształ w rytmie jego drgań, bez tego drgania gasną.</li>
+    <li>Kryształ w kształcie widełek drga 32 768 razy na sekundę. To 2¹⁵, więc 15 podziałów przez 2 daje 1 impuls na sekundę.</li>
+    <li>Każdy impuls rusza silniczek krokowy, a ten przesuwa wskazówkę o jedną kreskę.</li>
+    <li>Kryształ drga najszybciej w okolicy 25 °C. Cieplej i zimniej drga wolniej, więc zegarek się spóźnia.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>32 768 Hz = 2¹⁵, 15 przerzutników, kształt widełek, ok. 15 s na 30 dni, −0,035 ppm/°C², pomiar temperatury w dokładnych zegarkach, silnik krokowy: en.wikipedia.org/wiki/Quartz_clock</p>
+    <p>Zależność od temperatury jak parabola z wierzchołkiem ok. 25 °C, kształt kamertonu: en.wikipedia.org/wiki/Crystal_oscillator</p>
+    <p>Efekt piezoelektryczny, bracia Curie, 1880, etymologia: en.wikipedia.org/wiki/Piezoelectricity</p>
+    <p>Silniczek krokowy, impulsy na zmianę w obie strony: en.wikipedia.org/wiki/Lavet-type_stepping_motor</p>
+    <p>Granica słuchu ok. 20 000 Hz: en.wikipedia.org/wiki/Hearing_range</p>
+    <p>Seiko Quartz Astron (25.12.1969, 450 000 jenów, ±5 s na miesiąc, 8192 Hz): seikowatches.com/in-en/products/astron/special/story_qa50th_1; en.wikipedia.org/wiki/Astron_(wristwatch)</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const F0=32768, TURN=25, COEF=0.035; // ppm/°C²
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
+const dec=(x,d)=>x.toFixed(d).replace(".",",");
+const QUARTZ="#EEF1F4";
+
+// ---------- widełki kwarcu (wspólne) ----------
+// cx: środek, gap: odstęp osi ramion, w: szerokość ramienia, top/base: y końca i nasady, d: wychylenie końców (+ na zewnątrz)
+function forkPath(cx,gap,w,top,base,d){ const p=new Path2D(), len=base-top, N=14;
+  for(const side of [-1,1]){ const ax=cx+side*gap/2, off=y=>side*d*Math.pow((base-y)/len,2);
+    const q=new Path2D(); const pts=[];
+    for(let i=0;i<=N;i++){ const y=base-i*len/N; pts.push([ax-w/2+off(y),y]); }
+    q.moveTo(pts[0][0],pts[0][1]); pts.forEach(([x,y])=>q.lineTo(x,y));
+    const tx=ax+off(top); q.arc(tx,top,w/2,Math.PI,0);
+    for(let i=N;i>=0;i--){ const y=base-i*len/N; q.lineTo(ax+w/2+off(y),y); }
+    q.closePath(); p.addPath(q); }
+  return p; }
+function drawFork(ctx,cx,gap,w,top,base,d,blockH){
+  const bw=gap+w+16, block=rr(cx-bw/2,base-2,bw,blockH,7);
+  const fp=forkPath(cx,gap,w,top,base,d); fp.addPath(block);
+  emboss(ctx,fp,QUARTZ,4); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(fp);
+  // elektrody: cienkie paski na zewnętrznych bokach ramion
+  const len=base-top;
+  for(const side of [-1,1]){ const ax=cx+side*gap/2; ctx.beginPath();
+    for(let i=0;i<=10;i++){ const y=base-6-i*(len-16)/10, x=ax+side*(w/2-3)+side*d*Math.pow((base-y)/len,2); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.metal; ctx.lineWidth=3; ctx.lineCap="round"; ctx.stroke(); } }
+
+// ---------- haczyk: zegarek ----------
+const WCX=180, WCY=110, WR=86;
+function drawHook(cv,sec){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(146,0,68,220,10),C.warm,4);
+  emboss(ctx,rr(WCX+WR-4,WCY-11,16,22,5),C.metal,2);
+  const cs=new Path2D(); cs.arc(WCX,WCY,WR,0,7); emboss(ctx,cs,C.shell,7);
+  const dial=new Path2D(); dial.arc(WCX,WCY,WR-12,0,7); ctx.fillStyle="#F3F4F6"; ctx.fill(dial); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(dial);
+  for(let i=0;i<60;i++){ const a=i/60*2*Math.PI, big=i%5==0, r1=WR-16, r2=r1-(big?9:4);
+    ctx.beginPath(); ctx.moveTo(WCX+r1*Math.sin(a),WCY-r1*Math.cos(a)); ctx.lineTo(WCX+r2*Math.sin(a),WCY-r2*Math.cos(a));
+    ctx.strokeStyle=big?C.ink:C.edge; ctx.lineWidth=big?2.2:1; ctx.stroke(); }
+  const hand=(a,len,wd,col,tail=0)=>{ ctx.beginPath(); ctx.moveTo(WCX-tail*Math.sin(a),WCY+tail*Math.cos(a)); ctx.lineTo(WCX+len*Math.sin(a),WCY-len*Math.cos(a));
+    ctx.strokeStyle=col; ctx.lineWidth=wd; ctx.lineCap="round"; ctx.stroke(); };
+  hand((10+10/60)/12*2*Math.PI,40,5,C.darkpart); hand(10/60*2*Math.PI,58,3.5,C.darkpart);
+  hand(sec/60*2*Math.PI,62,1.8,C.accent,14);
+  ctx.beginPath(); ctx.arc(WCX,WCY,4.5,0,7); ctx.fillStyle=C.accent; ctx.fill(); }
+
+// ---------- efekt piezoelektryczny ----------
+const PZ={cx:226,gap:64,w:26,top:40,base:196,maxD:16};
+function drawPiezo(cv,v){ const ctx=setup(cv); if(!ctx) return; const d=v/1.5*PZ.maxD;
+  // źródło napięcia i przewody
+  const sx=16, sy=150, sw=94, sh=60;
+  ctx.strokeStyle=v==0?C.edge:C.accent; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(sx+sw,sy+18); ctx.lineTo(PZ.cx-PZ.gap/2-PZ.w/2-4,sy+18); ctx.lineTo(PZ.cx-PZ.gap/2-PZ.w/2-4,PZ.base+12); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx+sw,sy+42); ctx.lineTo(150,sy+42); ctx.lineTo(150,246); ctx.lineTo(PZ.cx+PZ.gap/2+PZ.w/2+4,246); ctx.lineTo(PZ.cx+PZ.gap/2+PZ.w/2+4,PZ.base+12); ctx.stroke();
+  emboss(ctx,rr(sx,sy,sw,sh,10),C.shell,4);
+  text(ctx,"ŹRÓDŁO",sx+sw/2,sy+18,{size:12,weight:700,color:C.sub,align:"center"});
+  text(ctx,(v>0?"+":v<0?"−":"")+dec(Math.abs(v),1)+" V",sx+sw/2,sy+40,{size:14,weight:700,mono:true,align:"center",color:v==0?C.sub:C.accent});
+  // spoczynek (przerywany)
+  if(d!=0){ ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1; ctx.stroke(forkPath(PZ.cx,PZ.gap,PZ.w,PZ.top,PZ.base,0)); ctx.restore(); }
+  drawFork(ctx,PZ.cx,PZ.gap,PZ.w,PZ.top,PZ.base,d,30);
+  // strzałki ruchu końców
+  if(Math.abs(d)>3){ for(const side of [-1,1]){ const x=PZ.cx+side*(PZ.gap/2+d), y=PZ.top-4;
+    const x2=x+side*Math.sign(d)*16; arrow(ctx,x,y-14,x2,y-14,C.accent,2); } }
+  // podpisy
+  const rx=PZ.cx+PZ.gap/2+PZ.w/2+d*Math.pow((PZ.base-110)/(PZ.base-PZ.top),2);
+  callout(ctx,"Kwarc",318,64,PZ.cx+PZ.gap/2+d*0.55,90);
+  callout(ctx,"Elektroda",312,150,rx-3,130);
+  text(ctx,"Ugięcie mocno powiększone",sx,262,{size:12,color:C.sub}); }
+
+// ---------- obwód podtrzymujący ----------
+const LP={cx:100,gap:44,w:18,top:34,base:150};
+let loopRaf=0, loopA=1, loopPh=0, loopT=0, loopHist=[];
+function drawLoop(cv,A,ph,on,hist){ const ctx=setup(cv); if(!ctx) return; const s=Math.sin(ph), push=on&&s>0.75;
+  // przewody
+  ctx.strokeStyle=push?C.accent:C.edge; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(LP.cx+LP.gap/2+LP.w/2+8,LP.base+14); ctx.lineTo(176,LP.base+14); ctx.lineTo(176,102); ctx.lineTo(206,102); ctx.stroke();
+  if(!on){ ctx.fillStyle=C.bg; ctx.fillRect(168,120,16,14); ctx.strokeStyle=C.bad; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(170,121); ctx.lineTo(182,133); ctx.moveTo(182,121); ctx.lineTo(170,133); ctx.stroke(); }
+  drawFork(ctx,LP.cx,LP.gap,LP.w,LP.top,LP.base,A*10*s,30);
+  emboss(ctx,rr(206,66,134,72,12),C.shell,5);
+  text(ctx,"OBWÓD",273,88,{size:13,weight:700,align:"center"});
+  text(ctx,on?"dopycha w rytmie":"odłączony",273,114,{size:12.5,align:"center",color:on?(push?C.accent:C.sub):C.bad});
+  callout(ctx,"Kwarc",LP.cx,14,LP.cx+LP.gap/2+A*10*s*0.5,LP.top+20);
+  // wykres drgań
+  inset(ctx,8,196,344,68,14); text(ctx,"DRGANIA",22,210,{size:12,weight:700,color:C.sub});
+  text(ctx,"spowolnione",338,210,{size:12,color:C.sub,align:"right"});
+  const x0=22, x1=338, yc=240, amp=16; ctx.beginPath();
+  hist.forEach((v,i)=>{ const x=x1-(hist.length-1-i)*(x1-x0)/159, y=yc-v*amp; i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+  ctx.strokeStyle=C.accent; ctx.lineWidth=1.8; ctx.lineJoin="round"; ctx.stroke(); }
+function loopFrame(now){ const cv=document.getElementById("cv-loop"), on=!loopOff(); const dt=loopT?Math.min(.05,(now-loopT)/1000):0; loopT=now;
+  loopA=on? loopA+(1-loopA)*Math.min(1,dt/0.6) : loopA*Math.exp(-dt/0.7);
+  loopPh+=dt*2*Math.PI*1.3; loopHist.push(loopA*Math.sin(loopPh)); if(loopHist.length>160) loopHist.shift();
+  drawLoop(cv,loopA,loopPh,on,loopHist); loopRaf=requestAnimationFrame(loopFrame); }
+function loopStatic(){ const on=!loopOff(); loopA=on?1:0; loopHist=[]; for(let i=0;i<160;i++) loopHist.push(on?Math.sin(i*0.16):0);
+  drawLoop(document.getElementById("cv-loop"),loopA,Math.PI/2,on,loopHist); }
+const loopOff=K.toggle("tg-loop",["Odłącz obwód","Podłącz obwód"],off=>{
+  document.getElementById("tx-loop").textContent = off
+    ? "Bez dopychania drgania szybko słabną i gasną, jak niepchana huśtawka. Kryształ jest cały, a zegarek i tak by stanął."
+    : "Obwód znów dopycha widełki w rytmie ich drgań, więc drgania wracają do stałej siły. Na rysunku są bardzo spowolnione.";
+  if(K.reduced()) loopStatic(); });
+K.hot("cv-loop",[{x:160,y:60,w:186,h:84,hides:["tg-loop"],hint:"Stuknij obwód",tap:()=>document.getElementById("tg-loop").click()}]);
+K.onShow["s-loop"]=()=>{ loopStatic(); if(K.reduced()) return; cancelAnimationFrame(loopRaf); loopT=0; loopRaf=requestAnimationFrame(loopFrame); };
+K.onHide["s-loop"]=()=>cancelAnimationFrame(loopRaf);
+
+// ---------- dzielniki ----------
+const DV={x0:12,y0:34,bw:62,bh:50,dx:68,dy:60};
+function drawDiv(cv,n){ const ctx=setup(cv); if(!ctx) return; const f=F0/Math.pow(2,n);
+  text(ctx,"KRYSZTAŁ: 32 768 DRGAŃ NA SEKUNDĘ",12,14,{size:12.5,weight:700,color:C.sub});
+  for(let k=1;k<=15;k++){ const r=Math.floor((k-1)/5), c=(k-1)%5, x=DV.x0+c*DV.dx, y=DV.y0+r*DV.dy, on=k<=n, p=rr(x,y,DV.bw,DV.bh,10);
+    if(on){ ctx.fillStyle=k==n?C.accent:"rgba(90,139,200,.55)"; ctx.fill(p); } else emboss(ctx,p,C.shell,3);
+    text(ctx,"÷2 · "+k,x+DV.bw/2,y+15,{size:12,align:"center",color:on?"#fff":C.sub});
+    text(ctx,fmtN(F0/Math.pow(2,k)),x+DV.bw/2,y+34,{size:13,weight:700,mono:true,align:"center",color:on?"#fff":C.edge}); }
+  text(ctx,"W okienku: impulsy na sekundę po podziale",180,222,{size:12,align:"center",color:C.sub});
+  // pasek: 1 sekunda
+  inset(ctx,8,236,344,78,14);
+  text(ctx,"IMPULSY W CIĄGU 1 SEKUNDY",22,252,{size:12,weight:700,color:C.sub});
+  text(ctx,fmtN(f),338,252,{size:13,weight:700,mono:true,align:"right",color:n==15?C.accent:C.ink});
+  const sx=22, sw=316, sy=266, sh=36;
+  if(f<=128){ const step=sw/f, bw=Math.max(1.2,Math.min(10,step*0.35));
+    for(let i=0;i<f;i++){ const x=sx+(i+0.5)*step; ctx.fillStyle=C.accent; ctx.fill(rr(x-bw/2,sy,bw,sh,Math.min(2,bw/2))); }
+    if(n==15) text(ctx,"→ krok wskazówki",sx+sw/2+14,sy+sh/2,{size:12.5,weight:700,color:C.accent}); }
+  else { ctx.fillStyle="rgba(90,139,200,.35)"; ctx.fill(rr(sx,sy,sw,sh,4));
+    text(ctx,"za gęsto, żeby narysować",sx+sw/2,sy+sh/2,{size:12.5,weight:600,align:"center",color:C.ink}); } }
+let lastDiv=0;
+function updDiv(){ const n=+document.getElementById("sl-div").value, f=F0/Math.pow(2,n);
+  document.getElementById("ro-div").textContent=`Podziały: ${n} · ${fmtN(f)} Hz`;
+  drawDiv(document.getElementById("cv-div"),n);
+  if(n!=lastDiv) haptic(n==15?"success":"selection"); lastDiv=n;
+  document.getElementById("tx-div").textContent = n==0
+    ? "Bez dzielenia: 32 768 impulsów na sekundę. Wskazówka nie może skakać tak szybko. Stuknij palcem przerzutnik, żeby włączyć podziały."
+    : n<15 ? `Po ${n} ${n==1?"podziale":"podziałach"} zostaje ${fmtN(f)} ${f==2?"impulsy":"impulsów"} na sekundę. Każdy przerzutnik przepuszcza co drugi impuls.`
+    : "Piętnaście podziałów: dokładnie 1 impuls na sekundę. Ten impuls rusza silniczek wskazówki."; }
+K.hot("cv-div",Array.from({length:15},(_,i)=>({hides:i==0?["sl-div"]:[],hint:i==0?"Stuknij przerzutniki":undefined,x:DV.x0+(i%5)*DV.dx-3,y:DV.y0+Math.floor(i/5)*DV.dy-5,w:DV.dx,h:DV.dy,tap:()=>{ const sl=document.getElementById("sl-div"), k=i+1; sl.value=+sl.value==k?k-1:k; sl.dispatchEvent(new Event("input")); }})));
+K.bind("sl-div",updDiv); K.onShow["s-divide"]=updDiv;
+
+// ---------- silniczek krokowy ----------
+const RO={x:208,y:110,r:22}, GE={x:244,y:110,r:11}, DI={x:304,y:110,r:42};
+let motorRaf=0;
+function drawMotor(cv,step,u,pulse){ const ctx=setup(cv); if(!ctx) return;
+  // ramka (stojan)
+  for(const p of [rr(30,40,190,18,5),rr(30,162,190,18,5),rr(30,40,18,140,5),rr(196,40,24,46,5),rr(196,134,24,46,5)]) emboss(ctx,p,C.metal,3);
+  // cewka
+  emboss(ctx,rr(20,72,38,76,9),pulse?C.accent:C.darkpart,3);
+  ctx.strokeStyle=pulse?"rgba(255,255,255,.55)":"rgba(255,255,255,.25)"; ctx.lineWidth=1.2;
+  for(let y=80;y<=140;y+=6){ ctx.beginPath(); ctx.moveTo(24,y); ctx.lineTo(54,y); ctx.stroke(); }
+  // magnes (wirnik)
+  const a=(step-1+u)*Math.PI;
+  ctx.save(); ctx.translate(RO.x,RO.y); ctx.rotate(a);
+  const h1=new Path2D(); h1.arc(0,0,RO.r,-Math.PI/2,Math.PI/2); h1.closePath(); ctx.fillStyle=C.darkpart; ctx.fill(h1);
+  const h2=new Path2D(); h2.arc(0,0,RO.r,Math.PI/2,3*Math.PI/2); h2.closePath(); ctx.fillStyle=C.edge; ctx.fill(h2);
+  text(ctx,"N",11,0,{size:12.5,weight:700,color:"#fff",align:"center"}); text(ctx,"S",-11,0,{size:12.5,weight:700,color:C.ink,align:"center"});
+  ctx.restore();
+  // kółko zębate
+  ctx.save(); ctx.translate(GE.x,GE.y); ctx.rotate(-a*0.5);
+  ctx.beginPath(); for(let i=0;i<20;i++){ const t=i/20*2*Math.PI, r=i%2?GE.r-2.5:GE.r+1; i?ctx.lineTo(r*Math.cos(t),r*Math.sin(t)):ctx.moveTo(r*Math.cos(t),r*Math.sin(t)); }
+  ctx.closePath(); ctx.fillStyle=C.metal; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(); ctx.restore();
+  // tarcza i wskazówka
+  inset(ctx,DI.x-DI.r,DI.y-DI.r,2*DI.r,2*DI.r,DI.r);
+  for(let i=0;i<60;i+=5){ const t=i/60*2*Math.PI; ctx.beginPath(); ctx.moveTo(DI.x+(DI.r-5)*Math.sin(t),DI.y-(DI.r-5)*Math.cos(t)); ctx.lineTo(DI.x+(DI.r-10)*Math.sin(t),DI.y-(DI.r-10)*Math.cos(t)); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(); }
+  const sa=(step-1+u)/60*2*Math.PI; ctx.beginPath(); ctx.moveTo(DI.x,DI.y); ctx.lineTo(DI.x+(DI.r-8)*Math.sin(sa),DI.y-(DI.r-8)*Math.cos(sa));
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.lineCap="round"; ctx.stroke(); ctx.beginPath(); ctx.arc(DI.x,DI.y,3.5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  callout(ctx,"Cewka",64,16,40,72); callout(ctx,"Żelazna ramka",146,16,150,42);
+  callout(ctx,"Magnes",208,196,214,128); callout(ctx,"Wskazówka",DI.x,16,DI.x,DI.y-DI.r+2);
+  callout(ctx,"Impuls co sekundę",100,196,40,148); }
+K.onShow["s-motor"]=()=>{ const cv=document.getElementById("cv-motor");
+  drawMotor(cv,1,1,false); if(K.reduced()) return;
+  const t0=performance.now(); cancelAnimationFrame(motorRaf);
+  const loop=now=>{ const t=(now-t0)/1000, step=Math.floor(t)+1, fr=t-Math.floor(t), u=Math.min(1,fr/0.15), e=1-Math.pow(1-u,3);
+    drawMotor(cv,step,e,fr<0.18); motorRaf=requestAnimationFrame(loop); };
+  motorRaf=requestAnimationFrame(loop); };
+K.onHide["s-motor"]=()=>cancelAnimationFrame(motorRaf);
+
+// ---------- temperatura ----------
+const TP={x0:52,x1:344,y0:36,y1:206,tmin:-10,tmax:50,emax:4};
+const errDay=T=>COEF*Math.pow(T-TURN,2)*86400e-6; // s na dobę
+const tx=T=>TP.x0+(T-TP.tmin)/(TP.tmax-TP.tmin)*(TP.x1-TP.x0), ty=e=>TP.y0+e/TP.emax*(TP.y1-TP.y0);
+function drawTemp(cv,T){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"SPÓŹNIENIE (SEKUNDY NA DOBĘ)",12,14,{size:12.5,weight:700,color:C.sub});
+  for(let e=0;e<=TP.emax;e++){ const y=ty(e); ctx.beginPath(); ctx.moveTo(TP.x0,y); ctx.lineTo(TP.x1,y); ctx.strokeStyle=e?"rgba(94,104,118,.18)":"rgba(94,104,118,.45)"; ctx.lineWidth=1; ctx.stroke();
+    text(ctx,e+" s",TP.x0-8,y,{size:12,color:C.sub,align:"right"}); }
+  for(let t=TP.tmin;t<=TP.tmax;t+=10) text(ctx,(t<0?"−":"")+Math.abs(t),tx(t),TP.y1+16,{size:12,color:C.sub,align:"center"});
+  text(ctx,"TEMPERATURA (°C)",(TP.x0+TP.x1)/2,TP.y1+38,{size:12,weight:700,color:C.sub,align:"center"});
+  ctx.save(); ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(tx(TURN),TP.y0); ctx.lineTo(tx(TURN),TP.y1); ctx.strokeStyle="rgba(46,158,91,.6)"; ctx.lineWidth=1.2; ctx.stroke(); ctx.restore();
+  ctx.beginPath(); for(let t=TP.tmin;t<=TP.tmax;t+=0.5){ const x=tx(t), y=ty(errDay(t)); t==TP.tmin?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.stroke();
+  const e=errDay(T), px=tx(T), py=ty(e);
+  ctx.beginPath(); ctx.arc(px,py,7,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.beginPath(); ctx.arc(px,py,4.5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  const lab=(e<0.1?dec(e,2):dec(e,1))+" s", right=px<250, ly=Math.min(TP.y1-12,Math.max(TP.y0+12,py+(py<TP.y0+30?18:0)));
+  text(ctx,lab,px+(right?14:-14),ly,{size:13,weight:700,mono:true,align:right?"left":"right",color:C.ink}); }
+let lastSide=0;
+function updTemp(){ const T=+document.getElementById("sl-temp").value, e=errDay(T), m=e*30;
+  document.getElementById("ro-temp").textContent=`Temperatura: ${T<0?"−":""}${Math.abs(T)} °C`;
+  drawTemp(document.getElementById("cv-temp"),T);
+  const side=Math.sign(T-TURN); if(side!=lastSide) haptic("selection"); lastSide=side;
+  const es=e<0.1?dec(e,2):dec(e,1), ms=m<60?`ok. ${Math.round(m)} s`:`ok. ${dec(m/60,1)} min`;
+  document.getElementById("tx-temp").textContent = Math.abs(T-TURN)<=3
+    ? "Blisko 25 °C kryształ drga najszybciej. Mała zmiana temperatury prawie nic tu nie zmienia."
+    : `${T<TURN?"Zimniej":"Cieplej"} niż 25 °C kryształ drga wolniej. Zegarek spóźni się o ok. ${es} s na dobę, czyli ${ms} na miesiąc. Im dalej od 25 °C, tym szybciej rośnie błąd.`; }
+K.hot("cv-temp",[{x:TP.x0-12,y:TP.y0-12,w:TP.x1-TP.x0+16,h:TP.y1-TP.y0+24,hides:["sl-temp"],hint:"Przesuń palcem po skali",drag:{slider:"sl-temp",axis:"x"}}]);
+K.bind("sl-temp",updTemp); K.onShow["s-temp"]=updTemp;
+
+// ---------- piezo ----------
+let lastSign=0;
+function updPiezo(){ const v=+document.getElementById("sl-piezo").value/10;
+  document.getElementById("ro-piezo").textContent=`Napięcie: ${v>0?"+":v<0?"−":""}${dec(Math.abs(v),1)} V`;
+  drawPiezo(document.getElementById("cv-piezo"),v);
+  const sg=Math.sign(v); if(sg!=lastSign) haptic("selection"); lastSign=sg;
+  document.getElementById("tx-piezo").textContent = v==0
+    ? "Bez napięcia ramiona stoją prosto. Przeciągnij palcem ramię widełek w prawo albo w lewo."
+    : v>0 ? "Napięcie wygina ramiona na zewnątrz. Im wyższe napięcie, tym mocniejsze ugięcie."
+    : "Odwrotne napięcie wygina ramiona do środka. Zmieniając napięcie tam i z powrotem, można widełki rozkołysać."; }
+K.hot("cv-piezo",[{x:160,y:24,w:66,h:200,hides:["sl-piezo"],hint:"Odchyl ramię widełek",drag:{slider:"sl-piezo",axis:"x",invert:true}},{x:226,y:24,w:70,h:200,drag:{slider:"sl-piezo",axis:"x"}}]);
+K.bind("sl-piezo",updPiezo); K.onShow["s-piezo"]=updPiezo;
+
+// ---------- haczyk ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); cancelAnimationFrame(hookRaf);
+  drawHook(cv,40); if(K.reduced()) return; const t0=performance.now(); let last=40;
+  const loop=now=>{ const s=(40+Math.floor((now-t0)/1000))%60; if(s!=last){ drawHook(cv,s); last=s; } hookRaf=requestAnimationFrame(loop); };
+  hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.start();
+</script>
+</body></html>

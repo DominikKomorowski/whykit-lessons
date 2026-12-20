@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skaner kodów kreskowych</title>
+<script type="application/json" id="meta">{"number":1,"slug":"barcode-scanner","title":{"pl":"Skaner kodów kreskowych","en":"Barcode scanner"},"release_date":"2026-12-01","icon":"barcode.viewfinder","category":"Elektronika"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #001 · Elektronika</p>
+  <h1>Skąd kasa wie, z której strony czytać kod?</h1>
+  <p>Kod na paczce jest do góry nogami, a kasa i tak piknie. Skaner laserowy nie widzi cyfr ani pasków. Mierzy tylko, ile światła wraca.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.55" aria-label="Kod kreskowy do góry nogami pod wiązką lasera"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Kod leży do góry nogami, więc laser czyta go od tyłu. Skąd skaner to wie?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Szuka znaku „start”, który jest tylko na jednym końcu</button>
+    <button class="opt" data-i="1">Rozpoznaje to po pierwszym wzorze pasków</button>
+    <button class="opt" data-i="2">Czyta oba końce kodu naraz</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy kierunku czytania.</p>
+  <button class="btn primary next" id="guess-next" disabled>Dalej</button>
+</section>
+
+<section id="s-light" hidden>
+  <h2>Skaner laserowy widzi tylko światło</h2>
+  <p>Dioda laserowa świeci w lusterko, które się kołysze i prowadzi czerwoną plamkę po kodzie. Biały papier odbija dużo światła, czarny pasek prawie nic.</p>
+  <p>Soczewka zbiera odbite światło na fotodiodę (czujnik światła), a ta zamienia je na sygnał elektryczny. Laser jest czerwony, więc dla skanera „ciemne” znaczy: słabo odbija czerwone światło.</p>
+  <div class="card"><canvas id="cv-light" data-h="1.089" aria-label="Przekrój skanera, kod i sygnał z fotodiody"></canvas></div>
+  <div class="center"><span class="readout" id="ro-light">Ruch lusterka: 0%</span></div>
+  <input type="range" id="sl-light" min="0" max="1000" value="0" aria-label="Ruch lusterka">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <button class="chip" id="tg-lens" aria-pressed="false">Wyjmij soczewkę</button>
+  <p class="sub" id="tx-light" style="margin-top:12px;min-height:6em">Przeciągnij palcem plamkę lasera w dół kodu, a pod spodem narysuje się sygnał.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-modules" hidden>
+  <h2>Paski i przerwy to moduły</h2>
+  <p>Kod ze sklepu (nazywa się EAN-13) ma 95 wąskich pól, czyli modułów. Każdy jest ciemny albo jasny.</p>
+  <p>Jedna cyfra zajmuje 7 modułów. Tworzą ją 2 paski i 2 przerwy, a każdy z tych elementów ma od 1 do 4 modułów szerokości. Cyfrę wyznaczają więc szerokości pasków i przerw.</p>
+  <p>Każda cyfra ma swój stały wzór, jak hasło ze spisu. Skaner porównuje odczyt ze spisem. Gdy nic nie pasuje, odrzuca odczyt.</p>
+  <p class="sub">Pod kodem jest 13 cyfr, ale paski zapisują 12. Jak to możliwe, zobaczysz za chwilę.</p>
+  <p class="sub">W zwykłym rozmiarze moduł ma 0,33 mm, więc paski zajmują ok. 31 mm.</p>
+  <div class="card"><canvas id="cv-digit" data-h="0.72" aria-label="Wzór jednej cyfry z 7 modułów"></canvas></div>
+  <div class="center"><span class="readout" id="ro-digit">Cyfra 1 z 12</span></div>
+  <input type="range" id="sl-digit" min="0" max="11" value="0" step="1" aria-label="Wybór cyfry">
+  <p class="sub">Przesuwaj palcem ramkę na kodzie u góry i patrz, ile ciemnych modułów ma każda cyfra. Raz jest ich nieparzysta liczba, raz parzysta. To będzie ważne.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-edges" hidden>
+  <h2>Margines i pasy ochronne</h2>
+  <p>Po bokach kodu musi zostać jasny margines. Skaner szuka tego jasnego miejsca, żeby wiedzieć, gdzie kod się zaczyna.</p>
+  <p>Zaraz za marginesem jest pas ochronny: pasek, przerwa, pasek. Taki sam pas jest na drugim końcu. Na środku jest szerszy pas: przerwa, pasek, przerwa, pasek, przerwa. Rozdziela on obie połowy.</p>
+  <p>Oba końce wyglądają więc identycznie. Po samym brzegu skaner nie pozna, z której strony czyta.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-twelve" hidden>
+  <h2>Trzy zestawy wzorów</h2>
+  <p>Ta sama cyfra ma w kodzie kilka różnych wzorów, z trzech zestawów: L, G i R. Lewa połowa kodu używa dwóch zestawów: L (nieparzysta liczba ciemnych modułów) i G (parzysta).</p>
+  <p>Prawa połowa ma własny zestaw R. Wszystkie wzory R mają parzystą liczbę ciemnych modułów.</p>
+  <div class="card"><canvas id="cv-twelve" data-h="0.42" aria-label="Wzory L i G w lewej połowie kodu"></canvas></div>
+  <details><summary>Głębiej: 13 cyfr w 12 miejscach</summary><div>
+    <p>Pod kodem drukuje się 13 cyfr, ale pasków starcza tylko na 12. Pierwsza cyfra nie ma własnych pasków: wskazuje ją kolejność wzorów L i G w lewej połowie, np. L-G-G-L-L-G.</p>
+    <p>Gdy pierwsza cyfra to 0, lewa połowa ma same wzory L. To dokładnie 12-cyfrowy kod UPC-A, starszy amerykański standard. Dzięki temu kasy na całym świecie czytają oba rodzaje kodów.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-direction" hidden>
+  <h2>Kierunek zdradzają cyfry</h2>
+  <p>Pierwszy wzór zaraz za lewym pasem ochronnym to zawsze wzór L, czyli nieparzysta liczba ciemnych modułów.</p>
+  <p>Wzory prawej połowy są zawsze parzyste. Gdy więc skaner zaczyna od parzystego wzoru, wie, że czyta od tyłu, i odwraca kolejność.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sprawdź to na rysunku." data-no="Twój typ: „{typ}”. Oba końce kodu mają taki sam pas ochronny i skaner czyta je po kolei jednym laserem. Kierunek zdradza coś innego. Sprawdźmy to na rysunku."></div>
+  <div class="card"><canvas id="cv-dir" data-h="1.089" aria-label="Skaner czyta kod od tyłu"></canvas></div>
+  <div class="center"><span class="readout" id="ro-dir">Ruch lusterka: 0%</span></div>
+  <input type="range" id="sl-dir" min="0" max="1000" value="0" aria-label="Ruch lusterka, czytanie od tyłu">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-dir" style="min-height:6em">Kod na rysunku stoi bokiem. Teraz laser czyta go od dołu, czyli od końca. Przeciągnij plamkę palcem w górę i patrz, w jakiej kolejności pojawiają się cyfry.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+
+<section id="s-store" hidden>
+  <h2>Kasa w sklepie i telefon</h2>
+  <p>W kasie wirujące lustro i kilka luster stałych rysują wiele linii lasera w ułamku sekundy. Prawie zawsze któraś przetnie kod, więc nie musi on leżeć prosto. Dlatego kasa piknie nawet przy kodzie do góry nogami.</p>
+  <details><summary>Głębiej: cyfra kontrolna</summary><div>
+    <p>Ostatnia cyfra kodu nie opisuje towaru. Liczy się ją z 12 poprzednich: mnoży się je na zmianę razy 1 i razy 3, sumuje i sprawdza, ile brakuje do pełnej dziesiątki. W naszym kodzie suma to 83, do 90 brakuje 7, więc ostatnia cyfra to 7.</p>
+    <p>Skaner liczy ją jeszcze raz. Jeśli wynik się nie zgadza, kasa nie piknie. Tak wyłapuje się większość błędnych odczytów.</p>
+  </div></details>
+  <p>Telefon czyta kody inaczej: robi zdjęcie całego kodu i odczytuje go programem. Tak czyta też kody QR, czyli kwadratowe wzory z drobnych kratek. Jedna linia lasera ich nie odczyta.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa skaner. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Plama na kodzie</h2>
+  <p>Plama na całej wysokości kodu zalała przerwę między dwoma paskami. Wzór tej cyfry nie pasuje teraz do żadnej cyfry. Co zrobi kasa?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wybierze najbliższą cyfrę i piknie</button>
+    <button class="opt">Nie piknie: odczyt zostanie odrzucony</button>
+    <button class="opt">Odczyta inny numer i pokaże inny towar</button>
+  </div>
+  <div class="fb" hidden data-ok="Wzór, który nie pasuje do żadnej cyfry, to błąd odczytu. Skaner go odrzuca i kasa milczy. Kasjer wpisze wtedy numer ręcznie." data-no="Skaner nie zgaduje. Wzór, który nie pasuje do żadnej cyfry, to błąd odczytu, więc skaner go odrzuca i kasa milczy."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Czerwony tusz</h2>
+  <p>Ktoś wydrukował paski czerwonym tuszem na białej etykiecie. Co zobaczy czerwony laser kasy?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wyraźne paski, jak przy czarnych</button>
+    <button class="opt">Paski, ale cieńsze</button>
+    <button class="opt">Prawie samą biel</button>
+  </div>
+  <div class="fb" hidden data-ok="Czerwony tusz odbija czerwone światło prawie jak białe tło, więc sygnał jest płaski. Dlatego paski drukuje się ciemno." data-no="Dla czerwonego światła czerwień jest prawie tak jasna jak biel. Sygnał wychodzi płaski i kodu nie da się odczytać."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Lusterko stoi</h2>
+  <p>W skanerze zepsuł się silniczek: lusterko przestało się kołysać, a laser dalej świeci. Co dostanie fotodioda?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Cały kod naraz, jak na zdjęciu</button>
+    <button class="opt">Ten sam sygnał, tylko wolniej</button>
+    <button class="opt">Stałe światło z jednego punktu kodu</button>
+  </div>
+  <div class="fb" hidden data-ok="Plamka stoi w jednym miejscu, więc fotodioda widzi ciągle tę samą jasność. Bez ruchu nie ma ciągu błysków i nie ma odczytu." data-no="Fotodioda mierzy tylko jasność plamki. Gdy plamka stoi, jasność się nie zmienia, więc nie powstaje ciąg błysków i kodu nie da się odczytać."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Ciemne tło przy kodzie</h2>
+  <p>Pudełko ma ciemny nadruk, który dochodzi do samych pasków kodu. Co jest wtedy problemem?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ciemne tło zmieni cyfry, więc kasa przeczyta inny numer</button>
+    <button class="opt">Nie wie, gdzie kod się zaczyna</button>
+    <button class="opt">Skaner przeczyta tylko prawą połowę kodu</button>
+  </div>
+  <div class="fb" hidden data-ok="Pierwszy pasek zlewa się z ciemnym tłem. Bez jasnego marginesu skaner nie widzi, gdzie kod się zaczyna." data-no="Cyfry się nie zmieniają. Problem jest na brzegu: pierwszy pasek zlewa się z ciemnym tłem i skaner nie widzi, gdzie kod się zaczyna."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Pierwszy wzór: 4 z 7</h2>
+  <p>Skaner przeczytał pierwszy wzór: 4 ciemne moduły z 7. Co z tego wynika?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Czyta od tyłu i odwróci wynik</button>
+    <button class="opt">Kod jest uszkodzony</button>
+    <button class="opt">Pierwsza cyfra to 4</button>
+  </div>
+  <div class="fb" hidden data-ok="4 to liczba parzysta, a pierwszy wzór z lewej ma zawsze nieparzystą liczbę ciemnych modułów. Parzysty wzór na starcie to znak, że skaner czyta od końca." data-no="Liczba ciemnych modułów nie jest cyfrą i nie oznacza błędu. Parzysty wzór na samym początku zdradza, że skaner czyta od tyłu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Pierwszy towar z kodem UPC zeskanowany przy kasie to paczka gumy do żucia Wrigley’s Juicy Fruit. Stało się to 26 czerwca 1974 roku w supermarkecie Marsh w Troy w stanie Ohio.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Skaner nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Skaner laserowy nie widzi pasków. Mierzy, ile światła wraca: biel odbija dużo, czerń prawie nic. Fotodioda zamienia to na sygnał.</li>
+    <li>EAN-13 ma 95 modułów. Każda cyfra zajmuje 7 modułów: 2 paski i 2 przerwy.</li>
+    <li>Kod potrzebuje jasnego marginesu, a czerwony laser nie odróżni czerwonego tuszu od białego tła.</li>
+    <li>Pierwszy wzór z lewej jest zawsze nieparzysty, a wzory prawej połowy parzyste. Parzysty wzór na starcie oznacza czytanie od tyłu.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Budowa EAN-13, moduły, wzory L/G/R, cyfra kontrolna: en.wikipedia.org/wiki/International_Article_Number; grandzebu.net/informatique/codbar/ean13-en.htm</p>
+    <p>UPC-A i pierwszy skan (26.06.1974, Troy, Ohio): en.wikipedia.org/wiki/Universal_Product_Code</p>
+    <p>Rozmiar 0,33 mm i ok. 31 mm: gs1uk.org/knowledge-hub/barcodes/how-big-should-a-point-of-sale-barcode-be</p>
+    <p>Margines, druk kodu, czerwony laser i kolory tuszu: gs1us.org/upcs-barcodes-prefixes/how-to-use-your-upc-barcodes/place-barcodes-on-products</p>
+    <p>Budowa skanera laserowego i lustro: en.wikipedia.org/wiki/Barcode_reader; patent US7549587B2 (patents.google.com)</p>
+    <p>Optyka zbierająca światło na fotodiodę: patent US6702184B2 (patents.google.com)</p>
+    <p>Laser a aparat w telefonie, kody QR: dynamsoft.com/blog/insights/laser-barcode-scanners-vs-2d-imagers; automate.org/vision/tech-papers/is-a-laser-scanner-or-an-imager-the-best-choice-for-your-application</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,setup,haptic}=K;
+// ---------- kod EAN-13 ----------
+const NUMBER="5901234123457";
+const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+const G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
+const R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];
+const PARITY=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+NUMBER[0]];
+const DIGITS=[]; // 12 cyfr w paskach: {d, set, bits}
+for(let i=0;i<6;i++){ const s=PARITY[i]; DIGITS.push({d:NUMBER[i+1],set:s,bits:(s=="L"?L:G)[+NUMBER[i+1]]}); }
+for(let i=7;i<13;i++) DIGITS.push({d:NUMBER[i],set:"R",bits:R[+NUMBER[i]]});
+const BITS=[..."101"+DIGITS.slice(0,6).map(x=>x.bits).join("")+"01010"+DIGITS.slice(6).map(x=>x.bits).join("")+"101"].map(c=>c=="1");
+
+// ---------- skaner: przekrój, plamka, sygnał, cyfry ----------
+const QUIET=7, LTOP=50, LH=180, MH=LH/(BITS.length+2*QUIET);
+const MIRROR={x:98,y:112}, LASER={x:62,y:112}, LENS={x:140,y:142}, DIODE={x:44,y:142};
+const bitAt=m=>m>=0&&m<BITS.length?BITS[m]:false;
+function scanState(t,reverse){ const y=reverse? LTOP+LH-4-t*(LH-8) : LTOP+4+t*(LH-8);
+  const m=Math.floor((y-LTOP)/MH)-QUIET; return {y,m,passed: reverse? 94-m : m}; }
+// które cyfry (0..12) już odczytano
+function readDigits(st,reverse,noLens){ const out=new Array(13).fill(false); if(noLens) return out; const k=st.passed;
+  if(!reverse){ for(let i=1;i<=6;i++) if(k>=3+7*i) out[i]=true; if(k>=45) out[0]=true; for(let j=1;j<=6;j++) if(k>=50+7*j) out[6+j]=true; }
+  else { for(let j=1;j<=6;j++) if(k>=3+7*j) out[13-j]=true; for(let i=1;i<=6;i++) if(k>=50+7*i) out[7-i]=true; if(k>=92) out[0]=true; }
+  return out; }
+function drawScanner(cv,t,{noLens=false,reverse=false}={}){
+  const ctx=setup(cv); if(!ctx) return; const st=scanState(t,reverse), lit=!bitAt(st.m)&&t>0.02;
+  const read=readDigits(st,reverse,noLens), n=read.filter(Boolean).length;
+  // statusy
+  const dot=(x,y,f,ring)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); if(ring){ctx.strokeStyle=C.edge;ctx.lineWidth=1;ctx.stroke();} };
+  if(reverse){ const firstEven=st.passed>=10; dot(20,14,firstEven?C.accent:C.edge);
+    text(ctx,(firstEven?"Pierwszy wzór parzysty: czyta od tyłu":"Czyta od dołu kodu").toUpperCase(),30,14,{size:12.5,weight:700}); }
+  else { dot(20,14,noLens?C.bad:C.ok); text(ctx,(noLens?"Sygnał: słaby":"Sygnał: dobry").toUpperCase(),30,14,{size:12.5,weight:700});
+    const lab=(bitAt(st.m)?"Plamka: czarny pasek":"Plamka: białe tło").toUpperCase(); text(ctx,lab,342,14,{size:12.5,weight:700,align:"right"});
+    const tw=ctx.measureText(lab).width; dot(342-tw-10,14,bitAt(st.m)?C.ink:"#fff",true); }
+  ctx.save(); ctx.translate(0,22);
+  const P={x:280,y:st.y};
+  emboss(ctx,rr(252,34,98,214,8),"#E7E2DA",6);
+  ctx.fillStyle="#fff"; ctx.fill(rr(262,LTOP-6,46,LH+12,3));
+  ctx.fillStyle="#1D2329"; BITS.forEach((b,i)=>{ if(b) ctx.fillRect(268,LTOP+(i+QUIET)*MH,34,MH+0.2); });
+  const handle=new Path2D(); handle.moveTo(44,160); handle.lineTo(104,160); handle.lineTo(90,262); handle.quadraticCurveTo(74,268,58,262); handle.closePath();
+  emboss(ctx,handle,C.shell,5); emboss(ctx,rr(104,172,10,26,5),C.accent,2);
+  emboss(ctx,rr(14,70,158,100,24),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(22,78,142,84,18));
+  ctx.fillStyle="rgba(191,214,238,.9)"; const win=rr(160,84,10,72,3); ctx.fill(win); ctx.strokeStyle=C.edge; ctx.lineWidth=.8; ctx.stroke(win);
+  emboss(ctx,rr(26,152,128,7,2),"#C5CCD4",2); ctx.fillStyle="#8E96A1"; for(let x=40;x<=140;x+=22) ctx.fill(rr(x,146,10,6,1.5));
+  const g=lit?1:.35; ctx.beginPath();
+  if(noLens){ ctx.moveTo(P.x,P.y); ctx.lineTo(30,96); ctx.lineTo(30,166); ctx.closePath(); ctx.fillStyle=`rgba(229,72,61,${.07*g})`; ctx.fill(); }
+  else { ctx.moveTo(P.x,P.y); ctx.lineTo(LENS.x,LENS.y-13); ctx.lineTo(LENS.x,LENS.y+13); ctx.closePath();
+    ctx.moveTo(LENS.x,LENS.y-13); ctx.lineTo(DIODE.x+8,DIODE.y); ctx.lineTo(LENS.x,LENS.y+13); ctx.closePath();
+    ctx.fillStyle=`rgba(229,72,61,${.16*g})`; ctx.fill(); }
+  emboss(ctx,rr(26,102,36,20,5),"#7D8590",2); ctx.beginPath(); ctx.arc(60,112,4,0,7); ctx.fillStyle=C.red; ctx.fill();
+  const motor=new Path2D(); motor.arc(MIRROR.x,MIRROR.y+12,8,0,7); emboss(ctx,motor,"#B7BDC5",2);
+  const ox=P.x-MIRROR.x, oy=P.y-MIRROR.y, ol=Math.hypot(ox,oy), bx=ox/ol-1, by=oy/ol, bl=Math.max(.001,Math.hypot(bx,by)), ax=-by/bl*12, ay=bx/bl*12;
+  ctx.beginPath(); ctx.moveTo(MIRROR.x-ax,MIRROR.y-ay); ctx.lineTo(MIRROR.x+ax,MIRROR.y+ay); ctx.strokeStyle=C.accent; ctx.lineWidth=4.5; ctx.lineCap="round"; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(LASER.x,LASER.y); ctx.lineTo(MIRROR.x,MIRROR.y); ctx.lineTo(P.x,P.y); ctx.strokeStyle="rgba(229,72,61,.9)"; ctx.lineWidth=1.6; ctx.lineJoin="round"; ctx.stroke();
+  ctx.beginPath(); ctx.arc(P.x,P.y,6,0,7); ctx.fillStyle="rgba(229,72,61,.25)"; ctx.fill(); ctx.beginPath(); ctx.arc(P.x,P.y,2.5,0,7); ctx.fillStyle=C.red; ctx.fill();
+  const lens=new Path2D(); lens.ellipse(LENS.x,LENS.y,4,14,0,0,7);
+  if(!noLens){ emboss(ctx,lens,"#CFE0F3",2); ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=1; ctx.stroke(lens); }
+  else { ctx.setLineDash([3,3]); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(lens); ctx.setLineDash([]); }
+  emboss(ctx,rr(DIODE.x-8,DIODE.y-8,16,16,3),"#5C6470",2);
+  const hit=noLens?.25:(lit?1:.2); ctx.fillStyle=`rgba(90,139,200,${.4+.6*hit})`; ctx.fillRect(DIODE.x+4,DIODE.y-6,3,12);
+  callout(ctx,"Laser",24,40,40,102); callout(ctx,"Lusterko",86,40,MIRROR.x,MIRROR.y-8);
+  callout(ctx,"Soczewka",150,40,LENS.x,LENS.y-15); callout(ctx,"Fotodioda",120,214,DIODE.x+4,DIODE.y+8);
+  callout(ctx,"Kod kreskowy",200,258,264,226);
+  ctx.restore();
+  // panel sygnału i cyfry
+  const y0=306; inset(ctx,8,y0,344,78,16);
+  text(ctx,"SYGNAŁ Z FOTODIODY",22,y0+16,{size:12.5,weight:700,color:C.sub});
+  const done=n==13;
+  for(let i=0;i<13;i++) text(ctx,read[i]?NUMBER[i]:(noLens&&t>.05?"?":"·"),232+i*9,y0+16,{size:14,weight:700,mono:true,align:"center",color:read[i]?(done?C.accent:C.ink):"rgba(94,104,118,.6)"});
+  const total=BITS.length+2*QUIET, x0=20, wd=320, top=y0+32, sh=36, dx=wd/total;
+  const lvl=i=>{ const v=bitAt(i-QUIET)?0:1; if(!noLens) return v; const nz=Math.sin(i*12.9898)*43758.5453; return .42+.06*v+.16*(nz-Math.floor(nz)-.5); };
+  const cur=st.m+QUIET; let a,b; if(!reverse){a=0;b=Math.min(total,Math.max(0,cur+1));} else {a=Math.max(0,Math.min(total,cur));b=total;}
+  if(t>0.005 && b>a){ ctx.beginPath(); for(let i=a;i<b;i++){ const y=top+sh-3-lvl(i)*(sh-6), x=x0+i*dx; i==a?ctx.moveTo(x,y):ctx.lineTo(x,y); ctx.lineTo(x+dx,y); }
+    ctx.strokeStyle=noLens?"rgba(217,71,59,.8)":C.accent; ctx.lineWidth=1.6; ctx.lineJoin="round"; ctx.stroke(); }
+  return {n, done, passed: st.passed};
+}
+
+// ---------- haczyk: kod do góry nogami ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(40,24,280,150,14),"#E7E2DA",7);
+  ctx.save(); ctx.translate(180,99); ctx.rotate(Math.PI);
+  ctx.fillStyle="#fff"; ctx.fill(rr(-100,-52,200,104,6)); const mw=180/(BITS.length+14);
+  ctx.fillStyle="#1D2329"; BITS.forEach((b,i)=>{ if(b){ const long=i<3||(i>44&&i<50)||i>91; ctx.fillRect(-90+(i+7)*mw,-44,mw+.2,long?72:64);} });
+  ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.textAlign="center"; ctx.fillText("5 901234 123457",0,40); ctx.restore();
+  const x=60+(Math.sin(ph)*.5+.5)*240; ctx.beginPath(); ctx.moveTo(x,10); ctx.lineTo(x,190); ctx.strokeStyle="rgba(229,72,61,.85)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle="rgba(229,72,61,.12)"; ctx.fillRect(x-6,10,12,180); }
+
+// ---------- jedna cyfra z 7 modułów ----------
+function drawDigit(cv,i){ const ctx=setup(cv); if(!ctx) return; const D=DIGITS[i];
+  // miniatura całego kodu z zaznaczoną cyfrą
+  const mw=300/95; ctx.fillStyle="#fff"; ctx.fill(rr(24,10,312,40,4));
+  BITS.forEach((b,k)=>{ if(b){ ctx.fillStyle="#1D2329"; ctx.fillRect(30+k*mw,16,mw+.1,28);} });
+  const start=i<6? 3+7*i : 50+7*(i-6); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(rr(30+start*mw-2,13,7*mw+4,34,3));
+  // powiększenie 7 modułów
+  const bx=40, by=70, w=280/7; let dark=0;
+  for(let k=0;k<7;k++){ const on=D.bits[k]=="1"; if(on) dark++;
+    const p=rr(bx+k*w+3,by,w-6,90,6); if(on) emboss(ctx,p,"#2A3038",3); else { ctx.fillStyle="#fff"; ctx.fill(p); ctx.strokeStyle="rgba(94,104,118,.25)"; ctx.lineWidth=1; ctx.stroke(p); }
+    text(ctx,String(k+1),bx+k*w+w/2,by+104,{size:11,color:C.sub,align:"center"}); }
+  const odd=dark%2==1;
+  text(ctx,`Cyfra ${D.d} · ${i<6?"lewa":"prawa"} połowa`,180,by+132,{size:13,weight:700,align:"center"});
+  text(ctx,`Ciemne moduły: ${dark} (liczba ${odd?"nieparzysta":"parzysta"})`,180,by+152,{size:13,weight:600,align:"center",color:odd?C.accent:C.sub});
+  return dark; }
+
+// ---------- lewa połowa: wzory L i G ----------
+function drawTwelve(cv){ const ctx=setup(cv); if(!ctx) return; const w=50;
+  text(ctx,"Pierwsza cyfra 5 → lewa połowa:",180,14,{size:13,weight:600,align:"center",color:C.sub});
+  for(let i=0;i<6;i++){ const s=PARITY[i], x=30+i*w, p=rr(x+4,30,w-8,56,12);
+    if(s=="L") emboss(ctx,p,C.bg,4); else { ctx.fillStyle=C.accent; ctx.fill(p); }
+    text(ctx,s,x+w/2,52,{size:20,weight:800,align:"center",color:s=="L"?C.ink:"#fff"});
+    text(ctx,DIGITS[i].d,x+w/2,74,{size:12,weight:600,align:"center",color:s=="L"?C.sub:"#fff",mono:true}); }
+  text(ctx,"L: nieparzysta liczba ciemnych, G: parzysta",180,128,{size:12,align:"center",color:C.sub}); }
+
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/700); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastN=0; const slLight=document.getElementById("sl-light");
+const lensOut=K.toggle("tg-lens",["Wyjmij soczewkę","Włóż soczewkę"],()=>{ lastN=0; updLight(); });
+function updLight(){ const t=slLight.value/1000, noLens=lensOut(); document.getElementById("ro-light").textContent=`Ruch lusterka: ${Math.round(t*100)}%`;
+  const r=drawScanner(document.getElementById("cv-light"),t,{noLens}); if(!r) return;
+  if(r.n>lastN) haptic(r.done?"success":"selection"); lastN=r.n;
+  document.getElementById("tx-light").textContent = noLens
+    ? "Bez soczewki do fotodiody dociera bardzo mało odbitego światła. Sygnał jest tak słaby, że gubi się wśród zakłóceń, więc kodu nie da się odczytać."
+    : r.done ? "Plamka przeszła cały kod. Z tego ciągu jasnych i ciemnych błysków skaner odczytał cyfry. Jak, zobaczysz za chwilę."
+    : t<.03 ? "Przeciągnij palcem plamkę lasera w dół kodu, a pod spodem narysuje się sygnał."
+    : "Soczewka zbiera odbite światło na fotodiodę. Ta zamienia je na sygnał elektryczny: dużo światła to wysoki sygnał, mało to niski."; }
+K.hot("cv-light",[{x:124,y:144,w:32,h:40,tap:()=>document.getElementById("tg-lens").click(),hides:["tg-lens"],hint:"Stuknij soczewkę"},{x:78,y:110,w:42,h:50,drag:{slider:"sl-light",axis:"y"},hides:["sl-light"],hint:"Przeciągnij plamkę lasera w dół"},{x:246,y:50,w:114,h:226,drag:{slider:"sl-light",axis:"y"},hides:["sl-light"]}]);
+K.bind("sl-light",updLight); K.onShow["s-light"]=updLight;
+
+let lastDigit=-1; const slDigit=document.getElementById("sl-digit");
+function updDigit(){ const i=+slDigit.value; document.getElementById("ro-digit").textContent=`Pole ${i+1} z 12`;
+  drawDigit(document.getElementById("cv-digit"),i); if(lastDigit>=0&&i!=lastDigit) haptic("selection"); lastDigit=i; }
+K.hot("cv-digit",[{x:20,y:4,w:320,h:52,drag:{slider:"sl-digit",axis:"x"},hides:["sl-digit"],hint:"Przesuń palcem po cyfrach"}]);
+K.bind("sl-digit",updDigit); K.onShow["s-modules"]=updDigit;
+
+K.onShow["s-twelve"]=()=>drawTwelve(document.getElementById("cv-twelve"));
+
+let lastDirN=0; const slDir=document.getElementById("sl-dir");
+function updDir(){ const t=slDir.value/1000; document.getElementById("ro-dir").textContent=`Ruch lusterka: ${Math.round(t*100)}%`;
+  const r=drawScanner(document.getElementById("cv-dir"),t,{reverse:true}); if(!r) return;
+  if(r.n>lastDirN) haptic(r.done?"success":"selection"); lastDirN=r.n;
+  document.getElementById("tx-dir").textContent = r.done ? "Skaner przeczytał kod od końca, a cyfry i tak stoją we właściwej kolejności: 5901234123457. Kasa piknie."
+    : r.passed<10 ? "Kod na rysunku stoi bokiem. Teraz laser czyta go od dołu, czyli od końca. Przeciągnij plamkę palcem w górę i patrz, w jakiej kolejności pojawiają się cyfry."
+    : "Pierwszy wzór ma parzystą liczbę ciemnych modułów. Skaner wie już, że czyta od tyłu, i wpisuje cyfry od końca."; }
+K.hot("cv-dir",[{x:78,y:110,w:42,h:50,drag:{slider:"sl-dir",axis:"y",invert:true},hides:["sl-dir"],hint:"Przeciągnij plamkę lasera w górę"},{x:246,y:50,w:114,h:226,drag:{slider:"sl-dir",axis:"y",invert:true},hides:["sl-dir"]}]);
+K.bind("sl-dir",updDir); K.onShow["s-direction"]=updDir;
+
+K.start();
+</script>
+</body></html>

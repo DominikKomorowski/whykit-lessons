@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Induction hob</title>
+<script type="application/json" id="meta">{"number":2,"slug":"induction-hob","title":{"pl":"Płyta indukcyjna","en":"Induction hob"},"release_date":"2026-12-02","icon":"cooktop.fill","category":"Kitchen"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #002 · Kitchen</p>
+  <h1>How does a cooktop heat when it isn’t hot itself?</h1>
+  <p>Put a pot of water on an induction cooktop. After a few minutes the water boils, while the glass right next to the pot stays cool for a long time. There is no flame under the glass, and no glowing coil.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="A pot of boiling water on an induction cooktop"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>The water in the pot is boiling. Where is the heat that warms it produced?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">In the coil under the glass, which heats like a heating element</button>
+    <button class="opt" data-i="1">In the bottom of the pot itself, where current flows</button>
+    <button class="opt" data-i="2">In the glass, which heats up from underneath</button>
+  </div>
+  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it when we get to the currents in the pot’s base.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-coil" hidden>
+  <h2>There’s a coil under the glass</h2>
+  <p>Under each cooking zone lies a coil: a copper wire wound flat. Current flowing in the wire creates a magnetic field around it, the same kind of field that lets a magnet attract iron.</p>
+  <p>The coil carries alternating current: first one way, then the other. Each time, the field flips along with it. One such cycle is a trip back and forth.</p>
+  <p>The current from a wall outlet makes 50 cycles per second (60 in the US). The cooktop’s electronics turn it into current with typically 25–50 thousand cycles per second.</p>
+  <div class="card"><canvas id="cv-coil" data-h="0.95" aria-label="Cross-section of the coil under the glass and the magnetic field above it"></canvas></div>
+  <div class="center"><span class="readout" id="ro-coil">Time: 10 microseconds</span></div>
+  <input type="range" id="sl-coil" min="0" max="40" value="10" step="1" aria-label="Time within one current cycle">
+  <div class="scale"><span>0 µs</span><span>20 µs</span><span>40 µs</span></div>
+  <p class="sub" id="tx-coil" style="min-height:6em">µs is a microsecond, one millionth of a second. Slide the dot on the current graph with your finger and watch what happens to the field.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-eddy" hidden>
+  <h2>Eddy currents in the pot’s base</h2>
+  <p>The changing field passes through the glass into the metal base of the pot. There it pushes electrons around in circles. This is how eddy currents arise: currents that swirl in the metal like a whirlpool in water.</p>
+  <p>The metal resists these currents, so it heats up, like the element in a kettle. The base itself gets hot, and it heats the water. Glass doesn’t conduct electricity, so it is warmed only by the hot pot.</p>
+  <p>Important: eddy currents appear only when the field is changing. An ordinary magnet placed on a pot won’t heat it.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. The heat is produced in the pot’s base itself. Check it in the drawing." data-no="Your guess: “{typ}”. The coil is not a heating element, and the field doesn’t heat the glass, because no current flows in glass. The heat is produced in the pot’s base itself. Check it in the drawing."></div>
+  <div class="card"><canvas id="cv-eddy" data-h="1" aria-label="Pot on the cooktop, eddy currents in its base"></canvas></div>
+  <div class="center"><span class="readout" id="ro-eddy">Power: 40%</span></div>
+  <input type="range" id="sl-eddy" min="0" max="100" value="40" step="1" aria-label="Cooktop power">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-eddy" style="min-height:6em">Change the power: slide the bar at the bottom of the drawing with your finger and watch the pot’s base.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-pan" hidden>
+  <h2>The pot must be magnetic</h2>
+  <p>A base made of iron or of steel that a magnet sticks to works best. In such metal the field concentrates right at the surface of the base. Eddy currents flow there in a thin layer, so they’re “squeezed” and produce a lot of heat.</p>
+  <p>Aluminum and copper conduct electricity very well and are not magnetic. Current flows in them easily, so it produces little heat. A regular cooktop will barely warm them and often won’t start heating at all. In glass, no current flows at all.</p>
+  <p>Hence the test: hold a magnet to the base. If it sticks firmly, the pot will work.</p>
+  <div class="card"><canvas id="cv-pan" data-h="0.85" aria-label="Steel and aluminum pots on the cooktop, magnet test"></canvas></div>
+  <button class="chip" id="tg-pan" aria-pressed="false">Switch to aluminum</button>
+  <p class="sub" id="tx-pan" style="margin-top:12px;min-height:6em">Steel pot: the magnet sticks, and the base heats up quickly.</p>
+  <details><summary>Deeper: cooktops for any metal</summary><div>
+    <p>Many aluminum pots have a steel plate built into the base. It is the plate that heats up from the field and passes the heat on to the rest of the pot. That’s why it’s worth testing the base itself with a magnet.</p>
+    <p>There are also “all-metal” cooktops. They work at a much higher frequency, meaning more cycles per second, and so they heat aluminum and copper too.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-gap" hidden>
+  <h2>The field weakens with distance</h2>
+  <p>The magnetic field is strongest right above the coil and quickly weakens higher up. That’s why the pot must sit flat on the glass, over the center of the cooking zone.</p>
+  <p>The cooktop checks whether the pot is drawing power. If nothing is on the zone or the pot is too far away, it may decide there is no pot and stop heating.</p>
+  <div class="card"><canvas id="cv-gap" data-h="1" aria-label="A pot lifted above the cooktop glass"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gap">Gap: 0 mm</span></div>
+  <input type="range" id="sl-gap" min="0" max="30" value="0" step="1" aria-label="Gap between pot and glass">
+  <div class="scale"><span>0 mm</span><span>15 mm</span><span>30 mm</span></div>
+  <p class="sub" id="tx-gap" style="min-height:6em">Lift the pot above the glass with your finger.</p>
+  <details><summary>Deeper: magnetism heats a little too</summary><div>
+    <p>In steel and iron, the changing field keeps flipping the metal’s magnetization back and forth. That also produces some heat, but less than 10% of the total. The rest comes from eddy currents.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how an induction cooktop heats. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Let’s go</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Aluminum pot</h2>
+  <p>You put a pot made entirely of aluminum on a regular induction cooktop. A magnet doesn’t stick to it. What will happen?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It will heat up faster because it conducts well</button>
+    <button class="opt">It will heat up the same as a steel one</button>
+    <button class="opt">It will barely heat up, or the cooktop won’t start</button>
+  </div>
+  <div class="fb" hidden data-ok="Aluminum is not magnetic and conducts electricity very easily. Eddy currents produce little heat in it, and the cooktop often doesn’t start heating at all." data-no="Good conductivity actually gets in the way here: current flows easily in aluminum and produces little heat. On top of that, aluminum isn’t magnetic. A regular cooktop will barely warm it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Warm glass</h2>
+  <p>Soup has been simmering for 20 minutes. You lift the pot off and see that the glass in that spot is hot. Where did that heat come from?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">From the hot base of the pot</button>
+    <button class="opt">From the coil, which heats like a heating element</button>
+    <button class="opt">From the field, which heats the glass too</button>
+  </div>
+  <div class="fb" hidden data-ok="Glass doesn’t conduct electricity, so the field doesn’t heat it. It was warmed by the hot base that sat on it. That’s why it can be hot after cooking." data-no="The field heats only metal in which eddy currents flow. There are none in the glass. It was warmed by the pot’s hot base that sat on it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>The magnet falls off</h2>
+  <p>You have a shiny stainless steel pot. A magnet doesn’t stay on its base. What should you expect on a regular cooktop?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will heat up, because it’s steel after all</button>
+    <button class="opt">The cooktop probably won’t heat it</button>
+    <button class="opt">It will heat up, but only at full power</button>
+  </div>
+  <div class="fb" hidden data-ok="Not all stainless steel is magnetic. The magnet test is what counts, not the name of the metal. If the magnet falls off, the pot probably won’t work." data-no="Not all stainless steel is magnetic. When a magnet falls off the base, eddy currents produce little heat and a regular cooktop probably won’t heat the pot."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Direct current in the coil</h2>
+  <p>Someone modified the cooktop so the coil carries direct current, always in one direction. What will happen to the base of a steel pot?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It will get hotter because the current never stops</button>
+    <button class="opt">It will heat up just as usual</button>
+    <button class="opt">It will stay cold because the field doesn’t change</button>
+  </div>
+  <div class="fb" hidden data-ok="Eddy currents appear only when the field changes. Direct current gives a constant field, like an ordinary magnet, so the base doesn’t heat." data-no="What matters is the change in the field, not the field itself. Direct current gives a constant field, like an ordinary magnet. Then no eddy currents arise and the base stays cold."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Pot on a trivet</h2>
+  <p>A steel pot sits on the cooktop, but on a wooden trivet 2 cm (0.8 in) thick. What will happen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will heat up the same; wood doesn’t get in the way</button>
+    <button class="opt">It will heat up much more weakly, or not at all</button>
+    <button class="opt">It will get hotter because wood holds heat</button>
+  </div>
+  <div class="fb" hidden data-ok="The field weakens quickly with distance. 2 cm above the glass the eddy currents in the base are weak, and the cooktop may decide there is no pot." data-no="The wood isn’t the problem here, the distance is. The field weakens quickly, so 2 cm above the glass the base heats much more weakly or not at all."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In the mid-1950s, Frigidaire showed an induction range in a traveling exhibit. It heated a pot of water even though a newspaper lay between the range and the pot. This was meant to show that it was convenient and safe. The range never went on sale.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. An induction cooktop holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>There is a coil under the glass. It carries alternating current at typically 25–50 thousand cycles per second, so its magnetic field keeps flipping.</li>
+    <li>The changing field induces eddy currents in the pot’s base. The metal resists them and the base heats up. A constant field, like an ordinary magnet, doesn’t heat.</li>
+    <li>Glass doesn’t conduct electricity. It heats up only from the pot’s hot base.</li>
+    <li>The pot needs a magnetic base (magnet test) and must sit flat on the glass, because the field weakens quickly with distance. Aluminum, copper and glass don’t work on a regular cooktop.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Coil, 25–50 kHz current, eddy currents, ferromagnetic pots, aluminum and copper, glass heated only by the pot, field drop-off with distance, pot detection, hysteresis below 10%, all-metal cooktops, the Frigidaire newspaper demo: en.wikipedia.org/wiki/Induction_cooking</p>
+    <p>Outlet current in Poland, 50 Hz: en.wikipedia.org/wiki/Mains_electricity_by_country</p>
+    <p>Eddy currents and their heat: en.wikipedia.org/wiki/Eddy_current</p>
+    <p>Magnet test, aluminum with a steel plate in the base, glass, aluminum and copper: choice.com.au/home-and-living/kitchen/cookware/buying-guides/induction-cookware</p>
+    <p>Magnet test: ikea.com/se/en/customer-service/knowledge/articles/2e9907ee-e216-4806-bd00-e02cgc741b1d.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+
+// ---------- common ----------
+const GLASS="#3F4650", COPPER="#C58B5E", BX=[120,240], WIRES=[-22.5,-7.5,7.5,22.5];
+function hex(c){ return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); }
+function mix(a,b,t){ const A=hex(a),B=hex(b); return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")})`; }
+function status(ctx,label,col){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,label.toUpperCase(),30,14,{size:12.5,weight:700}); }
+// szyba (gy = górna krawędź) i wnętrze płyty pod nią
+function hob(ctx,gy,depth){ ctx.fillStyle=C.cavity; ctx.fill(rr(20,gy+10,320,depth,[0,0,10,10]));
+  emboss(ctx,rr(16,gy,328,10,3),GLASS,3); }
+// przekrój cewki: 2 wiązki drutów; I = prąd (-1..1), znak = kierunek
+function coil(ctx,cy,I){ BX.forEach((bx,b)=>WIRES.forEach(o=>{ const x=bx+o, p=new Path2D(); p.arc(x,cy,6,0,7); emboss(ctx,p,COPPER,2);
+    if(Math.abs(I)<0.08) return; const into=(I>0)==(b==0); ctx.save(); ctx.globalAlpha=Math.min(1,Math.abs(I)*1.3);
+    ctx.strokeStyle="#fff"; ctx.fillStyle="#fff"; ctx.lineWidth=1.6;
+    if(into){ ctx.beginPath(); ctx.moveTo(x-3,cy-3); ctx.lineTo(x+3,cy+3); ctx.moveTo(x+3,cy-3); ctx.lineTo(x-3,cy+3); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(x,cy,2,0,7); ctx.fill(); } ctx.restore(); })); }
+// linie pola wokół wiązek drutów; strzałki na górze pokazują kierunek
+function loops(ctx,cy,I,rys,alpha=1){ if(Math.abs(I)<0.04) return; const a=Math.min(1,Math.abs(I))*alpha, rxs=[38,48,58];
+  ctx.save(); ctx.globalAlpha=a*.85; ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=1.6;
+  BX.forEach((bx,b)=>rys.forEach((ry,k)=>{ ctx.beginPath(); ctx.ellipse(bx,cy,rxs[k],ry,0,0,7); ctx.stroke();
+    const d=(b==0?1:-1)*(I>0?1:-1), x=bx, y=cy-ry; ctx.beginPath(); ctx.moveTo(x+5*d,y); ctx.lineTo(x-3*d,y-4); ctx.lineTo(x-3*d,y+4); ctx.closePath(); ctx.fill(); }));
+  ctx.restore(); }
+// garnek: ściany, dno (kolor = temperatura), woda, pęcherzyki
+function pot(ctx,x0,x1,top,by,bottomCol,{bubbles=0,ph=0,hot=0}={}){
+  ctx.fillStyle=C.water; ctx.fillRect(x0+8,top+26,x1-x0-16,by-top-26);
+  for(let i=0;i<bubbles;i++){ const bx=x0+22+((i*53)%(x1-x0-44)), span=by-top-36, y=by-6-((i*29+ph*40)%span); ctx.beginPath(); ctx.arc(bx,y,2.5+(i%3),0,7);
+    ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.2; ctx.stroke(); }
+  emboss(ctx,rr(x0-14,top+12,16,8,3),C.metal,2); emboss(ctx,rr(x1-2,top+12,16,8,3),C.metal,2);
+  emboss(ctx,rr(x0,top,8,by-top+12,3),C.metal,3); emboss(ctx,rr(x1-8,top,8,by-top+12,3),C.metal,3);
+  emboss(ctx,rr(x0,by,x1-x0,12,4),bottomCol,3);
+  if(hot>0){ ctx.fillStyle=`rgba(224,122,60,${hot})`; ctx.fill(rr(x0+2,by+8,x1-x0-4,4,2)); } }
+
+// ---------- haczyk ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const gy=166;
+  hob(ctx,gy,34);
+  pot(ctx,110,250,70,154,C.metal,{bubbles:7,ph});
+  for(let i=0;i<3;i++){ const x=150+i*30, o=Math.sin(ph*2+i)*4; ctx.beginPath(); ctx.moveTo(x,60); ctx.bezierCurveTo(x+8+o,48,x-8+o,36,x+o,22);
+    ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=2; ctx.lineCap="round"; ctx.stroke(); }
+  callout(ctx,"Glass: cool",58,130,58,gy+2); }
+
+// ---------- cewka i pole ----------
+const T=40; // µs na jeden cykl (25 kHz)
+const cur=t=>Math.sin(2*Math.PI*t/T);
+const mikro=n=>n==1?"microsecond":"microseconds";
+function drawCoil(cv,t){ const ctx=setup(cv); if(!ctx) return; const I=cur(t), gy=128, cy=166;
+  status(ctx, Math.abs(I)<.1?"Current and field: almost zero":I>0?"Field points down":"Field points up", Math.abs(I)<.1?C.edge:C.accent);
+  hob(ctx,gy,78); coil(ctx,cy,I); loops(ctx,cy,I,[20,32,44]);
+  if(Math.abs(I)>.1){ const L=56*Math.abs(I), d=I>0?1:-1; arrow(ctx,180,140-d*L/2,180,140+d*L/2,C.accent,3); }
+  callout(ctx,"Magnetic field",92,48,91,124); callout(ctx,"Glass",318,48,318,gy+2);
+  callout(ctx,"Coil (wound wire)",180,228,142.5,cy+6);
+  const y0=244; inset(ctx,8,y0,344,92,16);
+  text(ctx,"CURRENT IN THE COIL",22,y0+16,{size:12.5,weight:700,color:C.sub});
+  const x0=30, w=300, mid=y0+50, A=20;
+  ctx.beginPath(); ctx.moveTo(x0,mid); ctx.lineTo(x0+w,mid); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); for(let i=0;i<=120;i++){ const x=x0+w*i/120, y=mid-A*Math.sin(2*Math.PI*i/120); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  const cx=x0+w*t/T; ctx.beginPath(); ctx.moveTo(cx,y0+28); ctx.lineTo(cx,y0+72); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,mid-A*I,4.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  text(ctx,"0 µs",x0,y0+82,{size:12,color:C.sub}); text(ctx,"40 µs",x0+w,y0+82,{size:12,color:C.sub,align:"right"});
+  return I; }
+
+// ---------- prądy wirowe ----------
+function drawEddy(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=p/100, gy=156, cy=190, by=140;
+  status(ctx, f==0?"Eddy currents: none":f<.35?"Eddy currents: weak":f<.7?"Eddy currents: medium":"Eddy currents: strong", f==0?C.edge:C.accent);
+  hob(ctx,gy,74);
+  if(f>0){ ctx.fillStyle=`rgba(224,122,60,${.35*f})`; ctx.fillRect(80,gy,200,10); }
+  coil(ctx,cy,f>0?Math.sqrt(f):0); loops(ctx,cy,f>0?Math.max(.25,Math.sqrt(f)):0,[18,32,46]);
+  pot(ctx,80,280,44,by,mix(C.metal,C.hot,f),{bubbles:Math.round(f*9),hot:f*.9});
+  text(ctx,"Water",250,88,{size:12.5,color:C.sub,align:"center"});
+  callout(ctx,"Glass",40,132,40,gy+2); callout(ctx,"Pot base",320,112,276,146); callout(ctx,"Coil",180,248,142.5,cy+6);
+  // dno z góry
+  const y0=262; inset(ctx,8,y0,344,90,16); const ox=64, oy=y0+45;
+  const disk=new Path2D(); disk.arc(ox,oy,34,0,7); emboss(ctx,disk,mix(C.metal,C.hot,f),3);
+  if(f>0){ ctx.save(); ctx.globalAlpha=Math.sqrt(f); ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=2;
+    [26,17,8].forEach(r=>{ ctx.beginPath(); ctx.arc(ox,oy,r,0,7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ox-5,oy-r); ctx.lineTo(ox+3,oy-r-4); ctx.lineTo(ox+3,oy-r+4); ctx.closePath(); ctx.fill(); });
+    ctx.restore(); }
+  text(ctx,"POT BASE FROM ABOVE",116,y0+20,{size:12.5,weight:700,color:C.sub});
+  text(ctx,f==0?"No eddy currents":"Eddy currents swirl in circles",116,y0+42,{size:12.5});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(116,y0+58,216,12,6));
+  if(f>0){ ctx.fillStyle=C.hot; ctx.fill(rr(116,y0+58,Math.max(12,216*f),12,6)); } }
+
+// ---------- stal czy aluminium ----------
+function drawPan(cv,alu){ const ctx=setup(cv); if(!ctx) return; const gy=166, cy=202, by=150;
+  status(ctx, alu?"Cooktop not heating":"Base is heating", alu?C.bad:C.ok);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,alu?[22,40,62]:[18,30,44]);
+  pot(ctx,80,280,50,by,alu?"#D7DBE0":mix(C.metal,C.hot,.75),{bubbles:alu?0:6,hot:alu?0:.9});
+  const mag=alu?rr(300,gy-12,24,12,3):rr(280,96,12,24,3); emboss(ctx,mag,C.red,2);
+  callout(ctx,"Magnet",alu?312:318,alu?110:62,alu?312:290,alu?gy-12:96);
+  text(ctx,alu?"Aluminum: current flows easily, little heat":"Steel: currents in a thin layer of the base",180,270,{size:12.5,align:"center",color:C.sub}); }
+
+// ---------- odstęp od szyby ----------
+const heatAt=d=>Math.exp(-d/8);
+function drawGap(cv,d){ const ctx=setup(cv); if(!ctx) return; const gy=226, cy=262, h=heatAt(d), by=gy-2*d-12;
+  status(ctx, h>.6?"Heating strongly":h>.2?"Heating weaker":"Barely heating", h>.6?C.ok:h>.2?C.accent:C.bad);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,[18,30,44]);
+  pot(ctx,80,280,by-86,by,mix(C.metal,C.hot,h),{bubbles:Math.round(h*8),hot:h*.9});
+  if(d>=3){ const x=302, y1=by+12, y2=gy; ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,y1); ctx.lineTo(x,y2);
+    ctx.moveTo(x-5,y1); ctx.lineTo(x+5,y1); ctx.moveTo(x-5,y2); ctx.lineTo(x+5,y2); ctx.stroke(); text(ctx,`${d} mm`,310,(y1+y2)/2,{size:12.5}); }
+  callout(ctx,"Glass",40,196,40,gy+2);
+  const y0=312; inset(ctx,8,y0,344,40,16);
+  text(ctx,"BASE HEATING",22,y0+20,{size:12.5,weight:700,color:C.sub});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(126,y0+14,210,12,6)); ctx.fillStyle=C.hot; ctx.fill(rr(126,y0+14,Math.max(12,210*h),12,6));
+  return h; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastSign=0; const slCoil=document.getElementById("sl-coil");
+function updCoil(){ const t=+slCoil.value; document.getElementById("ro-coil").textContent=`Time: ${t} ${mikro(t)}`;
+  const I=drawCoil(document.getElementById("cv-coil"),t); if(I===undefined) return;
+  const s=Math.abs(I)<.1?0:Math.sign(I); if(s!=0&&lastSign!=0&&s!=lastSign) haptic("selection"); if(s!=0) lastSign=s;
+  document.getElementById("tx-coil").textContent = s==0
+    ? "The current is just reversing direction. For a split second the field almost vanishes. µs is a microsecond, one millionth of a second."
+    : s>0 ? "Current flows one way, and the field above the coil points down. It passes through the glass and reaches above it."
+    : "Current flows the other way and the field has flipped: it now points up. A full cycle here takes 40 µs, which is 25 thousand cycles per second."; }
+K.hot("cv-coil",[{x:16,y:244,w:328,h:92,drag:{slider:"sl-coil",axis:"x"},hides:["sl-coil"],hint:"Slide the dot along the graph"}]);
+K.bind("sl-coil",updCoil); K.onShow["s-coil"]=updCoil;
+
+let lastBand=-1; const slEddy=document.getElementById("sl-eddy");
+function updEddy(){ const p=+slEddy.value; document.getElementById("ro-eddy").textContent=`Power: ${p}%`;
+  drawEddy(document.getElementById("cv-eddy"),p);
+  const band=p==0?0:p<35?1:p<70?2:3; if(lastBand>=0&&band!=lastBand) haptic("selection"); lastBand=band;
+  document.getElementById("tx-eddy").textContent = band==0
+    ? "Cooktop off: no current in the coil. There is no field and no eddy currents, so the base is at room temperature."
+    : band==1 ? "A weak field gives weak eddy currents. The base heats slowly, and the glass under it warms only from the pot."
+    : band==2 ? "A stronger field, stronger eddy currents. The base heats faster and the water starts to bubble."
+    : "Full power: strong eddy currents quickly heat the base. The glass next to the pot stays cool, because no current flows in it."; }
+K.hot("cv-eddy",[{x:104,y:300,w:244,h:50,drag:{slider:"sl-eddy",axis:"x"},hides:["sl-eddy"],hint:"Slide the power bar"}]);
+K.bind("sl-eddy",updEddy); K.onShow["s-eddy"]=updEddy;
+
+const isAlu=K.toggle("tg-pan",["Switch to aluminum","Switch to steel"],()=>updPan());
+function updPan(){ const alu=isAlu(); drawPan(document.getElementById("cv-pan"),alu);
+  document.getElementById("tx-pan").textContent = alu
+    ? "Aluminum pot: the magnet falls off. The field passes through the base, current flows in it easily and produces little heat. The cooktop decides there’s nothing to heat."
+    : "Steel pot: the magnet sticks. The field concentrates at the surface of the base, and eddy currents in a thin layer heat it quickly."; }
+K.hot("cv-pan",[{x:62,y:44,w:268,h:120,tap:()=>document.getElementById("tg-pan").click(),hides:["tg-pan"],hint:"Tap the pot to swap it"}]);
+K.onShow["s-pan"]=updPan;
+
+let lastGap=-1; const slGap=document.getElementById("sl-gap");
+function updGap(){ const d=+slGap.value; document.getElementById("ro-gap").textContent=`Gap: ${d} mm`;
+  const h=drawGap(document.getElementById("cv-gap"),d); if(h===undefined) return;
+  const band=h>.6?0:h>.2?1:2; if(lastGap>=0&&band!=lastGap) haptic("selection"); lastGap=band;
+  document.getElementById("tx-gap").textContent = d==0
+    ? "The pot sits flat on the glass, right above the coil. The field in the base is strongest and the base heats strongly."
+    : band<2 ? "The pot is higher, so a weaker field reaches the base. Eddy currents weaken and the base heats more slowly."
+    : "This high up the field is already weak. Eddy currents in the base are weak, and the cooktop may decide there is no pot."; }
+K.hot("cv-gap",[{x:62,y:60,w:236,h:168,drag:{slider:"sl-gap",axis:"y",invert:true},hides:["sl-gap"],hint:"Lift the pot with your finger"}]);
+K.bind("sl-gap",updGap); K.onShow["s-gap"]=updGap;
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Rękawiczki do ekranu</title>
+<script type="application/json" id="meta">{"number":7,"slug":"touchscreen-gloves","title":{"pl":"Rękawiczki do ekranu","en":"Touchscreen gloves"},"release_date":"2026-12-07","icon":"hand.raised.fill","category":"Ubrania"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #007 · Ubrania</p>
+  <h1>Czemu ekran nie czuje palca w rękawiczce?</h1>
+  <p>Na mrozie dotykasz ekranu w wełnianej rękawiczce i nic. Telefon zachowuje się, jakby Cię nie było.</p>
+  <p>W rękawiczce „dotykowej” ekran reaguje od razu. A z wierzchu obie wyglądają prawie tak samo.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Dwa telefony: dotyk w zwykłej i w dotykowej rękawiczce"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Rękawiczka dotykowa też jest zrobiona z dzianiny. Dlaczego ekran ją wyczuwa, a zwykłą nie?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Ma cieńsze opuszki, więc palec jest bliżej szkła</button>
+    <button class="opt" data-i="1">Ma w opuszkach nitki, które przewodzą prąd</button>
+    <button class="opt" data-i="2">Jej opuszki są szorstkie i mocniej trą o szkło</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy nitkach w opuszkach.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-field" hidden>
+  <h2>Ekran szuka przewodnika</h2>
+  <p>Krótkie przypomnienie z lekcji o ekranie dotykowym. Pod szkłem leży siatka przezroczystych elektrod, czyli pasków, które przewodzą prąd. Kontroler (mały układ elektroniczny) stale mierzy między nimi pole elektryczne.</p>
+  <p>Ciało przewodzi prąd. Palec przy szkle przejmuje część pola, a kontroler widzi ten spadek. Nacisku ekran nie mierzy.</p>
+  <p>Dlatego zadziała też kiełbaska trzymana w dłoni. Jest wilgotna i słona, więc przewodzi prąd podobnie jak palec. Plastikowy długopis prądu nie przewodzi i pola prawie nie zmienia.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-layer" hidden>
+  <h2>Wełna to izolator i dystans</h2>
+  <p>Wełna i poliester nie przewodzą prądu. To izolatory. Między ich włóknami jest jeszcze powietrze, które też nie przewodzi.</p>
+  <p>Rękawiczka odsuwa więc palec od szkła i nic go ze szkłem nie łączy. Im dalej palec, tym słabiej zmienia pole. Kontroler uznaje dotyk dopiero wtedy, gdy zmiana przekroczy próg.</p>
+  <div class="card"><canvas id="cv-layer" data-h="0.96" aria-label="Przekrój: palec w rękawiczce nad szkłem ekranu i siła sygnału"></canvas></div>
+  <div class="center"><span class="readout" id="ro-layer">Grubość: 0 mm</span></div>
+  <input type="range" id="sl-layer" min="0" max="40" value="0" step="1" aria-label="Grubość rękawiczki">
+  <div class="scale"><span>0 mm</span><span>2 mm</span><span>4 mm</span></div>
+  <button class="chip" id="tg-thread" aria-pressed="false"></button>
+  <p class="sub" id="tx-layer" style="margin-top:12px;min-height:6em">Pociągnij palec na rysunku w górę, żeby założyć coraz grubszą rękawiczkę.</p>
+  <p class="note">Liczby na rysunku są poglądowe.</p>
+  <details><summary>Głębiej: czemu odległość tak szkodzi</summary><div>
+    <p>Elektroda pod szkłem i palec działają jak dwie płytki kondensatora. Pojemność takiej pary maleje, gdy płytki się oddalają. W prostym modelu dwóch płaskich płytek dwa razy większy odstęp daje dwa razy mniejszą pojemność.</p>
+    <p>Grubość rękawiczki dokłada się więc do grubości szkła. Palec jest dalej, jego wpływ na pole słabnie, a zmiana może nie dojść do progu.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-threads" hidden>
+  <h2>Nitki, które przewodzą</h2>
+  <p>W opuszki rękawiczki dotykowej wplata się nitki, które przewodzą prąd. Często to nylon pokryty cienką warstwą srebra. Używa się też przędzy z miedzią albo z włóknem węglowym.</p>
+  <p>Taka nitka od środka dotyka skóry, a z zewnątrz szkła. Tworzy przewodzący most. Dla ekranu opuszka staje się przedłużeniem palca.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Zobacz na suwaku, co robią te nitki." data-no="Twój typ: „{typ}”. Ekran nie mierzy nacisku ani tarcia, a cieńsza wełna nadal jest izolatorem. Decyduje przewodzący most od palca do szkła. Zobacz to na suwaku."></div>
+  <div class="card"><canvas id="cv-threads" data-h="0.82" aria-label="Powiększona opuszka rękawiczki: nitki zwykłe i przewodzące"></canvas></div>
+  <div class="center"><span class="readout" id="ro-threads">Nitki przewodzące: 0%</span></div>
+  <input type="range" id="sl-threads" min="0" max="100" value="0" step="5" aria-label="Udział nitek przewodzących w opuszce">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-threads" style="margin-top:12px;min-height:6em">Przesuwaj palcem w prawo po opuszce i wplataj w nią coraz więcej przewodzących nitek.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-practice" hidden>
+  <h2>Rękawiczka dotykowa w praktyce</h2>
+  <p>Często przewodzące nitki są tylko w kciuku i palcu wskazującym, bo nimi najczęściej obsługuje się telefon.</p>
+  <p>Ważne, żeby przewodzący materiał szedł na wylot: od strony palca do strony ekranu. Łatka naklejona tylko z wierzchu, nad grubą podszewką, nie łączy się ze skórą. Może więc działać słabo.</p>
+  <p>Niektóre telefony mają ustawienie większej czułości ekranu, np. do rękawiczek. Kontroler obniża wtedy próg i łapie słabszy sygnał. Pomaga to przy cienkich rękawiczkach, ale ekran częściej reaguje na przypadkowe dotknięcia.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działają rękawiczki do ekranu. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Cienka czy gruba</h2>
+  <p>Masz cienką i grubą rękawiczkę z wełny. Żadna nie ma przewodzących nitek. Przy której ekran dostanie silniejszy sygnał?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Przy grubej, bo mocniej przylega do szkła</button>
+    <button class="opt">Przy obu taki sam, bo to ta sama wełna</button>
+    <button class="opt">Przy cienkiej, bo palec jest bliżej szkła</button>
+  </div>
+  <div class="fb" hidden data-ok="Wełna nie przewodzi, więc liczy się odległość palca od szkła. Cieńsza warstwa mniej go odsuwa i sygnał słabnie mniej. Czy przekroczy próg, to osobna sprawa." data-no="Wełna nie przewodzi prądu, więc decyduje odległość palca od szkła. Cieńsza warstwa to palec bliżej szkła i silniejszy sygnał."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Zamiast rysika</h2>
+  <p>Nie masz rysika, a palce są w zwykłych rękawiczkach. Którą z tych rzeczy, trzymaną w dłoni, ekran wyczuje jak palec?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Kiełbaskę prosto z lodówki</button>
+    <button class="opt">Plastikową łyżeczkę</button>
+    <button class="opt">Gumkę do mazania</button>
+  </div>
+  <div class="fb" hidden data-ok="Kiełbaska jest wilgotna i słona, więc przewodzi prąd. Podbiera pole jak palec. Plastik i guma to izolatory." data-no="Plastik i guma to izolatory i pola prawie nie zmieniają. Kiełbaska jest wilgotna i słona, więc przewodzi prąd jak palec."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Wytarte opuszki</h2>
+  <p>Po dwóch zimach przewodzące nitki w opuszce się wytarły. Zostało ich niewiele. Co się dzieje?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ekran reaguje lepiej, bo opuszka jest cieńsza</button>
+    <button class="opt">Sygnał słabnie i ekran może przestać reagować</button>
+    <button class="opt">Nic się nie zmienia, jeśli mocniej naciśniesz</button>
+  </div>
+  <div class="fb" hidden data-ok="Mniej nitek to mniej przewodzących mostów od palca do szkła. Sygnał słabnie i może spaść poniżej progu." data-no="Ekran nie mierzy nacisku. Mniej przewodzących nitek to słabszy most od palca do szkła, więc sygnał może spaść poniżej progu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Większa czułość</h2>
+  <p>W ustawieniach telefonu włączasz większą czułość ekranu. Co się zmienia?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Ekran zaczyna mierzyć siłę nacisku</button>
+    <button class="opt">Wełna zaczyna przewodzić prąd</button>
+    <button class="opt">Słabszy sygnał wystarcza do dotyku</button>
+  </div>
+  <div class="fb" hidden data-ok="Większa czułość to niższy próg. Słaby sygnał przez cienką rękawiczkę może go przekroczyć. Ceną są częstsze przypadkowe dotknięcia." data-no="Rękawiczka się nie zmienia i nacisk dalej się nie liczy. Zmienia się próg: kontroler uznaje za dotyk słabszy sygnał niż zwykle."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Łatka z wierzchu</h2>
+  <p>Ktoś nakleił przewodzącą łatkę na wierzch grubej rękawicy z ocieploną podszewką. Jak to zadziała?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Może słabo: łatki nie łączy z palcem nic, co przewodzi</button>
+    <button class="opt">Jak goły palec, bo sama łatka przewodzi prąd</button>
+    <button class="opt">Lepiej niż goły palec, bo łatka jest szersza</button>
+  </div>
+  <div class="fb" hidden data-ok="Łatka przewodzi, ale od palca dzieli ją gruba podszewka, czyli izolator. Przewodzący most musi iść od skóry aż do szkła." data-no="Sama łatka to za mało. Od palca dzieli ją gruba podszewka, czyli izolator. Przewodzący most musi iść od skóry aż do szkła."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Zimą 2010 roku w Korei Południowej mocno wzrosła sprzedaż mrożonych kiełbasek firmy CJ. Media pisały, że kupujący używali ich jak rysika do iPhone’a, żeby na mrozie nie zdejmować rękawiczek.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Zima Ci niestraszna."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Ekran dotykowy w telefonie reaguje na przewodnik połączony z ciałem: palec, rysik z przewodzącą końcówką, nawet kiełbaskę w dłoni. Plastik i guma nie działają, a nacisk nic nie daje.</li>
+    <li>Wełna i poliester to izolatory. Odsuwają palec od szkła, więc sygnał słabnie. Im grubsza warstwa, tym słabszy sygnał.</li>
+    <li>Rękawiczka dotykowa ma w opuszkach przewodzące nitki, np. posrebrzany nylon. Muszą łączyć skórę ze szkłem. Gdy się wytrą, sygnał słabnie.</li>
+    <li>Większa czułość ekranu to niższy próg. Pomaga przy cienkich rękawiczkach, ale ekran częściej reaguje przypadkiem.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Ekran pojemnościowy reaguje na przewodnik, ciało przewodzi, zwykłe rękawiczki nie działają, przewodzące rysiki i rękawiczki, większa czułość a fałszywe dotknięcia: en.wikipedia.org/wiki/Touchscreen</p>
+    <p>Pojemność maleje z odstępem płytek (C = εA/d): en.wikipedia.org/wiki/Capacitor</p>
+    <p>Posrebrzany nylon, nitki w kciuku i palcu wskazującym, przewodzenie od strony palca na zewnątrz, wady naklejanych łatek: patent US8528117B2 (patents.google.com/patent/US8528117B2)</p>
+    <p>Przędza z miedzią w opuszkach: gearpatrol.com/outdoors/smartphone-compatible-gloves-explained</p>
+    <p>Włókna węglowe w opuszkach, zwykłe rękawiczki z materiałów izolujących: franz-mensch.de/en/faq/touchscreen-gloves</p>
+    <p>Kiełbaski CJ jako rysik w Korei Południowej, 2010: engadget.com/2010/03/05/sausage-stylus-comes-to-the-us</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const GLASS="rgba(191,214,238,.95)", FABRIC="#D9D0C4", FIBER="rgba(140,124,104,.45)", THR=40;
+const fmt=v=>v.toFixed(1).replace(".",",");
+
+// ---------- wspólne: status, panel sygnału, szkło z elektrodami ----------
+function status(ctx,on,txt){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.ok:C.edge; ctx.fill();
+  text(ctx,txt.toUpperCase(),30,14,{size:12.5,weight:700}); }
+function panel(ctx,y0,s){ inset(ctx,8,y0,344,64,16);
+  text(ctx,"SYGNAŁ W PUNKCIE POMIARU",22,y0+16,{size:12.5,weight:700,color:C.sub});
+  text(ctx,`${Math.round(s)}%`,338,y0+16,{size:13,weight:700,align:"right",mono:true,color:s>=THR?C.accent:C.sub});
+  const bx=22, bw=316, by=y0+28; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
+  if(s>0.5){ ctx.fillStyle=s>=THR?C.accent:C.edge; ctx.fill(rr(bx,by,Math.max(12,bw*s/100),12,6)); }
+  const tx=bx+bw*THR/100; ctx.beginPath(); ctx.moveTo(tx,by-3); ctx.lineTo(tx,by+15); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"próg",tx,y0+54,{size:12,weight:600,align:"center",color:C.sub}); }
+// szkło od gy do gy+gh, pod nim komora z elektrodami; zwraca y elektrod
+const ELX=[60,120,180,240,300];
+function screenBase(ctx,gy,gh,lit){ const by=gy+gh;
+  emboss(ctx,rr(14,by,332,30,8),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(22,by+4,316,20,5));
+  ctx.fillStyle=GLASS; const g=rr(14,gy,332,gh,3); ctx.fill(g); ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=1; ctx.stroke(g);
+  const ey=by+11; ELX.forEach(x=>{ const a=lit(x); ctx.fillStyle=a>0?`rgba(90,139,200,${.35+.65*a})`:"#8E96A1"; ctx.fill(rr(x-18,ey,36,6,2)); });
+  return ey; }
+// tekstura dzianiny w ścieżce
+function knit(ctx,path){ ctx.save(); ctx.fillStyle=FABRIC; ctx.fill(path); ctx.clip(path); ctx.strokeStyle=FIBER; ctx.lineWidth=1.2;
+  for(let y=0;y<400;y+=7) for(let x=(y/7%2)*5;x<360;x+=10){ ctx.beginPath(); ctx.arc(x,y,3.2,Math.PI*.15,Math.PI*.85); ctx.stroke(); }
+  ctx.restore(); }
+
+// ---------- haczyk: dwa telefony, dwie rękawiczki ----------
+const PH=[{cx:95,label:"Zwykła rękawiczka",works:false},{cx:265,label:"Rękawiczka dotykowa",works:true}];
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  const touchY=132, k=(Math.sin(ph)*.5+.5), tip=touchY-34*(1-Math.min(1,k*1.25)), touching=tip>=touchY-0.5;
+  PH.forEach(p=>{ const x=p.cx-58;
+    emboss(ctx,rr(x,26,116,172,20),C.shell,6); ctx.fillStyle=C.darkpart; ctx.fill(rr(x+8,36,100,152,12));
+    const lit=p.works&&touching;
+    ctx.fillStyle=lit?"#3D5F8C":"#4A525D"; ctx.fill(rr(x+12,40,92,144,9));
+    for(let i=0;i<3;i++){ ctx.fillStyle="rgba(255,255,255,.18)"; ctx.fill(rr(x+22,56+i*22,72-i*18,8,4)); }
+    if(lit){ for(let r=10;r<=34;r+=12){ ctx.beginPath(); ctx.arc(p.cx,touchY,r,0,7); ctx.strokeStyle=`rgba(191,214,238,${.9-r/45})`; ctx.lineWidth=2; ctx.stroke(); } }
+    // palec w rękawiczce z góry
+    const f=rr(p.cx-20,-30,40,tip+30,[0,0,20,20]); knit(ctx,f); ctx.strokeStyle="rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(f);
+    text(ctx,p.label,p.cx,222,{size:12.5,weight:700,align:"center",color:lit?C.accent:C.ink}); });
+  return touching; }
+
+// ---------- warstwa: palec w rękawiczce nad szkłem ----------
+const GY=226, GH=14, S=14, FX=120, FW=120, FTOP=60;
+function signalLayer(th,thread){ if(thread&&th>0) return 95-th*1.5; return 100/(1+th/0.8); }
+function drawLayer(cv,th,thread){ const ctx=setup(cv); if(!ctx) return null;
+  const s=signalLayer(th,thread), on=s>=THR, t=th*S, fb=GY-t;
+  status(ctx,on,on?"Dotyk wykryty":"Sygnał za słaby: brak dotyku");
+  const lit=x=>x==180?(s/100):0;
+  const ey=screenBase(ctx,GY,GH,lit);
+  // rękawiczka (otacza palec, grubość t)
+  if(t>0.5){ const g=rr(FX-t,FTOP,FW+2*t,GY-FTOP,[0,0,55+t,55+t]); knit(ctx,g);
+    ctx.strokeStyle="rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(g);
+    if(thread){ ctx.save(); ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.lineCap="round";
+      for(let x=FX+28;x<=FX+FW-28;x+=16){ ctx.beginPath(); for(let y=fb;y<=GY;y+=1){ const xx=x+2.2*Math.sin((y-fb)/3); y==fb?ctx.moveTo(xx,y):ctx.lineTo(xx,y); } ctx.stroke(); }
+      ctx.restore(); } }
+  // palec
+  emboss(ctx,rr(FX,FTOP,FW,fb-FTOP,[0,0,55,55]),C.warm,5);
+  // pole: od elektrody pomiarowej w górę
+  const reach=thread&&t>0.5?GY:fb;
+  ctx.save(); ctx.setLineDash([4,4]); ctx.lineWidth=2; ctx.strokeStyle=`rgba(90,139,200,${.15+.85*s/100})`;
+  [-30,0,30].forEach(dx=>{ ctx.beginPath(); ctx.moveTo(180+dx*.4,ey-2); ctx.lineTo(180+dx,reach); ctx.stroke(); });
+  ctx.restore();
+  // etykiety
+  callout(ctx,"Palec",180,40,180,FTOP+30);
+  if(t>0.5) callout(ctx,"Rękawiczka",62,40,FX-t/2,FTOP+40);
+  if(thread&&t>4) callout(ctx,"Nitki przewodzące",290,40,FX+FW-28,GY-t/2);
+  callout(ctx,"Szkło",322,190,306,GY+5);
+  callout(ctx,"Elektrody",44,196,60,ey+3);
+  panel(ctx,278,s);
+  return {s,on}; }
+
+// ---------- opuszka w powiększeniu: udział nitek przewodzących ----------
+const NC=20, X0=36, DX=16, ROWS=[106,122,138,154], SKIN=[36,92], TG=170, TGH=16, BASE=100/(1+2/0.8);
+function condCols(k){ const set=new Set(); for(let j=0;j<k;j++) set.add(Math.round((j+.5)*NC/k-.5)); return set; }
+function signalThreads(k){ return BASE+(95-BASE)*(1-Math.exp(-k/3)); }
+function drawThreads(cv,p){ const ctx=setup(cv); if(!ctx) return null;
+  const k=Math.round(p/100*NC), cols=condCols(k), s=signalThreads(k), on=s>=THR;
+  status(ctx,on,on?"Dotyk wykryty":"Sygnał za słaby: brak dotyku");
+  // skóra
+  emboss(ctx,rr(14,SKIN[0],332,SKIN[1]-SKIN[0],[4,4,10,10]),C.warm,4);
+  text(ctx,"SKÓRA PALCA",28,SKIN[0]+16,{size:12.5,weight:700,color:C.sub});
+  // tkanina: tło i przekroje nitek
+  ctx.fillStyle="rgba(217,208,196,.55)"; ctx.fill(rr(14,SKIN[1]+4,332,TG-SKIN[1]-8,6));
+  const lit=x=>{ let n=0; cols.forEach(c=>{ const cx=X0+c*DX; if(Math.abs(cx-x)<30) n++; }); return n?Math.min(1,.4+.2*n):0; };
+  for(let c=0;c<NC;c++){ const x=X0+c*DX, cond=cols.has(c);
+    if(cond){ ctx.beginPath(); ctx.moveTo(x,SKIN[1]-2); ctx.lineTo(x,TG+1); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(); }
+    ROWS.forEach(y=>{ ctx.beginPath(); ctx.arc(x,y,6.5,0,7); ctx.fillStyle=cond?C.accent:"#C9BCAB"; ctx.fill();
+      ctx.strokeStyle=cond?"#3F6FA8":"rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(); }); }
+  const ey=screenBase(ctx,TG,TGH,lit);
+  text(ctx,"SZKŁO",28,TG+TGH/2,{size:12,weight:700,color:"#3F6FA8"});
+  panel(ctx,228,s);
+  return {s,on,k}; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/600); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,Math.PI/2); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastLayerOn=null; const slLayer=document.getElementById("sl-layer");
+const hasThread=K.toggle("tg-thread",["Wpleć nitki przewodzące","Usuń nitki przewodzące"],()=>updLayer());
+function updLayer(){ const th=slLayer.value/10, thread=hasThread();
+  const r=drawLayer(document.getElementById("cv-layer"),th,thread); if(!r) return;
+  document.getElementById("ro-layer").textContent=`Grubość: ${th==0?"0":fmt(th)} mm`;
+  if(lastLayerOn!==null&&r.on!==lastLayerOn) haptic("selection"); lastLayerOn=r.on;
+  document.getElementById("tx-layer").textContent = th==0
+    ? "Gołe palce: palec dotyka szkła i sygnał jest najsilniejszy. Pociągnij palec na rysunku w górę, żeby założyć rękawiczkę."
+    : thread ? "Nitki przewodzące idą przez tkaninę od palca do szkła. Grubość prawie przestaje mieć znaczenie: sygnał jest blisko tego przy gołym palcu."
+    : r.on ? "Cienka warstwa osłabia sygnał, ale jeszcze przekracza próg. Dlatego bardzo cienkie rękawiczki czasem działają."
+    : "Warstwa jest za gruba. Palec jest daleko od szkła i nic go z nim nie łączy. Sygnał nie dochodzi do progu, więc ekran nic nie widzi."; }
+K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},tap:()=>{ if(+slLayer.value>0||hasThread()) document.getElementById("tg-thread").click(); },hides:["sl-layer","tg-thread"],hint:"Pociągnij palec w górę"},{x:0,y:0,w:0,h:0,hint:"Stuknij rękawiczkę: nitki"}]);
+K.bind("sl-layer",updLayer); K.onShow["s-layer"]=updLayer;
+
+let lastThrOn=null; const slThr=document.getElementById("sl-threads");
+function updThreads(){ const p=+slThr.value; const r=drawThreads(document.getElementById("cv-threads"),p); if(!r) return;
+  document.getElementById("ro-threads").textContent=`Nitki przewodzące: ${p}%`;
+  if(lastThrOn!==null&&r.on!==lastThrOn) haptic("selection"); lastThrOn=r.on;
+  document.getElementById("tx-threads").textContent = r.k==0
+    ? "Bez przewodzących nitek opuszka to sam izolator. Palec jest za daleko od szkła, więc sygnał nie dochodzi do progu."
+    : r.k<=3 ? "Już kilka nitek tworzy most od skóry do szkła. Sygnał przekracza próg, ale jest jeszcze słaby."
+    : "Im więcej przewodzących nitek dotyka szkła, tym większa przewodząca powierzchnia. Sygnał rośnie i zbliża się do tego przy gołym palcu."; }
+K.hot("cv-threads",[{x:14,y:SKIN[0],w:332,h:TG+TGH-SKIN[0],drag:{slider:"sl-threads",axis:"x"},hides:["sl-threads"],hint:"Przesuń palec w prawo"}]);
+K.bind("sl-threads",updThreads); K.onShow["s-threads"]=updThreads;
+
+K.start();
+</script>
+</body></html>

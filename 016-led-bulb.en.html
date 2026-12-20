@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>LED bulb</title>
+<script type="application/json" id="meta">{"number":16,"slug":"led-bulb","title":{"pl":"LED bulb","en":"LED bulb"},"release_date":"2026-12-16","icon":"lightbulb.led.fill","category":"Electronics"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #016 · Electronics</p>
+  <h1>How can 8 W shine as bright as 60 W?</h1>
+  <p>An LED bulb draws about 8 watts from the outlet. It shines as bright as an old-style 60 W bulb. That is more than 7 times less power for the same amount of light.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="An old-style 60 W bulb and an 8 W LED bulb side by side"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>What does an old-style bulb waste power on that an LED does not need? What does an LED do differently?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">It has a little mirror inside that focuses the light</button>
+    <button class="opt" data-i="1">It makes light without heating up until it glows</button>
+    <button class="opt" data-i="2">It sends some of the power back to the grid</button>
+  </div>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it at the diode.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-hot" hidden>
+  <h2>An old-style bulb is a heater that happens to glow</h2>
+  <p>In an old-style bulb, current flows through a very thin tungsten filament (a metal that is very hard to melt). The filament heats up to about 1700–3000 °C (depending on the bulb) and starts to glow, like a red-hot poker.</p>
+  <p>The trouble is that a hot wire glows mostly in infrared, which is invisible heat. Less than 5% of the power turns into light we can see.</p>
+  <div class="card"><canvas id="cv-hot" data-h="0.42" aria-label="Where an old-style bulb's power goes: less than 5% light, the rest heat"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-diode" hidden>
+  <h2>The diode: an electron drops and gives off light</h2>
+  <p>LED stands for light-emitting diode: a small piece of semiconductor (a material that conducts current only under certain conditions). It has two layers. One has free electrons, the other has "holes", which are empty spots for electrons.</p>
+  <p>Electrons sit at a higher energy level than holes. When an electron moves into a hole, it drops lower and gives off the energy difference as a packet of light. Nothing has to glow hot.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. The diode makes light straight from electric current, with no heating step. Check it on the graph." data-no="Your guess: “{typ}”. Not quite. The difference is in how the light is made: a diode does not have to heat anything. Check it on the graph."></div>
+  <div class="card"><canvas id="cv-diode" data-h="1.0" aria-label="Diode: electrons, holes and a graph of brightness versus voltage"></canvas></div>
+  <div class="center"><span class="readout" id="ro-diode">Voltage: 0.0 V</span></div>
+  <input type="range" id="sl-diode" min="0" max="36" value="0" step="1" aria-label="Voltage across the diode">
+  <div class="scale"><span>0 V</span><span>1.8 V</span><span>3,6 V</span></div>
+  <p class="sub" id="tx-diode" style="min-height:6em">Drag the dot on the graph to the right to raise the voltage on the blue diode.</p>
+  <details><summary>Deeper: where color comes from</summary><div>
+    <p>The color of the light depends on how far the electron drops. That depends on the diode material. A big drop gives blue light, a smaller one green, a smaller one still red.</p>
+    <p>That is why a red diode starts to glow at a lower voltage than a blue one. A single diode glows in one color, not white.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-white" hidden>
+  <h2>Where white light comes from a blue diode</h2>
+  <p>The diode in the bulb glows blue. It is covered with a layer of phosphor, a powder that absorbs some of the blue light and gives it off as yellow.</p>
+  <p>Our eyes see blue and yellow light together as white. How much blue gets through and how much turns yellow depends on the phosphor.</p>
+  <div class="card"><canvas id="cv-white" data-h="0.95" aria-label="A blue diode under a layer of phosphor and the light spectrum"></canvas></div>
+  <div class="center"><span class="readout" id="ro-white">Phosphor: 0%</span></div>
+  <input type="range" id="sl-white" min="0" max="100" value="0" aria-label="Thickness of the phosphor layer">
+  <div class="scale"><span>none</span><span>thin</span><span>thick</span></div>
+  <p class="sub" id="tx-white" style="min-height:6em">Drag your finger up above the diode to add phosphor.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-inside" hidden>
+  <h2>What else is inside the bulb</h2>
+  <p>The outlet supplies alternating current at 230 V: it flows one way, then the other, many times a second. A diode needs a few volts and current flowing one way. That is why there is a power supply in the base.</p>
+  <p>The power supply converts alternating current to direct current and makes sure a steady current flows through the diodes. Under the diodes is a heat sink (a metal part that draws away heat), because a diode heats up too, though much less than a filament. And a hot diode shines dimmer and wears out faster.</p>
+  <div class="card"><canvas id="cv-inside" data-h="1.05" aria-label="Cross-section of an LED bulb: dome, diodes, heat sink, power supply, screw base"></canvas></div>
+  <details><summary>Deeper: why a diode dislikes heat</summary><div>
+    <p>The hotter a diode gets, the dimmer it shines and the shorter it lives. So the heat has to be carried from the diodes to the heat sink, and from there to the air.</p>
+    <p>That is why an LED bulb shut inside a tight, sealed fixture can fail sooner. An old-style bulb gets much hotter, but the wire does not mind: it has to be hot.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-compare" hidden>
+  <h2>How much power for the same brightness</h2>
+  <p>The amount of light is measured in lumens (lm). An old-style bulb gives about 13 lumens for every watt of power. A good LED bulb gives about 100.</p>
+  <div class="card"><canvas id="cv-compare" data-h="0.78" aria-label="Power of an old-style bulb and an LED bulb at the same brightness"></canvas></div>
+  <div class="center"><span class="readout" id="ro-compare">Brightness: 800 lm</span></div>
+  <input type="range" id="sl-compare" min="100" max="1600" value="800" step="50" aria-label="Required brightness in lumens">
+  <div class="scale"><span>100 lm</span><span>850 lm</span><span>1600 lm</span></div>
+  <p class="sub" id="tx-compare" style="min-height:6em">800 lm is the brightness of an old-style 60 W bulb.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how an LED bulb works. It takes about 2 minutes.</p>
+  <p class="sub">It is optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>One battery</h2>
+  <p>Someone connects a bare blue diode to a single 1.5 V AA battery. What will happen?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It will glow, but dimmer than in the bulb</button>
+    <button class="opt">It will glow red instead of blue</button>
+    <button class="opt">It will not glow, because the voltage is too low</button>
+  </div>
+  <div class="fb" hidden data-ok="A blue diode has a threshold of about 2.5 V. Below the threshold, electrons do not move into the holes, so there is no light." data-no="Below the threshold, about 2.5 V for a blue diode, electrons do not move into the holes. There is no dim light and no different light. Color depends on the material, not on the voltage."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Less powder</h2>
+  <p>A cheaper bulb has a thinner layer of phosphor. What will its light look like?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">More bluish</button>
+    <button class="opt">More yellowish</button>
+    <button class="opt">The same color, just dimmer</button>
+  </div>
+  <div class="fb" hidden data-ok="A thinner layer turns less blue into yellow. More blue gets out, so the light becomes cooler." data-no="Phosphor turns blue into yellow. When there is less of it, more blue passes through unchanged, so the light becomes more bluish."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Sealed fixture</h2>
+  <p>An LED bulb is screwed into a small, tightly closed fixture. The air inside hardly circulates. What is the risk?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nothing, because an LED does not heat up at all</button>
+    <button class="opt">The diodes will overheat and age faster</button>
+    <button class="opt">The bulb will shine brighter than usual</button>
+  </div>
+  <div class="fb" hidden data-ok="The heat sink has nowhere to release heat, so the diodes get hotter and hotter. A hot diode shines dimmer and lives shorter." data-no="An LED heats up less than an old-style bulb, but some heat is always produced. In a sealed fixture the heat sink has nowhere to release it, and a hot diode shines dimmer and lives shorter."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Heat on your hand</h2>
+  <p>You hold your hand a few centimeters under an old-style 60 W bulb, then under an LED bulb of the same brightness. The old-style one feels much hotter. Why?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">It turns most of the power into heat, not light</button>
+    <button class="opt">It gives far more light than the LED bulb</button>
+    <button class="opt">Its glass dome traps the heat inside</button>
+  </div>
+  <div class="fb" hidden data-ok="Less than 5% of the power in an old-style bulb becomes visible light. The rest is mostly infrared, which you feel on your hand as heat." data-no="Both give the same amount of light. The difference is that an old-style bulb turns less than 5% of the power into light and most of the rest into infrared, which is heat."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Double brightness</h2>
+  <p>You need 1600 lm, which is as much light as two old-style 60 W bulbs give. An LED bulb gives about 100 lm per watt. How many watts will it draw?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">About 60 W</button>
+    <button class="opt">About 120 W</button>
+    <button class="opt">About 16 W</button>
+  </div>
+  <div class="fb" hidden data-ok="1600 lm divided by 100 lm per watt is 16 W. Two old-style bulbs would draw about 120 W together." data-no="What counts is lumens per watt: 1600 lm divided by 100 lm per watt is about 16 W. It is two old-style bulbs that would draw 120 W."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>Red diodes were glowing as early as 1962. A bright blue one had to wait until the early 1990s. Without it, there would be no white LED bulbs.</p>
+  <p>For inventing it, Isamu Akasaki, Hiroshi Amano and Shuji Nakamura received the Nobel Prize in Physics in 2014.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The LED bulb holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>An old-style bulb glows with a heated wire. Less than 5% of the power becomes visible light; the rest is mostly heat.</li>
+    <li>In a diode, an electron drops to a lower energy level and gives off a packet of light. Below the voltage threshold (about 2.5 V for blue) the diode does not glow.</li>
+    <li>White light is a blue diode under a yellow phosphor. Less phosphor gives more bluish light.</li>
+    <li>The power supply gives the diodes a steady current, and the heat sink draws away heat. An overheated diode shines dimmer and lives shorter.</li>
+    <li>An old-style bulb gives about 13 lm per watt, an LED about 100 lm. So 800 lm takes 60 W or about 8 W.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Filament temperature (2000–3300 K, about 1700–3000 °C), less than 5% of power as visible light, the rest mostly infrared: en.wikipedia.org/wiki/Incandescent_light_bulb</p>
+    <p>An old-style 60 W bulb gives about 800 lm: energystar.gov/products/light_bulbs/learn-about-brightness</p>
+    <p>LED bulb 8 W, 806 lm, 60 W equivalent, 100 lm/W: datasheet Philips CorePro LEDbulb 8W 827 E27 (929002306262), signify.com; similarly LEDVANCE LED STAR CLASSIC A 60 8.5 W, 806 lm: ledvance.com</p>
+    <p>Electrons and holes, color depending on the material, threshold voltage of blue diodes (about 2.5–3.7 V), white diode = blue + yellow phosphor, effect of heat and heat sink: en.wikipedia.org/wiki/Light-emitting_diode</p>
+    <p>First red diode (1962), bright blue diode (1993) and the 2014 Nobel Prize for the blue diode: en.wikipedia.org/wiki/Light-emitting_diode; nobelprize.org/prizes/physics/2014/summary</p>
+    <p>First red light-emitting diode (Nick Holonyak, General Electric, 1962): https://en.wikipedia.org/wiki/Nick_Holonyak</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const YEL="#F2C94C", GLASS="rgba(255,255,255,.6)";
+const pl=(v,d=1)=>v.toFixed(d);
+
+// ---------- żarówka (zwykła albo LED) ----------
+function bulb(ctx,cx,cy,led){
+  const R=48;
+  // poświata
+  const g=ctx.createRadialGradient(cx,cy,10,cx,cy,R+22);
+  g.addColorStop(0,led?"rgba(255,248,225,.9)":"rgba(255,214,130,.85)"); g.addColorStop(1,"rgba(255,230,170,0)");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R+22,0,7); ctx.fill();
+  // klosz
+  const glass=new Path2D(); glass.arc(cx,cy,R,Math.PI*0.72,Math.PI*2.28);
+  glass.lineTo(cx+22,cy+66); glass.lineTo(cx-22,cy+66); glass.closePath();
+  ctx.fillStyle=led?"rgba(255,255,255,.85)":GLASS; ctx.fill(glass); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(glass);
+  if(led){ // radiator zamiast szklanej szyjki
+    const hs=new Path2D(); hs.moveTo(cx-32,cy+36); hs.lineTo(cx+32,cy+36); hs.lineTo(cx+22,cy+66); hs.lineTo(cx-22,cy+66); hs.closePath();
+    emboss(ctx,hs,C.metal,3);
+    ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; for(let y=cy+44;y<cy+64;y+=6){ ctx.beginPath(); ctx.moveTo(cx-26+(y-cy-36)*.3,y); ctx.lineTo(cx+26-(y-cy-36)*.3,y); ctx.stroke(); }
+    emboss(ctx,rr(cx-26,cy+28,52,6,2),"#C5CCD4",2);
+    for(let i=0;i<3;i++){ ctx.fillStyle=YEL; ctx.fill(rr(cx-17+i*13,cy+22,8,6,1.5)); }
+  } else {
+    ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(cx-6,cy+60); ctx.lineTo(cx-18,cy-2); ctx.moveTo(cx+6,cy+60); ctx.lineTo(cx+18,cy-2); ctx.stroke();
+    ctx.beginPath(); for(let i=0;i<=36;i++){ const x=cx-18+i, y=cy-2+Math.sin(i*1.4)*3.5; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.hot; ctx.lineWidth=2.4; ctx.stroke();
+  }
+  // trzonek z gwintem
+  emboss(ctx,rr(cx-20,cy+66,40,28,4),C.metal,3);
+  ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.2; for(let y=cy+72;y<cy+92;y+=6){ ctx.beginPath(); ctx.moveTo(cx-20,y); ctx.lineTo(cx+20,y+3); ctx.stroke(); }
+  emboss(ctx,rr(cx-8,cy+94,16,6,2),C.darkpart,2);
+}
+function heatWave(ctx,x,y0,y1){ ctx.beginPath(); for(let y=y0;y>=y1;y-=2){ const x2=x+Math.sin((y0-y)/6)*4; y==y0?ctx.moveTo(x2,y):ctx.lineTo(x2,y); }
+  ctx.strokeStyle="rgba(224,122,60,.75)"; ctx.lineWidth=2; ctx.lineCap="round"; ctx.stroke(); }
+
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"The same amount of light",180,12,{size:13,weight:700,align:"center",color:C.sub});
+  const A=90, B=270, cy=82;
+  bulb(ctx,A,cy,false); bulb(ctx,B,cy,true);
+  for(const dx of [-64,64]) heatWave(ctx,A+dx,cy+20,cy-34);
+  text(ctx,"Old-style: 60 W",A,200,{size:14,weight:700,align:"center"});
+  text(ctx,"LED: 8 W",B,200,{size:14,weight:700,align:"center",color:C.accent});
+}
+
+// ---------- na co idzie prąd w zwykłej żarówce ----------
+function drawHot(cv){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"OLD-STYLE 60 W BULB: WHERE THE POWER GOES",180,12,{size:12.5,weight:700,align:"center",color:C.sub});
+  const x=20,y=34,w=320,h=36, lw=Math.round(w*0.05);
+  inset(ctx,x-4,y-4,w+8,h+8,12);
+  ctx.fillStyle=YEL; ctx.fill(rr(x,y,lw,h,[8,0,0,8]));
+  ctx.fillStyle=C.hot; ctx.fill(rr(x+lw,y,w-lw,h,[0,8,8,0]));
+  callout(ctx,"Light: under 5%",86,100,x+lw/2,y+h-4);
+  callout(ctx,"The rest: mostly heat",246,100,230,y+h-4);
+  text(ctx,"Filament: about 1700–3000 °C",180,136,{size:13,weight:600,align:"center",color:C.sub});
+}
+
+// ---------- dioda: próg napięcia ----------
+const VT=2.5, VMAX=3.6;
+const bright=v=> v<VT?0:Math.min(1,(Math.exp((v-VT)/0.4)-1)/(Math.exp((VMAX-VT)/0.4)-1));
+function drawDiode(cv,v){ const ctx=setup(cv); if(!ctx) return; const b=bright(v), on=b>0;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Diode is glowing":"Voltage too low: dark").toUpperCase(),30,14,{size:12.5,weight:700});
+  // kostka półprzewodnika
+  const X0=24,X1=336,Y0=36,Y1=176,MID=180;
+  emboss(ctx,rr(X0,Y0,X1-X0,Y1-Y0,14),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(X0+8,Y0+8,MID-X0-10,Y1-Y0-16,10)); ctx.fill(rr(MID+2,Y0+8,X1-MID-10,Y1-Y0-16,10));
+  if(on){ ctx.fillStyle=`rgba(90,139,200,${.08+.32*b})`; ctx.fill(rr(X0+8,Y0+8,X1-X0-16,Y1-Y0-16,10)); }
+  // poziomy energii
+  const UP=86, LO=146;
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(44,UP); ctx.lineTo(200,UP); ctx.moveTo(160,LO); ctx.lineTo(316,LO); ctx.stroke();
+  // elektrony (pełne) i dziury (puste)
+  for(let i=0;i<6;i++){ ctx.beginPath(); ctx.arc(56+i*22,UP-8,6,0,7); ctx.fillStyle=C.accent; ctx.fill(); }
+  for(let i=0;i<6;i++){ ctx.beginPath(); ctx.arc(194+i*22,LO-8,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.5; ctx.stroke(); }
+  if(on){
+    arrow(ctx,180,UP+4,180,LO-18,C.ink,2);
+    // porcja światła: falka
+    ctx.save(); ctx.globalAlpha=.35+.65*b; ctx.beginPath();
+    const sx=192,sy=116,ex=262,ey=64, L=Math.hypot(ex-sx,ey-sy), ux=(ex-sx)/L, uy=(ey-sy)/L;
+    for(let s=0;s<=L-8;s+=1.5){ const o=Math.sin(s/4)*4; const x=sx+ux*s-uy*o, y=sy+uy*s+ux*o; s?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+    arrow(ctx,ex-ux*10,ey-uy*10,ex,ey,C.accent,2);
+    text(ctx,"light",270,60,{size:12.5,weight:700,color:C.accent});
+  } else {
+    text(ctx,"electrons do not cross",180,116,{size:12.5,weight:600,align:"center",color:C.sub});
+  }
+  text(ctx,"Electron layer",102,192,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Hole layer",258,192,{size:12.5,align:"center",color:C.sub});
+  // wykres jasności od napięcia
+  const PY0=208, PH=146; inset(ctx,8,PY0,344,PH,16);
+  const gx0=46,gx1=330,gy0=PY0+30,gy1=PY0+PH-30, vx=u=>gx0+u/VMAX*(gx1-gx0), by=q=>gy1-q*(gy1-gy0);
+  text(ctx,"BRIGHTNESS",22,PY0+16,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,gy0); ctx.lineTo(gx0,gy1); ctx.lineTo(gx1,gy1); ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(vx(VT),gy0); ctx.lineTo(vx(VT),gy1); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"threshold about 2.5 V",vx(VT)-6,PY0+16,{size:12.5,weight:600,align:"right",color:C.sub});
+  ctx.beginPath(); for(let u=0;u<=VMAX+1e-9;u+=0.02){ const x=vx(u),y=by(bright(u)); u?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(vx(v),by(b),6,0,7); ctx.fillStyle=on?C.accent:C.darkpart; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"0 V",gx0,gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"3.6 V",gx1,gy1+16,{size:12.5,align:"right",color:C.sub});
+  text(ctx,"voltage",188,gy1+16,{size:12.5,align:"center",color:C.sub});
+  return b;
+}
+
+// ---------- luminofor: barwa światła ----------
+const conv=t=>1-Math.exp(-2.2*t);
+function mixColor(f){ const B=[60,110,255], Y=[255,205,70]; const c=B.map((x,i)=>x*(1-f)+Y[i]*f*1.15); const m=Math.max(...c);
+  return c.map(x=>Math.round(x/m*255)); }
+function colorName(f){ return f<0.25?"blue":f<0.45?"cool white":f<0.7?"white":"yellowish white"; }
+function drawWhite(cv,t){ const ctx=setup(cv); if(!ctx) return; const f=conv(t), th=Math.round(t*44), col=mixColor(f);
+  // obudowa i dioda
+  const CX=150, CHIP_Y=148;
+  emboss(ctx,rr(CX-80,CHIP_Y+16,160,20,5),C.darkpart,3);
+  ctx.fillStyle=C.accent; ctx.fill(rr(CX-22,CHIP_Y,44,16,3));
+  if(th>0){ ctx.fillStyle="rgba(242,201,76,.85)"; ctx.fill(rr(CX-52,CHIP_Y-th,104,th+16,[8,8,0,0])); ctx.fillStyle=C.accent; ctx.fill(rr(CX-22,CHIP_Y,44,16,3)); }
+  // promienie: niebieskie przechodzą, część zamienia się na żółte
+  const top=CHIP_Y-th-6, N=5;
+  for(let i=0;i<N;i++){ const a=-Math.PI/2+(i-2)*0.32, x1=CX+(i-2)*14, y1=top, len=Math.min(70,top-30);
+    const ord=[2,0,4,1,3].indexOf(i); const isY=th>0 && (ord+0.5)/N<f;
+    arrow(ctx,x1,y1,x1+Math.cos(a)*len,y1+Math.sin(a)*len,isY?"#D9A520":C.accent,2.5); }
+  callout(ctx,"Blue diode",62,192,CX-14,CHIP_Y+8);
+  if(th>0) callout(ctx,"Phosphor",48,96,CX-46,CHIP_Y-th/2);
+  // barwa wyjściowa
+  ctx.beginPath(); ctx.arc(300,92,34,0,7); ctx.fillStyle=`rgb(${col})`; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke();
+  text(ctx,"Color:",300,142,{size:12.5,align:"center",color:C.sub});
+  text(ctx,colorName(f),300,160,{size:12.5,weight:700,align:"center"});
+  // widmo
+  const PY0=210, PH=128; inset(ctx,8,PY0,344,PH,16);
+  text(ctx,"WHAT COMES OUT OF THE BULB",22,PY0+16,{size:12.5,weight:700,color:C.sub});
+  const gx0=30,gx1=330,gy1=PY0+PH-30,gh=62, wx=l=>gx0+(l-400)/300*(gx1-gx0);
+  const blue=l=>(1-f)*Math.exp(-(((l-450)/12)**2)), yel=l=>f*0.75*Math.exp(-(((l-565)/55)**2));
+  for(const [fn,c] of [[yel,"rgba(242,201,76,.9)"],[blue,"rgba(90,139,200,.9)"]]){ ctx.beginPath(); ctx.moveTo(wx(400),gy1);
+    for(let l=400;l<=700;l+=2) ctx.lineTo(wx(l),gy1-fn(l)*gh); ctx.lineTo(wx(700),gy1); ctx.closePath(); ctx.fillStyle=c; ctx.fill(); }
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,gy1); ctx.lineTo(gx1,gy1); ctx.stroke();
+  text(ctx,"blue",wx(450),gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"yellow",wx(575),gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"red",wx(660),gy1+16,{size:12.5,align:"center",color:C.sub});
+  return f;
+}
+
+// ---------- przekrój żarówki LED ----------
+function drawInside(cv){ const ctx=setup(cv); if(!ctx) return; const cx=180;
+  const dome=new Path2D(); dome.arc(cx,112,82,Math.PI*0.86,Math.PI*2.14); dome.closePath();
+  ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill(dome); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(dome);
+  // płytka z diodami
+  emboss(ctx,rr(cx-70,158,140,10,3),"#C5CCD4",2);
+  for(let i=0;i<5;i++){ ctx.fillStyle=YEL; ctx.fill(rr(cx-58+i*26,150,12,8,2)); }
+  // radiator
+  const hs=new Path2D(); hs.moveTo(cx-78,170); hs.lineTo(cx+78,170); hs.lineTo(cx+50,252); hs.lineTo(cx-50,252); hs.closePath();
+  emboss(ctx,hs,C.metal,4);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(cx-38,178,76,70,8));
+  // zasilacz
+  emboss(ctx,rr(cx-30,186,60,56,4),"#7FA88A",2);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(cx-22,194,14,10,2)); ctx.fill(rr(cx+4,194,18,18,3));
+  ctx.beginPath(); ctx.arc(cx-12,224,8,0,7); ctx.fillStyle="#3E4650"; ctx.fill();
+  ctx.fillStyle=C.shell; ctx.fill(rr(cx+6,220,12,16,2));
+  // gwint
+  emboss(ctx,rr(cx-34,254,68,50,5),C.metal,3);
+  ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.4; for(let y=262;y<300;y+=8){ ctx.beginPath(); ctx.moveTo(cx-34,y); ctx.lineTo(cx+34,y+4); ctx.stroke(); }
+  emboss(ctx,rr(cx-12,306,24,8,2),C.darkpart,2);
+  // ciepło z radiatora
+  for(const y of [196,222]) arrow(ctx,cx+70,y,cx+98,y+6,C.hot,2);
+  callout(ctx,"Dome",48,52,cx-62,72);
+  callout(ctx,"LEDs",52,134,cx-52,152);
+  callout(ctx,"Power supply",48,214,cx-30,210);
+  callout(ctx,"Screw base",56,282,cx-34,280);
+  callout(ctx,"Heat sink",306,160,cx+66,178);
+  text(ctx,"heat",cx+104,246,{size:12.5,weight:600,color:C.hot});
+  text(ctx,"Current: base → power supply → diodes",180,340,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Heat: diodes → heat sink → air",180,360,{size:12.5,align:"center",color:C.sub});
+}
+
+// ---------- porównanie mocy ----------
+const EFF_INC=800/60, EFF_LED=100, PMAX=1600/EFF_INC;
+const fmtW=p=>p<10&&Math.abs(p-Math.round(p))>0.05?pl(p):String(Math.round(p));
+function drawCompare(cv,lm){ const ctx=setup(cv); if(!ctx) return; const pi=lm/EFF_INC, pd=lm/EFF_LED;
+  const x=16,w=328;
+  const row=(y,label,p,col,lcol)=>{ text(ctx,label,x+4,y,{size:13,weight:700,color:lcol});
+    text(ctx,`${fmtW(p)} W`,x+w-4,y,{size:13,weight:700,align:"right",color:lcol});
+    inset(ctx,x,y+14,w,30,10); const bw=Math.max(6,(w-8)*p/PMAX); ctx.fillStyle=col; ctx.fill(rr(x+4,y+18,bw,22,7)); };
+  row(14,"Old-style bulb",pi,C.hot,C.ink);
+  row(80,"LED bulb",pd,C.accent,C.accent);
+  const PY0=148,PH=124; inset(ctx,8,PY0,344,PH,16);
+  text(ctx,"AFTER 1000 HOURS OF USE",22,PY0+18,{size:12.5,weight:700,color:C.sub});
+  text(ctx,`${fmtW(pi)} kWh`,95,PY0+58,{size:24,weight:800,align:"center",color:C.hot});
+  text(ctx,"old-style",95,PY0+88,{size:12.5,align:"center",color:C.sub});
+  text(ctx,`${fmtW(pd)} kWh`,265,PY0+58,{size:24,weight:800,align:"center",color:C.accent});
+  text(ctx,"LED",265,PY0+88,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"kWh: what your electricity meter counts",180,PY0+110,{size:12.5,align:"center",color:C.sub});
+}
+
+// ---------- ekrany ----------
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+K.onShow["s-hot"]=()=>drawHot(document.getElementById("cv-hot"));
+
+const slDiode=document.getElementById("sl-diode"); let wasOn=false;
+function updDiode(){ const v=slDiode.value/10; document.getElementById("ro-diode").textContent=`Voltage: ${pl(v)} V`;
+  const b=drawDiode(document.getElementById("cv-diode"),v); if(b===undefined) return; const on=b>0;
+  if(on!==wasOn) haptic("selection"); wasOn=on;
+  document.getElementById("tx-diode").textContent = !on
+    ? (v<0.05 ? "Drag the dot on the graph to the right to raise the voltage on the blue diode." : "Voltage too low. The electrons do not have enough energy to cross into the other layer, so the diode stays dark. It does not glow even faintly.")
+    : b<0.3 ? "Threshold passed. Electrons cross into the holes, and each drop gives off a packet of blue light."
+    : v<3.35 ? "A bit higher and the current rises very fast, and brightness with it. A small change in voltage gives a big change in current."
+    : "At an even higher voltage the current would jump so much that the diode would overheat. That is why something in the bulb has to control the current."; }
+K.hot("cv-diode",[{x:8,y:208,w:344,h:146,drag:{slider:"sl-diode",axis:"x"},hides:["sl-diode"],hint:"Drag the dot to the right"}]);
+K.bind("sl-diode",updDiode); K.onShow["s-diode"]=updDiode;
+
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-white",[{x:84,y:84,w:132,h:104,drag:dragY("sl-white",148,104),hides:["sl-white"],hint:"Drag up above the diode"}]);
+const slWhite=document.getElementById("sl-white"); let lastName="";
+function updWhite(){ const t=slWhite.value/100; document.getElementById("ro-white").textContent=`Phosphor: ${slWhite.value}%`;
+  const f=drawWhite(document.getElementById("cv-white"),t); if(f===undefined) return; const n=colorName(f);
+  if(lastName&&n!==lastName) haptic("selection"); lastName=n;
+  document.getElementById("tx-white").textContent = t<0.02
+    ? "Without phosphor, only blue light comes out. The spectrum has one narrow peak."
+    : f<0.45 ? "The phosphor turns some of the blue into yellow. There is still a lot of blue, so the light looks cool."
+    : f<0.7 ? "There is enough blue and yellow that the eye sees white. This is what the light of a typical white LED bulb looks like."
+    : "A thick layer turns almost all the blue light into yellow. The light becomes yellowish."; }
+K.bind("sl-white",updWhite); K.onShow["s-white"]=updWhite;
+
+K.onShow["s-inside"]=()=>drawInside(document.getElementById("cv-inside"));
+
+const slCmp=document.getElementById("sl-compare");
+function updCompare(){ const lm=+slCmp.value; document.getElementById("ro-compare").textContent=`Brightness: ${lm} lm`;
+  drawCompare(document.getElementById("cv-compare"),lm);
+  const pi=lm/EFF_INC, pd=lm/EFF_LED;
+  document.getElementById("tx-compare").textContent = lm==800
+    ? "800 lm is the brightness of an old-style 60 W bulb. An LED bulb gives the same from about 8 W. Drag the bars sideways with your finger to change the brightness."
+    : `For ${lm} lm an old-style bulb needs about ${fmtW(pi)} W, and an LED about ${fmtW(pd)} W. At any brightness an LED draws over 7 times less power.`; }
+K.hot("cv-compare",[{x:8,y:6,w:344,h:132,drag:{slider:"sl-compare",axis:"x"},hides:["sl-compare"],hint:"Drag the bars sideways"}]);
+K.bind("sl-compare",updCompare); K.onShow["s-compare"]=updCompare;
+
+K.start();
+</script>
+</body></html>

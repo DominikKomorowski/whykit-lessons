@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Przerzutka rowerowa</title>
+<script type="application/json" id="meta">{"number":10,"slug":"bike-derailleur","title":{"pl":"Przerzutka rowerowa","en":"Bike derailleur"},"release_date":"2026-12-10","icon":"bicycle","category":"Transport"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #010 · Transport</p>
+  <h1>Po co rowerowi biegi?</h1>
+  <p>Nogi najchętniej kręcą korbą w podobnym tempie. A rower raz wspina się pod górę, a raz pędzi po płaskim. Jak pogodzić jedno z drugim?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Napęd roweru z boku: zębatka przy pedałach, łańcuch, zębatki z tyłu i przerzutka"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Klikasz manetkę (dźwignię przy kierownicy) i łańcuch przechodzi na inną zębatkę z tyłu. Co go tam przenosi?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Zębatki przesuwają się w bok pod łańcuchem</button>
+    <button class="opt" data-i="1">Przerzutka (część pod zębatkami) spycha łańcuch w bok, a zęby go łapią</button>
+    <button class="opt" data-i="2">Łańcuch rozpina się i zapina na innej zębatce</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy samej przerzutce.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-ratio" hidden>
+  <h2>Przełożenie: zęby z przodu przez zęby z tyłu</h2>
+  <p>Zębatkę przy pedałach i zębatkę na tylnym kole łączy łańcuch. Jeden obrót korby przesuwa łańcuch o tyle ogniw, ile zębów ma przednia zębatka.</p>
+  <p>Przy 40 zębach z przodu i 20 z tyłu tylna zębatka, a z nią koło, obróci się 2 razy. Ta liczba to przełożenie: 40 : 20 = 2.</p>
+  <p class="sub">Nasz rower ma z tyłu 9 zębatek, od 11 do 34 zębów. Koło z oponą 700×28C ma obwód ok. 2,14 m.</p>
+  <div class="card"><canvas id="cv-ratio" data-h="1.08" aria-label="Napęd z wybraną zębatką, obroty koła i droga na jeden obrót korby"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ratio">Z tyłu: 34 zęby</span></div>
+  <input type="range" id="sl-ratio" min="0" max="8" value="0" step="1" aria-label="Wybór tylnej zębatki">
+  <div class="scale"><span>34 zęby</span><span>20 zębów</span><span>11 zębów</span></div>
+  <p class="sub" id="tx-ratio" style="min-height:6em">Przesuń palcem po zębatkach z tyłu w górę lub w dół i zobacz, jak zmienia się droga na jeden obrót korby.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-effort" hidden>
+  <h2>Lekko albo szybko, nigdy oba naraz</h2>
+  <p>Żeby wjechać na górkę, trzeba włożyć w pedały tyle samo energii na każdym biegu. Bieg zmienia tylko to, jak ją rozłożysz.</p>
+  <p>Na dużej zębatce z tyłu (34 zęby) jeden obrót korby daje ok. 2,5 m drogi. Każdy obrót wymaga mało siły, ale obrotów jest dużo. To lekki bieg, dobry pod górę.</p>
+  <p>Na małej zębatce (11 zębów) jeden obrót daje ok. 7,8 m. Każdy obrót wymaga dużo siły, ale rower jedzie szybko. To ciężki bieg, dobry na płaskim i z górki.</p>
+  <details><summary>Głębiej: rozwinięcie</summary><div>
+    <p>Drogę na jeden obrót korby nazywa się rozwinięciem. Liczy się je tak: obwód koła razy przełożenie.</p>
+    <p>Dla 40 zębów z przodu i 11 z tyłu: 2,136 m × 40 : 11 ≈ 7,77 m. Dla 34 zębów z tyłu: 2,136 m × 40 : 34 ≈ 2,51 m.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-shift" hidden>
+  <h2>Przerzutka przesuwa wózek w bok</h2>
+  <p>Pod zębatkami wisi przerzutka. Jej sercem jest równoległobok: cztery boki na zawiasach, z których przeciwległe są zawsze równoległe. Dzięki temu wózek z dwoma kółkami jedzie w bok i się nie przekrzywia.</p>
+  <p>Linka od manetki ciągnie wózek w stronę dużych zębatek. Sprężyna ciągnie go z powrotem, w stronę małych.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Przerzutka prowadzi jadący łańcuch w bok, a zęby przejmują go same. Sprawdź suwakiem." data-no="Twój typ: „{typ}”. Zębatki stoją w miejscu, a łańcuch się nie rozpina. To wózek przesuwa jadący łańcuch w bok. Sprawdź suwakiem."></div>
+  <div class="card"><canvas id="cv-shift" data-h="0.86" aria-label="Widok z tyłu: zębatki, równoległobok przerzutki i wózek z kółkami"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shift">Naciąg linki: 0%</span></div>
+  <input type="range" id="sl-shift" min="0" max="800" value="0" aria-label="Naciąg linki przerzutki">
+  <div class="scale"><span>luźna</span><span>50%</span><span>napięta</span></div>
+  <p class="sub" id="tx-shift" style="min-height:6em">Przesuń wózek palcem w lewo: linka pociągnie go w stronę dużych zębatek.</p>
+  <details><summary>Głębiej: rampy na zębach</summary><div>
+    <p>Na bokach zębatek są wycięcia i pochyłości, tak zwane rampy. Gdy wózek spycha łańcuch na większą zębatkę, rampa podbiera go i przez chwilę łańcuch trzyma się obu zębatek naraz. Bez ramp musiałby wspiąć się na wierzchołki zębów.</p>
+    <p>Manetka ma kliki. Każdy klik ciągnie lub luzuje linkę o tyle, żeby wózek stanął dokładnie pod następną zębatką.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-slack" hidden>
+  <h2>Wózek napina łańcuch</h2>
+  <p>Łańcuch ma stałą długość. Duża zębatka z tyłu obejmuje więcej ogniw niż mała. Zapas łańcucha musi się gdzieś podziać.</p>
+  <p>Zbiera go wózek. Sprężyna obraca go do tyłu, a łańcuch ciągnie go do przodu. Dolne kółko, napinające, trzyma łańcuch prosto na każdym biegu.</p>
+  <div class="card"><canvas id="cv-slack" data-h="0.72" aria-label="Napęd z boku: wózek przerzutki obraca się, gdy zmienia się zębatka"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slack">Z tyłu: 34 zęby</span></div>
+  <input type="range" id="sl-slack" min="0" max="8" value="0" step="1" aria-label="Wybór tylnej zębatki">
+  <div class="scale"><span>34 zęby</span><span>20 zębów</span><span>11 zębów</span></div>
+  <button class="chip" id="tg-spring" aria-pressed="false">Wyłącz sprężynę</button>
+  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Obróć wózek palcem pod zębatkami i patrz, co robi łańcuch.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-pedal" hidden>
+  <h2>Zmieniaj bieg, gdy kręcisz</h2>
+  <p>Wózek tylko ustawia łańcuch w bok. Przeskok robi sam ruch: kolejne ogniwa nabiegają na nową zębatkę, a zęby je łapią.</p>
+  <p>Gdy rower stoi, łańcuch się nie rusza, więc nie ma czego przenieść. Wózek przesunie się, ale łańcuch zostanie na starej zębatce. Przeskoczy dopiero po ruszeniu, często z hałasem.</p>
+  <p>Dlatego przed zatrzymaniem, na przykład przed światłami, warto wrzucić lżejszy bieg. Łatwiej wtedy ruszyć.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działają biegi i przerzutka. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Stromy podjazd</h2>
+  <p>Przed Tobą stroma górka, a nogi już bolą. Którą zębatkę z tyłu wybierasz?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Najmniejszą, z 11 zębami</button>
+    <button class="opt">Środkową, z 20 zębami</button>
+    <button class="opt">Największą, z 34 zębami</button>
+  </div>
+  <div class="fb" hidden data-ok="Duża zębatka z tyłu daje małe przełożenie. Każdy obrót korby wymaga mniej siły, choć rower jedzie wolniej." data-no="Najlżejszy bieg daje największa zębatka z tyłu. Przełożenie jest wtedy małe, więc każdy obrót korby wymaga najmniej siły."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Licz zęby</h2>
+  <p>Z przodu jest zębatka z 40 zębami, z tyłu z 20. Ile razy obróci się tylne koło na jeden obrót korby?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Dwa razy</button>
+    <button class="opt">Pół obrotu</button>
+    <button class="opt">Dwadzieścia razy</button>
+  </div>
+  <div class="fb" hidden data-ok="Przełożenie to zęby z przodu przez zęby z tyłu: 40 : 20 = 2. Łańcuch przesuwa się o 40 ogniw, a to dwa pełne obroty zębatki z 20 zębami." data-no="Przełożenie to zęby z przodu przez zęby z tyłu: 40 : 20 = 2. Koło obróci się więc dwa razy."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Pęknięta linka</h2>
+  <p>W zwykłej przerzutce sprężyna ciągnie wózek w stronę małych zębatek. Nagle pęka linka. Na jakim biegu skończysz?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Na tym, który był włączony</button>
+    <button class="opt">Na najmniejszej zębatce, najcięższym</button>
+    <button class="opt">Na największej zębatce, najlżejszym</button>
+  </div>
+  <div class="fb" hidden data-ok="Linka już nie trzyma wózka, więc sprężyna ściąga go do końca, na najmniejszą zębatkę. To najcięższy bieg." data-no="Wózek stoi w miejscu tylko dzięki równowadze linki i sprężyny. Bez linki sprężyna ściąga go na najmniejszą zębatkę, czyli najcięższy bieg."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Klik na czerwonym świetle</h2>
+  <p>Stoisz na światłach i klikasz manetkę, nie kręcąc pedałami. Co się dzieje z łańcuchem?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Zostaje na starej zębatce</button>
+    <button class="opt">Od razu przeskakuje na nową</button>
+    <button class="opt">Spada z zębatek na ziemię</button>
+  </div>
+  <div class="fb" hidden data-ok="Wózek się przesuwa, ale łańcuch stoi. Przeskok robi ruch łańcucha, więc nastąpi dopiero po ruszeniu." data-no="Wózek tylko ustawia łańcuch w bok. Bez ruchu łańcuch nie przejdzie na nową zębatkę, zostanie na starej do chwili ruszenia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Słaba sprężyna</h2>
+  <p>Sprężyna, która obraca wózek, prawie przestała działać. Co zobaczysz, gdy wrzucisz najmniejszą zębatkę z tyłu?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Łańcuch napięty jak zawsze</button>
+    <button class="opt">Łańcuch luźno zwisa pod spodem</button>
+    <button class="opt">Łańcuch za krótki, by objąć zębatkę</button>
+  </div>
+  <div class="fb" hidden data-ok="Mała zębatka obejmuje mało ogniw, więc zostaje zapas łańcucha. Bez sprężyny wózek go nie zbiera i łańcuch zwisa." data-no="Mała zębatka obejmuje mało ogniw, więc łańcucha jest za dużo, a nie za mało. To sprężyna wózka zbiera ten zapas. Bez niej łańcuch zwisa."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>W wyścigu Tour de France przerzutki dopuszczono dopiero w 1937 roku. Wcześniej, żeby zmienić bieg, kolarz musiał się zatrzymać i zdjąć tylne koło.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Możesz ruszać pod każdą górkę."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Przełożenie to zęby z przodu przez zęby z tyłu. Mówi, ile razy obróci się koło na jeden obrót korby.</li>
+    <li>Duża zębatka z tyłu to lekki bieg: mniej siły, ale wolniej. Mała to ciężki bieg: więcej siły, ale szybciej.</li>
+    <li>Linka ciągnie wózek na duże zębatki, sprężyna na małe. Wózek przesuwa się dzięki równoległobokowi.</li>
+    <li>Wózek napina łańcuch o stałej długości. Łańcuch przeskakuje tylko wtedy, gdy jedzie, więc bieg zmieniaj, kręcąc.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Przełożenie (zęby z przodu i z tyłu), rozwinięcie, lekki bieg pod górę: en.wikipedia.org/wiki/Bicycle_gearing</p>
+    <p>Budowa przerzutki (równoległobok, linka, sprężyna, kółka wózka, napinanie łańcucha), zmiana biegu tylko przy kręceniu, Tour de France 1937: en.wikipedia.org/wiki/Derailleur_gears</p>
+    <p>Sprężyna ciągnie wózek w jedną stronę, linka w drugą: sheldonbrown.com/gloss_l.html (hasło „Low Normal”)</p>
+    <p>Obwód koła 700×28C (2136 mm): sheldonbrown.com/cyclecomputer-calibration.html</p>
+    <p>Kaseta 9-rzędowa 11–34 (11-13-15-17-20-23-26-30-34): bike-components.de/en/Shimano/XT-CS-M770-9-speed-Cassette-p16322/</p>
+    <p>Rampy na zębach, łańcuch na dwóch zębatkach naraz: bike.shimano.com/en-NA/technologies/details/hg-cassette.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+// ---------- dane ----------
+const COGS=[34,30,26,23,20,17,15,13,11], FRONT=40, CIRC=2.136;
+const teeth=n=>{ const d=n%10, t=n%100; return n+" "+((d>=2&&d<=4&&!(t>=12&&t<=14))?"zęby":"zębów"); };
+const pl=(x,k=2)=>x.toFixed(k).replace(".",",");
+
+// ---------- napęd z boku: geometria ----------
+const S=0.62, RAD=n=>n*12.7/(2*Math.PI)*S;          // promień zębatki w px (podziałka łańcucha 12,7 mm)
+const RC={x:92,y:118}, FC={x:272,y:122}, RF=RAD(FRONT), CAGE=62, RP=7, CRANK=48;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function cagePts(n,th){ const r=RAD(n), J={x:RC.x+6,y:RC.y+r+16}; return {r,J,T:{x:J.x+CAGE*Math.sin(th),y:J.y+CAGE*Math.cos(th)}}; }
+function chainLen(n,th){ const {r,J,T}=cagePts(n,th);
+  return dist({x:FC.x,y:FC.y-RF},{x:RC.x,y:RC.y-r})+Math.PI*r+dist({x:RC.x,y:RC.y+r},J)+CAGE+dist(T,{x:FC.x,y:FC.y+RF}); }
+const L0=chainLen(34,50*Math.PI/180);               // łańcuch dobrany do największej zębatki
+function solveTh(n){ let lo=-1.5,hi=1.4; for(let i=0;i<40;i++){ const m=(lo+hi)/2; if(chainLen(n,m)>L0) lo=m; else hi=m; } return (lo+hi)/2; }
+
+function gearPath(cx,cy,N,r,rot){ const p=new Path2D(), w=2*Math.PI/N;
+  for(let i=0;i<N;i++){ const a=rot+i*w; const pts=[[r-1.4,a-.5*w],[r+2.6,a-.18*w],[r+2.6,a+.18*w],[r-1.4,a+.5*w]];
+    pts.forEach(([q,b],j)=>{ const x=cx+q*Math.cos(b), y=cy+q*Math.sin(b); (i==0&&j==0)?p.moveTo(x,y):p.lineTo(x,y); }); }
+  p.closePath(); return p; }
+
+// rysuje napęd w pasie 0..255; zwraca kąt wózka i zwis
+function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
+  const n=COGS[ci], free=solveTh(n), th=spring?free:Math.max(free,0), {r,J,T}=cagePts(n,th);
+  const slack=Math.max(0,L0-chainLen(n,th));
+  // rama: tylny widelec
+  ctx.save(); ctx.strokeStyle=C.edge; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x,RC.y); ctx.lineTo(FC.x-30,FC.y-6); ctx.stroke(); ctx.restore();
+  // kaseta: wszystkie zębatki, aktywna na niebiesko
+  COGS.forEach((m,i)=>{ const p=gearPath(RC.x,RC.y,m,RAD(m),phase*FRONT/n); ctx.fillStyle=i%2?"#C4C9D0":"#B3B9C2"; ctx.fill(p);
+    ctx.strokeStyle=i==ci?C.accent:"rgba(94,104,118,.35)"; ctx.lineWidth=i==ci?2:.7; ctx.stroke(p); });
+  ctx.beginPath(); ctx.arc(RC.x,RC.y,6,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // zębatka przednia
+  const ring=gearPath(FC.x,FC.y,FRONT,RF,phase); emboss(ctx,ring,C.metal,3);
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,RF-11,0,7); ctx.fillStyle=C.bg; ctx.fill();
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,12,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // łańcuch
+  const D={x:FC.x,y:FC.y+RF}, Tb={x:T.x,y:T.y+RP};
+  const ch=new Path2D(); ch.moveTo(FC.x,FC.y-RF); ch.lineTo(RC.x,RC.y-r); ch.arc(RC.x,RC.y,r,-Math.PI/2,Math.PI/2,true);
+  ch.lineTo(J.x+RP,J.y); ch.lineTo(T.x-RP,T.y); ch.arc(T.x,T.y,RP,Math.PI,Math.PI/2,true);
+  if(slack>0.5){ const s=dist(Tb,D), sag=Math.min(24,Math.sqrt(3*s*slack/8)); ch.quadraticCurveTo((Tb.x+D.x)/2,(Tb.y+D.y)/2+2*sag,D.x,D.y); }
+  else ch.lineTo(D.x,D.y);
+  ch.arc(FC.x,FC.y,RF,Math.PI/2,-Math.PI/2,true); ch.closePath();
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=4.5; ctx.lineJoin="round"; ctx.stroke(ch);
+  ctx.setLineDash([3,3.3]); ctx.lineDashOffset=-phase*RF; ctx.strokeStyle="#9AA2AD"; ctx.lineWidth=1.6; ctx.stroke(ch); ctx.restore();
+  // przerzutka: hak i wózek
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x+16,RC.y+8); ctx.lineTo(J.x+3,J.y-4); ctx.stroke(); ctx.beginPath(); ctx.arc(RC.x+16,RC.y+8,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=17; ctx.beginPath(); ctx.moveTo(J.x,J.y); ctx.lineTo(T.x,T.y); ctx.stroke(); ctx.restore();
+  for(const P of [J,T]){ const g=gearPath(P.x,P.y,11,RP-1.5,phase*RF/RP); emboss(ctx,g,C.darkpart,1.5); ctx.beginPath(); ctx.arc(P.x,P.y,1.8,0,7); ctx.fillStyle=C.metal; ctx.fill(); }
+  // korba
+  const a=phase+Math.PI/3, px=FC.x+CRANK*Math.cos(a), py=FC.y+CRANK*Math.sin(a);
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(FC.x,FC.y); ctx.lineTo(px,py); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(px-11,py-4,22,8,3),C.ink,1.5);
+  if(labels){ callout(ctx,"Z tyłu: "+teeth(n),92,16,RC.x,RC.y-RAD(34)-6);
+    callout(ctx,"Z przodu: "+teeth(FRONT),268,16,FC.x,FC.y-RF-5);
+    callout(ctx,"Wózek przerzutki",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
+  return {th,slack}; }
+
+// ---------- ekran: przełożenie ----------
+function drawRatio(cv,ci){ const ctx=setup(cv); if(!ctx) return; const n=COGS[ci], ratio=FRONT/n, dev=ratio*CIRC;
+  drawSide(ctx,ci);
+  const y0=262; inset(ctx,8,y0,344,118,16);
+  text(ctx,`1 obrót korby = ${pl(ratio)} obrotu koła`.toUpperCase(),180,y0+20,{size:12.5,weight:700,align:"center"});
+  const bar=(label,y,frac,val)=>{ text(ctx,label,22,y,{size:12.5,weight:700,color:C.sub});
+    ctx.fillStyle=C.bg; ctx.fill(rr(86,y-7,186,14,7)); ctx.fillStyle=C.accent; ctx.fill(rr(86,y-7,Math.max(14,186*frac),14,7));
+    text(ctx,val,340,y,{size:13,weight:700,align:"right"}); };
+  bar("DROGA",y0+56,dev/8,pl(dev)+" m");
+  const f=ratio/(FRONT/11);
+  bar("SIŁA",y0+90,f,f<.45?"mała":f<.75?"średnia":"duża");
+  return {ratio,dev}; }
+
+// ---------- ekran: przerzutka od tyłu ----------
+const AX=110, CX0=96, DX=20, cogX=i=>CX0+i*DX, cogH=i=>RAD(COGS[i])*1.5*2;
+let chainCog=8;
+function drawShift(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  const i0=Math.floor(p), i1=Math.min(8,i0+1), f=p-i0, cx=CX0+p*DX;
+  const bottom=AX+(cogH(i0)*(1-f)+cogH(i1)*f)/2, jy=bottom+21;
+  const near=Math.round(p); if(Math.abs(p-near)<.3) chainCog=near;
+  const aligned=Math.abs(cogX(chainCog)-cx)<6;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=aligned?C.ok:C.bad; ctx.fill();
+  text(ctx,(aligned?"Łańcuch na: "+teeth(COGS[chainCog]):"Wózek między zębatkami").toUpperCase(),30,14,{size:12.5,weight:700});
+  // rama (hak) i oś
+  emboss(ctx,rr(290,66,24,100,8),C.shell,4);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(70,AX); ctx.lineTo(302,AX); ctx.stroke();
+  // zębatki
+  COGS.forEach((m,i)=>{ const h=cogH(i), x=cogX(i); const on=i==chainCog;
+    ctx.fillStyle=on?C.accent:(i%2?"#C4C9D0":"#B3B9C2"); ctx.fill(rr(x-4,AX-h/2,8,h,3));
+    text(ctx,String(m),x,36,{size:12,weight:on?800:600,align:"center",color:on?C.accent:C.sub}); });
+  // łańcuch: z zębatki do kółka wózka
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(cogX(chainCog),AX-cogH(chainCog)/2); ctx.lineTo(cogX(chainCog),AX+cogH(chainCog)/2); ctx.lineTo(cx,jy-11); ctx.stroke(); ctx.restore();
+  // korpus stały i równoległobok
+  emboss(ctx,rr(282,150,34,42,8),C.metal,3);
+  const mx=cx+16, links=[[160,jy-8],[182,jy+14]];
+  ctx.save(); ctx.lineCap="round";
+  links.forEach(([fy,my])=>{ ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(292,fy); ctx.lineTo(mx,my); ctx.stroke(); });
+  // sprężyna między ramionami (zygzak)
+  const sx0=mx+ (292-mx)*.3, sx1=mx+(292-mx)*.7; ctx.strokeStyle=C.sub; ctx.lineWidth=1.4; ctx.beginPath();
+  for(let k=0;k<=10;k++){ const t=k/10, x=sx0+(sx1-sx0)*t, ya=160+(jy-8-160)*((x-292)/(mx-292||1)), yb=182+(jy+14-182)*((x-292)/(mx-292||1)); const y=(k%2? ya+4: yb-4); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  if(mx<270) ctx.stroke();
+  // linka: z pancerza do wózka
+  ctx.strokeStyle=C.ink; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(346,30); ctx.quadraticCurveTo(340,150,316,166); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(316,166); ctx.lineTo(mx,jy+3); ctx.stroke();
+  ctx.restore();
+  for(const [fy,my] of links){ for(const [x,y] of [[292,fy],[mx,my]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fillStyle=C.metal; ctx.fill(); } }
+  // wózek z kółkami
+  emboss(ctx,rr(cx+4,jy-14,16,32,5),C.metal,2);
+  ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(cx-8,jy-14,16,68,7)); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.stroke(rr(cx-8,jy-14,16,68,7));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(cx-4,jy-11,8,22,3)); ctx.fill(rr(cx-4,jy+29,8,22,3));
+  ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,jy+11); ctx.lineTo(cx,jy+29); ctx.stroke();
+  // legenda
+  arrow(ctx,48,270,20,270,C.accent); text(ctx,"Linka ciągnie na duże zębatki",58,270,{size:12.5});
+  arrow(ctx,20,294,48,294,C.sub); text(ctx,"Sprężyna ciągnie na małe",58,294,{size:12.5});
+  return {aligned}; }
+
+// ---------- haczyk ----------
+let hookRaf=0;
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph}); }
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
+  drawHook(cv,0); if(!K.reduced()) hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- przełożenie ----------
+let lastR=-1; const slR=document.getElementById("sl-ratio");
+function updRatio(){ const ci=+slR.value, n=COGS[ci]; document.getElementById("ro-ratio").textContent="Z tyłu: "+teeth(n);
+  const r=drawRatio(document.getElementById("cv-ratio"),ci); if(lastR>=0&&ci!=lastR) haptic("selection"); lastR=ci; if(!r) return;
+  document.getElementById("tx-ratio").textContent = ci<=2
+    ? `Lekki bieg. Na jeden obrót korby koło robi ${pl(r.ratio)} obrotu, a rower jedzie ${pl(r.dev)} m. Pedałujesz z małą siłą, ale wolno.`
+    : ci>=6 ? `Ciężki bieg. Na jeden obrót korby koło robi ${pl(r.ratio)} obrotu, a rower jedzie ${pl(r.dev)} m. Jedziesz szybko, ale każdy obrót wymaga dużej siły.`
+    : `Bieg pośredni. Na jeden obrót korby koło robi ${pl(r.ratio)} obrotu, a rower jedzie ${pl(r.dev)} m. Im mniejsza zębatka z tyłu, tym dalej, ale ciężej.`; }
+K.hot("cv-ratio",[{x:40,y:60,w:110,h:110,drag:{slider:"sl-ratio",axis:"y"},hides:["sl-ratio"],hint:"Przesuń palec po zębatkach"}]);
+K.bind("sl-ratio",updRatio); K.onShow["s-ratio"]=updRatio;
+
+// ---------- przerzutka ----------
+const slS=document.getElementById("sl-shift"); let lastCog=-1;
+function updShift(){ const v=+slS.value, p=8-v/100; document.getElementById("ro-shift").textContent=`Naciąg linki: ${Math.round(v/8)}%`;
+  const r=drawShift(document.getElementById("cv-shift"),p); if(!r) return;
+  if(lastCog>=0&&chainCog!=lastCog) haptic("selection"); lastCog=chainCog;
+  document.getElementById("tx-shift").textContent = !r.aligned
+    ? "Wózek stoi między zębatkami. Łańcuch idzie ukosem, ociera i trzeszczy. Dlatego manetka ma kliki: każdy to pełny krok."
+    : v<20 ? "Linka luźna: sprężyna trzyma wózek przy najmniejszej zębatce. To najcięższy bieg."
+    : v>780 ? "Linka napięta do końca: wózek stoi pod największą zębatką. To najlżejszy bieg."
+    : `Wózek stoi pod zębatką z ${COGS[chainCog]} zębami. Łańcuch wszedł na nią, bo jechał, a zęby go złapały.`; }
+K.hot("cv-shift",[{x:80,y:128,w:206,h:126,drag:{slider:"sl-shift",axis:"x",invert:true},hides:["sl-shift"],hint:"Przesuń wózek w lewo"}]);
+K.bind("sl-shift",updShift); K.onShow["s-shift"]=updShift;
+
+// ---------- napinanie ----------
+const slK=document.getElementById("sl-slack"); let lastK=-1;
+const springOff=K.toggle("tg-spring",["Wyłącz sprężynę","Włącz sprężynę"],()=>updSlack());
+function updSlack(){ const ci=+slK.value, n=COGS[ci], off=springOff(); document.getElementById("ro-slack").textContent="Z tyłu: "+teeth(n);
+  const ctx=setup("cv-slack"); if(lastK>=0&&ci!=lastK) haptic("selection"); lastK=ci; if(!ctx) return;
+  const r=drawSide(ctx,ci,{spring:!off});
+  const deg=Math.round(r.th*180/Math.PI);
+  document.getElementById("tx-slack").textContent = off
+    ? (r.slack>1 ? "Bez sprężyny nikt nie zbiera zapasu. Na małej zębatce łańcuch zwisa i może spaść." : "Na dużej zębatce łańcuch sam ciągnie wózek do przodu, więc jeszcze jest napięty. Obróć wózek palcem do tyłu.")
+    : deg>=0 ? "Duża zębatka zabiera dużo łańcucha. Wózek obraca się do przodu i oddaje mu zapas."
+    : "Mała zębatka zabiera mało łańcucha. Sprężyna obraca wózek do tyłu, a dolne kółko zbiera zapas."; }
+K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Przesuń palec po zębatkach"},{x:30,y:132,w:140,h:112,drag:{slider:"sl-slack",axis:"rot",cx:98,cy:163,a0:40,a1:140},tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Obróć wózek, stuknij: sprężyna"}]);
+K.bind("sl-slack",updSlack); K.onShow["s-slack"]=updSlack;
+
+K.start();
+</script>
+</body></html>

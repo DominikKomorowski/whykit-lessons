@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>History of the zipper</title>
+<script type="application/json" id="meta">{"number":22,"slug":"zipper-history","title":{"pl":"Historia zamka błyskawicznego","en":"History of the zipper"},"release_date":"2026-12-27","icon":"clock.arrow.circlepath","category":"History"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #022 · History</p>
+  <h1>Why did the zipper take more than 60 years?</h1>
+  <p>The idea of a sliding fastener is credited to Elias Howe, who patented one in 1851. A zipper that really held was built only in 1913, more than 60 years later.</p>
+  <p>There were more versions along the way. Some jammed, others came undone on their own. And in trousers it caught on only in the 1930s.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.68" aria-label="Two slider fasteners: the 1893 one with hooks, which comes undone and jams, and the 1913 one with teeth, which holds"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>In 1893 a fastener appeared with hooks on one edge and eyes on the other. A slider joined them one by one. At what position, according to the patent, could the fastened parts come apart?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">When they lay in one line and were pulled in opposite directions</button>
+    <button class="opt" data-i="1">When one part was bent away from the other by about 90°</button>
+    <button class="opt" data-i="2">When one part was bent away from the other by about 30°</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it at Judson's hook.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-howe" hidden>
+  <h2>1851: an idea nobody wore</h2>
+  <p>Elias Howe, the inventor of the sewing machine, received a patent in 1851 for an “improvement in fastenings for garments.”</p>
+  <p>Along the edges of the garment ran ribs, narrow strips. Clasps slid along them. Pulling a cord moved them up or down. It was closer to a drawstring than to today's zipper.</p>
+  <div class="card"><canvas id="cv-howe" data-h="0.72" aria-label="Howe's fastener: two ribs, pairs of clasps with connectors, and a cord"></canvas></div>
+  <p class="sub">Howe did not seriously try to sell this fastener, perhaps because he was already earning money from the sewing machine. In practice, nobody wore it.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-judson" hidden>
+  <h2>1893: hooks and a slider</h2>
+  <p>Whitcomb Judson of Chicago patented a “clasp locker” in 1893: a fastener for shoes instead of long laces.</p>
+  <p>One edge had hooks, the other eyes. The slider had two channels at the front that merged into one. Moved upward, it pushed the hooks into the eyes one after another.</p>
+  <p>A hook and an eye form a pair. According to the patent, the parts of the fastener hold when the edges of the shoe are pulled sideways, across the fastener. They come apart only when bent away by about 90°.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Pulling the edges sideways, across the fastener, only presses the hook against the eye. Check it in the drawing." data-no="Your guess: “{typ}”. According to the patent, the parts of the fastener come apart only when bent away by about 90°. Pulling the edges sideways, across the fastener, only presses the hook against the eye. Check it in the drawing."></div>
+  <div class="card"><canvas id="cv-judson" data-h="0.8" aria-label="A hook in an eye, seen from the side: bending the right part until the hook falls out"></canvas></div>
+  <div class="center"><span class="readout" id="ro-judson">Bend: 0°</span></div>
+  <input type="range" id="sl-bend" min="0" max="90" step="1" value="0" aria-label="Bend angle between the hook and the eye">
+  <div class="scale"><span>0°</span><span>45°</span><span>90°</span></div>
+  <p class="sub" id="tx-judson" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">The demonstration at the world's fair in Chicago in 1893 went almost unnoticed. The fastener often jammed and could come undone by itself. The hooks were sharp and tore the fabric.</p>
+  <p class="note">Sources do not say exactly why the fastener came undone. A likely explanation: on a bending shoe or garment, a pair could end up at a large angle.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-sundback" hidden>
+  <h2>1913: teeth instead of hooks</h2>
+  <p>Judson and Lewis Walker founded a company that improved the fastener for years. In 1905 it released a version for clothing called C-curity. That version could also come undone by itself.</p>
+  <p>In 1906 the company hired Gideon Sundbäck, an engineer from Sweden. In 1913 he built a zipper without hooks, and he received a patent for it in 1917.</p>
+  <p>Each tooth has a bump on one side and a dent on the other. The bump of a tooth in one row fits into the dent of a tooth in the other row. This holds the whole row together.</p>
+  <p>The bump sits in the dent, so a tooth has no way to slip out, even when the zipper bends. According to the patent, it holds even when bent almost double. Sundbäck kept Judson's slider with two channels merging into one. What he changed was what the slider joins.</p>
+  <div class="card"><canvas id="cv-run" data-h="0.6" aria-label="Comparison: a slider moving along Judson's hooks and along Sundbäck's teeth"></canvas></div>
+  <button class="chip" id="tg-kind" aria-pressed="false">Judson's hooks</button>
+  <div class="center"><span class="readout" id="ro-run">Closed: 0%</span></div>
+  <input type="range" id="sl-run" min="0" max="100" step="1" value="0" aria-label="Slider position">
+  <div class="scale"><span>Open</span><span>Closed</span></div>
+  <p class="sub" id="tx-run" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">The drawing is simplified. It shows what could have gone wrong, not a specific real specimen.</p>
+  <details><summary>Deeper: 1913 or 1917?</summary><div>
+    <p>In 1913 Sundbäck received a patent on an application filed back in 1908. It still described hooks and eyes.</p>
+    <p>He built the zipper with teeth in 1913. He filed it with the patent office in 1914, and the patent was issued on March 20, 1917. That is why we say: the 1913 zipper, the 1917 patent.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-time" hidden>
+  <h2>A long road to trousers</h2>
+  <p>A good zipper was not yet a success. In 1917 zippers were bought mainly for money belts for US sailors, because their uniforms had no pockets. The zipper reached fashion only in the mid-1930s.</p>
+  <p>It even got its name late. The word “zipper” was coined in 1923 by the B. F. Goodrich company for its rubber boots with a zipper. The name then passed to the fastener itself.</p>
+  <div class="card"><canvas id="cv-time" data-h="0.6" aria-label="Timeline of the zipper from 1851 to 1937"></canvas></div>
+  <div class="center"><span class="readout" id="ro-time">Year: 1851</span></div>
+  <input type="range" id="sl-year" min="1851" max="1937" step="1" value="1851" aria-label="Year on the timeline">
+  <div class="scale"><span>1851</span><span>1937</span></div>
+  <p class="sub" id="tx-time" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about the history of the zipper. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Let's go</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A patent is not everything</h2>
+  <p>What happened to the fastener that Elias Howe patented in 1851?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It sold well, but only in America</button>
+    <button class="opt">He earned more from it than from the sewing machine</button>
+    <button class="opt">He did not seriously try to sell it, and it never caught on</button>
+  </div>
+  <div class="fb" hidden data-ok="Howe did not seriously try to sell the fastener, so in practice nobody wore it. The patent alone was not enough." data-no="Howe had a patent, but he did not seriously try to sell the fastener, so in practice nobody wore it. He earned his money from the sewing machine."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>The corner of a bag</h2>
+  <p>Sundbäck's zipper with teeth runs around the rounded corner of a bag. Why does it not come undone at that bend?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Each tooth sits in the dent of a tooth in the other row</button>
+    <button class="opt">The teeth are made of harder metal than Judson's hooks</button>
+    <button class="opt">The slider stays at the corner and keeps pressing the teeth together</button>
+  </div>
+  <div class="fb" hidden data-ok="The bump of a tooth fits into the dent of a tooth in the other row. The teeth hold each other, so the whole row holds together." data-no="What matters is the shape, not the metal or the slider. The bump of a tooth fits into the dent of a tooth in the other row, so the teeth hold each other."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>The first customers</h2>
+  <p>In 1917 Sundbäck's zippers went mainly into money belts for US sailors. Why did they need such a belt?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zippers were fashionable in everyday clothes back then</button>
+    <button class="opt">Their uniforms had no pockets for money</button>
+    <button class="opt">The belt protected the zipper from rust in sea water</button>
+  </div>
+  <div class="fb" hidden data-ok="Sailors' uniforms had no pockets, and a belt with a zipper kept money safe. The zipper first proved useful where convenience mattered." data-no="The zipper reached fashion only in the mid-1930s, and sources mention missing pockets, not water. Sailors bought belts because their uniforms had no pockets."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>What remained from Judson</h2>
+  <p>Sundbäck replaced hooks with teeth. Which of Judson's ideas survived in his zipper?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The cord that moves the clasps</button>
+    <button class="opt">Eyes sewn onto one edge</button>
+    <button class="opt">A slider with two channels merging into one</button>
+  </div>
+  <div class="fb" hidden data-ok="The slider that guides two rows and joins them one by one was already in Judson's design. Sundbäck changed what the slider joins." data-no="The cord is Howe's idea, and Sundbäck got rid of the eyes. What remained from Judson was the slider with two channels that merge into one."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Where “zipper” comes from</h2>
+  <p>Someone claims that Sundbäck himself coined the name “zipper.” What does history say?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">That's right, he called it that in his 1917 patent</button>
+    <button class="opt">The name comes from B. F. Goodrich's boots from 1923</button>
+    <button class="opt">Judson already called his fastener that in 1893</button>
+  </div>
+  <div class="fb" hidden data-ok="In 1923 the B. F. Goodrich company used the name for its rubber boots with this zipper. The name then passed to the fastener itself." data-no="The name “zipper” was given in 1923 by the B. F. Goodrich company to its rubber boots with this zipper. The name then passed to the fastener itself."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>Walker's company, where Sundbäck worked, was called the Hookless Fastener Company. In 1937 it changed its name to Talon. A talon is the curved claw of a bird of prey.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. You know the zipper's whole journey, from patent to trousers."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>The idea of a sliding fastener is credited to Elias Howe (1851 patent). He did not seriously try to sell it, so in practice nobody wore it.</li>
+    <li>Judson's fastener (1893) held when the edges were pulled sideways, and came apart when bent away by about 90°.</li>
+    <li>Sundbäck's teeth (1913) sit with their bump in the neighbor's dent, so they hold even at a bend. The slider was left over from Judson.</li>
+    <li>The first zippers went into money belts for sailors without pockets (1917). The name “zipper” comes from boots from 1923.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Howe's patent no. 8540 of 1851, clasps on ribs moved by a cord: https://patents.google.com/patent/US8540A/en</p>
+    <p>Howe did not seriously try to sell the fastener, possibly because of the sewing machine's success: https://en.wikipedia.org/wiki/Elias_Howe</p>
+    <p>Judson's patent no. 504038 (Aug. 29, 1893): the parts of the fastener join and separate only at an angle of about 90°, they cannot be separated by a lengthwise movement, slider with two channels merging into one, a fastener for shoes: https://patents.google.com/patent/US504038A/en</p>
+    <p>The 1893 Chicago demonstration drew no interest, frequent jamming, instead of shoelaces: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>Judson's company founded with Lewis Walker (and H. Earle); the 1905 C-curity came undone by itself, clothing makers uninterested: https://en.wikipedia.org/wiki/Whitcomb_L._Judson</p>
+    <p>The sliding-fastener idea is attributed to Howe; sharp hooks tore fabric and came undone; Sundbäck hired in 1906; money belts for sailors without pockets in 1917; US Navy order for 10,000 flying suits in 1918: https://daily.jstor.org/how-wwi-made-the-zipper-a-success/</p>
+    <p>Judson's fastener with hooks, eyes and a slider; the Hookless Fastener Company (Walker's company); Hookless No. 2 with teeth in 1913; the name Talon after Walker's death in 1937 (from the talons of birds of prey): https://en.wikipedia.org/wiki/Talon_Zipper</p>
+    <p>Sundbäck's patent no. 1060378 (filed 1908, issued Apr. 29, 1913) with hooks and eyes: https://patents.google.com/patent/US1060378A/en</p>
+    <p>Sundbäck's patent no. 1219881 (filed 1914, issued Mar. 20, 1917): teeth with a bump and a dent fitting into each other, holding even when bent almost double, slider with channels merging into one: https://patents.google.com/patent/US1219881A/en</p>
+    <p>Sundbäck: a Swede, in the US since 1905: https://en.wikipedia.org/wiki/Gideon_Sundback</p>
+    <p>Howe's fastener closer to a drawstring, the name “zipper” from B. F. Goodrich boots (1923), the zipper beats buttons in trousers in 1937: https://en.wikipedia.org/wiki/Zipper</p>
+    <p>Fashion adopted the zipper in the mid-1930s: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>Zipper in Lee work trousers as early as 1926–27 (so in the 1930s it rather became widespread than appeared): https://www.lee.com/lee-101.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const TAPE="#C9CED6", TAPE_EDGE="#AEB4BD";
+
+// ---------- zipper chain: haczyki Judsona (kind 0) albo ząbki Sundbäcka (kind 1) ----------
+const X0=20, X1=340, SX0=52, SX1=316;
+const PJ=24, NJ=13, JX=i=>X0+12+i*PJ;          // pary haczyk–oczko
+const BEND0=96, BEND1=170;                        // tu materiał się zgina
+const JAM_I=10, JAM_X=JX(JAM_I), SX_JAM=JAM_X-24; // tu haczyk nie trafia w oczko
+const PS=12, NS=27, SXT=i=>X0+6+i*PS;             // ząbki
+const gapAt=(x,sx)=>x<=sx?0:Math.min(14,(x-sx)*.3);
+const posX=v=>lerp(SX0,SX1,v/100);
+// stan łańcucha dla położenia v (0–100)
+function chainState(kind,v){ const want=posX(v);
+  if(kind==1) return {sx:want, jam:false, popped:[]};
+  const sx=Math.min(want,SX_JAM), jam=want>SX_JAM+2, popped=[];
+  for(let i=0;i<NJ;i++){ const x=JX(i); if(x>=BEND0&&x<=BEND1&&sx>x+34) popped.push(i); }
+  return {sx, jam, popped}; }
+function tape(ctx,yc,sx,side){ // side −1 górna, +1 dolna
+  ctx.beginPath(); for(let x=X0;x<=X1;x+=4){ const y=yc+side*(12+gapAt(x,sx)); x==X0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  for(let x=X1;x>=X0;x-=4) ctx.lineTo(x,yc+side*(27+gapAt(x,sx)));
+  ctx.closePath(); ctx.fillStyle=TAPE; ctx.fill(); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(); }
+function drawChain(ctx,yc,kind,v,showBend){ const st=chainState(kind,v), sx=st.sx;
+  tape(ctx,yc,sx,-1); tape(ctx,yc,sx,1);
+  if(kind==1){
+    for(let i=0;i<NS;i++){ const xt=SXT(i), xb=xt+PS/2, gt=gapAt(xt,sx), gb=gapAt(xb,sx);
+      for(const [x,y] of [[xt,yc-14-gt],[xb,yc-3+gb]]){ if(x>X1-4) continue; const p=rr(x-3,y,6.5,17,2.5);
+        ctx.fillStyle=C.metal; ctx.fill(p); ctx.strokeStyle="#8E959F"; ctx.lineWidth=1; ctx.stroke(p); } } }
+  else {
+    if(showBend){ ctx.fillStyle="rgba(217,71,59,.08)"; ctx.fill(rr(BEND0-12,yc-34,BEND1-BEND0+24,68,10)); }
+    for(let i=0;i<NJ;i++){ const x=JX(i), pop=st.popped.includes(i), g=pop?7:gapAt(x,sx), col=pop?C.bad:C.darkpart;
+      ctx.lineCap="round"; ctx.lineJoin="round";
+      // oczko (dolny brzeg)
+      ctx.strokeStyle=pop?C.bad:"#7E8691"; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.moveTo(x+1,yc+13+g); ctx.lineTo(x+1,yc+7+g); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x+1,yc+2.5+g,4.5,0,7); ctx.stroke();
+      // haczyk (górny brzeg)
+      ctx.save(); if(i==JAM_I){ ctx.translate(x,yc-12); ctx.rotate(.55); ctx.translate(-x,-(yc-12)); }
+      ctx.strokeStyle=(i==JAM_I&&st.jam)?C.bad:col; ctx.lineWidth=2.6;
+      ctx.beginPath(); ctx.moveTo(x,yc-13-g); ctx.lineTo(x,yc+3-g); ctx.quadraticCurveTo(x+1,yc+8-g,x+5,yc+4-g); ctx.stroke(); ctx.restore(); } }
+  // suwak
+  emboss(ctx,rr(sx-40,yc-6,26,12,6),C.darkpart,3);
+  emboss(ctx,rr(sx-16,yc-21,32,42,9),st.jam?"#D9A9A4":C.metal,4);
+  ctx.fillStyle="rgba(42,51,64,.25)"; ctx.fill(rr(sx+4,yc-14,8,28,4));
+  return st; }
+
+// ---------- okładka: dwa zamki zapinane w pętli ----------
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  const v=clamp(t*1.25,0,1)*100;
+  text(ctx,"1893 · JUDSON'S HOOKS",X0,18,{size:12.5,weight:700,color:C.sub});
+  const a=drawChain(ctx,80,0,v,false);
+  if(a.jam) text(ctx,"Jammed",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  else if(a.popped.length) text(ctx,"Coming undone",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  text(ctx,"1913 · SUNDBÄCK'S TEETH",X0,134,{size:12.5,weight:700,color:C.sub});
+  drawChain(ctx,190,1,v,false);
+  if(v>=100) text(ctx,"Holds",X1,134,{size:12.5,weight:700,align:"right",color:C.ok}); }
+
+// ---------- Howe 1851 ----------
+function drawHowe(cv){ const ctx=setup(cv); if(!ctx) return;
+  const L=150, R=210, ys=[64,104,144,184];
+  for(const x of [L,R]){ ctx.fillStyle=TAPE; ctx.fill(rr(x+(x==L?-70:10),24,60,216,8)); emboss(ctx,rr(x-4,24,8,216,4),C.metal,3); }
+  // sznurek
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(180,40); ys.forEach((y,i)=>ctx.lineTo(180+(i%2?-5:5),y)); ctx.lineTo(180,226); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,30,9,10,0,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,236,9,10,0,0,7); ctx.stroke();
+  for(const y of ys){ ctx.fillStyle=C.darkpart; ctx.fill(rr(L+8,y-3,R-L-16,6,3));
+    for(const x of [L,R]) emboss(ctx,rr(x-10,y-9,20,18,6),C.shell,3);
+    ctx.beginPath(); ctx.arc(180,y,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  callout(ctx,"Rib",60,40,L-4,48);
+  callout(ctx,"Clasp",60,124,L-10,104);
+  callout(ctx,"Cord",304,36,186,30);
+  callout(ctx,"Connector",304,164,196,144); }
+
+// ---------- Judson: haczyk w oczku, zginanie ----------
+const P={x:160,y:186}, REL0=55, REL1=80;
+function rot(a,x,y){ const c=Math.cos(a), s=Math.sin(a); return [P.x+x*c+y*s, P.y-x*s+y*c]; }
+function drawJudson(cv,deg){ const ctx=setup(cv); if(!ctx) return; const a=deg*Math.PI/180;
+  const slip=smooth((deg-REL0)/(REL1-REL0)), out=deg>=REL1;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=out?C.bad:C.accent; ctx.fill();
+  text(ctx,(out?"Hook fell out of the eye":slip>0?"Hook is slipping out":"Pair holds").toUpperCase(),30,14,{size:12.5,weight:700,color:out?C.bad:C.ink});
+  // lewa część z oczkiem
+  ctx.fillStyle=TAPE; ctx.fill(rr(24,P.y-8,P.x-34,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(24,P.y-8,P.x-34,16,5));
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(P.x-14,P.y); ctx.lineTo(P.x-11,P.y); ctx.stroke();
+  ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*1.02,Math.PI*1.98); ctx.stroke(); // tylna połowa oczka
+  // kąt
+  if(deg>0){ ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.5; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(P.x+20,P.y); ctx.lineTo(P.x+120,P.y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(P.x,P.y,64,-a,0); ctx.stroke();
+    if(deg>=20){ const [tx,ty]=[P.x+84*Math.cos(a/2),P.y-84*Math.sin(a/2)]; text(ctx,`${deg}°`,tx,ty,{size:13,weight:700,align:"center",color:C.accent}); } }
+  // prawa część z haczykiem (obrócona, przy wysuwaniu przesunięta)
+  ctx.save(); ctx.translate(P.x,P.y); ctx.rotate(-a); ctx.translate(26*slip,-22*slip);
+  const hc=out?C.bad:C.darkpart;
+  ctx.fillStyle=TAPE; ctx.fill(rr(22,-8,118,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(22,-8,118,16,5));
+  ctx.strokeStyle=hc; ctx.lineWidth=5; ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.beginPath(); ctx.moveTo(26,0); ctx.lineTo(0,0); ctx.quadraticCurveTo(-9,1,-6,11); ctx.quadraticCurveTo(-3,16,4,14); ctx.stroke();
+  ctx.restore();
+  // przednia połowa oczka (haczyk przechodzi przez nie)
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*.02,Math.PI*.98); ctx.stroke();
+  // siła w linii
+  if(deg<10){ arrow(ctx,64,P.y-34,22,P.y-34,C.accent); arrow(ctx,266,P.y-34,308,P.y-34,C.accent);
+    text(ctx,"pulling across the fastener",165,P.y-34,{size:12.5,align:"center",color:C.sub}); }
+  callout(ctx,"Eye",70,P.y+64,P.x-6,P.y+11);
+  const [hx,hy]=rot(a,26*slip+120,-22*slip-8); callout(ctx,"Hook",310,44,hx,hy); }
+
+// ---------- porównanie: suwak przez haczyki i ząbki ----------
+function drawRun(cv,kind,v){ const ctx=setup(cv); if(!ctx) return;
+  const segs=[{x:20,l:"Judson, 1893"},{x:184,l:"Sundbäck, 1913"}];
+  segs.forEach((s,i)=>{ const on=i==kind; if(on){ emboss(ctx,rr(s.x,8,156,32,16),C.accent,3); }
+    else inset(ctx,s.x,8,156,32,16);
+    text(ctx,s.l,s.x+78,24,{size:13,weight:700,align:"center",color:on?"#fff":C.sub}); });
+  const st=drawChain(ctx,118,kind,v,kind==0);
+  if(kind==0) text(ctx,"material bends here",(BEND0+BEND1)/2,60,{size:12,weight:600,align:"center",color:C.bad});
+  let msg="", col=C.sub;
+  if(kind==0){ if(st.jam){ msg="Slider stuck on a crooked hook"; col=C.bad; } else if(st.popped.length){ msg="Hooks let go behind the slider"; col=C.bad; } }
+  else if(v>0){ msg=v>=100?"All teeth hold":"Teeth hold behind the slider"; col=C.ok; }
+  if(msg) text(ctx,msg,180,178,{size:13,weight:700,align:"center",color:col});
+  return st; }
+
+// ---------- oś czasu ----------
+const EV=[
+  {y:1851,lab:"1851",t:"Elias Howe's patent",d:"The idea of a sliding fastener is credited to Howe. Clasps slid along ribs, moved by a cord. Howe did not seriously try to sell the fastener."},
+  {y:1893,lab:"1893",t:"Judson's “clasp locker”",d:"A patent for a shoe fastener: hooks, eyes and a slider. The demonstration at the world's fair in Chicago goes almost unnoticed."},
+  {y:1905,lab:"1905",t:"The C-curity fastener",d:"An improved version for clothing. It can still come undone by itself, so clothing makers are not interested."},
+  {y:1906,lab:"1906",t:"Sundbäck joins the company",d:"Gideon Sundbäck, an engineer from Sweden, starts working at Judson and Walker's company."},
+  {y:1913,lab:"1913",t:"Teeth instead of hooks",d:"Sundbäck builds a zipper with teeth that fit into each other. This time the zipper really holds."},
+  {y:1917,lab:"1917",t:"Patent and first orders",d:"Sundbäck receives a patent for the new zipper. Zippers go into money belts for US sailors, whose uniforms had no pockets."},
+  {y:1918,lab:"1918",t:"Flying suits",d:"The US Navy orders zippers for 10,000 flying suits."},
+  {y:1923,lab:"1923",t:"“Zipper” boots",d:"The B. F. Goodrich company puts zippers into rubber boots and calls them “Zipper.” The name then passes to the fastener itself."},
+  {y:1937,lab:"1937",t:"The zipper beats buttons",d:"The zipper beats buttons in the flies of men's trousers. Walker's company, where Sundbäck worked, takes the name Talon."}];
+const TY0=1846, TY1=1942, AX0=24, AX1=336, AY=150, TX=y=>AX0+(y-TY0)/(TY1-TY0)*(AX1-AX0);
+const evAt=y=>{ let k=0; EV.forEach((e,i)=>{ if(e.y<=y) k=i; }); return k; };
+function drawTime(cv,year){ const ctx=setup(cv); if(!ctx) return; const k=evAt(year), e=EV[k];
+  text(ctx,e.lab,180,42,{size:34,weight:800,align:"center",color:C.ink});
+  text(ctx,e.t,180,84,{size:15,weight:700,align:"center",color:C.accent});
+  inset(ctx,AX0-12,AY-18,AX1-AX0+24,36,18);
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(AX1,AY); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(TX(year),AY); ctx.stroke();
+  EV.forEach((ev,i)=>{ ctx.beginPath(); ctx.arc(TX(ev.y),AY,i==k?5:3.5,0,7); ctx.fillStyle=i<=k?C.accent:C.edge; ctx.fill(); });
+  emboss(ctx,(()=>{ const p=new Path2D(); p.arc(TX(year),AY,11,0,7); return p; })(),C.shell,3);
+  ctx.beginPath(); ctx.arc(TX(year),AY,4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  for(const d of [1850,1870,1890,1910,1930]) text(ctx,String(d),TX(d),AY+34,{size:12,align:"center",color:C.sub});
+  return k; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/6000)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,1); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-howe"]=()=>drawHowe(document.getElementById("cv-howe"));
+
+let lastOut=null; const slBend=document.getElementById("sl-bend");
+function updJudson(){ const d=+slBend.value, out=d>=REL1;
+  document.getElementById("ro-judson").textContent=`Bend: ${d}°`;
+  drawJudson(document.getElementById("cv-judson"),d);
+  if(lastOut!==null&&out!==lastOut) haptic(out?"success":"selection"); lastOut=out;
+  document.getElementById("tx-judson").textContent = d<10
+    ? "The pair lies flat. Pulling the edges sideways, across the fastener, only presses the hook against the eye, so it holds. Bend the right part upward with your finger."
+    : d<REL0 ? "A slight bend. The hook still sits in the eye. This is how the fastener looks on a flat part of a shoe."
+    : !out ? "A large angle. The hook starts to slip out of the eye. On a bending shoe, a pair could end up in a similar position."
+    : "About 90°. The hook falls out of the eye and this pair is undone. According to the patent, Judson's fastener parts come apart only at such an angle."; }
+K.hot("cv-judson",[{x:150,y:24,w:210,h:236,drag:{slider:"sl-bend",axis:"rot",cx:P.x,cy:P.y,a0:0,a1:-90},hides:["sl-bend"],hint:"Bend the hook upward with your finger"}]);
+K.bind("sl-bend",updJudson); K.onShow["s-judson"]=updJudson;
+
+const slRun=document.getElementById("sl-run"); let lastRun="";
+function updRun(){ const v=+slRun.value, kind=isSund()?1:0;
+  const st=drawRun(document.getElementById("cv-run"),kind,v), eff=kind==0?Math.round((chainState(0,v).sx-SX0)/(SX1-SX0)*100):v;
+  document.getElementById("ro-run").textContent=`Closed: ${eff}%`;
+  const key=kind+(st?(st.jam?"j":st.popped.length?"p":"o"):"");
+  if(lastRun&&key!=lastRun&&st&&(st.jam||st.popped.length)) haptic("selection"); lastRun=key;
+  document.getElementById("tx-run").textContent = kind==1
+    ? (v<100 ? "Sundbäck's teeth: the slider joins the rows, and each tooth fits into its neighbor's dent. Bending does not pull them apart." : "Fully closed. The teeth hold each other along the whole length, even where the material bends.")
+    : st&&st.jam ? "Judson's hooks: the slider stuck on a crooked hook. This is one possible cause of the frequent jamming that sources describe."
+    : st&&st.popped.length ? "Judson's hooks: behind the slider, the pairs at the bend popped out of their eyes. This is how the fastener could have come undone by itself."
+    : "Judson's hooks: drag the slider to the right across the bend in the material. Then tap “Sundbäck, 1913” and compare."; }
+const isSund=K.toggle("tg-kind",["Judson's hooks","Sundbäck's teeth"],()=>updRun());
+const tgKind=document.getElementById("tg-kind");
+K.hot("cv-run",[
+  {x:20,y:4,w:156,h:40,tap:()=>{ if(isSund()) tgKind.click(); },hides:["tg-kind"],hint:"Tap Judson or Sundbäck"},
+  {x:184,y:4,w:156,h:40,tap:()=>{ if(!isSund()) tgKind.click(); }},
+  {x:0,y:48,w:360,h:168,drag:{slider:"sl-run",axis:"x"},hides:["sl-run"],hint:"Drag the zipper slider to the right"}]);
+K.bind("sl-run",updRun); K.onShow["s-sundback"]=updRun;
+
+const slYear=document.getElementById("sl-year"); let lastEv=-1;
+function updTime(){ const y=+slYear.value; document.getElementById("ro-time").textContent=`Year: ${y}`;
+  drawTime(document.getElementById("cv-time"),y); const k=evAt(y);
+  if(lastEv>=0&&k!=lastEv) haptic("selection"); lastEv=k;
+  document.getElementById("tx-time").textContent=EV[k].d; }
+K.hot("cv-time",[{x:0,y:100,w:360,h:116,drag:{slider:"sl-year",axis:"x"},hides:["sl-year"],hint:"Drag along the timeline"}]);
+K.bind("sl-year",updTime); K.onShow["s-time"]=updTime;
+
+K.start();
+</script>
+</body></html>

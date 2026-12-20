@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Toster</title>
+<script type="application/json" id="meta">{"number":20,"slug":"toaster","title":{"pl":"Toster","en":"Toaster"},"release_date":"2026-12-20","icon":"heater.vertical.fill","category":"Kuchnia"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #020 · Kuchnia</p>
+  <h1>Skąd toster wie, kiedy wyrzucić kromkę?</h1>
+  <p>Wciskasz dźwignię, a ona zostaje na dole. Po chwili kromka wyskakuje z trzaskiem. W środku nie ma kamery ani silnika, a jednak toster sam wybiera moment.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Przekrój tostera z dwiema kromkami i świecącymi drutami"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Toster nie widzi koloru chleba. Co w nim decyduje, że kromka ma już wyskoczyć?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Waży kromkę: sucha jest lżejsza i to ją zwalnia</button>
+    <button class="opt" data-i="1">Odlicza czas, a potem puszcza zaczep z kromką</button>
+    <button class="opt" data-i="2">Czeka, aż druty ostygną i przestaną trzymać</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy pokrętle.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Drut, który świeci</h2>
+  <p>Po obu stronach kromki biegnie cienki drut nawinięty na płytki z miki. Mika to minerał, który nie przewodzi prądu i znosi wysoką temperaturę.</p>
+  <p>Drut jest z nichromu, czyli stopu niklu i chromu. Ma duży opór elektryczny, czyli prąd przepływa przez niego z trudem, więc drut mocno się grzeje, aż drut świeci na czerwono. Zwykły drut żelazny szybko by przy tym zardzewiał.</p>
+  <p>Rozżarzony drut wysyła promieniowanie podczerwone: światło, którego oko nie widzi, a skóra czuje jako ciepło, jak przy ognisku. Leci ono prosto na chleb i grzeje przede wszystkim jego powierzchnię.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.72" aria-label="Przekrój szczeliny tostera: druty na płytkach z miki grzeją kromkę promieniowaniem"></canvas></div>
+  <p class="sub">Toster na dwie kromki pobiera zwykle od 600 do 1200 W. Druty są pod napięciem, dlatego do tostera nie wkłada się metalowych przedmiotów.</p>
+  <details><summary>Głębiej: dlaczego nichrom</summary><div>
+    <p>Typowy nichrom to 80% niklu i 20% chromu. Jego opór jest ok. 66 razy większy niż miedzi, więc cienki drut wydziela dużo ciepła.</p>
+    <p>Rozgrzany do czerwoności pokrywa się cienką warstwą tlenku chromu. Ta warstwa chroni metal przed dalszym utlenianiem, więc drut wytrzymuje bardzo wiele grzań.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-brown" hidden>
+  <h2>Najpierw para, potem brąz</h2>
+  <p>Chleb ma w sobie dużo wody. Dopóki powierzchnia kromki jest mokra, woda paruje i nie pozwala jej nagrzać się powyżej 100 °C. Ta faza trwa najdłużej.</p>
+  <p>Gdy powierzchnia wyschnie, szybko robi się gorętsza. Od ok. 140 °C cukry i białka z chleba reagują ze sobą. Powstają brązowe, pachnące związki. To reakcja Maillarda (czyt. „majara”).</p>
+  <p>Przy jeszcze wyższej temperaturze związki w chlebie zaczynają się rozpadać i kromka czernieje.</p>
+  <div class="card"><canvas id="cv-brown" data-h="0.95" aria-label="Kolor kromki i temperatura jej powierzchni w czasie opiekania"></canvas></div>
+  <div class="center"><span class="readout" id="ro-brown">Czas: 0 s</span></div>
+  <input type="range" id="sl-brown" min="0" max="240" step="5" value="0" aria-label="Czas opiekania">
+  <div class="scale"><span>0 s</span><span>120 s</span><span>240 s</span></div>
+  <p class="sub" id="tx-brown" style="margin-top:12px;min-height:6em">Przeciągnij kropkę na wykresie w prawo: zobaczysz, jak zmienia się temperatura powierzchni i kolor kromki.</p>
+  <p class="note">Wykres jest przykładowy. Czasy zależą od tostera i chleba.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-latch" hidden>
+  <h2>Zaczep i sprężyna</h2>
+  <p>Kromka stoi na sankach, czyli ruchomej półce połączonej z dźwignią. Sprężyna cały czas ciągnie sanki do góry.</p>
+  <p>Gdy wciskasz dźwignię do końca, zamykasz styk, czyli łączysz obwód. Prąd płynie do drutów i do elektromagnesu, czyli cewki (zwiniętego drutu), która z prądem działa jak magnes. Przyciąga ona blaszkę na sankach i trzyma je na dole.</p>
+  <p>Wystarczy odciąć prąd elektromagnesu, a sprężyna wyrzuca sanki do góry. Sanki po drodze rozłączają styk, więc druty przestają grzać.</p>
+  <div class="card"><canvas id="cv-latch" data-h="1.04" aria-label="Przekrój mechanizmu: sanki, sprężyna, elektromagnes i dźwignia"></canvas></div>
+  <button class="chip" id="tg-latch" aria-pressed="false">Wciśnij dźwignię</button>
+  <p class="sub" id="tx-latch" style="margin-top:12px;min-height:6em">Sanki są na górze. Sprężyna jest prawie luźna. Pociągnij dźwignię w dół, a potem stuknij elektromagnes.</p>
+  <p class="sub">W starszych tosterach zamiast elektromagnesu był mechaniczny zaczep. Zasada jest ta sama: coś trzyma, a sprężyna czeka.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-timer" hidden>
+  <h2>Pokrętło ustawia czas</h2>
+  <p>O tym, kiedy odciąć prąd elektromagnesu, decyduje prosty układ elektroniczny. Jego sercem jest kondensator: część, która gromadzi ładunek elektryczny jak zbiornik wodę.</p>
+  <p>Kondensator ładuje się przez opornik, czyli element, który ogranicza prąd. Gdy kondensator naładuje się do ustalonego poziomu (progu), układ odcina prąd elektromagnesu i kromka wyskakuje.</p>
+  <p>Pokrętło to opornik, którego opór zmieniasz ręką. Większy opór to wolniejsze ładowanie, więc kromka dłużej siedzi w środku.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Toster nie patrzy na chleb, tylko odmierza czas. Sprawdź to pokrętłem." data-no="Twój typ: „{typ}”. Toster nie waży kromki ani nie czeka na druty. Zaczep puszcza po czasie, który odmierza kondensator. Sprawdź to pokrętłem."></div>
+  <div class="card"><canvas id="cv-timer" data-h="0.95" aria-label="Pokrętło, opór i ładowanie kondensatora do progu"></canvas></div>
+  <div class="center"><span class="readout" id="ro-timer">Pokrętło: 3</span></div>
+  <input type="range" id="sl-timer" min="1" max="7" step="1" value="3" aria-label="Położenie pokrętła">
+  <div class="scale"><span>1</span><span>4</span><span>7</span></div>
+  <p class="sub" id="tx-timer" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Czasy na wykresie są przykładowe.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-second" hidden>
+  <h2>Druga partia</h2>
+  <p>Sam zegar nie wie, że toster jest już gorący. Druga partia startuje w nagrzanym wnętrzu, szybciej dochodzi do brązowienia i przy tym samym czasie wychodzi ciemniejsza.</p>
+  <p>Dlatego w wielu tosterach czas zależy też od ciepła. W starszych przy kromce stoi bimetal, czyli pasek z dwóch metali, który wygina się od ciepła. W nowszych jest termistor: opornik, którego opór zmienia się z temperaturą. W nagrzanym tosterze oba kończą opiekanie szybciej.</p>
+  <div class="card"><canvas id="cv-second" data-h="0.56" aria-label="Pierwsza i druga partia: z samym zegarem i z czujnikiem ciepła"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa toster. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Chleb z zamrażarki</h2>
+  <p>Wkładasz kromkę prosto z zamrażarki i ustawiasz pokrętło jak zwykle. Jaka wyjdzie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Ciemniejsza, bo zimno przyspiesza brązowienie</button>
+    <button class="opt">Taka sama, bo czas opiekania się nie zmienił</button>
+    <button class="opt">Jaśniejsza, bo dłużej trwa topienie i parowanie</button>
+  </div>
+  <div class="fb" hidden data-ok="Lód musi się stopić, a woda odparować, zanim powierzchnia przekroczy 100 °C. Na brązowienie zostaje mniej czasu." data-no="Czas jest ten sam, ale więcej go zjada lód i woda. Dopóki powierzchnia jest mokra, nie przekracza 100 °C, więc na brązowienie zostaje mniej czasu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Toster bez wtyczki</h2>
+  <p>Toster z elektromagnesem nie jest podłączony do gniazdka. Wciskasz dźwignię do końca i puszczasz. Co się stanie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Dźwignia od razu wróci do góry</button>
+    <button class="opt">Zostanie na dole, aż ją podniesiesz</button>
+    <button class="opt">Zostanie na dole do końca czasu</button>
+  </div>
+  <div class="fb" hidden data-ok="Bez prądu elektromagnes nie jest magnesem i nie trzyma sanek. Sprężyna od razu wyrzuca je do góry." data-no="Sanki trzyma elektromagnes, a on działa tylko z prądem. Bez prądu nic ich nie trzyma, więc sprężyna od razu wyrzuca je do góry."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Pokrętło z 2 na 6</h2>
+  <p>Przekręcasz pokrętło z 2 na 6. Co się zmienia w środku tostera?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Kondensator ładuje się szybciej, kromka wyskoczy wcześniej</button>
+    <button class="opt">Większy opór spowalnia ładowanie, kromka zostaje dłużej</button>
+    <button class="opt">Druty grzeją mocniej, a czas zostaje ten sam</button>
+  </div>
+  <div class="fb" hidden data-ok="Pokrętło zmienia opór. Większy opór to wolniejsze ładowanie kondensatora, więc napięcie później dochodzi do progu." data-no="Pokrętło nie zmienia mocy drutów. Zmienia opór: im większy, tym wolniej ładuje się kondensator i tym później zaczep puszcza."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Tost za tostem</h2>
+  <p>Toster ma tylko zegar z kondensatorem, bez czujnika ciepła. Robisz dwie partie jedna po drugiej, na tym samym ustawieniu. Jaka będzie druga?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Jaśniejsza, bo druty są już zmęczone</button>
+    <button class="opt">Taka sama, bo czas jest identyczny</button>
+    <button class="opt">Ciemniejsza, bo wnętrze jest nagrzane</button>
+  </div>
+  <div class="fb" hidden data-ok="Zegar odmierza ten sam czas, ale nagrzany toster szybciej doprowadza kromkę do brązowienia. Czujnik ciepła skróciłby ten czas." data-no="Czas jest ten sam, ale toster nie. Nagrzane wnętrze szybciej doprowadza kromkę do brązowienia, więc wychodzi ciemniejsza."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Miękki środek</h2>
+  <p>Tost ma chrupiącą, brązową skórkę, a środek jest miękki i jasny. Dlaczego środek nie zbrązowiał?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Woda w środku nie daje mu przekroczyć 100 °C</button>
+    <button class="opt">Promieniowanie przelatuje przez środek na wylot</button>
+    <button class="opt">W środku chleba nie ma cukrów ani białek</button>
+  </div>
+  <div class="fb" hidden data-ok="Promieniowanie grzeje głównie powierzchnię. Środek zostaje mokry, a mokry chleb nie przekracza ok. 100 °C. Do brązowienia trzeba ok. 140 °C." data-no="Środek ma te same składniki co skórka. Jest jednak mokry, a woda nie daje mu przekroczyć ok. 100 °C. Do brązowienia trzeba ok. 140 °C."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Patent na toster, który sam wyłącza prąd i wysuwa kromki, dostał 18 października 1921 roku Charles Strite z Minneapolis. Czas odmierzał w nim mechanizm zegarowy. Wciśnięcie dźwigni nakręcało jego sprężynę, a po czasie zegar zwalniał zaczep.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Toster nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Drut z nichromu ma duży opór. Prąd rozgrzewa go do czerwoności, a on grzeje chleb promieniowaniem podczerwonym, głównie od powierzchni.</li>
+    <li>Dopóki powierzchnia jest mokra, nie przekracza ok. 100 °C. Brązowienie, czyli reakcja Maillarda, rusza szybko od ok. 140 °C.</li>
+    <li>Elektromagnes trzyma sanki na dole, a sprężyna czeka. Bez prądu w elektromagnesie sanki wyskakują.</li>
+    <li>Pokrętło zmienia opór: im większy, tym wolniej ładuje się kondensator i tym dłużej toster grzeje. Sam zegar nie wie, że toster jest gorący, więc druga partia wychodzi ciemniejsza.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Drut z nichromu, ciepło promieniowania, moc 600–1200 W, bimetal przy kromce, patent Strite’a z 18.10.1921: https://en.wikipedia.org/wiki/Toaster</p>
+    <p>Skład 80/20, opór ok. 66 razy większy niż miedzi, warstwa tlenku chromu: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Promieniowanie podczerwone z rozżarzonego drutu, drut na płytce z miki, drut żelazny by rdzewiał: https://home.howstuffworks.com/toaster1.htm</p>
+    <p>Mika jako izolator elektryczny odporny na wysoką temperaturę: https://en.wikipedia.org/wiki/Mica</p>
+    <p>Najpierw wysycha powierzchnia (woda trzyma ją poniżej 100 °C), potem brązowienie; suszenie trwa dłużej: https://patents.google.com/patent/US10682014B2/en</p>
+    <p>Reakcja Maillarda szybko od ok. 140–165 °C, wyżej rozpad związków: https://en.wikipedia.org/wiki/Maillard_reaction</p>
+    <p>Elektromagnes trzyma dźwignię, sprężyna ją podnosi: https://www.ifixit.com/Guide/2+-+Toasters+-+How+do+they+work-/132261; https://patents.google.com/patent/US6655262B2/en</p>
+    <p>Kondensator ładowany przez opornik, pokrętło jako opornik zmienny: https://electronics.howstuffworks.com/toaster4.htm</p>
+    <p>Czas wyznacza układ RC, termistor w komorze skraca czas w nagrzanym tosterze, unoszące się sanki rozłączają styk: https://patents.google.com/patent/US3431400A/en</p>
+    <p>Druga partia w nagrzanym tosterze wychodzi ciemniejsza: https://patents.google.com/patent/US5698123; https://patents.google.com/patent/US4296312</p>
+    <p>Toster Strite’a: mechanizm zegarowy nakręcany dźwignią, zaczep i sprężyna: https://patents.google.com/patent/US1394450A/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const WIRE_COLD="#7D8590", WIRE_HOT="#F0703A", BREAD="#EFE2C4", CRUST="#C99A5B";
+
+// ---------- części wspólne ----------
+// płytka z miki z drutem; glow 0..1
+function heater(ctx,x,y0,y1,glow){
+  ctx.fillStyle="#EEE7D6"; ctx.fill(rr(x-3,y0,6,y1-y0,2)); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(rr(x-3,y0,6,y1-y0,2));
+  ctx.save(); if(glow>0){ ctx.shadowColor=`rgba(240,112,58,${.8*glow})`; ctx.shadowBlur=8*glow; }
+  ctx.strokeStyle=mix(WIRE_COLD,WIRE_HOT,glow); ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(let y=y0+7;y<=y1-6;y+=9){ ctx.beginPath(); ctx.moveTo(x-6,y); ctx.lineTo(x+6,y); ctx.stroke(); }
+  ctx.restore(); }
+// kromka z boku (wąska)
+function sliceSide(ctx,cx,y,h,w,color){ const p=rr(cx-w/2,y,w,h,5); ctx.fillStyle=color; ctx.fill(p); ctx.strokeStyle=CRUST; ctx.lineWidth=2; ctx.stroke(p); }
+// kromka od przodu
+function sliceFace(ctx,x,y,w,h,color){ const p=new Path2D(), r=w/2;
+  p.moveTo(x,y+h); p.lineTo(x,y+h*.32);
+  p.bezierCurveTo(x-w*.09,y,x+w*.38,y-h*.06,x+r,y+h*.1);
+  p.bezierCurveTo(x+w*.62,y-h*.06,x+w*1.09,y,x+w,y+h*.32);
+  p.lineTo(x+w,y+h); p.closePath();
+  ctx.fillStyle=color; ctx.fill(p); ctx.strokeStyle="rgba(150,105,55,.9)"; ctx.lineWidth=4; ctx.lineJoin="round"; ctx.stroke(p); }
+
+// ---------- haczyk: toster, kromki co chwilę wyskakują ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // ph: 0..1 cykl; 0–0.7 grzanie na dole, 0.7–0.9 wyskok, 0.9–1 powrót
+  let up=0, glow=0;
+  if(ph<.7){ up=0; glow=.6+.4*Math.sin(ph*40)*.5+.2; }
+  else if(ph<.9){ const t=(ph-.7)/.2; up=1-Math.pow(1-clamp(t*3,0,1),3); glow=0; }
+  else { up=1-smooth((ph-.9)/.1); glow=0; }
+  glow=clamp(glow,0,1);
+  const BODY={x:70,y:62,w:220,h:138}, TOPD=46, TOPU=14, top=lerp(TOPD,TOPU,up);
+  ctx.fillStyle="#C5CCD4"; ctx.fill(rr(92,196,30,10,4)); ctx.fill(rr(238,196,30,10,4));
+  emboss(ctx,rr(BODY.x,BODY.y,BODY.w,BODY.h,30),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(90,78,180,108,12));
+  if(glow>0){ ctx.fillStyle=`rgba(224,122,60,${.12*glow})`; ctx.fill(rr(90,78,180,108,12)); }
+  for(const x of [118,180,242]) heater(ctx,x,84,180,glow);
+  for(const x of [149,211]) sliceSide(ctx,x,top,126,22,BREAD);
+  // dźwignia na boku
+  const ly=lerp(176,96,up); ctx.fillStyle=C.darkpart; ctx.fillRect(286,ly-2,10,4); emboss(ctx,rr(294,ly-8,34,16,8),C.darkpart,3);
+}
+
+// ---------- szczelina: druty i promieniowanie ----------
+function drawHeat(cv){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(60,70,240,160,28),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(80,86,200,128,12)); ctx.fillStyle="rgba(224,122,60,.10)"; ctx.fill(rr(80,86,200,128,12));
+  const L=124, R=236; heater(ctx,L,92,208,1); heater(ctx,R,92,208,1);
+  sliceSide(ctx,180,46,160,30,BREAD);
+  for(const y of [112,144,176]){ arrow(ctx,L+10,y,161,y,C.hot,2); arrow(ctx,R-10,y,199,y,C.hot,2); }
+  callout(ctx,"Drut z nichromu",90,24,L-6,97);
+  callout(ctx,"Kromka",262,24,190,52);
+  callout(ctx,"Płytka z miki",104,248,L,200);
+  callout(ctx,"Podczerwień",262,248,218,176);
+}
+
+// ---------- brązowienie: czas → temperatura powierzchni i kolor ----------
+const TMAX=240;
+function surfT(t){ if(t<20) return 20+80*Math.sin(t/20*Math.PI/2); if(t<130) return 100;
+  const u=(t-130)/110; return 100+130*u*u*(2-u); }
+function phase(t){ return t<20?0:t<175?1:t<215?2:3; }
+function breadColor(t){ if(t<165) return BREAD; if(t<200) return mix(BREAD,"#D9A25A",(t-165)/35);
+  if(t<215) return mix("#D9A25A","#9A6434",(t-200)/15); return mix("#9A6434","#3A2A20",(t-215)/25); }
+const PHASES=["Nagrzewanie","Woda paruje","Brązowienie","Przypalanie"];
+function drawBrown(cv,t){ const ctx=setup(cv); if(!ctx) return; const ph=phase(t);
+  sliceFace(ctx,36,46,100,112,breadColor(t));
+  // para
+  if(ph==1){ const a=.55; ctx.strokeStyle=`rgba(94,104,118,${a})`; ctx.lineWidth=2; ctx.lineCap="round";
+    for(const x of [62,86,110]){ ctx.beginPath(); ctx.moveTo(x,38); ctx.bezierCurveTo(x-8,30,x+8,22,x,10); ctx.stroke(); } }
+  if(ph==3){ ctx.strokeStyle="rgba(60,60,60,.45)"; ctx.lineWidth=2.5; ctx.lineCap="round";
+    for(const x of [70,102]){ ctx.beginPath(); ctx.moveTo(x,38); ctx.bezierCurveTo(x-8,30,x+8,22,x,10); ctx.stroke(); } }
+  PHASES.forEach((s,i)=>{ const y=48+i*32, on=i==ph;
+    ctx.beginPath(); ctx.arc(176,y,5,0,7); ctx.fillStyle=on?(i==3?C.bad:C.accent):C.edge; ctx.fill();
+    text(ctx,s,190,y,{size:14,weight:on?700:500,color:on?C.ink:C.sub}); });
+  // wykres
+  inset(ctx,8,176,344,158,16);
+  const x0=58,x1=334,yb=300,yt=196, X=s=>x0+s/TMAX*(x1-x0), Y=T=>yb-(T-20)/(240-20)*(yb-yt);
+  text(ctx,"POWIERZCHNIA KROMKI",22,190,{size:12,weight:700,color:C.sub});
+  ctx.fillStyle="rgba(224,122,60,.10)"; ctx.fillRect(x0,yt,x1-x0,Y(140)-yt);
+  ctx.setLineDash([4,4]); ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1;
+  for(const T of [100,140]){ ctx.beginPath(); ctx.moveTo(x0,Y(T)); ctx.lineTo(x1,Y(T)); ctx.stroke(); }
+  ctx.setLineDash([]);
+  text(ctx,"100 °C",x0-6,Y(100),{size:12,align:"right",color:C.sub});
+  text(ctx,"140 °C",x0-6,Y(140),{size:12,align:"right",color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.beginPath(); ctx.moveTo(x0,yt); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  text(ctx,"0 s",x0,316,{size:12,color:C.sub}); text(ctx,"120 s",X(120),316,{size:12,align:"center",color:C.sub}); text(ctx,"240 s",x1,316,{size:12,align:"right",color:C.sub});
+  const path=(a,b)=>{ ctx.beginPath(); for(let s=a;s<=b;s+=1){ const x=X(s),y=Y(surfT(s)); s==a?ctx.moveTo(x,y):ctx.lineTo(x,y); } };
+  path(0,TMAX); ctx.strokeStyle="rgba(94,104,118,.3)"; ctx.lineWidth=1.5; ctx.stroke();
+  if(t>0){ path(0,t); ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(X(t),Y(surfT(t)),5,0,7); ctx.fillStyle=ph==3?C.bad:C.accent; ctx.fill();
+  return ph; }
+
+// ---------- zaczep: sanki, sprężyna, elektromagnes ----------
+const CY_UP=150, CY_DOWN=290, ROD=250;
+function spring(ctx,x,y0,y1){ const n=10, a=9; ctx.beginPath(); ctx.moveTo(x,y0);
+  for(let i=1;i<=2*n;i++) ctx.lineTo(x+(i%2?a:-a),y0+(y1-y0)*i/(2*n+1)); ctx.lineTo(x,y1);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); }
+function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=lerp(CY_DOWN,CY_UP,up);
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=power?C.accent:C.edge; ctx.fill();
+  text(ctx,(power?"Magnes ma prąd: trzyma":"Magnes bez prądu").toUpperCase(),30,14,{size:12.5,weight:700});
+  emboss(ctx,rr(20,70,272,268,24),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(34,84,178,240,12));
+  if(power){ ctx.fillStyle="rgba(224,122,60,.16)"; ctx.fill(rr(34,84,178,240,12)); }
+  ctx.fillStyle="rgba(211,215,220,.9)"; ctx.fill(rr(222,84,56,240,10));
+  // pręt prowadzący
+  ctx.strokeStyle=C.edge; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(ROD,88); ctx.lineTo(ROD,322); ctx.stroke();
+  // elektromagnes
+  const M={x:230,y:309,w:40,h:22}; emboss(ctx,rr(M.x,M.y,M.w,M.h,4),power?C.accent:"#9AA2AC",3);
+  ctx.strokeStyle=power?"rgba(255,255,255,.6)":"rgba(255,255,255,.45)"; ctx.lineWidth=1.5;
+  for(let x=M.x+6;x<M.x+M.w-3;x+=5){ ctx.beginPath(); ctx.moveTo(x,M.y+3); ctx.lineTo(x,M.y+M.h-3); ctx.stroke(); }
+  // sprężyna: od kotwicy do sanek
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(ROD-10,86,20,6,2)); spring(ctx,ROD,92,cy-14);
+  // kromka i sanki
+  sliceFace(ctx,64,cy-118,116,112,BREAD);
+  emboss(ctx,rr(52,cy-2,206,9,3),C.metal,2);
+  emboss(ctx,rr(ROD-12,cy-14,24,28,5),C.metal,3);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(ROD-10,cy+14,20,5,2));
+  // ramię dźwigni i uchwyt
+  ctx.fillStyle=C.darkpart; ctx.fillRect(ROD+12,cy-3,40,6); emboss(ctx,rr(292,cy-9,50,18,9),C.darkpart,3);
+  callout(ctx,"Sprężyna",250,44,ROD-8,Math.min(110,(92+cy-14)/2));
+  callout(ctx,"Dźwignia",322,44,322,cy-10);
+  callout(ctx,"Sanki",120,360,120,cy+8);
+  callout(ctx,"Elektromagnes",250,360,250,M.y+M.h);
+}
+
+// ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
+const tRel=n=>40+30*(n-1), THR=.8, TAX=300;
+function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
+  // pokrętło
+  const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);
+  for(let k=1;k<=7;k++){ const a=(135+(k-1)*45)*Math.PI/180;
+    text(ctx,String(k),kx+50*Math.cos(a),ky+50*Math.sin(a),{size:13,weight:k==n?800:500,align:"center",color:k==n?C.accent:C.sub}); }
+  const a=(135+(n-1)*45)*Math.PI/180; ctx.strokeStyle=C.accent; ctx.lineWidth=4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(kx+8*Math.cos(a),ky+8*Math.sin(a)); ctx.lineTo(kx+28*Math.cos(a),ky+28*Math.sin(a)); ctx.stroke();
+  text(ctx,"Pokrętło",kx,140,{size:12.5,align:"center",color:C.sub});
+  // mierniki
+  const bar=(lab,y,f)=>{ text(ctx,lab,152,y,{size:12,weight:700,color:C.sub}); inset(ctx,152,y+12,188,16,8);
+    ctx.fillStyle=C.accent; ctx.fill(rr(154,y+14,Math.max(12,184*f),12,6)); };
+  bar("OPÓR",34,(n-1)/6*.85+.15);
+  bar("CZAS DO ZWOLNIENIA",86,tr/TAX);
+  // wykres ładowania
+  inset(ctx,8,160,344,174,16);
+  const x0=50,x1=334,yt=198,yb=300, X=s=>x0+s/TAX*(x1-x0), Y=v=>yb-v*(yb-yt);
+  text(ctx,"NAPIĘCIE NA KONDENSATORZE",22,176,{size:12,weight:700,color:C.sub});
+  text(ctx,`puszcza po ${tr} s`,338,176,{size:12.5,weight:700,align:"right",color:C.accent});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-4); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x0,Y(THR)); ctx.lineTo(x1,Y(THR)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"próg",x0-6,Y(THR),{size:12,align:"right",color:C.sub});
+  // pozostałe położenia blado
+  for(let k=1;k<=7;k++){ if(k==n) continue; const tk=tRel(k), tu=tk/Math.log(1/(1-THR));
+    ctx.beginPath(); for(let s=0;s<=tk;s+=2){ const x=X(s),y=Y(1-Math.exp(-s/tu)); s==0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1.2; ctx.stroke(); }
+  ctx.beginPath(); for(let s=0;s<=tr;s+=1){ const x=X(s),y=Y(1-Math.exp(-s/tau)); s==0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(tr),Y(THR)); ctx.lineTo(X(tr),yb); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(X(tr),Y(THR),5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"0 s",x0,316,{size:12,color:C.sub}); text(ctx,"150 s",X(150),316,{size:12,align:"center",color:C.sub}); text(ctx,"300 s",x1,316,{size:12,align:"right",color:C.sub});
+}
+
+// ---------- druga partia ----------
+function drawSecond(cv){ const ctx=setup(cv); if(!ctx) return;
+  const cols=[{x:66,c:"#D9A25A",l1:"1. partia",l2:""},{x:180,c:"#7A4C28",l1:"2. partia,",l2:"sam zegar"},{x:294,c:"#D29A55",l1:"2. partia,",l2:"czujnik ciepła"}];
+  cols.forEach((k,i)=>{ sliceFace(ctx,k.x-40,22,80,92,k.c);
+    text(ctx,k.l1,k.x,142,{size:12.5,weight:700,align:"center",color:i==1?C.bad:C.ink});
+    if(k.l2) text(ctx,k.l2,k.x,160,{size:12.5,weight:500,align:"center",color:C.sub}); });
+  text(ctx,"Ten sam czas na pokrętle",180,190,{size:12.5,weight:600,align:"center",color:C.sub}); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/4500)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,.3); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-heat"]=()=>drawHeat(document.getElementById("cv-heat"));
+
+const TX_BROWN=[
+  "Powierzchnia szybko się nagrzewa. Na razie nic nie widać.",
+  "Woda z powierzchni paruje. Dopóki jest mokra, temperatura stoi na ok. 100 °C, a kromka się nie zmienia.",
+  "Powierzchnia wyschła i doszła do ok. 140 °C. Rusza reakcja Maillarda: kromka brązowieje i pachnie.",
+  "Za długo. Związki w chlebie się rozpadają, kromka czernieje i robi się gorzka."];
+let lastPh=-1; const slBrown=document.getElementById("sl-brown");
+function updBrown(){ const t=+slBrown.value; document.getElementById("ro-brown").textContent=`Czas: ${t} s`;
+  const ph=drawBrown(document.getElementById("cv-brown"),t); if(ph===undefined) return;
+  if(lastPh>=0&&ph!=lastPh) haptic("selection"); lastPh=ph;
+  document.getElementById("tx-brown").textContent = t==0 ? "Przeciągnij kropkę na wykresie w prawo: zobaczysz, jak zmienia się temperatura powierzchni i kolor kromki." : (ph==1&&t>=130) ? "Woda prawie odparowała. Temperatura powierzchni znowu rośnie, ale do brązowienia jeszcze trochę brakuje." : TX_BROWN[ph]; }
+K.hot("cv-brown",[{x:8,y:176,w:344,h:158,drag:{slider:"sl-brown",axis:"x"},hides:["sl-brown"],hint:"Przeciągnij kropkę w prawo"}]);
+K.bind("sl-brown",updBrown); K.onShow["s-brown"]=updBrown;
+
+let latchUp=1, latchRaf=0;
+const latchOn=K.toggle("tg-latch",["Wciśnij dźwignię","Odetnij prąd magnesu"],on=>{
+  document.getElementById("tx-latch").textContent = on
+    ? "Dźwignia na dole. Prąd płynie do drutów i do elektromagnesu, który trzyma blaszkę sanek. Sprężyna jest rozciągnięta i czeka."
+    : "Elektromagnes stracił prąd i puścił blaszkę. Rozciągnięta sprężyna wyrzuca sanki z kromką do góry.";
+  animLatch(on?0:1, on?320:200); if(!on) haptic("success"); });
+function animLatch(target,ms){ cancelAnimationFrame(latchRaf); const cv=document.getElementById("cv-latch");
+  if(K.reduced()){ latchUp=target; drawLatch(cv,latchUp,latchOn()); return; }
+  const from=latchUp, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/ms,0,1), e=target>from?1-Math.pow(1-f,3):smooth(f);
+    latchUp=lerp(from,target,e); drawLatch(cv,latchUp,latchOn()); if(f<1) latchRaf=requestAnimationFrame(step); };
+  latchRaf=requestAnimationFrame(step); }
+K.hot("cv-latch",[{x:268,y:30,w:92,h:340,pull:{axis:"y",dist:28,fn:()=>{ if(!latchOn()) document.getElementById("tg-latch").click(); }},hides:["tg-latch"],hint:"Pociągnij dźwignię w dół"},
+  {x:222,y:300,w:44,h:40,tap:()=>{ if(latchOn()) document.getElementById("tg-latch").click(); },hint:"Stuknij elektromagnes, żeby odciąć prąd"}]);
+K.onShow["s-latch"]=()=>{ cancelAnimationFrame(latchRaf); latchUp=latchOn()?0:1; drawLatch(document.getElementById("cv-latch"),latchUp,latchOn()); };
+K.onHide["s-latch"]=()=>{ cancelAnimationFrame(latchRaf); latchUp=latchOn()?0:1; };
+
+let lastN=-1; const slTimer=document.getElementById("sl-timer");
+function updTimer(){ const n=+slTimer.value, tr=tRel(n);
+  document.getElementById("ro-timer").textContent=`Pokrętło: ${n} · ok. ${tr} s`;
+  drawTimer(document.getElementById("cv-timer"),n);
+  if(lastN>=0&&n!=lastN) haptic("selection"); lastN=n;
+  document.getElementById("tx-timer").textContent = n<=2
+    ? "Mały opór: kondensator ładuje się szybko i krzywa wcześnie dochodzi do progu. Kromka wyjdzie jasna."
+    : n>=6 ? "Duży opór: kondensator ładuje się powoli. Próg przychodzi późno, więc kromka długo się opieka i wyjdzie ciemna."
+    : "Średni opór: krzywa ładowania dochodzi do progu w połowie drogi. W tej chwili układ odcina prąd elektromagnesu."; }
+K.hot("cv-timer",[{x:22,y:20,w:100,h:104,drag:{slider:"sl-timer",axis:"rot",cx:70,cy:72,a0:135,a1:405},hides:["sl-timer"],hint:"Przekręć pokrętło"}]);
+K.bind("sl-timer",updTimer); K.onShow["s-timer"]=updTimer;
+
+K.onShow["s-second"]=()=>drawSecond(document.getElementById("cv-second"));
+
+K.start();
+</script>
+</body></html>

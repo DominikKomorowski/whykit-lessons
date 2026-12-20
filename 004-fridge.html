@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lodówka</title>
+<script type="application/json" id="meta">{"number":4,"slug":"fridge","title":{"pl":"Lodówka","en":"Fridge"},"release_date":"2026-12-04","icon":"refrigerator.fill","category":"Kuchnia"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #004 · Kuchnia</p>
+  <h1>Skąd lodówka bierze zimno?</h1>
+  <p>W lodówce nie ma bryły lodu ani zapasu zimna. A jednak przez całą dobę trzyma w środku ok. 4 °C, choć w kuchni jest dużo cieplej.</p>
+  <p>Jeszcze dziwniej: kratka z tyłu lodówki jest ciepła.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Przekrój lodówki: zimne wnętrze i ciepła kratka z tyłu"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Jedzenie w lodówce stygnie, czyli traci ciepło. Co dzieje się z tym ciepłem?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Znika: prąd zamienia je w zimno</button>
+    <button class="opt">Płynie rurkami i trafia do kuchni</button>
+    <button class="opt">Zostaje w środku, przykryte zimnem</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy obiegu rurek.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Lodówka nie robi zimna</h2>
+  <p>Zimno to po prostu mało ciepła. Lodówka nie dodaje zimna. Wynosi ciepło ze środka na zewnątrz.</p>
+  <p>Ciepło samo płynie od cieplejszego do zimniejszego. Kuchnia jest cieplejsza, więc jej ciepło ciągle wsącza się do lodówki przez ścianki i uszczelki drzwi.</p>
+  <p>Żeby wynieść je z powrotem, trzeba je przepchnąć „pod górkę”: z zimnego do ciepłego. Samo tak nie popłynie. Robi to sprężarka, czyli pompa zasilana prądem. Pomaga jej sprytna ciecz, która paruje i się skrapla.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-evap" hidden>
+  <h2>Parowanie zabiera ciepło</h2>
+  <p>Po wyjściu z basenu mokra skóra marznie. Woda paruje, a do parowania potrzebuje ciepła. Bierze je ze skóry.</p>
+  <p>W rurkach lodówki krąży czynnik chłodniczy: ciecz, która bardzo łatwo paruje. Często jest to izobutan. Przy zwykłym ciśnieniu powietrza (ok. 1 bar) wrze już w ok. −12 °C.</p>
+  <p>Temperatura wrzenia zależy od ciśnienia. Wysoko w górach ciśnienie jest niższe, więc woda wrze tam poniżej 100 °C.</p>
+  <p>Z izobutanem jest tak samo. Pod ciśnieniem ok. 0,6 bar wrze w ok. −25 °C, a pod ok. 5,3 bar dopiero w ok. 40 °C. To cały sekret lodówki.</p>
+  <details><summary>Głębiej: czym jest izobutan</summary><div>
+    <p>Izobutan to gaz podobny do tego z zapalniczek. W lodówkach oznacza się go symbolem R-600a. Używa się go od 1993 roku, bo nie niszczy warstwy ozonowej.</p>
+    <p>Jest palny, dlatego obieg rurek jest szczelnie zamknięty. Nie wolno go przebijać ani uszkadzać.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-cycle" hidden>
+  <h2>Obieg w czterech krokach</h2>
+  <p>Czynnik krąży w zamkniętej pętli rurek. Pętla ma dwie strony: niskie ciśnienie w środku lodówki i wysokie na zewnątrz. Granice wyznaczają sprężarka i kapilara (bardzo cienka rurka).</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Czynnik zabiera ciepło w środku i oddaje je kuchni z tyłu lodówki. Prześledź to na rysunku." data-no="Twój typ: „{typ}”. Ciepło nie znika i nie zostaje w środku. Czynnik zabiera je w środku i oddaje kuchni z tyłu lodówki. Prześledź to na rysunku."></div>
+  <div class="card"><canvas id="cv-cycle" data-h="1.1" aria-label="Przekrój lodówki z pętlą rurek: parownik, sprężarka, skraplacz i kapilara"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cycle">Obieg: 0%</span></div>
+  <input type="range" id="sl-cycle" min="0" max="1000" value="0" aria-label="Położenie porcji czynnika w obiegu">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-cycle" style="margin-top:12px;min-height:6em">Przesuń palcem po rysunku w bok: porcja czynnika obiegnie całą pętlę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-door" hidden>
+  <h2>Termostat i otwarte drzwi</h2>
+  <p>Termostat to czujnik temperatury z wyłącznikiem. Włącza sprężarkę, gdy w środku robi się za ciepło, i wyłącza ją, gdy jest dość zimno. Zalecana temperatura w lodówce to ok. 4 °C.</p>
+  <p>Prąd, który zużywa sprężarka, też zamienia się w ciepło w kuchni. Skraplacz oddaje więc kuchni więcej ciepła, niż parownik zabrał ze środka.</p>
+  <p class="sub">Przełącz drzwi i porównaj. Liczby na rysunku to przykład, nie pomiar.</p>
+  <div class="card"><canvas id="cv-door" data-h="1.0" aria-label="Lodówka, wykres temperatury w środku i bilans ciepła kuchni"></canvas></div>
+  <div class="center"><span class="readout" id="ro-door">Czas: 0 min</span></div>
+  <input type="range" id="sl-door" min="0" max="60" value="0" step="1" aria-label="Czas pracy lodówki w minutach">
+  <div class="scale"><span>0 min</span><span>30 min</span><span>60 min</span></div>
+  <button class="chip" id="tg-door" aria-pressed="false">Otwórz drzwi</button>
+  <p class="sub" id="tx-door" style="margin-top:12px;min-height:6em">Drzwi są zamknięte. Przesuń palcem po wykresie i patrz, kiedy pracuje sprężarka.</p>
+  <details><summary>Głębiej: klimatyzator to ta sama sztuczka</summary><div>
+    <p>Klimatyzator działa jak lodówka. Parownik jest w pokoju, a skraplacz na zewnątrz budynku.</p>
+    <p>Dlatego jego gorąca część stoi za oknem. Gdyby stała w pokoju, oddawałaby ciepło z powrotem do niego.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa lodówka. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Ciasna wnęka</h2>
+  <p>Lodówkę wsunięto do wnęki tak, że jej tył stoi tuż przy ścianie, a powietrze za nią prawie nie krąży. Co się stanie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Będzie chłodzić lepiej, bo jest osłonięta</button>
+    <button class="opt">Nic, bo skraplacz nie potrzebuje powietrza</button>
+    <button class="opt">Gorzej odda ciepło i dłużej popracuje</button>
+  </div>
+  <div class="fb" hidden data-ok="Skraplacz oddaje ciepło powietrzu. Gdy powietrze stoi, robi się wokół niego ciepło i oddawanie idzie wolniej. Lodówka chłodzi gorzej, a sprężarka pracuje dłużej." data-no="Skraplacz musi oddać ciepło powietrzu w kuchni. Bez przepływu powietrza robi się wokół niego ciepło, więc lodówka chłodzi gorzej, a sprężarka pracuje dłużej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Upał i otwarta lodówka</h2>
+  <p>Jest upał. Ktoś zamyka okna i drzwi pokoju, a lodówkę zostawia otwartą na całą noc, żeby ochłodzić pokój. Co się stanie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Pokój trochę się nagrzeje</button>
+    <button class="opt">Pokój ochłodzi się o kilka stopni</button>
+    <button class="opt">Temperatura w pokoju się nie zmieni</button>
+  </div>
+  <div class="fb" hidden data-ok="Ciepło zabrane z pokoju wraca do niego przez skraplacz, a do tego dochodzi ciepło z prądu. Bilans jest na plus, więc pokój się nagrzewa." data-no="Lodówka tylko przenosi ciepło z pokoju do tego samego pokoju. Do tego prąd sprężarki też zamienia się w ciepło, więc pokój trochę się nagrzewa."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Ciśnienie przy sprężarce</h2>
+  <p>Serwisant mierzy ciśnienie w rurce tuż przed sprężarką i tuż za nią. Co zobaczy?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Takie samo ciśnienie w obu miejscach</button>
+    <button class="opt">Wyższe ciśnienie za sprężarką</button>
+    <button class="opt">Wyższe ciśnienie przed sprężarką</button>
+  </div>
+  <div class="fb" hidden data-ok="Sprężarka ściska parę z parownika. Za nią ciśnienie jest wysokie (w naszym przykładzie ok. 5,3 bar), a przed nią niskie (ok. 0,6 bar)." data-no="Sprężarka ściska parę, więc za nią ciśnienie jest wysokie, a przed nią niskie. Właśnie dlatego gaz za sprężarką jest gorący."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Garnek ciepłej zupy</h2>
+  <p>Ktoś wstawia do lodówki duży garnek ciepłej zupy. Co zrobi termostat?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wyłączy sprężarkę, żeby zupa wystygła sama</button>
+    <button class="opt">Nic, bo termostat działa według zegara</button>
+    <button class="opt">Włączy sprężarkę, która popracuje dłużej</button>
+  </div>
+  <div class="fb" hidden data-ok="Zupa ogrzewa wnętrze, termostat wyczuwa, że jest za ciepło, i włącza sprężarkę. Wyłączy ją dopiero, gdy w środku znów będzie dość zimno." data-no="Termostat reaguje na temperaturę, nie na zegar. Ciepła zupa ogrzewa wnętrze, więc termostat włącza sprężarkę i trzyma ją włączoną dłużej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Bez spadku ciśnienia</h2>
+  <p>Wyobraź sobie, że w parowniku jest tak samo wysokie ciśnienie jak w skraplaczu (ok. 5,3 bar). Co z chłodzeniem?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Czynnik wrzałby w ok. 40 °C i nie chłodził</button>
+    <button class="opt">Chłodziłby mocniej, bo ciśnienie jest wyższe</button>
+    <button class="opt">Nic się nie zmieni, liczy się tylko sprężarka</button>
+  </div>
+  <div class="fb" hidden data-ok="Pod ciśnieniem ok. 5,3 bar izobutan wrze dopiero w ok. 40 °C. W środku lodówki nie mógłby więc parować i zabierać ciepła. Dlatego potrzebna jest kapilara." data-no="Temperatura wrzenia zależy od ciśnienia. Pod ok. 5,3 bar czynnik wrze dopiero w ok. 40 °C, więc w zimnym wnętrzu nie parowałby i nie zabierał ciepła."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Albert Einstein wynalazł też lodówkę. Razem ze swoim byłym studentem Leó Szilárdem opatentował w USA chłodziarkę bez ruchomych części (patent z 1930 roku).</p>
+  <p>Skłoniły ich do tego doniesienia z Berlina o rodzinie, która zatruła się gazem z nieszczelnej lodówki. Ich urządzenie nie miało uszczelek, które mogłyby puścić.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Lodówka nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Lodówka nie robi zimna. Wynosi ciepło ze środka do kuchni, a pracę wykonuje sprężarka zasilana prądem.</li>
+    <li>Parująca ciecz zabiera ciepło. Przy niskim ciśnieniu czynnik wrze w bardzo niskiej temperaturze, przy wysokim dopiero w wysokiej.</li>
+    <li>Obieg: parownik (ciecz paruje i zabiera ciepło), sprężarka (ściska parę, ta się grzeje), skraplacz (oddaje ciepło powietrzu w kuchni), kapilara (ciśnienie spada).</li>
+    <li>Termostat włącza sprężarkę, gdy w środku jest za ciepło. Otwarta lodówka nie ochłodzi pokoju, tylko trochę go nagrzeje.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Obieg sprężarkowy, sprężanie podnosi temperaturę, kapilara jako element rozprężny: en.wikipedia.org/wiki/Vapor-compression_refrigeration</p>
+    <p>Budowa lodówki, termostat, zalecane ok. 4 °C (FDA, 3–5 °C): en.wikipedia.org/wiki/Refrigerator</p>
+    <p>Izobutan (R-600a): wrzenie ok. −12 °C, palność, w lodówkach od 1993 roku: en.wikipedia.org/wiki/Isobutane</p>
+    <p>Ciśnienie a temperatura wrzenia izobutanu (ok. 0,6 bar przy −25 °C, ok. 5,3 bar przy 40 °C): refrigeranthq.com/r-600a-isobutane-refrigerant-pt-chart/</p>
+    <p>Kapilara jako najprostszy i najczęstszy element rozprężny w lodówkach: patents.google.com/patent/US5655387A/en</p>
+    <p>Ciśnienie powietrza ok. 1 bar: en.wikipedia.org/wiki/Atmospheric_pressure; wrzenie wody w górach: en.wikipedia.org/wiki/Boiling_point</p>
+    <p>Otwarta lodówka nagrzewa pokój: van.physics.illinois.edu/ask/listing/1790</p>
+    <p>Klimatyzator, parownik w pokoju i skraplacz na zewnątrz: explainthatstuff.com/airconditioner.html</p>
+    <p>Lodówka Einsteina i Szilárda (patent US 1 781 541, 1930): en.wikipedia.org/wiki/Einstein_refrigerator</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,arrow,setup,haptic}=K;
+const HOT_DIM="rgba(224,122,60,.3)", COLD_DIM="rgba(90,139,200,.3)";
+const fmt=v=>v.toFixed(1).replace(".",",");
+
+// ---------- wspólne: przewód (linia łamana) ----------
+function pipe(ctx,pts,color,w){ ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+function polyAt(pts,u){ const seg=[]; let tot=0;
+  for(let i=1;i<pts.length;i++){ const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(l); tot+=l; }
+  let d=Math.max(0,Math.min(1,u))*tot;
+  for(let i=0;i<seg.length;i++){ if(d<=seg[i]||i==seg.length-1){ const k=seg[i]?Math.min(1,d/seg[i]):0;
+      return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k, pts[i][1]+(pts[i+1][1]-pts[i][1])*k]; } d-=seg[i]; } }
+
+// ---------- haczyk: lodówka w przekroju, ciepła kratka z tyłu ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"Kuchnia",52,108,{align:"center",color:C.sub});
+  emboss(ctx,rr(100,18,140,186,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(112,30,116,162,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [96,146]){ ctx.beginPath(); ctx.moveTo(114,y); ctx.lineTo(226,y); ctx.stroke(); }
+  emboss(ctx,rr(122,70,26,26,4),"#C9CFD6",2); emboss(ctx,rr(160,62,22,34,6),C.warm,2); emboss(ctx,rr(124,124,44,22,6),"#C9CFD6",2);
+  emboss(ctx,rr(180,118,32,28,6),C.warm,2); emboss(ctx,rr(130,170,80,16,4),"#C9CFD6",2);
+  text(ctx,"4 °C",192,44,{size:18,weight:700,color:C.cold,align:"center"});
+  // kratka z tyłu (skraplacz)
+  const cond=[]; for(let k=0;k<8;k++){ const y=180-k*20, x=k%2?246:262; cond.push([k%2?262:246,y],[x,y]); }
+  pipe(ctx,cond,C.metal,4);
+  // ciepło unoszące się od kratki
+  ctx.strokeStyle=C.hot; ctx.lineWidth=2; ctx.lineCap="round";
+  for(const [x0,o] of [[282,0],[304,2.1],[326,4.2]]){ ctx.beginPath();
+    for(let y=186;y>=28;y-=4){ const x=x0+4*Math.sin(y/16+ph+o); y==186?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.globalAlpha=.7; ctx.stroke(); ctx.globalAlpha=1; }
+  text(ctx,"Ciepło",304,204,{align:"center",color:C.hot,weight:700}); }
+
+// ---------- obieg czynnika ----------
+const EVAP=[[44,70],[160,70],[160,86],[44,86],[44,102],[160,102]];
+const SUCT=[[160,102],[204,102],[204,255]];
+const COMP=[[204,255],[248,255],[262,255],[262,230]];
+const COND=[[262,230]]; for(let k=0;k<8;k++){ const y=230-20*k, x=k%2?262:318; COND.push([x,y]); if(k<7) COND.push([x,y-20]); }
+const CAP=[[262,90],[262,33],[44,33],[44,70]];
+const P_LO=0.6, P_HI=5.3;
+const STAGES=[
+  {id:"evap",pts:EVAP,share:.30,name:"Parownik (w środku lodówki)"},
+  {id:"suct",pts:SUCT,share:.10,name:"Rurka do sprężarki"},
+  {id:"comp",pts:COMP,share:.15,name:"Sprężarka"},
+  {id:"cond",pts:COND,share:.30,name:"Skraplacz (z tyłu lodówki)"},
+  {id:"cap", pts:CAP, share:.15,name:"Kapilara"}];
+function stageAt(f){ let a=0; for(const s of STAGES){ if(f<a+s.share||s.id=="cap") return {s,u:Math.min(1,(f-a)/s.share)}; a+=s.share; } }
+// stan porcji: faza (0 ciecz, 1 para, pomiędzy: mieszanina), ciśnienie, temperatura (tekst), czy gorąca
+function parcel(id,u){
+  if(id=="evap") return {gas:Math.min(1,.15+u),stan:u<.85?"ciecz + para":"para",p:P_LO,T:"ok. −25 °C",hot:false};
+  if(id=="suct") return {gas:1,stan:"para",p:P_LO,T:"poniżej 0 °C",hot:false};
+  if(id=="comp") return {gas:1,stan:"para",p:P_LO+(P_HI-P_LO)*u,T:u<.85?"rośnie ↑":"ponad 40 °C",hot:u>.5};
+  if(id=="cond") return {gas:u<.2?1:u>.9?0:1-(u-.2)/.7,stan:u<.2?"gorąca para":u>.9?"ciecz":"para → ciecz",p:P_HI,T:u<.2?"ponad 40 °C":"ok. 40 °C",hot:true};
+  return {gas:u<.3?0:.15,stan:u<.3?"ciecz":"ciecz + para",p:P_HI-(P_HI-P_LO)*u,T:u<.95?"spada ↓":"ok. −25 °C",hot:u<.5}; }
+const TX={
+  evap:"Parownik: pod niskim ciśnieniem (ok. 0,6 bar) czynnik wrze już w ok. −25 °C. Parując, zabiera ciepło z powietrza i jedzenia w środku.",
+  suct:"Zimna para płynie rurką do sprężarki. Niesie ze sobą ciepło zabrane z wnętrza lodówki.",
+  comp:"Sprężarka ściska parę. Ciśnienie rośnie do ok. 5,3 bar, a ściśnięty gaz robi się gorący, cieplejszy od powietrza w kuchni.",
+  cond:"Skraplacz: gorąca para oddaje ciepło powietrzu w kuchni i skrapla się w ciecz. Dlatego kratka z tyłu lodówki jest ciepła.",
+  cap:"Kapilara mocno dławi przepływ. Za nią ciśnienie spada, część cieczy od razu paruje i czynnik robi się bardzo zimny. Wraca do parownika."};
+
+function drawCycle(cv,f){ const ctx=setup(cv); if(!ctx) return; const {s,u}=stageAt(f), st=parcel(s.id,u), on=id=>s.id==id;
+  // obudowa i wnętrze
+  emboss(ctx,rr(14,40,176,240,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(28,54,148,212,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,200); ctx.lineTo(174,200); ctx.stroke();
+  emboss(ctx,rr(38,176,30,24,4),"#C9CFD6",2); emboss(ctx,rr(84,170,28,30,6),C.warm,2); emboss(ctx,rr(134,182,36,18,5),"#C9CFD6",2);
+  text(ctx,"W środku ok. 4 °C",102,236,{align:"center",color:C.sub,size:12});
+  // ciepło: z jedzenia do parownika, ze skraplacza do kuchni
+  const ev=on("evap"), cd=on("cond");
+  arrow(ctx,53,172,53,112,ev?C.hot:HOT_DIM); arrow(ctx,152,178,152,112,ev?C.hot:HOT_DIM);
+  for(const y of [130,160,190]) arrow(ctx,326,y,350,y,cd?C.hot:HOT_DIM);
+  // rurki
+  pipe(ctx,CAP,C.edge,2);
+  pipe(ctx,EVAP,C.cold,5); pipe(ctx,SUCT,C.cold,5);
+  pipe(ctx,COMP.slice(1),C.hot,5); pipe(ctx,COND,C.hot,5);
+  emboss(ctx,rr(196,236,52,38,14),C.darkpart,3);
+  // podpisy (aktywny na niebiesko)
+  const lab=(t,x,y,id,al="center")=>text(ctx,t,x,y,{align:al,weight:700,color:on(id)?C.accent:C.ink});
+  lab("Parownik",102,124,"evap"); lab("Sprężarka",222,290,"comp"); lab("Skraplacz",300,250,"cond"); lab("Kapilara",150,13,"cap");
+  text(ctx,"Kuchnia",344,13,{align:"right",color:C.sub});
+  // porcja czynnika
+  const [px,py]=polyAt(s.pts,u), col=st.hot?C.hot:C.cold;
+  ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.lineWidth=2.5; ctx.strokeStyle=col; ctx.stroke();
+  const liq=1-st.gas; if(liq>0){ ctx.save(); ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.clip(); ctx.fillStyle=col; ctx.fillRect(px-9,py+9-18*liq,18,18*liq); ctx.restore(); }
+  if(st.gas>.5){ ctx.fillStyle=col; for(const [dx,dy] of [[-3,-3],[3,-2],[0,3]]){ ctx.beginPath(); ctx.arc(px+dx,py+dy,1.4,0,7); ctx.fill(); } }
+  // panel stanu
+  const y0=302; inset(ctx,8,y0,344,86,16);
+  text(ctx,s.name.toUpperCase(),22,y0+17,{size:12.5,weight:700,color:C.accent});
+  const cols=[["Stan",st.stan,22],["Ciśnienie","ok. "+fmt(st.p)+" bar",140],["Temperatura",st.T,250]];
+  for(const [h,v,x] of cols){ text(ctx,h,x,y0+42,{size:12,color:C.sub}); text(ctx,v,x,y0+64,{size:14,weight:700}); }
+  return s.id; }
+
+// ---------- termostat i drzwi: prosty model (przykład) ----------
+const DT=0.05, TMAX=60, T_KITCHEN=22;
+function simulate(open){ let T=4, on=false, Qin=0, W=0; const out=[];
+  for(let i=0;i<=TMAX/DT;i++){ out.push({T,on,Qin,W});
+    if(open) T+=(0.15*(T_KITCHEN-T)-(on?1.5:0))*DT; else T+=(on?-0.25:0.125)*DT;
+    if(T>=5) on=true; if(T<=3) on=false;
+    if(on){ Qin+=2*DT; W+=1*DT; } }
+  return out; }
+const SIM=[simulate(false),simulate(true)];
+const at=(open,t)=>SIM[open?1:0][Math.round(t/DT)];
+
+function drawDoor(cv,t,open){ const ctx=setup(cv); if(!ctx) return; const S=at(open,t), sim=SIM[open?1:0];
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=S.on?C.accent:C.edge; ctx.fill();
+  text(ctx,(S.on?"Sprężarka: pracuje":"Sprężarka: stoi").toUpperCase(),30,14,{weight:700});
+  text(ctx,`W ŚRODKU: ${Math.round(S.T)} °C`,342,14,{weight:700,align:"right"});
+  // lodówka z przodu
+  if(!open){ emboss(ctx,rr(30,40,80,134,10),C.shell,5); emboss(ctx,rr(38,80,5,40,2.5),C.darkpart,1.5); }
+  else { emboss(ctx,rr(30,40,80,134,10),C.shell,5); ctx.fillStyle=C.cavity; ctx.fill(rr(38,48,64,118,6));
+    ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [90,130]){ ctx.beginPath(); ctx.moveTo(40,y); ctx.lineTo(100,y); ctx.stroke(); }
+    emboss(ctx,rr(46,70,18,20,3),"#C9CFD6",2); emboss(ctx,rr(70,110,22,20,4),C.warm,2);
+    const door=new Path2D(); door.moveTo(110,40); door.lineTo(132,52); door.lineTo(132,162); door.lineTo(110,174); door.closePath(); emboss(ctx,door,C.shell,3);
+    arrow(ctx,6,62,52,62,C.hot); arrow(ctx,52,152,6,152,C.cold); }
+  // wykres temperatury w środku
+  inset(ctx,142,34,210,146,14);
+  text(ctx,"W środku lodówki (przykład)",154,50,{size:12,color:C.sub});
+  const X0=178, X1=338, Y0=146, Y1=66, tx=v=>X0+(X1-X0)*v/TMAX, ty=v=>Y0-(Y0-Y1)*v/15;
+  ctx.fillStyle="rgba(90,139,200,.14)"; ctx.fillRect(X0,ty(5),X1-X0,ty(3)-ty(5));
+  for(const v of [0,5,10,15]){ text(ctx,v+"°",172,ty(v),{size:12,color:C.sub,align:"right"});
+    ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X0,ty(v)); ctx.lineTo(X1,ty(v)); ctx.stroke(); }
+  ctx.fillStyle=C.cavity; ctx.fillRect(X0,152,X1-X0,6);
+  const n=Math.round(t/DT);
+  ctx.fillStyle=C.accent; for(let i=0;i<n;i++) if(sim[i].on) ctx.fillRect(tx(i*DT),152,tx(DT)-tx(0)+.3,6);
+  if(n>0){ ctx.beginPath(); for(let i=0;i<=n;i++){ const x=tx(i*DT), y=ty(sim[i].T); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(tx(t),ty(S.T),4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"0",X0,168,{size:12,color:C.sub,align:"center"}); text(ctx,"30",(X0+X1)/2,168,{size:12,color:C.sub,align:"center"});
+  text(ctx,"60 min",X1,168,{size:12,color:C.sub,align:"right"});
+  // bilans ciepła kuchni
+  const y0=192; inset(ctx,8,y0,344,160,16);
+  text(ctx,`BILANS CIEPŁA PO ${t} MIN`,22,y0+18,{weight:700,color:C.sub});
+  const BX=22, BW=316, k=BW/180, bar=(y,parts)=>{ ctx.fillStyle=C.cavity; ctx.fill(rr(BX,y,BW,12,6));
+    let x=BX; for(const [v,c] of parts){ const w=v*k; if(w>.5){ ctx.fillStyle=c; ctx.fill(rr(x,y,w,12,Math.min(6,w/2))); } x+=w; } };
+  text(ctx,"Ciepło wyniesione ze środka",BX,y0+40); bar(y0+50,[[S.Qin,C.hot]]);
+  text(ctx,"Prąd zużyty przez sprężarkę",BX,y0+78); bar(y0+88,[[S.W,C.accent]]);
+  text(ctx,"Ciepło oddane kuchni przez skraplacz",BX,y0+116); bar(y0+126,[[S.Qin,C.hot],[S.W,C.accent]]);
+  return S; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,-(now-t0)/400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastStage=""; const slCycle=document.getElementById("sl-cycle");
+function updCycle(){ const v=+slCycle.value, f=Math.min(.999,v/1000);
+  document.getElementById("ro-cycle").textContent=`Obieg: ${Math.round(v/10)}%`;
+  const id=drawCycle(document.getElementById("cv-cycle"),f); if(!id) return;
+  if(lastStage&&id!=lastStage) haptic("selection"); lastStage=id;
+  document.getElementById("tx-cycle").textContent= v==0 ? "Przesuń palcem po rysunku w bok: porcja czynnika obiegnie całą pętlę. Kółko pokazuje jej stan: pełne to ciecz, puste z kropkami to para." : TX[id]; }
+K.hot("cv-cycle",[{x:0,y:0,w:360,h:396,drag:{slider:"sl-cycle",axis:"x"},hides:["sl-cycle"],hint:"Przesuń palcem po rysunku"}]);
+K.bind("sl-cycle",updCycle); K.onShow["s-cycle"]=updCycle;
+
+const slDoor=document.getElementById("sl-door"); let lastOn=null;
+const doorOpen=K.toggle("tg-door",["Otwórz drzwi","Zamknij drzwi"],()=>{ lastOn=null; updDoor(); });
+function updDoor(){ const t=+slDoor.value, open=doorOpen();
+  document.getElementById("ro-door").textContent=`Czas: ${t} min`;
+  const S=drawDoor(document.getElementById("cv-door"),t,open); if(!S) return;
+  if(lastOn!==null&&S.on!=lastOn) haptic("selection"); lastOn=S.on;
+  document.getElementById("tx-door").textContent = !open
+    ? (t==0 ? "Drzwi są zamknięte. Przesuń palcem po wykresie i patrz, kiedy pracuje sprężarka (niebieski pasek pod wykresem)."
+       : "Ciepło z kuchni powoli przenika przez ścianki. W tym przykładzie termostat włącza sprężarkę przy ok. 5 °C, a wyłącza przy ok. 3 °C. Dlatego lodówka pracuje z przerwami.")
+    : (t==0 ? "Drzwi są otwarte. Przesuń palcem po wykresie i patrz na bilans ciepła kuchni."
+       : "Ciepłe powietrze z kuchni ciągle wpada do środka, więc termostat nie wyłącza sprężarki. Ciepło wyniesione ze środka wraca do kuchni, a do tego dochodzi ciepło z prądu. Kuchnia się nie ochłodzi, tylko trochę nagrzeje."); }
+K.hot("cv-door",[{x:24,y:34,w:112,h:146,tap:()=>document.getElementById("tg-door").click(),hides:["tg-door"],hint:"Stuknij drzwi lodówki"},{x:142,y:34,w:212,h:146,drag:{slider:"sl-door",axis:"x"},hides:["sl-door"],hint:"Przesuń palcem po wykresie"}]);
+K.bind("sl-door",updDoor); K.onShow["s-door"]=updDoor;
+
+K.start();
+</script>
+</body></html>

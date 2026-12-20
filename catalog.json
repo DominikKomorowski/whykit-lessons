@@ -1,18 +1,569 @@
 {
- "catalog_version": 7,
+ "catalog_version": 26,
  "lessons": [
   {
    "number": 1,
    "slug": "barcode-scanner",
    "title": {
-    "pl": "Skaner kodu kreskowego",
+    "pl": "Skaner kodów kreskowych",
     "en": "Barcode scanner"
    },
+   "release_date": "2026-12-01",
+   "min_schema_version": 2,
+   "path": "001-barcode-scanner.html",
+   "sha256": "d704cad83c7064776a5765f0648cee9168cc422574de95369cdf9aa80a9cb76e",
+   "bytes": 28175,
+   "icon": "barcode.viewfinder",
+   "en": {
+    "path": "001-barcode-scanner.en.html",
+    "sha256": "9e49bf1d32581e3dbbb6574dab732eedd700f0b11a2577ed7344296dc19ed33a",
+    "bytes": 28756
+   },
+   "cover": {
+    "path": "covers/001.png",
+    "sha256": "607eb757782ec55dd9d97dd31185d775f605dd9bc92284a2bbf4dafc575a0764",
+    "bytes": 8470
+   }
+  },
+  {
+   "number": 2,
+   "slug": "induction-hob",
+   "title": {
+    "pl": "Płyta indukcyjna",
+    "en": "Induction hob"
+   },
+   "release_date": "2026-12-02",
+   "min_schema_version": 2,
+   "path": "002-induction-hob.html",
+   "sha256": "e8b14b4dbba4c0598d43ef4fc34ed23564a45c7aba2f01c74755c74c76690470",
+   "bytes": 26659,
+   "icon": "cooktop.fill",
+   "en": {
+    "path": "002-induction-hob.en.html",
+    "sha256": "9e542286a8dba18f45fc7fa8f8a9733fe472636d7d9cff5dd916415c813e043e",
+    "bytes": 27248
+   },
+   "cover": {
+    "path": "covers/002.png",
+    "sha256": "36d611efacad33ad8d601cebdbcd15328d45b0465889157e18d8c6038cb093ed",
+    "bytes": 9309
+   }
+  },
+  {
+   "number": 3,
+   "slug": "microwave",
+   "title": {
+    "pl": "Kuchenka mikrofalowa",
+    "en": "Microwave oven"
+   },
+   "release_date": "2026-12-03",
+   "min_schema_version": 2,
+   "path": "003-microwave.html",
+   "sha256": "4d075f597764082ab7a3183897f5f1b166cf9cfab791b4708d896e964506df64",
+   "bytes": 31396,
+   "icon": "microwave.fill",
+   "en": {
+    "path": "003-microwave.en.html",
+    "sha256": "5265be9fafbc0703af57fd9412623c9a5424645e32717b280961233b13c8ea45",
+    "bytes": 31496
+   },
+   "cover": {
+    "path": "covers/003.png",
+    "sha256": "744298fa1a1b1962295d79630b78bcca9e1200932fd22f772de1bf6025220d57",
+    "bytes": 19905
+   }
+  },
+  {
+   "number": 4,
+   "slug": "fridge",
+   "title": {
+    "pl": "Lodówka",
+    "en": "Fridge"
+   },
+   "release_date": "2026-12-04",
+   "min_schema_version": 2,
+   "path": "004-fridge.html",
+   "sha256": "017ef5d5a198cc294af837940b957b651bfead4a9aaf1eca0227df90936bd00e",
+   "bytes": 26874,
+   "icon": "refrigerator.fill",
+   "en": {
+    "path": "004-fridge.en.html",
+    "sha256": "85e782ff80f0c1b6101d48cf6e97c14c04d32608e296526b5703376e35b4f6d0",
+    "bytes": 27454
+   },
+   "cover": {
+    "path": "covers/004.png",
+    "sha256": "c8c539190097bedb52eb94065521dc589f597eeae0cff61b18c874ed40990594",
+    "bytes": 13930
+   }
+  },
+  {
+   "number": 5,
+   "slug": "thermos",
+   "title": {
+    "pl": "Termos",
+    "en": "Vacuum flask"
+   },
+   "release_date": "2026-12-05",
+   "min_schema_version": 2,
+   "path": "005-thermos.html",
+   "sha256": "97a7cb44a40fef9d80cc2ab1096366d96ef110d3da7ccd1a7d2ac9d2d0d7ce30",
+   "bytes": 31204,
+   "icon": "waterbottle.fill",
+   "en": {
+    "path": "005-thermos.en.html",
+    "sha256": "803caf4c5a60eef6a14409a5458ad64a4a18607b8f8c9592247dcc93668f20c9",
+    "bytes": 30988
+   },
+   "cover": {
+    "path": "covers/005.png",
+    "sha256": "ee12f717e6ff167730aec5c1c66faee79e76e2ce5df525c226906fb13a5454be",
+    "bytes": 16666
+   }
+  },
+  {
+   "number": 6,
+   "slug": "touchscreen",
+   "title": {
+    "pl": "Ekran dotykowy",
+    "en": "Touchscreen"
+   },
+   "release_date": "2026-12-06",
+   "min_schema_version": 2,
+   "path": "006-touchscreen.html",
+   "sha256": "c128e158d73b6dc356c7e65b07208b05a8ce268de8b886e0763ef504dad33190",
+   "bytes": 25629,
+   "icon": "hand.tap.fill",
+   "en": {
+    "path": "006-touchscreen.en.html",
+    "sha256": "a6e3fd0eee8c8dcdb3c37fbeb4fa76cd54c469fc0c0203bbbd10fe1634ba36ef",
+    "bytes": 26288
+   },
+   "cover": {
+    "path": "covers/006.png",
+    "sha256": "0fb26a6443d05707c6a64513f1a0e1973f54d555ee70b468dab152f1aeb0700a",
+    "bytes": 13781
+   }
+  },
+  {
+   "number": 7,
+   "slug": "touchscreen-gloves",
+   "title": {
+    "pl": "Rękawiczki do ekranu",
+    "en": "Touchscreen gloves"
+   },
+   "release_date": "2026-12-07",
+   "min_schema_version": 2,
+   "path": "007-touchscreen-gloves.html",
+   "sha256": "05abbb639e9716fe63cda996017ad65d5b47427fa86f9e5d4690d97b36817baf",
+   "bytes": 22812,
+   "icon": "hand.raised.fill",
+   "en": {
+    "path": "007-touchscreen-gloves.en.html",
+    "sha256": "d192570016082fa9f291f693612f6d2d52f0fb4715c495ac536054d48c6817f5",
+    "bytes": 23248
+   },
+   "cover": {
+    "path": "covers/007.png",
+    "sha256": "a51d9d94eb6be389ef4e2d4b3bb03dc958aee3bb80dbdfc3d5b089009fb826f0",
+    "bytes": 21958
+   }
+  },
+  {
+   "number": 8,
+   "slug": "toilet-cistern",
+   "title": {
+    "pl": "Spłuczka",
+    "en": "Toilet cistern"
+   },
+   "release_date": "2026-12-08",
+   "min_schema_version": 2,
+   "path": "008-toilet-cistern.html",
+   "sha256": "5699d4c663a59046a65553b76240ad1be320b89d7637897a8c58353b554bea75",
+   "bytes": 26500,
+   "icon": "toilet.fill",
+   "en": {
+    "path": "008-toilet-cistern.en.html",
+    "sha256": "b67c406577c2f614897035da54658d75b2f864e45bbbebbe1743fd31ad52c8ac",
+    "bytes": 26798
+   },
+   "cover": {
+    "path": "covers/008.png",
+    "sha256": "ecbb1c2d588445c672ce9be4e758493f04cd9478f0f37e7d39ace7b3d94b1191",
+    "bytes": 14938
+   }
+  },
+  {
+   "number": 9,
+   "slug": "electric-kettle",
+   "title": {
+    "pl": "Czajnik z termostatem",
+    "en": "Electric kettle"
+   },
+   "release_date": "2026-12-09",
+   "min_schema_version": 2,
+   "path": "009-electric-kettle.html",
+   "sha256": "4a342de1aaf3a21f467f4fb50a3665378535c081e6dc14d2bae0fa37ceb8ea21",
+   "bytes": 27841,
+   "icon": "cup.and.heat.waves.fill",
+   "en": {
+    "path": "009-electric-kettle.en.html",
+    "sha256": "7fba2fde6247e5a688b03323953a1fae489c64fa8fbb97ab9a6e6010a3f7a13e",
+    "bytes": 28427
+   },
+   "cover": {
+    "path": "covers/009.png",
+    "sha256": "2850cca64ea891f3069f7cacbd1ad9aaf9949ff2fc446c438dc11fc3d78c82b1",
+    "bytes": 22549
+   }
+  },
+  {
+   "number": 10,
+   "slug": "bike-derailleur",
+   "title": {
+    "pl": "Przerzutka rowerowa",
+    "en": "Bike derailleur"
+   },
+   "release_date": "2026-12-10",
+   "min_schema_version": 2,
+   "path": "010-bike-derailleur.html",
+   "sha256": "2f121f37bd90fcc57b87e769380ed4b963189a2cec3c19ae2fa66af7c29c50e5",
+   "bytes": 26876,
+   "icon": "bicycle",
+   "en": {
+    "path": "010-bike-derailleur.en.html",
+    "sha256": "782a819d3b874e0dc97eea935db7da6cedd105f77a6d40016af1bef4da672c6f",
+    "bytes": 27038
+   },
+   "cover": {
+    "path": "covers/010.png",
+    "sha256": "69c09d67279de0c80b39c36c2e5eac68acac74453244a27db5c9ff75358791e2",
+    "bytes": 39879
+   }
+  },
+  {
+   "number": 11,
+   "slug": "zipper",
+   "title": {
+    "pl": "Zamek błyskawiczny",
+    "en": "Zipper"
+   },
+   "release_date": "2026-12-11",
+   "min_schema_version": 2,
+   "path": "011-zipper.html",
+   "sha256": "7633b8a8c6799efc03ed2669342a656651ce6417aa058ecf3ba00f57bef7bfb8",
+   "bytes": 26861,
+   "icon": "jacket.fill",
+   "en": {
+    "path": "011-zipper.en.html",
+    "sha256": "55f8173e07d3f25875697eb8090132514757ff89240b4070fc6b6a1219f253d0",
+    "bytes": 26750
+   },
+   "cover": {
+    "path": "covers/011.png",
+    "sha256": "2bb3141a3e32bd12ae207cba9e7ecdd7d2686bfe632222b5cfa2d0b170ed8ca7",
+    "bytes": 22981
+   }
+  },
+  {
+   "number": 12,
+   "slug": "ballpoint-pen",
+   "title": {
+    "pl": "Długopis",
+    "en": "Ballpoint pen"
+   },
+   "release_date": "2026-12-12",
+   "min_schema_version": 2,
+   "path": "012-ballpoint-pen.html",
+   "sha256": "78f66736b16ef395027156800d485f225cc97b8a80ad235db4efc50a9bccd41a",
+   "bytes": 25096,
+   "icon": "pencil.tip",
+   "en": {
+    "path": "012-ballpoint-pen.en.html",
+    "sha256": "ad1b7182f4e0e8edb202c6981d0cfd3778433fe475ba6d59d7ac2e4b9dc8aa68",
+    "bytes": 25071
+   },
+   "cover": {
+    "path": "covers/012.png",
+    "sha256": "8c274bf81280f77f7e3a5f4f0b2fee49b6f0ffe9a8430e8d3a8470b3a934dceb",
+    "bytes": 9577
+   }
+  },
+  {
+   "number": 13,
+   "slug": "moka-pot",
+   "title": {
+    "pl": "Kawiarka",
+    "en": "Moka pot"
+   },
+   "release_date": "2026-12-13",
+   "min_schema_version": 2,
+   "path": "013-moka-pot.html",
+   "sha256": "143d8c1577d8ede111ec34b21dd59d4076880fbb87f6172dcf38c2217766c8b1",
+   "bytes": 28237,
+   "icon": "cup.and.saucer.fill",
+   "en": {
+    "path": "013-moka-pot.en.html",
+    "sha256": "e1c9998371fa2cea2b6387e8e0a8ff28e751acb2c7a3f0da3bc46a68f14ab862",
+    "bytes": 28820
+   },
+   "cover": {
+    "path": "covers/013.png",
+    "sha256": "3aa6c5ea16d785b02a54ea2ce679a828186d12c0c3f796fb5a40d034a9335c1e",
+    "bytes": 19220
+   }
+  },
+  {
+   "number": 14,
+   "slug": "quartz-watch",
+   "title": {
+    "pl": "Zegarek kwarcowy",
+    "en": "Quartz watch"
+   },
+   "release_date": "2026-12-14",
+   "min_schema_version": 2,
+   "path": "014-quartz-watch.html",
+   "sha256": "cb29706b0949bee07c1c39bc43920a31d6c12490eb368f3e3014c5e57ead902e",
+   "bytes": 32295,
+   "icon": "watch.analog",
+   "en": {
+    "path": "014-quartz-watch.en.html",
+    "sha256": "d5d00cc126dd99e0274878a25d63314103fd9a19133854cfc6b19185b1f5e253",
+    "bytes": 32304
+   },
+   "cover": {
+    "path": "covers/014.png",
+    "sha256": "e7659d212d2a059fa38b89a1a19cf1083198428e25972a76fa6edc8f7431d7d1",
+    "bytes": 22615
+   }
+  },
+  {
+   "number": 15,
+   "slug": "washing-machine-spin",
+   "title": {
+    "pl": "Wirowanie w pralce",
+    "en": "Washing machine spin"
+   },
+   "release_date": "2026-12-15",
+   "min_schema_version": 2,
+   "path": "015-washing-machine-spin.html",
+   "sha256": "394e6ab3d4f2fcec47b41ce1a0b34bed619b944028e514e5dae011c7c538aa87",
+   "bytes": 30000,
+   "icon": "washer.fill",
+   "en": {
+    "path": "015-washing-machine-spin.en.html",
+    "sha256": "a7cc06d6c341259f3fd551bcb7f45a4e16214bafc2565f1dfaa73afb3013ceb7",
+    "bytes": 30406
+   },
+   "cover": {
+    "path": "covers/015.png",
+    "sha256": "5112b0d2b98bb794c5c79ca95be070b0cbd1f7ce15c986c8ce951ebac015eb67",
+    "bytes": 23273
+   }
+  },
+  {
+   "number": 16,
+   "slug": "led-bulb",
+   "title": {
+    "pl": "Żarówka LED",
+    "en": "LED bulb"
+   },
+   "release_date": "2026-12-16",
+   "min_schema_version": 2,
+   "path": "016-led-bulb.html",
+   "sha256": "fafde19dc5de4f8465efafced1441e18687addc47b29f690439e056b7302ea77",
+   "bytes": 31212,
+   "icon": "lightbulb.led.fill",
+   "en": {
+    "path": "016-led-bulb.en.html",
+    "sha256": "0672ab70ba5912940f9a04334a33f7a9f9ed740d0993bbb7c6d361b7dd321f61",
+    "bytes": 30802
+   },
+   "cover": {
+    "path": "covers/016.png",
+    "sha256": "7d22dbb646b9a32ee126b95477a57fb329f674c9797fc8ba6cf18e549a62b2d1",
+    "bytes": 60038
+   }
+  },
+  {
+   "number": 17,
+   "slug": "hair-dryer",
+   "title": {
+    "pl": "Suszarka do włosów",
+    "en": "Hair dryer"
+   },
+   "release_date": "2026-12-17",
+   "min_schema_version": 2,
+   "path": "017-hair-dryer.html",
+   "sha256": "3764b28326c209be50acc11e4309e2f42983eac99d9f8e26bbebd7f5cc1aad43",
+   "bytes": 26954,
+   "icon": "wind",
+   "en": {
+    "path": "017-hair-dryer.en.html",
+    "sha256": "09a0863033876fe73e800bc1da44ce6a15eb71e650bffe87d6727e2752f0d87b",
+    "bytes": 26748
+   },
+   "cover": {
+    "path": "covers/017.png",
+    "sha256": "c35ad2bb70bfe8c15659bc878b2fa1bf22f9e1e69050a1c92433241043aebecc",
+    "bytes": 18391
+   }
+  },
+  {
+   "number": 18,
+   "slug": "pressure-cooker",
+   "title": {
+    "pl": "Szybkowar",
+    "en": "Pressure cooker"
+   },
+   "release_date": "2026-12-18",
+   "min_schema_version": 2,
+   "path": "018-pressure-cooker.html",
+   "sha256": "42f81fb4446bcafc9ec64928a56f3b0660be7eaae756b4fc772f91f0c9cd0494",
+   "bytes": 31412,
+   "icon": "gauge.with.needle.fill",
+   "en": {
+    "path": "018-pressure-cooker.en.html",
+    "sha256": "22a36df9beb745e024208ba66d7e59f5d42c40f0607867d6e0568d55da5fde78",
+    "bytes": 31409
+   },
+   "cover": {
+    "path": "covers/018.png",
+    "sha256": "ac4e35ff4816ab6c1f215866c4a3ca94817b22b9675c436c6c5cb8eae6dc70ad",
+    "bytes": 14480
+   }
+  },
+  {
+   "number": 19,
+   "slug": "tv-remote",
+   "title": {
+    "pl": "Pilot do telewizora",
+    "en": "TV remote"
+   },
    "release_date": "2026-12-19",
-   "min_schema_version": 1,
-   "path": "001-barcode-scanner.json",
-   "sha256": "cca28f26b29c9735fa5d72358082bce6970341610dbb1383bdf69d3821034cb5",
-   "bytes": 11770
+   "min_schema_version": 2,
+   "path": "019-tv-remote.html",
+   "sha256": "58a6e9287c3adb22df1db840f4fa08baa2c8a99b3268b45206d846304a43834d",
+   "bytes": 32335,
+   "icon": "av.remote.fill",
+   "en": {
+    "path": "019-tv-remote.en.html",
+    "sha256": "01d75679bcaab9e75acbd3cfe80966d27e221d34f33cdfae1aeca791d072692e",
+    "bytes": 32676
+   },
+   "cover": {
+    "path": "covers/019.png",
+    "sha256": "34586fec4c4b4f37cae3a6a496caabedcb627845c6daa4e8ce330080b5875072",
+    "bytes": 15455
+   }
+  },
+  {
+   "number": 20,
+   "slug": "toaster",
+   "title": {
+    "pl": "Toster",
+    "en": "Toaster"
+   },
+   "release_date": "2026-12-20",
+   "min_schema_version": 2,
+   "path": "020-toaster.html",
+   "sha256": "546f493a9a1454cf420e53a9afe5fc34a328e1f37b46d048db75982ca6a93618",
+   "bytes": 31897,
+   "icon": "heater.vertical.fill",
+   "en": {
+    "path": "020-toaster.en.html",
+    "sha256": "9b32b5817bbe2b7ae2a52ad2b4986b261af01bc6741a0757cc5a86b5f199acfc",
+    "bytes": 32300
+   },
+   "cover": {
+    "path": "covers/020.png",
+    "sha256": "ff149e5f9d397d8bafce561ab83bfb771ec5629669002037892ca35b8ca1fc47",
+    "bytes": 14458
+   }
+  },
+  {
+   "number": 21,
+   "slug": "blue-sky",
+   "title": {
+    "pl": "Dlaczego niebo jest niebieskie?",
+    "en": "Why is the sky blue?"
+   },
+   "release_date": "2026-12-26",
+   "min_schema_version": 2,
+   "path": "021-blue-sky.html",
+   "sha256": "38b9662047d6e62d7dda3b9b8d6c04c9fb73d7c3b552791ed525955f6ac35b8a",
+   "bytes": 36947,
+   "icon": "sun.max.fill",
+   "en": {
+    "path": "021-blue-sky.en.html",
+    "sha256": "181ab36000ef4aaccd5b5601b91d8485b026e67bb92e4c6809aa497d9e76f042",
+    "bytes": 35712
+   },
+   "cover": {
+    "path": "covers/021.png",
+    "sha256": "a091ccc254ba6e770511cd243d7cc3d3967941e627c65fa39f1e63e292f0a801",
+    "bytes": 26381
+   }
+  },
+  {
+   "number": 22,
+   "slug": "zipper-history",
+   "title": {
+    "pl": "Historia zamka błyskawicznego",
+    "en": "History of the zipper"
+   },
+   "release_date": "2026-12-27",
+   "min_schema_version": 2,
+   "path": "022-zipper-history.html",
+   "sha256": "a2a6eb0fb0bd5196ab79215f892523821daa21aac7bb5bb293b293d3efda86ca",
+   "bytes": 31907,
+   "icon": "clock.arrow.circlepath",
+   "en": {
+    "path": "022-zipper-history.en.html",
+    "sha256": "26ab4164ff5e338046957aae6dc886b1902383021db790eb10a12c409c866ee9",
+    "bytes": 31303
+   },
+   "cover": {
+    "path": "covers/022.png",
+    "sha256": "e76bd1521df6f3ac62d07b5ca598fab1bc6eecf988e7f0b1991577a1638d7f3d",
+    "bytes": 20488
+   }
+  },
+  {
+   "number": 23,
+   "slug": "remembering-dates",
+   "title": {
+    "pl": "Jak zapamiętać datę",
+    "en": "How to remember a date"
+   },
+   "release_date": "2027-01-03",
+   "min_schema_version": 2,
+   "path": "023-remembering-dates.html",
+   "sha256": "3d142d8150bac36b85f119a2cede7740d6a5810684a15ce03c8ff773f7afe2a8",
+   "bytes": 35994,
+   "icon": "brain.head.profile",
+   "en": {
+    "path": "023-remembering-dates.en.html",
+    "sha256": "f17d4b0702d2a0be6dfe71652519d4c35e84d30dbcafee69c9912982506aa031",
+    "bytes": 35909
+   },
+   "cover": {
+    "path": "covers/023.png",
+    "sha256": "ea5a85c8830e5b309b7ef0c3cb4960c0a9f7792f7f9de6e9f4c22a61c1a221d3",
+    "bytes": 10097
+   }
+  }
+ ],
+ "assets": [
+  {
+   "path": "kit.js",
+   "sha256": "416fba29604097b669e7c186f0a94b2a8c5fe55c9981f063daddbf45457d0954",
+   "bytes": 28026
+  },
+  {
+   "path": "kit.css",
+   "sha256": "5fa26095439edb4c60272d4ca5cb74066dba78a247945fd2df0632809461c3d0",
+   "bytes": 7997
   }
  ]
 }

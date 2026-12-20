@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Płyta indukcyjna</title>
+<script type="application/json" id="meta">{"number":2,"slug":"induction-hob","title":{"pl":"Płyta indukcyjna","en":"Induction hob"},"release_date":"2026-12-02","icon":"cooktop.fill","category":"Kuchnia"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #002 · Kuchnia</p>
+  <h1>Jak grzeje płyta, która sama nie jest gorąca?</h1>
+  <p>Postaw garnek wody na płycie indukcyjnej. Po kilku minutach woda wrze, a szyba tuż obok garnka długo zostaje chłodna. Pod szybą nie ma płomienia ani rozżarzonej spirali.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Garnek z wrzącą wodą na płycie indukcyjnej"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Woda w garnku się gotuje. Gdzie powstaje ciepło, które ją grzeje?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">W cewce pod szybą, która grzeje jak grzałka</button>
+    <button class="opt" data-i="1">W samym dnie garnka, w którym płynie prąd</button>
+    <button class="opt" data-i="2">W szybie, która nagrzewa się od spodu</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy prądach w dnie garnka.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-coil" hidden>
+  <h2>Pod szybą jest cewka</h2>
+  <p>Pod każdym polem grzejnym leży cewka, czyli płasko zwinięty miedziany drut. Prąd płynący w drucie tworzy wokół niego pole magnetyczne: to samo, dzięki któremu magnes przyciąga żelazo.</p>
+  <p>W cewce płynie prąd zmienny: raz w jedną stronę, raz w drugą. Za każdym razem pole odwraca się razem z nim. Jeden taki cykl to ruch tam i z powrotem.</p>
+  <p>Prąd w gniazdku wykonuje 50 cykli na sekundę. Elektronika płyty robi z niego prąd o zwykle 25–50 tysiącach cykli na sekundę.</p>
+  <div class="card"><canvas id="cv-coil" data-h="0.95" aria-label="Przekrój cewki pod szybą i pole magnetyczne nad nią"></canvas></div>
+  <div class="center"><span class="readout" id="ro-coil">Czas: 10 mikrosekund</span></div>
+  <input type="range" id="sl-coil" min="0" max="40" value="10" step="1" aria-label="Czas w jednym cyklu prądu">
+  <div class="scale"><span>0 µs</span><span>20 µs</span><span>40 µs</span></div>
+  <p class="sub" id="tx-coil" style="min-height:6em">µs to mikrosekunda, milionowa część sekundy. Przesuń palcem kropkę na wykresie prądu i patrz, co dzieje się z polem.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-eddy" hidden>
+  <h2>Prądy wirowe w dnie garnka</h2>
+  <p>Zmienne pole przechodzi przez szybę do metalowego dna garnka. Tam popycha elektrony w kółko. Tak powstają prądy wirowe: prądy, które krążą w metalu jak wir w wodzie.</p>
+  <p>Metal stawia tym prądom opór, więc się nagrzewa, jak grzałka w czajniku. Grzeje się samo dno, a od niego woda. Szyba nie przewodzi prądu, więc ogrzewa się tylko od gorącego garnka.</p>
+  <p>Ważne: prądy wirowe powstają tylko wtedy, gdy pole się zmienia. Zwykły magnes położony na garnku go nie ogrzeje.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Ciepło powstaje w samym dnie garnka. Sprawdź to na rysunku." data-no="Twój typ: „{typ}”. Cewka nie jest grzałką, a pole nie grzeje szyby, bo w szybie nie płynie prąd. Ciepło powstaje w samym dnie garnka. Sprawdź to na rysunku."></div>
+  <div class="card"><canvas id="cv-eddy" data-h="1" aria-label="Garnek na płycie, prądy wirowe w dnie"></canvas></div>
+  <div class="center"><span class="readout" id="ro-eddy">Moc: 40%</span></div>
+  <input type="range" id="sl-eddy" min="0" max="100" value="40" step="1" aria-label="Moc płyty">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-eddy" style="min-height:6em">Zmień moc: przesuń palcem pasek na dole rysunku i patrz na dno garnka.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-pan" hidden>
+  <h2>Garnek musi być magnetyczny</h2>
+  <p>Najlepiej działa dno z żelaza lub ze stali, do której przywiera magnes. W takim metalu pole skupia się przy samej powierzchni dna. Prądy wirowe płyną tam w cienkiej warstwie, mają „ciasno” i dają dużo ciepła.</p>
+  <p>Aluminium i miedź przewodzą prąd bardzo dobrze i nie są magnetyczne. Prąd płynie w nich łatwo, więc daje mało ciepła. Zwykła płyta prawie ich nie nagrzeje i często w ogóle nie zacznie grzać. W szkle prąd nie płynie wcale.</p>
+  <p>Stąd test: przyłóż magnes do dna. Jeśli trzyma się mocno, garnek zadziała.</p>
+  <div class="card"><canvas id="cv-pan" data-h="0.85" aria-label="Garnek stalowy i aluminiowy na płycie, test magnesem"></canvas></div>
+  <button class="chip" id="tg-pan" aria-pressed="false">Zamień na aluminiowy</button>
+  <p class="sub" id="tx-pan" style="margin-top:12px;min-height:6em">Garnek stalowy: magnes się trzyma, a dno szybko się grzeje.</p>
+  <details><summary>Głębiej: płyty do każdego metalu</summary><div>
+    <p>Wiele garnków z aluminium ma w dnie wtopioną stalową płytkę. To ona grzeje się od pola i oddaje ciepło reszcie garnka. Dlatego warto sprawdzać magnesem samo dno.</p>
+    <p>Są też płyty „do każdego metalu”. Pracują ze znacznie wyższą częstotliwością, czyli z większą liczbą cykli na sekundę, i dzięki temu grzeją także aluminium i miedź.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-gap" hidden>
+  <h2>Pole słabnie z odległością</h2>
+  <p>Pole magnetyczne jest najsilniejsze tuż nad cewką i szybko słabnie wyżej. Dlatego garnek musi stać płasko na szybie, nad środkiem pola grzejnego.</p>
+  <p>Płyta sprawdza, czy garnek pobiera moc. Gdy na polu nic nie stoi albo garnek jest za daleko, może uznać, że garnka nie ma, i przestać grzać.</p>
+  <div class="card"><canvas id="cv-gap" data-h="1" aria-label="Garnek uniesiony nad szybą płyty"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gap">Odstęp: 0 mm</span></div>
+  <input type="range" id="sl-gap" min="0" max="30" value="0" step="1" aria-label="Odstęp garnka od szyby">
+  <div class="scale"><span>0 mm</span><span>15 mm</span><span>30 mm</span></div>
+  <p class="sub" id="tx-gap" style="min-height:6em">Unieś garnek palcem nad szybę.</p>
+  <details><summary>Głębiej: magnes też trochę grzeje</summary><div>
+    <p>W stali i żelazie zmienne pole co chwilę przemagnesowuje metal w drugą stronę. To też daje trochę ciepła. Jest go jednak mniej niż 10% całości. Resztę dają prądy wirowe.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak grzeje płyta indukcyjna. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Garnek z aluminium</h2>
+  <p>Stawiasz na zwykłej płycie indukcyjnej garnek z samego aluminium. Magnes do niego nie przywiera. Co się stanie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Zagrzeje się szybciej, bo dobrze przewodzi</button>
+    <button class="opt">Zagrzeje się tak samo jak stalowy</button>
+    <button class="opt">Prawie się nie zagrzeje albo płyta nie ruszy</button>
+  </div>
+  <div class="fb" hidden data-ok="Aluminium nie jest magnetyczne i przewodzi prąd bardzo łatwo. Prądy wirowe dają w nim mało ciepła, a płyta często w ogóle nie zaczyna grzać." data-no="Dobre przewodzenie tu przeszkadza: prąd płynie w aluminium łatwo i daje mało ciepła. Do tego aluminium nie jest magnetyczne. Zwykła płyta prawie go nie nagrzeje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Ciepła szyba</h2>
+  <p>Zupa gotowała się 20 minut. Zdejmujesz garnek i widzisz, że szyba w tym miejscu jest gorąca. Skąd to ciepło?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Od gorącego dna garnka</button>
+    <button class="opt">Od cewki, która grzeje jak grzałka</button>
+    <button class="opt">Od pola, które grzeje też szybę</button>
+  </div>
+  <div class="fb" hidden data-ok="Szyba nie przewodzi prądu, więc pole jej nie grzeje. Ogrzało ją gorące dno, które na niej stało. Dlatego po gotowaniu bywa gorąca." data-no="Pole grzeje tylko metal, w którym płyną prądy wirowe. W szybie ich nie ma. Ogrzało ją gorące dno garnka, które na niej stało."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Magnes odpada</h2>
+  <p>Masz błyszczący garnek ze stali nierdzewnej. Magnes nie trzyma się jego dna. Czego się spodziewać na zwykłej płycie?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zagrzeje się, bo to przecież stal</button>
+    <button class="opt">Płyta raczej go nie nagrzeje</button>
+    <button class="opt">Zagrzeje się, ale tylko na pełnej mocy</button>
+  </div>
+  <div class="fb" hidden data-ok="Nie każda stal nierdzewna jest magnetyczna. Liczy się test magnesem, a nie nazwa metalu. Gdy magnes odpada, garnek raczej nie zadziała." data-no="Nie każda stal nierdzewna jest magnetyczna. Gdy magnes odpada od dna, prądy wirowe dają mało ciepła i zwykła płyta raczej garnka nie nagrzeje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Prąd stały w cewce</h2>
+  <p>Ktoś przerobił płytę tak, że w cewce płynie prąd stały, cały czas w jedną stronę. Co stanie się z dnem stalowego garnka?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Zagrzeje się mocniej, bo prąd płynie bez przerwy</button>
+    <button class="opt">Zagrzeje się tak samo jak zwykle</button>
+    <button class="opt">Zostanie zimne, bo pole się nie zmienia</button>
+  </div>
+  <div class="fb" hidden data-ok="Prądy wirowe powstają tylko wtedy, gdy pole się zmienia. Stały prąd daje stałe pole, jak zwykły magnes, więc dno się nie grzeje." data-no="Liczy się zmiana pola, a nie samo pole. Stały prąd daje stałe pole, jak zwykły magnes. Wtedy prądy wirowe nie powstają i dno zostaje zimne."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Garnek na podstawce</h2>
+  <p>Stalowy garnek stoi na płycie, ale na drewnianej podstawce grubości 2 cm. Co się stanie?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zagrzeje się tak samo, drewno nie przeszkadza</button>
+    <button class="opt">Zagrzeje się dużo słabiej albo wcale</button>
+    <button class="opt">Zagrzeje się mocniej, bo drewno trzyma ciepło</button>
+  </div>
+  <div class="fb" hidden data-ok="Pole szybko słabnie z odległością. 2 cm nad szybą prądy wirowe w dnie są słabe, a płyta może uznać, że garnka nie ma." data-no="Drewno nie jest tu problemem, problemem jest odległość. Pole szybko słabnie, więc 2 cm nad szybą dno grzeje się dużo słabiej albo wcale."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>W połowie lat 50. XX wieku firma Frigidaire pokazywała w objazdowej wystawie kuchenkę indukcyjną. Podgrzewała garnek wody, choć między kuchenką a garnkiem leżała gazeta. Tak pokazywano, że to wygodne i bezpieczne. Kuchenka nigdy nie weszła do sprzedaży.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Płyta indukcyjna nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Pod szybą jest cewka. Płynie w niej prąd zmienny o zwykle 25–50 tysiącach cykli na sekundę, więc jej pole magnetyczne ciągle się odwraca.</li>
+    <li>Zmienne pole wywołuje w dnie garnka prądy wirowe. Metal stawia im opór i dno się grzeje. Stałe pole, jak zwykły magnes, nie grzeje.</li>
+    <li>Szyba nie przewodzi prądu. Grzeje się tylko od gorącego dna garnka.</li>
+    <li>Garnek musi mieć magnetyczne dno (test magnesem) i stać płasko na szybie, bo pole szybko słabnie z odległością. Aluminium, miedź i szkło na zwykłej płycie nie działają.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Cewka, prąd 25–50 kHz, prądy wirowe, garnki ferromagnetyczne, aluminium i miedź, szyba grzana tylko od garnka, spadek pola z odległością, wykrywanie garnka, histereza poniżej 10%, płyty do każdego metalu, pokaz Frigidaire z gazetą: en.wikipedia.org/wiki/Induction_cooking</p>
+    <p>Prąd w gniazdku w Polsce, 50 Hz: en.wikipedia.org/wiki/Mains_electricity_by_country</p>
+    <p>Prądy wirowe i ich ciepło: en.wikipedia.org/wiki/Eddy_current</p>
+    <p>Test magnesem, aluminium ze stalową płytką w dnie, szkło, aluminium i miedź: choice.com.au/home-and-living/kitchen/cookware/buying-guides/induction-cookware</p>
+    <p>Test magnesem: ikea.com/se/en/customer-service/knowledge/articles/2e9907ee-e216-4806-bd00-e02cgc741b1d.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+
+// ---------- wspólne ----------
+const GLASS="#3F4650", COPPER="#C58B5E", BX=[120,240], WIRES=[-22.5,-7.5,7.5,22.5];
+function hex(c){ return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); }
+function mix(a,b,t){ const A=hex(a),B=hex(b); return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")})`; }
+function status(ctx,label,col){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,label.toUpperCase(),30,14,{size:12.5,weight:700}); }
+// szyba (gy = górna krawędź) i wnętrze płyty pod nią
+function hob(ctx,gy,depth){ ctx.fillStyle=C.cavity; ctx.fill(rr(20,gy+10,320,depth,[0,0,10,10]));
+  emboss(ctx,rr(16,gy,328,10,3),GLASS,3); }
+// przekrój cewki: 2 wiązki drutów; I = prąd (-1..1), znak = kierunek
+function coil(ctx,cy,I){ BX.forEach((bx,b)=>WIRES.forEach(o=>{ const x=bx+o, p=new Path2D(); p.arc(x,cy,6,0,7); emboss(ctx,p,COPPER,2);
+    if(Math.abs(I)<0.08) return; const into=(I>0)==(b==0); ctx.save(); ctx.globalAlpha=Math.min(1,Math.abs(I)*1.3);
+    ctx.strokeStyle="#fff"; ctx.fillStyle="#fff"; ctx.lineWidth=1.6;
+    if(into){ ctx.beginPath(); ctx.moveTo(x-3,cy-3); ctx.lineTo(x+3,cy+3); ctx.moveTo(x+3,cy-3); ctx.lineTo(x-3,cy+3); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(x,cy,2,0,7); ctx.fill(); } ctx.restore(); })); }
+// linie pola wokół wiązek drutów; strzałki na górze pokazują kierunek
+function loops(ctx,cy,I,rys,alpha=1){ if(Math.abs(I)<0.04) return; const a=Math.min(1,Math.abs(I))*alpha, rxs=[38,48,58];
+  ctx.save(); ctx.globalAlpha=a*.85; ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=1.6;
+  BX.forEach((bx,b)=>rys.forEach((ry,k)=>{ ctx.beginPath(); ctx.ellipse(bx,cy,rxs[k],ry,0,0,7); ctx.stroke();
+    const d=(b==0?1:-1)*(I>0?1:-1), x=bx, y=cy-ry; ctx.beginPath(); ctx.moveTo(x+5*d,y); ctx.lineTo(x-3*d,y-4); ctx.lineTo(x-3*d,y+4); ctx.closePath(); ctx.fill(); }));
+  ctx.restore(); }
+// garnek: ściany, dno (kolor = temperatura), woda, pęcherzyki
+function pot(ctx,x0,x1,top,by,bottomCol,{bubbles=0,ph=0,hot=0}={}){
+  ctx.fillStyle=C.water; ctx.fillRect(x0+8,top+26,x1-x0-16,by-top-26);
+  for(let i=0;i<bubbles;i++){ const bx=x0+22+((i*53)%(x1-x0-44)), span=by-top-36, y=by-6-((i*29+ph*40)%span); ctx.beginPath(); ctx.arc(bx,y,2.5+(i%3),0,7);
+    ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.2; ctx.stroke(); }
+  emboss(ctx,rr(x0-14,top+12,16,8,3),C.metal,2); emboss(ctx,rr(x1-2,top+12,16,8,3),C.metal,2);
+  emboss(ctx,rr(x0,top,8,by-top+12,3),C.metal,3); emboss(ctx,rr(x1-8,top,8,by-top+12,3),C.metal,3);
+  emboss(ctx,rr(x0,by,x1-x0,12,4),bottomCol,3);
+  if(hot>0){ ctx.fillStyle=`rgba(224,122,60,${hot})`; ctx.fill(rr(x0+2,by+8,x1-x0-4,4,2)); } }
+
+// ---------- haczyk ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const gy=166;
+  hob(ctx,gy,34);
+  pot(ctx,110,250,70,154,C.metal,{bubbles:7,ph});
+  for(let i=0;i<3;i++){ const x=150+i*30, o=Math.sin(ph*2+i)*4; ctx.beginPath(); ctx.moveTo(x,60); ctx.bezierCurveTo(x+8+o,48,x-8+o,36,x+o,22);
+    ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=2; ctx.lineCap="round"; ctx.stroke(); }
+  callout(ctx,"Szyba: chłodna",58,130,58,gy+2); }
+
+// ---------- cewka i pole ----------
+const T=40; // µs na jeden cykl (25 kHz)
+const cur=t=>Math.sin(2*Math.PI*t/T);
+const mikro=n=>n==1?"mikrosekunda":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"mikrosekundy":"mikrosekund";
+function drawCoil(cv,t){ const ctx=setup(cv); if(!ctx) return; const I=cur(t), gy=128, cy=166;
+  status(ctx, Math.abs(I)<.1?"Prąd i pole: prawie zero":I>0?"Pole skierowane w dół":"Pole skierowane w górę", Math.abs(I)<.1?C.edge:C.accent);
+  hob(ctx,gy,78); coil(ctx,cy,I); loops(ctx,cy,I,[20,32,44]);
+  if(Math.abs(I)>.1){ const L=56*Math.abs(I), d=I>0?1:-1; arrow(ctx,180,140-d*L/2,180,140+d*L/2,C.accent,3); }
+  callout(ctx,"Pole magnetyczne",92,48,91,124); callout(ctx,"Szyba",318,48,318,gy+2);
+  callout(ctx,"Cewka (zwinięty drut)",180,228,142.5,cy+6);
+  const y0=244; inset(ctx,8,y0,344,92,16);
+  text(ctx,"PRĄD W CEWCE",22,y0+16,{size:12.5,weight:700,color:C.sub});
+  const x0=30, w=300, mid=y0+50, A=20;
+  ctx.beginPath(); ctx.moveTo(x0,mid); ctx.lineTo(x0+w,mid); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); for(let i=0;i<=120;i++){ const x=x0+w*i/120, y=mid-A*Math.sin(2*Math.PI*i/120); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  const cx=x0+w*t/T; ctx.beginPath(); ctx.moveTo(cx,y0+28); ctx.lineTo(cx,y0+72); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,mid-A*I,4.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  text(ctx,"0 µs",x0,y0+82,{size:12,color:C.sub}); text(ctx,"40 µs",x0+w,y0+82,{size:12,color:C.sub,align:"right"});
+  return I; }
+
+// ---------- prądy wirowe ----------
+function drawEddy(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=p/100, gy=156, cy=190, by=140;
+  status(ctx, f==0?"Prądy wirowe: brak":f<.35?"Prądy wirowe: słabe":f<.7?"Prądy wirowe: średnie":"Prądy wirowe: silne", f==0?C.edge:C.accent);
+  hob(ctx,gy,74);
+  if(f>0){ ctx.fillStyle=`rgba(224,122,60,${.35*f})`; ctx.fillRect(80,gy,200,10); }
+  coil(ctx,cy,f>0?Math.sqrt(f):0); loops(ctx,cy,f>0?Math.max(.25,Math.sqrt(f)):0,[18,32,46]);
+  pot(ctx,80,280,44,by,mix(C.metal,C.hot,f),{bubbles:Math.round(f*9),hot:f*.9});
+  text(ctx,"Woda",250,88,{size:12.5,color:C.sub,align:"center"});
+  callout(ctx,"Szyba",40,132,40,gy+2); callout(ctx,"Dno garnka",320,112,276,146); callout(ctx,"Cewka",180,248,142.5,cy+6);
+  // dno z góry
+  const y0=262; inset(ctx,8,y0,344,90,16); const ox=64, oy=y0+45;
+  const disk=new Path2D(); disk.arc(ox,oy,34,0,7); emboss(ctx,disk,mix(C.metal,C.hot,f),3);
+  if(f>0){ ctx.save(); ctx.globalAlpha=Math.sqrt(f); ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=2;
+    [26,17,8].forEach(r=>{ ctx.beginPath(); ctx.arc(ox,oy,r,0,7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ox-5,oy-r); ctx.lineTo(ox+3,oy-r-4); ctx.lineTo(ox+3,oy-r+4); ctx.closePath(); ctx.fill(); });
+    ctx.restore(); }
+  text(ctx,"DNO GARNKA Z GÓRY",116,y0+20,{size:12.5,weight:700,color:C.sub});
+  text(ctx,f==0?"Brak prądów wirowych":"Prądy wirowe krążą w kółko",116,y0+42,{size:12.5});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(116,y0+58,216,12,6));
+  if(f>0){ ctx.fillStyle=C.hot; ctx.fill(rr(116,y0+58,Math.max(12,216*f),12,6)); } }
+
+// ---------- stal czy aluminium ----------
+function drawPan(cv,alu){ const ctx=setup(cv); if(!ctx) return; const gy=166, cy=202, by=150;
+  status(ctx, alu?"Płyta nie grzeje":"Dno się grzeje", alu?C.bad:C.ok);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,alu?[22,40,62]:[18,30,44]);
+  pot(ctx,80,280,50,by,alu?"#D7DBE0":mix(C.metal,C.hot,.75),{bubbles:alu?0:6,hot:alu?0:.9});
+  const mag=alu?rr(300,gy-12,24,12,3):rr(280,96,12,24,3); emboss(ctx,mag,C.red,2);
+  callout(ctx,"Magnes",alu?312:318,alu?110:62,alu?312:290,alu?gy-12:96);
+  text(ctx,alu?"Aluminium: prąd płynie łatwo, ciepła mało":"Stal: prądy w cienkiej warstwie dna",180,270,{size:12.5,align:"center",color:C.sub}); }
+
+// ---------- odstęp od szyby ----------
+const heatAt=d=>Math.exp(-d/8);
+function drawGap(cv,d){ const ctx=setup(cv); if(!ctx) return; const gy=226, cy=262, h=heatAt(d), by=gy-2*d-12;
+  status(ctx, h>.6?"Grzeje mocno":h>.2?"Grzeje słabiej":"Prawie nie grzeje", h>.6?C.ok:h>.2?C.accent:C.bad);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,[18,30,44]);
+  pot(ctx,80,280,by-86,by,mix(C.metal,C.hot,h),{bubbles:Math.round(h*8),hot:h*.9});
+  if(d>=3){ const x=302, y1=by+12, y2=gy; ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,y1); ctx.lineTo(x,y2);
+    ctx.moveTo(x-5,y1); ctx.lineTo(x+5,y1); ctx.moveTo(x-5,y2); ctx.lineTo(x+5,y2); ctx.stroke(); text(ctx,`${d} mm`,310,(y1+y2)/2,{size:12.5}); }
+  callout(ctx,"Szyba",40,196,40,gy+2);
+  const y0=312; inset(ctx,8,y0,344,40,16);
+  text(ctx,"GRZANIE DNA",22,y0+20,{size:12.5,weight:700,color:C.sub});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(126,y0+14,210,12,6)); ctx.fillStyle=C.hot; ctx.fill(rr(126,y0+14,Math.max(12,210*h),12,6));
+  return h; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastSign=0; const slCoil=document.getElementById("sl-coil");
+function updCoil(){ const t=+slCoil.value; document.getElementById("ro-coil").textContent=`Czas: ${t} ${mikro(t)}`;
+  const I=drawCoil(document.getElementById("cv-coil"),t); if(I===undefined) return;
+  const s=Math.abs(I)<.1?0:Math.sign(I); if(s!=0&&lastSign!=0&&s!=lastSign) haptic("selection"); if(s!=0) lastSign=s;
+  document.getElementById("tx-coil").textContent = s==0
+    ? "Prąd właśnie zmienia kierunek. Przez ułamek chwili pole prawie znika. µs to mikrosekunda, milionowa część sekundy."
+    : s>0 ? "Prąd płynie w jedną stronę, a pole nad cewką jest skierowane w dół. Przechodzi przez szybę i sięga nad nią."
+    : "Prąd płynie w drugą stronę i pole się odwróciło: teraz jest skierowane w górę. Cały cykl trwa tu 40 µs, czyli 25 tysięcy cykli na sekundę."; }
+K.hot("cv-coil",[{x:16,y:244,w:328,h:92,drag:{slider:"sl-coil",axis:"x"},hides:["sl-coil"],hint:"Przesuń kropkę po wykresie"}]);
+K.bind("sl-coil",updCoil); K.onShow["s-coil"]=updCoil;
+
+let lastBand=-1; const slEddy=document.getElementById("sl-eddy");
+function updEddy(){ const p=+slEddy.value; document.getElementById("ro-eddy").textContent=`Moc: ${p}%`;
+  drawEddy(document.getElementById("cv-eddy"),p);
+  const band=p==0?0:p<35?1:p<70?2:3; if(lastBand>=0&&band!=lastBand) haptic("selection"); lastBand=band;
+  document.getElementById("tx-eddy").textContent = band==0
+    ? "Płyta wyłączona: w cewce nie płynie prąd. Nie ma pola ani prądów wirowych, więc dno ma temperaturę kuchni."
+    : band==1 ? "Słabe pole daje słabe prądy wirowe. Dno grzeje się powoli, a szyba pod nim ciepleje tylko od garnka."
+    : band==2 ? "Silniejsze pole, silniejsze prądy wirowe. Dno grzeje się szybciej, a woda zaczyna bulgotać."
+    : "Pełna moc: silne prądy wirowe szybko rozgrzewają dno. Szyba obok garnka zostaje chłodna, bo w niej prąd nie płynie."; }
+K.hot("cv-eddy",[{x:104,y:300,w:244,h:50,drag:{slider:"sl-eddy",axis:"x"},hides:["sl-eddy"],hint:"Przesuń pasek mocy"}]);
+K.bind("sl-eddy",updEddy); K.onShow["s-eddy"]=updEddy;
+
+const isAlu=K.toggle("tg-pan",["Zamień na aluminiowy","Zamień na stalowy"],()=>updPan());
+function updPan(){ const alu=isAlu(); drawPan(document.getElementById("cv-pan"),alu);
+  document.getElementById("tx-pan").textContent = alu
+    ? "Garnek z aluminium: magnes odpada. Pole przechodzi przez dno, prąd płynie w nim łatwo i daje mało ciepła. Płyta uzna, że nie ma czego grzać."
+    : "Garnek stalowy: magnes się trzyma. Pole skupia się przy powierzchni dna, a prądy wirowe w cienkiej warstwie szybko je grzeją."; }
+K.hot("cv-pan",[{x:62,y:44,w:268,h:120,tap:()=>document.getElementById("tg-pan").click(),hides:["tg-pan"],hint:"Stuknij garnek, żeby go zamienić"}]);
+K.onShow["s-pan"]=updPan;
+
+let lastGap=-1; const slGap=document.getElementById("sl-gap");
+function updGap(){ const d=+slGap.value; document.getElementById("ro-gap").textContent=`Odstęp: ${d} mm`;
+  const h=drawGap(document.getElementById("cv-gap"),d); if(h===undefined) return;
+  const band=h>.6?0:h>.2?1:2; if(lastGap>=0&&band!=lastGap) haptic("selection"); lastGap=band;
+  document.getElementById("tx-gap").textContent = d==0
+    ? "Garnek stoi płasko na szybie, tuż nad cewką. Pole w dnie jest najsilniejsze i dno grzeje się mocno."
+    : band<2 ? "Garnek jest wyżej, więc do dna dociera słabsze pole. Prądy wirowe słabną i dno grzeje się wolniej."
+    : "Tak wysoko pole jest już słabe. Prądy wirowe w dnie są słabe, a płyta może uznać, że garnka nie ma."; }
+K.hot("cv-gap",[{x:62,y:60,w:236,h:168,drag:{slider:"sl-gap",axis:"y",invert:true},hides:["sl-gap"],hint:"Unieś garnek palcem"}]);
+K.bind("sl-gap",updGap); K.onShow["s-gap"]=updGap;
+
+K.start();
+</script>
+</body></html>

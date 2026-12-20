@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pressure cooker</title>
+<script type="application/json" id="meta">{"number":18,"slug":"pressure-cooker","title":{"pl":"Pressure cooker","en":"Pressure cooker"},"release_date":"2026-12-18","icon":"gauge.with.needle.fill","category":"Kitchen"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #018 · Kitchen</p>
+  <h1>How does a pressure cooker cut cooking time when the burner heats the same?</h1>
+  <p>Turn the gas under an ordinary pot all the way up. The water will boil harder, but a thermometer will still read about 100 °C.</p>
+  <p>Yet in a pressure cooker on the same burner, potatoes soften several times faster.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="An open pot of boiling water with a thermometer showing 100 degrees"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>A pressure cooker has a sealed lid. Why does food cook faster in it?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">The steam under the lid is hotter than the water and heats the food from above</button>
+    <button class="opt" data-i="1">Higher pressure makes water boil only at a higher temperature</button>
+    <button class="opt" data-i="2">Pressure forces hot water deep into the food and softens it from the inside</button>
+  </div>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it at the sealed lid.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-stuck" hidden>
+  <h2>Why water gets stuck at 100 °C</h2>
+  <p>As water heats up, some molecules escape from it as steam. The warmer it is, the harder the steam pushes outward.</p>
+  <p>Boiling starts when steam bubbles deep in the water can push aside the water and air pressing on them from above. At sea level this happens at about 100 °C.</p>
+  <p>After that, any extra heat goes into turning water into steam, not into heating it. A stronger flame makes more steam, but not a higher temperature.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-curve" hidden>
+  <h2>Boiling temperature depends on pressure</h2>
+  <p>Pressure is the force with which a gas pushes on each piece of a surface. It is measured in bars. Air at sea level pushes with a pressure of about 1 bar.</p>
+  <p>Less pressure from above: steam bubbles form more easily and water boils at a lower temperature. More pressure: the water has to be hotter to boil.</p>
+  <div class="card"><canvas id="cv-curve" data-h="0.8" aria-label="Graph: boiling temperature of water versus pressure"></canvas></div>
+  <div class="center"><span class="readout" id="ro-curve">1.01 bar · 100 °C</span></div>
+  <input type="range" id="sl-curve" min="50" max="210" value="101" aria-label="Pressure above the water">
+  <div class="scale"><span>0.5 bar</span><span>1.3 bar</span><span>2.1 bar</span></div>
+  <p class="sub" id="tx-curve" style="min-height:6em">Drag the blue dot sideways along the graph and see at what temperature the water starts to boil.</p>
+  <details><summary>Deeper: where these numbers come from</summary><div>
+    <p>The curve on the graph comes from tables: for each temperature they give the pressure of water vapor. Water boils where that pressure equals the pressure above the water.</p>
+    <p>At sea level the pressure averages 1.013 bar. Pressure cookers usually work at 0.8–1 bar above the outside pressure, so about 1.8–2 bar in total.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-lid" hidden>
+  <h2>A sealed lid traps the steam</h2>
+  <p>The lid of a pressure cooker closes on a rubber or silicone gasket. The steam has nowhere to escape, so it gathers above the water. The more steam in the same space, the higher the pressure.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. See in the drawing how it happens." data-no="Your guess: “{typ}”. Not quite: steam and boiling water have the same temperature, and food softens from heat, not from pressure. What matters is that higher pressure raises the boiling temperature. See it in the drawing."></div>
+  <div class="card"><canvas id="cv-lid" data-h="1.06" aria-label="Cross-section of a pressure cooker: water, steam, valves, gasket and lock"></canvas></div>
+  <div class="center"><span class="readout" id="ro-lid">Heating time: 0%</span></div>
+  <input type="range" id="sl-lid" min="0" max="100" value="0" aria-label="Heating time">
+  <div class="scale"><span>Start</span><span>Boiling</span><span>Full pressure</span></div>
+  <p class="sub" id="tx-lid" style="min-height:6em">Move the slider: the burner heats the closed pressure cooker.</p>
+  <p>The pressure rises to about 1 bar above the outside. The water then boils only at about 120 °C. Water that hot cooks much faster: the time often drops to roughly one third.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-valves" hidden>
+  <h2>Valves control the pressure</h2>
+  <p>The working valve is a small hole in the lid covered by a weight or closed by a spring. The steam lifts the weight only when its pressure overcomes the weight. Then the excess steam escapes with a hiss, and the pressure stays at a steady level.</p>
+  <p>A heavier weight or a stronger spring means higher pressure in the pot, and so a higher temperature.</p>
+  <p>The safety valve is a backup: it opens at a slightly higher pressure, for example when the working valve gets clogged with a piece of food.</p>
+  <p>The lid lock does not let you remove the lid while there is pressure in the pot. You open the lid once the pressure has dropped, as described in the manual of your pressure cooker.</p>
+  <details><summary>Deeper: how to release the pressure</summary><div>
+    <p>After cooking you can set the pot aside and wait for it to cool on its own. The steam then condenses back into water and the pressure drops slowly.</p>
+    <p>You can also let the steam out through the valve or cool the lid, if the manual allows it. The method you choose affects how long the food keeps cooking.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-mountain" hidden>
+  <h2>In the mountains, water boils lower</h2>
+  <p>The higher you go, the less air there is above you and the less it pushes down. Water in an open pot therefore boils at a lower temperature, and pasta or potatoes take longer to cook.</p>
+  <p>The working valve of a pressure cooker keeps the pressure a fixed amount higher than outside. So in the mountains a pressure cooker is also a bit cooler than at sea level, but still much hotter than an open pot.</p>
+  <div class="card"><canvas id="cv-alt" data-h="0.92" aria-label="Mountain altitude and boiling temperature in a pot and in a pressure cooker"></canvas></div>
+  <div class="center"><span class="readout" id="ro-alt">Altitude: 0 m</span></div>
+  <input type="range" id="sl-alt" min="0" max="5000" value="0" step="100" aria-label="Altitude above sea level">
+  <div class="scale"><span>0 m</span><span>2500 m</span><span>5000 m</span></div>
+  <p class="sub" id="tx-alt" style="min-height:6em">Drag the dot up the slope to climb higher.</p>
+  <p class="sub">On the summit of Mount Everest (8848 m), water in an open pot boils at only about 71 °C.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a pressure cooker works. It takes about 2 minutes.</p>
+  <p class="sub">It is optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>More gas</h2>
+  <p>The water in an open pot at sea level is already boiling. You turn the gas up to maximum. What will change?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The water will heat up to about 110 °C</button>
+    <button class="opt">The water will stop boiling and start to cool</button>
+    <button class="opt">It will turn into steam faster, still about 100 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="Boiling water uses the extra heat to turn into steam. Without higher pressure it will not get hotter." data-no="Boiling water uses the extra heat to turn into steam. The temperature stays at about 100 °C because the pressure has not changed."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A cracked gasket</h2>
+  <p>The gasket in the lid has cracked and steam escapes through the gap. How will the food cook?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Like in an ordinary pot, at about 100 °C</button>
+    <button class="opt">Faster, because steam circulates around the whole pot</button>
+    <button class="opt">Like in a pressure cooker, because the lid is in place</button>
+  </div>
+  <div class="fb" hidden data-ok="The steam escapes, so the pressure does not rise. Without higher pressure, water boils at about 100 °C, like in an ordinary pot." data-no="The lid alone is not enough. Steam escapes through the gap, the pressure does not rise, and water boils at about 100 °C, like in an ordinary pot."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A heavier weight</h2>
+  <p>You put a heavier weight (one that fits this model) on the working valve. What will happen in the pot?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nothing, the weight does not affect the pressure</button>
+    <button class="opt">The pressure and temperature will go up</button>
+    <button class="opt">The steam will start to escape sooner</button>
+  </div>
+  <div class="fb" hidden data-ok="The steam has to overcome a greater weight before it escapes. The pressure rises higher, so the water boils at a higher temperature." data-no="Steam lifts the weight only once it overcomes its weight. A heavier weight means higher pressure, and so a higher boiling temperature."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A mountain hut at 3000 m</h2>
+  <p>You are cooking pasta in an open pot in a mountain hut at an altitude of 3000 m. What should you expect?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It boils at 100 °C, like everywhere</button>
+    <button class="opt">It boils higher, because it is colder</button>
+    <button class="opt">It boils at about 90 °C and takes longer to cook</button>
+  </div>
+  <div class="fb" hidden data-ok="The air pushes down less there, so the water boils at about 90 °C. Cooler water cooks more slowly." data-no="What counts is pressure, not the air temperature. At 3000 m the air pushes down less, so the water boils at about 90 °C and pasta takes longer to cook."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Pressure cooker at 5000 m</h2>
+  <p>You take the same pressure cooker up to an altitude of 5000 m. At what temperature will the water boil in it?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">About 112 °C: less than at sea level</button>
+    <button class="opt">About 120 °C: the same as at sea level</button>
+    <button class="opt">About 83 °C: the same as in an open pot</button>
+  </div>
+  <div class="fb" hidden data-ok="The valve adds a fixed amount to the outside pressure. There is less pressure outside, so a bit less inside too, but still much more than in an open pot." data-no="The valve keeps the pressure a fixed amount higher than outside. In the mountains the outside pressure is lower, so in the pressure cooker water boils at about 112 °C."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The ancestor of the pressure cooker was built by the French physicist Denis Papin. In 1679 he presented his “steam digester” to the Royal Society in London: a sealed pot with a safety valve, meant to shorten cooking.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The pressure cooker holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Boiling temperature depends on pressure. In an open pot at sea level, water will not go above about 100 °C, even on a strong flame.</li>
+    <li>A sealed lid with a gasket traps the steam. The pressure rises to about 1 bar above the outside, and the water boils at about 120 °C.</li>
+    <li>The working valve lets out excess steam and keeps the pressure steady. A heavier weight gives higher pressure. The safety valve is a backup, and the lock holds the lid shut while there is pressure.</li>
+    <li>In the mountains water boils lower (about 90 °C at 3000 m). A pressure cooker is a bit cooler there too, but still much hotter than a pot.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Working pressure 0.8–1 bar above ambient (about 1.8–2 bar in total), water boils at about 120–121 °C, cooking time usually about 1/3, gasket, working valve with a weight or spring, safety valves, lid lock, ways of releasing pressure, longer cooking in the mountains, Papin 1679: https://en.wikipedia.org/wiki/Pressure_cooking</p>
+    <p>Boiling at 100 °C at sea level, boiling temperature by altitude (2000 m: 93.4 °C; 3000 m: 90.0 °C; 5000 m: 82.8 °C), Mount Everest 8848 m and about 71 °C: https://en.wikipedia.org/wiki/Boiling_point</p>
+    <p>Water vapor pressure at 60–100 °C (curve on the graph): https://en.wikipedia.org/wiki/Vapour_pressure_of_water</p>
+    <p>Boiling temperature of water above 1.013 bar (curve on the graph): https://www.engineeringtoolbox.com/boiling-point-water-d_926.html</p>
+    <p>Air pressure at altitudes of 0–5000 m (standard atmosphere): https://www.engineeringtoolbox.com/standard-atmosphere-d_604.html</p>
+    <p>Average sea-level pressure 1013.25 hPa: https://en.wikipedia.org/wiki/Atmospheric_pressure</p>
+    <p>Denis Papin, steam digester with a safety valve, Royal Society 1679: https://en.wikipedia.org/wiki/Denis_Papin</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const fmt=(v,d)=>v.toFixed(d);
+
+// ---------- fizyka: krzywa wrzenia i ciśnienie w górach (dane ze źródeł) ----------
+// [°C, kPa]: 60–100 °C ciśnienie pary wodnej (Wikipedia), 107–129 °C tablica Engineering ToolBox
+const BOIL=[[60,19.95],[70,31.20],[80,47.41],[90,70.18],[100,101.42],[107,131.0],[112,151.7],[117,179.3],[121,206.8],[125,234.4],[129,262.0]];
+function boilT(kPa){ const P=BOIL; if(kPa<=P[0][1]) return P[0][0]; if(kPa>=P[P.length-1][1]) return P[P.length-1][0];
+  for(let i=0;i<P.length-1;i++){ const [t1,p1]=P[i],[t2,p2]=P[i+1]; if(kPa<=p2){ const f=(Math.log(kPa)-Math.log(p1))/(Math.log(p2)-Math.log(p1)); return t1+f*(t2-t1); } } }
+// [m, kPa]: atmosfera standardowa
+const ALT=[[0,101.3],[1000,89.88],[2000,79.50],[3000,70.12],[4000,61.66],[5000,54.05]];
+function altP(h){ for(let i=0;i<ALT.length-1;i++){ const [h1,p1]=ALT[i],[h2,p2]=ALT[i+1]; if(h<=h2){ const f=(h-h1)/(h2-h1); return Math.exp(Math.log(p1)+f*(Math.log(p2)-Math.log(p1))); } } return ALT[ALT.length-1][1]; }
+const GAUGE=100; // kPa: zawór roboczy trzyma ok. 1 bar ponad otoczenie
+const SEA=101.3;
+
+// ---------- wspólne: płomienie ----------
+function flames(ctx,x0,x1,y,ph,power){ const n=Math.round((x1-x0)/20);
+  for(let i=0;i<=n;i++){ const x=x0+i*(x1-x0)/n, h=(10+6*power)*(0.8+0.2*Math.sin(ph*3+i*1.7));
+    ctx.beginPath(); ctx.moveTo(x-5,y); ctx.quadraticCurveTo(x-4,y-h*0.6,x,y-h); ctx.quadraticCurveTo(x+4,y-h*0.6,x+5,y); ctx.closePath();
+    ctx.fillStyle="rgba(90,139,200,.75)"; ctx.fill(); } }
+
+// ---------- haczyk: otwarty garnek, termometr ----------
+const HP={x0:80,x1:240,top:70,bot:176,water:96};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // palnik
+  emboss(ctx,rr(60,196,200,12,5),C.darkpart,3);
+  flames(ctx,HP.x0+16,HP.x1-16,194,ph,1);
+  // garnek w przekroju
+  const body=new Path2D(); body.moveTo(HP.x0-6,HP.top); body.lineTo(HP.x0-6,HP.bot+4); body.quadraticCurveTo(HP.x0-6,HP.bot+10,HP.x0,HP.bot+10);
+  body.lineTo(HP.x1,HP.bot+10); body.quadraticCurveTo(HP.x1+6,HP.bot+10,HP.x1+6,HP.bot+4); body.lineTo(HP.x1+6,HP.top); body.closePath();
+  emboss(ctx,body,C.metal,4); ctx.fillStyle=C.cavity; ctx.fillRect(HP.x0,HP.top,HP.x1-HP.x0,HP.bot-HP.top+4);
+  emboss(ctx,rr(HP.x0-26,HP.top+12,22,9,4),C.darkpart,2); emboss(ctx,rr(HP.x1+4,HP.top+12,22,9,4),C.darkpart,2);
+  // woda i bąble
+  ctx.fillStyle=C.water; ctx.fillRect(HP.x0,HP.water,HP.x1-HP.x0,HP.bot-HP.water+4);
+  for(let i=0;i<14;i++){ const s=(ph*0.35+i*0.137)%1, x=HP.x0+14+((i*53)%(HP.x1-HP.x0-28)), y=HP.bot-4-s*(HP.bot-HP.water-8);
+    ctx.beginPath(); ctx.arc(x+Math.sin(ph*2+i)*2,y,2+s*3,0,7); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.4; ctx.stroke(); }
+  // para
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(let i=0;i<4;i++){ const x=HP.x0+30+i*34, s=(ph*0.25+i*0.3)%1, y=HP.top-6-s*40; ctx.globalAlpha=1-s;
+    ctx.beginPath(); ctx.moveTo(x,y+14); ctx.bezierCurveTo(x-8,y+8,x+8,y+4,x,y-4); ctx.stroke(); }
+  ctx.globalAlpha=1;
+  // termometr z sondą
+  inset(ctx,264,22,84,40,12); text(ctx,"100 °C",306,42,{size:16,weight:700,align:"center",mono:true,color:C.hot});
+  ctx.beginPath(); ctx.moveTo(276,62); ctx.quadraticCurveTo(250,70,226,100); ctx.lineTo(214,150); ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; ctx.stroke();
+  callout(ctx,"Gas on full",300,150,240,186);
+}
+
+// ---------- wykres: temperatura wrzenia od ciśnienia ----------
+const G={x0:58,x1:340,y0:24,y1:232,p0:.4,p1:2.2,t0:75,t1:130};
+const gx=p=>G.x0+(p-G.p0)/(G.p1-G.p0)*(G.x1-G.x0), gy=t=>G.y1-(t-G.t0)/(G.t1-G.t0)*(G.y1-G.y0);
+function drawCurve(cv,p){ const ctx=setup(cv); if(!ctx) return; const T=boilT(p*100);
+  ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1;
+  for(let t=80;t<=130;t+=10){ ctx.beginPath(); ctx.moveTo(G.x0,gy(t)); ctx.lineTo(G.x1,gy(t)); ctx.stroke(); text(ctx,String(t),G.x0-8,gy(t),{size:12,align:"right",color:C.sub}); }
+  for(const v of [.5,1,1.5,2]){ ctx.beginPath(); ctx.moveTo(gx(v),G.y0); ctx.lineTo(gx(v),G.y1); ctx.stroke(); text(ctx,fmt(v,1),gx(v),G.y1+14,{size:12,align:"center",color:C.sub}); }
+  text(ctx,"°C",G.x0-8,10,{size:12,align:"right",color:C.sub,weight:700});
+  text(ctx,"Pressure above the water (bar)",(G.x0+G.x1)/2,G.y1+34,{size:12.5,align:"center",color:C.sub});
+  // krzywa
+  ctx.beginPath(); for(let i=0;i<=120;i++){ const pp=G.p0+(G.p1-G.p0)*i/120, x=gx(pp), y=gy(boilT(pp*100)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.ink; ctx.lineWidth=2.2; ctx.stroke();
+  // punkty odniesienia
+  const mark=(pp,lab,lx,ly,al)=>{ const x=gx(pp), y=gy(boilT(pp*100)); ctx.beginPath(); ctx.arc(x,y,3.5,0,7); ctx.fillStyle=C.sub; ctx.fill(); text(ctx,lab,lx,ly,{size:12,color:C.sub,align:al}); };
+  mark(altP(5000)/100,"5000 m",gx(altP(5000)/100)+8,gy(83)+16,"left");
+  mark(SEA/100,"Sea level",gx(SEA/100)-8,gy(100)-16,"right");
+  mark((SEA+GAUGE)/100,"Pressure cooker",gx((SEA+GAUGE)/100)-6,gy(120)-18,"right");
+  // bieżący punkt
+  const x=gx(p), y=gy(T); ctx.setLineDash([4,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(x,G.y1); ctx.lineTo(x,y); ctx.lineTo(G.x0,y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(x,y,7,0,7); ctx.fillStyle="rgba(90,139,200,.25)"; ctx.fill(); ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  return T; }
+
+// ---------- przekrój szybkowaru ----------
+const PC={x0:74,x1:246,rim:150,bot:292,water:226,vx:140,sx:192};
+function lidState(s){ // s: 0..1 czasu grzania
+  const boilAt=.3, full=.75; let g=0, T;
+  if(s<boilAt){ T=20+80*s/boilAt; } else { g=Math.min(1,(s-boilAt)/(full-boilAt))*GAUGE; T=boilT(SEA+g); }
+  return {g,T,p:(SEA+g)/100,venting:s>=full,boiling:s>=boilAt}; }
+function drawLid(cv,s,ph){ const ctx=setup(cv); if(!ctx) return; const st=lidState(s), k=st.g/GAUGE;
+  // palnik i płomienie
+  emboss(ctx,rr(54,312,212,12,5),C.darkpart,3); flames(ctx,PC.x0+14,PC.x1-14,310,ph,1);
+  // korpus
+  const body=new Path2D(); body.moveTo(PC.x0-7,PC.rim); body.lineTo(PC.x0-7,PC.bot+4); body.quadraticCurveTo(PC.x0-7,PC.bot+11,PC.x0,PC.bot+11);
+  body.lineTo(PC.x1,PC.bot+11); body.quadraticCurveTo(PC.x1+7,PC.bot+11,PC.x1+7,PC.bot+4); body.lineTo(PC.x1+7,PC.rim); body.closePath();
+  emboss(ctx,body,C.metal,4); ctx.fillStyle=C.cavity; ctx.fillRect(PC.x0,PC.rim-12,PC.x1-PC.x0,PC.bot-PC.rim+16);
+  // uchwyty
+  emboss(ctx,rr(PC.x0-40,PC.rim+6,34,11,5),C.darkpart,2); emboss(ctx,rr(PC.x1+6,PC.rim+6,58,11,5),C.darkpart,2);
+  // para w środku (gęstość = ciśnienie)
+  const dots=Math.round(10+60*k); for(let i=0;i<dots;i++){ const hs=n=>{ const v=Math.sin(n)*43758.5453; return v-Math.floor(v); }, fx=hs(i*12.99+1), fy=hs(i*78.23+7);
+    const x=PC.x0+6+fx*(PC.x1-PC.x0-12)+Math.sin(ph*2+i)*2, y=PC.rim-8+fy*(PC.water-PC.rim+2);
+    ctx.beginPath(); ctx.arc(x,y,1.8,0,7); ctx.fillStyle=`rgba(90,139,200,${.35+.45*k})`; ctx.fill(); }
+  // woda, ziemniaki, bąble
+  ctx.fillStyle=C.water; ctx.fillRect(PC.x0,PC.water,PC.x1-PC.x0,PC.bot-PC.water+4);
+  for(const [x,y,rx,ry] of [[120,268,22,14],[168,272,20,13],[208,264,19,14]]){ const e=new Path2D(); e.ellipse(x,y,rx,ry,0,0,7); emboss(ctx,e,C.warm,2); }
+  if(st.boiling) for(let i=0;i<9;i++){ const s2=(ph*0.35+i*0.21)%1, x=PC.x0+12+((i*41)%(PC.x1-PC.x0-24)), y=PC.bot-2-s2*(PC.bot-PC.water-6);
+    ctx.beginPath(); ctx.arc(x,y,1.5+s2*2.5,0,7); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.3; ctx.stroke(); }
+  // pokrywa (kopuła) + uszczelka
+  const lid=new Path2D(); lid.moveTo(PC.x0-10,PC.rim-8); lid.quadraticCurveTo((PC.x0+PC.x1)/2,PC.rim-56,PC.x1+10,PC.rim-8); lid.lineTo(PC.x1+10,PC.rim-2); lid.lineTo(PC.x0-10,PC.rim-2); lid.closePath();
+  emboss(ctx,lid,C.shell,4);
+  emboss(ctx,rr(PC.x1+6,PC.rim-12,58,9,4),C.darkpart,2); // uchwyt pokrywy
+  ctx.fillStyle=C.darkpart; ctx.fillRect(PC.x0-8,PC.rim-3,9,6); ctx.fillRect(PC.x1-1,PC.rim-3,9,6);
+  const lidY=x=>{ const t=(x-(PC.x0-10))/(PC.x1-PC.x0+20); return (1-t)*(1-t)*(PC.rim-8)+2*t*(1-t)*(PC.rim-56)+t*t*(PC.rim-8); };
+  // zawór roboczy: rurka + ciężarek, unosi się przy pełnym ciśnieniu
+  const vy=lidY(PC.vx), lift=st.venting?3+1.5*Math.sin(ph*12):0;
+  emboss(ctx,rr(PC.vx-3,vy-14,6,14,2),C.metal,1);
+  emboss(ctx,rr(PC.vx-11,vy-30-lift,22,18,6),st.venting?C.accent:C.darkpart,2);
+  if(st.venting){ ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=3; ctx.lineCap="round";
+    for(let i=0;i<3;i++){ const s3=(ph*0.6+i/3)%1, y=vy-36-s3*38, x=PC.vx+(i-1)*7; ctx.globalAlpha=1-s3;
+      ctx.beginPath(); ctx.moveTo(x,y+10); ctx.bezierCurveTo(x-6,y+5,x+6,y+2,x,y-6); ctx.stroke(); } ctx.globalAlpha=1; }
+  // zawór bezpieczeństwa
+  const sy=lidY(PC.sx); emboss(ctx,rr(PC.sx-7,sy-11,14,11,4),C.red,2);
+  // blokada pokrywy na uchwycie
+  const locked=st.g>3; emboss(ctx,rr(PC.x1+30,PC.rim-22,10,10,3),locked?C.accent:C.edge,2);
+  // opisy
+  callout(ctx,"Working valve",70,22,PC.vx-8,vy-26);
+  callout(ctx,"Safety valve",262,52,PC.sx+4,sy-8);
+  callout(ctx,locked?"Lock: closed":"Lock: open",262,90,PC.x1+35,PC.rim-22);
+  callout(ctx,"Gasket",40,196,PC.x0-4,PC.rim);
+  text(ctx,"Steam",(PC.x0+PC.x1)/2,PC.rim+30,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Water",PC.x0+22,PC.water+14,{size:12.5,color:C.sub});
+  // panel: ciśnienie i temperatura
+  const y0=334; inset(ctx,8,y0,344,46,14);
+  text(ctx,"PRESSURE",22,y0+15,{size:12,weight:700,color:C.sub}); text(ctx,"WATER",250,y0+15,{size:12,weight:700,color:C.sub});
+  const bx=22, bw=200; ctx.fillStyle="rgba(94,104,118,.18)"; ctx.fill(rr(bx,y0+26,bw,9,4.5));
+  ctx.fillStyle=C.accent; ctx.fill(rr(bx,y0+26,Math.max(9,bw*(st.p-1)/1.1+bw*0.08),9,4.5));
+  text(ctx,`${fmt(st.p,2)} bar`,bx+bw,y0+15,{size:12.5,weight:700,align:"right",mono:true});
+  text(ctx,`${Math.round(st.T)} °C`,338,y0+30,{size:16,weight:700,align:"right",mono:true,color:C.hot});
+  return st; }
+
+// ---------- góry: garnek vs szybkowar ----------
+const M={base:300,top:50,hMax:5000};
+const my=h=>M.base-h/M.hMax*(M.base-M.top);
+const TH={y0:60,y1:270,t0:70,t1:130,xa:228,xb:312};
+const ty=t=>TH.y1-(t-TH.t0)/(TH.t1-TH.t0)*(TH.y1-TH.y0);
+function thermo(ctx,x,T,name){ inset(ctx,x-10,TH.y0-6,20,TH.y1-TH.y0+20,10);
+  const b=new Path2D(); b.arc(x,TH.y1+22,15,0,7); emboss(ctx,b,C.hot,2);
+  ctx.fillStyle=C.hot; ctx.fill(rr(x-5,ty(T),10,TH.y1+14-ty(T),5));
+  text(ctx,`${Math.round(T)} °C`,x,TH.y0-24,{size:15,weight:700,align:"center",mono:true,color:C.hot});
+  text(ctx,name,x,TH.y1+50,{size:12.5,weight:600,align:"center"}); }
+function drawAlt(cv,h){ const ctx=setup(cv); if(!ctx) return; const p=altP(h), To=boilT(p), Tc=boilT(p+GAUGE);
+  // góra
+  const peak={x:100,y:M.top-6}; const mtn=new Path2D(); mtn.moveTo(8,M.base); mtn.lineTo(60,M.base-120); mtn.lineTo(76,M.base-140); mtn.lineTo(peak.x,peak.y); mtn.lineTo(130,M.base-170); mtn.lineTo(178,M.base); mtn.closePath();
+  emboss(ctx,mtn,C.shell,4);
+  const snow=new Path2D(); snow.moveTo(peak.x,peak.y); snow.lineTo(112,peak.y+40); snow.lineTo(100,peak.y+34); snow.lineTo(90,peak.y+44); snow.lineTo(84,peak.y+30); snow.closePath(); ctx.fillStyle="#fff"; ctx.fill(snow);
+  // linia wysokości
+  const y=my(h); ctx.setLineDash([4,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(8,y); ctx.lineTo(186,y); ctx.stroke(); ctx.setLineDash([]);
+  // punkt na lewym zboczu
+  const slope=[[8,M.base],[60,M.base-120],[76,M.base-140],[peak.x,peak.y]]; let px=8;
+  for(let i=0;i<slope.length-1;i++){ const [x1,y1]=slope[i],[x2,y2]=slope[i+1]; if(y<=y1&&y>=y2){ px=x1+(y1-y)/(y1-y2)*(x2-x1); break; } }
+  ctx.beginPath(); ctx.arc(px,y,6,0,7); ctx.fillStyle=C.accent; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,`${fmt(p/100,2)} bar`,186,y-11,{size:12,align:"right",color:C.sub,weight:700});
+  text(ctx,"sea level",12,M.base+14,{size:12,color:C.sub});
+  // termometry i podziałka
+  for(const t of [80,100,120]){ ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(TH.xa+12,ty(t)); ctx.lineTo(TH.xa+24,ty(t)); ctx.moveTo(TH.xb-24,ty(t)); ctx.lineTo(TH.xb-12,ty(t)); ctx.stroke();
+    text(ctx,String(t),(TH.xa+TH.xb)/2,ty(t),{size:12,align:"center",color:C.sub}); }
+  thermo(ctx,TH.xa,To,"Pot"); thermo(ctx,TH.xb,Tc,"Pressure cooker");
+  return {p,To,Tc}; }
+
+// ---------- ekrany ----------
+let raf=0; const stop=()=>cancelAnimationFrame(raf);
+function animate(fn){ stop(); if(K.reduced()){ fn(0); return; } fn(0); const t0=performance.now(); const loop=now=>{ if(fn((now-t0)/700)===false) return; raf=requestAnimationFrame(loop); }; raf=requestAnimationFrame(loop); }
+
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); animate(ph=>{ drawHook(cv,ph); }); };
+K.onHide["s-hook"]=stop;
+
+let lastZone=-1; const slCurve=document.getElementById("sl-curve");
+function updCurve(){ const p=slCurve.value/100, T=drawCurve(document.getElementById("cv-curve"),p);
+  document.getElementById("ro-curve").textContent=`${fmt(p,2)} bar · ${Math.round(T)} °C`;
+  const zone=p<.95?0:p<=1.07?1:p<1.9?2:3; if(lastZone>=0&&zone!=lastZone) haptic("selection"); lastZone=zone;
+  document.getElementById("tx-curve").textContent=[
+    `Less pressure from above, as high in the mountains: water already boils at about ${Math.round(T)} °C.`,
+    "This is how hard the air pushes at sea level: water boils at about 100 °C. That is how it is in an open pot.",
+    `More pressure: steam bubbles have a harder time pushing outward, so water boils only at about ${Math.round(T)} °C.`,
+    `About 2 bar, as in a pressure cooker: water boils only at about ${Math.round(T)} °C.`][zone]; }
+K.hot("cv-curve",[{x:40,y:16,w:312,h:228,drag:{slider:"sl-curve",axis:"x"},hides:["sl-curve"],hint:"Drag the blue dot"}]);
+K.bind("sl-curve",updCurve); K.onShow["s-curve"]=updCurve;
+
+const slLid=document.getElementById("sl-lid"); let lidPhase=-1;
+function lidText(st,s){ document.getElementById("ro-lid").textContent=`Heating time: ${Math.round(s*100)}%`;
+  const phase=!st.boiling?0:!st.venting?1:2; if(lidPhase>=0&&phase!=lidPhase) haptic("selection"); lidPhase=phase;
+  document.getElementById("tx-lid").textContent=[
+    "The water is heating up. It is not boiling yet, so there is little steam, and the pressure inside is the same as outside.",
+    `The water boils, but the steam has nowhere to go. It gathers under the lid and raises the pressure. The water has to get hotter and hotter to boil: now about ${Math.round(st.T)} °C. The lock holds the lid.`,
+    `The pressure has reached about 1 bar above the outside. The steam lifts the weight of the working valve and the excess escapes with a hiss. The pressure and temperature (about ${Math.round(st.T)} °C) no longer rise.`][phase]; }
+function updLid(){ const s=slLid.value/100, cv=document.getElementById("cv-lid"); stop();
+  const st=lidState(s); lidText(st,s); animate(ph=>{ drawLid(cv,s,ph); }); }
+K.bind("sl-lid",updLid); K.onShow["s-lid"]=updLid; K.onHide["s-lid"]=stop;
+
+const slAlt=document.getElementById("sl-alt"); let lastK=-1;
+function updAlt(){ const h=+slAlt.value, r=drawAlt(document.getElementById("cv-alt"),h); if(!r) return;
+  document.getElementById("ro-alt").textContent=`Altitude: ${h} m`;
+  const k=Math.floor(h/1000); if(lastK>=0&&k!=lastK) haptic("selection"); lastK=k;
+  const o=Math.round(r.To), c=Math.round(r.Tc);
+  document.getElementById("tx-alt").textContent = h<300
+    ? `At sea level: open pot about ${o} °C, pressure cooker about ${c} °C.`
+    : `At ${h} m: open pot only about ${o} °C, pressure cooker about ${c} °C. The difference is ${c-o} °C, so a pressure cooker is especially useful in the mountains.`; }
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-alt",[{x:0,y:36,w:194,h:276,drag:dragY("sl-alt",M.base,M.top),hides:["sl-alt"],hint:"Drag the dot up"}]);
+K.bind("sl-alt",updAlt); K.onShow["s-mountain"]=updAlt;
+
+K.start();
+</script>
+</body></html>

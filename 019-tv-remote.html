@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pilot do telewizora</title>
+<script type="application/json" id="meta">{"number":19,"slug":"tv-remote","title":{"pl":"Pilot do telewizora","en":"TV remote"},"release_date":"2026-12-19","icon":"av.remote.fill","category":"Elektronika"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #019 · Elektronika</p>
+  <h1>Jak pilot mówi telewizorowi, co wcisnąłeś?</h1>
+  <p>Wciskasz „Głośniej” i telewizor od razu podgłaśnia. Żadnego kabla, żadnego dźwięku, a z pilota nie widać nawet błysku.</p>
+  <p>A przecież w pokoju świeci słońce i lampy. Mimo to telewizor nie myli ich z pilotem.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.55" aria-label="Pilot wysyła niewidzialny sygnał do telewizora"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Pilot świeci niewidzialnym światłem. Słońce i lampy też dają takie światło. Po czym odbiornik w telewizorze poznaje, że to pilot?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Pilot świeci w niego dużo mocniej niż słońce</button>
+    <button class="opt" data-i="1">Światło pilota miga bardzo szybko w stałym rytmie</button>
+    <button class="opt" data-i="2">Pilot świeci barwą, której nie ma w słońcu</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy miganiu diody.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-ir" hidden>
+  <h2>Światło, którego nie widzisz</h2>
+  <p>Z przodu pilota jest dioda LED, ale nie zwykła. Świeci w podczerwieni: to światło o długości fali ok. 940 nm (nanometrów, czyli milionowych części milimetra).</p>
+  <p>Oko widzi fale od ok. 380 do 750 nm. Podczerwień leży dalej niż czerwień, więc dla oka jest niewidzialna.</p>
+  <div class="card"><canvas id="cv-ir" data-h="0.4" aria-label="Zakres światła widzialnego i fala pilota 940 nm"></canvas></div>
+  <p>Czujnik w aparacie telefonu łapie szerszy zakres niż oko. Dlatego przez aparat często widać, jak dioda błyska, zwykle na fioletowo.</p>
+  <p class="sub">Nie każdy aparat to pokaże: część ma filtr, który zatrzymuje podczerwień. Wtedy spróbuj drugim aparatem telefonu, np. przednim.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-carrier" hidden>
+  <h2>Pilot miga 38 tysięcy razy na sekundę</h2>
+  <p>Podczerwień dają też słońce i żarówki. Gdyby odbiornik reagował na każde takie światło, telewizor przełączałby się sam.</p>
+  <p>Dlatego dioda nie świeci równo, tylko bardzo szybko miga. Najczęściej 38 tysięcy razy na sekundę, czyli z częstotliwością 38 kHz (kiloherców). Odbiornik ma filtr, który przepuszcza tylko takie miganie.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Odbiornik nie patrzy na samą jasność, tylko na rytm. Sprawdź na krzywej, jak wąsko „słucha”." data-no="Twój typ: „{typ}”. Słońce jest dużo jaśniejsze od pilota i też ma podczerwień. Liczy się co innego: szybkie miganie w stałym rytmie. Sprawdź na krzywej."></div>
+  <div class="card"><canvas id="cv-carrier" data-h="0.86" aria-label="Miganie diody i czułość odbiornika nastrojonego na 38 kHz"></canvas></div>
+  <div class="center"><span class="readout" id="ro-carrier">Miganie diody: 38 kHz</span></div>
+  <input type="range" id="sl-carrier" min="20" max="60" step="0.5" value="38" aria-label="Częstotliwość migania diody">
+  <div class="scale"><span>20 kHz</span><span>40 kHz</span><span>60 kHz</span></div>
+  <p class="sub" id="tx-carrier" style="min-height:6em">Przy 38 kHz odbiornik słyszy pilota najlepiej. Przeciągnij kropkę na krzywej w bok i patrz, jak zmienia się czułość.</p>
+  <details><summary>Głębiej: inne częstotliwości</summary><div>
+    <p>38 kHz to częstotliwość popularnego kodu NEC. Inne firmy używają innych: np. kody RC-5 i RC-6 firmy Philips migają z częstotliwością 36 kHz. Zwykle są to wartości od ok. 33 do 40 kHz albo od 50 do 60 kHz.</p>
+    <p>Odbiornik nastrojony na 38 kHz przyjmie też trochę inne miganie, ale słabiej. Przy różnicy ok. 2 kHz jego czułość spada już o mniej więcej 30%. Krzywa na rysunku jest uproszczona.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-code" hidden>
+  <h2>Kod z krótkich i długich przerw</h2>
+  <p>Samo miganie mówi tylko: „to pilot”. Trzeba jeszcze powiedzieć, który przycisk wciśnięto. Pilot nadaje więc paczki migania (błyski) i przerwy między nimi.</p>
+  <p>W popularnym kodzie NEC każdy błysk trwa ok. 0,56 ms (tysięcznej części sekundy). Znaczenie ma przerwa po nim: krótka (0,56 ms) to bit 0, długa (1,69 ms) to bit 1. Bit to jedna cyfra: 0 albo 1.</p>
+  <p>Na początku idzie długi błysk startowy (9 ms) i przerwa 4,5 ms. Potem 32 bity: adres, czyli numer urządzenia, komenda, czyli numer przycisku, i odwrócone kopie obu (te same bity, ale zera zamienione na jedynki i odwrotnie).</p>
+  <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="Ciąg błysków i przerw dla jednego przycisku oraz odczytane bity"></canvas></div>
+  <div class="center"><span class="readout" id="ro-code">Czas: 0,0 ms</span></div>
+  <input type="range" id="sl-code" min="0" max="690" value="0" aria-label="Czas od wciśnięcia przycisku">
+  <div class="scale"><span>0 ms</span><span>34 ms</span><span>69 ms</span></div>
+  <button class="chip" id="tg-btn" aria-pressed="false"></button>
+  <p class="sub" id="tx-code" style="margin-top:12px;min-height:6em">Przeciągnij kreskę na górnym pasku w prawo: zobaczysz, co pilot nadaje po wciśnięciu przycisku.</p>
+  <details><summary>Głębiej: po co odwrócone kopie</summary><div>
+    <p>Odwrócona kopia to te same bity na odwrót: gdzie było 0, jest 1, i odwrotnie. Odbiornik porównuje oryginał z kopią. Gdy się nie zgadzają, bo coś zakłóciło sygnał, odrzuca paczkę.</p>
+    <p>Przy okazji każda paczka trwa tyle samo, ok. 68 ms, bo zer i jedynek jest w sumie zawsze po równo. Gdy trzymasz przycisk, pilot nie powtarza całej paczki, tylko co 110 ms wysyła krótki znak „dalej trzymam”.</p>
+    <p>Każdy błysk 0,56 ms to ok. 21 mignięć diody z częstotliwością 38 kHz.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-receiver" hidden>
+  <h2>Odbiornik w telewizorze</h2>
+  <p>Za okienkiem na ramce telewizora siedzi mały odbiornik. Jego obudowa jest z ciemnego tworzywa, które działa jak filtr: przepuszcza podczerwień, a zatrzymuje dużą część zwykłego światła.</p>
+  <p>W środku fotodioda (czujnik światła) zamienia światło na prąd. Wzmacniacz podkręca ten słaby prąd, a filtr 38 kHz przepuszcza tylko szybkie miganie. Demodulator (układ odzyskujący kod) zamienia paczki migania w proste impulsy: jest błysk albo go nie ma.</p>
+  <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="Sygnał w trzech miejscach odbiornika: przed filtrem, po filtrze i po demodulatorze"></canvas></div>
+  <p>Procesor telewizora mierzy przerwy, składa z nich bity i sprawdza kopie. Dopiero wtedy podgłaśnia.</p>
+  <details><summary>Głębiej: odbiornik sam ustawia czułość</summary><div>
+    <p>Gdy wokół jest dużo zakłóceń, np. od lamp, odbiornik sam zmniejsza swoją czułość, żeby nie łapać fałszywych sygnałów. Dlatego w bardzo jasnym pokoju pilot może działać z mniejszej odległości.</p>
+    <p>W ciemności zasięg jest duży: jeden z producentów podaje dla swojego odbiornika i diody testowej typowo 30 m.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-wall" hidden>
+  <h2>Przez odbicie tak, przez ścianę nie</h2>
+  <p>Podczerwień zachowuje się jak zwykłe światło i odbija się, np. od lustra. Trochę odbitego światła trafia do telewizora. Odbiornik jest tak czuły, że to często wystarcza.</p>
+  <div class="card"><canvas id="cv-wall" data-h="0.72" aria-label="Widok z góry: światło odbite od ściany dociera do telewizora, a ściana między pokojami je zatrzymuje"></canvas></div>
+  <p>Przez ścianę światło nie przejdzie, tak jak nie widać przez nią lampy. Dlatego pilot z kuchni nie przełączy telewizora w salonie.</p>
+  <p>Nowsze piloty, np. do niektórych telewizorów „smart”, używają też fal radiowych, np. Bluetooth. Nimi nie trzeba celować.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa pilot. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Test aparatem</h2>
+  <p>Telewizor nie reaguje na pilota. Patrzysz na diodę przez aparat telefonu, wciskasz przycisk i widzisz migające światło. Co z tego wynika?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Baterie w pilocie są całkiem rozładowane</button>
+    <button class="opt">Pilot nadaje, szukaj problemu przy telewizorze</button>
+    <button class="opt">Dioda świeci zwykłym, widzialnym światłem</button>
+  </div>
+  <div class="fb" hidden data-ok="Aparat pokazał błyski podczerwieni, więc pilot nadaje kod. Warto sprawdzić, czy nic nie zasłania okienka odbiornika w telewizorze." data-no="Skoro aparat widzi błyski, pilot ma prąd i nadaje podczerwień, której oko nie widzi. Problem jest raczej po stronie telewizora, np. zasłonięte okienko odbiornika."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Obcy pilot</h2>
+  <p>Pilot od innego sprzętu miga z częstotliwością 56 kHz. Odbiornik w telewizorze jest nastrojony na 38 kHz. Co się stanie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Zareaguje szybciej, bo miganie jest szybsze</button>
+    <button class="opt">Przyjmie kod, bo to też jest podczerwień</button>
+    <button class="opt">Nie zareaguje, bo filtr odrzuci to miganie</button>
+  </div>
+  <div class="fb" hidden data-ok="56 kHz to daleko od 38 kHz. Filtr w odbiorniku przepuszcza tylko miganie blisko swojej częstotliwości, więc ten sygnał prawie do niego nie dociera." data-no="Odbiornik nie reaguje na każdą podczerwień. Jego filtr przepuszcza tylko miganie blisko 38 kHz, a 56 kHz jest od tego daleko."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Słońce na okienku</h2>
+  <p>Słońce świeci prosto w okienko odbiornika, a ma w sobie sporo podczerwieni. Dlaczego telewizor nie przełącza sam kanałów?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Słońce świeci równo, a filtr szuka migania 38 kHz</button>
+    <button class="opt">Słońce daje tylko światło widzialne, bez podczerwieni</button>
+    <button class="opt">Okienko odbiornika zatrzymuje całą podczerwień ze słońca</button>
+  </div>
+  <div class="fb" hidden data-ok="Odbiornikowi nie wystarcza jasność. Potrzebuje migania w rytmie 38 kHz, a słońce świeci równo. Bardzo mocne słońce może najwyżej zmniejszyć zasięg pilota." data-no="Słońce daje sporo podczerwieni, a okienko ją przepuszcza. Ratuje filtr: reaguje tylko na miganie 38 kHz, a słońce świeci równo."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Pilot w sufit</h2>
+  <p>Siedzisz bokiem do telewizora i celujesz pilotem w jasny sufit. Telewizor i tak podgłaśnia. Jak dotarł do niego sygnał?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Odbiornik łapie pilota z każdej strony, jak radio</button>
+    <button class="opt">Pilot sam wysłał drugą paczkę prosto w telewizor</button>
+    <button class="opt">Sufit rozproszył światło i część trafiła do odbiornika</button>
+  </div>
+  <div class="fb" hidden data-ok="Podczerwień odbija się jak zwykłe światło. Jasny sufit rozprasza ją na boki, a czuły odbiornik łapie nawet tę część, która do niego dotarła." data-no="Pilot na podczerwień nie działa jak radio i nie celuje sam. Jasny sufit rozproszył jego światło, a czuły odbiornik złapał część, która do niego dotarła."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Zakłócona paczka</h2>
+  <p>Lampa zakłóciła sygnał. Odbiornik dostał komendę i jej kopię, ale kopia nie jest odwrotnością komendy. Co zrobi telewizor?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wykona komendę z pierwszej części paczki</button>
+    <button class="opt">Odrzuci paczkę i poczeka na następną</button>
+    <button class="opt">Wybierze z dwóch tę, która ma więcej jedynek</button>
+  </div>
+  <div class="fb" hidden data-ok="Kopia ma być dokładną odwrotnością. Gdy się nie zgadza, nie wiadomo, która część jest błędna, więc paczka idzie do kosza. Wystarczy wcisnąć przycisk jeszcze raz." data-no="Odbiornik nie zgaduje. Gdy kopia nie jest odwrotnością, nie wiadomo, która część jest błędna, więc cała paczka zostaje odrzucona."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Zanim przyszła podczerwień, piloty „mówiły” ultradźwiękami, czyli dźwiękiem za wysokim dla ucha. W pilocie Zenith z lat 50. przycisk uderzał młoteczkiem w aluminiowy pręcik, który dzwonił jak kamerton. Telewizor rozpoznawał wysokość tego dźwięku.</p>
+  <p>Taki pilot nie potrzebował baterii. Ultradźwiękowe piloty były w telewizorach przez ok. 25 lat, aż zastąpiła je podczerwień.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Pilot nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Pilot świeci podczerwienią o fali ok. 940 nm. Oko jej nie widzi, ale wiele aparatów w telefonach tak.</li>
+    <li>Dioda miga z częstotliwością najczęściej 38 kHz. Filtr w odbiorniku przepuszcza tylko takie miganie, więc słońce, które świeci równo, ani lampy, które migają w innym rytmie, go nie mylą.</li>
+    <li>Kod to błyski i przerwy. W kodzie NEC krótka przerwa to 0, a długa to 1. Adres i komenda idą razem z odwróconymi kopiami, a paczkę z niezgodną kopią odbiornik odrzuca.</li>
+    <li>Podczerwień odbija się od jasnych ścian i sufitu, ale przez ścianę nie przejdzie. Pilotami radiowymi, np. na Bluetooth, nie trzeba celować.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Dioda 940 nm, podczerwień widoczna w aparacie, odbicie jak zwykłe światło, piloty radiowe (Bluetooth, RF4CE), pilot Zenith 1956 na ultradźwięki: en.wikipedia.org/wiki/Remote_control</p>
+    <p>Częstotliwości nośnej (33–40 kHz, 50–60 kHz), NEC 38 kHz, RC-5 i RC-6 36 kHz, dane w długości przerw: en.wikipedia.org/wiki/Consumer_IR</p>
+    <p>Kod NEC: błysk 0,56 ms (ok. 21 mignięć), bit 0 = 1,125 ms, bit 1 = 2,25 ms, start 9 ms + 4,5 ms, odwrócone kopie, powtórzenie co 110 ms, stały czas paczki: sbprojects.net/knowledge/ir/nec.php</p>
+    <p>Odbiornik: filtr podczerwieni w obudowie, fotodioda, wzmacniacz, filtr pasmowy, demodulator, samoczynna czułość, odporność na lampy, szerokość pasma f0/10, zasięg 30 m: vishay.com/docs/82491/tsop382.pdf</p>
+    <p>Sprawdzanie pilota aparatem telefonu, filtr podczerwieni w części aparatów: sony.co.in/electronics/support/televisions-projectors-lcd-tvs/kd-65x7002e/articles/00025283</p>
+    <p>Zakres światła widzialnego ok. 380–750 nm: en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Pilot Zenith: pręciki uderzane młoteczkiem, bez baterii, ultradźwięki przez ok. 25 lat: en.wikipedia.org/wiki/Robert_Adler</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const IR="rgba(90,139,200,.55)";
+const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- pilot (mały, z góry) ----------
+function drawRemote(ctx,x,y,ang,len=46){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  emboss(ctx,rr(-len/2,-8,len,16,7),C.shell,3); ctx.beginPath(); ctx.arc(len/2-3,0,3,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.fillStyle=C.edge; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(-len/2+9+k*8,0,2,0,7); ctx.fill(); } ctx.restore(); }
+
+// ---------- haczyk ----------
+const LED={x:142,y:135}, RCV={x:326,y:114};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // telewizor
+  emboss(ctx,rr(196,16,150,106,10),C.shell,6);
+  ctx.fillStyle="#39424E"; ctx.fill(rr(204,24,134,80,5));
+  const vol=Math.floor(ph/1.6)%8+1;
+  text(ctx,"GŁOŚNOŚĆ",218,46,{size:12,weight:700,color:"#C9D3DF"});
+  for(let k=0;k<8;k++){ ctx.fillStyle=k<vol?C.accent:"rgba(201,211,223,.25)"; ctx.fill(rr(218+k*14,60,10,28,2)); }
+  ctx.fillStyle="#5A3A44"; ctx.fill(rr(RCV.x-8,RCV.y-4,16,8,3));
+  emboss(ctx,rr(256,122,30,10,3),C.metal,2); emboss(ctx,rr(236,132,70,8,4),C.metal,2);
+  // pilot
+  emboss(ctx,rr(16,118,120,34,16),C.shell,5);
+  ctx.fillStyle=C.edge; for(let k=0;k<4;k++){ ctx.beginPath(); ctx.arc(36+k*18,135,4,0,7); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(110,135,6,0,7); ctx.fillStyle=C.red; ctx.fill();
+  emboss(ctx,rr(134,128,10,14,5),C.darkpart,2);
+  // promień: niewidzialny, więc przerywany
+  ctx.save(); ctx.setLineDash([3,5]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(LED.x+4,LED.y); ctx.lineTo(RCV.x,RCV.y); ctx.stroke(); ctx.restore();
+  const p=(ph%1.6)/1.2; // paczka leci przez 1,2 s, potem przerwa
+  if(p<=1){ const dx=RCV.x-LED.x, dy=RCV.y-LED.y, L=Math.hypot(dx,dy), pat=[0,4,6,8,10,13,15,18,20,22];
+    ctx.strokeStyle=IR; ctx.lineWidth=4; ctx.lineCap="round";
+    pat.forEach((o,k)=>{ const s=p*L-o*4, e=s-(k==0?14:4); const a=Math.max(0,Math.min(L,e)), b=Math.max(0,Math.min(L,s)); if(b<=a) return;
+      ctx.beginPath(); ctx.moveTo(LED.x+dx*a/L,LED.y+dy*a/L); ctx.lineTo(LED.x+dx*b/L,LED.y+dy*b/L); ctx.stroke(); }); }
+  callout(ctx,"Dioda",150,180,140,143); callout(ctx,"Odbiornik",296,166,RCV.x,RCV.y+5);
+  text(ctx,"oko tego nie widzi",88,104,{size:12,color:C.sub}); }
+
+// ---------- widmo ----------
+function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-350)/700*320;
+  ctx.fillStyle=C.warm; ctx.fill(rr(X(380),40,X(750)-X(380),56,6));
+  text(ctx,"Oko widzi",(X(380)+X(750))/2,62,{size:13,weight:700,align:"center"});
+  text(ctx,"fiolet",X(380)+8,84,{size:12,color:C.sub}); text(ctx,"czerwień",X(750)-8,84,{size:12,color:C.sub,align:"right"});
+  text(ctx,"podczerwień",(X(750)+X(940))/2+2,84,{size:12,color:C.sub,align:"center"});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,100); ctx.lineTo(340,100); ctx.stroke();
+  [400,600,800,1000].forEach(n=>{ ctx.beginPath(); ctx.moveTo(X(n),100); ctx.lineTo(X(n),105); ctx.stroke(); text(ctx,n==1000?"1000 nm":String(n),X(n),116,{size:12,color:C.sub,align:"center"}); });
+  const x=X(940); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,40); ctx.lineTo(x,100); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,40,5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"Pilot: 940 nm",x,24,{size:13,weight:700,align:"center",color:C.accent});
+  text(ctx,"długość fali",180,136,{size:12,color:C.sub,align:"center"}); }
+
+// ---------- nośna i czułość ----------
+const F0=38, Q=10;
+const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
+const status=h=>h>=0.7?0:h>=0.25?1:2;
+const ST=["ODBIORNIK: SŁYSZY Z DALEKA","ODBIORNIK: TYLKO Z BLISKA","ODBIORNIK: NIE SŁYSZY"];
+function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
+  text(ctx,"DIODA PILOTA (WYCINEK 0,2 MS)",16,12,{size:12.5,weight:700,color:C.sub});
+  inset(ctx,8,24,344,60,14);
+  const n=f*0.2, per=320/n, base=72, top=36;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,base); ctx.lineTo(340,base); ctx.stroke();
+  ctx.fillStyle=C.accent; for(let x=20;x<340-0.1;x+=per){ const w=Math.min(per/3,340-x); ctx.fillRect(x,top,w,base-top); }
+  // krzywa
+  const PX=f=>40+(f-20)/40*300, PT=122, PB=236, PY=v=>PB-v*(PB-PT);
+  text(ctx,"CZUŁOŚĆ ODBIORNIKA 38 KHZ",16,100,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(40,PT-4); ctx.lineTo(40,PB); ctx.lineTo(340,PB); ctx.stroke();
+  [20,30,40,50,60].forEach(v=>{ ctx.beginPath(); ctx.moveTo(PX(v),PB); ctx.lineTo(PX(v),PB+5); ctx.stroke();
+    text(ctx,v==60?"60 kHz":String(v),v==60?352:PX(v),PB+16,{size:12,color:C.sub,align:v==60?"right":"center"}); });
+  const curve=new Path2D(); for(let x=40;x<=340;x++){ const fv=20+(x-40)/300*40; x==40?curve.moveTo(x,PY(resp(fv))):curve.lineTo(x,PY(resp(fv))); }
+  const area=new Path2D(curve); area.lineTo(340,PB); area.lineTo(40,PB); area.closePath(); ctx.fillStyle=C.water; ctx.fill(area);
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(curve);
+  const mx=PX(f), my=PY(h);
+  ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(mx,PB); ctx.lineTo(mx,my); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(mx,my,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  const lab=`czułość ${Math.round(h*100)}%`, right=mx<200, ly=Math.max(116,Math.min(PB-14,my-14));
+  text(ctx,lab,right?mx+12:mx-12,ly,{size:12.5,weight:700,align:right?"left":"right"});
+  // stan
+  const col=[C.ok,C.hot,C.bad][s]; ctx.beginPath(); ctx.arc(20,284,5,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,ST[s],32,284,{size:13,weight:700});
+  return s; }
+
+// ---------- kod NEC ----------
+const ADDR=0x20, CMDS=[0x02,0x03], NAMES=["Głośniej","Ciszej"];
+const ROWS=["Adres","Adres odwr.","Komenda","Komenda odwr."];
+function nec(addr,cmd){ const bytes=[addr,~addr&255,cmd,~cmd&255], bursts=[], bits=[]; let t=0;
+  bursts.push([0,9]); t=13.5;
+  bytes.forEach((b,r)=>{ for(let i=0;i<8;i++){ const v=(b>>i)&1; bursts.push([t,t+0.5625]); t+=0.5625; const e=t+(v?1.6875:0.5625); bits.push({v,r,s:t,e}); t=e; } });
+  bursts.push([t,t+0.5625]); t+=0.5625; return {bursts,bits,T:t}; }
+function part(F,t){ if(t<=0) return -1; if(t<9) return 0; if(t<13.5) return 1;
+  for(let r=0;r<4;r++){ if(t<F.bits[r*8+7].e) return 2+r; } return t<F.T?6:7; }
+const PARTS=["START: DŁUGI BŁYSK","PRZERWA PO STARCIE","ADRES","ADRES ODWRÓCONY","KOMENDA","KOMENDA ODWRÓCONA","KOŃCOWY BŁYSK","PACZKA CAŁA"];
+function drawCode(cv,t,btn){ const ctx=setup(cv); if(!ctx) return; const F=nec(ADDR,CMDS[btn]), p=part(F,t);
+  text(ctx,p<0?"PILOT CZEKA NA PRZYCISK":PARTS[p],16,12,{size:12.5,weight:700,color:p<0?C.sub:C.ink});
+  // cały ciąg
+  inset(ctx,8,24,344,42,12); const OX=20, OW=320, OS=OW/69, ox=ms=>OX+ms*OS;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(OX,56); ctx.lineTo(OX+OW,56); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ ctx.fillStyle=a<t?C.accent:"rgba(94,104,118,.22)"; const e=Math.min(b,Math.max(a,t));
+    ctx.fillRect(ox(a),34,Math.max(1.2,(b-a)*OS),22); if(a<t&&e<b){ ctx.fillStyle="rgba(94,104,118,.22)"; ctx.fillRect(ox(e),34,(b-e)*OS,22); } });
+  ctx.fillStyle=C.ink; ctx.fillRect(ox(Math.min(t,69))-1,28,2,34);
+  // powiększenie
+  const ZW=12, left=t-9, zx=ms=>20+(ms-left)/ZW*320, ZT=100, ZB=142;
+  inset(ctx,8,76,344,98,14);
+  text(ctx,"Z BLISKA: OSTATNIE 9 MS",20,90,{size:12,weight:700,color:C.sub});
+  ctx.save(); ctx.beginPath(); ctx.rect(20,76,320,98); ctx.clip();
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,ZB); ctx.lineTo(zx(t),ZB); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ if(a>=t||b<left) return; const e=Math.min(b,t); emboss(ctx,rr(zx(a),ZT,Math.max(2,zx(e)-zx(a)),ZB-ZT,2),C.accent,2); });
+  if(t>1.5&&left<8){ const a=Math.max(left,0), b=Math.min(t,9); if(zx(b)-zx(a)>44) text(ctx,"start",(zx(a)+zx(b))/2,ZT+21,{size:12.5,weight:700,color:"#fff",align:"center"}); }
+  F.bits.forEach(b=>{ if(b.e>t||b.e<left) return; const cx=(zx(b.s)+zx(b.e))/2; if(cx<28) return; text(ctx,String(b.v),cx,ZB+16,{size:14,weight:700,mono:true,align:"center",color:b.v?C.accent:C.ink}); });
+  ctx.restore();
+  ctx.fillStyle=C.ink; ctx.fillRect(zx(t)-1,96,2,62);
+  // tabela bitów
+  const got=F.bits.filter(b=>b.e<=t).length;
+  ROWS.forEach((name,r)=>{ const y=192+r*28, active=got>=r*8&&got<r*8+8&&p>=2;
+    text(ctx,name,16,y,{size:12.5,weight:active?700:600,color:active?C.ink:C.sub});
+    for(let i=0;i<8;i++){ const k=r*8+i, x=124+i*25, has=k<got, cell=rr(x,y-11,21,22,5);
+      if(has){ ctx.fillStyle="#fff"; ctx.fill(cell); text(ctx,String(F.bits[k].v),x+10.5,y+1,{size:13,weight:700,mono:true,align:"center",color:F.bits[k].v?C.accent:C.ink}); }
+      else { ctx.strokeStyle="rgba(94,104,118,.3)"; ctx.lineWidth=1; ctx.stroke(cell); } }
+    if((r==1||r==3)&&got>=r*8+8) text(ctx,"✓",336,y+1,{size:15,weight:800,color:C.ok,align:"center"}); });
+  const done=t>=F.T;
+  text(ctx,done?`TELEWIZOR: ${NAMES[btn].toUpperCase()}`:"TELEWIZOR CZEKA NA CAŁĄ PACZKĘ",16,310,{size:13,weight:700,color:done?C.accent:C.sub});
+  return {got,done,p}; }
+
+// ---------- odbiornik: sygnał w trzech miejscach ----------
+const BURSTS=[[24,92],[108,122],[144,158],[196,210],[232,246],[286,300]];
+const inB=x=>BURSTS.some(([a,b])=>x>=a&&x<=b);
+function drawRx(cv){ const ctx=setup(cv); if(!ctx) return;
+  const rows=[["NA FOTODIODZIE: PILOT + SŁOŃCE + LAMPY",0],["PO FILTRZE 38 KHZ",1],["PO DEMODULATORZE",2]];
+  rows.forEach(([lab,k],r)=>{ const y0=r*72; inset(ctx,8,y0,344,64,14); text(ctx,lab,20,y0+14,{size:12,weight:700,color:C.sub});
+    const mid=y0+42; ctx.beginPath();
+    for(let x=20;x<=340;x+=1){ let y;
+      if(k==0){ const nz=Math.sin(x*12.9898)*43758.5453; y=mid+6-4*Math.sin(x/9)-4*(nz-Math.floor(nz)) - (inB(x)?(x%3<1.5?14:2):0); }
+      else if(k==1){ y=mid-(inB(x)?(x%3<1.5?10:-10):0); }
+      else { y=mid+8-(inB(x)?18:0); }
+      x==20?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle=k==2?C.accent:k==1?C.accent:C.darkpart; ctx.lineWidth=k==2?2:1.2; ctx.lineJoin="round"; ctx.stroke(); }); }
+
+// ---------- ściana ----------
+function drawWall(cv){ const ctx=setup(cv); if(!ctx) return; const T=14,B=238,L=14,R=346,W=252;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=8; ctx.lineJoin="round"; ctx.strokeRect(L,T,R-L,B-T); ctx.beginPath(); ctx.moveTo(W,T); ctx.lineTo(W,B); ctx.stroke();
+  // telewizor przy dolnej ścianie
+  emboss(ctx,rr(80,222,100,10,3),C.darkpart,2); ctx.fillStyle="#5A3A44"; ctx.fill(rr(158,218,12,5,2));
+  text(ctx,"Telewizor",130,250,{size:12.5,weight:700,align:"center"});
+  // odbicie od górnej ściany
+  const H={x:200,y:22}, P={x:62,y:118};
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(P.x+20,P.y-14); ctx.lineTo(H.x,H.y); ctx.stroke();
+  [[100,214],[132,214],[196,214],[228,200]].forEach(([x,y])=>{ ctx.strokeStyle="rgba(90,139,200,.25)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(H.x,H.y); ctx.lineTo(x,y); ctx.stroke(); });
+  arrow(ctx,H.x,H.y,164,214,C.accent,2);
+  drawRemote(ctx,P.x,P.y,Math.atan2(H.y-P.y,H.x-P.x));
+  text(ctx,"Ściana rozprasza",24,42,{size:12.5,weight:700});
+  text(ctx,"światło",24,58,{size:12.5,weight:700});
+  // drugi pokój
+  drawRemote(ctx,312,130,Math.PI);
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(288,130); ctx.lineTo(264,130); ctx.stroke();
+  ctx.strokeStyle=C.bad; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(260,124); ctx.lineTo(268,136); ctx.moveTo(268,124); ctx.lineTo(260,136); ctx.stroke();
+  text(ctx,"Za ścianą",299,44,{size:12.5,weight:700,align:"center"}); text(ctx,"nie dojdzie",299,60,{size:12.5,weight:700,align:"center"}); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0.6); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
+
+let lastSt=-1; const slCar=document.getElementById("sl-carrier");
+const CAR_TX=["Odbiornik słyszy to miganie dobrze. Filtr przepuszcza je prawie bez strat, więc pilot działa nawet z drugiego końca pokoju.",
+  "Miganie jest trochę za szybkie albo za wolne. Filtr przepuszcza tylko część sygnału, więc pilot zadziała najwyżej z bliska.",
+  "Za daleko od 38 kHz. Filtr odrzuca to miganie, jakby to był szum. Tak samo odrzuca równe światło słońca, które w ogóle nie miga."];
+function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`Miganie diody: ${f%1?fmt(f):f} kHz`;
+  const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
+  if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }
+K.hot("cv-carrier",[{x:28,y:108,w:324,h:146,drag:{slider:"sl-carrier",axis:"x"},hides:["sl-carrier"],hint:"Przeciągnij kropkę w bok"}]);
+K.bind("sl-carrier",updCarrier); K.onShow["s-carrier"]=updCarrier;
+
+let lastGot=0, lastDone=false; const slCode=document.getElementById("sl-code");
+const btnB=K.toggle("tg-btn",["Zmień przycisk na: Ciszej","Zmień przycisk na: Głośniej"],()=>{ lastGot=0; lastDone=false; updCode(); });
+const CODE_TX=["Start: długi błysk 9 ms. Budzi odbiornik i mówi: zaraz będzie kod.",
+  "Po starcie przerwa 4,5 ms. Za chwilę zaczną się bity.",
+  "Adres: numer urządzenia. Dzięki niemu pilot od telewizora nie steruje np. wieżą. Krótka przerwa po błysku to 0, długa to 1.",
+  "Odwrócona kopia adresu: każde 0 zmienia się w 1 i odwrotnie. Odbiornik porówna ją z oryginałem.",
+  "Komenda: numer przycisku. Przełącz przycisk pod rysunkiem: przy „Głośniej” i „Ciszej” różni się tylko pierwszy bit.",
+  "Odwrócona kopia komendy. Jeśli coś ją zakłóci i nie będzie pasować, odbiornik odrzuci paczkę.",
+  "Ostatni krótki błysk zamyka paczkę: dopiero po nim wiadomo, jak długa była ostatnia przerwa.",
+  "Cała paczka trwała ok. 68 ms. Obie kopie się zgadzają, więc telewizor wykonuje komendę."];
+function updCode(){ const t=slCode.value/10, b=btnB()?1:0;
+  document.getElementById("ro-code").textContent=`${NAMES[b]} · ${fmt(t)} ms`;
+  const r=drawCode(document.getElementById("cv-code"),t,b); if(!r) return;
+  if(r.done&&!lastDone) haptic("success"); else if(r.got!=lastGot) haptic("selection"); lastGot=r.got; lastDone=r.done;
+  document.getElementById("tx-code").textContent=r.p<0?"Przeciągnij kreskę na górnym pasku w prawo: zobaczysz, co pilot nadaje po wciśnięciu przycisku.":CODE_TX[r.p]; }
+K.hot("cv-code",[{x:8,y:20,w:344,h:50,drag:{slider:"sl-code",axis:"x"},hides:["sl-code"],hint:"Przeciągnij kreskę w prawo"}]);
+K.bind("sl-code",updCode); K.onShow["s-code"]=updCode;
+
+K.onShow["s-receiver"]=()=>drawRx(document.getElementById("cv-rx"));
+K.onShow["s-wall"]=()=>drawWall(document.getElementById("cv-wall"));
+
+K.start();
+</script>
+</body></html>
