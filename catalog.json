@@ -1,5 +1,5 @@
 {
- "catalog_version": 28,
+ "catalog_version": 29,
  "lessons": [
   {
    "number": 1,
@@ -647,6 +647,30 @@
     "path": "covers/022.png",
     "sha256": "e76bd1521df6f3ac62d07b5ca598fab1bc6eecf988e7f0b1991577a1638d7f3d",
     "bytes": 20488
+   }
+  },
+  {
+   "number": 29,
+   "slug": "fireworks",
+   "title": {
+    "pl": "Skąd fajerwerki biorą kolory?",
+    "en": "Where do firework colours come from?"
+   },
+   "release_date": "2026-12-31",
+   "min_schema_version": 2,
+   "path": "029-fireworks.html",
+   "sha256": "c72047d9e8a1883c575fc8d02a3b51db3ef645e0b9004b3e7787103464940a1d",
+   "bytes": 37983,
+   "icon": "sparkles",
+   "en": {
+    "path": "029-fireworks.en.html",
+    "sha256": "11ec14128cae8c73c5a34a7d82773b3784fc8281cef09a43a389091057503661",
+    "bytes": 37656
+   },
+   "cover": {
+    "path": "covers/029.png",
+    "sha256": "8e35377e2bbd8c57ceaad4fa1fc67827219a295c1159201e36473ba758695378",
+    "bytes": 4445
    }
   },
   {

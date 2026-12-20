@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skąd fajerwerki biorą kolory?</title>
+<script type="application/json" id="meta">{"number":29,"slug":"fireworks","title":{"pl":"Skąd fajerwerki biorą kolory?","en":"Where do firework colours come from?"},"release_date":"2026-12-31","icon":"sparkles","category":"Świat"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #029 · Świat</p>
+  <h1>Skąd fajerwerki biorą kolory?</h1>
+  <p>O północy niebo robi się czerwone, potem zielone, potem złote. Na górze nie ma farby ani kolorowych żarówek. Jest tylko ogień.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Nocne niebo nad miastem, pocisk fajerwerku leci w górę"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Odpal fajerwerk</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Ogień w kominku jest żółtopomarańczowy. Skąd w fajerwerku bierze się czysta czerwień albo zieleń?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Z kolorowej osłonki, przez którą prześwieca ogień</button>
+    <button class="opt" data-i="1">Z metalu, który w płomieniu świeci własną barwą</button>
+    <button class="opt" data-i="2">Z temperatury: im goręcej, tym bardziej zielono</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy płomieniu.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-salt" hidden>
+  <h2>Każdy metal ma swoją barwę</h2>
+  <p>Kolorowe światło dają gwiazdki: małe, zbite grudki palnej masy w środku fajerwerku.</p>
+  <p>W gwiazdkach są metale, które w gorącym płomieniu świecą własną barwą: stront na czerwono, bar na zielono, miedź na niebiesko, a sód na żółto.</p>
+  <p>Metale dodaje się jako sole. Sól to związek, czyli metal trwale połączony z innym pierwiastkiem albo z grupą kilku pierwiastków. Pierwiastek to prosty składnik materii: pierwiastkami są np. metale i chlor. Sól kuchenna to sód połączony z chlorem.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Barwę daje metal, który świeci w płomieniu. Sprawdź to niżej." data-no="Twój typ: „{typ}”. Ani osłonka, ani sama temperatura nie dają czystej czerwieni czy zieleni. Robi to metal, który w płomieniu świeci własną barwą. Sprawdź to niżej."></div>
+  <div class="card"><canvas id="cv-salt" data-h="0.95" aria-label="Płomień palnika i cztery słoiki z solami: stront, bar, miedź, sód"></canvas></div>
+  <div class="center"><span class="readout" id="ro-salt">Bez soli</span></div>
+  <input type="range" id="sl-salt" min="0" max="4" step="1" value="0" aria-label="Sól metalu w płomieniu">
+  <div class="scale"><span>brak</span><span>stront</span><span>bar</span><span>miedź</span><span>sód</span></div>
+  <p class="sub" id="tx-salt" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">Tak samo działa test płomieniowy w laboratorium: po barwie płomienia rozpoznaje się, jaki metal jest w próbce.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-jump" hidden>
+  <h2>Skok elektronu</h2>
+  <p>Wszystko składa się z atomów. W atomie są elektrony: maleńkie cząstki z ładunkiem elektrycznym.</p>
+  <p>Elektron może być tylko na pewnych poziomach energii, jak na stopniach schodów. Ciepło płomienia podnosi go wyżej. Atom jest wtedy wzbudzony.</p>
+  <p>Po chwili elektron spada z powrotem i oddaje energię jako porcję światła (foton). Czerwone światło niesie mało energii, niebieskie dużo. Dlatego mały spadek daje czerwień, a duży niebieski. Każdy metal ma inne schody, więc świeci inną barwą.</p>
+  <div class="card"><canvas id="cv-jump" data-h="0.92" aria-label="Poziomy energii elektronu: skok w górę od ciepła i spadek z wysłaniem światła"></canvas></div>
+  <button class="chip" id="tg-metal" aria-pressed="false">Pokaż schody miedzi</button>
+  <div class="center"><span class="readout" id="ro-jump">1 · Ciepło</span></div>
+  <input type="range" id="sl-jump" min="0" max="100" step="1" value="0" aria-label="Przebieg: od ogrzania do wysłania światła">
+  <div class="scale"><span>ciepło</span><span>skok</span><span>spadek</span></div>
+  <p class="sub" id="tx-jump" style="margin-top:12px;min-height:6em"></p>
+  <details><summary>Głębiej: iskry a kolorowe gwiazdki</summary><div>
+    <p>Złote i białe iskry świecą inaczej. To rozżarzone drobinki, które świecą jak drucik w żarówce, a ich barwa zależy głównie od temperatury.</p>
+    <p>W gwiazdkach światło często wysyłają nie pojedyncze atomy, tylko drobne grupki atomów z metalem. Zasada jest ta sama: elektron podskakuje, spada i oddaje porcję światła.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-blue" hidden>
+  <h2>Niebieski jest najtrudniejszy</h2>
+  <p>Niebieski uchodzi za najtrudniejszą barwę w fajerwerkach. Daje go związek miedzi, który dobrze świeci tylko w wąskim zakresie temperatur.</p>
+  <p>Za chłodno: blask jest słaby. Za gorąco: związek się rozpada, a inne gorące substancje świecą i zalewają niebieski swoim światłem.</p>
+  <p>Wieczorne niebo bywa niebieskawe, więc wiele odcieni niebieskiego słabo się na nim wyróżnia.</p>
+  <div class="card"><canvas id="cv-blue" data-h="0.7" aria-label="Termometr płomienia i niebieska gwiazdka, która blednie za zimno i za gorąco"></canvas></div>
+  <div class="center"><span class="readout" id="ro-blue">Płomień: za chłodny</span></div>
+  <input type="range" id="sl-temp" min="0" max="100" step="1" value="15" aria-label="Temperatura płomienia">
+  <div class="scale"><span>chłodniej</span><span>goręcej</span></div>
+  <p class="sub" id="tx-blue" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Skala na rysunku jest poglądowa, bez prawdziwych stopni.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-shell" hidden>
+  <h2>Co jest w pocisku</h2>
+  <p>Duże fajerwerki to zwykle pociski wystrzeliwane z rury, którą nazywa się moździerzem.</p>
+  <p>W pocisku są dwie porcje prochu, czyli materiału, który spala się bardzo szybko i wytwarza dużo gorącego gazu. Fachowo nazywa się je ładunkami. To nie ma nic wspólnego z ładunkiem elektrycznym.</p>
+  <p>Ładunek wyrzucający jest na spodzie pocisku, a ładunek rozrywający w jego środku. Między nimi biegnie lont opóźniający, a wokół leżą gwiazdki.</p>
+  <div class="card"><canvas id="cv-shell" data-h="0.62" aria-label="Przekrój pocisku: gwiazdki, ładunek rozrywający, lont opóźniający, ładunek wyrzucający"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-fly" hidden>
+  <h2>Lot i wybuch</h2>
+  <p>Na starcie gaz z ładunku wyrzucającego wyrzuca pocisk z rury, nawet na ok. 300 m. W chwili startu zapala się też lont opóźniający, który pali się w czasie lotu.</p>
+  <p>Gdy pocisk jest blisko najwyższego punktu, lont dochodzi do ładunku rozrywającego. Ten wybucha i rozrzuca gwiazdki na boki.</p>
+  <div class="card"><canvas id="cv-fly" data-h="0.95" aria-label="Lot pocisku z moździerza, palący się lont i wybuch gwiazdek"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fly">W rurze</span></div>
+  <input type="range" id="sl-fly" min="0" max="100" step="1" value="0" aria-label="Przebieg lotu pocisku">
+  <div class="scale"><span>start</span><span>lot</span><span>wybuch</span></div>
+  <p class="sub" id="tx-fly" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Wysokości na rysunku są przykładowe.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-sound" hidden>
+  <h2>Najpierw błysk, potem huk</h2>
+  <p>Światło leci z prędkością prawie 300 000 km na sekundę. Z kilku kilometrów dociera do oka w mniej niż tysięcznej części sekundy, czyli dla oka od razu.</p>
+  <p>Dźwięk jest dużo wolniejszy: w powietrzu przebywa ok. 340 m na sekundę, a w mrozie trochę mniej. To mniej więcej kilometr na 3 sekundy.</p>
+  <p>Policz więc sekundy od błysku do huku i podziel przez 3. Wyjdzie odległość w kilometrach, np. 9 s : 3 = 3 km. Tak samo liczy się odległość burzy.</p>
+  <div class="card"><canvas id="cv-sound" data-h="0.68" aria-label="Wybuch fajerwerku w różnej odległości od widza i opóźnienie huku"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sound">Odległość: 1,0 km</span></div>
+  <input type="range" id="sl-dist" min="1" max="30" step="1" value="10" aria-label="Odległość od wybuchu">
+  <div class="scale"><span>100 m</span><span>1,5 km</span><span>3 km</span></div>
+  <p class="sub" id="tx-sound" style="margin-top:12px;min-height:5em"></p>
+  <p class="sub">Huk fajerwerków może płoszyć ptaki i inne zwierzęta, domowe i dzikie.</p>
+  <p class="sub">Większość psów odczuwa przy fajerwerkach stres i lęk.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o kolory i huk fajerwerków. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Wykipiała woda</h2>
+  <p>Osolona woda z garnka wykipiała na palnik kuchenki gazowej. Płomień na chwilę robi się mocno żółty. Skąd ten kolor?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Woda gasi część płomienia, zostaje tylko jego żółty środek</button>
+    <button class="opt">Sód z soli kuchennej świeci w płomieniu swoją barwą</button>
+    <button class="opt">Para wodna rozgrzewa się w płomieniu i sama świeci na żółto</button>
+  </div>
+  <div class="fb" hidden data-ok="Sól kuchenna to związek sodu i chloru. Sód w gorącym płomieniu świeci na żółto, tak jak w fajerwerkach." data-no="To nie woda ani para. Sól kuchenna zawiera sód, a sód w gorącym płomieniu świeci na żółto, tak jak w fajerwerkach."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Czyje schody wyższe?</h2>
+  <p>Jeden metal świeci w płomieniu na czerwono, drugi na niebiesko. U którego elektron spada z wyższego stopnia?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">U czerwonego, bo czerwień to najsilniejsze światło</button>
+    <button class="opt">U obu tak samo, bo różnią się tylko ilością metalu</button>
+    <button class="opt">U niebieskiego, bo niebieskie światło niesie więcej energii</button>
+  </div>
+  <div class="fb" hidden data-ok="Niebieskie światło niesie więcej energii niż czerwone, a na to trzeba większego spadku elektronu." data-no="Barwa zależy od wielkości spadku. Niebieskie światło niesie więcej energii niż czerwone, więc wymaga większego spadku elektronu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Mocniej podgrzać?</h2>
+  <p>Niebieskie gwiazdki wychodzą blade. Ktoś proponuje: zróbmy płomień dużo gorętszy. Co się najpewniej stanie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Związek miedzi się rozpadnie i niebieski jeszcze zblednie</button>
+    <button class="opt">Niebieski się wzmocni, bo więcej ciepła to więcej światła</button>
+    <button class="opt">Miedź zacznie świecić na czerwono, tak jak robi to stront</button>
+  </div>
+  <div class="fb" hidden data-ok="Niebieski ma wąskie okno temperatury. Za gorąco związek miedzi się rozpada, a inne gorące substancje też świecą i zalewają niebieski swoim światłem." data-no="Więcej ciepła nie pomaga niebieskiemu. Za gorąco związek miedzi się rozpada, a światło innych substancji zagłusza niebieski."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Za krótki lont</h2>
+  <p>W pocisku lont opóźniający okazał się za krótki. Co zobaczysz?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Pocisk wybuchnie wyżej, bo szybciej dostanie ogień</button>
+    <button class="opt">Pocisk poleci wolniej, bo lont nie pchnie go w górę</button>
+    <button class="opt">Pocisk wybuchnie niżej, jeszcze w drodze w górę</button>
+  </div>
+  <div class="fb" hidden data-ok="Krótszy lont dopali się wcześniej, więc gwiazdki rozlecą się, zanim pocisk dotrze na szczyt." data-no="To ładunek wyrzucający wypycha pocisk z rury, a lont tylko odmierza czas. Krótszy lont wcześniej odpali ładunek rozrywający, czyli niżej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Liczenie do sześciu</h2>
+  <p>Widzisz rozbłysk na niebie, a huk słyszysz po ok. 6 sekundach. Jak daleko jest pokaz?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ok. 6 km, bo dźwięk robi kilometr na sekundę</button>
+    <button class="opt">Ok. 2 km, bo dźwięk robi kilometr na 3 sekundy</button>
+    <button class="opt">Ok. 18 km, bo sekundy trzeba pomnożyć przez 3</button>
+  </div>
+  <div class="fb" hidden data-ok="Światło dociera praktycznie od razu, a dźwięk przebywa ok. kilometra na 3 sekundy. 6 : 3 = ok. 2 km." data-no="Dźwięk nie robi kilometra na sekundę, a sekund nie mnoży się, tylko dzieli. Dźwięk przebywa ok. kilometra na 3 sekundy, więc 6 : 3 = ok. 2 km."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Żółte światło sodu znasz też z ulic. Niskoprężne lampy sodowe (z gazem pod niskim ciśnieniem) świecą prawie wyłącznie tą jedną barwą. W ich świetle trudno odróżnić kolory przedmiotów, bo brakuje w nim innych barw.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, skąd biorą się kolory na niebie."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Barwę dają sole metali w gwiazdkach: stront świeci na czerwono, bar na zielono, miedź na niebiesko, sód na żółto. Niebieski jest najtrudniejszy, bo za gorąco związek miedzi się rozpada.</li>
+    <li>Ciepło podnosi elektron na wyższy poziom. Spadając, oddaje on porcję światła: mały spadek daje czerwień, duży niebieski.</li>
+    <li>Ładunek wyrzucający wypycha pocisk, lont odmierza czas lotu, a ładunek rozrywający rozrzuca gwiazdki.</li>
+    <li>Huk przebywa ok. kilometra na 3 sekundy. Sekundy od błysku do huku podzielone przez 3 dają odległość w km.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Stront czerwony, bar zielony, miedź niebieski, sód żółty; barwy z gwiazdek; iskry świecą jak rozżarzone drobinki; zwierzęta płoszone hukiem, większość psów odczuwa stres i lęk: https://en.wikipedia.org/wiki/Fireworks</p>
+    <p>Ciepło wzbudza atomy, powrót z wysłaniem światła o barwie właściwej dla pierwiastka; barwy sodu, strontu, baru, miedzi; rozpoznawanie metalu po płomieniu: https://en.wikipedia.org/wiki/Flame_test</p>
+    <p>Elektron spada na niższy poziom i wysyła światło o określonej barwie; niebieski wymaga wąskiego zakresu temperatur, za zimno blady, za gorąco związki się rozpadają; świecą cząsteczki w gazie: https://www.aps.org/apsnews/2026/06/the-showy-science-of-fireworks</p>
+    <p>Niebieski najtrudniejszy; ciemne niebo słabo odróżnia niebieskie gwiazdki: https://theconversation.com/red-white-but-rarely-blue-the-science-of-fireworks-colors-explained-119284</p>
+    <p>Energia porcji światła odwrotnie proporcjonalna do długości fali: https://en.wikipedia.org/wiki/Photon_energy; czerwień ma najdłuższe fale, niebieski krótsze: https://en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Barwa rozżarzonego ciała zależy od temperatury: https://en.wikipedia.org/wiki/Incandescence</p>
+    <p>Pierwiastek nie rozkłada się chemicznie na prostsze substancje; związek to co najmniej dwa pierwiastki połączone chemicznie: https://en.wikipedia.org/wiki/Chemical_element; https://en.wikipedia.org/wiki/Chemical_compound</p>
+    <p>Sól w chemii to związek z jonów, także wieloatomowych (np. azotanowego); sól kuchenna to chlorek sodu: https://en.wikipedia.org/wiki/Salt_(chemistry); https://en.wikipedia.org/wiki/Sodium_chloride</p>
+    <p>Budowa pocisku: ładunek wyrzucający z prochu pod spodem, gaz wyrzuca pocisk nawet na ok. 1000 stóp (ok. 300 m), lont opóźniający odpala ładunek rozrywający blisko szczytu, gwiazdki: https://www.pbs.org/wgbh/nova/fireworks/anat_nf.html</p>
+    <p>Prędkość światła 299 792 458 m/s: https://en.wikipedia.org/wiki/Speed_of_light</p>
+    <p>Dźwięk ok. 331 m/s w 0 °C i ok. 343 m/s w 20 °C; sekundy od błysku do grzmotu podzielone przez 3 = km: https://en.wikipedia.org/wiki/Speed_of_sound</p>
+    <p>Niskoprężne lampy sodowe: prawie jednobarwne żółte światło, trudno rozróżnić kolory: https://en.wikipedia.org/wiki/Sodium-vapor_lamp</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+function rgba(h,a){ const A=hex(h); return `rgba(${A[0]},${A[1]},${A[2]},${a})`; }
+const NIGHT="#1F2633", CITY="#141A24", LIGHT="#C8CFD9";
+const RED="#E8393F", GREEN="#4DBF5A", BLUE="#3F72E6", GOLD="#F5C02A";
+function setRange(id,v){ const sl=$(id); v=clamp(v,+sl.min,+sl.max); if(+sl.value===v) return; sl.value=v; sl.dispatchEvent(new Event("input")); haptic("selection"); }
+function night(ctx,x,y,w,h){ ctx.fillStyle=NIGHT; ctx.fill(rr(x,y,w,h,18)); }
+// etykieta na ciemnym tle
+function lab(ctx,s,x,y,o={}){ text(ctx,s,x,y,Object.assign({size:12.5,color:LIGHT},o)); }
+function calloutL(ctx,label,px,py,qx,qy){ ctx.beginPath(); ctx.moveTo(px,py+(qy>py?8:-8)); ctx.lineTo(qx,qy);
+  ctx.strokeStyle="rgba(200,207,217,.55)"; ctx.lineWidth=1; ctx.stroke(); ctx.beginPath(); ctx.arc(qx,qy,2.5,0,7); ctx.fillStyle=LIGHT; ctx.fill();
+  lab(ctx,label,px,py,{align:"center"}); }
+// rozbłysk: promienie z kropek
+function burst(ctx,cx,cy,R,color,n=18,a=1){ if(R<=0) return;
+  ctx.save(); ctx.shadowColor=color; ctx.shadowBlur=8;
+  for(let k=0;k<n;k++){ const ang=k/n*Math.PI*2+.13;
+    for(let j=0;j<5;j++){ const r=R*(1-j*.13); ctx.beginPath(); ctx.arc(cx+r*Math.cos(ang),cy+r*Math.sin(ang),Math.max(.8,2.8-j*.45),0,7);
+      ctx.fillStyle=rgba(color,a*(1-j*.18)); ctx.fill(); } }
+  ctx.restore(); }
+
+// ---------- haczyk: pocisk w górę, stuknięcie = wybuch (jedno przejście, bez pętli) ----------
+const SKY=[[8,34],[30,56],[56,40],[78,70],[100,46],[124,30],[146,62],[176,38],[200,52],[226,74],[252,42],[276,58],[300,36],[322,64]];
+function skyline(ctx,yb){ ctx.fillStyle=CITY; SKY.forEach(([x,h],i)=>{ const w=i==SKY.length-1?30:SKY[i+1][0]-x; ctx.fillRect(x,yb-h,w,h); });
+  ctx.fillStyle="rgba(245,192,42,.35)"; SKY.forEach(([x,h],i)=>{ if(i%3==1) for(let y=yb-h+10;y<yb-8;y+=14) ctx.fillRect(x+6,y,4,5); }); }
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const H=259;
+  ctx.save(); ctx.clip(rr(8,8,344,H-16,18)); night(ctx,8,8,344,H-16); skyline(ctx,H-8);
+  if(p<=0){ ctx.setLineDash([2,6]); ctx.strokeStyle="rgba(245,192,42,.6)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(180,H-70); ctx.lineTo(180,118); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(180,110,5,0,7); ctx.fillStyle=GOLD; ctx.shadowColor=GOLD; ctx.shadowBlur=10; ctx.fill(); ctx.shadowBlur=0; }
+  else { const e=1-Math.pow(1-clamp(p,0,1),3);
+    burst(ctx,104,84,58*e,RED,18); burst(ctx,258,74,64*e,GREEN,20); burst(ctx,184,150,44*e,GOLD,16); }
+  ctx.restore(); }
+
+// ---------- sole w płomieniu ----------
+const SALT=[{s:"",n:"Bez soli",c:"#AFC2E4",w:"prawie bezbarwny"},{s:"Sr",n:"Stront",c:RED,w:"czerwony"},{s:"Ba",n:"Bar",c:GREEN,w:"zielony"},{s:"Cu",n:"Miedź",c:BLUE,w:"niebieski"},{s:"Na",n:"Sód",c:GOLD,w:"żółty"}];
+const JX=[54,138,222,306], JY=266, FX=180, FB=204;
+function flame(ctx,cx,by,h,w){ const p=new Path2D(); p.moveTo(cx,by-h);
+  p.bezierCurveTo(cx+w*.12,by-h*.62,cx+w*.56,by-h*.42,cx+w*.5,by-h*.14); p.quadraticCurveTo(cx+w*.44,by,cx,by);
+  p.quadraticCurveTo(cx-w*.44,by,cx-w*.5,by-h*.14); p.bezierCurveTo(cx-w*.56,by-h*.42,cx-w*.12,by-h*.62,cx,by-h); return p; }
+function drawSalt(cv,i){ const ctx=setup(cv); if(!ctx) return; const S=SALT[i];
+  ctx.save(); ctx.clip(rr(70,10,220,236,18)); night(ctx,70,10,220,236);
+  ctx.fillStyle="#6B7380"; ctx.fill(rr(FX-14,FB,28,50,4)); ctx.fillStyle="#89909B"; ctx.fill(rr(FX-18,FB,36,8,3));
+  ctx.save(); ctx.shadowColor=S.c; ctx.shadowBlur=i?30:12; ctx.fillStyle=rgba(S.c,i?.9:.45); ctx.fill(flame(ctx,FX,FB,i?160:130,i?78:60)); ctx.restore();
+  ctx.fillStyle=i?mix(S.c,"#FFFFFF",.55):"rgba(220,230,250,.55)"; ctx.fill(flame(ctx,FX,FB,i?82:66,i?34:26));
+  if(i){ ctx.fillStyle="rgba(255,255,255,.8)"; [[-16,150],[12,128],[-6,104],[20,168],[-22,184]].forEach(([dx,y])=>{ ctx.beginPath(); ctx.arc(FX+dx,y,1.6,0,7); ctx.fill(); }); }
+  lab(ctx,"Płomień: "+S.w,FX,28,{align:"center",weight:700,color:i?"#FFFFFF":LIGHT});
+  ctx.restore();
+  JX.forEach((x,k)=>{ const on=i==k+1, M=SALT[k+1];
+    if(on){ ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(rr(x-31,JY-5,62,54,15)); }
+    emboss(ctx,rr(x-26,JY,52,44,12),C.shell,4);
+    ctx.beginPath(); ctx.ellipse(x,JY+30,17,7,0,Math.PI,0); ctx.fillStyle="#F4F3EF"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x+15,JY+9,5,0,7); ctx.fillStyle=M.c; ctx.fill();
+    text(ctx,M.s,x-6,JY+14,{size:14,weight:800,align:"center",color:C.sub});
+    text(ctx,M.n,x,JY+62,{size:13,weight:on?800:600,align:"center",color:on?C.accent:C.ink}); });
+  if(i){ const x=JX[i-1]; arrow(ctx,x,JY-10,lerp(x,FX,.72),FB+30,C.accent,2); }
+}
+
+// ---------- skok elektronu ----------
+const G=286, EX={sr:206,cu:130}, EXX=70, WL={sr:34,cu:19};
+function jumpY(s,E){ if(s<=30) return G; if(s<=45) return lerp(G,E,smooth((s-30)/15)); if(s<=65) return E; if(s<=75) return lerp(E,G,smooth((s-65)/10)); return G; }
+function drawJump(cv,s,cu){ const ctx=setup(cv); if(!ctx) return; const E=cu?EX.cu:EX.sr, col=cu?BLUE:RED;
+  // przełącznik metalu
+  [["Stront",20,false],["Miedź",190,true]].forEach(([t,x,v])=>{ const on=v==cu; const p=rr(x,8,150,30,15);
+    if(on){ ctx.fillStyle=C.accent; ctx.fill(p); } else emboss(ctx,p,C.shell,3);
+    text(ctx,"Schody: "+t.toLowerCase(),x+75,23,{size:13,weight:700,align:"center",color:on?"#FFFFFF":C.sub}); });
+  // poziomy
+  const others=cu?[206,170]:[150,110];
+  ctx.strokeStyle="rgba(94,104,118,.25)"; ctx.lineWidth=2; ctx.setLineDash([4,5]);
+  others.forEach(y=>{ ctx.beginPath(); ctx.moveTo(30,y); ctx.lineTo(196,y); ctx.stroke(); }); ctx.setLineDash([]);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; for(const y of [G,E]){ ctx.beginPath(); ctx.moveTo(30,y); ctx.lineTo(196,y); ctx.stroke(); }
+  text(ctx,"najniższy poziom",196,G-12,{size:12,align:"right",color:C.sub});
+  text(ctx,"wyższy poziom",196,E-12,{size:12,align:"right",color:C.sub});
+  // ciepło
+  if(s<=45){ const a=s<=30?.35+.65*s/30:1-(s-30)/15; for(const dx of [-16,0,16]) arrow(ctx,EXX+dx,G+38,EXX+dx,G+16,rgba("#E07A3C",clamp(a,0,1)),2.2);
+    text(ctx,"ciepło",EXX+28,G+28,{size:12.5,weight:700,align:"left",color:rgba("#E07A3C",clamp(a,.4,1))}); }
+  // spadek
+  if(s>65){ arrow(ctx,140,E+8,140,G-24,col,2.2); text(ctx,"spadek",148,(E+G)/2-6,{size:12.5,weight:700,color:col}); }
+  // elektron
+  const y=jumpY(s,E); if(s>45&&s<=65){ ctx.beginPath(); ctx.arc(EXX,y,15,0,7); ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fill(); }
+  ctx.beginPath(); ctx.arc(EXX,y,8,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  if(s<=8) callout(ctx,"Elektron",EXX,G-46,EXX,G-9);
+  // fala światła
+  if(s>65){ const x0=214, len=clamp((s-65)/30,0,1)*128, ym=(E+G)/2, wl=cu?WL.cu:WL.sr;
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=2.5; ctx.shadowColor=col; ctx.shadowBlur=6; ctx.beginPath();
+    for(let x=0;x<=len;x+=1){ const yy=ym-10*Math.sin(x/wl*Math.PI*2); x==0?ctx.moveTo(x0+x,yy):ctx.lineTo(x0+x,yy); } ctx.stroke(); ctx.restore();
+    if(len>20) arrow(ctx,x0+len-2,ym+24,x0+len+10,ym+24,col,2);
+    if(s>=80) text(ctx,cu?"światło niebieskie":"światło czerwone",278,ym-30,{size:12.5,weight:700,align:"center",color:col}); }
+}
+
+// ---------- niebieski: okno temperatury ----------
+const WIN=[40,62];
+function blueState(t){ return t<WIN[0]?0:t<=WIN[1]?1:2; }
+function drawBlue(cv,t){ const ctx=setup(cv); if(!ctx) return; night(ctx,8,8,344,236);
+  const ty0=200, ty1=36, TY=v=>lerp(ty0,ty1,v/100);
+  ctx.fillStyle="rgba(90,139,200,.35)"; ctx.fillRect(26,TY(WIN[1]),26,TY(WIN[0])-TY(WIN[1]));
+  ctx.fillStyle="#3A4352"; ctx.fill(rr(32,ty1-6,14,ty0-ty1+12,7));
+  ctx.beginPath(); ctx.arc(39,ty0+14,11,0,7); ctx.fillStyle="#E07A3C"; ctx.fill();
+  ctx.fillStyle="#E07A3C"; ctx.fill(rr(35,TY(t),8,ty0-TY(t)+6,4));
+  lab(ctx,"za gorąco",60,TY(88)); lab(ctx,"w sam raz",60,TY((WIN[0]+WIN[1])/2),{weight:700,color:"#9CC0FF"}); lab(ctx,"za chłodno",60,TY(12));
+  const I=t<WIN[0]?.18+.82*smooth(t/WIN[0]):1, w=t>WIN[1]?smooth((t-WIN[1])/30):0, col=t>WIN[1]?"#"+hex(BLUE).map((v,i)=>Math.round(lerp(v,hex("#F3E9C8")[i],w)).toString(16).padStart(2,"0")).join(""):BLUE;
+  burst(ctx,240,118,58+16*I,col,20,clamp(I,0,1));
+  ctx.beginPath(); ctx.arc(240,118,6+6*I,0,7); ctx.fillStyle=rgba(col,I); ctx.fill();
+  const st=blueState(t); lab(ctx,st==0?"blady niebieski":st==1?"czysty niebieski":w>.6?"niebieski zalany":"niebieski blednie",240,216,{align:"center",weight:700,color:st==1?"#9CC0FF":LIGHT});
+}
+
+// ---------- przekrój pocisku ----------
+function stars(ctx,cx,cy,r,n,sz){ for(let k=0;k<n;k++){ const a=k/n*Math.PI*2; ctx.beginPath(); ctx.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),sz,0,7); ctx.fillStyle=k%2?GREEN:RED; ctx.fill(); } }
+function drawShell(cv){ const ctx=setup(cv); if(!ctx) return; const cx=180, cy=98;
+  const ball=new Path2D(); ball.arc(cx,cy,62,0,7); emboss(ctx,ball,C.shell,5);
+  ctx.beginPath(); ctx.arc(cx,cy,54,0,7); ctx.fillStyle=C.cavity; ctx.fill();
+  stars(ctx,cx,cy,41,16,6.5);
+  ctx.beginPath(); ctx.arc(cx,cy,21,0,7); ctx.fillStyle="#6B7380"; ctx.fill();
+  ctx.fillStyle="#4A515C"; ctx.fill(rr(cx-30,cy+64,60,24,8));
+  ctx.strokeStyle="#B07A3A"; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cx,cy+66); ctx.lineTo(cx,cy+22); ctx.stroke();
+  callout(ctx,"Gwiazdki",62,24,cx-29,cy-29);
+  callout(ctx,"Ładunek rozrywający",284,20,cx+10,cy-8);
+  callout(ctx,"Lont opóźniający",290,150,cx+3,cy+44);
+  callout(ctx,"Ładunek wyrzucający",82,206,cx-24,cy+80);
+}
+
+// ---------- lot pocisku ----------
+const Y0=262, YT=92, BX=180, TB=75;
+const shellY=s=>{ if(s<=5) return Y0; const f=clamp((s-5)/(TB-5),0,1); return lerp(Y0,YT,1-(1-f)*(1-f)); };
+function flyPhase(s){ return s==0?0:s<12?1:s<TB?2:s<84?3:4; }
+function drawFly(cv,s){ const ctx=setup(cv); if(!ctx) return;
+  ctx.save(); ctx.clip(rr(8,8,344,326,18)); night(ctx,8,8,344,326); ctx.fillStyle="#2B3341"; ctx.fillRect(8,300,344,34);
+  // moździerz
+  ctx.fillStyle="#7A818C"; ctx.fill(rr(BX-15,248,30,58,3)); ctx.fillStyle="#2B3341"; ctx.fillRect(BX-10,250,20,6);
+  calloutL(ctx,"Moździerz",86,262,BX-16,272);
+  if(s>=2&&s<14){ const a=1-Math.abs(s-6)/8; ctx.save(); ctx.shadowColor="#F5A03A"; ctx.shadowBlur=20; ctx.beginPath(); ctx.arc(BX,246,10+10*a,0,7); ctx.fillStyle=rgba("#F5A03A",clamp(a,0,1)*.9); ctx.fill(); ctx.restore(); }
+  const y=shellY(s);
+  if(s>5&&s<TB+4){ ctx.setLineDash([2,6]); ctx.strokeStyle="rgba(245,160,58,.55)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(BX,246); ctx.lineTo(BX,Math.max(y+14,YT)); ctx.stroke(); ctx.setLineDash([]); }
+  if(s<TB){ const ball=new Path2D(); ball.arc(BX,y,12,0,7); ctx.fillStyle=C.shell; ctx.fill(ball);
+    if(s>=1){ ctx.beginPath(); ctx.arc(BX,y+12,3,0,7); ctx.fillStyle="#F5A03A"; ctx.fill(); }
+    if(s>0) lab(ctx,"Pocisk",BX+22,y,{weight:700}); }
+  else { const f=(s-TB)/(100-TB), R=12+96*(1-Math.pow(1-f,2));
+    if(f<.3){ ctx.save(); ctx.shadowColor="#FFFFFF"; ctx.shadowBlur=24; ctx.beginPath(); ctx.arc(BX,YT,16*(1-f/.3)+4,0,7); ctx.fillStyle=rgba("#FFFFFF",1-f/.3); ctx.fill(); ctx.restore(); }
+    ctx.save(); ctx.shadowBlur=8; for(let k=0;k<16;k++){ const a=k/16*Math.PI*2, c=k%2?GREEN:RED; ctx.shadowColor=c;
+      for(let j=0;j<4;j++){ const r=R*(1-j*.12); ctx.beginPath(); ctx.arc(BX+r*Math.cos(a),YT+r*Math.sin(a),Math.max(.8,3-j*.6),0,7); ctx.fillStyle=rgba(c,1-j*.22); ctx.fill(); } }
+    ctx.restore();
+    if(s>=84) lab(ctx,"Gwiazdki",BX,YT+R+20,{align:"center",weight:700}); }
+  // wskaźnik lontu
+  const left=s<5?1:clamp(1-(s-5)/(TB-5),0,1);
+  lab(ctx,"LONT",300,32,{size:12,weight:700,align:"center"});
+  ctx.fillStyle="#3A4352"; ctx.fill(rr(268,44,64,10,5));
+  if(left>0){ ctx.fillStyle="#B07A3A"; ctx.fill(rr(268,44,Math.max(10,64*left),10,5)); if(s>=1){ ctx.beginPath(); ctx.arc(268+Math.max(10,64*left)-3,49,4,0,7); ctx.fillStyle="#F5A03A"; ctx.fill(); } }
+  else lab(ctx,"spalony",300,66,{size:12,align:"center"});
+  ctx.restore(); }
+
+// ---------- błysk i huk ----------
+const VS=331, RX0=44, RX1=330, RXd=d=>lerp(RX0,RX1,d/3);
+function drawSound(cv,d){ const ctx=setup(cv); if(!ctx) return; const H=245, gy=184;
+  ctx.save(); ctx.clip(rr(8,8,344,H-16,18)); night(ctx,8,8,344,H-16); ctx.fillStyle="#2B3341"; ctx.fillRect(8,gy,344,H);
+  // widz
+  ctx.fillStyle=LIGHT; ctx.beginPath(); ctx.arc(RX0,gy-42,8,0,7); ctx.fill(); ctx.fill(rr(RX0-8,gy-32,16,32,6));
+  const bx=RXd(d), by=58, t=d*1000/VS;
+  // światło
+  ctx.strokeStyle="rgba(245,215,110,.8)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(RX0+6,gy-46); ctx.stroke();
+  // dźwięk
+  ctx.setLineDash([3,5]); ctx.strokeStyle="rgba(200,207,217,.55)"; ctx.lineWidth=1.5;
+  for(const r of [30,44,58]){ ctx.beginPath(); ctx.arc(bx,by,r,Math.PI*.55,Math.PI*.95); ctx.stroke(); } ctx.setLineDash([]);
+  burst(ctx,bx,by,22,GOLD,14);
+  const lx=clamp(bx,70,290);
+  lab(ctx,"huk po ok. "+t.toFixed(1).replace(".",",")+" s",lx,20,{align:"center",weight:700,color:"#FFFFFF"});
+  lab(ctx,"światło: od razu",RX0+18,gy-14,{color:"#F5D76E",weight:700});
+  // linijka
+  const ry=gy+22; ctx.strokeStyle=LIGHT; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(RX0,ry); ctx.lineTo(RX1,ry); ctx.stroke();
+  for(let k=0;k<=3;k++){ const x=RXd(k); ctx.beginPath(); ctx.moveTo(x,ry-5); ctx.lineTo(x,ry+5); ctx.stroke(); lab(ctx,k?k+" km":"0",x,ry+17,{size:12,align:"center"}); }
+  ctx.beginPath(); ctx.moveTo(bx,by+26); ctx.lineTo(bx,ry); ctx.strokeStyle="rgba(245,192,42,.35)"; ctx.setLineDash([2,4]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(bx,ry,4.5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  ctx.restore(); }
+
+// ---------- ekrany ----------
+let hookP=0, hookRaf=0;
+const hookOn=K.toggle("tg-hook",["Odpal fajerwerk","Od początku"],on=>animHook(on?1:0));
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); if(target) haptic("success"); return; }
+  const t0=performance.now(); haptic("success");
+  const step=now=>{ const f=clamp((now-t0)/1100,0,1); hookP=f; drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:259,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Stuknij niebo, żeby odpalić"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+const TX_SALT=["Pociągnij jedną z soli w górę, do płomienia. Każda zabarwi go inaczej. Na słoikach są skróty nazw metali: Sr, Ba, Cu, Na.",
+  "Stront świeci na czerwono. To z nim robi się czerwone gwiazdki.",
+  "Bar daje zieleń. Gwiazdki z barem rozbłyskują na zielono.",
+  "Miedź daje niebieski, ale tylko w odpowiednim związku i niezbyt gorącym płomieniu. Inaczej świeci raczej zielononiebiesko.",
+  "Sód świeci na żółto. Daje złote i żółte gwiazdki."];
+function updSalt(){ const i=+$("sl-salt").value; $("ro-salt").textContent=i?`${SALT[i].n} · ${SALT[i].w}`:"Bez soli";
+  $("tx-salt").textContent=TX_SALT[i]; drawSalt($("cv-salt"),i); }
+K.hot("cv-salt",[...JX.map((x,k)=>({x:x-32,y:JY-8,w:64,h:84,pull:{axis:"y",dist:-18,fn:()=>setRange("sl-salt",k+1)},
+    hides:k==0?["sl-salt"]:undefined,hint:k==0?"Pociągnij sól w górę, do płomienia":undefined})),
+  {x:70,y:10,w:220,h:236,tap:()=>setRange("sl-salt",0),hint:"Stuknij płomień, żeby go oczyścić"}]);
+K.bind("sl-salt",updSalt); K.onShow["s-salt"]=updSalt;
+
+const TX_JUMP=["Elektron siedzi na najniższym poziomie. Płomień dostarcza ciepła. Przesuń palcem w prawo.",
+  "Ciepło podnosi elektron na wyższy poziom. Nie może stanąć w połowie. Pomiędzy poziomami elektron po prostu nie może być.",
+  "Atom jest wzbudzony: ma nadmiar energii. Długo tak nie wytrzyma.",
+  "Elektron spada z powrotem i oddaje energię jako porcję światła. Barwa zależy od wielkości spadku."];
+function jumpPhase(s){ return s<=30?0:s<=45?1:s<=65?2:3; }
+let lastJ=-1;
+function updJump(){ const s=+$("sl-jump").value, cu=metalCu(), ph=jumpPhase(s);
+  $("ro-jump").textContent=["1 · Ciepło","2 · Skok w górę","3 · Atom wzbudzony","4 · Spadek i światło"][ph];
+  $("tx-jump").textContent= ph==3 ? (cu?"Schody miedzi są wysokie: duży spadek, dużo energii naraz. Wychodzi światło niebieskie.":"Schody strontu są niskie: mały spadek, mało energii. Wychodzi światło czerwone.")+" Uproszczenie: często świecą drobne grupki atomów, ale zasada jest ta sama. Stuknij przełącznik u góry, żeby porównać." : TX_JUMP[ph];
+  if(lastJ>=0&&ph!=lastJ) haptic("selection"); lastJ=ph; drawJump($("cv-jump"),s,cu); }
+const metalCu=K.toggle("tg-metal",["Pokaż schody miedzi","Pokaż schody strontu"],()=>updJump());
+K.hot("cv-jump",[{x:20,y:4,w:150,h:38,tap:()=>{ if(metalCu()) $("tg-metal").click(); },hides:["tg-metal"],hint:"Stuknij stront albo miedź"},
+  {x:190,y:4,w:150,h:38,tap:()=>{ if(!metalCu()) $("tg-metal").click(); }},
+  {x:0,y:44,w:360,h:287,drag:{slider:"sl-jump",axis:"x"},hides:["sl-jump"],hint:"Przesuń palcem w prawo"}]);
+K.bind("sl-jump",updJump); K.onShow["s-jump"]=updJump;
+
+let lastB=-1;
+function updBlue(){ const t=+$("sl-temp").value, st=blueState(t);
+  $("ro-blue").textContent="Płomień: "+["za chłodny","w sam raz","za gorący"][st];
+  $("tx-blue").textContent=["Za chłodno. Niebieski jest blady.",
+    "W sam raz. Czysty, mocny niebieski. Ten zakres jest wąski.",
+    "Za gorąco. Związek miedzi się rozpada, a inne światło zalewa niebieski."][st];
+  if(lastB>=0&&st!=lastB) haptic("selection"); lastB=st; drawBlue($("cv-blue"),t); }
+K.hot("cv-blue",[{x:0,y:0,w:360,h:252,drag:{slider:"sl-temp",axis:"x"},hides:["sl-temp"],hint:"Przesuń palcem w prawo: goręcej"}]);
+K.bind("sl-temp",updBlue); K.onShow["s-blue"]=updBlue;
+
+let lastF=-1;
+function updFly(){ const s=+$("sl-fly").value, ph=flyPhase(s), h=Math.round((Y0-shellY(Math.min(s,TB)))/(Y0-YT)*300/10)*10;
+  $("ro-fly").textContent=["W rurze","Start","Lot · "+h+" m","Wybuch · ok. 300 m","Gwiazdki lecą"][ph];
+  $("tx-fly").textContent=["Pocisk siedzi w moździerzu. Pociągnij go palcem w górę.",
+    "Ładunek wyrzucający spala się i gaz wypycha pocisk z rury. Lont w środku już się pali.",
+    "Pocisk leci w górę i zwalnia. Lont w środku pali się, odmierzając czas lotu.",
+    "Lont doszedł do ładunku rozrywającego. Pocisk pęka blisko najwyższego punktu.",
+    "Gwiazdki rozlatują się na boki i świecą barwą swoich metali."][ph];
+  if(lastF>=0&&ph!=lastF) haptic(ph==3?"success":"selection"); lastF=ph; drawFly($("cv-fly"),s); }
+K.hot("cv-fly",[{x:8,y:8,w:344,h:326,drag:{slider:"sl-fly",axis:"y",invert:true},hides:["sl-fly"],hint:"Pociągnij pocisk palcem w górę"}]);
+K.bind("sl-fly",updFly); K.onShow["s-shell"]=()=>drawShell($("cv-shell")); K.onShow["s-fly"]=updFly;
+
+function updSound(){ const n=+$("sl-dist").value, d=n/10, t=d*1000/VS, ds=d.toFixed(1).replace(".",","), ts=t.toFixed(1).replace(".",",");
+  $("ro-sound").textContent=d<1?`Odległość: ${n*100} m`:`Odległość: ${ds} km`;
+  $("tx-sound").textContent=`Błysk widzisz od razu. Huk dociera po ok. ${ts} s.`+(d<=.5?" Z bliska błysk i huk są prawie razem.":d>=2?" Zdążysz spokojnie policzyć sekundy.":"");
+  drawSound($("cv-sound"),d); }
+K.hot("cv-sound",[{x:0,y:0,w:360,h:245,drag:{slider:"sl-dist",axis:"x"},hides:["sl-dist"],hint:"Przesuń wybuch palcem w bok"}]);
+K.bind("sl-dist",updSound); K.onShow["s-sound"]=updSound;
+
+K.start();
+</script>
+</body></html>
