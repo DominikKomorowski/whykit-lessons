@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego lód jest śliski?</title>
+<script type="application/json" id="meta">{"number":30,"slug":"ice-skates","title":{"pl":"Dlaczego lód jest śliski?","en":"Why is ice slippery?"},"release_date":"2026-12-28","icon":"figure.skating","category":"Świat","tell":"Szkolne wyjaśnienie śliskiego lodu nie tłumaczy jazdy na łyżwach w mrozie."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #030 · Świat</p>
+  <h1>Dlaczego lód jest śliski?</h1>
+  <p>Szyba i lód są gładkie i twarde. Płoza łyżwy (metalowe ostrze pod butem) sunie po lodzie lekko. Po szybie szłoby jej dużo ciężej.</p>
+  <p>Szkolna zasada mówi, że ciężar łyżwiarza topi lód pod ostrzem. A łyżwy suną też przy −25 °C, gdzie nacisk nie może stopić lodu.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Łyżwa na tafli lodu"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Ruszaj</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Co pomaga płozie łyżwy sunąć po lodzie, nawet w duży mróz?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Nacisk łyżwy topi lód nawet w mrozie i woda smaruje płozę</button>
+    <button class="opt" data-i="1">Cząsteczki na wierzchu lodu trzymają się słabo i łatwo się ruszają</button>
+    <button class="opt" data-i="2">Lód jest gładszy niż każda szyba, więc nic go nie hamuje</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy wierzchu lodu.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>Stara teoria: nacisk</h2>
+  <p>Pod dużym naciskiem lód topi się w trochę niższej temperaturze niż 0 °C. Stąd wzięła się dawna teoria: łyżwiarz naciska płozą, lód pod nią topi się, a woda działa jak smar.</p>
+  <p>Sęk w tym, że nacisk łyżwiarza na cienkiej płozie (kilkaset atmosfer, wg obliczeń z 1886 r. ok. 466) obniża temperaturę topnienia tylko o ok. 3,5 °C. A na łyżwach jeździ się też przy dużo większym mrozie.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.78" aria-label="Termometr lodu i strefa, w której sam nacisk mógłby stopić lód"></canvas></div>
+  <div class="center"><span class="readout" id="ro-press">Lód: −10 °C</span></div>
+  <input type="range" id="sl-press" min="-30" max="0" step="1" value="-10" aria-label="Temperatura lodu">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-press" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Szerokość strefy na rysunku jest poglądowa.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-layer" hidden>
+  <h2>Luźny wierzch lodu</h2>
+  <p>Lód to woda ułożona w regularną siatkę. Każda cząsteczka wody jest w niej połączona z czterema sąsiednimi.</p>
+  <p>Na samym wierzchu sąsiadów jest mniej. Cząsteczki są tam słabiej związane i drgają mocniej.</p>
+  <p>Według badań z 2018 r. część z nich toczy się po powierzchni jak maleńkie kulki. Takie kulki mogą ułatwiać płozie ślizg.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Ważnym powodem jest luźny wierzch lodu. Zobacz, jak zmienia się z temperaturą." data-no="Twój typ: „{typ}”. To nie to. Nacisk topi lód tylko przy małym mrozie, a gładkość nie wystarcza: szyba też jest gładka. Ważnym powodem jest luźny wierzch lodu."></div>
+  <div class="card"><canvas id="cv-layer" data-h="0.86" aria-label="Przekrój lodu: siatka cząsteczek, na wierzchu cząsteczki luźne i ruchliwe"></canvas></div>
+  <div class="center"><span class="readout" id="ro-layer">Lód: −10 °C</span></div>
+  <input type="range" id="sl-layer" min="-30" max="0" step="1" value="-10" aria-label="Temperatura lodu">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-layer" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Głębiej: skąd ta „skórka”</summary><div>
+    <p>Zjawisko nazywa się topnieniem powierzchniowym. Wierzch wielu ciał stałych zaczyna się „rozluźniać” poniżej ich temperatury topnienia. Lód robi to wyraźnie.</p>
+    <p>Dziś tę warstewkę bada się m.in. światłem odbitym od lodu i symulacjami na komputerze.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Ruch też grzeje</h2>
+  <p>Gdy płoza sunie, tarcie zamienia część ruchu w ciepło. Potrzyj dłonie, a poczujesz to samo.</p>
+  <p>To ciepło może stopić bardzo cienką warstewkę lodu tuż pod płozą. Im szybciej jedziesz, tym więcej ciepła w każdej sekundzie.</p>
+  <p>Uczeni wciąż się spierają, co liczy się bardziej: luźny wierzch lodu czy ciepło z tarcia. Najpewniej działają razem.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.66" aria-label="Płoza sunąca po lodzie i ciepło z tarcia pod nią"></canvas></div>
+  <div class="center"><span class="readout" id="ro-heat">Prędkość: 10 km/h</span></div>
+  <input type="range" id="sl-heat" min="0" max="40" step="1" value="10" aria-label="Prędkość łyżwiarza">
+  <div class="scale"><span>stoi</span><span>20 km/h</span><span>40 km/h</span></div>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek jest poglądowy: warstewka jest naprawdę o wiele cieńsza.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-best" hidden>
+  <h2>Najlepsza temperatura</h2>
+  <p>Badacze z Holandii i Niemiec zmierzyli tarcie na lodzie w różnych temperaturach. Najmniejsze wyszło przy ok. −7 °C. Mniej więcej taki lód utrzymuje się na torach do łyżwiarstwa szybkiego.</p>
+  <p>Przy dużym mrozie cząsteczki na wierzchu ruszają się słabiej, więc lód mniej się ślizga. Blisko 0 °C, tuż przy temperaturze topnienia, lód robi się miękki i płoza bardziej się w niego wcina.</p>
+  <div class="card"><canvas id="cv-best" data-h="0.82" aria-label="Wykres: tarcie na lodzie w zależności od temperatury, najmniejsze około minus 7 stopni"></canvas></div>
+  <div class="center"><span class="readout" id="ro-best">Lód: −7 °C</span></div>
+  <input type="range" id="sl-best" min="-30" max="0" step="1" value="-7" aria-label="Temperatura lodu">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-best" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Kształt krzywej jest uproszczony. Pokazuje tylko, gdzie tarcie jest najmniejsze.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o śliski lód. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Siarczysty mróz</h2>
+  <p>Na zamarzniętym jeziorze jest −25 °C, a ludzie i tak jeżdżą na łyżwach. Co to mówi o starej teorii nacisku?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nic, bo w mrozie nacisk łyżwy jest po prostu większy</button>
+    <button class="opt">Że działa, bo każdy nacisk topi lód w każdym mrozie</button>
+    <button class="opt">Że nie wystarcza, bo nacisk topi lód tylko w małym mrozie</button>
+  </div>
+  <div class="fb" hidden data-ok="Nacisk obniża temperaturę topnienia tylko o kilka stopni. Przy −25 °C sam nie stopi lodu, a mimo to płoza sunie." data-no="Nacisk łyżwiarza nie zależy od mrozu i obniża temperaturę topnienia tylko o kilka stopni. Przy −25 °C sam nie stopi lodu, więc teoria nie wystarcza."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Szyba kontra lód</h2>
+  <p>Wypolerowana szyba jest gładka jak tafla lodu. Dlaczego łyżwa sunie po lodzie, a po szybie idzie jej dużo ciężej?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Wierzch lodu ma luźne, ruchliwe cząsteczki, a wierzch szyby nie</button>
+    <button class="opt">Szyba jest zawsze cieplejsza, więc mocniej hamuje metal płozy</button>
+    <button class="opt">Lód ma drobne rowki, w które wpasowuje się ostrze płozy</button>
+  </div>
+  <div class="fb" hidden data-ok="Liczy się nie gładkość, tylko wierzch. Na lodzie cząsteczki wody są tam słabo związane i łatwo się ruszają." data-no="Obie powierzchnie są gładkie. Różni je wierzch: na lodzie cząsteczki wody są tam słabo związane i łatwo się ruszają."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Szybka jazda</h2>
+  <p>Łyżwiarz przyspiesza z 10 do 30 km/h. Co dzieje się z ciepłem z tarcia pod płozą?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Znika, bo przy dużej prędkości płoza nie zdąży lodu ogrzać</button>
+    <button class="opt">Rośnie, bo w każdej sekundzie płoza przejeżdża dłuższy kawałek</button>
+    <button class="opt">Zostaje takie samo, bo ciepło zależy tylko od masy łyżwiarza</button>
+  </div>
+  <div class="fb" hidden data-ok="Im szybciej płoza sunie, tym więcej ciepła z tarcia powstaje w każdej sekundzie. To ciepło może stopić cienką warstewkę wody pod płozą." data-no="Ciepło z tarcia rośnie z prędkością: w każdej sekundzie płoza trze dłuższy kawałek lodu. To ciepło może stopić cienką warstewkę wody pod płozą."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Dwa lodowiska</h2>
+  <p>Na jednym lodowisku lód ma −7 °C, na drugim −30 °C. Gdzie łyżwy pojadą najlżej?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Przy −30 °C, bo zimniejszy lód jest twardszy i gładszy</button>
+    <button class="opt">Przy −7 °C, bo w dużym mrozie wierzch lodu jest mniej ruchliwy</button>
+    <button class="opt">Tak samo, bo temperatura lodu nie wpływa na tarcie</button>
+  </div>
+  <div class="fb" hidden data-ok="Pomiary pokazują najmniejsze tarcie przy ok. −7 °C. W dużym mrozie cząsteczki na wierzchu ruszają się słabiej i lód jest mniej śliski." data-no="Temperatura ma znaczenie. W dużym mrozie cząsteczki na wierzchu ruszają się słabiej, więc lód jest mniej śliski. Najmniejsze tarcie zmierzono przy ok. −7 °C."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Prawie zero stopni</h2>
+  <p>Na lodowisku pod chmurką lód ma prawie 0 °C. Łyżwiarze mówią, że jedzie się ciężko. Dlaczego?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Lód jest miękki i płoza bardziej się w niego wcina</button>
+    <button class="opt">Przy 0 °C wierzch lodu traci wszystkie luźne cząsteczki</button>
+    <button class="opt">Woda zamarza na płozie i robi z niej grubą warstwę lodu</button>
+  </div>
+  <div class="fb" hidden data-ok="Blisko 0 °C lód mięknie. Płoza wcina się w niego głębiej i musi go rozpychać, a to hamuje." data-no="Pomiary z 2018 r. pokazują, że blisko 0 °C lód mięknie, a płoza wcina się głębiej i musi go rozpychać."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>W 1860 r. Michael Faraday zbliżał do siebie dwa kawałki topniejącego lodu w wodzie o temperaturze 0 °C. Sklejały się w jeden przy najlżejszym zetknięciu, bez naciskania. Uznał, że na lodzie jest cienka warstewka podobna do wody, która w miejscu styku zamarza. Ten sam pomysł wraca dziś w badaniach śliskości.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, czemu lód jest śliski."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Nacisk łyżwy obniża temperaturę topnienia lodu tylko o kilka stopni, więc nie tłumaczy jazdy w dużym mrozie.</li>
+    <li>Na wierzchu lodu cząsteczki wody są słabiej związane i ruchliwe. Szyba takiego wierzchu nie ma.</li>
+    <li>W ruchu tarcie grzeje lód i może stopić cienką warstewkę pod płozą. Im szybciej, tym więcej ciepła. Uczeni wciąż ustalają, co liczy się bardziej.</li>
+    <li>Najmniejsze tarcie zmierzono przy ok. −7 °C. W dużym mrozie wierzch jest mniej ruchliwy, a blisko 0 °C płoza wcina się w miękki lód.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Teoria nacisku i jej słabość, rola ciepła z tarcia i warstwy powierzchniowej, spór o najważniejszy mechanizm: https://en.wikipedia.org/wiki/Ice#Friction_properties</p>
+    <p>Przegląd wyjaśnień śliskości lodu: nacisk 466 atm obniża temperaturę topnienia o ok. 3,5 °C, teoria nacisku od 1886 r., ciepło z tarcia, warstwa powierzchniowa, teoria nacisku przez prawie sto lat, doświadczenie Faradaya z 1860 r.: kawałki lodu w wodzie o 0 °C sklejają się przy lekkim zetknięciu: R. Rosenberg, „Why is ice slippery?”, Physics Today 58(12), 2005: https://aip.brightspotcdn.com/PTO.v58.i12.50_1.online.pdf</p>
+    <p>Najmniejsze tarcie ok. −7 °C jak na torach łyżwiarstwa szybkiego, cząsteczki toczące się po wierzchu lodu, płoza wcina się w miękki lód blisko 0 °C (zespół z Amsterdamu i Moguncji): https://iop.uva.nl/content/news/2018/05/the-slipperiness-of-ice-explained.html; B. Weber i in., J. Phys. Chem. Lett. 9, 2838 (2018): https://ir.amolf.nl/pub/10003/16396OA.pdf</p>
+    <p>Topnienie powierzchniowe poniżej temperatury topnienia: https://en.wikipedia.org/wiki/Premelting</p>
+    <p>Każda cząsteczka wody w lodzie związana z czterema sąsiadkami: https://en.wikipedia.org/wiki/Ice_Ih</p>
+    <p>Tarcie stali po lodzie ok. 0,03, szkła po metalu ok. 0,5–0,7 (tabela współczynników tarcia): https://www.engineeringtoolbox.com/friction-coefficients-d_778.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const ICE="#D7E8F5", ICE2="#BFD7EA", ICEL="#EEF6FC", BLADE="#8C939E", BOOT="#4A515C";
+const deg=v=>(v<0?"−":"")+Math.abs(v)+" °C";
+
+function iceSlab(ctx,x,y,w,h){ ctx.fillStyle=ICE; ctx.fill(rr(x,y,w,h,10)); ctx.fillStyle=ICEL; ctx.fill(rr(x,y,w,8,4));
+  ctx.strokeStyle="rgba(255,255,255,.7)"; ctx.lineWidth=1.5; for(let k=0;k<5;k++){ const sx=x+30+k*70; ctx.beginPath(); ctx.moveTo(sx,y+20); ctx.lineTo(sx+26,y+h-12); ctx.stroke(); } }
+// łyżwa: but + płoza, dół płozy w (x,y)
+function skate(ctx,x,y,s=1){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.fillStyle=BLADE; ctx.fill(rr(-70,-8,150,8,4));
+  ctx.fillStyle="#6E7580"; ctx.fillRect(-50,-26,8,18); ctx.fillRect(46,-26,8,18);
+  const b=new Path2D(); b.moveTo(-60,-26); b.lineTo(66,-26); b.quadraticCurveTo(72,-48,40,-54); b.lineTo(-10,-62); b.lineTo(-18,-112); b.lineTo(-58,-112); b.lineTo(-62,-40); b.closePath();
+  emboss(ctx,b,BOOT,4); ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=2;
+  for(let k=0;k<4;k++){ ctx.beginPath(); ctx.moveTo(-50,-96+k*12); ctx.lineTo(-24,-90+k*12); ctx.stroke(); }
+  ctx.restore(); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const y=160;
+  iceSlab(ctx,8,y,344,54);
+  const x=lerp(96,248,smooth(p));
+  if(p>0.02){ ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,y+3); ctx.lineTo(x-60,y+3); ctx.stroke();
+    for(let k=0;k<3;k++){ const yy=y-40-k*20; ctx.beginPath(); ctx.moveTo(x-100-k*10,yy); ctx.lineTo(x-80-k*10,yy); ctx.strokeStyle=`rgba(94,104,118,${.5-k*.12})`; ctx.stroke(); } }
+  skate(ctx,x,y);
+  text(ctx,p>0.5?"Sunie lekko":"Płoza na lodzie",180,30,{size:13,weight:700,align:"center",color:p>0.5?C.accent:C.sub}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const p0=hookP, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1200,0,1); hookP=lerp(p0,target,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Ruszaj","Od początku"],on=>{ if(on&&!$("s-hook").hidden) haptic("light"); animHook(on?1:0); });
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Stuknij łyżwę, żeby ruszyła"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- termometr: nacisk ----------
+const PZ=-4; // poglądowa granica strefy nacisku
+const TY=(v,t0,t1)=>lerp(t1,t0,(v+30)/30);
+function drawPress(cv,t){ const ctx=setup(cv); if(!ctx) return; const top=34, bot=246, X=70;
+  // skala
+  const Y=v=>TY(v,top,bot);
+  ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fillRect(X-26,Y(0),52,Y(PZ)-Y(0));
+  inset(ctx,X-9,top-8,18,bot-top+16,9);
+  ctx.beginPath(); ctx.arc(X,bot+20,14,0,7); ctx.fillStyle="#4B86C8"; ctx.fill();
+  ctx.fillStyle="#4B86C8"; ctx.fill(rr(X-5,Y(t),10,bot-Y(t)+14,5));
+  for(const v of [0,-10,-20,-30]){ ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+12,Y(v)); ctx.lineTo(X+20,Y(v)); ctx.stroke(); text(ctx,deg(v),X+26,Y(v),{size:12,color:C.sub}); }
+  text(ctx,"↑ tu nacisk mógłby",X+26,Y(PZ)+14,{size:12,weight:700,color:C.accent}); text(ctx,"topić lód",X+38,Y(PZ)+28,{size:12,weight:700,color:C.accent});
+  // płoza i lód po prawej
+  const ok=t>=PZ, bx=252, by=196;
+  ctx.fillStyle=ICE; ctx.fill(rr(186,by,150,46,10)); ctx.fillStyle=ICEL; ctx.fill(rr(186,by,150,6,3));
+  if(ok){ ctx.fillStyle="rgba(75,134,200,.55)"; ctx.fill(rr(206,by-3,100,6,3)); }
+  skate(ctx,256,by-1,.66);
+  for(const dx of [-20,0,20]) arrow(ctx,bx+dx-14,by-150,bx+dx-14,by-122,C.darkpart,2);
+  text(ctx,"nacisk",bx-14,by-162,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,ok?"woda pod płozą":"lód się nie topi",261,by+70,{size:13,weight:800,align:"center",color:ok?C.accent:C.bad});
+}
+let lastP=-1;
+function updPress(){ const t=+$("sl-press").value, ok=t>=PZ?1:0;
+  $("ro-press").textContent="Lód: "+deg(t);
+  $("tx-press").textContent=ok?"Dopiero tu, tuż przy 0 °C, nacisk łyżwiarza mógłby stopić odrobinę lodu. W większym mrozie już nie.":"Za zimno. Sam nacisk nie stopi tu lodu, a łyżwy i tak jeżdżą. Musi działać coś jeszcze.";
+  if(lastP>=0&&ok!=lastP) haptic("selection"); lastP=ok; drawPress($("cv-press"),t); }
+K.hot("cv-press",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-press",axis:"y",invert:true},hint:"Przesuń palcem w górę: cieplej"}]);
+K.bind("sl-press",updPress); K.onShow["s-press"]=updPress;
+
+// ---------- siatka cząsteczek ----------
+let layRaf=0;
+function mob(t){ return clamp((t+30)/30,0,1); } // 0 przy −30, 1 przy 0
+function drawLayer(cv,t,ph){ const ctx=setup(cv); if(!ctx) return; const m=mob(t);
+  ctx.fillStyle=ICE; ctx.fill(rr(8,92,344,206,14));
+  text(ctx,"powietrze",22,30,{size:12,color:C.sub}); text(ctx,"lód",22,286,{size:12,color:C.sub});
+  const cols=11, dx=30, x0=30;
+  for(let r=0;r<6;r++){ const y=270-r*32; const top=r>=4;
+    for(let c=0;c<cols;c++){ const x=x0+c*dx+(r%2?15:0); if(x>340) continue;
+      let jx=0,jy=0; if(top){ const a=(r==5?1:.45)*(2+m*7); jx=a*Math.sin(ph*1.7+c*2.1+r); jy=a*Math.cos(ph*1.3+c*1.7); }
+      // wiązania do sąsiadów niżej
+      if(r>0&&!(r==5&&m>.55&&c%3==0)){ ctx.strokeStyle=r==5?"rgba(75,134,200,"+(0.6-.4*m)+")":"rgba(75,134,200,.5)"; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?0:-15),y+32); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?30:15),y+32); ctx.stroke(); }
+      let rx=x+jx, ry=y+jy; if(r==5&&m>.55&&c%3==0){ rx+=Math.sin(ph*.6+c)*10*m; ry-=16*m; }
+      ctx.beginPath(); ctx.arc(rx,ry,8,0,7); ctx.fillStyle=top?(r==5?C.accent:"#7FA6D6"):"#5E7FA8"; ctx.fill();
+      ctx.beginPath(); ctx.arc(rx-2.5,ry-2.5,2.5,0,7); ctx.fillStyle="rgba(255,255,255,.55)"; ctx.fill(); } }
+  callout(ctx,"Luźny wierzch",250,40,282,104);
+  callout(ctx,"Sztywna siatka",276,302,252,240);
+}
+function updLayer(){ const t=+$("sl-layer").value, m=mob(t);
+  $("ro-layer").textContent="Lód: "+deg(t);
+  $("tx-layer").textContent=m<.35?"W dużym mrozie wierzchnie cząsteczki rzadko się przemieszczają.":m<.85?"Cząsteczki na wierzchu drgają, a niektóre toczą się po powierzchni. Mogą ułatwiać płozie ślizg.":"Blisko 0 °C luźna warstewka jest najgrubsza. Ale lód robi się też miękki, o czym dalej.";
+  drawLayer($("cv-layer"),t,performance.now()/400); }
+function loopLayer(){ cancelAnimationFrame(layRaf); if(K.reduced()){ updLayer(); return; }
+  const step=()=>{ if($("s-layer").hidden) return; drawLayer($("cv-layer"),+$("sl-layer").value,performance.now()/400); layRaf=requestAnimationFrame(step); }; layRaf=requestAnimationFrame(step); }
+K.hot("cv-layer",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-layer",axis:"x"},hint:"Przesuń palcem w bok: cieplej lub zimniej"}]);
+K.bind("sl-layer",updLayer); K.onShow["s-layer"]=()=>{ updLayer(); loopLayer(); }; K.onHide["s-layer"]=()=>cancelAnimationFrame(layRaf);
+
+// ---------- ciepło z tarcia ----------
+let heatRaf=0, heatX=0;
+function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f=v/40;
+  iceSlab(ctx,8,y,344,60);
+  // smugi ruchu na lodzie
+  if(v>0){ ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=2; for(let k=0;k<6;k++){ const x=((k*64-ph*v*1.4)%384+384)%384-12; ctx.beginPath(); ctx.moveTo(x,y+24+(k%3)*10); ctx.lineTo(x+18,y+24+(k%3)*10); ctx.stroke(); } }
+  // warstewka
+  if(v>0){ ctx.fillStyle=`rgba(75,134,200,${.25+.6*f})`; ctx.fill(rr(110,y-2,150,3+7*f,3)); }
+  // ciepło
+  if(v>0){ ctx.save(); ctx.globalAlpha=.35+.65*f; for(let k=0;k<4;k++){ const x=130+k*36; ctx.strokeStyle="#E07A3C"; ctx.lineWidth=2.2; ctx.beginPath();
+      for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
+  skate(ctx,186,y-2,.95);
+  text(ctx,v==0?"stoi: brak ciepła z tarcia":"ciepło z tarcia",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
+  if(v>0) callout(ctx,"cienka warstewka wody",300,y+76,236,y+2);
+}
+function updHeat(){ const v=+$("sl-heat").value;
+  $("ro-heat").textContent=v==0?"Stoi w miejscu":"Prędkość: "+v+" km/h";
+  $("tx-heat").textContent=v==0?"Bez ruchu nie ma ciepła z tarcia. Zostaje tylko luźny wierzch lodu.":v<15?"Powoli: tarcie daje trochę ciepła, warstewka jest bardzo cienka.":"Szybko: w każdej sekundzie powstaje więcej ciepła, więc warstewka może być grubsza.";
+  drawHeat($("cv-heat"),v,performance.now()/1000); }
+function loopHeat(){ cancelAnimationFrame(heatRaf); if(K.reduced()){ updHeat(); return; }
+  const step=()=>{ if($("s-heat").hidden) return; drawHeat($("cv-heat"),+$("sl-heat").value,performance.now()/1000); heatRaf=requestAnimationFrame(step); }; heatRaf=requestAnimationFrame(step); }
+K.hot("cv-heat",[{x:0,y:0,w:360,h:238,drag:{slider:"sl-heat",axis:"x"},hint:"Przesuń palcem w prawo: szybciej"}]);
+K.bind("sl-heat",updHeat); K.onShow["s-heat"]=()=>{ updHeat(); loopHeat(); }; K.onHide["s-heat"]=()=>cancelAnimationFrame(heatRaf);
+
+// ---------- wykres: tarcie a temperatura ----------
+const GX0=46, GX1=338, GY0=232, GY1=52;
+const fr=t=>{ const a=t+7; return a<0?0.25+0.25*Math.pow(-a/23,1.3):0.25+0.65*Math.pow(a/7,1.6); };
+const GX=t=>lerp(GX0,GX1,(t+30)/30), GY=f=>lerp(GY0,GY1,clamp(f,0,1));
+function drawBest(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,280,16);
+  text(ctx,"TARCIE NA LODZIE",22,32,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(GX0,GY1-6); ctx.lineTo(GX0,GY0); ctx.lineTo(GX1,GY0); ctx.stroke();
+  text(ctx,"więcej",GX0+6,GY1-2,{size:12,color:C.sub});
+  for(const v of [-30,-20,-10,0]) text(ctx,deg(v),GX(v),GY0+18,{size:12,align:"center",color:C.sub});
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.lineTo(GX1,GY0); ctx.lineTo(GX0,GY0); ctx.closePath(); ctx.fillStyle="rgba(90,139,200,.18)"; ctx.fill();
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.beginPath(); ctx.moveTo(GX(-7),GY0); ctx.lineTo(GX(-7),GY(fr(-7))); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"najmniej: ok. −7 °C",GX(-7)-8,GY(fr(-7))+26,{size:12,weight:700,align:"right",color:C.ink});
+  text(ctx,"lód mało ruchliwy",GX(-22),GY(.86),{size:12,align:"center",color:C.sub});
+  text(ctx,"płoza się wcina",GX(-2.5)-8,GY(.97)+2,{size:12,align:"right",color:C.sub});
+  const x=GX(t), y=GY(fr(t)); ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
+}
+let lastB=-1;
+function bestZone(t){ return t<=-14?0:t<=-3?1:2; }
+function updBest(){ const t=+$("sl-best").value, z=bestZone(t);
+  $("ro-best").textContent="Lód: "+deg(t);
+  $("tx-best").textContent=["Duży mróz: cząsteczki na wierzchu słabo się ruszają. Tarcie rośnie.","Okolice −7 °C: tu tarcie jest najmniejsze. Łyżwy jadą najlżej.","Blisko 0 °C: lód mięknie, płoza wcina się głębiej i musi go rozpychać."][z];
+  if(lastB>=0&&z!=lastB) haptic("selection"); lastB=z; drawBest($("cv-best"),t); }
+K.hot("cv-best",[{x:GX0-10,y:GY1-20,w:GX1-GX0+20,h:GY0-GY1+30,drag:{slider:"sl-best",axis:"x"},hint:"Przeciągnij kropkę w bok"}]);
+K.bind("sl-best",updBest); K.onShow["s-best"]=updBest;
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego płatek śniegu ma sześć ramion?</title>
+<script type="application/json" id="meta">{"number":32,"slug":"snowflake","title":{"pl":"Dlaczego płatek śniegu ma sześć ramion?","en":"Why does a snowflake have six arms?"},"release_date":"2026-12-30","icon":"snowflake","category":"Świat","tell":"Kształt płatka śniegu zdradza, jak zimno było w chmurze, w której urósł."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #032 · Świat</p>
+  <h1>Dlaczego płatek śniegu ma sześć ramion?</h1>
+  <p>Płatki śniegu mają różne wzory: jedne wyglądają jak liście paproci, inne jak płaskie płytki. Ale prawie wszystkie wzorzyste płatki mają dokładnie sześć ramion. Nie pięć, nie osiem.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Płatek śniegu, który rośnie na tle nieba"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Wyhoduj płatek</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Skąd u płatka śniegu sześć ramion?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">Lód już w środku jest ułożony w sześciokąty</button>
+    <button class="opt" data-i="1">Wiatr w chmurze łamie płatek na sześć części</button>
+    <button class="opt" data-i="2">Sześć małych kryształków zlepia się w gwiazdkę</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy siatce lodu.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-hex" hidden>
+  <h2>Sześciokąty w lodzie</h2>
+  <p>Płatek śniegu rodzi się w chmurze. Na drobince pyłu zamarza maleńka kropelka wody. Potem kryształek rośnie, bo para wodna z powietrza osiada na nim od razu jako lód.</p>
+  <p>W lodzie cząsteczki wody łączą się w siatkę z sześciokątnych pierścieni. Kryształ rośnie tak, jak jest ułożony w środku: też w sześciokąt. Najprostszy kryształek śniegu to więc sześciokątna płytka.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sześć ramion bierze się z siatki lodu. Oddal widok i zobacz, jak drobne sześciokąty dają kształt płatka." data-no="Twój typ: „{typ}”. To nie to. Śnieżynka nie powstaje z łamania ani ze zlepiania. Rośnie jako jeden kryształ, a sześć ramion bierze się z siatki lodu."></div>
+  <div class="card"><canvas id="cv-hex" data-h="0.86" aria-label="Siatka cząsteczek wody w lodzie i sześciokątna płytka kryształu"></canvas></div>
+  <div class="center"><span class="readout" id="ro-hex">Widok: cząsteczki</span></div>
+  <input type="range" id="sl-hex" min="0" max="100" step="1" value="0" aria-label="Oddalenie widoku: od cząsteczek do kryształka">
+  <div class="scale"><span>cząsteczki</span><span>kryształek</span></div>
+  <p class="sub" id="tx-hex" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek jest uproszczony: siatkę lodu pokazano płasko, z góry.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-arms" hidden>
+  <h2>Rogi rosną najszybciej</h2>
+  <p>Kryształek rośnie, bo łapie parę wodną z powietrza wokół. Sześć rogów płytki wystaje najdalej w wilgotne powietrze, więc łapie jej najwięcej.</p>
+  <p>Rogi rosną szybciej niż boki i robią się z nich ramiona. Na ramionach powstają nowe rogi, a z nich boczne gałązki.</p>
+  <div class="card"><canvas id="cv-arms" data-h="0.86" aria-label="Płytka zamienia się w gwiazdkę: ramiona rosną z rogów"></canvas></div>
+  <div class="center"><span class="readout" id="ro-arms">Płytka</span></div>
+  <input type="range" id="sl-arms" min="0" max="100" step="1" value="0" aria-label="Czas wzrostu kryształka">
+  <div class="scale"><span>płytka</span><span>ramiona</span><span>gałązki</span></div>
+  <p class="sub" id="tx-arms" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-temp" hidden>
+  <h2>Kształt zależy od mrozu</h2>
+  <p>Japoński fizyk Ukichiro Nakaya hodował kryształki śniegu w laboratorium. Odkrył, że kształt zależy głównie od temperatury, a to, jak bardzo się rozgałęzi, od wilgotności.</p>
+  <p>Przy lekkim mrozie rosną płytki, przy ok. −5 °C słupki i igiełki, a przy silniejszym mrozie znów płytki. Duże gwiazdki z gałązkami rosną w okolicy −15 °C, gdy powietrze jest bardzo wilgotne. Przesuń suwak i sprawdź.</p>
+  <div class="card"><canvas id="cv-temp" data-h="0.8" aria-label="Pasek temperatur i kształt kryształka przy wybranej temperaturze"></canvas></div>
+  <div class="center"><span class="readout" id="ro-temp">Chmura: −15 °C</span></div>
+  <input type="range" id="sl-temp" min="-30" max="0" step="1" value="-15" aria-label="Temperatura w chmurze">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-temp" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Granice są przybliżone. Rysunek przy −15 °C pokazuje bardzo wilgotną chmurę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-same" hidden>
+  <h2>Ramiona do siebie podobne</h2>
+  <p>Płatek rośnie w chmurze przez kilkadziesiąt minut. W tym czasie trafia na miejsca cieplejsze i zimniejsze, wilgotne i suche. Gdy warunki się zmieniają, zmienia się też sposób wzrostu ramion.</p>
+  <p>Sześć ramion jednego płatka rośnie w tym samym czasie i w tych samych warunkach, więc zmieniają się razem. Drugi płatek leci inną drogą, dlatego jego wzór jest inny.</p>
+  <div class="card"><canvas id="cv-same" data-h="0.9" aria-label="Dwa płatki lecą przez chmurę różnymi drogami i dostają różne wzory"></canvas></div>
+  <button class="chip" id="tg-same" aria-pressed="false">Pokaż drugi płatek</button>
+  <h3>A skoro o śniegu: dlaczego jest biały?</h3>
+  <p>Pojedynczy kryształek lodu jest prawie przezroczysty. W zaspie są jednak miliony kryształków i powietrze między nimi.</p>
+  <p>Światło odbija się i załamuje na ich licznych ściankach, aż rozproszy się na wszystkie strony. Światło słoneczne składa się z wielu barw. Śnieg rozprasza je wszystkie prawie tak samo, więc razem dają biel.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o płatki śniegu. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Gwiazdka na kartce</h2>
+  <p>Na świątecznej kartce narysowano płatek śniegu z ośmioma ramionami. Dlaczego prawdziwy płatek zwykle tak nie wygląda?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Bo osiem ramion łamie się od wiatru, a sześć zostaje</button>
+    <button class="opt">Bo para wodna osiada tylko na sześciu ściankach kropelki</button>
+    <button class="opt">Bo siatka lodu jest sześciokątna, więc ramion jest sześć</button>
+  </div>
+  <div class="fb" hidden data-ok="Siatka lodu składa się z sześciokątnych pierścieni. Kryształ powtarza ten kształt, więc gwiazdka ma sześć ramion, nie osiem." data-no="Nie chodzi o wiatr ani o kształt kropelki. Siatka lodu jest sześciokątna, a kryształ powtarza ten kształt: wychodzi sześć ramion."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Skąd ramiona?</h2>
+  <p>Sześciokątna płytka zamienia się w gwiazdkę. Dlaczego ramiona wyrastają z rogów, a nie ze środka boków?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Rogi wystają dalej w wilgotne powietrze i łapią więcej pary</button>
+    <button class="opt">Rogi są najzimniejsze, bo tam wiatr chłodzi kryształek</button>
+    <button class="opt">Na rogach siatka lodu jest luźna, więc łatwo pęka</button>
+  </div>
+  <div class="fb" hidden data-ok="Kryształek rośnie z pary wodnej. Rogi sięgają najdalej w wilgotne powietrze, łapią jej najwięcej i rosną najszybciej." data-no="Chodzi o parę wodną, z której rośnie kryształek. Rogi sięgają najdalej w wilgotne powietrze, więc łapią jej najwięcej i rosną najszybciej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Laboratorium śniegu</h2>
+  <p>Chcesz wyhodować w laboratorium duże gwiazdki z gałązkami. Jak ustawisz komorę?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ok. −5 °C i bardzo wilgotne powietrze</button>
+    <button class="opt">Ok. −15 °C i bardzo wilgotne powietrze</button>
+    <button class="opt">Ok. −15 °C i bardzo suche powietrze</button>
+  </div>
+  <div class="fb" hidden data-ok="Temperatura decyduje o kształcie, wilgotność o gałązkach. Gwiazdki z gałązkami rosną w okolicy −15 °C przy bardzo wilgotnym powietrzu." data-no="Przy ok. −5 °C rosną słupki i igiełki, a w suchym powietrzu gałązek jest mało. Gwiazdki z gałązkami potrzebują ok. −15 °C i bardzo wilgotnego powietrza."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Dwa płatki z jednej chmury</h2>
+  <p>Ramiona jednego płatka są do siebie bardzo podobne. Dwa płatki z tej samej chmury mają jednak różne wzory. Dlaczego?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Każdy płatek ma inną siatkę lodu w środku</button>
+    <button class="opt">Płatki z jednej chmury ważą różnie, więc rosną inaczej</button>
+    <button class="opt">Płatki lecą przez chmurę różnymi drogami</button>
+  </div>
+  <div class="fb" hidden data-ok="Sześć ramion jednego płatka przeżywa te same zmiany temperatury i wilgotności. Inny płatek leci inną drogą, więc rośnie inaczej." data-no="Siatka lodu jest wszędzie ta sama. Różnice dają warunki: ramiona jednego płatka rosną razem, a płatki lecą przez chmurę różnymi drogami."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Biały, choć z lodu</h2>
+  <p>Sopel lodu jest przezroczysty, a zaspa śniegu biała. Oba są z lodu. Skąd ta różnica?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">W zaspie światło rozprasza się na milionach ścianek kryształków</button>
+    <button class="opt">Śnieg zawiera biały pył, wokół którego rosły kryształki</button>
+    <button class="opt">W płatkach jest więcej powietrza, które samo jest białe</button>
+  </div>
+  <div class="fb" hidden data-ok="Kryształki i powietrze między nimi tworzą miliony ścianek. Światło rozprasza się na nich we wszystkie strony, wszystkie barwy prawie po równo, więc śnieg jest biały." data-no="Drobinki pyłu są maleńkie, a powietrze jest przezroczyste. Biel daje rozpraszanie światła na milionach ścianek kryształków, wszystkich barw prawie po równo."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Wilson Bentley, Amerykanin z rodzinnej farmy w stanie Vermont, w 1885 r. jako pierwszy znany fotograf zrobił szczegółowe zdjęcie pojedynczego płatka śniegu. Przez całe życie zrobił ponad 5000 takich zdjęć. Nazywano go „Snowflake Bentley”, czyli „Bentley od płatków śniegu”.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, skąd sześć ramion."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>W lodzie cząsteczki wody tworzą siatkę z sześciokątów. Kryształek powtarza ten kształt, więc ma sześć ramion.</li>
+    <li>Rogi płytki wystają w wilgotne powietrze i łapią najwięcej pary, więc rosną w ramiona i gałązki.</li>
+    <li>Kształt zależy od temperatury: przy ok. −5 °C słupki i igiełki, przy ok. −15 °C i dużej wilgotności gwiazdki z gałązkami.</li>
+    <li>Ramiona jednego płatka rosną razem w tych samych warunkach. Płatki lecą różnymi drogami, więc różnią się wzorem. Śnieg jest biały przez rozpraszanie światła.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Kryształ powstaje z pary na drobince pyłu, sześciokątna symetria z budowy lodu, kształt zależy od temperatury i wilgotności (płytki, słupki, gwiazdki), droga przez chmurę i różne wzory, biel śniegu: https://en.wikipedia.org/wiki/Snowflake</p>
+    <p>Diagram Nakai (kształt zależy od temperatury i wilgotności): K. Libbrecht, Caltech: http://www.snowcrystals.com/morphology/morphology.html</p>
+    <p>Lód Ih: sześciokątne pierścienie cząsteczek wody: https://en.wikipedia.org/wiki/Ice_Ih</p>
+    <p>Ukichiro Nakaya i sztuczne kryształki śniegu: https://en.wikipedia.org/wiki/Ukichiro_Nakaya</p>
+    <p>Kropelka zamarza na drobince pyłu, cały wzrost płatka trwa ok. 30–45 minut: https://science.utah.edu/faculty/faculty-research/how-snowflakes-get-their-intricate-shape/; tabela kształtów od temperatury: https://en.wikipedia.org/wiki/Snowflake#Morphology; rogi rosną szybciej (gałęzienie): http://www.snowcrystals.com/branching/branching.html; najładniejsze gwiazdki ok. −15 °C: http://www.snowcrystals.com/guide/guide.html</p>
+    <p>Wilson Bentley: pierwsza znana osoba, która szczegółowo sfotografowała płatki (1885 r.), farma w Jericho w Vermoncie, ponad 5000 zdjęć, przydomek „Snowflake”: https://en.wikipedia.org/wiki/Wilson_Bentley</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const SKY="#2E3D55", FLK="#F4F8FC", FLE="#9FC2E6";
+function hexPath(cx,cy,r,rot=0){ const p=new Path2D(); for(let k=0;k<6;k++){ const a=rot+k*Math.PI/3; const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a); k?p.lineTo(x,y):p.moveTo(x,y); } p.closePath(); return p; }
+// płatek: plate = promień płytki, arm = długość ramion, br = gałązki 0..1, seed = wariant gałązek
+function flake(ctx,cx,cy,plate,arm,br,seed=0,col=FLK){ ctx.save(); ctx.translate(cx,cy);
+  ctx.fillStyle=col; ctx.strokeStyle=FLE; ctx.lineWidth=1.2;
+  for(let k=0;k<6;k++){ ctx.save(); ctx.rotate(k*Math.PI/3-Math.PI/2);
+    if(arm>0){ const w=Math.max(2.5,plate*.28); ctx.beginPath(); ctx.moveTo(0,-w/2); ctx.lineTo(plate+arm,-w*.35); ctx.lineTo(plate+arm+w*.6,0); ctx.lineTo(plate+arm,w*.35); ctx.lineTo(0,w/2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      const n=Math.floor(br*4); for(let j=0;j<n;j++){ const t=(j+1)/(n+1); const x=plate+arm*t; const L=arm*(.42-.25*t)*(seed%2?.7+.3*Math.sin(j+seed):1)*smooth(br*4-j);
+        for(const s of [-1,1]){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+L*.5,s*L*.87); ctx.lineWidth=Math.max(1.5,w*.55); ctx.strokeStyle=col; ctx.stroke(); ctx.lineWidth=1.2; } } }
+    ctx.restore(); }
+  if(plate>0){ const P=hexPath(0,0,plate,-Math.PI/2+Math.PI/6*0); ctx.fillStyle=col; ctx.fill(P); ctx.strokeStyle=FLE; ctx.stroke(P);
+    if(plate>12){ ctx.strokeStyle="rgba(159,194,230,.7)"; ctx.stroke(hexPath(0,0,plate*.55,-Math.PI/2)); } }
+  ctx.restore(); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const H=259;
+  ctx.fillStyle=SKY; ctx.fill(rr(8,8,344,H-16,18));
+  ctx.fillStyle="rgba(244,248,252,.5)"; [[40,40,2],[300,60,2.5],[70,200,1.8],[320,200,2],[260,30,1.5],[110,110,1.6],[230,220,2]].forEach(([x,y,r])=>{ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); });
+  const g=smooth(p); flake(ctx,180,130,lerp(8,14,g),lerp(0,84,g),g,0);
+  if(p==0) text(ctx,"Kryształek",180,232,{size:12.5,weight:700,align:"center",color:"#C8D4E6"}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const t0=performance.now(), p0=hookP; haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/2200,0,1); hookP=lerp(p0,1,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Wyhoduj płatek","Od początku"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:259,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Stuknij, żeby płatek urósł"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- siatka lodu ----------
+function drawHex(cv,z){ const ctx=setup(cv); if(!ctx) return; const f=z/100, s=lerp(26,5,smooth(f)), cx=180, cy=150;
+  inset(ctx,8,8,344,294,18); ctx.save(); ctx.clip(rr(8,8,344,294,18));
+  const R=s; // promień pierścienia
+  const dx=R*Math.sqrt(3), dy=R*1.5, lim=f<.5?400:lerp(140,98,smooth((f-.5)*2));
+  const inside=(x,y)=>{ const X=Math.abs(x-cx), Y=Math.abs(y-cy); return Y<=lim*Math.sqrt(3)/2 && X*Math.sqrt(3)/2+Y/2<=lim*Math.sqrt(3)/2; };
+  for(let j=-30;j<=30;j++) for(let i=-30;i<=30;i++){ const x=cx+i*dx+(j%2?dx/2:0), y=cy+j*dy; if(x<-20||x>380||y<-20||y>330) continue; if(f>.5&&!inside(x,y)) continue;
+    ctx.strokeStyle=f>.5?"rgba(90,139,200,.35)":"rgba(90,139,200,.75)"; ctx.lineWidth=f>.5?1:2; ctx.stroke(hexPath(x,y,R,Math.PI/6));
+    if(f<.5){ for(let k=0;k<6;k++){ const a=Math.PI/6+k*Math.PI/3; if(k>1) continue; const ox=x+R*Math.cos(a), oy=y+R*Math.sin(a);
+      ctx.beginPath(); ctx.arc(ox,oy,R*.26,0,7); ctx.fillStyle="#E05A4F"; ctx.fill(); } } }
+  if(f>.5){ const P=hexPath(cx,cy,lim,0); ctx.fillStyle=`rgba(244,248,252,${smooth((f-.5)*2)*.8})`; ctx.fill(P); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(P); }
+  ctx.restore();
+  if(f<.35){ callout(ctx,"cząsteczka wody",270,30,cx+dx/2+R*Math.cos(Math.PI/6)*0,cy-R); callout(ctx,"sześciokątny pierścień",90,286,cx,cy+4); }
+  else if(f>.8) text(ctx,"sześciokątna płytka",cx,286,{size:13,weight:800,align:"center",color:C.accent});
+}
+function updHex(){ const z=+$("sl-hex").value, ph=z<35?0:z<=80?1:2;
+  $("ro-hex").textContent="Widok: "+["cząsteczki","siatka","kryształek"][ph];
+  $("tx-hex").textContent=["Każdy czerwony punkt to cząsteczka wody. Łączą się w pierścienie po sześć. Przesuń w prawo, żeby oddalić widok.","Pierścienie łączą się w siatkę, która ciągnie się we wszystkie strony. Gdy obrócisz ją o jedną szóstą okrążenia (60 stopni), wygląda tak samo.","Z daleka siatka daje sześciokątną płytkę. To zaczątek płatka: ma sześć rogów i sześć boków."][ph];
+  drawHex($("cv-hex"),z); }
+K.hot("cv-hex",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-hex",axis:"x"},hint:"Przesuń palcem w prawo: oddal"}]);
+K.bind("sl-hex",updHex); K.onShow["s-hex"]=updHex;
+
+// ---------- ramiona ----------
+function drawArms(cv,t){ const ctx=setup(cv); if(!ctx) return; const f=t/100, cx=180, cy=150;
+  ctx.fillStyle=SKY; ctx.fill(rr(8,8,344,294,18));
+  const plate=lerp(30,22,smooth(f*2)), arm=f<.15?0:lerp(0,92,smooth((f-.15)/.6)), br=clamp((f-.5)/.5,0,1);
+  flake(ctx,cx,cy,plate,arm,br,0);
+  // para wodna
+  ctx.fillStyle="rgba(200,220,245,.55)";
+  for(let k=0;k<24;k++){ const a=k*.79, r=128+18*Math.sin(k*1.7); const x=cx+r*Math.cos(a), y=cy+r*.95*Math.sin(a); if(y<14||y>296) continue; ctx.beginPath(); ctx.arc(x,y,2.4,0,7); ctx.fill(); }
+  if(f<.3){ for(let k=0;k<6;k++){ const a=k*Math.PI/3-Math.PI/2; arrow(ctx,cx+(plate+40)*Math.cos(a),cy+(plate+40)*Math.sin(a),cx+(plate+10)*Math.cos(a),cy+(plate+10)*Math.sin(a),"#9CC0FF",2); }
+    text(ctx,"para wodna",cx,28,{size:12.5,weight:700,align:"center",color:"#C8D4E6"}); }
+}
+function updArms(){ const t=+$("sl-arms").value, ph=t<15?0:t<50?1:2;
+  $("ro-arms").textContent=["Płytka","Ramiona","Gałązki"][ph];
+  $("tx-arms").textContent=["Płytka łapie parę ze wszystkich stron, ale rogi sięgają najdalej. Przesuń w prawo.","Rogi wyprzedziły boki i zamieniły się w sześć ramion. Rosną dalej, bo wciąż wystają najdalej.","Na ramionach pojawiają się nowe rogi. Z nich wyrastają boczne gałązki, wszystkie pod kątem 60 stopni."][ph];
+  drawArms($("cv-arms"),t); }
+K.hot("cv-arms",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-arms",axis:"x"},hint:"Przesuń palcem w prawo: niech rośnie"}]);
+K.bind("sl-arms",updArms); K.onShow["s-arms"]=updArms;
+
+// ---------- temperatura (diagram Nakai) ----------
+function zone(t){ return t>-4?0:t>-10?1:t>-12?2:t>=-18?3:t>=-22?2:4; }
+const ZN=[{n:"cienkie płytki",c:"#B9D3EE"},{n:"słupki i igiełki",c:"#D9C9F0"},{n:"płytki",c:"#B9D3EE"},{n:"gwiazdki z gałązkami",c:"#A6C8F0"},{n:"słupki i płytki",c:"#D9C9F0"}];
+function column(ctx,cx,cy,len,w){ ctx.fillStyle=FLK; ctx.strokeStyle=FLE; ctx.lineWidth=1.5; const p=new Path2D();
+  p.moveTo(cx-w,cy-len/2); p.lineTo(cx-w/2,cy-len/2-w*.5); p.lineTo(cx+w/2,cy-len/2-w*.5); p.lineTo(cx+w,cy-len/2); p.lineTo(cx+w,cy+len/2); p.lineTo(cx+w/2,cy+len/2+w*.5); p.lineTo(cx-w/2,cy+len/2+w*.5); p.lineTo(cx-w,cy+len/2); p.closePath();
+  ctx.fill(p); ctx.stroke(p); ctx.beginPath(); ctx.moveTo(cx,cy-len/2-w*.5); ctx.lineTo(cx,cy+len/2+w*.5); ctx.strokeStyle="rgba(159,194,230,.8)"; ctx.stroke(); }
+function drawTemp(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  // pasek
+  const x0=24, x1=336, y=40, X=v=>lerp(x0,x1,(v+30)/30);
+  const bands=[[-30,-22,4],[-22,-18,2],[-18,-12,3],[-12,-10,2],[-10,-4,1],[-4,0,0]];
+  bands.forEach(([a,b,z])=>{ ctx.fillStyle=ZN[z].c; ctx.fillRect(X(a),y,X(b)-X(a),22); });
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.strokeRect(x0,y,x1-x0,22);
+  for(const v of [-30,-20,-10,0]) text(ctx,(v?"−":"")+Math.abs(v)+" °C",X(v),y+38,{size:12,align:"center",color:C.sub});
+  ctx.beginPath(); ctx.moveTo(X(t),y-4); ctx.lineTo(X(t)-7,y-14); ctx.lineTo(X(t)+7,y-14); ctx.closePath(); ctx.fillStyle=C.ink; ctx.fill();
+  // kształt
+  ctx.fillStyle=SKY; ctx.fill(rr(70,98,220,180,18));
+  const z=zone(t), cx=180, cy=188;
+  if(z==0) flake(ctx,cx,cy,52,0,0);
+  else if(z==1){ column(ctx,cx-40,cy,110,9); column(ctx,cx+6,cy+6,80,14); column(ctx,cx+50,cy-4,120,6); }
+  else if(z==2) flake(ctx,cx,cy,40,14,0);
+  else if(z==3) flake(ctx,cx,cy,12,64,1,1);
+  else { column(ctx,cx-36,cy,60,16); flake(ctx,cx+40,cy,30,0,0); }
+  text(ctx,ZN[z].n,cx,292,{size:13,weight:800,align:"center",color:C.ink});
+}
+let lastT=-1;
+function updTemp(){ const t=+$("sl-temp").value, z=zone(t);
+  $("ro-temp").textContent="Chmura: "+(t?"−":"")+Math.abs(t)+" °C";
+  $("tx-temp").textContent=["Tuż poniżej zera: rosną cienkie sześciokątne płytki.","Ok. −5 °C kryształki rosną wzdłuż, w słupki i igiełki. Gwiazdek tu nie będzie.","Mróz średni: znowu płaskie płytki, czasem z krótkimi ramionami.","Ok. −15 °C przy dużej wilgotności rosną duże gwiazdki z gałązkami, takie jak na kartkach.","Bardzo zimno: rosną głównie małe słupki i płytki."][z];
+  if(lastT>=0&&z!=lastT) haptic("selection"); lastT=z; drawTemp($("cv-temp"),t); }
+K.hot("cv-temp",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-temp",axis:"x"},hint:"Przesuń palcem w bok: zmień temperaturę"}]);
+K.bind("sl-temp",updTemp); K.onShow["s-temp"]=updTemp;
+
+// ---------- dwa płatki ----------
+let sameP=0, sameRaf=0;
+function path(ctx,pts,col,p){ ctx.strokeStyle=col; ctx.lineWidth=2.5; ctx.setLineDash([5,5]); ctx.beginPath(); const n=Math.max(1,Math.floor(p*(pts.length-1)));
+  pts.slice(0,n+1).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); ctx.setLineDash([]); }
+const PA=[[110,20],[80,70],[120,120],[90,170],[110,226]], PB=[[250,20],[290,60],[240,100],[290,150],[250,226]];
+function drawSame(cv,two){ const ctx=setup(cv); if(!ctx) return;
+  ctx.fillStyle=SKY; ctx.fill(rr(8,8,344,316,18));
+  ctx.fillStyle="rgba(90,139,200,.25)"; ctx.fill(rr(16,52,328,46,12)); ctx.fillStyle="rgba(224,122,60,.18)"; ctx.fill(rr(16,124,328,46,12));
+  text(ctx,"zimniej, wilgotno",24,64,{size:12,color:"#C8D4E6"}); text(ctx,"cieplej, sucho",24,136,{size:12,color:"#E8C4A8"});
+  path(ctx,PA,"#C8D4E6",1); flake(ctx,110,266,10,40,1,0);
+  text(ctx,"płatek 1",110,318,{size:12.5,weight:700,align:"center",color:"#C8D4E6"});
+  if(two){ path(ctx,PB,"#9CC0FF",sameP); if(sameP>=1){ flake(ctx,250,266,20,26,.5,1,"#E8F1FB"); text(ctx,"płatek 2",250,318,{size:12.5,weight:700,align:"center",color:"#9CC0FF"}); } }
+}
+function animSame(on){ cancelAnimationFrame(sameRaf); const cv=$("cv-same");
+  if(!on||K.reduced()||$("s-same").hidden){ sameP=on?1:0; drawSame(cv,on); return; }
+  const t0=performance.now(); sameP=0;
+  const step=now=>{ sameP=clamp((now-t0)/1400,0,1); drawSame(cv,true); if(sameP<1) sameRaf=requestAnimationFrame(step); else haptic("light"); };
+  sameRaf=requestAnimationFrame(step); }
+const sameOn=K.toggle("tg-same",["Pokaż drugi płatek","Ukryj drugi płatek"],on=>animSame(on));
+K.hot("cv-same",[{x:0,y:0,w:360,h:324,tap:()=>$("tg-same").click(),hides:["tg-same"],hint:"Stuknij, żeby wypuścić drugi płatek"}]);
+K.onShow["s-same"]=()=>{ cancelAnimationFrame(sameRaf); sameP=sameOn()?1:0; drawSame($("cv-same"),sameOn()); };
+K.onHide["s-same"]=()=>{ cancelAnimationFrame(sameRaf); sameP=sameOn()?1:0; };
+
+K.start();
+</script>
+</body></html>

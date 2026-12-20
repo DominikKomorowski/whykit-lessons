@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why is ice slippery?</title>
+<script type="application/json" id="meta">{"number":30,"slug":"ice-skates","title":{"pl":"Dlaczego lód jest śliski?","en":"Why is ice slippery?"},"release_date":"2026-12-28","icon":"figure.skating","category":"World","tell":"The school explanation of slippery ice can't explain skating in hard frost."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #030 · World</p>
+  <h1>Why is ice slippery?</h1>
+  <p>Glass and ice are both smooth and hard. A skate blade (the metal edge under the boot) glides easily on ice. On glass it would go much harder.</p>
+  <p>The school rule says the skater's weight melts the ice under the blade. Yet skates glide even at −25 °C, where pressure can't melt ice.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="A skate on a sheet of ice"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Go</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>What helps a skate blade glide on ice, even in hard frost?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">The skate's pressure melts ice even in frost, and the water lubricates the blade</button>
+    <button class="opt" data-i="1">Molecules on the ice surface are weakly held and move easily</button>
+    <button class="opt" data-i="2">Ice is smoother than any glass, so nothing slows the blade</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the ice surface.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>The old theory: pressure</h2>
+  <p>Under high pressure, ice melts at a slightly lower temperature than 0 °C. That led to an old theory: the skater presses with the blade, the ice under it melts, and the water acts as a lubricant.</p>
+  <p>The catch: a skater's pressure on a thin blade (a few hundred atmospheres, about 466 by an 1886 calculation) lowers the melting point by only about 3.5 °C. Yet people skate in much harder frost.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.78" aria-label="Ice thermometer and the zone where pressure alone could melt ice"></canvas></div>
+  <div class="center"><span class="readout" id="ro-press">Ice: −10 °C</span></div>
+  <input type="range" id="sl-press" min="-30" max="0" step="1" value="-10" aria-label="Ice temperature">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-press" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The width of the zone in the drawing is illustrative.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-layer" hidden>
+  <h2>The loose surface of ice</h2>
+  <p>Ice is water arranged in a regular lattice. Each water molecule in it is bonded to four neighbours.</p>
+  <p>At the very surface there are fewer neighbours. The molecules there are more weakly bound and vibrate more.</p>
+  <p>According to 2018 research, some of them roll over the surface like tiny balls. These balls may help the blade glide.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. An important reason is the loose surface of ice. See how it changes with temperature." data-no="Your guess: “{typ}”. Not quite. Pressure melts ice only in light frost, and smoothness isn't enough: glass is smooth too. An important reason is the loose surface of ice."></div>
+  <div class="card"><canvas id="cv-layer" data-h="0.86" aria-label="Cross-section of ice: a lattice of molecules, with loose, mobile molecules on top"></canvas></div>
+  <div class="center"><span class="readout" id="ro-layer">Ice: −10 °C</span></div>
+  <input type="range" id="sl-layer" min="-30" max="0" step="1" value="-10" aria-label="Ice temperature">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-layer" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Deeper: where this “skin” comes from</summary><div>
+    <p>The effect is called surface melting (premelting). The surface of many solids starts to “loosen” below their melting point. Ice does it clearly.</p>
+    <p>Today this layer is studied with light reflected off ice and with computer simulations, among other methods.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Motion heats too</h2>
+  <p>As the blade glides, friction turns part of the motion into heat. Rub your hands together and you'll feel the same.</p>
+  <p>That heat can melt a very thin layer of ice right under the blade. The faster you go, the more heat each second.</p>
+  <p>Scientists still argue about which matters more: the loose ice surface or frictional heat. Most likely they work together.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.66" aria-label="A blade gliding on ice with frictional heat under it"></canvas></div>
+  <div class="center"><span class="readout" id="ro-heat">Speed: 10 km/h</span></div>
+  <input type="range" id="sl-heat" min="0" max="40" step="1" value="10" aria-label="Skater speed">
+  <div class="scale"><span>still</span><span>20 km/h</span><span>40 km/h</span></div>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The drawing is illustrative: the layer is really much thinner.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-best" hidden>
+  <h2>The best temperature</h2>
+  <p>Researchers from the Netherlands and Germany measured friction on ice at different temperatures. It was lowest at about −7 °C. Speed-skating rinks keep their ice at roughly that temperature.</p>
+  <p>In hard frost the surface molecules move less, so the ice is less slippery. Near 0 °C, just at the melting point, the ice gets soft and the blade digs into it more.</p>
+  <div class="card"><canvas id="cv-best" data-h="0.82" aria-label="Chart: friction on ice by temperature, lowest at about minus 7 degrees"></canvas></div>
+  <div class="center"><span class="readout" id="ro-best">Ice: −7 °C</span></div>
+  <input type="range" id="sl-best" min="-30" max="0" step="1" value="-7" aria-label="Ice temperature">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-best" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The curve's shape is simplified. It only shows where friction is lowest.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about slippery ice. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Bitter frost</h2>
+  <p>On a frozen lake it is −25 °C, and people still skate. What does that say about the old pressure theory?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nothing, because in frost the skate's pressure is simply greater</button>
+    <button class="opt">That it works, because any pressure melts ice in any frost</button>
+    <button class="opt">That it isn't enough, because pressure melts ice only in light frost</button>
+  </div>
+  <div class="fb" hidden data-ok="Pressure lowers the melting point by only a few degrees. At −25 °C it can't melt ice by itself, and yet the blade glides." data-no="A skater's pressure doesn't depend on the frost and lowers the melting point by only a few degrees. At −25 °C it can't melt ice by itself, so the theory isn't enough."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Glass versus ice</h2>
+  <p>Polished glass is as smooth as a sheet of ice. Why does a skate glide on ice but go much harder on glass?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The ice surface has loose, mobile molecules, and the glass surface doesn't</button>
+    <button class="opt">Glass is always warmer, so it brakes the metal blade more</button>
+    <button class="opt">Ice has tiny grooves that the blade fits into</button>
+  </div>
+  <div class="fb" hidden data-ok="What counts is not smoothness but the surface. On ice, the water molecules there are weakly bound and move easily." data-no="Both surfaces are smooth. The difference is the surface: on ice, the water molecules there are weakly bound and move easily."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Fast skating</h2>
+  <p>A skater speeds up from 10 to 30 km/h. What happens to the frictional heat under the blade?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It disappears, because at high speed the blade has no time to warm the ice</button>
+    <button class="opt">It grows, because each second the blade travels a longer stretch</button>
+    <button class="opt">It stays the same, because heat depends only on the skater's mass</button>
+  </div>
+  <div class="fb" hidden data-ok="The faster the blade glides, the more frictional heat each second. That heat can melt a thin layer of water under the blade." data-no="Frictional heat grows with speed: each second the blade rubs a longer stretch of ice. That heat can melt a thin layer of water under the blade."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Two rinks</h2>
+  <p>On one rink the ice is at −7 °C, on the other −30 °C. Where will skates glide most easily?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">At −30 °C, because colder ice is harder and smoother</button>
+    <button class="opt">At −7 °C, because in hard frost the ice surface is less mobile</button>
+    <button class="opt">The same, because ice temperature doesn't affect friction</button>
+  </div>
+  <div class="fb" hidden data-ok="Measurements show the lowest friction at about −7 °C. In hard frost the surface molecules move less and the ice is less slippery." data-no="Temperature matters. In hard frost the surface molecules move less, so the ice is less slippery. The lowest friction was measured at about −7 °C."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Almost zero degrees</h2>
+  <p>On an outdoor rink the ice is almost 0 °C. Skaters say it feels heavy going. Why?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The ice is soft and the blade digs into it more</button>
+    <button class="opt">At 0 °C the ice surface loses all its loose molecules</button>
+    <button class="opt">Water freezes on the blade and coats it in a thick layer of ice</button>
+  </div>
+  <div class="fb" hidden data-ok="Near 0 °C ice softens. The blade digs in deeper and has to push it aside, and that slows it down." data-no="Measurements from 2018 show that near 0 °C ice softens, and the blade digs in deeper and has to push it aside."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In 1860 Michael Faraday brought two pieces of melting ice together in water at 0 °C. They stuck into one at the lightest touch, without pressing. He concluded that ice has a thin water-like layer that freezes where the pieces touch. The same idea returns today in research on slipperiness.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know why ice is slippery."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A skate's pressure lowers the melting point of ice by only a few degrees, so it can't explain skating in hard frost.</li>
+    <li>On the ice surface, water molecules are more weakly bound and mobile. Glass has no such surface.</li>
+    <li>In motion, friction heats the ice and can melt a thin layer under the blade. The faster, the more heat. Scientists are still working out which matters more.</li>
+    <li>The lowest friction was measured at about −7 °C. In hard frost the surface is less mobile, and near 0 °C the blade digs into soft ice.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>The pressure theory and its weakness, the role of frictional heat and the surface layer, the debate over the main mechanism: https://en.wikipedia.org/wiki/Ice#Friction_properties</p>
+    <p>Review of explanations of ice slipperiness: 466 atm lowers the melting point by about 3.5 °C, the pressure theory from 1886, frictional heat, the surface layer, the pressure theory for almost a hundred years, Faraday's 1860 experiment: pieces of ice in water at 0 °C stick at a light touch: R. Rosenberg, „Why is ice slippery?”, Physics Today 58(12), 2005: https://aip.brightspotcdn.com/PTO.v58.i12.50_1.online.pdf</p>
+    <p>Lowest friction at about −7 °C as on speed-skating rinks, molecules rolling over the ice surface, the blade digs into soft ice near 0 °C (team from Amsterdam and Mainz): https://iop.uva.nl/content/news/2018/05/the-slipperiness-of-ice-explained.html; B. Weber et al., J. Phys. Chem. Lett. 9, 2838 (2018): https://ir.amolf.nl/pub/10003/16396OA.pdf</p>
+    <p>Surface melting below the melting point: https://en.wikipedia.org/wiki/Premelting</p>
+    <p>Each water molecule in ice is bonded to four neighbours: https://en.wikipedia.org/wiki/Ice_Ih</p>
+    <p>Friction of steel on ice about 0.03, glass on metal about 0.5–0.7 (table of friction coefficients): https://www.engineeringtoolbox.com/friction-coefficients-d_778.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const ICE="#D7E8F5", ICE2="#BFD7EA", ICEL="#EEF6FC", BLADE="#8C939E", BOOT="#4A515C";
+const deg=v=>(v<0?"−":"")+Math.abs(v)+" °C";
+
+function iceSlab(ctx,x,y,w,h){ ctx.fillStyle=ICE; ctx.fill(rr(x,y,w,h,10)); ctx.fillStyle=ICEL; ctx.fill(rr(x,y,w,8,4));
+  ctx.strokeStyle="rgba(255,255,255,.7)"; ctx.lineWidth=1.5; for(let k=0;k<5;k++){ const sx=x+30+k*70; ctx.beginPath(); ctx.moveTo(sx,y+20); ctx.lineTo(sx+26,y+h-12); ctx.stroke(); } }
+// łyżwa: but + płoza, dół płozy w (x,y)
+function skate(ctx,x,y,s=1){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.fillStyle=BLADE; ctx.fill(rr(-70,-8,150,8,4));
+  ctx.fillStyle="#6E7580"; ctx.fillRect(-50,-26,8,18); ctx.fillRect(46,-26,8,18);
+  const b=new Path2D(); b.moveTo(-60,-26); b.lineTo(66,-26); b.quadraticCurveTo(72,-48,40,-54); b.lineTo(-10,-62); b.lineTo(-18,-112); b.lineTo(-58,-112); b.lineTo(-62,-40); b.closePath();
+  emboss(ctx,b,BOOT,4); ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=2;
+  for(let k=0;k<4;k++){ ctx.beginPath(); ctx.moveTo(-50,-96+k*12); ctx.lineTo(-24,-90+k*12); ctx.stroke(); }
+  ctx.restore(); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const y=160;
+  iceSlab(ctx,8,y,344,54);
+  const x=lerp(96,248,smooth(p));
+  if(p>0.02){ ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,y+3); ctx.lineTo(x-60,y+3); ctx.stroke();
+    for(let k=0;k<3;k++){ const yy=y-40-k*20; ctx.beginPath(); ctx.moveTo(x-100-k*10,yy); ctx.lineTo(x-80-k*10,yy); ctx.strokeStyle=`rgba(94,104,118,${.5-k*.12})`; ctx.stroke(); } }
+  skate(ctx,x,y);
+  text(ctx,p>0.5?"Gliding easily":"Blade on ice",180,30,{size:13,weight:700,align:"center",color:p>0.5?C.accent:C.sub}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const p0=hookP, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1200,0,1); hookP=lerp(p0,target,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Go","Start over"],on=>{ if(on&&!$("s-hook").hidden) haptic("light"); animHook(on?1:0); });
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tap the skate to make it go"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- termometr: nacisk ----------
+const PZ=-4; // poglądowa granica strefy nacisku
+const TY=(v,t0,t1)=>lerp(t1,t0,(v+30)/30);
+function drawPress(cv,t){ const ctx=setup(cv); if(!ctx) return; const top=34, bot=246, X=70;
+  // skala
+  const Y=v=>TY(v,top,bot);
+  ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fillRect(X-26,Y(0),52,Y(PZ)-Y(0));
+  inset(ctx,X-9,top-8,18,bot-top+16,9);
+  ctx.beginPath(); ctx.arc(X,bot+20,14,0,7); ctx.fillStyle="#4B86C8"; ctx.fill();
+  ctx.fillStyle="#4B86C8"; ctx.fill(rr(X-5,Y(t),10,bot-Y(t)+14,5));
+  for(const v of [0,-10,-20,-30]){ ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+12,Y(v)); ctx.lineTo(X+20,Y(v)); ctx.stroke(); text(ctx,deg(v),X+26,Y(v),{size:12,color:C.sub}); }
+  text(ctx,"↑ here pressure could",X+26,Y(PZ)+14,{size:12,weight:700,color:C.accent}); text(ctx,"melt ice",X+38,Y(PZ)+28,{size:12,weight:700,color:C.accent});
+  // płoza i lód po prawej
+  const ok=t>=PZ, bx=252, by=196;
+  ctx.fillStyle=ICE; ctx.fill(rr(186,by,150,46,10)); ctx.fillStyle=ICEL; ctx.fill(rr(186,by,150,6,3));
+  if(ok){ ctx.fillStyle="rgba(75,134,200,.55)"; ctx.fill(rr(206,by-3,100,6,3)); }
+  skate(ctx,256,by-1,.66);
+  for(const dx of [-20,0,20]) arrow(ctx,bx+dx-14,by-150,bx+dx-14,by-122,C.darkpart,2);
+  text(ctx,"pressure",bx-14,by-162,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,ok?"water under the blade":"ice doesn't melt",261,by+70,{size:13,weight:800,align:"center",color:ok?C.accent:C.bad});
+}
+let lastP=-1;
+function updPress(){ const t=+$("sl-press").value, ok=t>=PZ?1:0;
+  $("ro-press").textContent="Ice: "+deg(t);
+  $("tx-press").textContent=ok?"Only here, right near 0 °C, could a skater's pressure melt a little ice. In harder frost it can't.":"Too cold. Pressure alone won't melt ice here, yet skates still glide. Something else must be at work.";
+  if(lastP>=0&&ok!=lastP) haptic("selection"); lastP=ok; drawPress($("cv-press"),t); }
+K.hot("cv-press",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-press",axis:"y",invert:true},hint:"Slide up: warmer"}]);
+K.bind("sl-press",updPress); K.onShow["s-press"]=updPress;
+
+// ---------- siatka cząsteczek ----------
+let layRaf=0;
+function mob(t){ return clamp((t+30)/30,0,1); } // 0 przy −30, 1 przy 0
+function drawLayer(cv,t,ph){ const ctx=setup(cv); if(!ctx) return; const m=mob(t);
+  ctx.fillStyle=ICE; ctx.fill(rr(8,92,344,206,14));
+  text(ctx,"air",22,30,{size:12,color:C.sub}); text(ctx,"ice",22,286,{size:12,color:C.sub});
+  const cols=11, dx=30, x0=30;
+  for(let r=0;r<6;r++){ const y=270-r*32; const top=r>=4;
+    for(let c=0;c<cols;c++){ const x=x0+c*dx+(r%2?15:0); if(x>340) continue;
+      let jx=0,jy=0; if(top){ const a=(r==5?1:.45)*(2+m*7); jx=a*Math.sin(ph*1.7+c*2.1+r); jy=a*Math.cos(ph*1.3+c*1.7); }
+      // wiązania do sąsiadów niżej
+      if(r>0&&!(r==5&&m>.55&&c%3==0)){ ctx.strokeStyle=r==5?"rgba(75,134,200,"+(0.6-.4*m)+")":"rgba(75,134,200,.5)"; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?0:-15),y+32); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?30:15),y+32); ctx.stroke(); }
+      let rx=x+jx, ry=y+jy; if(r==5&&m>.55&&c%3==0){ rx+=Math.sin(ph*.6+c)*10*m; ry-=16*m; }
+      ctx.beginPath(); ctx.arc(rx,ry,8,0,7); ctx.fillStyle=top?(r==5?C.accent:"#7FA6D6"):"#5E7FA8"; ctx.fill();
+      ctx.beginPath(); ctx.arc(rx-2.5,ry-2.5,2.5,0,7); ctx.fillStyle="rgba(255,255,255,.55)"; ctx.fill(); } }
+  callout(ctx,"Loose surface",250,40,282,104);
+  callout(ctx,"Rigid lattice",276,302,252,240);
+}
+function updLayer(){ const t=+$("sl-layer").value, m=mob(t);
+  $("ro-layer").textContent="Ice: "+deg(t);
+  $("tx-layer").textContent=m<.35?"In hard frost the surface molecules rarely move around.":m<.85?"Surface molecules vibrate, and some roll over the surface. They may help the blade glide.":"Near 0 °C the loose layer is thickest. But the ice also gets soft, more on that later.";
+  drawLayer($("cv-layer"),t,performance.now()/400); }
+function loopLayer(){ cancelAnimationFrame(layRaf); if(K.reduced()){ updLayer(); return; }
+  const step=()=>{ if($("s-layer").hidden) return; drawLayer($("cv-layer"),+$("sl-layer").value,performance.now()/400); layRaf=requestAnimationFrame(step); }; layRaf=requestAnimationFrame(step); }
+K.hot("cv-layer",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-layer",axis:"x"},hint:"Slide sideways: warmer or colder"}]);
+K.bind("sl-layer",updLayer); K.onShow["s-layer"]=()=>{ updLayer(); loopLayer(); }; K.onHide["s-layer"]=()=>cancelAnimationFrame(layRaf);
+
+// ---------- ciepło z tarcia ----------
+let heatRaf=0, heatX=0;
+function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f=v/40;
+  iceSlab(ctx,8,y,344,60);
+  // smugi ruchu na lodzie
+  if(v>0){ ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=2; for(let k=0;k<6;k++){ const x=((k*64-ph*v*1.4)%384+384)%384-12; ctx.beginPath(); ctx.moveTo(x,y+24+(k%3)*10); ctx.lineTo(x+18,y+24+(k%3)*10); ctx.stroke(); } }
+  // warstewka
+  if(v>0){ ctx.fillStyle=`rgba(75,134,200,${.25+.6*f})`; ctx.fill(rr(110,y-2,150,3+7*f,3)); }
+  // ciepło
+  if(v>0){ ctx.save(); ctx.globalAlpha=.35+.65*f; for(let k=0;k<4;k++){ const x=130+k*36; ctx.strokeStyle="#E07A3C"; ctx.lineWidth=2.2; ctx.beginPath();
+      for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
+  skate(ctx,186,y-2,.95);
+  text(ctx,v==0?"still: no frictional heat":"frictional heat",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
+  if(v>0) callout(ctx,"thin layer of water",300,y+76,236,y+2);
+}
+function updHeat(){ const v=+$("sl-heat").value;
+  $("ro-heat").textContent=v==0?"Standing still":"Speed: "+v+" km/h";
+  $("tx-heat").textContent=v==0?"No motion, no frictional heat. Only the loose ice surface remains.":v<15?"Slowly: friction gives a little heat, the layer is very thin.":"Fast: more heat forms each second, so the layer can be thicker.";
+  drawHeat($("cv-heat"),v,performance.now()/1000); }
+function loopHeat(){ cancelAnimationFrame(heatRaf); if(K.reduced()){ updHeat(); return; }
+  const step=()=>{ if($("s-heat").hidden) return; drawHeat($("cv-heat"),+$("sl-heat").value,performance.now()/1000); heatRaf=requestAnimationFrame(step); }; heatRaf=requestAnimationFrame(step); }
+K.hot("cv-heat",[{x:0,y:0,w:360,h:238,drag:{slider:"sl-heat",axis:"x"},hint:"Slide right: faster"}]);
+K.bind("sl-heat",updHeat); K.onShow["s-heat"]=()=>{ updHeat(); loopHeat(); }; K.onHide["s-heat"]=()=>cancelAnimationFrame(heatRaf);
+
+// ---------- wykres: tarcie a temperatura ----------
+const GX0=46, GX1=338, GY0=232, GY1=52;
+const fr=t=>{ const a=t+7; return a<0?0.25+0.25*Math.pow(-a/23,1.3):0.25+0.65*Math.pow(a/7,1.6); };
+const GX=t=>lerp(GX0,GX1,(t+30)/30), GY=f=>lerp(GY0,GY1,clamp(f,0,1));
+function drawBest(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,280,16);
+  text(ctx,"FRICTION ON ICE",22,32,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(GX0,GY1-6); ctx.lineTo(GX0,GY0); ctx.lineTo(GX1,GY0); ctx.stroke();
+  text(ctx,"more",GX0+6,GY1-2,{size:12,color:C.sub});
+  for(const v of [-30,-20,-10,0]) text(ctx,deg(v),GX(v),GY0+18,{size:12,align:"center",color:C.sub});
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.lineTo(GX1,GY0); ctx.lineTo(GX0,GY0); ctx.closePath(); ctx.fillStyle="rgba(90,139,200,.18)"; ctx.fill();
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.beginPath(); ctx.moveTo(GX(-7),GY0); ctx.lineTo(GX(-7),GY(fr(-7))); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"lowest: about −7 °C",GX(-7)-8,GY(fr(-7))+26,{size:12,weight:700,align:"right",color:C.ink});
+  text(ctx,"ice less mobile",GX(-22),GY(.86),{size:12,align:"center",color:C.sub});
+  text(ctx,"blade digs in",GX(-2.5)-8,GY(.97)+2,{size:12,align:"right",color:C.sub});
+  const x=GX(t), y=GY(fr(t)); ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
+}
+let lastB=-1;
+function bestZone(t){ return t<=-14?0:t<=-3?1:2; }
+function updBest(){ const t=+$("sl-best").value, z=bestZone(t);
+  $("ro-best").textContent="Ice: "+deg(t);
+  $("tx-best").textContent=["Hard frost: surface molecules barely move. Friction rises.","Around −7 °C: friction is lowest here. Skates glide most easily.","Near 0 °C: ice softens, the blade digs in deeper and has to push it aside."][z];
+  if(lastB>=0&&z!=lastB) haptic("selection"); lastB=z; drawBest($("cv-best"),t); }
+K.hot("cv-best",[{x:GX0-10,y:GY1-20,w:GX1-GX0+20,h:GY0-GY1+30,drag:{slider:"sl-best",axis:"x"},hint:"Drag the dot sideways"}]);
+K.bind("sl-best",updBest); K.onShow["s-best"]=updBest;
+
+K.start();
+</script>
+</body></html>

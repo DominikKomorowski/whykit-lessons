@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-:root{--bg:#E1E3E6;--well:#DADDE1;--dark:rgba(164,169,177,.7);--accent:#5A8BC8;--ink:#2A3340;--sub:#5E6876;--ok:#2E9E5B;--bad:#D9473B;
+:root{--bg:#E1E3E6;--well:#DADDE1;--dark:rgba(164,169,177,.7);--accent:#5A8BC8;--ink:#2A3340;--sub:#535D6B;--accent-text:#355F96;--ok:#2E9E5B;--bad:#D9473B;
 --raised:-6px -6px 12px #fff,6px 6px 12px rgba(164,169,177,.6);--raised-s:-3px -3px 6px #fff,3px 3px 6px rgba(164,169,177,.65);
 --inset:inset 3px 3px 6px rgba(164,169,177,.75),inset -3px -3px 6px #fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -12,7 +12,7 @@ main{max-width:520px;margin:0 auto}
 .round.ghost{visibility:hidden}
 .progress{flex:1;height:12px;border-radius:6px;background:var(--well);box-shadow:var(--inset);overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .3s}
-.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin:0 0 6px}
 h1{font-size:30px;line-height:1.15;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
 h2{font-size:24px;line-height:1.2;font-weight:800;margin:0 0 10px}
 h3{font-size:17px;margin:0 0 6px}
@@ -23,14 +23,14 @@ p{margin:0 0 12px}
 canvas{display:block;width:100%;touch-action:pan-y}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--bg);box-shadow:var(--raised-s);color:var(--ink);font:600 17px -apple-system,system-ui,sans-serif;padding:12px 16px;margin:10px 0}
 .btn:active{box-shadow:var(--inset);transform:scale(.99)}
-.btn.primary{background:var(--accent);color:#fff;border-radius:28px;min-height:56px;box-shadow:-5px -5px 10px #fff,5px 5px 12px rgba(140,148,160,.75),inset 1px 1px 1px rgba(255,255,255,.35),inset -1px -1px 2px rgba(30,60,100,.25)}
+.btn.primary{background:#4677B8;color:#fff;border-radius:28px;min-height:56px;box-shadow:-5px -5px 10px #fff,5px 5px 12px rgba(140,148,160,.75),inset 1px 1px 1px rgba(255,255,255,.35),inset -1px -1px 2px rgba(30,60,100,.25)}
 .btn.primary:active{box-shadow:inset 3px 3px 6px rgba(30,60,100,.35),inset -2px -2px 4px rgba(255,255,255,.25);transform:scale(.99)}
 .btn.primary:disabled{background:var(--bg);color:var(--sub);box-shadow:var(--inset)}
 .btn.next{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 12px);margin-top:18px}
 .btn:not(.primary){border-radius:28px;min-height:56px}
 .row{display:flex;gap:12px}.row .btn{flex:1}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--raised-s);color:var(--ink);font:600 15px -apple-system,system-ui,sans-serif;margin:6px 8px 0 0}
-.chip.on{background:var(--accent);color:#fff;box-shadow:3px 3px 6px rgba(164,169,177,.8)}
+.chip.on{background:#4677B8;color:#fff;box-shadow:3px 3px 6px rgba(164,169,177,.8)}
 .opt{display:block;width:100%;text-align:left;min-height:54px;border:1.5px solid rgba(94,104,118,.28);border-radius:14px;background:var(--bg);box-shadow:var(--raised-s);color:var(--ink);font:500 16px/1.35 -apple-system,system-ui,sans-serif;padding:14px 16px;margin:10px 0}
 .opt.sel{border-color:var(--accent)}
 .opt.good{border-color:var(--ok);background:#DCEBE1}
@@ -70,7 +70,7 @@ ul.remember li{padding:12px 14px;margin:10px 0;border-radius:14px;background:var
 .star.on{color:var(--accent);box-shadow:var(--inset)}
 .diff{display:flex;flex-wrap:wrap;justify-content:center}
 .diff .chip{margin:4px}
-.rate-thanks{color:var(--ok);font-weight:600;margin:10px 0 0}
+.rate-thanks{color:#23663F;font-weight:600;margin:10px 0 0}
 .linkish{display:block;margin:4px auto 6px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--sub);font:500 15px -apple-system,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 
 /* „Jutro: …” i „Udostępnij” na końcu lekcji (wstawia kit.js) */
@@ -78,7 +78,28 @@ ul.remember li{padding:12px 14px;margin:10px 0;border-radius:14px;background:var
 .next-ic{flex:none;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--well);box-shadow:var(--inset)}
 .next-tx{min-width:0}
 .next-tx p{margin:0}
-.next-when{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.next-when{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
 .next-title{font-weight:700;line-height:1.25}
 .next-cat{font-size:14px;color:var(--sub)}
 .btn.share svg{color:var(--accent)}
+
+/* Zawsze zapas pod treścią, żeby nic nie chowało się pod przyciskiem „Dalej”. */
+main>section{padding-bottom:8px}
+details{scroll-margin-bottom:96px}
+/* Tryb ciemny (decyzja Dominika 20.12.2026): strona ciemna, rysunki na jasnej tablicy, żeby każdy kolor rysunku był czytelny. */
+@media (prefers-color-scheme: dark){
+  .rate-thanks{color:var(--ok)}
+:root{--bg:#23272E;--well:#1C1F25;--dark:rgba(0,0,0,.6);--accent:#6F9FDC;--ink:#E6E9EE;--sub:#A3ACB9;--accent-text:#8DB4E8;--ok:#45C17C;--bad:#F0685D;
+--raised:-5px -5px 10px rgba(255,255,255,.05),6px 6px 12px rgba(0,0,0,.55);--raised-s:-3px -3px 6px rgba(255,255,255,.05),3px 3px 6px rgba(0,0,0,.55);
+--inset:inset 3px 3px 6px rgba(0,0,0,.6),inset -2px -2px 5px rgba(255,255,255,.05);color-scheme:dark}
+main canvas{background:#D9DCE0;border-radius:14px}
+.btn.primary{box-shadow:-3px -3px 8px rgba(255,255,255,.05),5px 5px 12px rgba(0,0,0,.6),inset 1px 1px 1px rgba(255,255,255,.25),inset -1px -1px 2px rgba(0,0,0,.3)}
+.btn.primary:not(:disabled),.chip.on{background:#3D6FAE}
+.chip.on{box-shadow:3px 3px 6px rgba(0,0,0,.6)}
+.opt{border-color:rgba(163,172,185,.3)}
+.opt.good{background:#1F3A2A}
+.opt.badc{background:#47282A}
+.hint{box-shadow:inset 2px 2px 4px rgba(0,0,0,.55),inset -2px -2px 4px rgba(255,255,255,.05)}
+.star{color:rgba(163,172,185,.4)}
+input[type=range]::-webkit-slider-thumb{background-color:#2B3038}
+}

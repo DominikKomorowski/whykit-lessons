@@ -1,5 +1,5 @@
 {
- "catalog_version": 34,
+ "catalog_version": 36,
  "lessons": [
   {
    "number": 1,
@@ -758,6 +758,90 @@
    }
   },
   {
+   "number": 30,
+   "slug": "ice-skates",
+   "title": {
+    "pl": "Dlaczego lód jest śliski?",
+    "en": "Why is ice slippery?"
+   },
+   "release_date": "2026-12-28",
+   "min_schema_version": 2,
+   "path": "030-ice-skates.html",
+   "sha256": "1fab52c1d544cf1a3e0de4ceaa1eb9422b4bc8cba5898fe4e9af10dd94cad689",
+   "bytes": 27177,
+   "icon": "figure.skating",
+   "en": {
+    "path": "030-ice-skates.en.html",
+    "sha256": "bf3a9cd2391817fdbb3b4e10d263087ec06763807e6ff2a623bfb8ce7750287d",
+    "bytes": 26623
+   },
+   "tell": {
+    "pl": "Szkolne wyjaśnienie śliskiego lodu nie tłumaczy jazdy na łyżwach w mrozie.",
+    "en": "The school explanation of slippery ice can't explain skating in hard frost."
+   },
+   "cover": {
+    "path": "covers/030.png",
+    "sha256": "7d08e9ade81913a1e3ad443c5674378b5c6ad6aa5f2388aa35e691e361567173",
+    "bytes": 10439
+   }
+  },
+  {
+   "number": 31,
+   "slug": "hand-warmer",
+   "title": {
+    "pl": "Ogrzewacz z klikiem",
+    "en": "Click hand warmer"
+   },
+   "release_date": "2026-12-29",
+   "min_schema_version": 2,
+   "path": "031-hand-warmer.html",
+   "sha256": "9585416ed7bdc45239b416626c763275f16960534c8fae5c8c14654cba72976e",
+   "bytes": 27160,
+   "icon": "flame.fill",
+   "en": {
+    "path": "031-hand-warmer.en.html",
+    "sha256": "85a12c4aaded426ec5abac2fcc8c32ca9a20a7dbde321ee78bf0659b3b4cce98",
+    "bytes": 26900
+   },
+   "tell": {
+    "pl": "Woreczek z płynem robi się gorący po jednym zgięciu metalowej blaszki.",
+    "en": "A pouch of liquid gets hot after one bend of a small metal disc."
+   },
+   "cover": {
+    "path": "covers/031.png",
+    "sha256": "b250b4038cca14ab9b9d64eebd8d9ef1a4e25d3fc04cbfe5eb924d42d2a87061",
+    "bytes": 12340
+   }
+  },
+  {
+   "number": 32,
+   "slug": "snowflake",
+   "title": {
+    "pl": "Dlaczego płatek śniegu ma sześć ramion?",
+    "en": "Why does a snowflake have six arms?"
+   },
+   "release_date": "2026-12-30",
+   "min_schema_version": 2,
+   "path": "032-snowflake.html",
+   "sha256": "a72771216002d526495a1b97e27b1f8a54acc9ceeeda316db19144be6e5712e1",
+   "bytes": 26382,
+   "icon": "snowflake",
+   "en": {
+    "path": "032-snowflake.en.html",
+    "sha256": "33d0bde1e38ecdfe799eb68c97836dc815dacfa8177d3e02b12f0976775814e2",
+    "bytes": 25486
+   },
+   "tell": {
+    "pl": "Kształt płatka śniegu zdradza, jak zimno było w chmurze, w której urósł.",
+    "en": "A snowflake's shape gives away how cold the cloud was where it grew."
+   },
+   "cover": {
+    "path": "covers/032.png",
+    "sha256": "4c8a1d10ed835aa594da5c201e129e15a53f84c7dba15551f230964b2bd2bb9d",
+    "bytes": 5104
+   }
+  },
+  {
    "number": 29,
    "slug": "fireworks",
    "title": {
@@ -817,13 +901,13 @@
  "assets": [
   {
    "path": "kit.js",
-   "sha256": "437e5777d5f162e5e205f6004969cd245f010ab1d01df033e9d7f594b6a79f3c",
-   "bytes": 28128
+   "sha256": "4ba4afb7568bfda325f46eb0c594010e8effbe5597c2b7f3aa82f4b20ade7e77",
+   "bytes": 28776
   },
   {
    "path": "kit.css",
-   "sha256": "5fa26095439edb4c60272d4ca5cb74066dba78a247945fd2df0632809461c3d0",
-   "bytes": 7997
+   "sha256": "7a4639bf7147f18180da23f8ae0cd28c5282909d68d4671ee13f216fb5a600e1",
+   "bytes": 9397
   }
  ]
 }

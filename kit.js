@@ -236,6 +236,11 @@ function shareUI(fin){ if(document.getElementById("share")) return;
 function deeperUI(){ let n=0; document.querySelectorAll("main details").forEach(d=>{ const sm=d.querySelector("summary");
   if(!sm||/^\s*(źródła|sources)/iu.test(sm.textContent)) return; const i=n++; let sent=false;
   d.addEventListener("toggle",()=>{ if(d.open&&!sent&&!quiet){ sent=true; send({type:"deeper", i}); } }); }); }
+// Po rozwinięciu <details> treść ma być cała widoczna nad przyciskiem „Dalej” (decyzja Dominika 20.12.2026).
+function detailsScroll(){ document.querySelectorAll("main details").forEach(d=>d.addEventListener("toggle",()=>{ if(!d.open) return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const sec=d.closest("section"), nb=sec&&sec.querySelector(".btn.next"), r=d.getBoundingClientRect();
+    const limit=(nb?nb.getBoundingClientRect().top:innerHeight)-16, top=Math.max(0,r.top-70);
+    const dy=Math.min(r.bottom-limit, top); if(dy>0) window.scrollBy({top:dy, behavior:reduced()?"auto":"smooth"}); })); })); }
 function endExtras(){ const fin=document.getElementById("finish"); if(!fin) return; teaserUI(fin); shareUI(fin); }
 
 function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt) e.textContent=txt; return e; }
@@ -263,7 +268,7 @@ function start(){
   document.querySelectorAll("main section canvas").forEach(touchCanvas);
   document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>{ haptic("light"); next(); }));
   back.addEventListener("click",()=>{ if(!hist.length) return; haptic("light"); show(hist.pop(),false); });
-  feedbackUI(); endExtras(); deeperUI();
+  feedbackUI(); endExtras(); deeperUI(); detailsScroll();
   document.getElementById("close").addEventListener("click",()=>{ saveNow(); sendRating(); send({type:"close"}); });
   document.getElementById("finish").addEventListener("click",()=>{ sendRating(); send({type:"close"}); });
   document.querySelectorAll("main input[type=range]").forEach(e=>e.addEventListener("input",()=>saveSoon(300)));
