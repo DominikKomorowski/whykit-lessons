@@ -1,5 +1,5 @@
 {
- "catalog_version": 29,
+ "catalog_version": 30,
  "lessons": [
   {
    "number": 1,
@@ -11,13 +11,13 @@
    "release_date": "2026-12-01",
    "min_schema_version": 2,
    "path": "001-barcode-scanner.html",
-   "sha256": "d704cad83c7064776a5765f0648cee9168cc422574de95369cdf9aa80a9cb76e",
-   "bytes": 28175,
+   "sha256": "a55c69520bab45a283d1cbdec8e9d2152a86f2f3fc68753831b9e975096cfaa2",
+   "bytes": 28248,
    "icon": "barcode.viewfinder",
    "en": {
     "path": "001-barcode-scanner.en.html",
-    "sha256": "9e49bf1d32581e3dbbb6574dab732eedd700f0b11a2577ed7344296dc19ed33a",
-    "bytes": 28756
+    "sha256": "075e5b0b228a304efc26ea75511d9d4f843313480d3c4d98a7dbf5a6bd11f9d9",
+    "bytes": 28835
    },
    "cover": {
     "path": "covers/001.png",

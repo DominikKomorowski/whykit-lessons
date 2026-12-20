@@ -27,7 +27,7 @@
   <p>The code is upside down, so the laser reads it backward. How does the scanner know?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">It looks for a “start” mark that exists at only one end</button>
-    <button class="opt" data-i="1">It recognizes it from the first bar pattern</button>
+    <button class="opt" data-i="1">From the first digit: patterns at the back are different</button>
     <button class="opt" data-i="2">It reads both ends of the code at once</button>
   </div>
   <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it when we get to reading direction.</p>
@@ -49,33 +49,33 @@
 
 <section id="s-modules" hidden>
   <h2>Bars and spaces are modules</h2>
-  <p>The code on store products (called EAN-13) has 95 narrow cells, called modules. Each one is either dark or light.</p>
-  <p>One digit takes up 7 modules. It is made of 2 bars and 2 spaces, and each of these is 1 to 4 modules wide. So a digit is defined by the widths of its bars and spaces.</p>
-  <p>Each digit has its own fixed pattern, like an entry in a lookup table. The scanner compares what it read with the table. If nothing matches, it rejects the reading.</p>
-  <p class="sub">There are 13 digits under the code, but the bars encode only 12. You’ll see how in a moment.</p>
-  <p class="sub">At standard size a module is 0.33 mm wide, so the bars take up about 31 mm.</p>
+  <p>The code on store products (called EAN-13) has 95 narrow cells, called modules. Each one is either dark or light. One digit takes up 7 modules: 2 bars and 2 spaces.</p>
+  <p>Each bar and each space is 1 to 4 modules wide. That makes the digit’s pattern. The scanner compares what it read with a table of patterns. If nothing matches, it rejects the reading.</p>
   <div class="card"><canvas id="cv-digit" data-h="0.72" aria-label="Pattern of one digit made of 7 modules"></canvas></div>
   <div class="center"><span class="readout" id="ro-digit">Digit 1 of 12</span></div>
   <input type="range" id="sl-digit" min="0" max="11" value="0" step="1" aria-label="Choose a digit">
   <p class="sub">Slide the frame along the code at the top and watch how many dark modules each digit has. Sometimes it’s an odd number, sometimes even. That will matter.</p>
+  <details><summary>Deeper: how big the code is</summary><div>
+    <p>At standard size a module is 0.33 mm wide. So 95 modules make about 31 mm of bars, not counting the margins.</p>
+  </div></details>
   <button class="btn primary next">Next</button>
 </section>
 
 <section id="s-edges" hidden>
   <h2>Quiet zone and guard bars</h2>
   <p>A light margin must be left on both sides of the code. The scanner looks for this blank space to know where the code begins.</p>
-  <p>Right after the margin comes a guard bar: bar, space, bar. The same guard is at the other end. In the middle there is a longer one: space, bar, space, bar, space. It separates the two halves.</p>
+  <p>Right after the margin comes a guard bar: bar, space, bar. The same guard is at the other end. In the middle there is a wider one: space, bar, space, bar, space. It separates the two halves.</p>
   <p>So both ends look identical. From the edge alone, the scanner can’t tell which side it’s reading from.</p>
   <button class="btn primary next">Next</button>
 </section>
 
 <section id="s-twelve" hidden>
   <h2>Three sets of patterns</h2>
-  <p>The same digit can be drawn with several different patterns, from three sets: L, G and R. The left half of the code uses two sets: L (odd number of dark modules) and G (even).</p>
-  <p>The right half has its own set, R. All R patterns have an even number of dark modules.</p>
+  <p>The same digit can have different patterns in the code. There are three sets of patterns, labeled L, G and R. The letters are just names for the sets.</p>
+  <p>The left half uses sets L and G. A pattern from set L has an odd number of dark modules, one from set G an even number. The right half has its own set, R: only even patterns.</p>
+  <p>There are 13 digits under the code, but the bars encode only 12. The first digit isn’t in the bars. It is given away by the layout of L and G patterns in the left half.</p>
   <div class="card"><canvas id="cv-twelve" data-h="0.42" aria-label="L and G patterns in the left half of the code"></canvas></div>
-  <details><summary>Deeper: 13 digits in 12 slots</summary><div>
-    <p>13 digits are printed under the code, but there are bars for only 12. The first digit has no bars of its own: it is indicated by the order of L and G patterns in the left half, e.g. L-G-G-L-L-G.</p>
+  <details><summary>Deeper: EAN-13 and UPC-A codes</summary><div>
     <p>When the first digit is 0, the left half uses only L patterns. That is exactly a 12-digit UPC-A code, the older American standard. This is why registers worldwide can read both kinds of codes.</p>
   </div></details>
   <button class="btn primary next">Next</button>
@@ -83,8 +83,8 @@
 
 <section id="s-direction" hidden>
   <h2>The digits reveal the direction</h2>
-  <p>The first pattern right after the left guard bar is always an L pattern, meaning an odd number of dark modules.</p>
-  <p>Patterns in the right half are always even. So when the scanner starts with an even pattern, it knows it’s reading backward and reverses the order.</p>
+  <p>Every left-half layout starts with an L pattern. So the first pattern right after the left guard bar always has an odd number of dark modules.</p>
+  <p>Patterns in the right half are always even. Read backward, the right half comes first, so the first pattern comes out even. Then the scanner knows it’s reading backward and reverses the order.</p>
   <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Check it in the drawing." data-no="Your guess: “{typ}”. Both ends of the code have the same guard bar, and the scanner reads them one after another with a single laser. Something else gives away the direction. Let’s check it in the drawing."></div>
   <div class="card"><canvas id="cv-dir" data-h="1.089" aria-label="The scanner reads the code backward"></canvas></div>
   <div class="center"><span class="readout" id="ro-dir">Mirror sweep: 0%</span></div>
@@ -97,7 +97,8 @@
 
 <section id="s-store" hidden>
   <h2>The store register and your phone</h2>
-  <p>In a register, a spinning mirror and several fixed mirrors draw many laser lines in a fraction of a second. Almost always one of them crosses the code, so it doesn’t have to lie straight. That’s why the register beeps even with an upside-down code.</p>
+  <p>In a register, a spinning mirror and several fixed mirrors draw many laser lines in a fraction of a second. Almost always one of them crosses the code.</p>
+  <p>Many laser lines mean the code doesn’t have to lie straight. And if it’s upside down, the scanner can tell from the first pattern, as you’ve already seen.</p>
   <details><summary>Deeper: the check digit</summary><div>
     <p>The last digit of the code doesn’t describe the product. It is calculated from the previous 12: multiply them alternately by 1 and by 3, add them up, and see how much is missing to reach the next multiple of ten. In our code the sum is 83, and 7 is missing to reach 90, so the last digit is 7.</p>
     <p>The scanner calculates it again. If the result doesn’t match, the register doesn’t beep. This catches most misreads.</p>
@@ -143,7 +144,7 @@
 <section id="s-q3" hidden class="quiz">
   <p class="tag">Question 3 of 5</p>
   <h2>The mirror is stuck</h2>
-  <p>The motor in the scanner broke: the mirror stopped rocking, but the laser is still on. What will the photodiode get?</p>
+  <p>The mirror drive in the scanner broke: the mirror stopped rocking, but the laser is still on. What will the photodiode get?</p>
   <div class="q" data-correct="2">
     <button class="opt">The whole code at once, like a photo</button>
     <button class="opt">The same signal, just slower</button>
@@ -169,7 +170,7 @@
 <section id="s-q5" hidden class="quiz">
   <p class="tag">Question 5 of 5</p>
   <h2>First pattern: 4 of 7</h2>
-  <p>The scanner read the first pattern: 4 dark modules out of 7. What follows from that?</p>
+  <p>The scanner read the first pattern after the guard bar: 4 dark modules out of 7. What follows from that?</p>
   <div class="q" data-correct="0">
     <button class="opt">It’s reading backward and will reverse the result</button>
     <button class="opt">The code is damaged</button>
@@ -181,7 +182,7 @@
 
 <section id="s-fact" hidden>
   <h2>One last fun fact</h2>
-  <p>The first product with a UPC code ever scanned at a checkout was a pack of Wrigley’s Juicy Fruit gum. It happened on June 26, 1974, at a Marsh supermarket in Troy, Ohio.</p>
+  <p>The first product with a UPC code (the American store barcode) ever scanned at a checkout was a pack of Wrigley’s Juicy Fruit gum. It happened on June 26, 1974, at a Marsh supermarket in Troy, Ohio.</p>
   <button class="btn primary next">Next</button>
 </section>
 
@@ -202,7 +203,7 @@
     <p>Margin, code printing, red laser and ink colors: gs1us.org/upcs-barcodes-prefixes/how-to-use-your-upc-barcodes/place-barcodes-on-products</p>
     <p>Laser scanner design and the mirror: en.wikipedia.org/wiki/Barcode_reader; patent US7549587B2 (patents.google.com)</p>
     <p>Optics that focus light onto the photodiode: patent US6702184B2 (patents.google.com)</p>
-    <p>Laser vs. phone camera, QR codes: dynamsoft.com/blog/insights/laser-barcode-scanners-vs-2d-imagers; automate.org/vision/tech-papers/is-a-laser-scanner-or-an-imager-the-best-choice-for-your-application</p>
+    <p>Laser vs. phone camera, QR codes: dynamsoft.com/blog/insights/laser-barcode-scanners-vs-2d-imagers; en.wikipedia.org/wiki/Barcode_reader</p>
   </div></details>
   <button class="btn primary" id="finish">Back to WhyKit</button>
 </section>
@@ -314,7 +315,7 @@ function drawDigit(cv,i){ const ctx=setup(cv); if(!ctx) return; const D=DIGITS[i
 
 // ---------- lewa połowa: wzory L i G ----------
 function drawTwelve(cv){ const ctx=setup(cv); if(!ctx) return; const w=50;
-  text(ctx,"First digit 5 → left half:",180,14,{size:13,weight:600,align:"center",color:C.sub});
+  text(ctx,"First digit 5 → left-half layout:",180,14,{size:13,weight:600,align:"center",color:C.sub});
   for(let i=0;i<6;i++){ const s=PARITY[i], x=30+i*w, p=rr(x+4,30,w-8,56,12);
     if(s=="L") emboss(ctx,p,C.bg,4); else { ctx.fillStyle=C.accent; ctx.fill(p); }
     text(ctx,s,x+w/2,52,{size:20,weight:800,align:"center",color:s=="L"?C.ink:"#fff"});

@@ -27,7 +27,7 @@
   <p>Kod leży do góry nogami, więc laser czyta go od tyłu. Skąd skaner to wie?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">Szuka znaku „start”, który jest tylko na jednym końcu</button>
-    <button class="opt" data-i="1">Rozpoznaje to po pierwszym wzorze pasków</button>
+    <button class="opt" data-i="1">Po pierwszej cyfrze, bo z tyłu kodu wzory są inne</button>
     <button class="opt" data-i="2">Czyta oba końce kodu naraz</button>
   </div>
   <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy kierunku czytania.</p>
@@ -49,15 +49,15 @@
 
 <section id="s-modules" hidden>
   <h2>Paski i przerwy to moduły</h2>
-  <p>Kod ze sklepu (nazywa się EAN-13) ma 95 wąskich pól, czyli modułów. Każdy jest ciemny albo jasny.</p>
-  <p>Jedna cyfra zajmuje 7 modułów. Tworzą ją 2 paski i 2 przerwy, a każdy z tych elementów ma od 1 do 4 modułów szerokości. Cyfrę wyznaczają więc szerokości pasków i przerw.</p>
-  <p>Każda cyfra ma swój stały wzór, jak hasło ze spisu. Skaner porównuje odczyt ze spisem. Gdy nic nie pasuje, odrzuca odczyt.</p>
-  <p class="sub">Pod kodem jest 13 cyfr, ale paski zapisują 12. Jak to możliwe, zobaczysz za chwilę.</p>
-  <p class="sub">W zwykłym rozmiarze moduł ma 0,33 mm, więc paski zajmują ok. 31 mm.</p>
+  <p>Kod ze sklepu (nazywa się EAN-13) ma 95 wąskich pól, czyli modułów. Każdy jest ciemny albo jasny. Jedna cyfra zajmuje 7 modułów: 2 paski i 2 przerwy.</p>
+  <p>Każdy pasek i każda przerwa ma od 1 do 4 modułów szerokości. Tak powstaje wzór cyfry. Skaner porównuje odczyt ze spisem wzorów. Gdy nic nie pasuje, odrzuca odczyt.</p>
   <div class="card"><canvas id="cv-digit" data-h="0.72" aria-label="Wzór jednej cyfry z 7 modułów"></canvas></div>
   <div class="center"><span class="readout" id="ro-digit">Cyfra 1 z 12</span></div>
   <input type="range" id="sl-digit" min="0" max="11" value="0" step="1" aria-label="Wybór cyfry">
   <p class="sub">Przesuwaj palcem ramkę na kodzie u góry i patrz, ile ciemnych modułów ma każda cyfra. Raz jest ich nieparzysta liczba, raz parzysta. To będzie ważne.</p>
+  <details><summary>Głębiej: jak duży jest kod</summary><div>
+    <p>W zwykłym rozmiarze moduł ma 0,33 mm szerokości. 95 modułów to więc ok. 31 mm samych pasków, bez marginesów.</p>
+  </div></details>
   <button class="btn primary next">Dalej</button>
 </section>
 
@@ -71,11 +71,11 @@
 
 <section id="s-twelve" hidden>
   <h2>Trzy zestawy wzorów</h2>
-  <p>Ta sama cyfra ma w kodzie kilka różnych wzorów, z trzech zestawów: L, G i R. Lewa połowa kodu używa dwóch zestawów: L (nieparzysta liczba ciemnych modułów) i G (parzysta).</p>
-  <p>Prawa połowa ma własny zestaw R. Wszystkie wzory R mają parzystą liczbę ciemnych modułów.</p>
+  <p>Ta sama cyfra może mieć w kodzie różne wzory. Są trzy zestawy wzorów, oznaczone literami L, G i R. Litery to tylko nazwy zestawów.</p>
+  <p>Lewa połowa używa zestawów L i G. Wzór z zestawu L ma nieparzystą liczbę ciemnych modułów, a z zestawu G parzystą. Prawa połowa ma własny zestaw R: same wzory parzyste.</p>
+  <p>Pod kodem jest 13 cyfr, a paski zapisują tylko 12. Pierwszej cyfry nie ma w paskach. Zdradza ją układ wzorów L i G w lewej połowie.</p>
   <div class="card"><canvas id="cv-twelve" data-h="0.42" aria-label="Wzory L i G w lewej połowie kodu"></canvas></div>
-  <details><summary>Głębiej: 13 cyfr w 12 miejscach</summary><div>
-    <p>Pod kodem drukuje się 13 cyfr, ale pasków starcza tylko na 12. Pierwsza cyfra nie ma własnych pasków: wskazuje ją kolejność wzorów L i G w lewej połowie, np. L-G-G-L-L-G.</p>
+  <details><summary>Głębiej: kody EAN-13 i UPC-A</summary><div>
     <p>Gdy pierwsza cyfra to 0, lewa połowa ma same wzory L. To dokładnie 12-cyfrowy kod UPC-A, starszy amerykański standard. Dzięki temu kasy na całym świecie czytają oba rodzaje kodów.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
@@ -83,8 +83,8 @@
 
 <section id="s-direction" hidden>
   <h2>Kierunek zdradzają cyfry</h2>
-  <p>Pierwszy wzór zaraz za lewym pasem ochronnym to zawsze wzór L, czyli nieparzysta liczba ciemnych modułów.</p>
-  <p>Wzory prawej połowy są zawsze parzyste. Gdy więc skaner zaczyna od parzystego wzoru, wie, że czyta od tyłu, i odwraca kolejność.</p>
+  <p>Każdy układ lewej połowy zaczyna się od wzoru L. Pierwszy wzór zaraz za lewym pasem ochronnym ma więc zawsze nieparzystą liczbę ciemnych modułów.</p>
+  <p>Wzory prawej połowy są zawsze parzyste. Od tyłu pierwsza jest prawa połowa, więc pierwszy wzór wychodzi parzysty. Wtedy skaner wie, że czyta od tyłu, i odwraca kolejność.</p>
   <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sprawdź to na rysunku." data-no="Twój typ: „{typ}”. Oba końce kodu mają taki sam pas ochronny i skaner czyta je po kolei jednym laserem. Kierunek zdradza coś innego. Sprawdźmy to na rysunku."></div>
   <div class="card"><canvas id="cv-dir" data-h="1.089" aria-label="Skaner czyta kod od tyłu"></canvas></div>
   <div class="center"><span class="readout" id="ro-dir">Ruch lusterka: 0%</span></div>
@@ -97,7 +97,8 @@
 
 <section id="s-store" hidden>
   <h2>Kasa w sklepie i telefon</h2>
-  <p>W kasie wirujące lustro i kilka luster stałych rysują wiele linii lasera w ułamku sekundy. Prawie zawsze któraś przetnie kod, więc nie musi on leżeć prosto. Dlatego kasa piknie nawet przy kodzie do góry nogami.</p>
+  <p>W kasie wirujące lustro i kilka luster stałych rysują wiele linii lasera w ułamku sekundy. Prawie zawsze któraś przetnie kod.</p>
+  <p>Wiele linii lasera sprawia, że kod nie musi leżeć prosto. A to, że leży do góry nogami, skaner pozna po pierwszym wzorze, jak już wiesz.</p>
   <details><summary>Głębiej: cyfra kontrolna</summary><div>
     <p>Ostatnia cyfra kodu nie opisuje towaru. Liczy się ją z 12 poprzednich: mnoży się je na zmianę razy 1 i razy 3, sumuje i sprawdza, ile brakuje do pełnej dziesiątki. W naszym kodzie suma to 83, do 90 brakuje 7, więc ostatnia cyfra to 7.</p>
     <p>Skaner liczy ją jeszcze raz. Jeśli wynik się nie zgadza, kasa nie piknie. Tak wyłapuje się większość błędnych odczytów.</p>
@@ -143,7 +144,7 @@
 <section id="s-q3" hidden class="quiz">
   <p class="tag">Pytanie 3 z 5</p>
   <h2>Lusterko stoi</h2>
-  <p>W skanerze zepsuł się silniczek: lusterko przestało się kołysać, a laser dalej świeci. Co dostanie fotodioda?</p>
+  <p>W skanerze zepsuł się napęd lusterka: lusterko przestało się kołysać, a laser dalej świeci. Co dostanie fotodioda?</p>
   <div class="q" data-correct="2">
     <button class="opt">Cały kod naraz, jak na zdjęciu</button>
     <button class="opt">Ten sam sygnał, tylko wolniej</button>
@@ -169,7 +170,7 @@
 <section id="s-q5" hidden class="quiz">
   <p class="tag">Pytanie 5 z 5</p>
   <h2>Pierwszy wzór: 4 z 7</h2>
-  <p>Skaner przeczytał pierwszy wzór: 4 ciemne moduły z 7. Co z tego wynika?</p>
+  <p>Skaner przeczytał pierwszy wzór po pasie ochronnym: 4 ciemne moduły z 7. Co z tego wynika?</p>
   <div class="q" data-correct="0">
     <button class="opt">Czyta od tyłu i odwróci wynik</button>
     <button class="opt">Kod jest uszkodzony</button>
@@ -181,7 +182,7 @@
 
 <section id="s-fact" hidden>
   <h2>Na koniec ciekawostka</h2>
-  <p>Pierwszy towar z kodem UPC zeskanowany przy kasie to paczka gumy do żucia Wrigley’s Juicy Fruit. Stało się to 26 czerwca 1974 roku w supermarkecie Marsh w Troy w stanie Ohio.</p>
+  <p>Pierwszy towar z kodem UPC (amerykańskim kodem sklepowym) zeskanowany przy kasie to paczka gumy do żucia Wrigley’s Juicy Fruit. Stało się to 26 czerwca 1974 roku w supermarkecie Marsh w Troy w stanie Ohio.</p>
   <button class="btn primary next">Dalej</button>
 </section>
 
@@ -202,7 +203,7 @@
     <p>Margines, druk kodu, czerwony laser i kolory tuszu: gs1us.org/upcs-barcodes-prefixes/how-to-use-your-upc-barcodes/place-barcodes-on-products</p>
     <p>Budowa skanera laserowego i lustro: en.wikipedia.org/wiki/Barcode_reader; patent US7549587B2 (patents.google.com)</p>
     <p>Optyka zbierająca światło na fotodiodę: patent US6702184B2 (patents.google.com)</p>
-    <p>Laser a aparat w telefonie, kody QR: dynamsoft.com/blog/insights/laser-barcode-scanners-vs-2d-imagers; automate.org/vision/tech-papers/is-a-laser-scanner-or-an-imager-the-best-choice-for-your-application</p>
+    <p>Laser a aparat w telefonie, kody QR: dynamsoft.com/blog/insights/laser-barcode-scanners-vs-2d-imagers; en.wikipedia.org/wiki/Barcode_reader</p>
   </div></details>
   <button class="btn primary" id="finish">Wróć do WhyKit</button>
 </section>
@@ -314,7 +315,7 @@ function drawDigit(cv,i){ const ctx=setup(cv); if(!ctx) return; const D=DIGITS[i
 
 // ---------- lewa połowa: wzory L i G ----------
 function drawTwelve(cv){ const ctx=setup(cv); if(!ctx) return; const w=50;
-  text(ctx,"Pierwsza cyfra 5 → lewa połowa:",180,14,{size:13,weight:600,align:"center",color:C.sub});
+  text(ctx,"Pierwsza cyfra 5 → układ lewej połowy:",180,14,{size:13,weight:600,align:"center",color:C.sub});
   for(let i=0;i<6;i++){ const s=PARITY[i], x=30+i*w, p=rr(x+4,30,w-8,56,12);
     if(s=="L") emboss(ctx,p,C.bg,4); else { ctx.fillStyle=C.accent; ctx.fill(p); }
     text(ctx,s,x+w/2,52,{size:20,weight:800,align:"center",color:s=="L"?C.ink:"#fff"});
@@ -343,7 +344,7 @@ K.hot("cv-light",[{x:124,y:144,w:32,h:40,tap:()=>document.getElementById("tg-len
 K.bind("sl-light",updLight); K.onShow["s-light"]=updLight;
 
 let lastDigit=-1; const slDigit=document.getElementById("sl-digit");
-function updDigit(){ const i=+slDigit.value; document.getElementById("ro-digit").textContent=`Pole ${i+1} z 12`;
+function updDigit(){ const i=+slDigit.value; document.getElementById("ro-digit").textContent=`Cyfra ${i+1} z 12`;
   drawDigit(document.getElementById("cv-digit"),i); if(lastDigit>=0&&i!=lastDigit) haptic("selection"); lastDigit=i; }
 K.hot("cv-digit",[{x:20,y:4,w:320,h:52,drag:{slider:"sl-digit",axis:"x"},hides:["sl-digit"],hint:"Przesuń palcem po cyfrach"}]);
 K.bind("sl-digit",updDigit); K.onShow["s-modules"]=updDigit;
