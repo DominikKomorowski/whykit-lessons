@@ -1,5 +1,5 @@
 {
- "catalog_version": 31,
+ "catalog_version": 32,
  "lessons": [
   {
    "number": 1,
@@ -11,17 +11,17 @@
    "release_date": "2026-12-01",
    "min_schema_version": 2,
    "path": "001-barcode-scanner.html",
-   "sha256": "aed1767f5da138ca0a7a9e69ac4a1ea944b3b08402fc1c6d2c16829549f7d6b8",
-   "bytes": 28350,
+   "sha256": "c19054c0d547631c5b5ea4fa6098a5e29bf12a31603ced97d5d4f309cd3b4da1",
+   "bytes": 28330,
    "icon": "barcode.viewfinder",
    "en": {
     "path": "001-barcode-scanner.en.html",
-    "sha256": "38698b7a1191baa278cf8e5abda8163c0bfc68ffe9488c92bdc41f1add4b22c4",
-    "bytes": 28946
+    "sha256": "8b718290a5641c50a25ee631f631183c52a018088b93151c05a2d919a51dd52d",
+    "bytes": 28935
    },
    "tell": {
-    "pl": "Skaner laserowy wcale nie widzi pasków kodu – mierzy tylko, ile światła od niego wraca.",
-    "en": "A laser barcode scanner doesn’t see the bars at all – it only measures how much light comes back."
+    "pl": "Laserowy skaner przy kasie nie ogląda kodu jak aparat. To jak go czyta?",
+    "en": "A checkout laser scanner doesn’t look at the code like a camera. So how does it read it?"
    },
    "cover": {
     "path": "covers/001.png",
@@ -39,17 +39,17 @@
    "release_date": "2026-12-02",
    "min_schema_version": 2,
    "path": "002-induction-hob.html",
-   "sha256": "d57350243881dea155f6bf3bae1ae5bde20b10f469e7cb0cde7ff559c7c353c1",
-   "bytes": 26760,
+   "sha256": "ce4cdd13737a228fa11a356b529d0177636fa3894aba9cc3a1ed71f5693a00ea",
+   "bytes": 26722,
    "icon": "cooktop.fill",
    "en": {
     "path": "002-induction-hob.en.html",
-    "sha256": "9d370b07cc3fbafc1b030f204f5beba177eca4fe6457cfb407ee61b1c29232fc",
-    "bytes": 27357
+    "sha256": "93964103672a9f304bc2fb85b39f0c1dd53960fd1e0b83ee8657a149bc38c8b1",
+    "bytes": 27331
    },
    "tell": {
-    "pl": "Na indukcji grzeje się sam garnek – szyba robi się ciepła tylko od jego gorącego dna.",
-    "en": "On an induction hob the pot itself heats up – the glass only gets warm from the pot’s hot base."
+    "pl": "Na indukcji to garnek grzeje szybę, a nie odwrotnie.",
+    "en": "On an induction hob, the pot heats the glass – not the other way round."
    },
    "cover": {
     "path": "covers/002.png",
@@ -67,17 +67,17 @@
    "release_date": "2026-12-03",
    "min_schema_version": 2,
    "path": "003-microwave.html",
-   "sha256": "947316e1811ff11115c59540f74e5fba791202a903c2c7ed7aba09f0dc39b9b5",
-   "bytes": 31510,
+   "sha256": "6376890ba26bfa115f655e79a1ede0290526eea8bc6064fb4e4ef9458ff8aedd",
+   "bytes": 31485,
    "icon": "microwave.fill",
    "en": {
     "path": "003-microwave.en.html",
-    "sha256": "6eaf93afa215873f3ba70c5498172392b12af76328f0dde285bf667a5898b863",
-    "bytes": 31626
+    "sha256": "aa98d86d8c3cdf959fd5f345fbfbaf90566037a14524b6defb85fe9cd7af2896",
+    "bytes": 31584
    },
    "tell": {
-    "pl": "Mikrofala nie grzeje „od środka”: fale wnikają tylko na ok. 1 cm, a środek nagrzewa przewodzenie.",
-    "en": "A microwave doesn’t heat “from the inside”: the waves go only about 1 cm deep, and the middle heats by conduction."
+    "pl": "Mikrofale wnikają w jedzenie tylko na ok. 1 cm. To czemu środek jest ciepły?",
+    "en": "Microwaves only get about 1 cm into your food. So how does the middle get hot?"
    },
    "cover": {
     "path": "covers/003.png",
@@ -95,17 +95,17 @@
    "release_date": "2026-12-04",
    "min_schema_version": 2,
    "path": "004-fridge.html",
-   "sha256": "ceee131c7cf4a5718c59545b45da914ab22257664cb8172001d912193253a629",
-   "bytes": 26996,
+   "sha256": "196af8505135b2c36d0a449c82795d1412fc42b7f32be8ae87e23de917612f09",
+   "bytes": 26953,
    "icon": "refrigerator.fill",
    "en": {
     "path": "004-fridge.en.html",
-    "sha256": "162887f2d49bf9208450c3ae6d46b89385acc2c4731f4917a2992105b914c309",
-    "bytes": 27588
+    "sha256": "cee0579c4e1096f9fd83ace8ad0a01ccada5896108290063aa247669fbc29bea",
+    "bytes": 27529
    },
    "tell": {
-    "pl": "Lodówka nie robi zimna, tylko wynosi ciepło do kuchni – otwarta nie ochłodzi pokoju, a trochę go nagrzeje.",
-    "en": "A fridge doesn’t make cold, it carries heat into the kitchen – left open, it won’t cool the room but warm it slightly."
+    "pl": "Otwarta lodówka nie ochłodzi pokoju – wręcz trochę go nagrzeje.",
+    "en": "Leave the fridge open and the room gets a bit warmer, not cooler."
    },
    "cover": {
     "path": "covers/004.png",
@@ -123,17 +123,17 @@
    "release_date": "2026-12-05",
    "min_schema_version": 2,
    "path": "005-thermos.html",
-   "sha256": "a601b3595271d62364c618c8f29f68bd5a748762fdb3fc95e4c4b9043190c960",
-   "bytes": 31321,
+   "sha256": "ab012f2d3388fc0d1631d904f68a8cb3aac6b2357a9932ef096f4e42a7e6c7e6",
+   "bytes": 31294,
    "icon": "waterbottle.fill",
    "en": {
     "path": "005-thermos.en.html",
-    "sha256": "b8a63d78b345b668639869165c74ca0bf72ca354aff1240c5ae7af44bc124072",
-    "bytes": 31123
+    "sha256": "92b653b3cfd769650bb5e1429695fc4d6d29bb61e6f8a076140aaf1cec2f7d2d",
+    "bytes": 31079
    },
    "tell": {
-    "pl": "Termos trzyma też zimno, bo spowalnia ciepło w obie strony – a najwięcej ucieka przez szyjkę i korek.",
-    "en": "A vacuum flask keeps things cold too, because it slows heat both ways – and most heat escapes through the neck and stopper."
+    "pl": "Termos najwięcej ciepła traci nie przez ścianki, tylko przez szyjkę i korek.",
+    "en": "Most of a flask’s heat escapes not through the walls, but the neck and stopper."
    },
    "cover": {
     "path": "covers/005.png",
@@ -151,17 +151,17 @@
    "release_date": "2026-12-06",
    "min_schema_version": 2,
    "path": "006-touchscreen.html",
-   "sha256": "0d740f265bf8098942b8b832207888ea96414a440a141c66163717fb3a466743",
-   "bytes": 25740,
+   "sha256": "ca789a240784f759182305e05a9a5b59c434c97c717effe5ba0e195c30500bd6",
+   "bytes": 25715,
    "icon": "hand.tap.fill",
    "en": {
     "path": "006-touchscreen.en.html",
-    "sha256": "466a3aa383dd80efa1898988976c0d4f76c0ea62c2dd7e3249794dd5b049f1fa",
-    "bytes": 26424
+    "sha256": "2a2c063d3ce325473f983bdd2cec09d807fcdff138ea2bef3d0d21d744c79f76",
+    "bytes": 26376
    },
    "tell": {
-    "pl": "Ekran telefonu wcale nie mierzy nacisku, a krople wody mogą udawać dotyk, bo też przewodzą prąd.",
-    "en": "A phone screen doesn’t measure pressure at all – and water drops can fake a touch, because water conducts electricity too."
+    "pl": "Ekran dotykowy w twoim telefonie najpewniej nie wie, jak mocno go naciskasz.",
+    "en": "Your phone’s touchscreen most likely has no idea how hard you’re pressing."
    },
    "cover": {
     "path": "covers/006.png",
@@ -179,17 +179,17 @@
    "release_date": "2026-12-07",
    "min_schema_version": 2,
    "path": "007-touchscreen-gloves.html",
-   "sha256": "c31d74c4eeb7b1b2addaa5439dc3ee761b9a15d0982244b7cd26e2cee83b3b64",
-   "bytes": 22918,
+   "sha256": "b964e3eedfebaf9a0dd222908ade42d297a72497788604b56980f346509d9e83",
+   "bytes": 22897,
    "icon": "hand.raised.fill",
    "en": {
     "path": "007-touchscreen-gloves.en.html",
-    "sha256": "2b00cbc954cd441d5f41071cd824bb017340b5d2893638d50a211a8cdbb81b4c",
-    "bytes": 23348
+    "sha256": "9af81e82f945ae3898fa05df2e5f875fa6e5547e682d84459152b7fedcdd669e",
+    "bytes": 23338
    },
    "tell": {
-    "pl": "Ekran dotykowy zadziała nawet z kiełbaską trzymaną w dłoni, ale nie z plastikiem ani gumą.",
-    "en": "A touchscreen works even with a sausage held in your hand, but not with plastic or rubber."
+    "pl": "Telefon obsłużysz kiełbaską w dłoni, ale kawałkiem plastiku już nie.",
+    "en": "You can work a touchscreen with a sausage in your hand – but not with plastic."
    },
    "cover": {
     "path": "covers/007.png",
@@ -207,17 +207,17 @@
    "release_date": "2026-12-08",
    "min_schema_version": 2,
    "path": "008-toilet-cistern.html",
-   "sha256": "ea4495f7a20c5d5b1afde6f4411fe0632fca9748de243ac398352106ce26723a",
-   "bytes": 26600,
+   "sha256": "30bf678f6cedfa916b214f22710251a61f32e4e4fdfaa3e126ed86ea76f6ef07",
+   "bytes": 26555,
    "icon": "toilet.fill",
    "en": {
     "path": "008-toilet-cistern.en.html",
-    "sha256": "d0a5f91315f705ca8d76463d65c3d8eef560451694a6f869224e1c497d0d2c38",
-    "bytes": 26916
+    "sha256": "668d6954f8160872a56cc18dd8f666136fc5efbc6383c600ac49b82f982a181b",
+    "bytes": 26861
    },
    "tell": {
-    "pl": "Pływak w spłuczce to sprzężenie zwrotne: woda go unosi, a on sam zakręca jej dopływ.",
-    "en": "A toilet tank float is feedback in action: the rising water lifts it, and it shuts off the water’s inflow."
+    "pl": "W spłuczce woda sama zakręca sobie dopływ.",
+    "en": "In a toilet tank, the water shuts off its own supply."
    },
    "cover": {
     "path": "covers/008.png",
@@ -235,17 +235,17 @@
    "release_date": "2026-12-09",
    "min_schema_version": 2,
    "path": "009-electric-kettle.html",
-   "sha256": "e2c293cff02d02a4b1969ef7d62a7b5055ff2e17b9da0eda0d8c71e69cc36491",
-   "bytes": 27968,
+   "sha256": "85ad7f36d955bed24243a8ec3f8e4a6a3b50eda062ed4e3d2157b6635f3a1a94",
+   "bytes": 27919,
    "icon": "cup.and.heat.waves.fill",
    "en": {
     "path": "009-electric-kettle.en.html",
-    "sha256": "a8a6e364cf1237bb6dada2f3579cdf00fba6eec8b4328781b574c3d35ea01edc",
-    "bytes": 28559
+    "sha256": "491c790dc50321a916ccf8701ecc266c5703aed0d5a8ff25aafc8eee94e35716",
+    "bytes": 28510
    },
    "tell": {
-    "pl": "Czajnik wyłącza para, która rurką płynie do bimetalu – dlatego z otwartą pokrywą może się nie wyłączyć.",
-    "en": "A kettle is switched off by steam flowing through a tube to a bimetal disc – so with the lid open it may not switch off."
+    "pl": "Czajnik z otwartą pokrywą może się nie wyłączyć. Wiesz czemu?",
+    "en": "Leave the kettle lid open and it may not switch itself off. Any idea why?"
    },
    "cover": {
     "path": "covers/009.png",
@@ -263,17 +263,17 @@
    "release_date": "2026-12-10",
    "min_schema_version": 2,
    "path": "010-bike-derailleur.html",
-   "sha256": "117d1020e8767f6eb3dd939d380e8098abb66360e52597110ad115bf50b6374c",
-   "bytes": 27012,
+   "sha256": "184588ceebb1641671e829a1d44de82108290b2f36acfc46cf99c9ab12886184",
+   "bytes": 26971,
    "icon": "bicycle",
    "en": {
     "path": "010-bike-derailleur.en.html",
-    "sha256": "dcf0de83cb7ae67003ef6c3e41c11442eee7318268a3cb0d74d88b1abe651674",
-    "bytes": 27165
+    "sha256": "03c64f5b41d138294ef61549244f65842167ff6ed11e2a37d768deba286e259f",
+    "bytes": 27130
    },
    "tell": {
-    "pl": "W rowerze z przerzutką zmieniaj bieg tylko, kręcąc: łańcuch przeskakuje na inną zębatkę wyłącznie wtedy, gdy jedzie.",
-    "en": "On a bike with a derailleur, only shift while pedaling: the chain jumps to another sprocket only while it’s moving."
+    "pl": "Przed 1937 rokiem kolarz Tour de France, żeby zmienić bieg, zdejmował tylne koło.",
+    "en": "Before 1937, a Tour de France rider had to take off the rear wheel to change gear."
    },
    "cover": {
     "path": "covers/010.png",
@@ -291,17 +291,17 @@
    "release_date": "2026-12-11",
    "min_schema_version": 2,
    "path": "011-zipper.html",
-   "sha256": "206297b28911e29245cd782c262598ef5d5b722e06351df7a6ba2c54ba8085da",
-   "bytes": 26988,
+   "sha256": "044f07195013f02ebaa461a13e5ab13f8d90737843ac84d8cca88352f842eefa",
+   "bytes": 26947,
    "icon": "jacket.fill",
    "en": {
     "path": "011-zipper.en.html",
-    "sha256": "832f109b81cd033bd64dfd94914a460074fa88ca0110f08d220c40251f87ba2f",
-    "bytes": 26853
+    "sha256": "8f6fa335efcbabab837f1951ae0577c2f01231631f11ddeddd247e2297d0377d",
+    "bytes": 26828
    },
    "tell": {
-    "pl": "Zamek błyskawiczny trzyma przy ciągnięciu na boki – ząbki puszczają dopiero, gdy rząd zegnie się pod kątem.",
-    "en": "A zipper holds when pulled sideways – the teeth only unhook when the row bends at an angle."
+    "pl": "Zamek błyskawiczny trzyma, gdy ciągniesz na boki. Puszcza dopiero zgięty.",
+    "en": "A zipper holds when you pull it sideways. It only lets go when bent."
    },
    "cover": {
     "path": "covers/011.png",
@@ -319,17 +319,17 @@
    "release_date": "2026-12-12",
    "min_schema_version": 2,
    "path": "012-ballpoint-pen.html",
-   "sha256": "c964b386191a33f4c8c93881e81960cf32c42c362f7de20044da15d7bde80c25",
-   "bytes": 25202,
+   "sha256": "da9df8526f4c089b7c4fcc774c61951ec1fee909812251dcff3381e4dd8d5eeb",
+   "bytes": 25151,
    "icon": "pencil.tip",
    "en": {
     "path": "012-ballpoint-pen.en.html",
-    "sha256": "708ae865d603d6088160ff18e3f3b5da783abab40d4f84514a1f472ba59ae5ce",
-    "bytes": 25174
+    "sha256": "96aac78f4cb45a11b30adaefb58e7572e4f1f117041ad46f3233f2bc5211954e",
+    "bytes": 25123
    },
    "tell": {
-    "pl": "Zwykły długopis potrzebuje grawitacji – trzymany końcówką do góry traci tusz przy kulce.",
-    "en": "An ordinary ballpoint needs gravity – hold it tip up and the ink drains away from the ball."
+    "pl": "Zwykły długopis działa dzięki grawitacji.",
+    "en": "An ordinary ballpoint pen runs on gravity."
    },
    "cover": {
     "path": "covers/012.png",
@@ -347,17 +347,17 @@
    "release_date": "2026-12-13",
    "min_schema_version": 2,
    "path": "013-moka-pot.html",
-   "sha256": "c8170c99ae5d8778fbc6e922fe80acd8f7b746d4530ba953bca1fab861eee03f",
-   "bytes": 28338,
+   "sha256": "67d56bd09c712c3a4176ce3d348fb5184b17875332e88bfbb23ecfa7019c450b",
+   "bytes": 28307,
    "icon": "cup.and.saucer.fill",
    "en": {
     "path": "013-moka-pot.en.html",
-    "sha256": "837e68e3095d1760faaab048bfde228801896c9d424c7d3bd269e6817ba5a980",
-    "bytes": 28926
+    "sha256": "541fa905d8366ac1ed03afd1c4bca0aa2f5c8af6a7e5e4d6d83a86b862a80641",
+    "bytes": 28903
    },
    "tell": {
-    "pl": "Kawiarka nie czeka, aż woda zawrze: kawa płynie wcześniej, bo pomaga nagrzane powietrze.",
-    "en": "A moka pot doesn’t wait for the water to boil: coffee flows earlier, because heated air helps."
+    "pl": "Prochy syna wynalazcy kawiarki spoczęły w dużej kawiarce.",
+    "en": "The ashes of the moka pot inventor’s son were placed in a big moka pot."
    },
    "cover": {
     "path": "covers/013.png",
@@ -375,17 +375,17 @@
    "release_date": "2026-12-14",
    "min_schema_version": 2,
    "path": "014-quartz-watch.html",
-   "sha256": "107eef5c5ba66b40d5d5449db1f9e392d8b383623053b549fb3f78362c36d86d",
-   "bytes": 32428,
+   "sha256": "9c033524ec3bad398e5443205365b8186ae3d12223809c7235fe9fb82747a171",
+   "bytes": 32383,
    "icon": "watch.analog",
    "en": {
     "path": "014-quartz-watch.en.html",
-    "sha256": "892e6a3de3c530ec55078214739d903232df8606ec1de357f59575041bef06eb",
-    "bytes": 32437
+    "sha256": "0f72b541391ccf9d3c74d6a6b40ca758fc0947257c02101e2151ccc254838ed2",
+    "bytes": 32392
    },
    "tell": {
-    "pl": "Kryształ w zegarku drga 32 768 razy na sekundę – to 2¹⁵, więc 15 dzieleń przez 2 daje równo 1 impuls na sekundę.",
-    "en": "A quartz watch crystal vibrates 32,768 times a second – that’s 2¹⁵, so halving it 15 times gives 1 pulse per second."
+    "pl": "Kryształ w zegarku kwarcowym drga 32 768 razy na sekundę. Czemu akurat tyle?",
+    "en": "The crystal in a quartz watch vibrates 32,768 times a second. Why that number?"
    },
    "cover": {
     "path": "covers/014.png",
@@ -403,17 +403,17 @@
    "release_date": "2026-12-15",
    "min_schema_version": 2,
    "path": "015-washing-machine-spin.html",
-   "sha256": "4803078a4780b5d368b51d201d1e07f4ac008b1c217ece420e3a73b13c8cbe68",
-   "bytes": 30112,
+   "sha256": "a0d40db12dcf8ae5e1745b9fb8e91162b3b4b4969c4c7d0b06c266ac0399feed",
+   "bytes": 30078,
    "icon": "washer.fill",
    "en": {
     "path": "015-washing-machine-spin.en.html",
-    "sha256": "ebe6cff9f9777067fccd90b27f4cbeff80d0d60569a569da4a6e21e47325ff98",
-    "bytes": 30513
+    "sha256": "1cf94e2246ba39f704b6c58eab81c443e1a363f1bd33d788e13fc805728a9f39",
+    "bytes": 30492
    },
    "tell": {
-    "pl": "Dwa razy szybsze wirowanie to cztery razy większe przyspieszenie – przy 1400 obr./min to ok. 550 g.",
-    "en": "Spin twice as fast and the acceleration is four times bigger – at 1,400 rpm it’s about 550 g."
+    "pl": "W pralce do zbiornika przykręcony jest ciężki blok betonu. Po co?",
+    "en": "A washing machine has a heavy block of concrete bolted to its tub. What for?"
    },
    "cover": {
     "path": "covers/015.png",
@@ -431,17 +431,17 @@
    "release_date": "2026-12-16",
    "min_schema_version": 2,
    "path": "016-led-bulb.html",
-   "sha256": "09c67edd682092e9acbde8087ceaa06cb510f09a7f6edaa93574465462d2afbb",
-   "bytes": 31323,
+   "sha256": "dcc83156396f85238c1f5c4f7286e94a4506f8ba2ee5c54ff4889f94e86d5da3",
+   "bytes": 31288,
    "icon": "lightbulb.led.fill",
    "en": {
     "path": "016-led-bulb.en.html",
-    "sha256": "bd93e3d8bfbaeea718d902ce2d8045467357971cc4332c455ec0f1f05e3d0e6f",
-    "bytes": 30909
+    "sha256": "c6af4ec6d601c1ca583a76e1a9deb126dd6019ccb3372c12372efdda3682fada",
+    "bytes": 30879
    },
    "tell": {
-    "pl": "Zwykła żarówka zamienia w widoczne światło mniej niż 5% prądu – reszta to głównie ciepło.",
-    "en": "An old-style bulb turns less than 5% of its power into visible light – the rest is mostly heat."
+    "pl": "Zwykła żarówka to grzejnik, który przy okazji trochę świeci.",
+    "en": "An old-style bulb is really a heater that happens to glow a little."
    },
    "cover": {
     "path": "covers/016.png",
@@ -459,17 +459,17 @@
    "release_date": "2026-12-17",
    "min_schema_version": 2,
    "path": "017-hair-dryer.html",
-   "sha256": "7e792980cc2fce58b386ebb761a2abc027cec7e71bdc704ef67f2ea03d1a6c48",
-   "bytes": 27058,
+   "sha256": "e557fb46bafa2b691416b32869225ec11f7ff56bcac3c46464eef46288caafc9",
+   "bytes": 27015,
    "icon": "wind",
    "en": {
     "path": "017-hair-dryer.en.html",
-    "sha256": "57592a497fd66d2ad305e41f2b229787aafc952d8c31ca6646b799b0194d4056",
-    "bytes": 26857
+    "sha256": "f80167129a2a3eb0ef389dc179b505cfdda01d145676a425126fc9cf78e5d35f",
+    "bytes": 26805
    },
    "tell": {
-    "pl": "Zimny nadmuch suszarki też suszy, tylko wolniej – ruch powietrza odsuwa wilgotną warstwę.",
-    "en": "A hair dryer’s cold blast dries too, just more slowly – moving air pushes the humid layer away."
+    "pl": "Pierwszą suszarkę do włosów grzał piec gazowy.",
+    "en": "The first hair dryer was heated by a gas stove."
    },
    "cover": {
     "path": "covers/017.png",
@@ -487,17 +487,17 @@
    "release_date": "2026-12-18",
    "min_schema_version": 2,
    "path": "018-pressure-cooker.html",
-   "sha256": "948ad5c7aede917308a2c9197011c969b2e4518f01005557e98bcf50382bd370",
-   "bytes": 31548,
+   "sha256": "60c56bc788eae24df5f8a5a710329380763a0918a40b7bb5a2e43e6e7e04d89b",
+   "bytes": 31485,
    "icon": "gauge.with.needle.fill",
    "en": {
     "path": "018-pressure-cooker.en.html",
-    "sha256": "03df09e4f291ee3025e16431883d723c79e96bcecae1e8cf64602c51a0b71c81",
-    "bytes": 31556
+    "sha256": "8d35acf715a25858b0302b47f6545182f88c0cd7afe692c2286fbd9266374c25",
+    "bytes": 31494
    },
    "tell": {
-    "pl": "W szybkowarze woda wrze w ok. 120 °C, a w otwartym garnku na poziomie morza nie przekroczy ok. 100 °C nawet na mocnym ogniu.",
-    "en": "In a pressure cooker water boils at about 120 °C; in an open pot at sea level it won’t go above about 100 °C, even on a strong flame."
+    "pl": "Woda w szybkowarze wrze dopiero w ok. 120 °C. Zgadniesz czemu?",
+    "en": "In a pressure cooker, water only boils at about 120 °C. Can you guess why?"
    },
    "cover": {
     "path": "covers/018.png",
@@ -515,17 +515,17 @@
    "release_date": "2026-12-19",
    "min_schema_version": 2,
    "path": "019-tv-remote.html",
-   "sha256": "ecfb75de26b63413c3c1015a137b6cea18e5aebed7e8b16d81c0000cba8a7c36",
-   "bytes": 32421,
+   "sha256": "c3bcca59341a20e124beb617033230ce8786820cc5ce4b02043322469c06e499",
+   "bytes": 32405,
    "icon": "av.remote.fill",
    "en": {
     "path": "019-tv-remote.en.html",
-    "sha256": "9e213bf4cba8c10fbadfe34d1c5cc4805811c17935892ad5193ed2264123e11d",
-    "bytes": 32763
+    "sha256": "b0795ae479e5e4566e367441ae09f9dff0242312022099e99ccd96fcd5a4636f",
+    "bytes": 32745
    },
    "tell": {
-    "pl": "Światła z pilota nie widzi oko, ale wiele aparatów w telefonach już tak.",
-    "en": "Your eye can’t see a remote’s infrared light, but many phone cameras can."
+    "pl": "Wiele aparatów w telefonach widzi światło pilota. Ty nie.",
+    "en": "Many phone cameras can see a remote’s light. You can’t."
    },
    "cover": {
     "path": "covers/019.png",
@@ -543,17 +543,17 @@
    "release_date": "2026-12-20",
    "min_schema_version": 2,
    "path": "020-toaster.html",
-   "sha256": "7f7f12ba35037b801d43d217facf67da03d0a0d8f0f525496cdc3ee368b58786",
-   "bytes": 32005,
+   "sha256": "7e15517de79d72adbf5522a22b1eab1f683bf25b425fedc90a6ca1f6d8236735",
+   "bytes": 31973,
    "icon": "heater.vertical.fill",
    "en": {
     "path": "020-toaster.en.html",
-    "sha256": "04433cd8303c5e8cb3ddb187e475ef3481d43e260edbd386f0999c3d6fb9c583",
-    "bytes": 32426
+    "sha256": "1e26d8dbde8cd63208d86be9fbc21d1d8b3a7ea3df14dbbfdf56a00fc95550c6",
+    "bytes": 32383
    },
    "tell": {
-    "pl": "Druga partia tostów wychodzi ciemniejsza, bo zegar tostera nie wie, że toster jest już gorący.",
-    "en": "The second batch of toast comes out darker, because the toaster’s timer doesn’t know the toaster is already hot."
+    "pl": "Za ciemniejszą drugą partię tostów odpowiada zegar w tosterze.",
+    "en": "Second batch of toast darker than the first? Blame the toaster’s timer."
    },
    "cover": {
     "path": "covers/020.png",
@@ -571,17 +571,17 @@
    "release_date": "2026-12-21",
    "min_schema_version": 2,
    "path": "024-smoke-detector.html",
-   "sha256": "cc74e5f15cb6fd66d4534cd966aba473d380f295329f5042f242519eafb01d07",
-   "bytes": 37499,
+   "sha256": "b576ad39b8656ef32dcae8cb68e3ef70b725eaa90525bf46e00fb0226383d139",
+   "bytes": 37476,
    "icon": "smoke.fill",
    "en": {
     "path": "024-smoke-detector.en.html",
-    "sha256": "fa7ae29120b6e9b91b7239e7bdb7aa84815b7ec5f3ede8c0d80360af5ea810d4",
-    "bytes": 37851
+    "sha256": "2dc09d755dc6d82a13cb0465050bc95eae91c85abd9c8e184187e18aaebeb953",
+    "bytes": 37808
    },
    "tell": {
-    "pl": "Czujka dymu nie wykryje czadu – to gaz bez barwy, zapachu i drobin, a do niego służy osobna czujka.",
-    "en": "A smoke detector won’t catch carbon monoxide – it’s a gas with no colour, smell or particles, and needs a separate detector."
+    "pl": "Czujka dymu potrafi zapiszczeć od pary z prysznica, a do czadu się nie nadaje.",
+    "en": "Shower steam can set off a smoke detector – yet it isn’t built for carbon monoxide."
    },
    "cover": {
     "path": "covers/024.png",
@@ -599,17 +599,17 @@
    "release_date": "2026-12-22",
    "min_schema_version": 2,
    "path": "025-noise-cancelling.html",
-   "sha256": "58096f3ca3394120ca7f5193db65d4c5efa054f5a188560327e2c8e4a130c875",
-   "bytes": 29110,
+   "sha256": "3dc5fd98ae66c67795793c932a30a0624e199fa276a6b372bbb44b53723dfb87",
+   "bytes": 29058,
    "icon": "headphones",
    "en": {
     "path": "025-noise-cancelling.en.html",
-    "sha256": "8c218204b151345294585165eab314a28336ae276ef362871697edfd5e40b6c9",
-    "bytes": 29005
+    "sha256": "b0554cf89ac952a34072c8ee66d7aa2ab7d3ffee8f8557654df3fdc587a4339a",
+    "bytes": 28936
    },
    "tell": {
-    "pl": "Słuchawki gaszą hałas falą w przeciwnej fazie, ale buczenie znika lepiej niż głosy, bo elektronika jest odrobinę spóźniona.",
-    "en": "Noise-cancelling headphones fight noise with an anti-phase wave, but hum disappears better than voices: the electronics are a tiny bit late."
+    "pl": "Słuchawki z redukcją szumów uciszają hałas, grając jeszcze jeden dźwięk.",
+    "en": "Noise-cancelling headphones quiet the noise by playing even more sound."
    },
    "cover": {
     "path": "covers/025.png",
@@ -627,17 +627,17 @@
    "release_date": "2026-12-23",
    "min_schema_version": 2,
    "path": "026-dishwasher.html",
-   "sha256": "83492c76f76dfad973d30bd616333aa0c2972546f8e326a6e7a5157596296560",
-   "bytes": 42131,
+   "sha256": "1156305f613fd1c3ab2872667c69c948fe00a8f03b966485e6316dfe2ebe9b70",
+   "bytes": 42116,
    "icon": "dishwasher.fill",
    "en": {
     "path": "026-dishwasher.en.html",
-    "sha256": "ca85acd38d656029ff1162ba7c2e87e73c8c1ba30c7ca3201a97c5b72d734b8d",
-    "bytes": 42678
+    "sha256": "aa055f57fed2d1792df25156a8b7469ee67fde6b5aec048fff602ee1f37d4ab3",
+    "bytes": 42657
    },
    "tell": {
-    "pl": "Plastik po zmywarce zostaje mokry, bo zbiera mało ciepła i szybko stygnie.",
-    "en": "Plastic comes out of the dishwasher wet because it collects little heat and cools quickly."
+    "pl": "Zmywarka myje naczynia tą samą wodą, puszczaną w kółko.",
+    "en": "A dishwasher cleans your dishes with the same water, round and round."
    },
    "cover": {
     "path": "covers/026.png",
@@ -655,17 +655,17 @@
    "release_date": "2026-12-24",
    "min_schema_version": 2,
    "path": "027-fairy-lights.html",
-   "sha256": "de2cd09a0062806c23fb789e280bc47c44a2446b5a9f438005b243be27a409be",
-   "bytes": 38059,
+   "sha256": "491f3e090b1d4ef0570f041b750dd685633cd53c73368af5725d05fc98c01c50",
+   "bytes": 38036,
    "icon": "sparkles",
    "en": {
     "path": "027-fairy-lights.en.html",
-    "sha256": "195b5ea18a59f71959234113a35f2a7293e6ae2b98583f99d1cc220ab662d1b8",
-    "bytes": 37269
+    "sha256": "317dd3e42933b0b268578efc7f958626d22dd060d52eb5b29f57622b865f174b",
+    "bytes": 37248
    },
    "tell": {
-    "pl": "Im więcej ciemnych żarówek w łańcuchu lampek, tym szybciej zużywają się te, które jeszcze świecą.",
-    "en": "The more dark bulbs in a string of fairy lights, the faster the ones still lit wear out."
+    "pl": "W lampkach połączonych szeregowo ciemne żarówki wykańczają te, które świecą.",
+    "en": "In series fairy lights, dark bulbs wear out the ones still glowing."
    },
    "cover": {
     "path": "covers/027.png",
@@ -683,17 +683,17 @@
    "release_date": "2026-12-25",
    "min_schema_version": 2,
    "path": "028-gingerbread.html",
-   "sha256": "c27455fb17fd655a2c43d82998b11c166e86ccdacec8490979d0b7cc8de429fe",
-   "bytes": 29894,
+   "sha256": "c05301f99470a1bf77f136f1563ce8cd8befb370adf7debfd3f61b9509849602",
+   "bytes": 29877,
    "icon": "birthday.cake.fill",
    "en": {
     "path": "028-gingerbread.en.html",
-    "sha256": "757b0ae680c6d9a69bcb9e1fd255fac50cf61d2c103481cd372b3022e2236087",
-    "bytes": 30446
+    "sha256": "a1369c1497fb5b6c4b4af0690ff66716f3fa9f850af2564df532a110f347209a",
+    "bytes": 30428
    },
    "tell": {
-    "pl": "Sam kwas nie spulchni ciasta – gaz powstaje, gdy soda spotka kwas, np. miód, w mokrym cieście.",
-    "en": "Acid alone won’t make dough rise – the gas comes when baking soda meets an acid like honey in wet dough."
+    "pl": "Po niemiecku amoniak spożywczy to „sól z rogu jelenia”. I to nie przypadek.",
+    "en": "In German, baker’s ammonia means “salt of deer antler” – and that’s no accident."
    },
    "cover": {
     "path": "covers/028.png",
@@ -711,17 +711,17 @@
    "release_date": "2026-12-26",
    "min_schema_version": 2,
    "path": "021-blue-sky.html",
-   "sha256": "68f972e44477350e93ee2d9a01b777ed045acef58ba7e48435e100b897f487d1",
-   "bytes": 37064,
+   "sha256": "83c585ea2490cafeafe00ca328f246fe8c1d761cae92a0f3dc9d0d2a72c5f80e",
+   "bytes": 37003,
    "icon": "sun.max.fill",
    "en": {
     "path": "021-blue-sky.en.html",
-    "sha256": "df7cf304e266c21ba02e4ad0809192637f68579e39018e462dff72859b2f0050",
-    "bytes": 35803
+    "sha256": "65ab83e18d9387088bf50a9b9d95684fac41271ddce03a1da3a2b02acd4cf106",
+    "bytes": 35751
    },
    "tell": {
-    "pl": "Bez powietrza niebo jest czarne – błękit to światło Słońca rozproszone przez cząsteczki powietrza.",
-    "en": "Without air the sky is black – the blue is sunlight scattered by air molecules."
+    "pl": "Na Marsie zachody Słońca bywają niebieskie.",
+    "en": "On Mars, sunsets can be blue."
    },
    "cover": {
     "path": "covers/021.png",
@@ -739,17 +739,17 @@
    "release_date": "2026-12-27",
    "min_schema_version": 2,
    "path": "022-zipper-history.html",
-   "sha256": "b4a0de1a0af34eec27e8dbe0a15dfcebdbd197b9a5e3e5d7104558125eac5e8b",
-   "bytes": 32049,
+   "sha256": "cc8de72d83d173d0b080c126f183833c2ece7a1947d139529beac9d9d4675b5f",
+   "bytes": 31995,
    "icon": "clock.arrow.circlepath",
    "en": {
     "path": "022-zipper-history.en.html",
-    "sha256": "379331abcd09cbbfe934d0b286ab9efd3c458ca5b28186469b6f2331e62943c8",
-    "bytes": 31439
+    "sha256": "d977ac60ee68bc668b0c51ed290ff337feb6e32753ad3f4f9ff23dc52354bd11",
+    "bytes": 31355
    },
    "tell": {
-    "pl": "Jedne z pierwszych zamków błyskawicznych trafiły do pasów marynarzy bez kieszeni, a nazwa „zipper” wzięła się od kaloszy.",
-    "en": "Some of the first zippers went into money belts for sailors without pockets, and the name “zipper” came from rubber boots."
+    "pl": "Angielska nazwa zamka błyskawicznego, „zipper”, wzięła się od kaloszy.",
+    "en": "The word “zipper” comes from… boots."
    },
    "cover": {
     "path": "covers/022.png",
@@ -767,17 +767,17 @@
    "release_date": "2026-12-31",
    "min_schema_version": 2,
    "path": "029-fireworks.html",
-   "sha256": "831893f8ba24d25c5edb41723e1ef498e923bd0035c9a7c7d5f208c2a00335f8",
-   "bytes": 38095,
+   "sha256": "5209e14033a0ea7f452b0be18d35923488874c6f0f27e2d4e9cacecb7264a281",
+   "bytes": 38053,
    "icon": "sparkles",
    "en": {
     "path": "029-fireworks.en.html",
-    "sha256": "b8261b4a06972cd3d00f8277805e19c1b0433dae58a6c49410ebb89cfafbd329",
-    "bytes": 37778
+    "sha256": "922f9b8e923c31db6d41edb4eaec27ec9854dc92025db11839fd6136e42d56a6",
+    "bytes": 37709
    },
    "tell": {
-    "pl": "Policz sekundy od błysku fajerwerku do huku i podziel przez 3 – wyjdzie odległość w kilometrach.",
-    "en": "Count the seconds from a firework’s flash to its bang and divide by 3 – that’s the distance in kilometres."
+    "pl": "Najtrudniejszy kolor fajerwerków do uzyskania to niebieski.",
+    "en": "Blue is the hardest firework colour to get."
    },
    "cover": {
     "path": "covers/029.png",
@@ -795,17 +795,17 @@
    "release_date": "2027-01-03",
    "min_schema_version": 2,
    "path": "023-remembering-dates.html",
-   "sha256": "5125a76360d8b9cd4d70d63321864ba6b2138375816aab15741c7b27112e5144",
-   "bytes": 36124,
+   "sha256": "1a77906f2319ebd981dc2c866e0811a040939d5b06f129d5b1e8f4fb26dd572d",
+   "bytes": 36065,
    "icon": "brain.head.profile",
    "en": {
     "path": "023-remembering-dates.en.html",
-    "sha256": "f64459764f043c52a2b437fececb7670f97aa0d25b8c4579cc232c40ca6b72e6",
-    "bytes": 36034
+    "sha256": "eb22ca1e3ea139123ad75b29d02a71ff7f73e5d69493e0b226db0e18372b35aa",
+    "bytes": 35977
    },
    "tell": {
-    "pl": "Przypominanie sobie z pamięci wzmacnia ją bardziej niż ponowne czytanie, choć czytanie daje poczucie, że się umie.",
-    "en": "Recalling from memory strengthens it more than rereading, even though rereading gives the feeling that you know it."
+    "pl": "Ebbinghaus badał zapominanie na jednym człowieku: na sobie.",
+    "en": "Ebbinghaus studied forgetting on just one person: himself."
    },
    "cover": {
     "path": "covers/023.png",
