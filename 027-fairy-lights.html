@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lampki choinkowe</title>
+<script type="application/json" id="meta">{"number":27,"slug":"fairy-lights","title":{"pl":"Lampki choinkowe","en":"Fairy lights"},"release_date":"2026-12-24","icon":"sparkles","category":"Dom"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #027 · Dom</p>
+  <h1>Jak działają lampki choinkowe?</h1>
+  <p>Kiedyś jedna przepalona żarówka gasiła cały łańcuch lampek. Dziś ciemna żarówka często nie przeszkadza reszcie. A pozostałe świecą wtedy trochę jaśniej. Dlaczego?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Stary łańcuch lampek choinkowych z wtyczką i siedmioma żarówkami"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Przepal jedną żarówkę</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>W każdej żarówce świeci żarnik: cienki drucik, który prąd rozgrzewa do białości. Dlaczego w starym łańcuchu jeden pęknięty żarnik gasi wszystkie żarówki?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Przepalona żarówka powoduje spięcie i wyłącza prąd w domu</button>
+    <button class="opt" data-i="1">Prąd płynie przez wszystkie żarówki po kolei, jedną drogą</button>
+    <button class="opt" data-i="2">Reszta żarówek dostaje za dużo prądu i też się przepala</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy pierwszym obwodzie.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-series" hidden>
+  <h2>Jedna droga dla prądu</h2>
+  <p>Prąd płynie tylko po obwodzie, czyli zamkniętej drodze z gniazdka i z powrotem.</p>
+  <p>W starych lampkach żarówki połączono szeregowo: jedna za drugą, na jednej wspólnej drodze. Ten sam prąd płynie przez wszystkie po kolei.</p>
+  <p>Gniazdko pcha prąd z pewnym „naciskiem”, czyli napięciem. Mierzy się je w woltach (V), w Polsce to 230 V. W połączeniu szeregowym napięcie dzieli się między żarówki.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Prąd ma tylko jedną drogę przez wszystkie żarówki. Stuknij żarówkę i zobacz, co daje jedna przerwa." data-no="Twój typ: „{typ}”. To nie to. Prąd ma tylko jedną drogę i płynie przez wszystkie żarówki po kolei. Pęknięty żarnik przerywa ją dla całego łańcucha. Stuknij żarówkę i sprawdź."></div>
+  <div class="card"><canvas id="cv-series" data-h="0.82" aria-label="Obwód szeregowy: gniazdko i żarówki na jednej drodze, pasek pokazuje podział napięcia"></canvas></div>
+  <div class="center"><span class="readout" id="ro-n">10 żarówek · po ok. 23 V</span></div>
+  <input type="range" id="sl-n" min="2" max="20" step="1" value="10" aria-label="Liczba żarówek w łańcuchu">
+  <div class="scale"><span>2</span><span>11</span><span>20</span></div>
+  <button class="chip" id="tg-cut" aria-pressed="false">Przepal jedną żarówkę</button>
+  <p class="sub" id="tx-series" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Dla prostoty rysunek ma mało żarówek. W prawdziwych łańcuchach jest ich dużo więcej. Przykład z USA, gdzie gniazdko daje 120 V: 50 miniżarówek po ok. 2,5 V. Przy naszych 230 V takich żarówek musi być w łańcuchu więcej.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-parallel" hidden>
+  <h2>Każda żarówka osobno</h2>
+  <p>Żarówki można też połączyć równolegle. Wtedy każda ma własną drogę od jednego przewodu do drugiego i dostaje pełne napięcie z gniazdka. Przepalona nie przerywa drogi pozostałym.</p>
+  <p>Czemu więc łańcuchy robiono szeregowo? Równolegle każda żarówka musiałaby wytrzymać całe 230 V. Szeregowo można zasilić prosto z gniazdka wiele malutkich żarówek na niskie napięcie.</p>
+  <p>Dłuższe łańcuchy często łączą oba sposoby: kilka grup żarówek połączonych szeregowo, a grupy między sobą równolegle. Awaria w jednej grupie zwykle nie gasi pozostałych.</p>
+  <div class="card"><canvas id="cv-par" data-h="0.8" aria-label="Pięć żarówek połączonych szeregowo lub równolegle, albo dwie grupy po trzy żarówki"></canvas></div>
+  <input type="range" id="sl-mode" min="0" max="2" step="1" value="0" aria-label="Sposób połączenia: szeregowo, równolegle, grupy">
+  <div class="scale"><span>Szeregowo</span><span>Równolegle</span><span>Grupy</span></div>
+  <p class="sub" id="tx-par" style="margin-top:12px;min-height:6em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-shunt" hidden>
+  <h2>Bocznik ratuje resztę</h2>
+  <p>W nowszych miniaturowych żarówkach jest bocznik. To drucik pod żarnikiem. Jego końce dotykają tych samych dwóch nóżek, między którymi rozpięty jest żarnik. Cienka warstwa na drucie nie przewodzi prądu, więc normalnie prąd idzie przez żarnik.</p>
+  <p>Gdy żarnik pęknie, przez przerwę prąd nie płynie. Właśnie tam pojawia się wtedy całe napięcie z gniazdka, jak woda spiętrzona przed tamą.</p>
+  <p>Warstwa na boczniku tego nie wytrzymuje i drucik zaczyna łączyć nóżki. Droga prądu znów jest zamknięta.</p>
+  <p>Jest haczyk. Przepalona żarówka nie bierze już udziału w podziale napięcia, więc każda świecąca dostaje go trochę więcej. Im więcej ciemnych żarówek, tym bardziej obciążona reszta: świeci jaśniej i szybciej się zużywa.</p>
+  <div class="card"><canvas id="cv-shunt" data-h="1.04" aria-label="Przekrój żarówki z bocznikiem i łańcuch 50 żarówek z przepalonymi"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shunt">Przepalone: 0 z 50</span></div>
+  <input type="range" id="sl-shunt" min="0" max="10" step="1" value="0" aria-label="Liczba przepalonych żarówek">
+  <div class="scale"><span>0</span><span>5</span><span>10</span></div>
+  <p class="sub" id="tx-shunt" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Wartości są przybliżone: zakładamy, że bocznik przewodzi prawie tak dobrze jak zwykły drut.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-led" hidden>
+  <h2>Diody i sterownik</h2>
+  <p>Coraz więcej lampek ma diody. Dioda przepuszcza prąd tylko w jedną stronę. W lampkach są to LED, czyli diody świecące: świecą, gdy prąd płynie we właściwą stronę. W drugą stronę prąd nie płynie i dioda jest ciemna.</p>
+  <p>Diody dają więcej światła z tej samej energii niż żarówki i mniej się grzeją.</p>
+  <p>Za miganie odpowiada sterownik: pudełko z elektroniką na przewodzie. W niektórych łańcuchach połowa diod jest włączona w jedną stronę, a połowa odwrotnie, na zmianę.</p>
+  <p>Sterownik odwraca kierunek prądu, więc zapalają się raz jedne, raz drugie. Zmieniając rytm, robi różne efekty.</p>
+  <div class="card"><canvas id="cv-led" data-h="0.68" aria-label="Sterownik i diody wpięte na zmianę między dwoma przewodami"></canvas></div>
+  <button class="chip" id="tg-dir" aria-pressed="false">Odwróć kierunek prądu</button>
+  <p class="sub" id="tx-led" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Głębiej: jak migały dawne lampki</summary><div>
+    <p>W starych łańcuchach jedna żarówka była „migająca”. Miała w środku bimetal, czyli pasek z dwóch metali, który wygina się od ciepła.</p>
+    <p>Gdy żarówka się nagrzała, pasek odginał się i przerywał obwód. Łańcuch był szeregowy, więc gasły wszystkie żarówki naraz. Pasek stygł, wracał na miejsce i lampki znowu się zapalały.</p>
+  </div></details>
+  <details><summary>Głębiej: a gdy psuje się dioda</summary><div>
+    <p>Lampki LED zwykle nie mają boczników. Zepsuta dioda często robi zwarcie, czyli zaczyna przepuszczać prąd jak zwykły drut. Sama zastępuje więc bocznik i reszta świeci dalej.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-safe" hidden>
+  <h2>Niskie napięcie z zasilacza</h2>
+  <p>Stary łańcuch żarówek podłącza się prosto do gniazdka, więc w jego przewodach jest 230 V. Uszkodzony przewód może wtedy groźnie razić prądem.</p>
+  <p>Wiele nowych lampek ma zasilacz: pudełko przy wtyczce, które zamienia 230 V na bardzo niskie napięcie, np. 5, 12 albo 24 V.</p>
+  <p>Normy uznają za bardzo niskie napięcie do 50 V (dla prądu zmiennego, takiego jak w gniazdku). Im niższe napięcie, tym słabszy prąd popłynie przez ciało, gdy ktoś dotknie przewodu. Dlatego takie napięcie niesie małe ryzyko groźnego porażenia.</p>
+  <div class="card"><canvas id="cv-safe" data-h="0.6" aria-label="Porównanie: stary łańcuch prosto z gniazdka i lampki z zasilaczem"></canvas></div>
+  <button class="chip" id="tg-psu" aria-pressed="false">Pokaż lampki z zasilaczem</button>
+  <p class="sub" id="tx-safe" style="margin-top:12px;min-height:5em"></p>
+  <p class="sub">Rada z Australii (urząd Energy Safe Victoria): najbezpieczniejsze są lampki LED i lampki na bardzo niskie napięcie, a zasilacz niektórych zestawów ogrodowych musi stać w środku, z dala od deszczu i śniegu.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działają lampki choinkowe. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Dłuższy łańcuch</h2>
+  <p>Łańcuch szeregowy ma 10 jednakowych żarówek. Ktoś łączy go szeregowo z drugim takim samym, czyli razem jest 20 żarówek. Co widać po podłączeniu do gniazdka?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Świecą tak samo, bo gniazdko daje wszędzie 230 V</button>
+    <button class="opt">Świecą jaśniej, bo przez łańcuch płynie więcej prądu</button>
+    <button class="opt">Świecą słabiej, bo każda dostaje połowę napięcia</button>
+  </div>
+  <div class="fb" hidden data-ok="Napięcie gniazdka dzieli się teraz na 20 żarówek zamiast na 10, więc każda dostaje połowę tego co wcześniej i świeci słabiej." data-no="W połączeniu szeregowym napięcie gniazdka dzieli się między wszystkie żarówki. Przy 20 zamiast 10 każda dostaje połowę tego co wcześniej, więc świeci słabiej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Dwie grupy</h2>
+  <p>Łańcuch to dwie grupy po 10 żarówek bez boczników. W grupie żarówki są szeregowo, a grupy połączono równolegle. W jednej grupie pęka żarnik. Co widać?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Gaśnie tylko ta grupa, druga świeci dalej</button>
+    <button class="opt">Gasną obie grupy, bo łańcuch jest jeden</button>
+    <button class="opt">Gaśnie tylko ta żarówka, reszta świeci</button>
+  </div>
+  <div class="fb" hidden data-ok="W grupie jest jedna droga, więc przerwa gasi całą grupę. Druga grupa ma własną drogę do gniazdka i świeci dalej." data-no="Wewnątrz grupy żarówki są szeregowo, więc przerwa gasi całą grupę. Grupy są jednak równolegle: druga ma własną drogę i świeci dalej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Ciemne żarówki w łańcuchu</h2>
+  <p>W łańcuchu z bocznikami kilka żarówek jest ciemnych, ale reszta świeci. Czy warto je wymienić?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nie, bo bocznik zastępuje żarówkę i nic się nie zmienia</button>
+    <button class="opt">Tak, bo każda ciemna podnosi napięcie na świecących</button>
+    <button class="opt">Nie, bo świecące dostają mniej napięcia i dłużej wytrzymają</button>
+  </div>
+  <div class="fb" hidden data-ok="Napięcie dzieli się na mniej żarówek. Im więcej ciemnych, tym bardziej obciążone są świecące i tym szybciej się zużywają." data-no="Bocznik zamyka drogę prądu, ale napięcie dzieli się teraz na mniej żarówek. Świecące dostają go więcej, nie mniej, więc im więcej ciemnych, tym szybciej się zużywają."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Zacięty sterownik</h2>
+  <p>W łańcuchu diody są wpięte na zmianę, w jedną i w drugą stronę. Sterownik się zaciął i puszcza prąd stale w jedną stronę. Co widać?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wszystkie diody świecą, ale słabiej niż zwykle</button>
+    <button class="opt">Żadna dioda nie świeci, bo prąd się nie zmienia</button>
+    <button class="opt">Świeci stale co druga dioda, bez żadnego migania</button>
+  </div>
+  <div class="fb" hidden data-ok="Dioda przepuszcza prąd tylko w jedną stronę. Świecą te ustawione zgodnie z prądem, a bez odwracania nic się nie zmienia." data-no="Dioda świeci, gdy prąd płynie przez nią we właściwą stronę. Świecą więc te ustawione zgodnie z prądem, czyli co druga, i nie migają."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Przetarty przewód</h2>
+  <p>W dwóch łańcuchach przetarła się osłonka przewodu. Który jest groźniejszy w dotyku?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ten z zasilaczem 24 V, bo diody pobierają więcej prądu</button>
+    <button class="opt">Stary łańcuch, podłączony prosto do gniazdka 230 V</button>
+    <button class="opt">Oba tak samo, bo zasilane są z tego samego gniazdka</button>
+  </div>
+  <div class="fb" hidden data-ok="W starym łańcuchu w przewodzie jest 230 V. Zasilacz obniża napięcie do bardzo niskiego, które niesie małe ryzyko groźnego porażenia." data-no="Za zasilaczem w przewodzie jest tylko 24 V, czyli bardzo niskie napięcie. W starym łańcuchu jest pełne 230 V z gniazdka i to on jest groźniejszy."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Pierwszą znaną choinkę z lampkami elektrycznymi pokazał w grudniu 1882 roku w Nowym Jorku Edward H. Johnson, współpracownik Thomasa Edisona. Miała 80 czerwonych, białych i niebieskich żarówek wielkości orzecha włoskiego, połączonych ręcznie. Choinka stała na obracającej się podstawie, a lampki zapalały się i gasły na zmianę.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Wesołych i jasnych świąt!"></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Szeregowo prąd ma jedną drogę przez wszystkie żarówki. Napięcie gniazdka dzieli się między nie: im więcej żarówek, tym mniej napięcia na każdej. Pęknięty żarnik gasi cały łańcuch.</li>
+    <li>Równolegle każda żarówka ma własną drogę i pełne napięcie. W łańcuchu z grup szeregowych połączonych równolegle przerwa gasi tylko swoją grupę.</li>
+    <li>Bocznik łączy nóżki przepalonej żarówki i zamyka drogę prądu. Im więcej ciemnych, tym więcej napięcia na świecących i tym szybciej się zużywają, więc ciemne warto wymieniać.</li>
+    <li>Dioda LED przepuszcza prąd w jedną stronę. Sterownik, odwracając prąd, zapala na zmianę różne diody. Zasilacz daje bardzo niskie napięcie, np. 24 V, bezpieczniejsze przy uszkodzeniu.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Żarnik: drucik rozgrzany prądem tak, że świeci: https://en.wikipedia.org/wiki/Incandescent_light_bulb</p>
+    <p>Prąd płynący przez ciało rośnie z napięciem: https://en.wikipedia.org/wiki/Electrical_injury</p>
+    <p>Połączenie szeregowe (jedna droga, ten sam prąd, napięcie się dzieli) i równoległe (pełne napięcie na każdym elemencie): https://en.wikipedia.org/wiki/Series_and_parallel_circuits</p>
+    <p>Napięcie w gniazdku w Polsce 230 V: https://en.wikipedia.org/wiki/Mains_electricity_by_country</p>
+    <p>Szeregowe łańcuchy z lat 50. i 60. gasły po przepaleniu jednej żarówki; miniżarówki z bocznikami: https://en.wikipedia.org/wiki/Christmas_lights</p>
+    <p>Grupy szeregowe połączone równolegle; bocznik z drucików pod żarnikiem, z powłoką, która puszcza, gdy żarnik się przepali; diody LED zwykle psują się przez zwarcie i same zastępują bocznik: https://www.energy.gov/node/997476</p>
+    <p>Przy przepalonym żarniku całe napięcie sieci jest na tej żarówce, a bocznik ją zwiera; przy wielu przepaleniach bocznik też może się przepalić: https://en.wikipedia.org/wiki/Shunt_(electrical)</p>
+    <p>Po pęknięciu żarnika wyższe napięcie na nóżkach tej żarówki rozgrzewa i przebija powłokę bocznika: https://patents.google.com/patent/US5453664</p>
+    <p>Miniżarówki na ok. 2,5 V, 50 sztuk w łańcuchu na 120 V; jedna awaria gasi łańcuch; po zwarciu bocznika wyższe napięcie skraca życie pozostałych: https://patents.google.com/patent/US6084357</p>
+    <p>Dioda LED świeci przy prądzie w jedną stronę, w drugą nie przewodzi; więcej światła z wata niż żarówka, mniej ciepła: https://en.wikipedia.org/wiki/Light-emitting_diode</p>
+    <p>Diody wpięte równolegle w przeciwne strony; prąd w jedną stronę zapala jedne, w drugą drugie: https://patents.google.com/patent/US20170135168A1/en</p>
+    <p>Migająca żarówka z bimetalem gasi i zapala cały łańcuch szeregowy: https://patents.google.com/patent/US4725760</p>
+    <p>Bimetal: pasek z dwóch metali wyginający się od ciepła: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Bardzo niskie napięcie: do 50 V prądu zmiennego, małe ryzyko groźnego porażenia: https://en.wikipedia.org/wiki/Extra-low_voltage</p>
+    <p>Energy Safe Victoria: lampki na 5, 12 lub 24 V i LED jako najbezpieczniejsze; zasilacz (wtyczka) niektórych zestawów zewnętrznych w środku, z dala od deszczu i śniegu: https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/christmas-light-safety</p>
+    <p>Choinka Johnsona z 1882 roku: 80 żarówek, kolory, obracająca się podstawa: https://en.wikipedia.org/wiki/Edward_Hibberd_Johnson</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const MAINS=230, WIRE="#5C6470", LIT="#F7D46A", LIT_HI="#FFF3C4", FIL="#C9821E";
+const $=id=>document.getElementById(id);
+const fmt=v=>v>=20?String(Math.round(v)):v.toFixed(1).replace(".",",");
+const bulbsWord=n=>n==1?"żarówka":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"żarówki":"żarówek";
+
+// ---------- części wspólne ----------
+// żarówka w schemacie: st 0 zgaszona, 1 świeci (b = jasność, 1 = normalna), 2 przepalona; shunt = bocznik przewodzi
+function lamp(ctx,x,y,r,st,{b=1,vert=false,shunt=false}={}){
+  ctx.save(); ctx.translate(x,y); if(vert) ctx.rotate(Math.PI/2);
+  ctx.beginPath(); ctx.arc(0,0,r,0,7);
+  if(st==1){ ctx.save(); ctx.shadowColor=`rgba(245,180,40,${clamp(.6+.3*(b-1),0,1)})`; ctx.shadowBlur=r*(1+1.6*(b-1));
+    ctx.fillStyle=mix(LIT,LIT_HI,(b-1)/.7); ctx.fill(); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#DDE0E4":"#F1F2F4"; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(); }
+  const a=r*.55, amp=r*.24, pts=[];
+  for(let i=0;i<=6;i++) pts.push([-a+2*a*i/6, i==0||i==6?0:(i%2?-amp:amp)]);
+  ctx.strokeStyle=st==1?FIL:C.darkpart; ctx.lineWidth=1.4; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(-r,0); ctx.lineTo(-a,0); ctx.moveTo(a,0); ctx.lineTo(r,0); ctx.stroke();
+  const seg=(i0,i1)=>{ ctx.beginPath(); ctx.moveTo(...pts[i0]); for(let i=i0+1;i<=i1;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(st==2){ seg(0,2); seg(4,6); } else seg(0,6);
+  if(st==2&&shunt){ ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-a,r*.45); ctx.lineTo(a,r*.45); ctx.stroke(); }
+  ctx.restore(); }
+// miniaturowa żarówka zwisająca z przewodu (góra oprawki w x,y)
+function mini(ctx,x,y,st,{s=1,led=false}={}){
+  emboss(ctx,rr(x-5*s,y,10*s,11*s,2*s),C.darkpart,2);
+  const p=new Path2D(); p.moveTo(x-7*s,y+11*s);
+  p.bezierCurveTo(x-10*s,y+22*s,x-4*s,y+32*s,x,y+38*s); p.bezierCurveTo(x+4*s,y+32*s,x+10*s,y+22*s,x+7*s,y+11*s); p.closePath();
+  if(st==1){ ctx.save(); ctx.shadowColor=led?"rgba(255,226,150,.95)":"rgba(245,180,40,.9)"; ctx.shadowBlur=14*s;
+    ctx.fillStyle=led?"#FFF4D2":LIT; ctx.fill(p); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#D9DCE0":"#EEF0F2"; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=1.1; ctx.stroke(p);
+    if(st==2){ ctx.beginPath(); ctx.arc(x,y+21*s,3*s,0,7); ctx.fillStyle="rgba(60,60,60,.35)"; ctx.fill(); } } }
+function socket(ctx,x,y,w,h,holes){ emboss(ctx,rr(x,y,w,h,10),C.shell,5);
+  for(const hy of holes){ ctx.beginPath(); ctx.arc(x+w/2,hy,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); } }
+function poly(ctx,pts,color,w=3){ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+
+// ---------- haczyk: stary łańcuch (bez animacji, stuknięcie przepala żarówkę) ----------
+const HOOK={x0:40,x1:352,sag:56,y:42,n:7,burn:3};
+const hookY=x=>HOOK.y+HOOK.sag*Math.sin(Math.PI*(x-HOOK.x0)/(HOOK.x1-HOOK.x0));
+const hookX=i=>70+i*44;
+function drawHook(cv,burnt){ const ctx=setup(cv); if(!ctx) return;
+  // wtyczka
+  ctx.fillStyle=C.darkpart; ctx.fillRect(2,35,8,3); ctx.fillRect(2,46,8,3);
+  emboss(ctx,rr(9,28,32,28,7),C.shell,4);
+  ctx.beginPath(); for(let x=HOOK.x0;x<=HOOK.x1;x+=2){ const y=hookY(x); x==HOOK.x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=WIRE; ctx.lineWidth=2.5; ctx.stroke();
+  for(let i=0;i<HOOK.n;i++){ const x=hookX(i); mini(ctx,x,hookY(x)-2,burnt?(i==HOOK.burn?2:0):1,{s:1.2}); }
+  if(burnt){ const x=hookX(HOOK.burn); callout(ctx,"Przepalona",x,196,x,hookY(x)+44); }
+  else text(ctx,"Wszystkie świecą",180,196,{size:12.5,align:"center",color:C.sub});
+}
+const hookOn=K.toggle("tg-hook",["Przepal jedną żarówkę","Wymień żarówkę"],()=>drawHook($("cv-hook"),hookOn()));
+K.hot("cv-hook",[{x:50,y:40,w:300,h:130,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Stuknij żarówkę, żeby ją przepalić albo wymienić"}]);
+K.onShow["s-hook"]=()=>drawHook($("cv-hook"),hookOn());
+
+// ---------- szeregowo: jedna droga, napięcie się dzieli ----------
+const SER={LX:70,RX:336,TY:62,BY:186,top:124,bot:150};
+function serBulbs(n){ const nt=Math.ceil(n/2), nb=n-nt, a=SER.LX+24, b=SER.RX-24;
+  const xs=k=>k==1?[(a+b)/2]:Array.from({length:k},(_,i)=>a+(b-a)*i/(k-1));
+  return {top:xs(nt), bot:xs(nb), burn:Math.floor((nt-1)/2)}; }
+function drawSeries(cv,n,cut){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,100,42,74,[SER.top,SER.bot]);
+  text(ctx,"230 V",33,190,{size:13,weight:700,align:"center"});
+  const col=cut?C.edge:C.accent;
+  poly(ctx,[[54,SER.top],[SER.LX,SER.top],[SER.LX,SER.TY],[SER.RX,SER.TY],[SER.RX,SER.BY],[SER.LX,SER.BY],[SER.LX,SER.bot],[54,SER.bot]],col);
+  const B=serBulbs(n), r=n>14?9:11;
+  B.top.forEach((x,i)=>lamp(ctx,x,SER.TY,r,cut?(i==B.burn?2:0):1));
+  B.bot.forEach(x=>lamp(ctx,x,SER.BY,r,cut?0:1));
+  if(!cut){ arrow(ctx,SER.RX,104,SER.RX,142,C.accent,2.5); text(ctx,"prąd",SER.RX-10,123,{size:12.5,align:"right",color:C.accent}); }
+  else { const x=B.top[B.burn]; callout(ctx,"Przerwa",x,28,x,SER.TY-r-2); }
+  // pasek: podział napięcia
+  text(ctx,"NAPIĘCIE GNIAZDKA",16,214,{size:12,weight:700,color:C.sub});
+  inset(ctx,14,226,332,36,10);
+  if(cut){ ctx.fillStyle="rgba(217,71,59,.18)"; ctx.fill(rr(18,230,324,28,7));
+    text(ctx,"całe 230 V na przerwie",180,244,{size:13,weight:700,align:"center",color:C.bad}); }
+  else { const w=324/n; for(let i=0;i<n;i++){ ctx.fillStyle=i%2?"#EFC24E":LIT; ctx.fill(rr(18+i*w+1,230,w-2,28,Math.min(6,w/3))); }
+    if(n<=6) for(let i=0;i<n;i++) text(ctx,fmt(MAINS/n)+" V",18+(i+.5)*w,244,{size:12,weight:700,align:"center"}); }
+  text(ctx,cut?"Prąd nie płynie, więc nie świeci żadna":"Każdy kawałek paska to jedna żarówka",180,282,{size:12.5,align:"center",color:C.sub});
+}
+const slN=$("sl-n");
+const cutOn=K.toggle("tg-cut",["Przepal jedną żarówkę","Wymień żarówkę"],()=>updSeries());
+function updSeries(){ const n=+slN.value, cut=cutOn();
+  $("ro-n").textContent=cut?`${n} ${bulbsWord(n)} · obwód przerwany`:`${n} ${bulbsWord(n)} · po ok. ${fmt(MAINS/n)} V`;
+  drawSeries($("cv-series"),n,cut);
+  $("tx-series").textContent = cut
+    ? "Jeden żarnik pękł. Droga prądu jest przerwana w jednym miejscu, więc prąd nie płynie nigdzie i gasną wszystkie. Stuknij jeszcze raz, żeby wymienić żarówkę."
+    : n<=5 ? "Mało żarówek: na każdą przypada dużo napięcia. Taka żarówka musi być zrobiona na wyższe napięcie."
+    : n>=15 ? "Dużo żarówek: na każdą przypada tylko kilkanaście woltów. Wystarczą bardzo małe żarówki na niskie napięcie."
+    : "Napięcie dzieli się po równo. Dlatego żarówki dobiera się do ich liczby w łańcuchu: każda jest zrobiona na swoją część napięcia."; }
+K.hot("cv-series",[{x:60,y:20,w:290,h:184,tap:()=>$("tg-cut").click(),hides:["tg-cut"],hint:"Stuknij żarówkę, żeby ją przepalić"},
+  {x:0,y:204,w:360,h:90,drag:{slider:"sl-n",axis:"x"},hides:["sl-n"],hint:"Przesuń po pasku: liczba żarówek"}]);
+K.bind("sl-n",updSeries); K.onShow["s-series"]=updSeries;
+
+// ---------- szeregowo, równolegle, grupy ----------
+const PXS=[110,160,210,260,310], PY=160, PT=90, PB=230, MODES=["Szeregowo","Równolegle","Grupy"], PILL={x:18,w:108,y:12,h:30};
+function drawPar(cv,m){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,14,8,332,38,19);
+  emboss(ctx,rr(PILL.x+m*PILL.w,PILL.y,PILL.w,PILL.h,15),C.accent,3);
+  MODES.forEach((s,i)=>text(ctx,s,PILL.x+(i+.5)*PILL.w,27,{size:13,weight:700,align:"center",color:i==m?"#fff":C.sub}));
+  socket(ctx,12,122,42,72,[140,175]); text(ctx,"230 V",33,210,{size:13,weight:700,align:"center"});
+  const flow=C.accent, dead=C.edge;
+  if(m==0){
+    poly(ctx,[[54,140],[92,140],[92,PY],[334,PY],[334,PB],[78,PB],[78,175],[54,175]],flow);
+    PXS.forEach(x=>{ lamp(ctx,x,PY,14,1); text(ctx,fmt(MAINS/PXS.length)+" V",x,194,{size:12,weight:700,align:"center",color:C.sub}); });
+    text(ctx,"Jedna droga przez wszystkie",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else if(m==1){
+    poly(ctx,[[54,140],[66,140],[66,PT],[PXS[4],PT]],flow); poly(ctx,[[54,175],[78,175],[78,PB],[PXS[4],PB]],flow);
+    PXS.forEach(x=>{ poly(ctx,[[x,PT],[x,PB]],flow); lamp(ctx,x,PY,14,1,{vert:true}); text(ctx,"230 V",x+5,200,{size:12,weight:700,color:C.sub}); });
+    text(ctx,"Każda żarówka ma własną drogę",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else {
+    const GX=[150,213,276], A=104, B=176, LB=96, RB=330, RET=236;
+    poly(ctx,[[54,140],[LB,140]],flow); poly(ctx,[[LB,A],[LB,B]],flow);
+    poly(ctx,[[RB,A],[RB,RET],[78,RET],[78,175],[54,175]],flow);
+    poly(ctx,[[LB,A],[RB,A]],dead); poly(ctx,[[LB,B],[RB,B]],flow); poly(ctx,[[RB,A],[RB,B]],flow);
+    GX.forEach((x,i)=>{ lamp(ctx,x,A,13,i==1?2:0); lamp(ctx,x,B,13,1); });
+    text(ctx,"Grupa 1: przerwa, gaśnie cała",213,130,{size:12.5,weight:700,align:"center",color:C.bad});
+    text(ctx,"Grupa 2: świeci dalej",213,202,{size:12.5,weight:700,align:"center",color:C.sub});
+    text(ctx,"Grupy szeregowe połączone równolegle",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+}
+const slMode=$("sl-mode");
+const TX_PAR=["Szeregowo: pięć żarówek dzieli 230 V, każda dostaje ok. 46 V. Wszystkie są na jednej drodze.",
+  "Równolegle: każda żarówka łączy oba przewody osobno i dostaje pełne 230 V. Przepalona przerywa tylko swoją drogę.",
+  "Grupy: w każdej grupie żarówki są szeregowo, a grupy między sobą równolegle. W grupie 1 pękł żarnik i zgasła tylko ta grupa."];
+function updPar(){ const m=+slMode.value; drawPar($("cv-par"),m); $("tx-par").textContent=TX_PAR[m]; }
+const setMode=m=>{ if(+slMode.value!==m){ slMode.value=m; slMode.dispatchEvent(new Event("input")); } };
+K.hot("cv-par",[0,1,2].map(m=>({x:PILL.x+m*PILL.w,y:4,w:PILL.w,h:46,tap:()=>setMode(m),hides:m==0?["sl-mode"]:[],hint:m==0?"Stuknij sposób połączenia u góry":undefined})));
+K.bind("sl-mode",updPar); K.onShow["s-parallel"]=updPar;
+
+// ---------- bocznik ----------
+const SH={cx:96,n:50,r:7}, shX=i=>32+(i%10)*33, shY=i=>222+Math.floor(i/10)*22;
+function drawShunt(cv,n){ const ctx=setup(cv); if(!ctx) return; const on=n>0, cx=SH.cx;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Bocznik przewodzi":"Bocznik czeka").toUpperCase(),30,14,{size:12.5,weight:700});
+  // bańka
+  ctx.save(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7);
+  if(!on){ ctx.shadowColor="rgba(245,180,40,.7)"; ctx.shadowBlur=18; ctx.fillStyle="#FBE8A8"; }
+  else ctx.fillStyle="#ECEEF1";
+  ctx.fill(); ctx.restore(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke();
+  emboss(ctx,rr(cx-30,156,60,40,8),C.darkpart,3);
+  // nóżki
+  ctx.strokeStyle="#8A8F96"; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const dx of [-14,14]){ ctx.beginPath(); ctx.moveTo(cx+dx,194); ctx.lineTo(cx+dx,78); ctx.stroke(); }
+  // żarnik
+  const pts=[]; for(let i=0;i<=8;i++) pts.push([cx-14+28*i/8, i==0||i==8?78:(i%2?70:76)]);
+  ctx.save(); if(!on){ ctx.shadowColor="rgba(240,150,30,.9)"; ctx.shadowBlur=8; }
+  ctx.strokeStyle=on?C.darkpart:FIL; ctx.lineWidth=1.8; ctx.lineJoin="round";
+  const seg=(a,b)=>{ ctx.beginPath(); ctx.moveTo(...pts[a]); for(let i=a+1;i<=b;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(on){ seg(0,3); seg(5,8); } else seg(0,8); ctx.restore();
+  // bocznik: drucik pod żarnikiem łączący obie nóżki (gruba jasna warstwa, gdy jeszcze izoluje)
+  const SY=126;
+  if(!on){ ctx.strokeStyle="#D8CBA6"; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke(); }
+  ctx.strokeStyle=on?C.accent:"#8A7A55"; ctx.lineWidth=on?3:2; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke();
+  // prąd
+  const top=on?SY+6:92; arrow(ctx,cx-22,152,cx-22,top,C.accent,2); arrow(ctx,cx+22,top,cx+22,152,C.accent,2);
+  callout(ctx,"Żarnik",256,44,cx+8,72);
+  callout(ctx,"Bocznik",256,118,cx+10,SY);
+  text(ctx,on?"warstwa puściła":"pod warstwą izolacji",256,140,{size:12,align:"center",color:on?C.accent:C.sub});
+  callout(ctx,"Nóżki",256,178,cx+14,170);
+  // łańcuch 50 żarówek
+  const k=SH.n/(SH.n-n);
+  for(let r=0;r<5;r++){ const y=shY(r*10); poly(ctx,[[14,y],[346,y]],C.accent,1.5); }
+  for(let i=0;i<SH.n;i++) lamp(ctx,shX(i),shY(i),SH.r,i<n?2:1,{b:1+(k-1)*2,shunt:true});
+  text(ctx,n?`Na każdej świecącej: o ${Math.round((k-1)*100)}% więcej napięcia`:"Każda świecąca: tyle napięcia, ile powinna",180,338,{size:13.5,weight:700,align:"center",color:n>=5?C.bad:C.ink});
+  text(ctx,"Łańcuch: 50 żarówek połączonych szeregowo",180,362,{size:12.5,align:"center",color:C.sub});
+}
+const slShunt=$("sl-shunt");
+function updShunt(){ const n=+slShunt.value;
+  $("ro-shunt").textContent=`Przepalone: ${n} z 50`;
+  drawShunt($("cv-shunt"),n);
+  $("tx-shunt").textContent = n==0 ? "Wszystkie żarniki są całe. Bocznik w każdej żarówce czeka pod warstwą izolacji, a prąd płynie przez żarniki. Przesuń palcem po łańcuchu."
+    : n<=2 ? (n==1?"Żarnik pękł, a bocznik zamknął drogę.":"Żarniki pękły, a boczniki zamknęły drogę.")+" Łańcuch świeci dalej. Każda świecąca żarówka dostaje odrobinę więcej napięcia."
+    : n<=6 ? "Napięcie dzieli się na coraz mniej żarówek. Świecące są coraz bardziej obciążone: świecą jaśniej, mocniej się grzeją i szybciej się zużywają."
+    : "Reszta jest już wyraźnie przeciążona. Łatwiej o kolejne przepalenia, a gdy zawiedzie też bocznik, gaśnie cały łańcuch."; }
+K.hot("cv-shunt",[{x:0,y:206,w:360,h:168,drag:{slider:"sl-shunt",axis:"x"},hides:["sl-shunt"],hint:"Przesuń po łańcuchu: przepalaj kolejne"}]);
+K.bind("sl-shunt",updShunt); K.onShow["s-shunt"]=updShunt;
+
+// ---------- diody i sterownik ----------
+const LXS=Array.from({length:8},(_,i)=>118+i*31), LT=86, LB=134;
+function diode(ctx,x,down,color){ ctx.fillStyle=color; ctx.strokeStyle=color; ctx.lineWidth=2;
+  ctx.beginPath(); if(down){ ctx.moveTo(x-7,103); ctx.lineTo(x+7,103); ctx.lineTo(x,116); } else { ctx.moveTo(x-7,117); ctx.lineTo(x+7,117); ctx.lineTo(x,104); }
+  ctx.closePath(); ctx.fill(); ctx.beginPath(); const yb=down?117:103; ctx.moveTo(x-7,yb); ctx.lineTo(x+7,yb); ctx.stroke(); }
+function drawLed(cv,rev){ const ctx=setup(cv); if(!ctx) return;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=rev?C.ok:C.red; ctx.fill();
+  text(ctx,(rev?"Prąd płynie w górę: świecą zielone":"Prąd płynie w dół: świecą czerwone").toUpperCase(),30,14,{size:12.5,weight:700});
+  poly(ctx,[[86,LT],[LXS[7],LT]],WIRE,2.5); poly(ctx,[[86,LB],[LXS[7],LB]],WIRE,2.5);
+  emboss(ctx,rr(12,62,76,96,14),C.shell,5);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(28,96,30,28,4));
+  for(let k=0;k<4;k++){ ctx.fillRect(24,100+k*6,4,2); ctx.fillRect(58,100+k*6,4,2); }
+  text(ctx,rev?"−":"+",76,LT,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,rev?"+":"−",76,LB,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,"Sterownik",50,174,{size:12.5,align:"center",color:C.sub});
+  LXS.forEach((x,i)=>{ const down=i%2==0, on=down!=rev, col=down?C.red:C.ok;
+    poly(ctx,[[x,LT],[x,LB]],WIRE,2);
+    if(on){ ctx.save(); ctx.shadowColor=col; ctx.shadowBlur=14; ctx.beginPath(); ctx.arc(x,110,12,0,7);
+      ctx.fillStyle=down?"rgba(229,72,61,.28)":"rgba(46,158,91,.28)"; ctx.fill(); ctx.restore(); }
+    else { ctx.beginPath(); ctx.arc(x,110,12,0,7); ctx.fillStyle="#EEF0F2"; ctx.fill(); }
+    diode(ctx,x,down,on?col:C.edge); });
+  if(rev){ arrow(ctx,110,LT,92,LT,C.accent,2.5); arrow(ctx,92,LB,110,LB,C.accent,2.5); } else { arrow(ctx,92,LT,110,LT,C.accent,2.5); arrow(ctx,110,LB,92,LB,C.accent,2.5); }
+  // legenda
+  const leg=(x,col,s)=>{ ctx.beginPath(); ctx.arc(x,200,5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s,x+11,200,{size:12.5,color:C.ink}); };
+  leg(40,C.red,"przepuszcza w dół"); leg(200,C.ok,"przepuszcza w górę");
+  text(ctx,"Trójkąt wskazuje, w którą stronę dioda przepuszcza prąd",180,226,{size:12,align:"center",color:C.sub});
+}
+const dirOn=K.toggle("tg-dir",["Odwróć kierunek prądu","Odwróć z powrotem"],()=>updLed());
+function updLed(){ const rev=dirOn(); drawLed($("cv-led"),rev);
+  $("tx-led").textContent = rev
+    ? "Sterownik odwrócił prąd. Teraz przepuszczają go diody ustawione odwrotnie: świecą zielone, a czerwone zgasły."
+    : "Prąd płynie z górnego przewodu do dolnego. Przepuszczają go tylko diody ustawione w tę stronę, więc świecą czerwone."; }
+K.hot("cv-led",[{x:8,y:54,w:86,h:130,tap:()=>$("tg-dir").click(),hides:["tg-dir"],hint:"Stuknij sterownik, żeby odwrócić prąd"}]);
+K.onShow["s-led"]=updLed;
+
+// ---------- zasilacz ----------
+const SAFE_X1=350, safeXs=[150,195,240,285,330];
+function drawSafe(cv,psu){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,62,40,64,[82,106]);
+  const x0=psu?116:74, wy=x=>94+34*Math.sin(Math.PI*(x-x0)/(SAFE_X1-x0));
+  if(psu){ emboss(ctx,rr(56,70,60,48,9),C.shell,4); text(ctx,"Zasilacz",86,94,{size:12,weight:700,align:"center"}); }
+  else { ctx.fillStyle=C.darkpart; ctx.fillRect(50,88,8,3); ctx.fillRect(50,98,8,3); emboss(ctx,rr(56,82,20,24,5),C.darkpart,3); }
+  ctx.beginPath(); for(let x=x0;x<=SAFE_X1;x+=2){ const y=wy(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=psu?C.ok:C.bad; ctx.lineWidth=2.5; ctx.stroke();
+  for(const x of safeXs) mini(ctx,x,wy(x)-2,1,{led:psu});
+  text(ctx,psu?"24 V w przewodzie":"230 V w przewodzie",232,36,{size:15,weight:800,align:"center",color:psu?C.ok:C.bad});
+  text(ctx,psu?"Lampki LED z zasilaczem":"Stary łańcuch prosto z gniazdka",180,198,{size:12.5,align:"center",color:C.sub});
+}
+const psuOn=K.toggle("tg-psu",["Pokaż lampki z zasilaczem","Pokaż stary łańcuch"],()=>updSafe());
+function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
+  $("tx-safe").textContent = p
+    ? "Zasilacz obniża napięcie. W przewodzie i przy diodach jest tylko 24 V, czyli bardzo niskie napięcie."
+    : "Stary łańcuch: w przewodzie i w oprawkach jest pełne napięcie z gniazdka, 230 V."; }
+K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Stuknij: stary łańcuch albo zasilacz"}]);
+K.onShow["s-safe"]=updSafe;
+
+K.start();
+</script>
+</body></html>

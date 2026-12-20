@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dishwasher</title>
+<script type="application/json" id="meta">{"number":26,"slug":"dishwasher","title":{"pl":"Zmywarka","en":"Dishwasher"},"release_date":"2026-12-23","icon":"dishwasher.fill","category":"Home"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #026 · Home</p>
+  <h1>How does a dishwasher clean without a sponge?</h1>
+  <p>A dishwasher has no sponge and no brush. There is a little water at the bottom, and a plastic arm with holes spins under the racks. Still, the plates come out clean.</p>
+  <p>You also pour salt into a dishwasher, but it cleans nothing. Without it, a white film can build up on glasses.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.84" aria-label="Dishwasher: closed door or a cross-section with racks, dishes and an arm"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Look inside</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>The arm under the rack spins through the whole program. What turns it?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Steam from the hot bottom that rises and pushes it</button>
+    <button class="opt" data-i="1">A small motor under the arm that turns its axle</button>
+    <button class="opt" data-i="2">Water that shoots out at an angle from the holes in the arm</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it at the arm.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-loop" hidden>
+  <h2>The water goes round and round</h2>
+  <p>Water collects at the bottom of the dishwasher. The heating element, a part heated by electricity, warms it, and the detergent (a cleaning agent) dissolves in it.</p>
+  <p>The pump sucks water from the bottom and pushes it through pipes to the arms. Jets spray out of the holes in the arms, called nozzles, hit the dishes and wash the dirt off.</p>
+  <p>The water runs back to the bottom through a filter, a fine sieve that catches food scraps. The pump sucks it in again.</p>
+  <p>The same water, already warm, goes round many times, and the heating element only tops up the heat. This saves water and electricity.</p>
+  <p>At the end the dirty water goes down the drain, and clean water comes in for rinsing.</p>
+  <div class="card"><canvas id="cv-loop" data-h="0.88" aria-label="Dishwasher cross-section: pump, pipes, arms with nozzles, filter and heating element"></canvas></div>
+  <button class="chip" id="tg-loop" aria-pressed="false">Turn on the pump</button>
+  <p class="sub" id="tx-loop" style="margin-top:12px;min-height:4.5em"></p>
+  <p class="sub">Because the water circulates, a little is enough. In a 2003 study, water-saving dishwashers used 15–22 litres for a full load of dishes, while washing that many dishes by hand took from 20 up to 300 litres.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-arm" hidden>
+  <h2>Recoil spins the arm</h2>
+  <p>The pump pushes water into the arm, and it shoots out of the nozzles at its ends. The arm needs no motor of its own for this.</p>
+  <p>When a nozzle is tilted, the water goes out at an angle in one direction, and the nozzle gets a push in the opposite one. This is recoil, like a balloon letting out air.</p>
+  <p>One nozzle shoots at an angle one way, the other the opposite way. So both pushes turn the arm the same way.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The arm is turned by water that shoots out of the nozzles at an angle. Check it with your finger." data-no="Your guess: “{typ}”. The arm needs no motor, and steam isn't strong enough. It is turned by water that shoots out of the nozzles at an angle. Check it with your finger."></div>
+  <div class="card"><canvas id="cv-arm" data-h="0.86" aria-label="Dishwasher arm seen from above and from the side: jets from the nozzles and recoil"></canvas></div>
+  <div class="center"><span class="readout" id="ro-arm">Nozzle tilt: 30°</span></div>
+  <input type="range" id="sl-arm" min="-60" max="60" step="5" value="30" aria-label="Nozzle tilt">
+  <div class="scale"><span>60° left</span><span>straight</span><span>60° right</span></div>
+  <p class="sub" id="tx-arm" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The drawing is simplified: it shows only two nozzles.</p>
+  <details><summary>Deeper: why the nozzles are at the ends</summary><div>
+    <p>A push applied far from the axle turns the arm more easily, just as a door is easier to push by the handle than by the hinges.</p>
+    <p>Two nozzles push in opposite directions with the same force. With only one, the arm would also be shoved sideways. Two pushes at once give pure rotation.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-clean" hidden>
+  <h2>Enzymes instead of scrubbing</h2>
+  <p>Dishwasher detergent is strongly alkaline, the opposite of an acid. Vinegar, for example, is an acid. Such products dissolve grease well.</p>
+  <p>It also contains enzymes: molecules that speed up the breakdown of other molecules. Protease cuts proteins, for example from egg. Amylase cuts starch, for example from pasta. Water easily rinses away the small pieces.</p>
+  <p>Enzymes like warmth, but not too much. As the temperature rises they first work faster, and in water that is too hot they break down. With enzyme detergents the water is usually about 50–55 °C.</p>
+  <div class="card"><canvas id="cv-clean" data-h="0.98" aria-label="A plate with leftover egg and pasta, and a chart of enzyme activity by temperature"></canvas></div>
+  <div class="center"><span class="readout" id="ro-clean">Water: 30 °C</span></div>
+  <input type="range" id="sl-clean" min="25" max="75" step="5" value="30" aria-label="Water temperature">
+  <div class="scale"><span>25 °C</span><span>50 °C</span><span>75 °C</span></div>
+  <p class="sub" id="tx-clean" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The chart is schematic. Each enzyme has its own best temperature.</p>
+  <details><summary>Deeper: why heat ruins an enzyme</summary><div>
+    <p>An enzyme is a protein with a very precise shape. The dirt fits it like a key in a lock.</p>
+    <p>When it is warm, molecules move faster, so the enzyme meets dirt more often. Too much heat, however, unravels its shape. Such an enzyme stops working.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-hard" hidden>
+  <h2>Why soften the water</h2>
+  <p>In many places tap water is hard, meaning it has a lot of dissolved calcium and magnesium.</p>
+  <p>When heated, some of it settles as limescale: a white, hard deposit. It shows up especially on glass.</p>
+  <p>That is why a dishwasher has a water softener. Inside are tiny plastic beads, called ion-exchange resin (ions are charged particles, for example of calcium or sodium). The beads hold sodium.</p>
+  <p>When hard water flows through them, the beads give up sodium and take calcium and magnesium.</p>
+  <p>The calcium and magnesium stay in the beads and do not end up on the glass. Soft water flows to the dishes.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-soft" hidden>
+  <h2>Salt you don't eat</h2>
+  <p>After a while the beads are full of calcium and stop catching it.</p>
+  <p>Then the dishwasher rinses them with brine, which is water with salt from the container.</p>
+  <p>Dishwasher salt is sodium chloride in coarse grains. So the brine carries a lot of sodium.</p>
+  <p>This sodium pushes the calcium out of the beads, and water flushes it down the drain. The beads can catch calcium again.</p>
+  <p>You set the dishwasher to the water hardness where you live. It rinses the resin with brine according to that setting.</p>
+  <p>With very soft water you can set it to use no salt at all.</p>
+  <div class="card"><canvas id="cv-soft" data-h="0.92" aria-label="Water softener: tap water, resin beads, salt container and a glass"></canvas></div>
+  <div class="center"><span class="readout" id="ro-soft">Water: hard</span></div>
+  <input type="range" id="sl-soft" min="0" max="3" step="1" value="2" aria-label="Water hardness">
+  <div class="scale"><span>soft</span><span>very hard</span></div>
+  <button class="chip" id="tg-soft" aria-pressed="false">Add salt</button>
+  <p class="sub" id="tx-soft" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Drying without a dryer</h2>
+  <p>The last rinse is hot. The dishes come out of it warm and wet.</p>
+  <p>The hotter the rinse, the more heat the dishes hold.</p>
+  <p>Steel walls cool faster than plates. Steam from the warm dishes settles on the cool wall as droplets and runs down to the bottom.</p>
+  <p>This is condensation drying (condensation is steam turning back into water). The heating element is off during it: the heat left over from the rinse is enough.</p>
+  <p>A plate holds heat for a long time, so the water on it evaporates. Plastic collects little heat and cools quickly, before the droplets have time to dry.</p>
+  <div class="card"><canvas id="cv-dry" data-h="0.95" aria-label="Inside the dishwasher after rinsing: a plate, a plastic box, the walls and their heat"></canvas></div>
+  <div class="center"><span class="readout" id="ro-dry">Elapsed: 0% of drying time</span></div>
+  <input type="range" id="sl-dry" min="0" max="100" step="5" value="0" aria-label="Drying progress">
+  <div class="scale"><span>start</span><span>halfway</span><span>end</span></div>
+  <p class="sub" id="tx-dry" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Deeper: what rinse aid is for</summary><div>
+    <p>Rinse aid is a liquid added to the last rinse. It lowers the surface tension of water, which is what pulls it into round droplets.</p>
+    <p>The water then runs off in a thin sheet instead of staying in droplets. Glass is left with fewer spots, and plastic dries better.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a dishwasher works. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>The flipped nozzle</h2>
+  <p>Someone flipped one nozzle. Now both nozzles at the ends of the arm shoot water at an angle toward the same side of the kitchen, say toward the door. What will the arm do?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will spin twice as fast, because both nozzles push</button>
+    <button class="opt">It will stop, because the nozzles turn it in opposite directions</button>
+    <button class="opt">It will spin as usual, because only the tilt matters</button>
+  </div>
+  <div class="fb" hidden data-ok="Both nozzles push the arm toward the same side of the kitchen. Then one turns it clockwise and the other counterclockwise, so the arm stays still." data-no="Both nozzles push the arm toward the same side of the kitchen. Then one turns it clockwise and the other counterclockwise. The turns cancel out and the arm stays still."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>The broken heating element</h2>
+  <p>The heating element stopped working and the whole program runs in cold tap water. What about the scrambled egg left on the plates?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">It will come off worse, because enzymes work slowly in the cold</button>
+    <button class="opt">It will come off better, because enzymes don't break down in the cold</button>
+    <button class="opt">It will come off the same, because only the force of the jets cleans</button>
+  </div>
+  <div class="fb" hidden data-ok="Egg is a protein, which protease cuts. In cold water enzymes work slowly, so the dirt comes off less well." data-no="The jet isn't everything: the protein in egg is cut by protease. In cold water enzymes work slowly, so the dirt comes off less well."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>The new flat</h2>
+  <p>Someone moved a dishwasher from a city with soft water to a city with hard water. They did not change the hardness setting.</p>
+  <p>There is salt in the container, yet a white film appears on the glasses. Why?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The brine doesn't rinse off and dries on the glass</button>
+    <button class="opt">The resin beads dissolve in hard water</button>
+    <button class="opt">The dishwasher rinses the resin too rarely for this water</button>
+  </div>
+  <div class="fb" hidden data-ok="The setting tells the dishwasher the water is soft, so it rarely rinses the beads with brine. The beads fill up quickly and calcium ends up on the glass." data-no="The brine goes down the drain, and the beads stay in the softener. The dishwasher rinses the resin according to the hardness setting. Set for soft water, it does this too rarely, so the beads are full and calcium settles on the glass."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>No circulation</h2>
+  <p>Imagine a dishwasher that doesn't send water from the bottom back to the pump. For the jets it keeps taking fresh tap water and pours the used water out right away. What will change?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">It will use far more water, and more electricity to heat it</button>
+    <button class="opt">It will use the same amount of water, because the jets are the same</button>
+    <button class="opt">It will use less water, because no filter will be needed</button>
+  </div>
+  <div class="fb" hidden data-ok="Normally the same, already warm water goes round many times. Without circulation, every portion would have to be taken from the tap and heated from scratch." data-no="The jets would be the same, but the water would not circulate. Every portion would have to be taken from the tap and heated from scratch, so water and electricity use would go up."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>The lukewarm rinse</h2>
+  <p>In a dishwasher with condensation drying, the last rinse was only lukewarm, not hot. How will the dishes dry?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Better, because steam will settle on the walls faster</button>
+    <button class="opt">Worse, because they have less heat to evaporate the water</button>
+    <button class="opt">The same, because the heating element at the bottom dries them anyway</button>
+  </div>
+  <div class="fb" hidden data-ok="Water evaporates thanks to the heat the dishes collected during a hot rinse. After a lukewarm rinse there is little of that heat." data-no="With condensation drying the heating element is not on. Water evaporates thanks to the heat in the dishes from a hot rinse, and after a lukewarm one there is little of it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>A fun fact to finish</h2>
+  <p>On 28 December 1886, Josephine Cochrane from the USA received a patent for a dish-washing machine. She wanted her china to stop getting chipped when washed by hand.</p>
+  <p>The dishes stood in wire compartments on a wheel, and hot soapy water sprayed onto them under pressure. Water washed them, not brushes.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. The dishwasher holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>The same water goes round and round through the arms and the filter, so use is low. The arm is spun by the recoil of water from angled nozzles.</li>
+    <li>Enzymes cut proteins and starch. In warm water they work faster, in cold water slowly, and in water that is too hot they break down.</li>
+    <li>The resin catches calcium and magnesium, and salt rinses it. You set the dishwasher to your water hardness; the harder the water, the more salt.</li>
+    <li>Dishes dry thanks to the heat from the hot rinse. Plastic collects little heat and cools quickly, so it stays wet.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Water with detergent pumped to rotating arms and reused, which saves water and energy; temperature 45–75 °C, about 50–55 °C with enzymes; 2003 study (15–22 l in a dishwasher, 20–300 l by hand); ion exchanger swaps calcium and magnesium for sodium: https://en.wikipedia.org/wiki/Dishwasher</p>
+    <p>The heating element tops up the heat of the circulating water, filters catch food scraps, the water circulates, dirty water goes to the drain, clean water for rinsing: https://edisontechcenter.org/dishwashers/</p>
+    <p>The pump sends water to the arm, the arm is turned by jet nozzles at both ends, tilted in opposite directions: https://patents.google.com/patent/US4175575</p>
+    <p>Strongly alkaline detergent dissolves grease, enzymes break down proteins, rinse aid: water runs off in a sheet, fewer spots: https://en.wikipedia.org/wiki/Dishwasher_detergent</p>
+    <p>Amylase in dishwasher detergents dissolves starch: https://en.wikipedia.org/wiki/Amylase</p>
+    <p>Protease cuts proteins into smaller pieces: https://en.wikipedia.org/wiki/Protease</p>
+    <p>Enzyme activity rises with temperature up to a limit, high temperature unravels the enzyme: https://en.wikipedia.org/wiki/Enzyme</p>
+    <p>Hard water: calcium and magnesium, limescale after heating, ion exchange for sodium: https://en.wikipedia.org/wiki/Hard_water</p>
+    <p>Ion-exchange resin is tiny plastic beads: https://en.wikipedia.org/wiki/Ion-exchange_resin</p>
+    <p>Salt (coarse sodium chloride) regenerates the resin and removes calcium and magnesium from it, without salt there is limescale on glass, with soft water the brine can be switched off: https://en.wikipedia.org/wiki/Dishwasher_salt</p>
+    <p>Condensation drying: heat left after washing instead of a heating element, a hotter last rinse means warmer dishes, steel walls cool faster, steam condenses on them, plastic holds little heat, rinse aid lowers surface tension: https://www.reviewed.com/dishwashers/features/how-dishwashers-dry-dishes</p>
+    <p>Josephine Cochrane: patent of 28 Dec 1886, compartments on a wheel, water sprayed onto the dishes, chipped china: https://en.wikipedia.org/wiki/Josephine_Cochrane</p>
+    <p>Patent US 355,139 of 28 Dec 1886: https://patents.google.com/patent/US355139A/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const DISH="#F4F5F7", ARM="#9AA2AC", WIRE="#7D8590";
+const circ=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,7); return p; };
+
+// ---------- dishwasher cross-section (hook and loop) ----------
+const BODY={x:72,y:10,w:216,h:280}, CAV={x:86,y:24,w:188,h:212}, FLOOR=CAV.y+CAV.h;
+const PUMP={x:180,y:270,r:13}, TUBE_X=262, UP_ARM_Y=112, LO_ARM_Y=222, SUMP={x:146,w:68,h:24};
+const CUPS=[120,160,200,240], PLATES=[128,176,224], LO_NOZ=[116,146,214,244], UP_NOZ=[140,220];
+function machine(ctx,flow,t){
+  emboss(ctx,rr(BODY.x,BODY.y,BODY.w,BODY.h,20),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(CAV.x,CAV.y,CAV.w,CAV.h,10));
+  // komora pod dnem
+  ctx.fillStyle="#C7CCD2"; ctx.fill(rr(SUMP.x,FLOOR-4,SUMP.w,SUMP.h+4,6));
+  const lvl=flow?FLOOR+10:FLOOR+2; ctx.fillStyle=C.water; ctx.fill(rr(SUMP.x+2,lvl,SUMP.w-4,FLOOR+SUMP.h-lvl-2,4));
+  // rura do górnego ramienia
+  ctx.strokeStyle=ARM; ctx.lineWidth=6; ctx.lineJoin="round"; ctx.beginPath();
+  ctx.moveTo(PUMP.x+PUMP.r,PUMP.y); ctx.lineTo(TUBE_X,PUMP.y); ctx.lineTo(TUBE_X,UP_ARM_Y); ctx.lineTo(228,UP_ARM_Y); ctx.stroke();
+  // strumienie (pod naczyniami)
+  if(flow){ ctx.save(); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.lineCap="round"; ctx.setLineDash([5,5]); ctx.lineDashOffset=-t*40;
+    LO_NOZ.forEach((x,i)=>{ ctx.beginPath(); ctx.moveTo(x,LO_ARM_Y-4); ctx.lineTo(x+(i%2?7:-7),LO_ARM_Y-44); ctx.stroke(); });
+    UP_NOZ.forEach((x,i)=>{ ctx.beginPath(); ctx.moveTo(x,UP_ARM_Y-4); ctx.lineTo(x+(i?6:-6),UP_ARM_Y-34); ctx.stroke(); });
+    ctx.restore(); }
+  // kosze
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2;
+  for(const y of [96,204]){ ctx.beginPath(); ctx.moveTo(CAV.x+8,y); ctx.lineTo(CAV.x+CAV.w-8,y); ctx.stroke();
+    for(let x=CAV.x+14;x<CAV.x+CAV.w-8;x+=14){ ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-6); ctx.stroke(); } }
+  CUPS.forEach(x=>{ const p=rr(x-13,72,26,22,[3,3,8,8]); ctx.fillStyle=DISH; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(p); });
+  PLATES.forEach(x=>{ ctx.fillStyle=DISH; ctx.fill(circ(x,176,26)); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(circ(x,176,26)); ctx.stroke(circ(x,176,16)); });
+  // ramiona
+  emboss(ctx,rr(132,UP_ARM_Y-4,96,8,4),ARM,2);
+  emboss(ctx,rr(108,LO_ARM_Y-4,144,8,4),ARM,2);
+  ctx.fillStyle=C.darkpart; ctx.fill(circ(180,UP_ARM_Y,5)); ctx.fill(circ(180,LO_ARM_Y,6));
+  // rura środkowa, filtr, grzałka, pompa
+  ctx.fillStyle=ARM; ctx.fillRect(176,LO_ARM_Y+4,8,PUMP.y-PUMP.r-LO_ARM_Y-4);
+  ctx.fillStyle="#C2C8CF"; ctx.fill(rr(SUMP.x,FLOOR-3,SUMP.w,6,3));
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1; for(let x=SUMP.x+4;x<SUMP.x+SUMP.w-2;x+=5){ ctx.beginPath(); ctx.moveTo(x,FLOOR-2); ctx.lineTo(x,FLOOR+2); ctx.stroke(); }
+  ctx.strokeStyle=flow?C.hot:WIRE; ctx.lineWidth=4; ctx.lineCap="round";
+  for(const [a,b] of [[96,138],[222,258]]){ ctx.beginPath(); ctx.moveTo(a,FLOOR-6); ctx.lineTo(b,FLOOR-6); ctx.stroke(); }
+  emboss(ctx,circ(PUMP.x,PUMP.y,PUMP.r),flow?C.accent:C.darkpart,3);
+  ctx.save(); ctx.translate(PUMP.x,PUMP.y); ctx.rotate(flow?t*6:0); ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=2;
+  for(let k=0;k<3;k++){ ctx.rotate(2*Math.PI/3); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(9,0); ctx.stroke(); } ctx.restore();
+  if(flow){ // spadające krople i kierunek przepływu
+    ctx.fillStyle=C.accent; for(const [x,k] of [[104,0],[152,1],[200,2],[252,3],[176,4]]){ const y=150+((t*70+k*29)%74); ctx.fill(circ(x,y,2.2)); }
+    arrow(ctx,TUBE_X,236,TUBE_X,196,C.accent,2.5);
+    arrow(ctx,SUMP.x+10,FLOOR-24,SUMP.x+10,FLOOR-8,C.accent,2); }
+}
+function door(ctx,a){ if(a<=0) return; ctx.save(); ctx.globalAlpha=a;
+  emboss(ctx,rr(BODY.x,BODY.y,BODY.w,BODY.h,20),C.shell,7);
+  inset(ctx,BODY.x+14,BODY.y+12,BODY.w-28,24,10);
+  for(const x of [118,142,166]){ ctx.fillStyle=C.edge; ctx.fill(circ(x,BODY.y+24,4)); }
+  ctx.fillStyle=C.accent; ctx.fill(rr(220,BODY.y+19,40,10,5));
+  emboss(ctx,rr(120,BODY.y+52,120,10,5),C.metal,3);
+  ctx.restore(); }
+
+// ---------- haczyk: drzwi albo przekrój (bez pętli) ----------
+let hookA=1, hookRaf=0;
+function drawHook(a){ const ctx=setup("cv-hook"); if(!ctx) return; machine(ctx,false,0); door(ctx,a); }
+const hookOpen=K.toggle("tg-hook",["Look inside","Close the door"],on=>animHook(on?0:1));
+function animHook(target){ cancelAnimationFrame(hookRaf);
+  if(K.reduced()||$("s-hook").hidden){ hookA=target; drawHook(hookA); return; }
+  const from=hookA, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/500,0,1); hookA=lerp(from,target,smooth(f)); drawHook(hookA); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:302,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tap the dishwasher to look inside"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookA=hookOpen()?0:1; drawHook(hookA); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- obieg wody ----------
+let loopRaf=0;
+function drawLoop(t){ const ctx=setup("cv-loop"); if(!ctx) return; machine(ctx,loopOn(),t);
+  callout(ctx,"Arm",38,206,108,LO_ARM_Y); callout(ctx,"Heater",38,252,100,FLOOR-6);
+  callout(ctx,"Filter",322,214,SUMP.x+SUMP.w-4,FLOOR); callout(ctx,"Pump",322,250,PUMP.x+PUMP.r,PUMP.y-4);
+  ctx.beginPath(); ctx.arc(20,305,4.5,0,7); ctx.fillStyle=loopOn()?C.accent:C.edge; ctx.fill();
+  text(ctx,loopOn()?"PUMP RUNNING":"PUMP OFF",30,305,{size:12.5,weight:700}); }
+function runLoop(){ cancelAnimationFrame(loopRaf);
+  if(!loopOn()||K.reduced()){ drawLoop(.4); return; }
+  const t0=performance.now(); const step=now=>{ drawLoop((now-t0)/1000); loopRaf=requestAnimationFrame(step); }; loopRaf=requestAnimationFrame(step); }
+const loopOn=K.toggle("tg-loop",["Turn on the pump","Turn off the pump"],on=>{
+  $("tx-loop").textContent = on
+    ? "The pump pushes water to the arms. The jets wash the dishes, and the water runs through the filter to the bottom and returns to the pump."
+    : "The pump is off. The water with detergent sits at the bottom, under the filter. Tap the pump.";
+  if(!$("s-loop").hidden) runLoop(); });
+K.hot("cv-loop",[{x:0,y:0,w:360,h:317,tap:()=>$("tg-loop").click(),hides:["tg-loop"],hint:"Tap the pump to turn it on or off"}]);
+K.onShow["s-loop"]=()=>{ if(!$("tx-loop").textContent) $("tx-loop").textContent="The pump is off. The water with detergent sits at the bottom, under the filter. Tap the pump."; runLoop(); };
+K.onHide["s-loop"]=()=>cancelAnimationFrame(loopRaf);
+
+// ---------- ramię i odrzut ----------
+const AC={x:180,y:206,rx:112,ry:36}, JET=80;
+let armTh=.5, armRaf=0, armLast=0;
+function armPt(f){ return [AC.x+AC.rx*Math.cos(f), AC.y+AC.ry*Math.sin(f)]; }
+function armTan(f){ const x=-AC.rx*Math.sin(f), y=AC.ry*Math.cos(f), n=Math.hypot(x,y); return [x/n,y/n]; }
+function drawArm(){ const ctx=setup("cv-arm"); if(!ctx) return; const deg=+$("sl-arm").value, a=deg*Math.PI/180, s=Math.sin(a);
+  // status
+  const spin=Math.abs(deg)<1?0:Math.abs(deg)<=20?1:2;
+  ctx.beginPath(); ctx.arc(20,16,4.5,0,7); ctx.fillStyle=spin?C.accent:C.edge; ctx.fill();
+  text(ctx,["ARM IS STILL","ARM SPINS SLOWLY","ARM SPINS FAST"][spin],30,16,{size:12.5,weight:700});
+  // orbita i rura
+  ctx.save(); ctx.setLineDash([4,5]); ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.ellipse(AC.x,AC.y,AC.rx,AC.ry,0,0,7); ctx.stroke(); ctx.restore();
+  ctx.fillStyle=ARM; ctx.fillRect(AC.x-8,AC.y,16,104);
+  arrow(ctx,AC.x,AC.y+96,AC.x,AC.y+60,C.accent,2.5); text(ctx,"Water from the pump",AC.x-16,AC.y+88,{size:12.5,align:"right",color:C.sub});
+  // strzałka obrotu na przedzie orbity
+  if(spin){ const dir=Math.sign(s), a0=Math.PI/2-dir*.5, a1=Math.PI/2+dir*.5; ctx.strokeStyle="rgba(90,139,200,.55)"; ctx.lineWidth=3; ctx.lineCap="round";
+    ctx.beginPath(); ctx.ellipse(AC.x,AC.y,AC.rx+14,AC.ry+12,0,Math.min(a0,a1),Math.max(a0,a1)); ctx.stroke();
+    const ex=AC.x+(AC.rx+14)*Math.cos(a1), ey=AC.y+(AC.ry+12)*Math.sin(a1); arrow(ctx,ex+dir*10,ey-2,ex-dir*2,ey+1,"rgba(90,139,200,.8)",3); }
+  // końce: najpierw dalszy (mniejsze y)
+  const ends=[armTh,armTh+Math.PI].map(f=>({f,p:armPt(f),t:armTan(f)})).sort((u,v)=>u.p[1]-v.p[1]);
+  const jet=e=>{ const jx=-e.t[0]*s*JET, jy=-Math.cos(a)*JET-e.t[1]*s*JET; ctx.save(); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.lineCap="round"; ctx.setLineDash([7,5]);
+    ctx.beginPath(); ctx.moveTo(e.p[0],e.p[1]-4); ctx.lineTo(e.p[0]+jx,e.p[1]-4+jy); ctx.stroke(); ctx.restore();
+    arrow(ctx,e.p[0]+jx*.8,e.p[1]-4+jy*.8,e.p[0]+jx,e.p[1]-4+jy,C.accent,2.5); };
+  jet(ends[0]);
+  ctx.strokeStyle=ARM; ctx.lineWidth=14; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(ends[0].p[0],ends[0].p[1]); ctx.lineTo(ends[1].p[0],ends[1].p[1]); ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.45)"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(ends[0].p[0],ends[0].p[1]-3); ctx.lineTo(ends[1].p[0],ends[1].p[1]-3); ctx.stroke();
+  emboss(ctx,circ(AC.x,AC.y,11),C.darkpart,2);
+  for(const e of ends){ ctx.fillStyle=C.darkpart; ctx.fill(circ(e.p[0],e.p[1],5)); }
+  jet(ends[1]);
+  // odrzut na bliższej dyszy
+  if(spin){ const e=ends[1], L=18+22*Math.abs(s), ox=e.t[0]*Math.sign(s)*L, oy=e.t[1]*Math.sign(s)*L;
+    arrow(ctx,e.p[0],e.p[1]+10,e.p[0]+ox,e.p[1]+10+oy,C.hot,3);
+    const lx=clamp(e.p[0]+ox+Math.sign(ox||1)*26,36,324), ly=clamp(e.p[1]+10+oy+8,40,272); text(ctx,"recoil",lx,ly,{size:12.5,weight:700,align:"center",color:C.hot}); }
+  else text(ctx,"recoil pushes the nozzles only down",AC.x,52,{size:12.5,weight:600,align:"center",color:C.sub});
+  return spin; }
+function armLoop(now){ const deg=+$("sl-arm").value, w=2.6*Math.sin(deg*Math.PI/180);
+  if(armLast) armTh+=w*Math.min(.05,(now-armLast)/1000); armLast=now; drawArm(); armRaf=requestAnimationFrame(armLoop); }
+let lastSpin=-1;
+function updArm(){ const deg=+$("sl-arm").value, m=Math.abs(deg);
+  $("ro-arm").textContent=`Nozzle tilt: ${m}°`+(m?(deg>0?" right":" left"):"");
+  const spin=m<1?0:m<=20?1:2; if(lastSpin>=0&&spin!=lastSpin) haptic("selection"); lastSpin=spin;
+  const dirTx=deg>0?"clockwise (seen from above)":"counterclockwise (seen from above)";
+  $("tx-arm").textContent = spin==0 ? "The nozzles point straight up. The water pushes them only down, not sideways, so the arm stays still."
+    : spin==1 ? `Slight tilt: the water goes a little sideways, and the recoil pushes the nozzles weakly the other way. The arm spins slowly, ${dirTx}.`
+    : `Strong tilt: more of the jet goes sideways, so the recoil pushes harder. The arm spins fast, ${dirTx}.`;
+  if(K.reduced()||$("s-arm").hidden) drawArm(); }
+K.hot("cv-arm",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-arm",axis:"x"},hides:["sl-arm"],hint:"Drag sideways to tilt the nozzles"}]);
+K.bind("sl-arm",updArm);
+const GB_NO=["Steam isn't strong enough.","The arm needs no motor."];
+K.onShow["s-arm"]=()=>{ const gb=document.querySelector("#s-arm .guess-back");
+  if(K.guess>=0&&K.guess!=2){ const t=document.querySelectorAll("#q-guess .opt")[K.guess].textContent.trim(); gb.textContent=`Your guess: “${t}”. ${GB_NO[K.guess]} It is turned by water that shoots out of the nozzles at an angle. Check it with your finger.`; }
+  updArm(); cancelAnimationFrame(armRaf); armLast=0; if(K.reduced()) drawArm(); else armRaf=requestAnimationFrame(armLoop); };
+K.onHide["s-arm"]=()=>cancelAnimationFrame(armRaf);
+
+// ---------- enzymy i temperatura ----------
+const act=T=>T<52?Math.exp(-Math.pow((T-52)/16,2)):Math.exp(-Math.pow((T-52)/9,2));
+const EGG="#E8B83A", STARCH="#D9C29A";
+function drawClean(T){ const ctx=setup("cv-clean"); if(!ctx) return; const e=act(T), dirt=1-.92*e;
+  // talerz
+  emboss(ctx,circ(86,90,66),DISH,5); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(circ(86,90,44));
+  ctx.save(); ctx.globalAlpha=dirt;
+  for(const [x,y,r] of [[66,72,15],[102,110,11],[58,104,7]]){ ctx.fillStyle=EGG; ctx.fill(circ(x,y,r)); }
+  ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.lineCap="round";
+  for(const [x,y,a] of [[104,66,.4],[114,82,-.3],[82,122,.9],[50,86,1.4]]){ ctx.beginPath(); ctx.moveTo(x-10*Math.cos(a),y-10*Math.sin(a)); ctx.lineTo(x+10*Math.cos(a),y+10*Math.sin(a)); ctx.stroke(); }
+  ctx.restore();
+  text(ctx,"Plate after washing",86,170,{size:12.5,align:"center",color:C.sub});
+  // legenda
+  ctx.fillStyle=EGG; ctx.fill(circ(184,48,6)); text(ctx,"Protein (e.g. egg)",196,48,{size:12.5,weight:700});
+  text(ctx,"protease cuts it",196,66,{size:12.5,color:C.sub});
+  ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(178,104); ctx.lineTo(190,100); ctx.stroke();
+  text(ctx,"Starch (e.g. pasta)",196,102,{size:12.5,weight:700}); text(ctx,"amylase cuts it",196,120,{size:12.5,color:C.sub});
+  // wykres
+  inset(ctx,8,188,344,158,16);
+  const x0=34,x1=334,yt=226,yb=312, X=t=>x0+(t-25)/50*(x1-x0), Y=v=>yb-v*(yb-yt);
+  text(ctx,"ENZYME ACTIVITY",22,204,{size:12,weight:700,color:C.sub});
+  const st=e>.6?["FAST",C.accent]:T>52?["BREAKING DOWN",C.bad]:["SLOW",C.sub];
+  text(ctx,st[0],338,204,{size:12.5,weight:700,align:"right",color:st[1]});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-6); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  ctx.beginPath(); for(let t=25;t<=75;t+=.5){ const x=X(t),y=Y(act(t)); t==25?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.lineJoin="round"; ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(T),Y(e)); ctx.lineTo(X(T),yb); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(X(T),Y(e),6,0,7); ctx.fillStyle=st[1]==C.sub?C.accent:st[1]; ctx.fill();
+  text(ctx,"25 °C",x0,328,{size:12,color:C.sub}); text(ctx,"50 °C",X(50),328,{size:12,align:"center",color:C.sub}); text(ctx,"75 °C",x1,328,{size:12,align:"right",color:C.sub}); }
+let lastCl=-1;
+function updClean(){ const T=+$("sl-clean").value, e=act(T); $("ro-clean").textContent=`Water: ${T} °C`; drawClean(T);
+  const k=e>.6?1:T>52?2:0; if(lastCl>=0&&k!=lastCl) haptic("selection"); lastCl=k;
+  $("tx-clean").textContent=[
+    "Too cold. Enzymes work slowly, so the leftover egg and pasta come off poorly.",
+    "Just warm enough. Enzymes quickly cut proteins and starch into small pieces that the water rinses away.",
+    "Very hot. Enzymes break down faster and stop working, so their help fades."][k]; }
+K.hot("cv-clean",[{x:0,y:0,w:360,h:353,drag:{slider:"sl-clean",axis:"x"},hides:["sl-clean"],hint:"Drag sideways: water temperature"}]);
+K.bind("sl-clean",updClean); K.onShow["s-clean"]=updClean;
+
+// ---------- zmiękczacz ----------
+const HARD=["soft","medium hard","hard","very hard"];
+const COL={x:140,y:50,w:84,h:180}, BOX={x:250,y:62,w:88,h:56};
+const NA="#8FB3DE";
+function caDot(ctx,x,y,r=3.6){ ctx.fillStyle="#FFFFFF"; ctx.fill(circ(x,y,r)); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.3; ctx.stroke(circ(x,y,r)); }
+function glass(ctx,spots){ const p=new Path2D(); p.moveTo(270,214); p.lineTo(322,214); p.lineTo(316,296); p.lineTo(276,296); p.closePath();
+  ctx.fillStyle="rgba(214,226,238,.75)"; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.stroke(p);
+  const S=[[284,234],[302,246],[290,262],[308,274],[282,282],[298,226],[312,232],[286,250],[300,288],[292,274],[310,258],[280,268]];
+  for(let i=0;i<spots;i++){ const [x,y]=S[i]; ctx.fillStyle="rgba(255,255,255,.95)"; ctx.fill(circ(x,y,3.4)); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1; ctx.stroke(circ(x,y,3.4)); } }
+function drawSoft(){ const ctx=setup("cv-soft"); if(!ctx) return; const v=+$("sl-soft").value, salt=saltOn();
+  const full=salt?.25:(v==0?.4:1), cols=5, rows=12, nFull=Math.round(full*cols*rows);
+  // rura wlotowa
+  text(ctx,"Tap water",66,40,{size:12.5,align:"center"});
+  ctx.strokeStyle="#C3C9D0"; ctx.lineWidth=12; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(22,64); ctx.lineTo(COL.x+4,64); ctx.stroke();
+  for(let i=0;i<v*3;i++) caDot(ctx,32+i*11.5,64);
+  // rura wylotowa do naczyń
+  ctx.beginPath(); ctx.moveTo(COL.x+COL.w/2,COL.y+COL.h-4); ctx.lineTo(COL.x+COL.w/2,262); ctx.lineTo(262,262); ctx.stroke();
+  text(ctx,"To the dishes",222,282,{size:12.5,align:"center",color:C.sub});
+  if(!salt) for(let i=0;i<v*3;i++) caDot(ctx,198+i*7,262,3);
+  // kolumna z żywicą
+  emboss(ctx,rr(COL.x,COL.y,COL.w,COL.h,16),C.shell,5); ctx.fillStyle=C.cavity; ctx.fill(rr(COL.x+8,COL.y+8,COL.w-16,COL.h-16,10));
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const k=r*cols+c, x=COL.x+16+c*13, y=COL.y+18+r*13;
+    if(k<nFull) caDot(ctx,x,y,5); else { ctx.fillStyle=NA; ctx.fill(circ(x,y,5)); } }
+  text(ctx,"Resin",COL.x+COL.w/2,COL.y-12,{size:12.5,weight:700,align:"center"});
+  // pojemnik na sól
+  text(ctx,"Salt container",BOX.x+BOX.w/2,BOX.y-14,{size:12.5,align:"center"});
+  emboss(ctx,rr(BOX.x,BOX.y,BOX.w,BOX.h,10),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(BOX.x+8,BOX.y+10,BOX.w-16,BOX.h-18,6));
+  if(salt){ ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1;
+    for(let i=0;i<14;i++){ const x=BOX.x+14+(i%7)*9.5, y=BOX.y+26+Math.floor(i/7)*10+(i%2)*2; ctx.fillRect(x,y,7,7); ctx.strokeRect(x,y,7,7); }
+    arrow(ctx,BOX.x-2,BOX.y+BOX.h/2,COL.x+COL.w+4,BOX.y+BOX.h/2,C.accent,2.5);
+    text(ctx,"brine",BOX.x+BOX.w/2,BOX.y+BOX.h+16,{size:12.5,weight:700,align:"center",color:C.accent});
+    // wapń wypłukany do odpływu
+    arrow(ctx,COL.x+4,COL.y+COL.h-24,COL.x-52,COL.y+COL.h+6,C.sub,2);
+    caDot(ctx,COL.x-24,COL.y+COL.h-10,3); caDot(ctx,COL.x-38,COL.y+COL.h-3,3);
+    text(ctx,"to the drain",64,COL.y+COL.h+22,{size:12.5,align:"center",color:C.sub}); }
+  else text(ctx,"empty",BOX.x+BOX.w/2,BOX.y+BOX.h/2+4,{size:12.5,weight:600,align:"center",color:C.sub});
+  glass(ctx,salt?0:v*4);
+  // legenda
+  ctx.fillStyle=NA; ctx.fill(circ(26,318,5)); text(ctx,"bead with sodium",38,318,{size:12.5,color:C.sub});
+  caDot(ctx,150,318,5); text(ctx,"calcium and magnesium",162,318,{size:12.5,color:C.sub}); }
+function txSoft(){ const v=+$("sl-soft").value, salt=saltOn(); $("ro-soft").textContent=`Water: ${HARD[v]}`;
+  $("tx-soft").textContent = v==0 ? "Soft water has little calcium and magnesium. The beads fill up very slowly, so hardly any salt is needed."
+    : salt ? "Every so often the brine flushes calcium out of the beads. The resin catches calcium and magnesium, soft water flows to the dishes, and the glass is clean."
+    : "There is no salt, so the beads are already full of calcium. Hard water passes through unchanged and leaves white streaks of limescale on the glass."; }
+let lastV=-1;
+const saltOn=K.toggle("tg-soft",["Add salt","Remove salt"],on=>{ txSoft(); drawSoft(); if(on) haptic("success"); });
+K.bind("sl-soft",v=>{ if(lastV>=0&&v!=lastV) haptic("selection"); lastV=v; txSoft(); drawSoft(); });
+K.hot("cv-soft",[{x:BOX.x-8,y:BOX.y-26,w:BOX.w+18,h:BOX.h+50,tap:()=>$("tg-soft").click(),hides:["tg-soft"],hint:"Tap the container to add or remove salt"},
+  {x:0,y:0,w:360,h:331,drag:{slider:"sl-soft",axis:"x"},hides:["sl-soft"],hint:"Drag sideways: water hardness"}]);
+K.onShow["s-soft"]=()=>{ txSoft(); drawSoft(); };
+
+// ---------- suszenie ----------
+const tWall=f=>1-.75*smooth(f*2.2), tPlate=f=>1-.3*f, tPlast=f=>1-.65*smooth(f*1.6);
+const PLASTIC="#CFE0D2";
+function drop(ctx,x,y,s=1){ const p=new Path2D(); p.moveTo(x,y-5*s); p.bezierCurveTo(x+4*s,y,x+4*s,y+4*s,x,y+4*s); p.bezierCurveTo(x-4*s,y+4*s,x-4*s,y,x,y-5*s);
+  ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fill(p); }
+function drawDry(v){ const ctx=setup("cv-dry"); if(!ctx) return; const f=v/100;
+  ctx.fillStyle=C.cavity; ctx.fill(rr(30,16,300,210,8));
+  // ścianki i dno
+  for(const x of [16,330]) emboss(ctx,rr(x,16,14,214,6),C.metal,3);
+  emboss(ctx,rr(16,222,328,12,5),C.metal,3);
+  ctx.fillStyle=C.water; const pw=40+180*f; ctx.fill(rr(180-pw/2,216,pw,6,3));
+  // talerz
+  emboss(ctx,circ(118,116,62),DISH,5); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(circ(118,116,40));
+  const PD=[[96,90],[132,84],[150,112],[110,128],[86,116],[140,146],[104,154],[124,104],[76,140],[158,136]];
+  const nP=Math.round(PD.length*Math.pow(1-f,1.3)); for(let i=0;i<nP;i++) drop(ctx,PD[i][0],PD[i][1]);
+  // plastikowe pudełko
+  const B={x:220,y:92,w:84,h:66}; emboss(ctx,rr(B.x,B.y,B.w,B.h,10),PLASTIC,4); ctx.fillStyle="rgba(255,255,255,.35)"; ctx.fill(rr(B.x,B.y,B.w,12,[10,10,0,0]));
+  const BD=[[234,118],[256,128],[278,116],[292,138],[244,144],[268,146],[288,104]];
+  const nB=BD.length-Math.round(2*f); for(let i=0;i<nB;i++) drop(ctx,BD[i][0],BD[i][1]);
+  text(ctx,"Plate",118,196,{size:12.5,align:"center",color:C.sub}); text(ctx,"Plastic",262,176,{size:12.5,align:"center",color:C.sub});
+  // para i krople na ściankach
+  if(f>.05&&f<.9){ ctx.save(); ctx.setLineDash([4,5]); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1.6; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(84,60); ctx.bezierCurveTo(66,44,52,52,38,40); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(150,58); ctx.bezierCurveTo(200,30,270,46,322,34); ctx.stroke(); ctx.restore();
+    text(ctx,"steam",196,30,{size:12.5,weight:600,align:"center",color:C.sub}); }
+  const nW=Math.round(f*7);
+  for(let i=0;i<nW;i++){ const y=42+i*24+(f*30)%10; drop(ctx,36,Math.min(y,206),.9); drop(ctx,324,Math.min(y+10,206),.9); }
+  // ciepło
+  inset(ctx,8,248,344,88,16);
+  text(ctx,"HEAT (SCHEMATIC)",22,264,{size:12,weight:700,color:C.sub});
+  [["Wall",tWall(f)],["Plate",tPlate(f)],["Plastic",tPlast(f)]].forEach(([l,h],i)=>{ const y=284+i*18;
+    text(ctx,l,22,y,{size:12.5,color:C.ink}); ctx.fillStyle="rgba(94,104,118,.15)"; ctx.fill(rr(96,y-5,240,10,5));
+    ctx.fillStyle=C.hot; ctx.fill(rr(96,y-5,Math.max(10,240*h),10,5)); }); }
+let lastDr=-1;
+function updDry(){ const v=+$("sl-dry").value; $("ro-dry").textContent=`Elapsed: ${v}% of drying time`; drawDry(v);
+  const k=v<15?0:v<70?1:2; if(lastDr>=0&&k!=lastDr) haptic("selection"); lastDr=k;
+  $("tx-dry").textContent=[
+    "Right after the hot rinse. The dishes have picked up heat from the water, they are wet, and the air inside is full of steam.",
+    "The steel walls are already cooling, while the plate is still warm. Steam from the plate condenses on the cool wall and runs down to the bottom.",
+    "The plate held heat for a long time and dried. The plastic collected little heat and cooled quickly, before the droplets had time to dry."][k]; }
+K.hot("cv-dry",[{x:0,y:0,w:360,h:342,drag:{slider:"sl-dry",axis:"x"},hides:["sl-dry"],hint:"Drag sideways: drying time passes"}]);
+K.bind("sl-dry",updDry); K.onShow["s-dry"]=updDry;
+
+K.start();
+</script>
+</body></html>

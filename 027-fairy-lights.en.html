@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Fairy lights</title>
+<script type="application/json" id="meta">{"number":27,"slug":"fairy-lights","title":{"pl":"Lampki choinkowe","en":"Fairy lights"},"release_date":"2026-12-24","icon":"sparkles","category":"Electronics"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #027 · Electronics</p>
+  <h1>How do Christmas fairy lights work?</h1>
+  <p>It used to be that one burnt-out bulb put out the whole string of lights. Today a dark bulb often doesn't bother the rest. And the others then shine a little brighter. Why?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="An old string of Christmas lights with a plug and seven bulbs"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Burn out one bulb</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Inside every bulb glows a filament: a thin wire that the current heats until it shines white. Why does one broken filament in an old string put out all the bulbs?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">A burnt-out bulb causes a short circuit and cuts the power in the house</button>
+    <button class="opt" data-i="1">The current flows through all the bulbs one after another, on a single path</button>
+    <button class="opt" data-i="2">The other bulbs get too much current and burn out too</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it at the first circuit.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-series" hidden>
+  <h2>One path for the current</h2>
+  <p>Current flows only around a circuit: a closed path from the socket and back.</p>
+  <p>In old lights the bulbs were connected in series: one after another, on one shared path. The same current flows through all of them in turn.</p>
+  <p>The socket pushes the current with a certain “push”, called voltage. It is measured in volts (V); in Poland it is 230 V. In a series connection the voltage is shared between the bulbs.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The current has only one path through all the bulbs. Tap a bulb and see what one break does." data-no="Your guess: “{typ}”. Not quite. The current has only one path and flows through all the bulbs in turn. A broken filament breaks it for the whole string. Tap a bulb and check."></div>
+  <div class="card"><canvas id="cv-series" data-h="0.82" aria-label="Series circuit: a socket and bulbs on one path, a bar shows how the voltage is shared"></canvas></div>
+  <div class="center"><span class="readout" id="ro-n">10 bulbs · about 23 V each</span></div>
+  <input type="range" id="sl-n" min="2" max="20" step="1" value="10" aria-label="Number of bulbs in the string">
+  <div class="scale"><span>2</span><span>11</span><span>20</span></div>
+  <button class="chip" id="tg-cut" aria-pressed="false">Burn out one bulb</button>
+  <p class="sub" id="tx-series" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">To keep it simple, the picture has few bulbs. Real strings have many more. An example from the USA, where the socket gives 120 V: 50 mini bulbs of about 2.5 V each. With our 230 V, a string needs even more such bulbs.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-parallel" hidden>
+  <h2>Each bulb on its own</h2>
+  <p>Bulbs can also be connected in parallel. Then each has its own path from one wire to the other and gets the full voltage from the socket. A burnt-out one doesn't break the path for the others.</p>
+  <p>So why were strings made in series? In parallel, every bulb would have to withstand the full 230 V. In series, many tiny low-voltage bulbs can be powered straight from the socket.</p>
+  <p>Longer strings often combine both: several groups of bulbs connected in series, with the groups connected to each other in parallel. A fault in one group usually doesn't put out the others.</p>
+  <div class="card"><canvas id="cv-par" data-h="0.8" aria-label="Five bulbs connected in series or in parallel, or two groups of three bulbs"></canvas></div>
+  <input type="range" id="sl-mode" min="0" max="2" step="1" value="0" aria-label="Connection type: series, parallel, groups">
+  <div class="scale"><span>Series</span><span>Parallel</span><span>Groups</span></div>
+  <p class="sub" id="tx-par" style="margin-top:12px;min-height:6em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-shunt" hidden>
+  <h2>The shunt saves the rest</h2>
+  <p>Newer miniature bulbs have a shunt. It is a small wire under the filament. Its ends touch the same two legs that the filament is stretched between. A thin coating on the wire doesn't conduct current, so normally the current goes through the filament.</p>
+  <p>When the filament breaks, no current flows across the gap. That is exactly where the whole voltage from the socket then appears, like water piled up behind a dam.</p>
+  <p>The coating on the shunt can't withstand it, and the wire starts to connect the legs. The path for the current is closed again.</p>
+  <p>There is a catch. A burnt-out bulb no longer takes part in sharing the voltage, so every lit bulb gets a little more of it. The more dark bulbs, the more strained the rest: they shine brighter and wear out faster.</p>
+  <div class="card"><canvas id="cv-shunt" data-h="1.04" aria-label="Cross-section of a bulb with a shunt and a string of 50 bulbs with some burnt out"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shunt">Burnt out: 0 of 50</span></div>
+  <input type="range" id="sl-shunt" min="0" max="10" step="1" value="0" aria-label="Number of burnt-out bulbs">
+  <div class="scale"><span>0</span><span>5</span><span>10</span></div>
+  <p class="sub" id="tx-shunt" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">The values are approximate: we assume the shunt conducts almost as well as ordinary wire.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-led" hidden>
+  <h2>LEDs and the controller</h2>
+  <p>More and more lights use diodes. A diode lets current through in one direction only. In lights these are LEDs, light-emitting diodes: they glow when current flows the right way. The other way no current flows and the diode stays dark.</p>
+  <p>LEDs give more light from the same energy than bulbs do, and they get less hot.</p>
+  <p>Blinking is done by a controller: a box of electronics on the cable. In some strings half of the LEDs are connected one way and half the opposite way, alternating.</p>
+  <p>The controller reverses the direction of the current, so first one set lights up, then the other. By changing the rhythm it makes different effects.</p>
+  <div class="card"><canvas id="cv-led" data-h="0.68" aria-label="A controller and LEDs connected in alternating directions between two wires"></canvas></div>
+  <button class="chip" id="tg-dir" aria-pressed="false">Reverse the current</button>
+  <p class="sub" id="tx-led" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Deeper: how old lights blinked</summary><div>
+    <p>In old strings one bulb was a “flasher”. Inside it had a bimetal strip: a strip of two metals that bends with heat.</p>
+    <p>When the bulb warmed up, the strip bent away and broke the circuit. The string was in series, so all the bulbs went out at once. The strip cooled, returned to its place, and the lights came on again.</p>
+  </div></details>
+  <details><summary>Deeper: what if an LED fails</summary><div>
+    <p>LED lights usually have no shunts. A failed LED often shorts out, meaning it starts passing current like an ordinary wire. So it acts as its own shunt and the rest keep shining.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-safe" hidden>
+  <h2>Low voltage from a power supply</h2>
+  <p>An old string of bulbs plugs straight into the socket, so its wires carry 230 V. A damaged wire can then give a dangerous electric shock.</p>
+  <p>Many new lights have a power supply: a box by the plug that converts 230 V to a very low voltage, e.g. 5, 12 or 24 V.</p>
+  <p>Standards count up to 50 V as very low voltage (for alternating current, like the kind in a socket). The lower the voltage, the weaker the current through the body when someone touches a wire. That is why such voltage carries a small risk of a dangerous shock.</p>
+  <div class="card"><canvas id="cv-safe" data-h="0.6" aria-label="Comparison: an old string straight from the socket and lights with a power supply"></canvas></div>
+  <button class="chip" id="tg-psu" aria-pressed="false">Show lights with a power supply</button>
+  <p class="sub" id="tx-safe" style="margin-top:12px;min-height:5em"></p>
+  <p class="sub">Advice from Australia (Energy Safe Victoria): the safest are LED lights and very-low-voltage lights, and the power supply of some outdoor sets must stay indoors, away from rain and snow.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how Christmas lights work. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A longer string</h2>
+  <p>A series string has 10 identical bulbs. Someone connects it in series with another identical one, so there are 20 bulbs in all. What do you see when it is plugged in?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">They shine the same, because the socket gives 230 V everywhere</button>
+    <button class="opt">They shine brighter, because more current flows through the string</button>
+    <button class="opt">They shine dimmer, because each gets half the voltage</button>
+  </div>
+  <div class="fb" hidden data-ok="The socket voltage is now shared between 20 bulbs instead of 10, so each gets half of what it got before and shines dimmer." data-no="In a series connection the socket voltage is shared between all the bulbs. With 20 instead of 10, each gets half of what it got before, so it shines dimmer."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Two groups</h2>
+  <p>A string is two groups of 10 bulbs, without shunts. Within a group the bulbs are in series, and the groups are connected in parallel. In one group a filament breaks. What do you see?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Only that group goes out, the other keeps shining</button>
+    <button class="opt">Both groups go out, because it is one string</button>
+    <button class="opt">Only that one bulb goes out, the rest shine</button>
+  </div>
+  <div class="fb" hidden data-ok="A group has a single path, so the break puts out the whole group. The other group has its own path to the socket and keeps shining." data-no="Inside a group the bulbs are in series, so the break puts out the whole group. But the groups are in parallel: the other has its own path and keeps shining."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Dark bulbs in the string</h2>
+  <p>In a string with shunts, a few bulbs are dark, but the rest shine. Is it worth replacing them?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">No, because the shunt stands in for the bulb and nothing changes</button>
+    <button class="opt">Yes, because each dark one raises the voltage on the lit ones</button>
+    <button class="opt">No, because the lit ones get less voltage and will last longer</button>
+  </div>
+  <div class="fb" hidden data-ok="The voltage is shared between fewer bulbs. The more dark ones, the more strained the lit ones are and the faster they wear out." data-no="The shunt closes the path for the current, but the voltage is now shared between fewer bulbs. The lit ones get more of it, not less, so the more dark ones, the faster they wear out."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A stuck controller</h2>
+  <p>In a string the LEDs are connected alternately, one way and the other. The controller gets stuck and sends current in one direction all the time. What do you see?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">All the LEDs shine, but dimmer than usual</button>
+    <button class="opt">No LED shines, because the current doesn't change</button>
+    <button class="opt">Every other LED shines steadily, with no blinking</button>
+  </div>
+  <div class="fb" hidden data-ok="A diode passes current in one direction only. The ones facing the current shine, and without reversing nothing changes." data-no="An LED shines when current flows through it the right way. So the ones facing the current shine, that is every other one, and they don't blink."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A frayed wire</h2>
+  <p>In two strings the wire insulation has worn through. Which is more dangerous to touch?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The one with a 24 V power supply, because the LEDs draw more current</button>
+    <button class="opt">The old string, plugged straight into a 230 V socket</button>
+    <button class="opt">Both the same, because they are powered from the same socket</button>
+  </div>
+  <div class="fb" hidden data-ok="In the old string the wire carries 230 V. A power supply lowers the voltage to a very low one, which carries a small risk of a dangerous shock." data-no="After the power supply the wire carries only 24 V, a very low voltage. The old string has the full 230 V from the socket, and it is the more dangerous one."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The first known Christmas tree with electric lights was shown in December 1882 in New York by Edward H. Johnson, a colleague of Thomas Edison. It had 80 red, white and blue bulbs the size of walnuts, wired by hand. The tree stood on a rotating base, and the lights went on and off in turn.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. Merry and bright Christmas!"></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>In series the current has one path through all the bulbs. The socket voltage is shared between them: the more bulbs, the less voltage on each. One broken filament puts out the whole string.</li>
+    <li>In parallel each bulb has its own path and the full voltage. In a string of series groups connected in parallel, a break puts out only its own group.</li>
+    <li>A shunt connects the legs of a burnt-out bulb and closes the path for the current. The more dark bulbs, the more voltage on the lit ones and the faster they wear out, so dark bulbs are worth replacing.</li>
+    <li>An LED passes current in one direction. A controller, by reversing the current, lights different LEDs in turn. A power supply gives a very low voltage, e.g. 24 V, which is safer if something gets damaged.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Filament: a wire heated by current until it glows: https://en.wikipedia.org/wiki/Incandescent_light_bulb</p>
+    <p>Current through the body rises with voltage: https://en.wikipedia.org/wiki/Electrical_injury</p>
+    <p>Series connection (one path, same current, voltage is shared) and parallel (full voltage on each element): https://en.wikipedia.org/wiki/Series_and_parallel_circuits</p>
+    <p>Socket voltage in Poland is 230 V: https://en.wikipedia.org/wiki/Mains_electricity_by_country</p>
+    <p>Series strings from the 1950s and 60s went out when one bulb burnt out; mini bulbs with shunts: https://en.wikipedia.org/wiki/Christmas_lights</p>
+    <p>Series groups connected in parallel; a shunt of wires under the filament, with a coating that gives way when the filament burns out; LEDs usually fail by shorting and act as their own shunt: https://www.energy.gov/node/997476</p>
+    <p>With a burnt filament the full mains voltage is across that bulb and the shunt shorts it; with many burnouts the shunt can burn out too: https://en.wikipedia.org/wiki/Shunt_(electrical)</p>
+    <p>After the filament breaks, the higher voltage across that bulb's legs heats and breaks down the shunt coating: https://patents.google.com/patent/US5453664</p>
+    <p>Mini bulbs of about 2.5 V, 50 in a 120 V string; one failure puts out the string; once a shunt shorts, the higher voltage shortens the life of the others: https://patents.google.com/patent/US6084357</p>
+    <p>An LED shines with current in one direction and doesn't conduct in the other; more light per watt than a bulb, less heat: https://en.wikipedia.org/wiki/Light-emitting_diode</p>
+    <p>LEDs connected in parallel in opposite directions; current one way lights one set, the other way the other: https://patents.google.com/patent/US20170135168A1/en</p>
+    <p>A flasher bulb with a bimetal turns a whole series string off and on: https://patents.google.com/patent/US4725760</p>
+    <p>Bimetal: a strip of two metals that bends with heat: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Extra-low voltage: up to 50 V AC, small risk of a dangerous shock: https://en.wikipedia.org/wiki/Extra-low_voltage</p>
+    <p>Energy Safe Victoria: 5, 12 or 24 V lights and LEDs as the safest; the power supply (plug) of some outdoor sets kept indoors, away from rain and snow: https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/christmas-light-safety</p>
+    <p>Johnson's 1882 tree: 80 bulbs, colours, rotating base: https://en.wikipedia.org/wiki/Edward_Hibberd_Johnson</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const MAINS=230, WIRE="#5C6470", LIT="#F7D46A", LIT_HI="#FFF3C4", FIL="#C9821E";
+const $=id=>document.getElementById(id);
+const fmt=v=>v>=20?String(Math.round(v)):v.toFixed(1);
+const bulbsWord=n=>n==1?"bulb":"bulbs";
+
+// ---------- shared parts ----------
+// bulb in the diagram: st 0 off, 1 lit (b = brightness, 1 = normal), 2 burnt out; shunt = shunt conducts
+function lamp(ctx,x,y,r,st,{b=1,vert=false,shunt=false}={}){
+  ctx.save(); ctx.translate(x,y); if(vert) ctx.rotate(Math.PI/2);
+  ctx.beginPath(); ctx.arc(0,0,r,0,7);
+  if(st==1){ ctx.save(); ctx.shadowColor=`rgba(245,180,40,${clamp(.6+.3*(b-1),0,1)})`; ctx.shadowBlur=r*(1+1.6*(b-1));
+    ctx.fillStyle=mix(LIT,LIT_HI,(b-1)/.7); ctx.fill(); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#DDE0E4":"#F1F2F4"; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(); }
+  const a=r*.55, amp=r*.24, pts=[];
+  for(let i=0;i<=6;i++) pts.push([-a+2*a*i/6, i==0||i==6?0:(i%2?-amp:amp)]);
+  ctx.strokeStyle=st==1?FIL:C.darkpart; ctx.lineWidth=1.4; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(-r,0); ctx.lineTo(-a,0); ctx.moveTo(a,0); ctx.lineTo(r,0); ctx.stroke();
+  const seg=(i0,i1)=>{ ctx.beginPath(); ctx.moveTo(...pts[i0]); for(let i=i0+1;i<=i1;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(st==2){ seg(0,2); seg(4,6); } else seg(0,6);
+  if(st==2&&shunt){ ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-a,r*.45); ctx.lineTo(a,r*.45); ctx.stroke(); }
+  ctx.restore(); }
+// miniature bulb hanging from the wire (top of the socket at x,y)
+function mini(ctx,x,y,st,{s=1,led=false}={}){
+  emboss(ctx,rr(x-5*s,y,10*s,11*s,2*s),C.darkpart,2);
+  const p=new Path2D(); p.moveTo(x-7*s,y+11*s);
+  p.bezierCurveTo(x-10*s,y+22*s,x-4*s,y+32*s,x,y+38*s); p.bezierCurveTo(x+4*s,y+32*s,x+10*s,y+22*s,x+7*s,y+11*s); p.closePath();
+  if(st==1){ ctx.save(); ctx.shadowColor=led?"rgba(255,226,150,.95)":"rgba(245,180,40,.9)"; ctx.shadowBlur=14*s;
+    ctx.fillStyle=led?"#FFF4D2":LIT; ctx.fill(p); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#D9DCE0":"#EEF0F2"; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=1.1; ctx.stroke(p);
+    if(st==2){ ctx.beginPath(); ctx.arc(x,y+21*s,3*s,0,7); ctx.fillStyle="rgba(60,60,60,.35)"; ctx.fill(); } } }
+function socket(ctx,x,y,w,h,holes){ emboss(ctx,rr(x,y,w,h,10),C.shell,5);
+  for(const hy of holes){ ctx.beginPath(); ctx.arc(x+w/2,hy,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); } }
+function poly(ctx,pts,color,w=3){ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+
+// ---------- hook: old string (no animation, tapping burns out a bulb) ----------
+const HOOK={x0:40,x1:352,sag:56,y:42,n:7,burn:3};
+const hookY=x=>HOOK.y+HOOK.sag*Math.sin(Math.PI*(x-HOOK.x0)/(HOOK.x1-HOOK.x0));
+const hookX=i=>70+i*44;
+function drawHook(cv,burnt){ const ctx=setup(cv); if(!ctx) return;
+  // wtyczka
+  ctx.fillStyle=C.darkpart; ctx.fillRect(2,35,8,3); ctx.fillRect(2,46,8,3);
+  emboss(ctx,rr(9,28,32,28,7),C.shell,4);
+  ctx.beginPath(); for(let x=HOOK.x0;x<=HOOK.x1;x+=2){ const y=hookY(x); x==HOOK.x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=WIRE; ctx.lineWidth=2.5; ctx.stroke();
+  for(let i=0;i<HOOK.n;i++){ const x=hookX(i); mini(ctx,x,hookY(x)-2,burnt?(i==HOOK.burn?2:0):1,{s:1.2}); }
+  if(burnt){ const x=hookX(HOOK.burn); callout(ctx,"Burnt out",x,196,x,hookY(x)+44); }
+  else text(ctx,"All lit",180,196,{size:12.5,align:"center",color:C.sub});
+}
+const hookOn=K.toggle("tg-hook",["Burn out one bulb","Replace the bulb"],()=>drawHook($("cv-hook"),hookOn()));
+K.hot("cv-hook",[{x:50,y:40,w:300,h:130,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tap a bulb to burn it out or replace it"}]);
+K.onShow["s-hook"]=()=>drawHook($("cv-hook"),hookOn());
+
+// ---------- series: one path, voltage is shared ----------
+const SER={LX:70,RX:336,TY:62,BY:186,top:124,bot:150};
+function serBulbs(n){ const nt=Math.ceil(n/2), nb=n-nt, a=SER.LX+24, b=SER.RX-24;
+  const xs=k=>k==1?[(a+b)/2]:Array.from({length:k},(_,i)=>a+(b-a)*i/(k-1));
+  return {top:xs(nt), bot:xs(nb), burn:Math.floor((nt-1)/2)}; }
+function drawSeries(cv,n,cut){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,100,42,74,[SER.top,SER.bot]);
+  text(ctx,"230 V",33,190,{size:13,weight:700,align:"center"});
+  const col=cut?C.edge:C.accent;
+  poly(ctx,[[54,SER.top],[SER.LX,SER.top],[SER.LX,SER.TY],[SER.RX,SER.TY],[SER.RX,SER.BY],[SER.LX,SER.BY],[SER.LX,SER.bot],[54,SER.bot]],col);
+  const B=serBulbs(n), r=n>14?9:11;
+  B.top.forEach((x,i)=>lamp(ctx,x,SER.TY,r,cut?(i==B.burn?2:0):1));
+  B.bot.forEach(x=>lamp(ctx,x,SER.BY,r,cut?0:1));
+  if(!cut){ arrow(ctx,SER.RX,104,SER.RX,142,C.accent,2.5); text(ctx,"current",SER.RX-10,123,{size:12.5,align:"right",color:C.accent}); }
+  else { const x=B.top[B.burn]; callout(ctx,"Break",x,28,x,SER.TY-r-2); }
+  // bar: voltage split
+  text(ctx,"SOCKET VOLTAGE",16,214,{size:12,weight:700,color:C.sub});
+  inset(ctx,14,226,332,36,10);
+  if(cut){ ctx.fillStyle="rgba(217,71,59,.18)"; ctx.fill(rr(18,230,324,28,7));
+    text(ctx,"all 230 V across the break",180,244,{size:13,weight:700,align:"center",color:C.bad}); }
+  else { const w=324/n; for(let i=0;i<n;i++){ ctx.fillStyle=i%2?"#EFC24E":LIT; ctx.fill(rr(18+i*w+1,230,w-2,28,Math.min(6,w/3))); }
+    if(n<=6) for(let i=0;i<n;i++) text(ctx,fmt(MAINS/n)+" V",18+(i+.5)*w,244,{size:12,weight:700,align:"center"}); }
+  text(ctx,cut?"No current flows, so none shine":"Each piece of the bar is one bulb",180,282,{size:12.5,align:"center",color:C.sub});
+}
+const slN=$("sl-n");
+const cutOn=K.toggle("tg-cut",["Burn out one bulb","Replace the bulb"],()=>updSeries());
+function updSeries(){ const n=+slN.value, cut=cutOn();
+  $("ro-n").textContent=cut?`${n} ${bulbsWord(n)} · circuit broken`:`${n} ${bulbsWord(n)} · about ${fmt(MAINS/n)} V each`;
+  drawSeries($("cv-series"),n,cut);
+  $("tx-series").textContent = cut
+    ? "One filament has broken. The path of the current is cut in one place, so no current flows anywhere and all the bulbs go out. Tap again to replace the bulb."
+    : n<=5 ? "Few bulbs: each gets a lot of voltage. Such a bulb has to be made for a higher voltage."
+    : n>=15 ? "Many bulbs: each gets only a dozen or so volts. Very small low-voltage bulbs are enough."
+    : "The voltage is shared equally. That is why bulbs are chosen to match their number in the string: each is made for its share of the voltage."; }
+K.hot("cv-series",[{x:60,y:20,w:290,h:184,tap:()=>$("tg-cut").click(),hides:["tg-cut"],hint:"Tap a bulb to burn it out"},
+  {x:0,y:204,w:360,h:90,drag:{slider:"sl-n",axis:"x"},hides:["sl-n"],hint:"Drag along the bar: number of bulbs"}]);
+K.bind("sl-n",updSeries); K.onShow["s-series"]=updSeries;
+
+// ---------- series, parallel, groups ----------
+const PXS=[110,160,210,260,310], PY=160, PT=90, PB=230, MODES=["Series","Parallel","Groups"], PILL={x:18,w:108,y:12,h:30};
+function drawPar(cv,m){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,14,8,332,38,19);
+  emboss(ctx,rr(PILL.x+m*PILL.w,PILL.y,PILL.w,PILL.h,15),C.accent,3);
+  MODES.forEach((s,i)=>text(ctx,s,PILL.x+(i+.5)*PILL.w,27,{size:13,weight:700,align:"center",color:i==m?"#fff":C.sub}));
+  socket(ctx,12,122,42,72,[140,175]); text(ctx,"230 V",33,210,{size:13,weight:700,align:"center"});
+  const flow=C.accent, dead=C.edge;
+  if(m==0){
+    poly(ctx,[[54,140],[92,140],[92,PY],[334,PY],[334,PB],[78,PB],[78,175],[54,175]],flow);
+    PXS.forEach(x=>{ lamp(ctx,x,PY,14,1); text(ctx,fmt(MAINS/PXS.length)+" V",x,194,{size:12,weight:700,align:"center",color:C.sub}); });
+    text(ctx,"One path through all of them",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else if(m==1){
+    poly(ctx,[[54,140],[66,140],[66,PT],[PXS[4],PT]],flow); poly(ctx,[[54,175],[78,175],[78,PB],[PXS[4],PB]],flow);
+    PXS.forEach(x=>{ poly(ctx,[[x,PT],[x,PB]],flow); lamp(ctx,x,PY,14,1,{vert:true}); text(ctx,"230 V",x+5,200,{size:12,weight:700,color:C.sub}); });
+    text(ctx,"Each bulb has its own path",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else {
+    const GX=[150,213,276], A=104, B=176, LB=96, RB=330, RET=236;
+    poly(ctx,[[54,140],[LB,140]],flow); poly(ctx,[[LB,A],[LB,B]],flow);
+    poly(ctx,[[RB,A],[RB,RET],[78,RET],[78,175],[54,175]],flow);
+    poly(ctx,[[LB,A],[RB,A]],dead); poly(ctx,[[LB,B],[RB,B]],flow); poly(ctx,[[RB,A],[RB,B]],flow);
+    GX.forEach((x,i)=>{ lamp(ctx,x,A,13,i==1?2:0); lamp(ctx,x,B,13,1); });
+    text(ctx,"Group 1: break, whole group out",213,130,{size:12.5,weight:700,align:"center",color:C.bad});
+    text(ctx,"Group 2: still lit",213,202,{size:12.5,weight:700,align:"center",color:C.sub});
+    text(ctx,"Series groups connected in parallel",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+}
+const slMode=$("sl-mode");
+const TX_PAR=["Series: five bulbs share 230 V, each gets about 46 V. All are on one path.",
+  "Parallel: each bulb connects the two wires separately and gets the full 230 V. A burnt-out one breaks only its own path.",
+  "Groups: within each group the bulbs are in series, and the groups are in parallel with each other. In group 1 a filament broke and only that group went out."];
+function updPar(){ const m=+slMode.value; drawPar($("cv-par"),m); $("tx-par").textContent=TX_PAR[m]; }
+const setMode=m=>{ if(+slMode.value!==m){ slMode.value=m; slMode.dispatchEvent(new Event("input")); } };
+K.hot("cv-par",[0,1,2].map(m=>({x:PILL.x+m*PILL.w,y:4,w:PILL.w,h:46,tap:()=>setMode(m),hides:m==0?["sl-mode"]:[],hint:m==0?"Tap a connection type at the top":undefined})));
+K.bind("sl-mode",updPar); K.onShow["s-parallel"]=updPar;
+
+// ---------- bocznik ----------
+const SH={cx:96,n:50,r:7}, shX=i=>32+(i%10)*33, shY=i=>222+Math.floor(i/10)*22;
+function drawShunt(cv,n){ const ctx=setup(cv); if(!ctx) return; const on=n>0, cx=SH.cx;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Shunt conducts":"Shunt waiting").toUpperCase(),30,14,{size:12.5,weight:700});
+  // bulb glass
+  ctx.save(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7);
+  if(!on){ ctx.shadowColor="rgba(245,180,40,.7)"; ctx.shadowBlur=18; ctx.fillStyle="#FBE8A8"; }
+  else ctx.fillStyle="#ECEEF1";
+  ctx.fill(); ctx.restore(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke();
+  emboss(ctx,rr(cx-30,156,60,40,8),C.darkpart,3);
+  // legs
+  ctx.strokeStyle="#8A8F96"; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const dx of [-14,14]){ ctx.beginPath(); ctx.moveTo(cx+dx,194); ctx.lineTo(cx+dx,78); ctx.stroke(); }
+  // filament
+  const pts=[]; for(let i=0;i<=8;i++) pts.push([cx-14+28*i/8, i==0||i==8?78:(i%2?70:76)]);
+  ctx.save(); if(!on){ ctx.shadowColor="rgba(240,150,30,.9)"; ctx.shadowBlur=8; }
+  ctx.strokeStyle=on?C.darkpart:FIL; ctx.lineWidth=1.8; ctx.lineJoin="round";
+  const seg=(a,b)=>{ ctx.beginPath(); ctx.moveTo(...pts[a]); for(let i=a+1;i<=b;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(on){ seg(0,3); seg(5,8); } else seg(0,8); ctx.restore();
+  // shunt: a wire under the filament joining both legs (thick light coating while it still insulates)
+  const SY=126;
+  if(!on){ ctx.strokeStyle="#D8CBA6"; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke(); }
+  ctx.strokeStyle=on?C.accent:"#8A7A55"; ctx.lineWidth=on?3:2; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke();
+  // current
+  const top=on?SY+6:92; arrow(ctx,cx-22,152,cx-22,top,C.accent,2); arrow(ctx,cx+22,top,cx+22,152,C.accent,2);
+  callout(ctx,"Filament",256,44,cx+8,72);
+  callout(ctx,"Shunt",256,118,cx+10,SY);
+  text(ctx,on?"coating gave way":"under the insulating coating",256,140,{size:12,align:"center",color:on?C.accent:C.sub});
+  callout(ctx,"Legs",256,178,cx+14,170);
+  // string of 50 bulbs
+  const k=SH.n/(SH.n-n);
+  for(let r=0;r<5;r++){ const y=shY(r*10); poly(ctx,[[14,y],[346,y]],C.accent,1.5); }
+  for(let i=0;i<SH.n;i++) lamp(ctx,shX(i),shY(i),SH.r,i<n?2:1,{b:1+(k-1)*2,shunt:true});
+  text(ctx,n?`Each lit bulb: ${Math.round((k-1)*100)}% more voltage`:"Each lit bulb: the voltage it should get",180,338,{size:13.5,weight:700,align:"center",color:n>=5?C.bad:C.ink});
+  text(ctx,"String: 50 bulbs connected in series",180,362,{size:12.5,align:"center",color:C.sub});
+}
+const slShunt=$("sl-shunt");
+function updShunt(){ const n=+slShunt.value;
+  $("ro-shunt").textContent=`Burnt out: ${n} of 50`;
+  drawShunt($("cv-shunt"),n);
+  $("tx-shunt").textContent = n==0 ? "All the filaments are intact. The shunt in each bulb waits under its insulating coating, and the current flows through the filaments. Drag your finger along the string."
+    : n<=2 ? (n==1?"A filament broke and the shunt closed the path.":"Filaments broke and the shunts closed the path.")+" The string keeps shining. Each lit bulb gets slightly more voltage."
+    : n<=6 ? "The voltage is shared between fewer and fewer bulbs. The lit ones are more and more strained: they shine brighter, get hotter and wear out faster."
+    : "The rest are now clearly overloaded. More burnouts are likely, and when a shunt fails too, the whole string goes out."; }
+K.hot("cv-shunt",[{x:0,y:206,w:360,h:168,drag:{slider:"sl-shunt",axis:"x"},hides:["sl-shunt"],hint:"Drag along the string: burn out more"}]);
+K.bind("sl-shunt",updShunt); K.onShow["s-shunt"]=updShunt;
+
+// ---------- diody i sterownik ----------
+const LXS=Array.from({length:8},(_,i)=>118+i*31), LT=86, LB=134;
+function diode(ctx,x,down,color){ ctx.fillStyle=color; ctx.strokeStyle=color; ctx.lineWidth=2;
+  ctx.beginPath(); if(down){ ctx.moveTo(x-7,103); ctx.lineTo(x+7,103); ctx.lineTo(x,116); } else { ctx.moveTo(x-7,117); ctx.lineTo(x+7,117); ctx.lineTo(x,104); }
+  ctx.closePath(); ctx.fill(); ctx.beginPath(); const yb=down?117:103; ctx.moveTo(x-7,yb); ctx.lineTo(x+7,yb); ctx.stroke(); }
+function drawLed(cv,rev){ const ctx=setup(cv); if(!ctx) return;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=rev?C.ok:C.red; ctx.fill();
+  text(ctx,(rev?"Current flows up: green ones shine":"Current flows down: red ones shine").toUpperCase(),30,14,{size:12.5,weight:700});
+  poly(ctx,[[86,LT],[LXS[7],LT]],WIRE,2.5); poly(ctx,[[86,LB],[LXS[7],LB]],WIRE,2.5);
+  emboss(ctx,rr(12,62,76,96,14),C.shell,5);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(28,96,30,28,4));
+  for(let k=0;k<4;k++){ ctx.fillRect(24,100+k*6,4,2); ctx.fillRect(58,100+k*6,4,2); }
+  text(ctx,rev?"−":"+",76,LT,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,rev?"+":"−",76,LB,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,"Controller",50,174,{size:12.5,align:"center",color:C.sub});
+  LXS.forEach((x,i)=>{ const down=i%2==0, on=down!=rev, col=down?C.red:C.ok;
+    poly(ctx,[[x,LT],[x,LB]],WIRE,2);
+    if(on){ ctx.save(); ctx.shadowColor=col; ctx.shadowBlur=14; ctx.beginPath(); ctx.arc(x,110,12,0,7);
+      ctx.fillStyle=down?"rgba(229,72,61,.28)":"rgba(46,158,91,.28)"; ctx.fill(); ctx.restore(); }
+    else { ctx.beginPath(); ctx.arc(x,110,12,0,7); ctx.fillStyle="#EEF0F2"; ctx.fill(); }
+    diode(ctx,x,down,on?col:C.edge); });
+  if(rev){ arrow(ctx,110,LT,92,LT,C.accent,2.5); arrow(ctx,92,LB,110,LB,C.accent,2.5); } else { arrow(ctx,92,LT,110,LT,C.accent,2.5); arrow(ctx,110,LB,92,LB,C.accent,2.5); }
+  // legenda
+  const leg=(x,col,s)=>{ ctx.beginPath(); ctx.arc(x,200,5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s,x+11,200,{size:12.5,color:C.ink}); };
+  leg(40,C.red,"passes current down"); leg(200,C.ok,"passes current up");
+  text(ctx,"The triangle shows which way the diode passes current",180,226,{size:12,align:"center",color:C.sub});
+}
+const dirOn=K.toggle("tg-dir",["Reverse the current","Reverse it back"],()=>updLed());
+function updLed(){ const rev=dirOn(); drawLed($("cv-led"),rev);
+  $("tx-led").textContent = rev
+    ? "The controller reversed the current. Now the LEDs facing the other way pass it: the green ones shine and the red ones went out."
+    : "Current flows from the top wire to the bottom one. Only LEDs facing that way pass it, so the red ones shine."; }
+K.hot("cv-led",[{x:8,y:54,w:86,h:130,tap:()=>$("tg-dir").click(),hides:["tg-dir"],hint:"Tap the controller to reverse the current"}]);
+K.onShow["s-led"]=updLed;
+
+// ---------- zasilacz ----------
+const SAFE_X1=350, safeXs=[150,195,240,285,330];
+function drawSafe(cv,psu){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,62,40,64,[82,106]);
+  const x0=psu?116:74, wy=x=>94+34*Math.sin(Math.PI*(x-x0)/(SAFE_X1-x0));
+  if(psu){ emboss(ctx,rr(56,70,60,48,9),C.shell,4); text(ctx,"Power supply",86,94,{size:12,weight:700,align:"center"}); }
+  else { ctx.fillStyle=C.darkpart; ctx.fillRect(50,88,8,3); ctx.fillRect(50,98,8,3); emboss(ctx,rr(56,82,20,24,5),C.darkpart,3); }
+  ctx.beginPath(); for(let x=x0;x<=SAFE_X1;x+=2){ const y=wy(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=psu?C.ok:C.bad; ctx.lineWidth=2.5; ctx.stroke();
+  for(const x of safeXs) mini(ctx,x,wy(x)-2,1,{led:psu});
+  text(ctx,psu?"24 V in the wire":"230 V in the wire",232,36,{size:15,weight:800,align:"center",color:psu?C.ok:C.bad});
+  text(ctx,psu?"LED lights with a power supply":"Old string straight from the socket",180,198,{size:12.5,align:"center",color:C.sub});
+}
+const psuOn=K.toggle("tg-psu",["Show lights with a power supply","Show the old string"],()=>updSafe());
+function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
+  $("tx-safe").textContent = p
+    ? "The power supply lowers the voltage. The wire and the LEDs carry only 24 V, a very low voltage."
+    : "Old string: the wire and the sockets carry the full voltage from the wall socket, 230 V."; }
+K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Tap: old string or power supply"}]);
+K.onShow["s-safe"]=updSafe;
+
+K.start();
+</script>
+</body></html>

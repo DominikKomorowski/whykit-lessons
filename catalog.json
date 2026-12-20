@@ -1,5 +1,5 @@
 {
- "catalog_version": 27,
+ "catalog_version": 28,
  "lessons": [
   {
    "number": 1,
@@ -527,6 +527,78 @@
     "path": "covers/025.png",
     "sha256": "ca35a2dde5219d1034dbd1e745edcf578719d46055bc881d85ae46103a39345a",
     "bytes": 20475
+   }
+  },
+  {
+   "number": 26,
+   "slug": "dishwasher",
+   "title": {
+    "pl": "Zmywarka",
+    "en": "Dishwasher"
+   },
+   "release_date": "2026-12-23",
+   "min_schema_version": 2,
+   "path": "026-dishwasher.html",
+   "sha256": "c54d37837d8374bc3d1161b3744aa4cb0607718bc9189df69b9905764356bb1f",
+   "bytes": 42045,
+   "icon": "dishwasher.fill",
+   "en": {
+    "path": "026-dishwasher.en.html",
+    "sha256": "2cf7bb184e432538883d21200209ff080f2a0d7c43538cf033c9c8abc31f262a",
+    "bytes": 42578
+   },
+   "cover": {
+    "path": "covers/026.png",
+    "sha256": "968eaaab5b97967e8f27bb59ad8c7cc88f01ecbedd3389bd25219c4dae4ef0df",
+    "bytes": 9177
+   }
+  },
+  {
+   "number": 27,
+   "slug": "fairy-lights",
+   "title": {
+    "pl": "Lampki choinkowe",
+    "en": "Fairy lights"
+   },
+   "release_date": "2026-12-24",
+   "min_schema_version": 2,
+   "path": "027-fairy-lights.html",
+   "sha256": "43646ba8d7cc79c8d857ecffa0e1a2b46bb298eaacfa501982cdca5e431ce83a",
+   "bytes": 37941,
+   "icon": "sparkles",
+   "en": {
+    "path": "027-fairy-lights.en.html",
+    "sha256": "df1bf070f8216dbe4e25ae45521d2592516d806c8f8766e1635e1cceed3caa2b",
+    "bytes": 37171
+   },
+   "cover": {
+    "path": "covers/027.png",
+    "sha256": "02e78edea688481c1978b6913533a02ba5589b9be3f1ab7eb86aef034751e558",
+    "bytes": 23825
+   }
+  },
+  {
+   "number": 28,
+   "slug": "gingerbread",
+   "title": {
+    "pl": "Piernik bez drożdży",
+    "en": "Gingerbread without yeast"
+   },
+   "release_date": "2026-12-25",
+   "min_schema_version": 2,
+   "path": "028-gingerbread.html",
+   "sha256": "85c37cbd76dcf1b307b6c63078061657f83cfa8d70a9f89036b20f57ae23d3f3",
+   "bytes": 29786,
+   "icon": "birthday.cake.fill",
+   "en": {
+    "path": "028-gingerbread.en.html",
+    "sha256": "95cef0e6855fea007cffefc3182ffd52fde3f0aedc76b8d58aaed9a41ced7f82",
+    "bytes": 30328
+   },
+   "cover": {
+    "path": "covers/028.png",
+    "sha256": "135d707f89c9849b480b5db5f9d662940bd8817ce69250fbb621600b38d6b7f8",
+    "bytes": 16899
    }
   },
   {

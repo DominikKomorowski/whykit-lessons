@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Piernik bez drożdży</title>
+<script type="application/json" id="meta">{"number":28,"slug":"gingerbread","title":{"pl":"Piernik bez drożdży","en":"Gingerbread without yeast"},"release_date":"2026-12-25","icon":"birthday.cake.fill","category":"Kuchnia"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #028 · Kuchnia</p>
+  <h1>Czemu piernik rośnie bez drożdży?</h1>
+  <p>W cieście na pierniki często nie ma ani grama drożdży. A jednak w piekarniku rośnie, a po przekrojeniu widać w nim mnóstwo małych dziurek.</p>
+  <p>Dawniej do pierników dodawano sól robioną z rogu jelenia. Co róg jelenia ma wspólnego z pulchnym ciastem?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Piernikowy ludzik i przekrojony piernik z małymi dziurkami"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Skąd w upieczonym pierniku biorą się dziurki, skoro w cieście nie było drożdży?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Cukier z miodu topi się i zostawia puste miejsca</button>
+    <button class="opt" data-i="1">Mąka pęcznieje w cieple i sama robi się dziurawa</button>
+    <button class="opt" data-i="2">Biały proszek w cieście reaguje i wypuszcza gaz</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy misce z ciastem.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-soda" hidden>
+  <h2>Soda szuka kwasu</h2>
+  <p>Kwas to składnik o kwaśnym smaku, jak sok z cytryny. Soda oczyszczona (wodorowęglan sodu) to biały proszek, który sam w zimnym cieście nic nie robi.</p>
+  <p>Gdy soda spotka kwas w mokrym cieście, wypuszcza dwutlenek węgla (CO₂), ten sam gaz co w wodzie gazowanej.</p>
+  <p>Kwas w piernikach dają na przykład miód, maślanka i zwykłe, naturalne kakao (jest lekko kwaśne). Kakao „holenderskie” jest odkwaszone, więc soda reaguje z nim słabiej.</p>
+  <div class="well guess-back" hidden data-ok="Dobrze. Gaz powstaje, gdy soda reaguje z kwasem. Sprawdź to w misce." data-no="Nie tym razem. Dziurki robi gaz, który powstaje, gdy soda reaguje z kwasem. Sprawdź to w misce."></div>
+  <div class="card"><canvas id="cv-soda" data-h="0.95" aria-label="Słoik sody, słoik miodu i miska z ciastem, w którym pojawiają się bąbelki"></canvas></div>
+  <button class="chip" id="tg-soda" aria-pressed="false"></button>
+  <button class="chip" id="tg-acid" aria-pressed="false"></button>
+  <p class="sub" id="tx-soda" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">W piekarniku gaz w pęcherzykach rozszerza się i jeszcze bardziej pulchni ciasto.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-alone" hidden>
+  <h2>Czemu nie sama soda?</h2>
+  <p>Bez kwasu soda też w końcu oddaje gaz, ale dopiero w gorącym cieście, powyżej około 80&nbsp;°C. I tylko połowę tego, co mogłaby dać.</p>
+  <p>Reszta sody zamienia się w węglan sodu. To przez niego ciasto jest gorzkie, mydlane i żółtawe.</p>
+  <p>Z kwasem jest lepiej. Gdy kwasu jest dość, soda oddaje cały gaz już w mokrym cieście i nie zostaje mydlany posmak.</p>
+  <div class="card"><canvas id="cv-alone" data-h="0.66" aria-label="Porównanie: piernik z sodą i kwasem oraz z samą sodą"></canvas></div>
+  <p class="note">Rysunek jest poglądowy.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-powder" hidden>
+  <h2>Proszek do pieczenia: oba w jednej torebce</h2>
+  <p>Proszek do pieczenia to soda i kwas w proszku, wymieszane ze skrobią. Skrobia to drobny biały proszek, który pochłania wilgoć, żeby soda i kwas nie zareagowały jeszcze w torebce.</p>
+  <p>Gdy proszek zmoknie, soda i kwas zaczynają reagować. Dlatego torebkę trzyma się w suchym miejscu.</p>
+  <p>Wiele proszków jest dwufazowych, czyli ma dwa kwasy. Jeden kwas reaguje od razu w mokrym cieście, drugi dopiero w cieple piekarnika. Dlatego ciasto rośnie drugi raz.</p>
+  <div class="card"><canvas id="cv-powder" data-h="0.74" aria-label="Ziarenka proszku do pieczenia: soda, dwa kwasy i skrobia, w torebce, w cieście i w piekarniku"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pow">W torebce</span></div>
+  <input type="range" id="sl-pow" min="0" max="2" step="1" value="0" aria-label="Gdzie jest proszek">
+  <div class="scale"><span>Torebka</span><span>Mokre ciasto</span><span>Piekarnik</span></div>
+  <p class="sub" id="tx-pow" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Głębiej: zanim wymyślono proszek</summary><div>
+    <p>W XIX wieku ciasta spulchniano m.in. kwaśnym mlekiem z sodą. Łatwo było przy tym o obcy posmak. Dlatego powstały gotowe proszki, które działają przewidywalnie.</p>
+    <p>W 1843 roku angielski chemik Alfred Bird połączył sodę z kwasem winowym w jeden proszek. Według przekazów zrobił to dla żony, która źle znosiła drożdże.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-amm" hidden>
+  <h2>Amoniak spożywczy: dobry do cienkich ciastek</h2>
+  <p>Amoniak spożywczy to nie płyn do sprzątania, tylko biały proszek do pieczenia (wodorowęglan amonu). Nie potrzebuje kwasu: w cieple, wyraźnie od około 60&nbsp;°C, rozpada się na gazowy amoniak o ostrym zapachu, dwutlenek węgla i parę wodną.</p>
+  <div class="card"><canvas id="cv-amm" data-h="0.9" aria-label="Przekrój ciastka na blasze: amoniak spożywczy rozpada się w cieple na gazy"></canvas></div>
+  <div class="center"><span class="readout" id="ro-amm">Ciasto: 20&nbsp;°C</span></div>
+  <input type="range" id="sl-amm" min="20" max="180" step="5" value="20" aria-label="Temperatura ciasta">
+  <div class="scale"><span>20&nbsp;°C</span><span>100&nbsp;°C</span><span>180&nbsp;°C</span></div>
+  <button class="chip" id="tg-amm" aria-pressed="false"></button>
+  <p class="sub" id="tx-amm" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Temperatury na rysunku są przykładowe. Zapach gazowego amoniaku przy pieczeniu jest normalny i szybko znika z cienkich ciastek.</p>
+  <p class="sub">A róg jelenia z początku lekcji? Wyjaśni się w ciekawostce na końcu.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, czemu piernik rośnie. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Zapomniana soda</h2>
+  <p>Ciasto na piernik ma miód, zwykłe kakao i maślankę, ale zapominasz dodać sody. Nie ma też proszku ani drożdży. Co się stanie w piekarniku?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wyrośnie, bo miód i maślanka same dają gaz</button>
+    <button class="opt">Prawie nie wyrośnie, bo sam kwas nie da gazu</button>
+    <button class="opt">Wyrośnie, ale będzie mieć mydlany posmak</button>
+  </div>
+  <div class="fb" hidden data-ok="Kwasy z miodu, kakao i maślanki czekają na sodę. Bez niej nie ma reakcji, więc nie powstaje dwutlenek węgla." data-no="Gaz daje dopiero spotkanie sody z kwasem. Sam kwas nic nie wypuszcza, a mydlany posmak zostawia soda, której tu nie ma."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Torebka w wilgoci</h2>
+  <p>Otwarta torebka proszku do pieczenia długo stała w wilgotnym miejscu i zbryliła się. Ciasto z tym proszkiem prawie nie rośnie. Dlaczego?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Wilgoć uruchomiła reakcję i gaz uciekł za wcześnie</button>
+    <button class="opt">Wilgoć wypłukała kwas, więc soda nie ma z czym reagować</button>
+    <button class="opt">Skrobia nasiąkła wodą i teraz blokuje sodę</button>
+  </div>
+  <div class="fb" hidden data-ok="Soda i kwas reagują, gdy zmokną. W wilgoci część zareagowała jeszcze w torebce, a ten gaz uleciał, zanim proszek trafił do ciasta." data-no="Reakcja sody z kwasem rusza, gdy proszek zmoknie. W wilgoci część zareagowała już w torebce, a gaz uleciał, zanim proszek trafił do ciasta."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Gruby piernik</h2>
+  <p>Pieczesz wysoki piernik w foremce i zamiast sody dajesz amoniak spożywczy. Co może pójść nie tak?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nie wyrośnie, bo amoniak potrzebuje kwasu z miodu</button>
+    <button class="opt">Wyrośnie tylko przy brzegach, bo środek zostanie zimny</button>
+    <button class="opt">W środku może zostać ostry zapach gazowego amoniaku</button>
+  </div>
+  <div class="fb" hidden data-ok="Gazu będzie dość, ale z grubego ciasta gazowy amoniak nie zdąży uciec. Dlatego ten proszek daje się do cienkich ciastek." data-no="Amoniak spożywczy nie potrzebuje kwasu, a w piecu nagrzewa się całe ciasto. Problem jest inny: z grubego ciasta gazowy amoniak nie zdąży uciec i zostaje w środku."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Bez kwasu</h2>
+  <p>Ciasto ma mąkę, cukier, masło, wodę i sodę. Nie ma w nim nic kwaśnego. Jakie wyjdzie po upieczeniu?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wcale nie wyrośnie, bo bez kwasu soda nic nie robi</button>
+    <button class="opt">Trochę wyrośnie, ale będzie gorzkawe i żółtawe</button>
+    <button class="opt">Wyrośnie, bo mąka i cukier też dają gaz z sodą</button>
+  </div>
+  <div class="fb" hidden data-ok="Powyżej ok. 80&nbsp;°C sama soda oddaje połowę gazu. Reszta zostaje jako węglan sodu, który daje gorzki posmak i żółtawy kolor." data-no="Sama soda w gorącym cieście oddaje tylko połowę gazu. Reszta zostaje jako węglan sodu: gorzki, mydlany posmak i żółtawy kolor."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Ciasto czeka</h2>
+  <p>Dodajesz do ciasta proszek dwufazowy. Dzwoni telefon i ciasto czeka 20 minut, zanim trafi do piekarnika. Czy w piecu jeszcze urośnie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Tak, bo drugi kwas reaguje dopiero w cieple</button>
+    <button class="opt">Nie, bo cały gaz uleciał już w misce</button>
+    <button class="opt">Nie, bo po 20 minutach soda jest już zużyta</button>
+  </div>
+  <div class="fb" hidden data-ok="Pierwszy kwas zadziałał w misce, ale drugi czeka na ciepło. W piekarniku powstaje nowy gaz i ciasto rośnie jeszcze raz." data-no="Soda nie zużyła się cała w misce. Drugi kwas proszku dwufazowego reaguje dopiero w cieple piekarnika."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Po niemiecku amoniak spożywczy to Hirschhornsalz, czyli „sól z rogu jelenia”. Po angielsku dawniej mówiono hartshorn.</p>
+  <p>Nazwa nie jest przypadkowa. Kiedyś podobny proszek robiono z mielonego rogu jelenia. Dziś powstaje w fabryce, a jeleń nie jest już potrzebny.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Twoje pierniki mogą rosnąć spokojnie."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Soda z kwasem (miód, kakao, maślanka) daje w mokrym cieście dwutlenek węgla. Sam kwas gazu nie da.</li>
+    <li>Sama soda daje połowę gazu, dopiero powyżej około 80&nbsp;°C, i zostawia mydlany posmak.</li>
+    <li>Proszek do pieczenia to soda, kwas i skrobia. Rusza po zmoczeniu, dwufazowy drugi raz w cieple.</li>
+    <li>Amoniak spożywczy w cieple zamienia się w gazy. Gazowy amoniak ucieka z cienkich ciastek, z grubych nie zdąży.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Soda z kwasem daje CO₂; sama soda powyżej 80&nbsp;°C oddaje połowę CO₂, a węglan sodu daje gorzki, mydlany smak i żółty kolor: https://en.wikipedia.org/wiki/Sodium_bicarbonate</p>
+    <p>Kwas mlekowy w maślance reaguje z sodą i daje CO₂: https://en.wikipedia.org/wiki/Buttermilk</p>
+    <p>Miód jest kwaśny (pH średnio 3,9): https://en.wikipedia.org/wiki/Honey</p>
+    <p>Naturalne kakao jest kwaśne, „holenderskie” odkwaszone, więc soda reaguje z nim słabiej: https://en.wikipedia.org/wiki/Dutch_process_chocolate; https://www.kingarthurbaking.com/blog/2020/07/15/dutch-process-vs-natural-cocoa</p>
+    <p>CO₂ daje bąbelki w wodzie gazowanej: https://en.wikipedia.org/wiki/Carbonated_water</p>
+    <p>Proszek do pieczenia: soda, kwas i skrobia; reaguje po zmoczeniu; dwufazowy reaguje drugi raz w cieple; gaz w pęcherzykach się rozszerza; Alfred Bird 1843, kwas winowy: https://en.wikipedia.org/wiki/Baking_powder</p>
+    <p>Kwaśne mleko i soda w XIX wieku, gotowe proszki, by uniknąć posmaku: https://en.wikipedia.org/wiki/Leavening_agent</p>
+    <p>Amoniak spożywczy to wodorowęglan amonu; rozkład od ok. 60&nbsp;°C na amoniak, wodę i CO₂: https://pl.wikipedia.org/wiki/Wodorowęglan_amonu; działa powyżej 60&nbsp;°C: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>Do płaskich wypieków, nie zostawia posmaku, w grubym cieście amoniak zostaje: https://en.wikipedia.org/wiki/Ammonium_bicarbonate; https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>Dawniej z mielonego rogu jelenia (hartshorn), tylko do cienkich, suchych wypieków: https://en.wikipedia.org/wiki/Ammonium_carbonate; dziś wytwarzany chemicznie: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const DOUGH="#C9935F", BAKED="#9A6136", CRUMB="#B57A47", HOLE="#E9D3B6", ICING="#FBF7F0", HONEY="#E0A63A", SODA="#FFFFFF";
+// stałe „losowe” pozycje (bez Math.random, żeby rysunek był zawsze ten sam)
+function seeded(n,seed){ let s=seed; const r=()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; return Array.from({length:n},()=>[r(),r(),r()]); }
+const circle=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,7); return p; };
+
+// ---------- haczyk: ludzik piernikowy i przekrój piernika (bez animacji) ----------
+function gingerMan(cx,cy,s){ const p=new Path2D();
+  p.arc(cx,cy-46*s,18*s,0,7);
+  p.roundRect(cx-17*s,cy-32*s,34*s,50*s,10*s);
+  p.roundRect(cx-44*s,cy-26*s,32*s,15*s,7.5*s); p.roundRect(cx+12*s,cy-26*s,32*s,15*s,7.5*s);
+  p.roundRect(cx-18*s,cy+6*s,15*s,42*s,7.5*s); p.roundRect(cx+3*s,cy+6*s,15*s,42*s,7.5*s);
+  return p; }
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,gingerMan(92,118,1.25),BAKED,5);
+  ctx.fillStyle=ICING; for(const [x,y] of [[85,57],[99,57]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); }
+  ctx.strokeStyle=ICING; ctx.lineWidth=2.5; ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(92,64,7,0.3,Math.PI-0.3); ctx.stroke();
+  for(const y of [96,114,132]){ ctx.beginPath(); ctx.arc(92,y,3.2,0,7); ctx.fillStyle=ICING; ctx.fill(); }
+  for(const sx of [-1,1]){ ctx.beginPath(); for(let i=0;i<=4;i++){ const x=92+sx*(26+i*5), y=i%2?88:83; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  // przekrój piernika
+  const X=196,Y=60,W=140,H=110; emboss(ctx,rr(X,Y,W,H,12),BAKED,5);
+  ctx.save(); ctx.beginPath(); ctx.rect(X+10,Y+10,W-20,H-20); ctx.fillStyle=CRUMB; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(46,7)){ ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),Y+10+b*(H-20),2+c*4.5,1.6+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore();
+  callout(ctx,"Małe dziurki",266,204,250,150);
+}
+
+// ---------- soda + kwas w misce ----------
+const JAR_S={x:26,y:18}, JAR_A={x:254,y:18}, JW=80, JH=76;
+function jar(ctx,x,y,fill,label,inBowl,glass){ ctx.save(); ctx.globalAlpha=inBowl?.38:1;
+  emboss(ctx,rr(x+8,y,JW-16,12,4),C.darkpart,2);
+  emboss(ctx,rr(x,y+10,JW,JH-10,14),C.shell,4);
+  ctx.fillStyle=fill; ctx.fill(rr(x+8,y+26,JW-16,JH-34,9));
+  if(glass){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(rr(x+8,y+26,JW-16,JH-34,9)); }
+  ctx.restore();
+  text(ctx,label,x+JW/2,y+JH+16,{size:12.5,weight:700,align:"center",color:inBowl?C.sub:C.ink});
+  text(ctx,inBowl?"w cieście":"przeciągnij w dół",x+JW/2,y+JH+32,{size:12,weight:500,align:"center",color:inBowl?C.accent:C.sub}); }
+function bowlPath(o){ const p=new Path2D(); p.moveTo(52+o,196); p.lineTo(308-o,196);
+  p.bezierCurveTo(308-o,280-o*.6,262-o*.4,326-o,180,326-o); p.bezierCurveTo(98+o*.4,326-o,52+o,280-o*.6,52+o,196); p.closePath(); return p; }
+const BUB=seeded(22,11);
+function drawSoda(cv,soda,acid,rise){ const ctx=setup(cv); if(!ctx) return;
+  jar(ctx,JAR_S.x,JAR_S.y,SODA,"Soda",soda,true);
+  jar(ctx,JAR_A.x,JAR_A.y,HONEY,"Miód (kwas)",acid,false);
+  if(!soda) arrow(ctx,JAR_S.x+JW/2+46,70,JAR_S.x+JW/2+72,150,"rgba(94,104,118,.45)",1.6);
+  if(!acid) arrow(ctx,JAR_A.x+JW/2-46,70,JAR_A.x+JW/2-72,150,"rgba(94,104,118,.45)",1.6);
+  const msg=soda&&acid?"Soda + kwas = dwutlenek węgla":soda?"Sama soda: na zimno nic":acid?"Sam miód: nic się nie dzieje":"";
+  if(msg) text(ctx,msg,180,158,{size:12.5,weight:700,align:"center",color:soda&&acid?C.accent:C.sub});
+  // miska
+  emboss(ctx,bowlPath(0),C.shell,6);
+  const inner=bowlPath(12), level=lerp(262,212,rise);
+  ctx.save(); ctx.clip(inner); ctx.fillStyle=C.cavity; ctx.fill(inner);
+  ctx.fillStyle=DOUGH; ctx.fillRect(40,level,280,140);
+  ctx.beginPath(); ctx.ellipse(180,level,118,7,0,0,7); ctx.fill();
+  if(acid){ ctx.strokeStyle="rgba(224,166,58,.85)"; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath();
+    for(let x=96;x<=264;x+=4){ const y=level+26+Math.sin(x/14)*6; x==96?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); }
+  if(soda) for(const [a,b] of seeded(16,3)){ ctx.fillStyle=SODA; ctx.fillRect(84+a*190,level+12+b*(310-level-30),3,3); }
+  if(rise>0) for(const [a,b,c] of BUB){ const x=84+a*192, y=level+10+b*(306-level-16), r=(2+c*5)*rise;
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill();
+    ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); }
+  ctx.restore();
+  if(rise>.6) callout(ctx,"Pęcherzyki CO₂",286,182,250,level+30);
+}
+let sodaRise=0, sodaRaf=0;
+const TX_SODA=["Przeciągnij palcem sodę i miód w dół, do miski z ciastem. Sprawdź, co zrobi każde z nich samo, a co razem.",
+  "Sama soda w zimnym cieście nic nie robi. Brakuje jej kwasu. Przeciągnij miód do miski.",
+  "Sam miód tylko słodzi i barwi ciasto. Gazu nie ma, bo brakuje sody. Przeciągnij sodę do miski.",
+  "Soda spotkała kwas z miodu. Powstaje dwutlenek węgla, który zbiera się w pęcherzyki, a ciasto robi się pulchne."];
+let isSoda=()=>false, isAcid=()=>false;
+function updSoda(animate){ const s=isSoda(), a=isAcid(); const k=(s?1:0)+(a?2:0);
+  document.getElementById("tx-soda").textContent=TX_SODA[k];
+  const target=s&&a?1:0, cv=document.getElementById("cv-soda");
+  cancelAnimationFrame(sodaRaf);
+  if(!animate||K.reduced()){ sodaRise=target; drawSoda(cv,s,a,sodaRise); return; }
+  const from=sodaRise, t0=performance.now(), ms=target>from?1100:400;
+  const step=now=>{ const f=clamp((now-t0)/ms,0,1); sodaRise=lerp(from,target,smooth(f)); drawSoda(cv,s,a,sodaRise); if(f<1) sodaRaf=requestAnimationFrame(step); };
+  sodaRaf=requestAnimationFrame(step); }
+isSoda=K.toggle("tg-soda",["Dodaj sodę","Wyjmij sodę"],on=>{ updSoda(true); if(on&&isAcid()) haptic("success"); });
+isAcid=K.toggle("tg-acid",["Dodaj miód","Wyjmij miód"],on=>{ updSoda(true); if(on&&isSoda()) haptic("success"); });
+K.hot("cv-soda",[
+  {x:10,y:0,w:130,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-soda").click()},hides:["tg-soda"],hint:"Przeciągnij sodę w dół, do miski"},
+  {x:220,y:0,w:140,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-acid").click()},hides:["tg-acid"],hint:"Przeciągnij miód w dół, do miski. Stuknięcie słoika go wyjmuje"}]);
+K.onShow["s-soda"]=()=>updSoda(false);
+K.onHide["s-soda"]=()=>{ cancelAnimationFrame(sodaRaf); sodaRise=isSoda()&&isAcid()?1:0; };
+
+// ---------- sama soda kontra soda z kwasem ----------
+function slice(ctx,x,base,w,h,crumb,holes,seed){ emboss(ctx,rr(x,base-h,w,h,10),BAKED,4);
+  ctx.save(); ctx.beginPath(); ctx.rect(x+8,base-h+8,w-16,h-16); ctx.fillStyle=crumb; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(holes,seed)){ ctx.beginPath(); ctx.ellipse(x+8+a*(w-16),base-h+8+b*(h-16),2+c*4,1.5+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore(); }
+function drawAlone(cv){ const ctx=setup(cv); if(!ctx) return;
+  const base=150;
+  slice(ctx,26,base,134,112,CRUMB,40,5);
+  slice(ctx,200,base,134,72,"#C9A04E",14,9);
+  text(ctx,"Soda + kwas",93,174,{size:13,weight:700,align:"center"});
+  text(ctx,"cały gaz",93,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"bez posmaku sody",93,212,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"Sama soda",267,174,{size:13,weight:700,align:"center"});
+  text(ctx,"połowa gazu",267,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"mydlany posmak",267,212,{size:12.5,weight:600,align:"center",color:C.bad});
+}
+
+// ---------- proszek: torebka → mokre ciasto → piekarnik ----------
+const GP=seeded(64,21), GPB=seeded(20,27);
+function grain(ctx,k,x,y,c,big){ const z=big?1.25:1;
+  if(k==0){ ctx.beginPath(); ctx.arc(x,y,4*z,0,7); ctx.fillStyle=SODA; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(); }
+  else if(k==1){ ctx.fillStyle=C.darkpart; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.fillRect(-3.5*z,-3.5*z,7*z,7*z); ctx.restore(); }
+  else if(k==2){ ctx.fillStyle=C.hot; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.beginPath(); ctx.moveTo(0,-5*z); ctx.lineTo(4.5*z,4*z); ctx.lineTo(-4.5*z,4*z); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  else { ctx.beginPath(); ctx.ellipse(x,y,5*z,3.2*z,c*3,0,7); ctx.fillStyle="#B9BEC6"; ctx.fill(); } }
+const POW_TX=["Sucho: soda i kwasy leżą obok siebie, a skrobia zbiera wilgoć. Nic nie reaguje. Przesuń palcem w bok.",
+  "Mokre ciasto: szybki kwas reaguje z częścią sody. Pojawiają się pierwsze pęcherzyki dwutlenku węgla.",
+  "Piekarnik: w cieple reaguje wolny kwas z resztą sody. Powstaje nowy gaz i ciasto rośnie drugi raz."];
+function drawPowder(cv,st){ const ctx=setup(cv); if(!ctx) return;
+  const X=20,Y=14,W=196,H=196;
+  if(st==0){ const bag=new Path2D(); bag.moveTo(X,Y); bag.lineTo(X+W,Y); bag.lineTo(X+W+6,Y+H+20); bag.lineTo(X-6,Y+H+20); bag.closePath(); emboss(ctx,bag,C.shell,6); }
+  else emboss(ctx,rr(X-6,Y,W+12,H+20,18),st==1?C.shell:"#EFD9C4",6);
+  const wx=X+14,wy=Y+16,ww=W-28,wh=H-12;
+  inset(ctx,wx,wy,ww,wh,14);
+  ctx.save(); ctx.clip(rr(wx,wy,ww,wh,14));
+  if(st>0){ ctx.fillStyle=st==2?"#D7A774":DOUGH; ctx.fillRect(wx,wy,ww,wh); }
+  const nb=st==0?0:st==1?9:20;
+  GPB.slice(0,nb).forEach(([a,b,c])=>{ ctx.beginPath(); ctx.arc(wx+10+a*(ww-20),wy+10+b*(wh-20),3+c*5,0,7); ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); });
+  GP.forEach(([a,b,c],i)=>{ const k=i%4;
+    if(k==1&&st>=1) return; if(k==2&&st>=2) return; if(k==0&&st==2) return; if(k==0&&st==1&&i%8==0) return;
+    grain(ctx,k,wx+8+a*(ww-16),wy+8+b*(wh-16),c,false); });
+  ctx.restore();
+  text(ctx,["w torebce","w mokrym cieście","w piekarniku"][st],X+W/2,Y+H+34,{size:12.5,weight:700,align:"center",color:st?C.accent:C.sub});
+  const L=[[0,"Soda",40],[1,"Kwas szybki",84],[2,"Kwas wolny",128],[3,"Skrobia",172]];
+  for(const [k,s,y] of L){ const gone=(k==1&&st>=1)||(k==2&&st>=2)||(k==0&&st==2);
+    ctx.save(); ctx.globalAlpha=gone?.35:1; grain(ctx,k,250,y,0,true); text(ctx,s,264,y,{size:13,weight:700,color:gone?C.sub:C.ink}); ctx.restore(); }
+  text(ctx,"zużyte = blade",264,206,{size:12,weight:500,color:C.sub});
+}
+let lastPow=-1; const slPow=document.getElementById("sl-pow");
+function updPow(){ const st=+slPow.value; document.getElementById("ro-pow").textContent=["W torebce","W mokrym cieście","W piekarniku"][st];
+  drawPowder(document.getElementById("cv-powder"),st); if(lastPow>=0&&st!=lastPow) haptic("selection"); lastPow=st;
+  document.getElementById("tx-pow").textContent=POW_TX[st]; }
+K.hot("cv-powder",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-pow",axis:"x"},hides:["sl-pow"],hint:"Przesuń palcem w bok: torebka, ciasto, piekarnik"}]);
+K.bind("sl-pow",updPow); K.onShow["s-powder"]=updPow;
+
+// ---------- amoniak spożywczy w cieple ----------
+const TRAY=290, GR=seeded(26,33), GB=seeded(18,41);
+function drawAmm(cv,T,thick){ const ctx=setup(cv); if(!ctx) return;
+  const gone=smooth((T-60)/60);          // ile proszku już się rozłożyło
+  const out=thick?gone*.6:gone;          // ile amoniaku uciekło
+  const left=gone-out;                   // ile amoniaku zostało w środku
+  // wskaźniki
+  const bar=(lab,y,f,col)=>{ text(ctx,lab,20,y,{size:12,weight:700,color:C.sub}); inset(ctx,20,y+10,320,16,8);
+    if(f>0.01){ ctx.fillStyle=col; ctx.fill(rr(22,y+12,Math.max(12,316*f),12,6)); } };
+  bar("PROSZEK, KTÓRY JESZCZE CZEKA",14,1-gone,C.edge);
+  bar("AMONIAK UWIĘZIONY W ŚRODKU",58,left,C.bad);
+  // blacha i ciastko
+  emboss(ctx,rr(24,TRAY,312,12,5),C.metal,3);
+  const h0=thick?92:24, h=h0*(1+.28*gone), top=TRAY-h, X=56, W=248;
+  const raw=mix(DOUGH,BAKED,smooth((T-100)/70));
+  emboss(ctx,rr(X,top,W,h,thick?14:9),raw,3);
+  ctx.save(); ctx.clip(rr(X+4,top+4,W-8,h-8,thick?11:6));
+  // pęcherzyki gazu
+  for(const [a,b,c] of GB){ const r=(1.5+c*(thick?6:3))*gone; if(r<.5) continue;
+    ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),top+6+b*(h-12),r*1.3,r,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  // ziarenka proszku
+  for(const [a,b,c] of GR){ if(c<gone) continue; ctx.fillStyle=SODA; ctx.fillRect(X+10+a*(W-20),top+5+b*(h-12),3.4,3.4); }
+  // uwięziony amoniak
+  if(thick&&left>0.02){ ctx.fillStyle=`rgba(217,71,59,${.18+.5*left})`; ctx.beginPath(); ctx.ellipse(X+W/2,top+h/2,W*.32,h*.28,0,0,7); ctx.fill(); }
+  ctx.restore();
+  // ulatniający się zapach
+  if(gone>0.05&&T<175){ ctx.strokeStyle=`rgba(90,139,200,${.25+.6*Math.min(1,gone*1.5)*(thick?.7:1)})`; ctx.lineWidth=2; ctx.lineCap="round";
+    for(const x of [90,140,190]){ ctx.beginPath(); ctx.moveTo(x,top-6); ctx.bezierCurveTo(x-9,top-16,x+9,top-26,x,top-38); ctx.stroke(); } }
+  const lab=thick?"Gruby piernik":"Cienkie ciastko";
+  text(ctx,lab,180,TRAY+26,{size:12.5,weight:700,align:"center",color:C.sub});
+  if(gone>0.05&&T<175) text(ctx,"amoniak, CO₂, para",282,top-24,{size:12.5,weight:600,align:"center",color:C.accent});
+  return gone; }
+let lastAmm=-1; const slAmm=document.getElementById("sl-amm");
+let isThick=()=>false;
+function updAmm(){ const T=+slAmm.value, thick=isThick();
+  document.getElementById("ro-amm").textContent=`Ciasto: ${T}\u00a0°C`;
+  const g=drawAmm(document.getElementById("cv-amm"),T,thick);
+  const st=T<60?0:T<120?1:2; if(lastAmm>=0&&st!=lastAmm) haptic("selection"); lastAmm=st;
+  document.getElementById("tx-amm").textContent = st==0
+    ? "Za zimno. Ziarenka amoniaku spożywczego leżą w cieście i nic się nie dzieje. Przesuń palcem w bok, żeby grzać."
+    : st==1 ? "W cieple, wyraźnie od ok. 60\u00a0°C, proszek rozpada się na gazowy amoniak, dwutlenek węgla i parę wodną. Gaz pompuje pęcherzyki, a ciasto rośnie."
+    : thick ? "Proszek cały zamienił się w gazy, ale z grubego piernika gazowy amoniak nie zdążył uciec. Część została w środku i będzie ją czuć."
+    : "Proszek cały zamienił się w gazy. Z cienkiego ciastka gazowy amoniak szybko uleciał, więc nie zostaje ani zapach, ani posmak."; }
+isThick=K.toggle("tg-amm",["Pokaż gruby piernik","Pokaż cienkie ciastko"],()=>updAmm());
+K.hot("cv-amm",[
+  {x:24,y:150,w:312,h:174,drag:{slider:"sl-amm",axis:"x"},tap:()=>document.getElementById("tg-amm").click(),hides:["tg-amm"],hint:"Stuknij ciastko: cienkie albo grube"},
+  {x:0,y:0,w:360,h:324,drag:{slider:"sl-amm",axis:"x"},hides:["sl-amm"],hint:"Przesuń palcem w bok, żeby zmienić temperaturę"}]);
+K.bind("sl-amm",updAmm); K.onShow["s-amm"]=updAmm;
+
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+K.onShow["s-alone"]=()=>drawAlone(document.getElementById("cv-alone"));
+
+K.start();
+</script>
+</body></html>

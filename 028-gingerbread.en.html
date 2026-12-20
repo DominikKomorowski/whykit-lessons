@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Gingerbread without yeast</title>
+<script type="application/json" id="meta">{"number":28,"slug":"gingerbread","title":{"pl":"Piernik bez drożdży","en":"Gingerbread without yeast"},"release_date":"2026-12-25","icon":"birthday.cake.fill","category":"Kitchen"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #028 · Kitchen</p>
+  <h1>Why does gingerbread rise without yeast?</h1>
+  <p>Gingerbread dough often has no yeast at all. Yet it rises in the oven, and when you cut it open, it is full of tiny holes.</p>
+  <p>In the past, gingerbread was made with a salt produced from deer antler. What does a deer antler have to do with a fluffy dough?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="A gingerbread man and a cut gingerbread with small holes"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Where do the holes in a baked gingerbread come from, if the dough had no yeast?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Sugar from the honey melts and leaves empty spaces</button>
+    <button class="opt" data-i="1">Flour swells in the heat and becomes holey by itself</button>
+    <button class="opt" data-i="2">A white powder in the dough reacts and releases gas</button>
+  </div>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it at the dough bowl.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-soda" hidden>
+  <h2>Baking soda looks for an acid</h2>
+  <p>An acid is an ingredient with a sour taste, like lemon juice. Baking soda (sodium bicarbonate) is a white powder that does nothing by itself in cold dough.</p>
+  <p>When baking soda meets an acid in wet dough, it releases carbon dioxide (CO₂), the same gas as in sparkling water.</p>
+  <p>In gingerbread, acid comes from things like honey, buttermilk and ordinary natural cocoa (it is slightly acidic). Dutch-process cocoa has had its acid removed, so baking soda reacts with it less.</p>
+  <div class="well guess-back" hidden data-ok="Right. Gas forms when baking soda reacts with an acid. Try it in the bowl." data-no="Not this time. The holes come from gas that forms when baking soda reacts with an acid. Try it in the bowl."></div>
+  <div class="card"><canvas id="cv-soda" data-h="0.95" aria-label="A jar of baking soda, a jar of honey and a bowl of dough in which bubbles appear"></canvas></div>
+  <button class="chip" id="tg-soda" aria-pressed="false"></button>
+  <button class="chip" id="tg-acid" aria-pressed="false"></button>
+  <p class="sub" id="tx-soda" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">In the oven, the gas in the bubbles expands and makes the dough even fluffier.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-alone" hidden>
+  <h2>Why not baking soda alone?</h2>
+  <p>Without an acid, baking soda does eventually release gas too, but only in hot dough, above about 80&nbsp;°C. And only half of what it could give.</p>
+  <p>The rest of the soda turns into sodium carbonate. It makes the dough bitter, soapy and yellowish.</p>
+  <p>With an acid it is better. When there is enough acid, the soda gives off all its gas already in the wet dough, and no soapy taste is left.</p>
+  <div class="card"><canvas id="cv-alone" data-h="0.66" aria-label="Comparison: gingerbread with baking soda and acid, and with baking soda alone"></canvas></div>
+  <p class="note">The drawing is only illustrative.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-powder" hidden>
+  <h2>Baking powder: both in one bag</h2>
+  <p>Baking powder is baking soda and a powdered acid, mixed with starch. Starch is a fine white powder that absorbs moisture, so the soda and acid do not react in the bag.</p>
+  <p>When the powder gets wet, the soda and acid start to react. That is why the bag is kept in a dry place.</p>
+  <p>Many baking powders are double-acting, which means they contain two acids. One acid reacts right away in wet dough, the other only in the heat of the oven. That is why the dough rises a second time.</p>
+  <div class="card"><canvas id="cv-powder" data-h="0.74" aria-label="Grains of baking powder: baking soda, two acids and starch, in the bag, in the dough and in the oven"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pow">In the bag</span></div>
+  <input type="range" id="sl-pow" min="0" max="2" step="1" value="0" aria-label="Where the powder is">
+  <div class="scale"><span>Bag</span><span>Wet dough</span><span>Oven</span></div>
+  <p class="sub" id="tx-pow" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Deeper: before baking powder was invented</summary><div>
+    <p>In the 19th century, cakes were leavened with things like sour milk and baking soda. It was easy to end up with an off taste. That is why ready-made powders appeared, which work predictably.</p>
+    <p>In 1843, the English chemist Alfred Bird combined baking soda with tartaric acid in one powder. According to accounts, he did it for his wife, who could not tolerate yeast.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-amm" hidden>
+  <h2>Baker's ammonia: good for thin cookies</h2>
+  <p>Baker's ammonia is not a cleaning liquid but a white baking powder (ammonium bicarbonate). It needs no acid: when warm, clearly from about 60&nbsp;°C, it breaks down into ammonia gas with a sharp smell, carbon dioxide and water vapor.</p>
+  <div class="card"><canvas id="cv-amm" data-h="0.9" aria-label="Cross-section of a cookie on a tray: baker's ammonia breaks down into gases when warm"></canvas></div>
+  <div class="center"><span class="readout" id="ro-amm">Dough: 20&nbsp;°C</span></div>
+  <input type="range" id="sl-amm" min="20" max="180" step="5" value="20" aria-label="Dough temperature">
+  <div class="scale"><span>20&nbsp;°C</span><span>100&nbsp;°C</span><span>180&nbsp;°C</span></div>
+  <button class="chip" id="tg-amm" aria-pressed="false"></button>
+  <p class="sub" id="tx-amm" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">The temperatures in the drawing are examples. The smell of ammonia gas during baking is normal and quickly disappears from thin cookies.</p>
+  <p class="sub">And the deer antler from the start of the lesson? It will be explained in the fun fact at the end.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about why gingerbread rises. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can go straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Forgotten baking soda</h2>
+  <p>Your gingerbread dough has honey, ordinary cocoa and buttermilk, but you forget to add baking soda. There is no baking powder or yeast either. What will happen in the oven?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will rise, because honey and buttermilk give gas on their own</button>
+    <button class="opt">It will hardly rise, because acid alone gives no gas</button>
+    <button class="opt">It will rise, but it will taste soapy</button>
+  </div>
+  <div class="fb" hidden data-ok="The acids in honey, cocoa and buttermilk are waiting for baking soda. Without it there is no reaction, so no carbon dioxide forms." data-no="Gas comes only when baking soda meets an acid. Acid alone releases nothing, and a soapy taste is left by baking soda, which is missing here."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A bag in the damp</h2>
+  <p>An open bag of baking powder stood in a damp place for a long time and clumped. Dough made with this powder hardly rises. Why?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The moisture started the reaction and the gas escaped too early</button>
+    <button class="opt">The moisture washed out the acid, so the soda has nothing to react with</button>
+    <button class="opt">The starch soaked up water and now blocks the soda</button>
+  </div>
+  <div class="fb" hidden data-ok="Baking soda and acid react when they get wet. In the damp, part of them reacted in the bag, and that gas escaped before the powder reached the dough." data-no="The reaction of soda with acid starts when the powder gets wet. In the damp, part of it already reacted in the bag, and the gas escaped before the powder reached the dough."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Thick gingerbread</h2>
+  <p>You bake a tall gingerbread in a pan and use baker's ammonia instead of baking soda. What can go wrong?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It will not rise, because baker's ammonia needs the acid from honey</button>
+    <button class="opt">It will rise only at the edges, because the middle stays cold</button>
+    <button class="opt">A sharp smell of ammonia gas may remain inside</button>
+  </div>
+  <div class="fb" hidden data-ok="There will be enough gas, but from thick dough the ammonia gas has no time to escape. That is why this powder is used for thin cookies." data-no="Baker's ammonia needs no acid, and in the oven the whole dough heats up. The problem is different: from thick dough the ammonia gas has no time to escape and stays inside."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>No acid</h2>
+  <p>The dough has flour, sugar, butter, water and baking soda. There is nothing acidic in it. What will it be like after baking?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It will not rise at all, because without acid baking soda does nothing</button>
+    <button class="opt">It will rise a little, but it will be bitterish and yellowish</button>
+    <button class="opt">It will rise, because flour and sugar also give gas with baking soda</button>
+  </div>
+  <div class="fb" hidden data-ok="Above about 80&nbsp;°C, baking soda alone gives off half of its gas. The rest stays as sodium carbonate, which gives a bitter taste and a yellowish color." data-no="Baking soda alone in hot dough gives off only half of its gas. The rest stays as sodium carbonate: a bitter, soapy taste and a yellowish color."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>The dough waits</h2>
+  <p>You add double-acting baking powder to the dough. The phone rings, and the dough waits 20 minutes before it goes into the oven. Will it still rise in the oven?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Yes, because the second acid reacts only in the heat</button>
+    <button class="opt">No, because all the gas already escaped in the bowl</button>
+    <button class="opt">No, because after 20 minutes the soda is already used up</button>
+  </div>
+  <div class="fb" hidden data-ok="The first acid worked in the bowl, but the second waits for heat. In the oven new gas forms and the dough rises once more." data-no="Not all of the soda was used up in the bowl. The second acid of a double-acting powder reacts only in the heat of the oven."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>A fun fact to finish</h2>
+  <p>In German, baker's ammonia is Hirschhornsalz, meaning “salt of deer antler”. In English it used to be called hartshorn.</p>
+  <p>The name is no accident. A similar powder used to be made from ground deer antler. Today it is made in a factory, and the deer is no longer needed.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. Your gingerbread can rise in peace."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Baking soda with an acid (honey, cocoa, buttermilk) gives carbon dioxide in wet dough. Acid alone gives no gas.</li>
+    <li>Baking soda alone gives half the gas, only above about 80&nbsp;°C, and leaves a soapy taste.</li>
+    <li>Baking powder is baking soda, acid and starch. It starts when wet, and a double-acting one works a second time in the heat.</li>
+    <li>Baker's ammonia turns into gases when warm. Ammonia gas escapes from thin cookies, but from thick ones it has no time.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Baking soda with an acid gives CO₂; baking soda alone above 80&nbsp;°C gives off half of the CO₂, and sodium carbonate gives a bitter, soapy taste and a yellow color: https://en.wikipedia.org/wiki/Sodium_bicarbonate</p>
+    <p>Lactic acid in buttermilk reacts with baking soda and gives CO₂: https://en.wikipedia.org/wiki/Buttermilk</p>
+    <p>Honey is acidic (average pH 3.9): https://en.wikipedia.org/wiki/Honey</p>
+    <p>Natural cocoa is acidic, Dutch-process cocoa has its acid removed, so baking soda reacts with it less: https://en.wikipedia.org/wiki/Dutch_process_chocolate; https://www.kingarthurbaking.com/blog/2020/07/15/dutch-process-vs-natural-cocoa</p>
+    <p>CO₂ makes the bubbles in sparkling water: https://en.wikipedia.org/wiki/Carbonated_water</p>
+    <p>Baking powder: baking soda, acid and starch; reacts when wet; double-acting reacts a second time in the heat; gas in bubbles expands; Alfred Bird 1843, tartaric acid: https://en.wikipedia.org/wiki/Baking_powder</p>
+    <p>Sour milk and baking soda in the 19th century, ready-made powders to avoid an off taste: https://en.wikipedia.org/wiki/Leavening_agent</p>
+    <p>Baker's ammonia is ammonium bicarbonate; it breaks down from about 60&nbsp;°C into ammonia, water and CO₂: https://pl.wikipedia.org/wiki/Wodorowęglan_amonu; works above 60&nbsp;°C: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>For flat bakes, leaves no aftertaste, in thick dough the ammonia stays: https://en.wikipedia.org/wiki/Ammonium_bicarbonate; https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>Formerly made from ground deer antler (hartshorn), only for thin, dry bakes: https://en.wikipedia.org/wiki/Ammonium_carbonate; today made chemically: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const DOUGH="#C9935F", BAKED="#9A6136", CRUMB="#B57A47", HOLE="#E9D3B6", ICING="#FBF7F0", HONEY="#E0A63A", SODA="#FFFFFF";
+// fixed “random” positions (no Math.random, so the drawing is always the same)
+function seeded(n,seed){ let s=seed; const r=()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; return Array.from({length:n},()=>[r(),r(),r()]); }
+const circle=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,7); return p; };
+
+// ---------- hook: gingerbread man and gingerbread cross-section (no animation) ----------
+function gingerMan(cx,cy,s){ const p=new Path2D();
+  p.arc(cx,cy-46*s,18*s,0,7);
+  p.roundRect(cx-17*s,cy-32*s,34*s,50*s,10*s);
+  p.roundRect(cx-44*s,cy-26*s,32*s,15*s,7.5*s); p.roundRect(cx+12*s,cy-26*s,32*s,15*s,7.5*s);
+  p.roundRect(cx-18*s,cy+6*s,15*s,42*s,7.5*s); p.roundRect(cx+3*s,cy+6*s,15*s,42*s,7.5*s);
+  return p; }
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,gingerMan(92,118,1.25),BAKED,5);
+  ctx.fillStyle=ICING; for(const [x,y] of [[85,57],[99,57]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); }
+  ctx.strokeStyle=ICING; ctx.lineWidth=2.5; ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(92,64,7,0.3,Math.PI-0.3); ctx.stroke();
+  for(const y of [96,114,132]){ ctx.beginPath(); ctx.arc(92,y,3.2,0,7); ctx.fillStyle=ICING; ctx.fill(); }
+  for(const sx of [-1,1]){ ctx.beginPath(); for(let i=0;i<=4;i++){ const x=92+sx*(26+i*5), y=i%2?88:83; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  // gingerbread cross-section
+  const X=196,Y=60,W=140,H=110; emboss(ctx,rr(X,Y,W,H,12),BAKED,5);
+  ctx.save(); ctx.beginPath(); ctx.rect(X+10,Y+10,W-20,H-20); ctx.fillStyle=CRUMB; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(46,7)){ ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),Y+10+b*(H-20),2+c*4.5,1.6+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore();
+  callout(ctx,"Small holes",266,204,250,150);
+}
+
+// ---------- baking soda + acid in the bowl ----------
+const JAR_S={x:26,y:18}, JAR_A={x:254,y:18}, JW=80, JH=76;
+function jar(ctx,x,y,fill,label,inBowl,glass){ ctx.save(); ctx.globalAlpha=inBowl?.38:1;
+  emboss(ctx,rr(x+8,y,JW-16,12,4),C.darkpart,2);
+  emboss(ctx,rr(x,y+10,JW,JH-10,14),C.shell,4);
+  ctx.fillStyle=fill; ctx.fill(rr(x+8,y+26,JW-16,JH-34,9));
+  if(glass){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(rr(x+8,y+26,JW-16,JH-34,9)); }
+  ctx.restore();
+  text(ctx,label,x+JW/2,y+JH+16,{size:12.5,weight:700,align:"center",color:inBowl?C.sub:C.ink});
+  text(ctx,inBowl?"in the dough":"drag down",x+JW/2,y+JH+32,{size:12,weight:500,align:"center",color:inBowl?C.accent:C.sub}); }
+function bowlPath(o){ const p=new Path2D(); p.moveTo(52+o,196); p.lineTo(308-o,196);
+  p.bezierCurveTo(308-o,280-o*.6,262-o*.4,326-o,180,326-o); p.bezierCurveTo(98+o*.4,326-o,52+o,280-o*.6,52+o,196); p.closePath(); return p; }
+const BUB=seeded(22,11);
+function drawSoda(cv,soda,acid,rise){ const ctx=setup(cv); if(!ctx) return;
+  jar(ctx,JAR_S.x,JAR_S.y,SODA,"Baking soda",soda,true);
+  jar(ctx,JAR_A.x,JAR_A.y,HONEY,"Honey (acid)",acid,false);
+  if(!soda) arrow(ctx,JAR_S.x+JW/2+46,70,JAR_S.x+JW/2+72,150,"rgba(94,104,118,.45)",1.6);
+  if(!acid) arrow(ctx,JAR_A.x+JW/2-46,70,JAR_A.x+JW/2-72,150,"rgba(94,104,118,.45)",1.6);
+  const msg=soda&&acid?"Soda + acid = carbon dioxide":soda?"Soda alone: nothing when cold":acid?"Honey alone: nothing happens":"";
+  if(msg) text(ctx,msg,180,158,{size:12.5,weight:700,align:"center",color:soda&&acid?C.accent:C.sub});
+  // bowl
+  emboss(ctx,bowlPath(0),C.shell,6);
+  const inner=bowlPath(12), level=lerp(262,212,rise);
+  ctx.save(); ctx.clip(inner); ctx.fillStyle=C.cavity; ctx.fill(inner);
+  ctx.fillStyle=DOUGH; ctx.fillRect(40,level,280,140);
+  ctx.beginPath(); ctx.ellipse(180,level,118,7,0,0,7); ctx.fill();
+  if(acid){ ctx.strokeStyle="rgba(224,166,58,.85)"; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath();
+    for(let x=96;x<=264;x+=4){ const y=level+26+Math.sin(x/14)*6; x==96?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); }
+  if(soda) for(const [a,b] of seeded(16,3)){ ctx.fillStyle=SODA; ctx.fillRect(84+a*190,level+12+b*(310-level-30),3,3); }
+  if(rise>0) for(const [a,b,c] of BUB){ const x=84+a*192, y=level+10+b*(306-level-16), r=(2+c*5)*rise;
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill();
+    ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); }
+  ctx.restore();
+  if(rise>.6) callout(ctx,"CO₂ bubbles",286,182,250,level+30);
+}
+let sodaRise=0, sodaRaf=0;
+const TX_SODA=["Drag the baking soda and the honey down into the bowl of dough. See what each does alone and what they do together.",
+  "Baking soda alone does nothing in cold dough. It lacks an acid. Drag the honey into the bowl.",
+  "Honey alone only sweetens and colors the dough. There is no gas, because baking soda is missing. Drag the baking soda into the bowl.",
+  "The baking soda met the acid from the honey. Carbon dioxide forms, collects in bubbles, and the dough becomes fluffy."];
+let isSoda=()=>false, isAcid=()=>false;
+function updSoda(animate){ const s=isSoda(), a=isAcid(); const k=(s?1:0)+(a?2:0);
+  document.getElementById("tx-soda").textContent=TX_SODA[k];
+  const target=s&&a?1:0, cv=document.getElementById("cv-soda");
+  cancelAnimationFrame(sodaRaf);
+  if(!animate||K.reduced()){ sodaRise=target; drawSoda(cv,s,a,sodaRise); return; }
+  const from=sodaRise, t0=performance.now(), ms=target>from?1100:400;
+  const step=now=>{ const f=clamp((now-t0)/ms,0,1); sodaRise=lerp(from,target,smooth(f)); drawSoda(cv,s,a,sodaRise); if(f<1) sodaRaf=requestAnimationFrame(step); };
+  sodaRaf=requestAnimationFrame(step); }
+isSoda=K.toggle("tg-soda",["Add baking soda","Remove baking soda"],on=>{ updSoda(true); if(on&&isAcid()) haptic("success"); });
+isAcid=K.toggle("tg-acid",["Add honey","Remove honey"],on=>{ updSoda(true); if(on&&isSoda()) haptic("success"); });
+K.hot("cv-soda",[
+  {x:10,y:0,w:130,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-soda").click()},hides:["tg-soda"],hint:"Drag the baking soda down into the bowl"},
+  {x:220,y:0,w:140,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-acid").click()},hides:["tg-acid"],hint:"Drag the honey down into the bowl. Tapping the jar takes it out"}]);
+K.onShow["s-soda"]=()=>updSoda(false);
+K.onHide["s-soda"]=()=>{ cancelAnimationFrame(sodaRaf); sodaRise=isSoda()&&isAcid()?1:0; };
+
+// ---------- baking soda alone vs. baking soda with acid ----------
+function slice(ctx,x,base,w,h,crumb,holes,seed){ emboss(ctx,rr(x,base-h,w,h,10),BAKED,4);
+  ctx.save(); ctx.beginPath(); ctx.rect(x+8,base-h+8,w-16,h-16); ctx.fillStyle=crumb; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(holes,seed)){ ctx.beginPath(); ctx.ellipse(x+8+a*(w-16),base-h+8+b*(h-16),2+c*4,1.5+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore(); }
+function drawAlone(cv){ const ctx=setup(cv); if(!ctx) return;
+  const base=150;
+  slice(ctx,26,base,134,112,CRUMB,40,5);
+  slice(ctx,200,base,134,72,"#C9A04E",14,9);
+  text(ctx,"Soda + acid",93,174,{size:13,weight:700,align:"center"});
+  text(ctx,"all the gas",93,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"no soda taste",93,212,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"Soda alone",267,174,{size:13,weight:700,align:"center"});
+  text(ctx,"half the gas",267,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"soapy taste",267,212,{size:12.5,weight:600,align:"center",color:C.bad});
+}
+
+// ---------- powder: bag → wet dough → oven ----------
+const GP=seeded(64,21), GPB=seeded(20,27);
+function grain(ctx,k,x,y,c,big){ const z=big?1.25:1;
+  if(k==0){ ctx.beginPath(); ctx.arc(x,y,4*z,0,7); ctx.fillStyle=SODA; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(); }
+  else if(k==1){ ctx.fillStyle=C.darkpart; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.fillRect(-3.5*z,-3.5*z,7*z,7*z); ctx.restore(); }
+  else if(k==2){ ctx.fillStyle=C.hot; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.beginPath(); ctx.moveTo(0,-5*z); ctx.lineTo(4.5*z,4*z); ctx.lineTo(-4.5*z,4*z); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  else { ctx.beginPath(); ctx.ellipse(x,y,5*z,3.2*z,c*3,0,7); ctx.fillStyle="#B9BEC6"; ctx.fill(); } }
+const POW_TX=["Dry: the soda and acids lie side by side, and the starch collects moisture. Nothing reacts. Swipe sideways.",
+  "Wet dough: the fast acid reacts with part of the soda. The first bubbles of carbon dioxide appear.",
+  "Oven: in the heat the slow acid reacts with the rest of the soda. New gas forms and the dough rises a second time."];
+function drawPowder(cv,st){ const ctx=setup(cv); if(!ctx) return;
+  const X=20,Y=14,W=196,H=196;
+  if(st==0){ const bag=new Path2D(); bag.moveTo(X,Y); bag.lineTo(X+W,Y); bag.lineTo(X+W+6,Y+H+20); bag.lineTo(X-6,Y+H+20); bag.closePath(); emboss(ctx,bag,C.shell,6); }
+  else emboss(ctx,rr(X-6,Y,W+12,H+20,18),st==1?C.shell:"#EFD9C4",6);
+  const wx=X+14,wy=Y+16,ww=W-28,wh=H-12;
+  inset(ctx,wx,wy,ww,wh,14);
+  ctx.save(); ctx.clip(rr(wx,wy,ww,wh,14));
+  if(st>0){ ctx.fillStyle=st==2?"#D7A774":DOUGH; ctx.fillRect(wx,wy,ww,wh); }
+  const nb=st==0?0:st==1?9:20;
+  GPB.slice(0,nb).forEach(([a,b,c])=>{ ctx.beginPath(); ctx.arc(wx+10+a*(ww-20),wy+10+b*(wh-20),3+c*5,0,7); ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); });
+  GP.forEach(([a,b,c],i)=>{ const k=i%4;
+    if(k==1&&st>=1) return; if(k==2&&st>=2) return; if(k==0&&st==2) return; if(k==0&&st==1&&i%8==0) return;
+    grain(ctx,k,wx+8+a*(ww-16),wy+8+b*(wh-16),c,false); });
+  ctx.restore();
+  text(ctx,["in the bag","in wet dough","in the oven"][st],X+W/2,Y+H+34,{size:12.5,weight:700,align:"center",color:st?C.accent:C.sub});
+  const L=[[0,"Baking soda",40],[1,"Fast acid",84],[2,"Slow acid",128],[3,"Starch",172]];
+  for(const [k,s,y] of L){ const gone=(k==1&&st>=1)||(k==2&&st>=2)||(k==0&&st==2);
+    ctx.save(); ctx.globalAlpha=gone?.35:1; grain(ctx,k,250,y,0,true); text(ctx,s,264,y,{size:13,weight:700,color:gone?C.sub:C.ink}); ctx.restore(); }
+  text(ctx,"used up = faded",264,206,{size:12,weight:500,color:C.sub});
+}
+let lastPow=-1; const slPow=document.getElementById("sl-pow");
+function updPow(){ const st=+slPow.value; document.getElementById("ro-pow").textContent=["In the bag","In wet dough","In the oven"][st];
+  drawPowder(document.getElementById("cv-powder"),st); if(lastPow>=0&&st!=lastPow) haptic("selection"); lastPow=st;
+  document.getElementById("tx-pow").textContent=POW_TX[st]; }
+K.hot("cv-powder",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-pow",axis:"x"},hides:["sl-pow"],hint:"Swipe sideways: bag, dough, oven"}]);
+K.bind("sl-pow",updPow); K.onShow["s-powder"]=updPow;
+
+// ---------- baker's ammonia in the heat ----------
+const TRAY=290, GR=seeded(26,33), GB=seeded(18,41);
+function drawAmm(cv,T,thick){ const ctx=setup(cv); if(!ctx) return;
+  const gone=smooth((T-60)/60);          // how much powder has already broken down
+  const out=thick?gone*.6:gone;          // how much ammonia has escaped
+  const left=gone-out;                   // how much ammonia is left inside
+  // indicators
+  const bar=(lab,y,f,col)=>{ text(ctx,lab,20,y,{size:12,weight:700,color:C.sub}); inset(ctx,20,y+10,320,16,8);
+    if(f>0.01){ ctx.fillStyle=col; ctx.fill(rr(22,y+12,Math.max(12,316*f),12,6)); } };
+  bar("POWDER STILL WAITING",14,1-gone,C.edge);
+  bar("AMMONIA TRAPPED INSIDE",58,left,C.bad);
+  // tray and cookie
+  emboss(ctx,rr(24,TRAY,312,12,5),C.metal,3);
+  const h0=thick?92:24, h=h0*(1+.28*gone), top=TRAY-h, X=56, W=248;
+  const raw=mix(DOUGH,BAKED,smooth((T-100)/70));
+  emboss(ctx,rr(X,top,W,h,thick?14:9),raw,3);
+  ctx.save(); ctx.clip(rr(X+4,top+4,W-8,h-8,thick?11:6));
+  // gas bubbles
+  for(const [a,b,c] of GB){ const r=(1.5+c*(thick?6:3))*gone; if(r<.5) continue;
+    ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),top+6+b*(h-12),r*1.3,r,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  // powder grains
+  for(const [a,b,c] of GR){ if(c<gone) continue; ctx.fillStyle=SODA; ctx.fillRect(X+10+a*(W-20),top+5+b*(h-12),3.4,3.4); }
+  // trapped ammonia
+  if(thick&&left>0.02){ ctx.fillStyle=`rgba(217,71,59,${.18+.5*left})`; ctx.beginPath(); ctx.ellipse(X+W/2,top+h/2,W*.32,h*.28,0,0,7); ctx.fill(); }
+  ctx.restore();
+  // escaping smell
+  if(gone>0.05&&T<175){ ctx.strokeStyle=`rgba(90,139,200,${.25+.6*Math.min(1,gone*1.5)*(thick?.7:1)})`; ctx.lineWidth=2; ctx.lineCap="round";
+    for(const x of [90,140,190]){ ctx.beginPath(); ctx.moveTo(x,top-6); ctx.bezierCurveTo(x-9,top-16,x+9,top-26,x,top-38); ctx.stroke(); } }
+  const lab=thick?"Thick gingerbread":"Thin cookie";
+  text(ctx,lab,180,TRAY+26,{size:12.5,weight:700,align:"center",color:C.sub});
+  if(gone>0.05&&T<175) text(ctx,"ammonia, CO₂, steam",282,top-24,{size:12.5,weight:600,align:"center",color:C.accent});
+  return gone; }
+let lastAmm=-1; const slAmm=document.getElementById("sl-amm");
+let isThick=()=>false;
+function updAmm(){ const T=+slAmm.value, thick=isThick();
+  document.getElementById("ro-amm").textContent=`Dough: ${T}\u00a0°C`;
+  const g=drawAmm(document.getElementById("cv-amm"),T,thick);
+  const st=T<60?0:T<120?1:2; if(lastAmm>=0&&st!=lastAmm) haptic("selection"); lastAmm=st;
+  document.getElementById("tx-amm").textContent = st==0
+    ? "Too cold. Grains of baker's ammonia lie in the dough and nothing happens. Swipe sideways to heat."
+    : st==1 ? "When warm, clearly from about 60\u00a0°C, the powder breaks down into ammonia gas, carbon dioxide and water vapor. The gas inflates the bubbles and the dough rises."
+    : thick ? "All the powder turned into gases, but from the thick gingerbread the ammonia gas had no time to escape. Some stayed inside and you will smell it."
+    : "All the powder turned into gases. From the thin cookie the ammonia gas escaped quickly, so there is no smell or aftertaste left."; }
+isThick=K.toggle("tg-amm",["Show thick gingerbread","Show thin cookie"],()=>updAmm());
+K.hot("cv-amm",[
+  {x:24,y:150,w:312,h:174,drag:{slider:"sl-amm",axis:"x"},tap:()=>document.getElementById("tg-amm").click(),hides:["tg-amm"],hint:"Tap the cookie: thin or thick"},
+  {x:0,y:0,w:360,h:324,drag:{slider:"sl-amm",axis:"x"},hides:["sl-amm"],hint:"Swipe sideways to change the temperature"}]);
+K.bind("sl-amm",updAmm); K.onShow["s-amm"]=updAmm;
+
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+K.onShow["s-alone"]=()=>drawAlone(document.getElementById("cv-alone"));
+
+K.start();
+</script>
+</body></html>
