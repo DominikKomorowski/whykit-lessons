@@ -1,5 +1,5 @@
 {
- "catalog_version": 32,
+ "catalog_version": 33,
  "lessons": [
   {
    "number": 1,
@@ -11,12 +11,12 @@
    "release_date": "2026-12-01",
    "min_schema_version": 2,
    "path": "001-barcode-scanner.html",
-   "sha256": "c19054c0d547631c5b5ea4fa6098a5e29bf12a31603ced97d5d4f309cd3b4da1",
+   "sha256": "52c7ff47e75394fd0b9a101d410636378063d77797d21a941c17491fc7ef3b23",
    "bytes": 28330,
    "icon": "barcode.viewfinder",
    "en": {
     "path": "001-barcode-scanner.en.html",
-    "sha256": "8b718290a5641c50a25ee631f631183c52a018088b93151c05a2d919a51dd52d",
+    "sha256": "cb09f539bf530d5c88d38bd7c5292963f1894bcacfacb34c078bfbca143979fb",
     "bytes": 28935
    },
    "tell": {
@@ -39,12 +39,12 @@
    "release_date": "2026-12-02",
    "min_schema_version": 2,
    "path": "002-induction-hob.html",
-   "sha256": "ce4cdd13737a228fa11a356b529d0177636fa3894aba9cc3a1ed71f5693a00ea",
+   "sha256": "b2ada91930adcc4ce64b247da23474d95fcd40fcd5e58ebd02689946bf32cba8",
    "bytes": 26722,
    "icon": "cooktop.fill",
    "en": {
     "path": "002-induction-hob.en.html",
-    "sha256": "93964103672a9f304bc2fb85b39f0c1dd53960fd1e0b83ee8657a149bc38c8b1",
+    "sha256": "c02a05cdd15bb90803c136c0c6680bdb1d509e8149b097e015d52b17b22563d8",
     "bytes": 27331
    },
    "tell": {
@@ -67,12 +67,12 @@
    "release_date": "2026-12-03",
    "min_schema_version": 2,
    "path": "003-microwave.html",
-   "sha256": "6376890ba26bfa115f655e79a1ede0290526eea8bc6064fb4e4ef9458ff8aedd",
+   "sha256": "df737287ba5ee71a279a7d360b1949e8380e110c212d68f8477c6ebda6e8d2a5",
    "bytes": 31485,
    "icon": "microwave.fill",
    "en": {
     "path": "003-microwave.en.html",
-    "sha256": "aa98d86d8c3cdf959fd5f345fbfbaf90566037a14524b6defb85fe9cd7af2896",
+    "sha256": "296500d03cf99dfefbb77bb6dc07924aedf28cc004c0733f3d6e35fa59acac04",
     "bytes": 31584
    },
    "tell": {
@@ -95,12 +95,12 @@
    "release_date": "2026-12-04",
    "min_schema_version": 2,
    "path": "004-fridge.html",
-   "sha256": "196af8505135b2c36d0a449c82795d1412fc42b7f32be8ae87e23de917612f09",
+   "sha256": "0a6d53ebc9fb30c5b954bfb192a84a29f8f22fc4b507d74ef6da46ad018d4f4a",
    "bytes": 26953,
    "icon": "refrigerator.fill",
    "en": {
     "path": "004-fridge.en.html",
-    "sha256": "cee0579c4e1096f9fd83ace8ad0a01ccada5896108290063aa247669fbc29bea",
+    "sha256": "af928f705fa0a352bc2a2ffc3521c5723e451cebffde45d172e67487691a4098",
     "bytes": 27529
    },
    "tell": {
@@ -123,12 +123,12 @@
    "release_date": "2026-12-05",
    "min_schema_version": 2,
    "path": "005-thermos.html",
-   "sha256": "ab012f2d3388fc0d1631d904f68a8cb3aac6b2357a9932ef096f4e42a7e6c7e6",
+   "sha256": "e37186c922f203c349048f984ea09cfa230ec87b539f8bd6c2d7cc9b4bf51297",
    "bytes": 31294,
    "icon": "waterbottle.fill",
    "en": {
     "path": "005-thermos.en.html",
-    "sha256": "92b653b3cfd769650bb5e1429695fc4d6d29bb61e6f8a076140aaf1cec2f7d2d",
+    "sha256": "527a3f69b2186517e84a1bdaeaf228dd0418d09e1cbdb5c1f0a676662ff368ef",
     "bytes": 31079
    },
    "tell": {
@@ -151,12 +151,12 @@
    "release_date": "2026-12-06",
    "min_schema_version": 2,
    "path": "006-touchscreen.html",
-   "sha256": "ca789a240784f759182305e05a9a5b59c434c97c717effe5ba0e195c30500bd6",
+   "sha256": "5421d4e3b7619bd204da27b863acb2c0d8e86829d514c1e1ffef060de839e176",
    "bytes": 25715,
    "icon": "hand.tap.fill",
    "en": {
     "path": "006-touchscreen.en.html",
-    "sha256": "2a2c063d3ce325473f983bdd2cec09d807fcdff138ea2bef3d0d21d744c79f76",
+    "sha256": "d8cbd2f136e89266c82859dece9289e4239ac35ff61666976b29b9b14867fb5e",
     "bytes": 26376
    },
    "tell": {
@@ -179,12 +179,12 @@
    "release_date": "2026-12-07",
    "min_schema_version": 2,
    "path": "007-touchscreen-gloves.html",
-   "sha256": "b964e3eedfebaf9a0dd222908ade42d297a72497788604b56980f346509d9e83",
+   "sha256": "34a70ecb6ee29253532375e42e0ee2de1655eb377eb0fc880b6fb72faba5a951",
    "bytes": 22897,
    "icon": "hand.raised.fill",
    "en": {
     "path": "007-touchscreen-gloves.en.html",
-    "sha256": "9af81e82f945ae3898fa05df2e5f875fa6e5547e682d84459152b7fedcdd669e",
+    "sha256": "57a3c1d94a5f0360c467a58028cbf1bd12f1ae07156e27434bc7cd367924cb1b",
     "bytes": 23338
    },
    "tell": {
@@ -207,12 +207,12 @@
    "release_date": "2026-12-08",
    "min_schema_version": 2,
    "path": "008-toilet-cistern.html",
-   "sha256": "30bf678f6cedfa916b214f22710251a61f32e4e4fdfaa3e126ed86ea76f6ef07",
+   "sha256": "79b60bccedcd24deeca1e86e846a7e5a5c844dd897f083336b3a7b2f25b00951",
    "bytes": 26555,
    "icon": "toilet.fill",
    "en": {
     "path": "008-toilet-cistern.en.html",
-    "sha256": "668d6954f8160872a56cc18dd8f666136fc5efbc6383c600ac49b82f982a181b",
+    "sha256": "71435f136bafb0fe556cd77df8db5fd83bc5a3853d2e75e14fdd938c1c1aa3a8",
     "bytes": 26861
    },
    "tell": {
@@ -235,12 +235,12 @@
    "release_date": "2026-12-09",
    "min_schema_version": 2,
    "path": "009-electric-kettle.html",
-   "sha256": "85ad7f36d955bed24243a8ec3f8e4a6a3b50eda062ed4e3d2157b6635f3a1a94",
+   "sha256": "40faa1dcc781e470282c822c1d5fcc23f6ba0800d917ee8c332ee1a89ea74a88",
    "bytes": 27919,
    "icon": "cup.and.heat.waves.fill",
    "en": {
     "path": "009-electric-kettle.en.html",
-    "sha256": "491c790dc50321a916ccf8701ecc266c5703aed0d5a8ff25aafc8eee94e35716",
+    "sha256": "1e58958f23e40e694c08c301b9d874ad5dd2d41752b42df652af5a53b84b1be5",
     "bytes": 28510
    },
    "tell": {
@@ -263,12 +263,12 @@
    "release_date": "2026-12-10",
    "min_schema_version": 2,
    "path": "010-bike-derailleur.html",
-   "sha256": "184588ceebb1641671e829a1d44de82108290b2f36acfc46cf99c9ab12886184",
+   "sha256": "e2b054cc1b18aeeb1f70a0b0539cfce2fb8a33e8be2de82f3c0be95acd5864ec",
    "bytes": 26971,
    "icon": "bicycle",
    "en": {
     "path": "010-bike-derailleur.en.html",
-    "sha256": "03c64f5b41d138294ef61549244f65842167ff6ed11e2a37d768deba286e259f",
+    "sha256": "3e5815190b0efad1b6c527bf6318e789aad4d341a4e8dc89d112b01dd034c2c0",
     "bytes": 27130
    },
    "tell": {
@@ -291,12 +291,12 @@
    "release_date": "2026-12-11",
    "min_schema_version": 2,
    "path": "011-zipper.html",
-   "sha256": "044f07195013f02ebaa461a13e5ab13f8d90737843ac84d8cca88352f842eefa",
+   "sha256": "161ed9ba039abf4315e0b21b44a5ef65c115a266b67f858b4743ae803c279133",
    "bytes": 26947,
    "icon": "jacket.fill",
    "en": {
     "path": "011-zipper.en.html",
-    "sha256": "8f6fa335efcbabab837f1951ae0577c2f01231631f11ddeddd247e2297d0377d",
+    "sha256": "d24e79ab9d3bccc1826dbd02c5096b161a1c027f8b746549c325db994a292bab",
     "bytes": 26828
    },
    "tell": {
@@ -319,12 +319,12 @@
    "release_date": "2026-12-12",
    "min_schema_version": 2,
    "path": "012-ballpoint-pen.html",
-   "sha256": "da9df8526f4c089b7c4fcc774c61951ec1fee909812251dcff3381e4dd8d5eeb",
+   "sha256": "eb7541d4332383cd97d33a1fbc1c7b1816d6e11ae7d791226524b7bdd5f65a61",
    "bytes": 25151,
    "icon": "pencil.tip",
    "en": {
     "path": "012-ballpoint-pen.en.html",
-    "sha256": "96aac78f4cb45a11b30adaefb58e7572e4f1f117041ad46f3233f2bc5211954e",
+    "sha256": "0fb0d1a61a729dcd2ae86963f054cd526f1c01cdfafb236ee734c0bae2f667f8",
     "bytes": 25123
    },
    "tell": {
@@ -347,12 +347,12 @@
    "release_date": "2026-12-13",
    "min_schema_version": 2,
    "path": "013-moka-pot.html",
-   "sha256": "67d56bd09c712c3a4176ce3d348fb5184b17875332e88bfbb23ecfa7019c450b",
+   "sha256": "b98e5624ce355a8d7394af1440b2634b4144ecec48b4ae46f1ba7db3851a4066",
    "bytes": 28307,
    "icon": "cup.and.saucer.fill",
    "en": {
     "path": "013-moka-pot.en.html",
-    "sha256": "541fa905d8366ac1ed03afd1c4bca0aa2f5c8af6a7e5e4d6d83a86b862a80641",
+    "sha256": "1e870b70f9c75230a4633e97b7b3f32c20f48ee998b65f0ef3bcc6de789aabb6",
     "bytes": 28903
    },
    "tell": {
@@ -375,12 +375,12 @@
    "release_date": "2026-12-14",
    "min_schema_version": 2,
    "path": "014-quartz-watch.html",
-   "sha256": "9c033524ec3bad398e5443205365b8186ae3d12223809c7235fe9fb82747a171",
+   "sha256": "d6fe702be85b3af6c9d396e9f8660b5c3403f6bf8a43f6bf5d0024e86d9fae37",
    "bytes": 32383,
    "icon": "watch.analog",
    "en": {
     "path": "014-quartz-watch.en.html",
-    "sha256": "0f72b541391ccf9d3c74d6a6b40ca758fc0947257c02101e2151ccc254838ed2",
+    "sha256": "1eba3a3afad54f794a93a837c940aa4d249d78b8fbc406f2589c86c65474403d",
     "bytes": 32392
    },
    "tell": {
@@ -403,12 +403,12 @@
    "release_date": "2026-12-15",
    "min_schema_version": 2,
    "path": "015-washing-machine-spin.html",
-   "sha256": "a0d40db12dcf8ae5e1745b9fb8e91162b3b4b4969c4c7d0b06c266ac0399feed",
+   "sha256": "919b144cf00932ea3528cec4954b6f7263bba177bb0969f7102a229efe0e838d",
    "bytes": 30078,
    "icon": "washer.fill",
    "en": {
     "path": "015-washing-machine-spin.en.html",
-    "sha256": "1cf94e2246ba39f704b6c58eab81c443e1a363f1bd33d788e13fc805728a9f39",
+    "sha256": "05e4ab3cc3b887e2d80019720a882f522c6778880fb0b52595e743f741f3dc3a",
     "bytes": 30492
    },
    "tell": {
@@ -431,12 +431,12 @@
    "release_date": "2026-12-16",
    "min_schema_version": 2,
    "path": "016-led-bulb.html",
-   "sha256": "dcc83156396f85238c1f5c4f7286e94a4506f8ba2ee5c54ff4889f94e86d5da3",
+   "sha256": "c41b406f7678920d1e6a57653b5b9cf93b1f87da2cfe861196540333e6453eba",
    "bytes": 31288,
    "icon": "lightbulb.led.fill",
    "en": {
     "path": "016-led-bulb.en.html",
-    "sha256": "c6af4ec6d601c1ca583a76e1a9deb126dd6019ccb3372c12372efdda3682fada",
+    "sha256": "690db018ca97c42cd4f7497b8e19eecc40798be54a1660a0711d8e236002a165",
     "bytes": 30879
    },
    "tell": {
@@ -459,12 +459,12 @@
    "release_date": "2026-12-17",
    "min_schema_version": 2,
    "path": "017-hair-dryer.html",
-   "sha256": "e557fb46bafa2b691416b32869225ec11f7ff56bcac3c46464eef46288caafc9",
+   "sha256": "a3ca7966f4ad7f6b1a1670ad91f3b5ffcc1032a804e8bba9c1bcdb32099ec4a0",
    "bytes": 27015,
    "icon": "wind",
    "en": {
     "path": "017-hair-dryer.en.html",
-    "sha256": "f80167129a2a3eb0ef389dc179b505cfdda01d145676a425126fc9cf78e5d35f",
+    "sha256": "85113b84056035001b451201631a89d58c61d78260ca26ab6b7c9dc2f48c7f06",
     "bytes": 26805
    },
    "tell": {
@@ -487,12 +487,12 @@
    "release_date": "2026-12-18",
    "min_schema_version": 2,
    "path": "018-pressure-cooker.html",
-   "sha256": "60c56bc788eae24df5f8a5a710329380763a0918a40b7bb5a2e43e6e7e04d89b",
+   "sha256": "b70f3b86209df06aee0e3273698883340b8306f3460ebe2a51658e863a4c9ec4",
    "bytes": 31485,
    "icon": "gauge.with.needle.fill",
    "en": {
     "path": "018-pressure-cooker.en.html",
-    "sha256": "8d35acf715a25858b0302b47f6545182f88c0cd7afe692c2286fbd9266374c25",
+    "sha256": "ad813bf3c42ed2d5d28abdbf11f48118dca9d30982f90c0c5c82cc523923fe5d",
     "bytes": 31494
    },
    "tell": {
@@ -515,12 +515,12 @@
    "release_date": "2026-12-19",
    "min_schema_version": 2,
    "path": "019-tv-remote.html",
-   "sha256": "c3bcca59341a20e124beb617033230ce8786820cc5ce4b02043322469c06e499",
+   "sha256": "02698be9852c7981070ae42d131410155bebba0b97e039d294a2124dd619169c",
    "bytes": 32405,
    "icon": "av.remote.fill",
    "en": {
     "path": "019-tv-remote.en.html",
-    "sha256": "b0795ae479e5e4566e367441ae09f9dff0242312022099e99ccd96fcd5a4636f",
+    "sha256": "cd636f1ae0090eaa1a1c1d2f03af077686e42b815528608ef9f89f9169ffbf83",
     "bytes": 32745
    },
    "tell": {
@@ -543,12 +543,12 @@
    "release_date": "2026-12-20",
    "min_schema_version": 2,
    "path": "020-toaster.html",
-   "sha256": "7e15517de79d72adbf5522a22b1eab1f683bf25b425fedc90a6ca1f6d8236735",
+   "sha256": "44b8d32039a8f1c0ea099eacbcf5b95235a4ba9bcaca5dad7d9637b8a7a007f0",
    "bytes": 31973,
    "icon": "heater.vertical.fill",
    "en": {
     "path": "020-toaster.en.html",
-    "sha256": "1e26d8dbde8cd63208d86be9fbc21d1d8b3a7ea3df14dbbfdf56a00fc95550c6",
+    "sha256": "59cdd161b36f31cee38073cf282fd2e2922d78dcd4bbed626d2484166f5ec6ff",
     "bytes": 32383
    },
    "tell": {
@@ -571,12 +571,12 @@
    "release_date": "2026-12-21",
    "min_schema_version": 2,
    "path": "024-smoke-detector.html",
-   "sha256": "b576ad39b8656ef32dcae8cb68e3ef70b725eaa90525bf46e00fb0226383d139",
+   "sha256": "a817ed9a6b829cd1ecd40eec6302eab27ce2be431880831b0f522e702f2885b5",
    "bytes": 37476,
    "icon": "smoke.fill",
    "en": {
     "path": "024-smoke-detector.en.html",
-    "sha256": "2dc09d755dc6d82a13cb0465050bc95eae91c85abd9c8e184187e18aaebeb953",
+    "sha256": "c3b3eed5fde4ba0c86296e849edae4d16f39f354ac545ea9a86e252317cc6d5d",
     "bytes": 37808
    },
    "tell": {
@@ -599,12 +599,12 @@
    "release_date": "2026-12-22",
    "min_schema_version": 2,
    "path": "025-noise-cancelling.html",
-   "sha256": "3dc5fd98ae66c67795793c932a30a0624e199fa276a6b372bbb44b53723dfb87",
+   "sha256": "31e228e66b5b3a60739a0fc57a0eabd6a23c82f7de19645bbb88d0ef328e04b8",
    "bytes": 29058,
    "icon": "headphones",
    "en": {
     "path": "025-noise-cancelling.en.html",
-    "sha256": "b0554cf89ac952a34072c8ee66d7aa2ab7d3ffee8f8557654df3fdc587a4339a",
+    "sha256": "a89251d5ce402c84462f27716df2a3f57d4da4db67ed96bc341f191c4497335d",
     "bytes": 28936
    },
    "tell": {
@@ -627,12 +627,12 @@
    "release_date": "2026-12-23",
    "min_schema_version": 2,
    "path": "026-dishwasher.html",
-   "sha256": "1156305f613fd1c3ab2872667c69c948fe00a8f03b966485e6316dfe2ebe9b70",
+   "sha256": "a82816b9cadb8ba6179297b90e172f99d0aed2a954e315167a06d1507bdcef8a",
    "bytes": 42116,
    "icon": "dishwasher.fill",
    "en": {
     "path": "026-dishwasher.en.html",
-    "sha256": "aa055f57fed2d1792df25156a8b7469ee67fde6b5aec048fff602ee1f37d4ab3",
+    "sha256": "d015bbb71ea07c2b0761eded79ba1877ae11911e91a2c795ac74f0052a9fdfc1",
     "bytes": 42657
    },
    "tell": {
@@ -655,12 +655,12 @@
    "release_date": "2026-12-24",
    "min_schema_version": 2,
    "path": "027-fairy-lights.html",
-   "sha256": "491f3e090b1d4ef0570f041b750dd685633cd53c73368af5725d05fc98c01c50",
+   "sha256": "004423536d60a0ebb873547ac7298e5cdc3262aec4b041d6eca68797ad018077",
    "bytes": 38036,
    "icon": "sparkles",
    "en": {
     "path": "027-fairy-lights.en.html",
-    "sha256": "317dd3e42933b0b268578efc7f958626d22dd060d52eb5b29f57622b865f174b",
+    "sha256": "e0d582a85a12bdf4003db3c1ba6365d4b1d35ee1e2a59ba33cbe25f2fff1da33",
     "bytes": 37248
    },
    "tell": {
@@ -683,12 +683,12 @@
    "release_date": "2026-12-25",
    "min_schema_version": 2,
    "path": "028-gingerbread.html",
-   "sha256": "c05301f99470a1bf77f136f1563ce8cd8befb370adf7debfd3f61b9509849602",
+   "sha256": "3f79f7b57c7694a7c41f3be6d64a3bb0881e7f71bfe1b71bd83a5c2d0bad7f67",
    "bytes": 29877,
    "icon": "birthday.cake.fill",
    "en": {
     "path": "028-gingerbread.en.html",
-    "sha256": "a1369c1497fb5b6c4b4af0690ff66716f3fa9f850af2564df532a110f347209a",
+    "sha256": "7e3fca3225a33147005bef6f8e8d41684b392c936eff02ddd878013b2b3f0066",
     "bytes": 30428
    },
    "tell": {
@@ -711,12 +711,12 @@
    "release_date": "2026-12-26",
    "min_schema_version": 2,
    "path": "021-blue-sky.html",
-   "sha256": "83c585ea2490cafeafe00ca328f246fe8c1d761cae92a0f3dc9d0d2a72c5f80e",
+   "sha256": "16f82b3c87cdbf3efccaa200df96884ba5f312296608ffea88d12c633d745ed4",
    "bytes": 37003,
    "icon": "sun.max.fill",
    "en": {
     "path": "021-blue-sky.en.html",
-    "sha256": "65ab83e18d9387088bf50a9b9d95684fac41271ddce03a1da3a2b02acd4cf106",
+    "sha256": "18088052bd1ca6931acefc3de2a7f7de08e6945fbda1e9cd38482820853e451b",
     "bytes": 35751
    },
    "tell": {
@@ -739,12 +739,12 @@
    "release_date": "2026-12-27",
    "min_schema_version": 2,
    "path": "022-zipper-history.html",
-   "sha256": "cc8de72d83d173d0b080c126f183833c2ece7a1947d139529beac9d9d4675b5f",
+   "sha256": "a26a25e60fa5150733eb9aaa53e9168ab97d8ee759da2ba891745bb86f3ff412",
    "bytes": 31995,
    "icon": "clock.arrow.circlepath",
    "en": {
     "path": "022-zipper-history.en.html",
-    "sha256": "d977ac60ee68bc668b0c51ed290ff337feb6e32753ad3f4f9ff23dc52354bd11",
+    "sha256": "b36086dbe2a99b06cd5e8f357cf33bf250c4ba4638daacd2030bf91bd930bda9",
     "bytes": 31355
    },
    "tell": {
@@ -767,12 +767,12 @@
    "release_date": "2026-12-31",
    "min_schema_version": 2,
    "path": "029-fireworks.html",
-   "sha256": "5209e14033a0ea7f452b0be18d35923488874c6f0f27e2d4e9cacecb7264a281",
+   "sha256": "19661819878c04080767a3a04da03892cabad1017c9695138105126617531f0f",
    "bytes": 38053,
    "icon": "sparkles",
    "en": {
     "path": "029-fireworks.en.html",
-    "sha256": "922f9b8e923c31db6d41edb4eaec27ec9854dc92025db11839fd6136e42d56a6",
+    "sha256": "56ac6caaecd1896a92f8fb21a13c55c409a1979e75c102aad13af3f92e37f3a9",
     "bytes": 37709
    },
    "tell": {
@@ -795,12 +795,12 @@
    "release_date": "2027-01-03",
    "min_schema_version": 2,
    "path": "023-remembering-dates.html",
-   "sha256": "1a77906f2319ebd981dc2c866e0811a040939d5b06f129d5b1e8f4fb26dd572d",
+   "sha256": "7dd9931dd34777002f7d7dfc62a4a1499acf80b40d19d4d785f10de279965fd5",
    "bytes": 36065,
    "icon": "brain.head.profile",
    "en": {
     "path": "023-remembering-dates.en.html",
-    "sha256": "eb22ca1e3ea139123ad75b29d02a71ff7f73e5d69493e0b226db0e18372b35aa",
+    "sha256": "652df7e8916aa5d56daa60979f26aedba88713c2f01ac4f50fd2e85a97b6fbbd",
     "bytes": 35977
    },
    "tell": {
