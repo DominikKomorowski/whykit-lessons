@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Smoke detector</title>
+<script type="application/json" id="meta">{"number":24,"slug":"smoke-detector","title":{"pl":"Czujka dymu","en":"Smoke detector"},"release_date":"2026-12-21","icon":"smoke.fill","category":"Home"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #024 · Home</p>
+  <h1>How does a smoke detector work?</h1>
+  <p>You burn some toast. There is no fire, yet the disc on the ceiling starts shrieking.</p>
+  <p>The odd part: inside is a tiny light detector (a photodiode). While there is no smoke, it sits in the dark. How can smoke wake it up?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Kitchen: smoke rises from a toaster and the detector on the ceiling beeps"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>The photodiode sits in the dark chamber of the detector. What happens when smoke from the toast drifts in?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Smoke heats the photodiode, and the heat sets off the alarm</button>
+    <button class="opt" data-i="1">Smoke blocks the beam that normally hits the photodiode</button>
+    <button class="opt" data-i="2">Smoke particles reflect light onto the photodiode in the dark</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when you let smoke into the detector.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-chamber" hidden>
+  <h2>The dark chamber</h2>
+  <p>The detector is the whole device on the ceiling. An optical detector is one of the two main kinds of smoke detector. Inside it has a small, dark chamber.</p>
+  <p>Around the chamber stand angled walls, called a maze. It lets smoke in but stops light from the room.</p>
+  <div class="card"><canvas id="cv-chamber" data-h="0.98" aria-label="Cross-section of the detector chamber: LED, beam, photodiode at the side and the maze around it"></canvas></div>
+  <button class="chip" id="tg-maze" aria-pressed="false">Remove the maze</button>
+  <p class="sub" id="tx-maze" style="margin-top:12px;min-height:4.5em"></p>
+  <p>At the side of the chamber shines an LED, a tiny lamp. It often shines in infrared: light the eye cannot see.</p>
+  <p>A photodiode is a sensor that turns light into electric current. It sits off to the side, not straight in front of the LED. In clean air the beam passes by it and hits a dark wall opposite the LED.</p>
+  <p class="note">The beam is orange in the picture so you can see it. In reality it is often invisible.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>Smoke bounces light sideways</h2>
+  <p>Besides gases, smoke carries particles: tiny bits of soot and other leftovers of burning.</p>
+  <p>Particles in the beam scatter the light, which means they reflect it in many directions. Some of it reaches the photodiode. When its signal passes a set value (the threshold), the detector sounds the alarm.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. Smoke particles reflect the LED’s light onto the photodiode, which is normally in the dark." data-no="Your guess: “{typ}”. The photodiode sits outside the beam, in the dark. It is smoke particles that reflect light onto it. Check it in the picture." data-no0="Your guess: “{typ}”. An optical detector does not measure heat. The photodiode sits in the dark, and smoke particles reflect light onto it. Check it in the picture." data-no1="Your guess: “{typ}”. The beam never hits the photodiode, so there is nothing to block. It is smoke particles that reflect light onto it from the side. Check it in the picture."></div>
+  <div class="card"><canvas id="cv-scatter" data-h="1.0" aria-label="A smoke cloud enters the chamber and particles reflect the LED’s light onto the photodiode"></canvas></div>
+  <div class="center"><span class="readout" id="ro-scatter">Signal: 0% (threshold 100%)</span></div>
+  <input type="range" id="sl-scatter" min="0" max="100" step="1" value="0" aria-label="Position of the smoke cloud">
+  <div class="scale"><span>smoke far away</span><span>near the detector</span><span>in the chamber</span></div>
+  <p class="sub" id="tx-scatter" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">The picture is simplified: real particles are much smaller, and there are very many of them.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-ion" hidden>
+  <h2>The second method: ions</h2>
+  <p>The other main kind is the ionization detector. In its chamber are two metal plates under voltage and a speck of americium (an element that gives off radiation on its own).</p>
+  <p>The radiation gives air molecules an electric charge. Such charged molecules are ions. They travel to the plates, so a weak current flows through the chamber.</p>
+  <div class="card"><canvas id="cv-ion" data-h="0.92" aria-label="Ionization chamber: plates, ions, smoke particles and a current meter"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ion">Current: 100% (threshold 60%)</span></div>
+  <input type="range" id="sl-ion" min="0" max="100" step="1" value="0" aria-label="Amount of smoke in the chamber">
+  <div class="scale"><span>clean air</span><span>a little smoke</span><span>a lot of smoke</span></div>
+  <p class="sub" id="tx-ion" style="margin-top:12px;min-height:5em"></p>
+  <p>Smoke catches ions and the current weakens. When it drops below the threshold, the detector sounds the alarm. It is the reverse of the optical detector: there, more light sets off the alarm; here, less current does.</p>
+  <p class="sub">Americium gives off two kinds of radiation. The first (alpha) is stopped by a layer of air and the plastic case. The second (gamma) is weak, and there is so little americium that a working detector is not dangerous. Still, you should not open the chamber.</p>
+  <details><summary>Deeper: which kind for which fire</summary><div>
+    <p>A flaming fire makes very fine particles, smaller than 0.3 micrometres (a micrometre is a thousandth of a millimetre). An ionization detector reacts better to such smoke.</p>
+    <p>A smouldering fire, without flames, makes larger particles, from 0.3 to 10 micrometres. An optical detector reacts better to such smoke.</p>
+    <p>A detector contains about 0.3 micrograms of americium (a microgram is a millionth of a gram).</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-false" hidden>
+  <h2>Toast and shower</h2>
+  <p>The detector does not check where the particles come from. All that matters is what happens in its chamber.</p>
+  <div class="card"><canvas id="cv-false" data-h="0.86" aria-label="Detector chamber with smoke particles or water droplets, alarm in both cases"></canvas></div>
+  <button class="chip" id="tg-src" aria-pressed="false">Show shower steam</button>
+  <p class="sub" id="tx-false" style="margin-top:12px;min-height:3.5em"></p>
+  <p>Burnt toast makes real smoke, so the detector does what it was built for. The mist above a shower is tiny water droplets. They scatter light too, so the detector can mistake them for smoke.</p>
+  <p>That is why British fire services advise against fitting a smoke detector in the kitchen or bathroom. In a kitchen a heat detector works better (it reacts to high temperature, not to smoke).</p>
+  <p>The same fire service also advises testing the detector every month, wherever it is, for example with the test button.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-co" hidden>
+  <h2>Carbon monoxide is different</h2>
+  <p>Carbon monoxide (CO) is a poisonous gas with no colour and no smell. A smoke detector is not built to detect it.</p>
+  <div class="card"><canvas id="cv-co" data-h="0.8" aria-label="A smoke detector and a carbon monoxide detector in a room with carbon monoxide"></canvas></div>
+  <button class="chip" id="tg-co" aria-pressed="false">Let in carbon monoxide</button>
+  <p class="sub" id="tx-co" style="margin-top:12px;min-height:4.5em"></p>
+  <p>Carbon monoxide forms when something burns incompletely, for example in a faulty stove or heater. It is single gas molecules mixed into the air, with no particles to scatter light the way smoke does.</p>
+  <p>For carbon monoxide there is a separate detector with an electrochemical sensor. It works a bit like a small battery: the gas reacts inside it and produces current. The more gas, the bigger the current. Some devices also have both sensors in one case.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how a smoke detector works. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can jump straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A bug in the chamber</h2>
+  <p>A small insect crawled through a gap into the chamber of an optical detector and stopped in the LED’s beam. What can happen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nothing, because an insect gives off no smoke or heat</button>
+    <button class="opt">An alarm, because the insect reflects light onto the photodiode</button>
+    <button class="opt">Nothing, because the insect shades the photodiode from light</button>
+  </div>
+  <div class="fb" hidden data-ok="The detector doesn’t know what is in the beam. The insect reflects the LED’s light sideways, also onto the photodiode, so it can set off the alarm without any smoke." data-no="The detector isn’t looking for smoke or heat, only for light on the photodiode. An insect in the beam reflects light sideways, also onto the photodiode, so it can set off the alarm."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Cling film on the detector</h2>
+  <p>While painting the ceiling, someone wrapped the detector tightly in plastic film and forgot to take it off. What changes?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Smoke can’t get into the chamber, so the detector may stay silent</button>
+    <button class="opt">Nothing, because the detector senses smoke through thin film</button>
+    <button class="opt">The alarm will come sooner, because smoke gathers under the film</button>
+  </div>
+  <div class="fb" hidden data-ok="Particles have to enter the chamber through the maze, into the LED’s beam. The film blocks their way, so in a fire the detector may detect nothing." data-no="The detector reacts only to what is in its chamber. Tight film lets no smoke into the maze or under itself, so in a fire the detector may stay silent."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Two rooms</h2>
+  <p>Identical ionization detectors hang in two rooms. In the first room the current in the chamber is full, in the second clearly weaker. Which room has smoke?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">In the first, because smoke makes current flow more easily</button>
+    <button class="opt">Can’t tell, because the current depends only on light</button>
+    <button class="opt">In the second, because smoke particles catch ions</button>
+  </div>
+  <div class="fb" hidden data-ok="Ions stick to smoke particles and stop carrying current. A weaker current is a sign that there is smoke in the chamber." data-no="An ionization detector doesn’t use light, and smoke doesn’t help the current. Particles catch ions, so the current weakens where there is smoke: in the second room."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>The quiet bedroom</h2>
+  <p>Only a smoke detector hangs in a bedroom, and it is silent. In the same room a faulty heater is running, and it gives off no smoke. What does the detector’s silence tell you?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">There is no carbon monoxide, because the detector would surely beep</button>
+    <button class="opt">Nothing about carbon monoxide, because a smoke detector doesn’t detect it</button>
+    <button class="opt">The detector is broken, because it should sense the heater</button>
+  </div>
+  <div class="fb" hidden data-ok="A smoke detector reacts to particles that reflect light. Carbon monoxide is a gas without particles, so its silence says nothing about it. For carbon monoxide you need a separate detector." data-no="A smoke detector reacts to particles that reflect light, and carbon monoxide is a gas without particles. Its silence doesn’t mean there is no carbon monoxide, or that it is broken. You need a separate carbon monoxide detector."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Photodiode straight ahead</h2>
+  <p>Someone builds an optical detector and puts the photodiode straight in front of the LED, right in the beam. What is wrong with that?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Light always hits it, even without smoke</button>
+    <button class="opt">Smoke then can’t get into the chamber</button>
+    <button class="opt">The LED will stop shining in infrared</button>
+  </div>
+  <div class="fb" hidden data-ok="A photodiode at the side stays in the dark until smoke reflects light onto it. Straight ahead it gets light all the time, so it is hard to tell clean air from smoke." data-no="The LED and the maze work just the same. The trouble is that a photodiode straight ahead gets light all the time, even without smoke. At the side it stays dark until smoke reflects light onto it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>A fun fact to finish</h2>
+  <p>According to a popular story, the ionization detector was discovered by accident. In the late 1930s the Swiss physicist Walter Jaeger tried to build a sensor for poison gas. Small amounts of gas did not change the readings. Discouraged, he lit a cigarette and noticed that the current in the device had dropped. The cigarette smoke did it.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. A smoke detector holds no secrets from you."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>An optical detector has a dark chamber with an LED and a photodiode placed at the side. The maze lets smoke in, but not light from the room.</li>
+    <li>Smoke particles scatter light onto the photodiode. When the signal passes the threshold, the detector beeps. Water droplets from a shower or an insect in the beam also reflect light, so they can set it off too.</li>
+    <li>An ionization detector measures the current of ions between plates. Smoke catches ions, the current weakens and that sets off the alarm.</li>
+    <li>Carbon monoxide is a gas with no colour or smell and no particles. A smoke detector is not built for it. For carbon monoxide there is a separate detector with an electrochemical sensor.</li>
+    <li>In a kitchen or bathroom a smoke detector can beep without a fire (toast, steam). In a kitchen a heat detector is better. It is worth pressing the test button every month.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Two main kinds of detector; optical (infrared, visible or UV light, often an LED, scattering on smoke), ionization (americium about 0.3 µg, ions attach to particles, current drops), particle sizes 0.01–0.3 µm and 0.3–10 µm, which kind for which fire, ionization ones more often give false alarms, optical ones less prone near a kitchen, a heat detector is better in a kitchen, americium alpha radiation stopped by air or the case, weak gamma, no significant hazard, monthly button test (NFPA), the story of Walter Jaeger: https://en.wikipedia.org/wiki/Smoke_detector</p>
+    <p>Infrared LED, photodiode, a chamber that blocks ambient light and lets smoke in: https://patents.google.com/patent/US6778091</p>
+    <p>Dark chamber with a maze, sensor outside the beam, alarm when a threshold is passed: https://patents.google.com/patent/US5400014</p>
+    <p>LED and receiver arranged so light does not hit the receiver directly; smoke scatters light; an insect in the chamber also scatters light: https://patents.google.com/patent/US5642099</p>
+    <p>Smoke is particles and gases suspended in air: https://en.wikipedia.org/wiki/Smoke</p>
+    <p>Steam from a kitchen or bathroom can cause a false alarm in an optical detector: https://patents.google.com/patent/US8232885</p>
+    <p>Visible “steam” is a mist of water droplets: https://en.wikipedia.org/wiki/Steam</p>
+    <p>British fire service (Hertfordshire): do not fit a smoke detector in the kitchen or bathroom (fumes, steam), and test it every month: https://www.hertfordshire.gov.uk/services/fire-and-rescue/home-fire-safety/</p>
+    <p>Steam can set off a smoke detector: https://www.northyorksfire.gov.uk/business-safety/reducing-false-alarms/common-causes/</p>
+    <p>A heat detector reacts to temperature: https://en.wikipedia.org/wiki/Heat_detector</p>
+    <p>Carbon monoxide: a colourless, odourless gas from incomplete combustion; CO and smoke detectors are separate devices; an electrochemical sensor works like a fuel cell; combined detectors: https://en.wikipedia.org/wiki/Carbon_monoxide_detector</p>
+    <p>Sources of carbon monoxide in the home (faulty stoves, heaters): https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const BEAM="rgba(224,122,60,.55)", SMOKE="#6E7480", DROP="#5A8BC8";
+function rand(seed){ let s=seed; return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function circ(x,y,r){ const p=new Path2D(); p.arc(x,y,r,0,Math.PI*2); return p; }
+function chamberGeo(cx,cy,R,W){ return {cx,cy,R,W, led:{x:cx-R+10,y:cy}, trap:{x:cx+R-6,y:cy}, pd:{x:cx,y:cy+R-12}}; }
+function drawMaze(ctx,G,on){ if(!on) return; const n=18;
+  ctx.strokeStyle="#9AA2AC"; ctx.lineWidth=5; ctx.lineCap="round";
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, b=a+0.2;
+    ctx.beginPath(); ctx.moveTo(G.cx+(G.R+3)*Math.cos(a),G.cy+(G.R+3)*Math.sin(a)); ctx.lineTo(G.cx+(G.R+G.W)*Math.cos(b),G.cy+(G.R+G.W)*Math.sin(b)); ctx.stroke(); } }
+function drawChamberBase(ctx,G,maze){
+  ctx.fillStyle="#E4E8EE"; ctx.fill(circ(G.cx,G.cy,G.R+G.W+6));
+  ctx.fillStyle=C.cavity; ctx.fill(circ(G.cx,G.cy,G.R));
+  drawMaze(ctx,G,maze);
+  // dioda
+  emboss(ctx,rr(G.led.x-12,G.led.y-9,18,18,5),C.darkpart,2);
+  ctx.fillStyle=C.hot; ctx.fill(rr(G.led.x+4,G.led.y-5,5,10,2));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(G.trap.x-4,G.trap.y-12,8,24,3)); }
+function drawPD(ctx,G,lit){
+  emboss(ctx,rr(G.pd.x-11,G.pd.y-4,22,16,4),C.darkpart,2);
+  ctx.fillStyle=lit>0?`rgba(224,122,60,${.35+.65*clamp(lit,0,1)})`:"#3B4350"; ctx.fill(rr(G.pd.x-7,G.pd.y-6,14,5,2)); }
+function drawBeam(ctx,G){ ctx.strokeStyle=BEAM; ctx.lineWidth=7; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(G.led.x+9,G.led.y); ctx.lineTo(G.trap.x-4,G.trap.y); ctx.stroke(); }
+function status(ctx,s,alarm){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=alarm?C.bad:C.edge; ctx.fill();
+  text(ctx,s.toUpperCase(),30,14,{size:12.5,weight:700,color:alarm?C.bad:C.ink}); }
+function soundWaves(ctx,x,y,col){ ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const r of [10,18]){ ctx.beginPath(); ctx.arc(x,y,r,-0.6,0.6); ctx.stroke(); } }
+
+// ---------- haczyk (statyczny) ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  ctx.fillStyle="#E4E8EE"; ctx.fillRect(0,0,360,22);
+  // czujka na suficie
+  emboss(ctx,rr(130,20,100,22,11),C.shell,4);
+  ctx.beginPath(); ctx.arc(208,31,3.5,0,7); ctx.fillStyle=C.bad; ctx.fill();
+  for(const x of [146,156,166]){ ctx.fillStyle="rgba(94,104,118,.35)"; ctx.fillRect(x,28,5,6); }
+  ctx.save(); ctx.translate(0,0); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  ctx.save(); ctx.translate(360,0); ctx.scale(-1,1); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  // blat
+  ctx.fillStyle="#D9DEE5"; ctx.fill(rr(20,222,320,12,4));
+  // toster
+  emboss(ctx,rr(118,162,124,60,20),C.shell,6);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(144,158,22,8,3)); ctx.fill(rr(194,158,22,8,3));
+  ctx.fillStyle="#5B3E28"; ctx.fill(rr(147,140,16,22,4)); ctx.fill(rr(197,140,16,22,4));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(240,184,14,8,3));
+  // dym: smugi i drobiny
+  ctx.strokeStyle="rgba(110,116,128,.45)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(const [x,dx] of [[155,-14],[205,12],[180,0]]){ ctx.beginPath(); ctx.moveTo(x,136);
+    ctx.bezierCurveTo(x+dx-14,112,x+dx+16,92,x+dx,70); ctx.bezierCurveTo(x+dx-12,58,x+dx+4,52,x+dx*0.5,46); ctx.stroke(); }
+  const r=rand(7); ctx.fillStyle="rgba(90,96,108,.55)";
+  for(let i=0;i<34;i++){ const y=50+r()*86, x=180+(r()-.5)*(30+ (136-y)*0.9); ctx.beginPath(); ctx.arc(x,y,1.4+r()*1.4,0,7); ctx.fill(); }
+  callout(ctx,"Detector",70,64,132,34);
+  callout(ctx,"Toast smoke",300,92,214,96);
+}
+
+// ---------- komora i labirynt ----------
+const GC=chamberGeo(180,178,96,26);
+function drawChamber(cv,removed){ const ctx=setup(cv); if(!ctx) return; const G=GC;
+  status(ctx,removed?"Photodiode: room light":"Photodiode: dark",removed);
+  drawChamberBase(ctx,G,!removed);
+  drawBeam(ctx,G);
+  const L={x:30,y:322}; ctx.fillStyle="#F3C75B"; ctx.fill(circ(L.x,L.y,9));
+  ctx.strokeStyle="#E3B23C"; ctx.lineWidth=2; for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; ctx.beginPath(); ctx.moveTo(L.x+12*Math.cos(a),L.y+12*Math.sin(a)); ctx.lineTo(L.x+16*Math.cos(a),L.y+16*Math.sin(a)); ctx.stroke(); }
+  const targets=[{x:G.pd.x-6,y:G.pd.y-6},{x:G.pd.x,y:G.pd.y-6},{x:G.pd.x+6,y:G.pd.y-6}];
+  const outer=G.R+G.W+2;
+  targets.forEach((t,i)=>{ const sx=L.x+14, sy=L.y-8-i*6;
+    let ex=t.x, ey=t.y;
+    if(!removed){
+      const dx=t.x-sx, dy=t.y-sy; let lo=0,hi=1; for(let k=0;k<30;k++){ const m=(lo+hi)/2; const px=sx+dx*m, py=sy+dy*m; if(Math.hypot(px-G.cx,py-G.cy)>outer) lo=m; else hi=m; }
+      ex=sx+dx*lo; ey=sy+dy*lo; }
+    ctx.strokeStyle="rgba(227,178,60,.85)"; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.stroke(); ctx.setLineDash([]);
+    if(!removed){ ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(ex-4,ey-4); ctx.lineTo(ex+4,ey+4); ctx.moveTo(ex+4,ey-4); ctx.lineTo(ex-4,ey+4); ctx.stroke(); } });
+  drawPD(ctx,G,removed?1:0);
+  callout(ctx,"LED",62,44,G.led.x-4,G.led.y-10);
+  callout(ctx,"Beam",250,44,G.cx+30,G.cy-4);
+  if(!removed) callout(ctx,"Maze",318,92,G.cx+(G.R+G.W*0.6)*Math.cos(-0.6),G.cy+(G.R+G.W*0.6)*Math.sin(-0.6));
+  callout(ctx,"Photodiode",300,336,G.pd.x+10,G.pd.y+8);
+  callout(ctx,"Dark wall",306,268,G.trap.x+2,G.trap.y+12);
+  text(ctx,"Light from the room",48,346,{size:12,color:C.sub});
+}
+
+// ---------- rozpraszanie: chmura dymu ----------
+const GS=chamberGeo(226,170,92,22), CLOUD_R=46, CLOUD_X0=62, CLOUD_X1=GS.cx, CLOUD_Y=GS.cy;
+const PARTS=(()=>{ const r=rand(11), a=[]; while(a.length<70){ const x=(r()*2-1)*CLOUD_R, y=(r()*2-1)*CLOUD_R; if(Math.hypot(x,y)<CLOUD_R) a.push({x,y,s:1.3+r()*1.4}); } return a; })();
+function scatterState(v){ const cx=lerp(CLOUD_X0,CLOUD_X1,v/100); const G=GS; const hits=[]; let inside=0;
+  for(const p of PARTS){ const x=cx+p.x, y=CLOUD_Y+p.y;
+    const inC=Math.hypot(x-G.cx,y-G.cy)<G.R-4, inBeam=Math.abs(y-G.cy)<6 && x>G.led.x+10 && x<G.trap.x-6;
+    if(inC) inside++; if(inC&&inBeam) hits.push({x,y}); }
+  const sig=hits.length?inside/IN_THR:0; return {cx,hits,sig,alarm:sig>=THR_S}; }
+const THR_S=1, IN_THR=PARTS.length*.45;
+function drawScatter(cv,v){ const ctx=setup(cv); if(!ctx) return; const G=GS, st=scatterState(v);
+  status(ctx,st.alarm?"Alarm!":"Quiet",st.alarm);
+  drawChamberBase(ctx,G,true);
+  drawBeam(ctx,G);
+  // chmura
+  ctx.fillStyle="rgba(110,116,128,.16)";
+  for(const [dx,dy,r] of [[0,0,CLOUD_R],[-24,-14,26],[22,-18,24],[18,20,26],[-20,22,22]]) ctx.fill(circ(st.cx+dx,CLOUD_Y+dy,r));
+  ctx.fillStyle="rgba(80,86,98,.75)";
+  for(const p of PARTS){ ctx.beginPath(); ctx.arc(st.cx+p.x,CLOUD_Y+p.y,p.s,0,7); ctx.fill(); }
+  st.hits.forEach((h,i)=>{ ctx.fillStyle=C.hot; ctx.beginPath(); ctx.arc(h.x,h.y,3,0,7); ctx.fill();
+    if(i%Math.ceil(st.hits.length/6)) return;
+    arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6);
+    ctx.strokeStyle="rgba(224,122,60,.5)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(h.x,h.y-4); ctx.lineTo(h.x+(h.x<G.cx?-12:12),h.y-18); ctx.stroke(); });
+  drawPD(ctx,G,st.sig/THR_S);
+  if(st.alarm) soundWaves(ctx,96,14,C.bad);
+  const bx=60,bw=240,by=318; text(ctx,"PHOTODIODE",8,by+8,{size:12,weight:700,color:C.sub});
+  inset(ctx,bx+28,by,bw,16,8); const f=clamp(st.sig/(THR_S*2),0,1);
+  ctx.fillStyle=st.alarm?C.bad:C.accent; ctx.fill(rr(bx+30,by+2,Math.max(12,(bw-4)*f),12,6));
+  const tx=bx+30+(bw-4)*.5; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+20); ctx.stroke();
+  text(ctx,"threshold",tx,by+32,{size:12,align:"center",color:C.sub});
+  callout(ctx,"Smoke cloud",64,64,st.cx,CLOUD_Y-CLOUD_R+4);
+  return st; }
+
+// ---------- jonizacja ----------
+const ION={L:96,R:236,T:44,B:200}, IONS=(()=>{ const r=rand(23), a=[]; for(let j=0;j<5;j++) for(let i=0;i<5;i++) a.push({x:ION.L+22+i*24+(r()-.5)*12, y:ION.T+20+j*29+(r()-.5)*12, q:(i+j)%2?1:-1}); for(let k=a.length-1;k>0;k--){ const m=Math.floor(r()*(k+1)); [a[k],a[m]]=[a[m],a[k]]; } return a; })();
+const DUST=(()=>{ const r=rand(5), a=[]; for(let i=0;i<14;i++) a.push({x:ION.L+22+r()*(ION.R-ION.L-44), y:ION.T+18+r()*(ION.B-ION.T-36)}); return a; })();
+const THR_I=.6;
+function ionCurrent(v){ return 1-.75*v/100; }
+function drawIon(cv,v){ const ctx=setup(cv); if(!ctx) return; const cur=ionCurrent(v), alarm=cur<THR_I;
+  status(ctx,alarm?"Alarm!":"Quiet",alarm);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(ION.L,ION.T,ION.R-ION.L,ION.B-ION.T,10));
+  emboss(ctx,rr(ION.L-12,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  emboss(ctx,rr(ION.R+2,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  text(ctx,"+",ION.L-7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  text(ctx,"−",ION.R+7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  // ameryk
+  ctx.fillStyle="#5B6270"; ctx.fill(rr(ION.L-2,(ION.T+ION.B)/2-10,7,20,2));
+  // drobiny i jony
+  const nd=Math.round(DUST.length*v/100), dust=DUST.slice(0,nd);
+  for(const d of dust){ ctx.fillStyle="rgba(80,86,98,.8)"; ctx.beginPath(); ctx.arc(d.x,d.y,5,0,7); ctx.fill(); }
+  const caught=Math.round(IONS.length*.75*v/100);
+  IONS.forEach((o,i)=>{ let x=o.x,y=o.y, free=i>=caught;
+    if(!free&&dust.length){ const d=dust[i%dust.length], a=i*2.4; x=d.x+8*Math.cos(a); y=d.y+8*Math.sin(a); }
+    ctx.fillStyle=free?C.accent:"#9AA2AC"; ctx.beginPath(); ctx.arc(x,y,5.5,0,7); ctx.fill();
+    text(ctx,o.q>0?"+":"−",x,y,{size:12,weight:800,align:"center",color:"#fff"}); });
+  const M={x:166,y:262};
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(ION.L-7,ION.B+4); ctx.lineTo(ION.L-7,M.y); ctx.lineTo(M.x-40,M.y); ctx.moveTo(M.x+40,M.y); ctx.lineTo(ION.R+7,M.y); ctx.lineTo(ION.R+7,ION.B+4); ctx.stroke();
+  inset(ctx,M.x-40,M.y-30,80,50,10);
+  const ang=c=>Math.PI*(1.2+.6*c), oy=M.y+14;
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(1)); ctx.stroke();
+  ctx.strokeStyle="rgba(214,80,80,.45)"; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(THR_I)); ctx.stroke();
+  const a=ang(cur); ctx.strokeStyle=alarm?C.bad:C.accent; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(M.x,oy); ctx.lineTo(M.x+28*Math.cos(a),oy+28*Math.sin(a)); ctx.stroke();
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(M.x,oy,3,0,7); ctx.fill();
+  if(alarm) soundWaves(ctx,96,14,C.bad);
+  callout(ctx,"Americium",36,236,ION.L+1,(ION.T+ION.B)/2+8);
+  callout(ctx,"Plate",312,64,ION.R+10,ION.T+20);
+  callout(ctx,"Current meter",300,304,M.x+36,M.y+14);
+  if(nd) callout(ctx,"Smoke particles",312,124,dust[0].x+4,dust[0].y);
+  else callout(ctx,"Ions",312,124,IONS[3].x+4,IONS[3].y);
+  return {cur,alarm}; }
+
+// ---------- tost i prysznic ----------
+const GF=chamberGeo(236,166,80,20);
+function drawFalse(cv,steam){ const ctx=setup(cv); if(!ctx) return; const G=GF;
+  status(ctx,steam?"Shower steam: alarm!":"Toast smoke: alarm!",true);
+  if(steam){
+    ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(30,70); ctx.lineTo(30,52); ctx.lineTo(70,52); ctx.stroke();
+    emboss(ctx,rr(56,52,36,14,6),C.metal,2);
+    ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.6; for(const x of [62,70,78,86]){ ctx.beginPath(); ctx.moveTo(x,70); ctx.lineTo(x-4,170); ctx.stroke(); }
+  } else {
+    emboss(ctx,rr(20,190,100,48,16),C.shell,5); ctx.fillStyle="#5B3E28"; ctx.fill(rr(42,172,14,22,4)); ctx.fill(rr(84,172,14,22,4));
+  }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G);
+  const r=rand(steam?31:17), col=steam?DROP:"rgba(80,86,98,.85)", hits=[];
+  for(let i=0;i<46;i++){ const t=r(), x=lerp(steam?90:70,G.cx+40,t), y=lerp(steam?150:170,G.cy,t)+(r()-.5)*60*(1-t*.4);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?2.4:1.9,0,7); ctx.fill(); }
+  for(const dx of [-40,-12,16,42]){ const x=G.cx+dx, y=G.cy+(dx%3?1:-1)*2; hits.push({x,y});
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?3:2.6,0,7); ctx.fill(); }
+  for(const h of hits){ arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6); }
+  drawPD(ctx,G,1);
+  callout(ctx,steam?"Water droplets":"Smoke particles",steam?110:80,steam?250:104,118,steam?158:150);
+  callout(ctx,"Photodiode",300,296,G.pd.x+10,G.pd.y+8); }
+
+// ---------- czad ----------
+function drawCO(cv,co){ const ctx=setup(cv); if(!ctx) return;
+  const G=chamberGeo(100,150,62,16);
+  text(ctx,"SMOKE DETECTOR",G.cx,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,"CO DETECTOR",276,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  if(co){ for(const [x,y] of [[24,48],[176,48],[340,52],[202,104],[200,170],[344,150],[344,226],[24,262],[200,234]]){
+      ctx.fillStyle="rgba(94,104,118,.10)"; ctx.fill(rr(x-11,y-8,22,16,8)); text(ctx,"CO",x,y,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.55)"}); } }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G); drawPD(ctx,G,0);
+  if(co){ for(const [dx,dy] of [[-22,-26],[18,-18],[-4,24],[26,20]]) text(ctx,"CO",G.cx+dx,G.cy+dy,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.7)"}); }
+  text(ctx,"quiet",G.cx,G.cy+G.R+G.W+22,{size:13,weight:700,align:"center",color:C.sub});
+  // czujka czadu
+  emboss(ctx,rr(226,76,100,130,18),C.shell,5);
+  inset(ctx,242,92,68,34,8);
+  text(ctx,co?"ALARM":"OK",276,109,{size:14,weight:800,align:"center",mono:true,color:co?C.bad:C.ok});
+  ctx.fillStyle=co?C.accent:"#9AA2AC"; ctx.fill(rr(252,140,48,30,6));
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; for(const y of [148,155,162]){ ctx.beginPath(); ctx.moveTo(258,y); ctx.lineTo(294,y); ctx.stroke(); }
+  if(co) soundWaves(ctx,334,100,C.bad);
+  callout(ctx,"Electrochemical sensor",230,262,276,170);
+}
+
+// ---------- ekrany ----------
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+const mazeOff=K.toggle("tg-maze",["Remove the maze","Put the maze back"],on=>{
+  document.getElementById("tx-maze").textContent = on
+    ? "Without the maze, light from the room gets into the chamber and hits the photodiode. The detector could not tell it from smoke."
+    : "The maze stops light from the room. The photodiode is in the dark, because the LED’s beam passes by it.";
+  drawChamber(document.getElementById("cv-chamber"),on); });
+K.hot("cv-chamber",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-maze").click(),hides:["tg-maze"],hint:"Tap the chamber to remove or replace the maze"}]);
+K.onShow["s-chamber"]=()=>{ const on=mazeOff(); document.getElementById("tx-maze").textContent = on
+    ? "Without the maze, light from the room gets into the chamber and hits the photodiode. The detector could not tell it from smoke."
+    : "The maze stops light from the room. The photodiode is in the dark, because the LED’s beam passes by it.";
+  drawChamber(document.getElementById("cv-chamber"),on); };
+
+let lastAlarmS=null; const slS=document.getElementById("sl-scatter");
+function guessBackSpecific(){ const gb=document.querySelector("#s-scatter .guess-back"), g=K.guess, q=document.getElementById("q-guess");
+  if(!gb||g<0||gb.dataset["no"+g]===undefined) return; gb.hidden=false; gb.textContent=gb.dataset["no"+g].replace("{typ}",q.querySelectorAll(".opt")[g].textContent.trim()); }
+function updScatter(){ const v=+slS.value, st=scatterState(v); guessBackSpecific();
+  document.getElementById("ro-scatter").textContent=`Signal: ${Math.min(250,Math.round(st.sig/THR_S*100))}% (threshold 100%)`;
+  drawScatter(document.getElementById("cv-scatter"),v);
+  if(lastAlarmS!==null&&st.alarm!==lastAlarmS&&st.alarm) haptic("warning"); lastAlarmS=st.alarm;
+  document.getElementById("tx-scatter").textContent = v<25
+    ? "The smoke is still outside the detector. The chamber holds clean air: the beam passes by the photodiode, which stays in the dark."
+    : !st.hits.length ? "Smoke passes through the maze, but no particle has entered the beam yet. The photodiode is still in the dark."
+    : !st.alarm ? "The first particles have entered the beam and reflect a little light onto the photodiode. The signal is still below the threshold."
+    : "There are many particles in the beam. The photodiode gets so much reflected light that the signal passes the threshold and the detector beeps."; }
+K.hot("cv-scatter",[{x:0,y:60,w:360,h:240,drag:{slider:"sl-scatter",axis:"x"},hides:["sl-scatter"],hint:"Drag the smoke cloud into the chamber"}]);
+K.bind("sl-scatter",updScatter); K.onShow["s-scatter"]=updScatter;
+
+let lastAlarmI=null; const slI=document.getElementById("sl-ion");
+function updIon(){ const v=+slI.value, cur=ionCurrent(v), alarm=cur<THR_I;
+  document.getElementById("ro-ion").textContent=`Current: ${Math.round(cur*100)}% (threshold ${Math.round(THR_I*100)}%)`;
+  drawIon(document.getElementById("cv-ion"),v);
+  if(lastAlarmI!==null&&alarm!==lastAlarmI&&alarm) haptic("warning"); lastAlarmI=alarm;
+  document.getElementById("tx-ion").textContent = v==0
+    ? "Clean air: ions flow freely to the plates, and the meter shows full current."
+    : !alarm ? "A little smoke: some ions stick to particles. The current weakens slightly but is still above the threshold."
+    : "A lot of smoke: particles catch many ions. The current drops below the threshold and the detector sounds the alarm."; }
+K.hot("cv-ion",[{x:60,y:30,w:220,h:200,drag:{slider:"sl-ion",axis:"x"},hides:["sl-ion"],hint:"Swipe right across the chamber to let smoke in"}]);
+K.bind("sl-ion",updIon); K.onShow["s-ion"]=updIon;
+
+const TX_FALSE=["Toast smoke: particles reflect light onto the photodiode and the detector beeps, though there is no fire.",
+  "Shower steam: water droplets do the same, so the detector beeps too."];
+const srcSteam=K.toggle("tg-src",["Show shower steam","Show toast smoke"],on=>{
+  document.getElementById("tx-false").textContent=TX_FALSE[on?1:0];
+  drawFalse(document.getElementById("cv-false"),on); });
+K.hot("cv-false",[{x:0,y:0,w:360,h:310,tap:()=>document.getElementById("tg-src").click(),hides:["tg-src"],hint:"Tap the picture: toast or shower"}]);
+K.onShow["s-false"]=()=>{ const on=srcSteam(); document.getElementById("tx-false").textContent=TX_FALSE[on?1:0]; drawFalse(document.getElementById("cv-false"),on); };
+
+const TX_CO=["Clean air. Both detectors are silent.",
+  "Carbon monoxide fills the room and enters both detectors. There are no particles in the smoke detector’s chamber, so the photodiode stays in the dark. Only the carbon monoxide detector sounds the alarm."];
+const coOn=K.toggle("tg-co",["Let in carbon monoxide","Air out the room"],on=>{
+  document.getElementById("tx-co").textContent=TX_CO[on?1:0]; if(on) haptic("warning");
+  drawCO(document.getElementById("cv-co"),on); });
+K.hot("cv-co",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-co").click(),hides:["tg-co"],hint:"Tap the room to let in carbon monoxide or air it out"}]);
+K.onShow["s-co"]=()=>{ const on=coOn(); document.getElementById("tx-co").textContent=TX_CO[on?1:0]; drawCO(document.getElementById("cv-co"),on); };
+
+K.start();
+</script>
+</body></html>

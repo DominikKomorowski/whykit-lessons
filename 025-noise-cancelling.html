@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Jak słuchawki wycinają hałas?</title>
+<script type="application/json" id="meta">{"number":25,"slug":"noise-cancelling","title":{"pl":"Jak słuchawki wycinają hałas?","en":"How do headphones cancel noise?"},"release_date":"2026-12-22","icon":"headphones","category":"Elektronika"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #025 · Elektronika</p>
+  <h1>Jak słuchawki wycinają hałas?</h1>
+  <p>W samolocie włączasz w słuchawkach redukcję szumów. Buczenie silników nagle wyraźnie cichnie, choć słuchawki leżą na uszach tak samo jak przed chwilą.</p>
+  <p>A głos osoby na sąsiednim fotelu wciąż słychać. Co tu się dzieje?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Przekrój słuchawki na uchu: na zewnątrz duża fala hałasu, przy uchu cicho"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Po włączeniu redukcji szumów słuchawki nie zaciskają się mocniej. Co robi wtedy elektronika w środku?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Usztywnia muszle, żeby drgania nie szły do ucha</button>
+    <button class="opt" data-i="1">Gra drugi dźwięk, który z hałasem daje ciszę</button>
+    <button class="opt" data-i="2">Ścisza głośnik, gdy mikrofon wykryje hałas</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ i wrócimy do niego za chwilę.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-wave" hidden>
+  <h2>Dźwięk to fala</h2>
+  <p>Dźwięk to bardzo szybkie, drobne zmiany ciśnienia powietrza. Na rysunku fala idzie w górę tam, gdzie ciśnienie jest trochę wyższe. Najwyższy punkt to grzbiet, najniższy to dolina.</p>
+  <p>Częstotliwość mówi, ile grzbietów mija ucho w ciągu sekundy. Mierzy się ją w hercach (Hz). Niskie buczenie ma małą częstotliwość, wysoki pisk dużą.</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.72" aria-label="Fala dźwięku na odcinku dwóch metrów; długość fali zależy od częstotliwości"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">100 Hz</span></div>
+  <input type="range" id="sl-wave" min="0" max="8" step="1" value="1" aria-label="Częstotliwość dźwięku">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-cancel" hidden>
+  <h2>Grzbiet plus dolina to zero</h2>
+  <p>Gdy dwie fale spotykają się w tym samym miejscu, ich wychylenia się sumują. Fizycy nazywają to interferencją.</p>
+  <p>Grzbiet z grzbietem daje wyższy grzbiet, czyli głośniej. Grzbiet z doliną się znoszą: ciśnienie wraca do zwykłego i jest cicho. Taką falę, lustrzane odbicie hałasu, nazywa się falą w przeciwnej fazie.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Słuchawki dodają dźwięk, który znosi się z hałasem. Sprawdź to na rysunku." data-no="Twój typ: „{typ}”. Elektronika nie zmienia muszli ani nie ścisza głośnika. Głośnik gra dodatkowy dźwięk, który znosi się z hałasem. Sprawdź to na rysunku."></div>
+  <div class="card"><canvas id="cv-cancel" data-h="0.95" aria-label="Fala hałasu, fala z głośnika i ich suma"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cancel">Przesunięcie 0% · suma 200% hałasu</span></div>
+  <input type="range" id="sl-cancel" min="0" max="100" step="5" value="0" aria-label="Przesunięcie fali z głośnika">
+  <div class="scale"><span>0%</span><span>pół fali</span><span>cała fala</span></div>
+  <p class="sub" id="tx-cancel" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-mic" hidden>
+  <h2>Mikrofon, układ, głośnik</h2>
+  <p>Na zewnątrz muszli jest mały mikrofon. Słyszy hałas, zanim ten dotrze do ucha.</p>
+  <p>Układ elektroniczny w słuchawce odwraca ten dźwięk: tam, gdzie hałas ma grzbiet, robi dolinę. Głośnik gra tę odwróconą falę razem z muzyką. Przy uchu hałas i fala z głośnika w dużej części się znoszą.</p>
+  <p>Wiele słuchawek ma też drugi mikrofon w środku muszli. Słyszy, co z hałasu jeszcze zostało, a układ na bieżąco to poprawia.</p>
+  <div class="card"><canvas id="cv-mic" data-h="0.98" aria-label="Przekrój słuchawki: mikrofon zewnętrzny, układ, głośnik, mikrofon wewnętrzny i fale przy uchu"></canvas></div>
+  <button class="chip" id="tg-mic" aria-pressed="false">Włącz redukcję szumów</button>
+  <p class="sub" id="tx-mic" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-delay" hidden>
+  <h2>Dlaczego głosy przechodzą</h2>
+  <p>Mikrofon, układ i głośnik potrzebują odrobiny czasu. W tym czasie hałas biegnie dalej, więc odwrócona fala trafia już w nieco późniejszy moment hałasu. Jest minimalnie spóźniona.</p>
+  <p>Przy niskim buczeniu fala jest długa i to spóźnienie to tylko jej drobny ułamek. Przy wysokim tonie fala jest krótka, więc to samo spóźnienie jest jej dużą częścią. Dolina nie trafia już w grzbiet i część hałasu zostaje.</p>
+  <p>Liczy się też, czy hałas jest równy. Buczenie silnika czy szum drogi trwa długo i prawie się nie zmienia. Taki równy, niski hałas redukcja szumów wycina najlepiej.</p>
+  <p>Jest też drugi kłopot. Wysoki dźwięk zmienia się co kilka centymetrów. Głośnik stoi trochę dalej od bębenka ucha, więc jego fala i hałas nie zgadzają się dokładnie w uchu.</p>
+  <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="Hałas, spóźniona fala z głośnika i ich suma dla wybranej częstotliwości"></canvas></div>
+  <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
+  <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Częstotliwość hałasu">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-delay" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek zawsze pokazuje ten sam kawałek: dwa grzbiety. Przy wyższym tonie jeden grzbiet trwa krócej, więc to samo spóźnienie zajmuje większą jego część. Spóźnienie jest stałe i przykładowe; w prawdziwych słuchawkach zależy od konstrukcji.</p>
+  <details><summary>Głębiej: a co z głosem?</summary><div>
+    <p>Głos to nie jeden równy ton. Zmienia się co chwilę i ma w sobie wiele wysokich tonów. Ważna dla zrozumienia część mowy sięga do ok. 3400 Hz, czyli dużo powyżej 1000 Hz. Telefon przenosi tylko ok. 300–3400 Hz i to wystarcza, żeby mowę zrozumieć.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-passive" hidden>
+  <h2>Poduszki robią resztę</h2>
+  <p>Wysokie dźwięki zatrzymuje zwykła przeszkoda: szczelne poduszki i twarda muszla. To izolacja pasywna, czyli tłumienie bez prądu i bez elektroniki.</p>
+  <p>Dlatego dobre słuchawki łączą jedno z drugim. Elektronika wycina głównie niskie buczenie, a poduszki głównie wysokie dźwięki.</p>
+  <p>Głos leży pośrodku: elektronika już słabnie, a poduszki jeszcze nie wystarczają. Dlatego rozmowę słychać najlepiej.</p>
+  <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Schemat: elektronika tłumi niskie dźwięki, poduszki wysokie"></canvas></div>
+  <p class="note">Schemat bez skali. Dokładne wartości zależą od modelu i od tego, jak słuchawki przylegają.</p>
+  <h3>Tryb przezroczysty</h3>
+  <p>Czasem chcesz słyszeć otoczenie, nie zdejmując słuchawek. Tryb przezroczysty działa odwrotnie niż redukcja szumów. Te same zewnętrzne mikrofony zbierają dźwięki z otoczenia, a głośnik je odtwarza. Słychać wtedy ulicę albo rozmowę, choć słuchawki dalej zakrywają uszy.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak słuchawki wycinają hałas. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>W biurze</h2>
+  <p>W biurze cicho buczy wentylacja, a przy biurku obok ktoś rozmawia przez telefon. Co redukcja szumów wytnie lepiej?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Rozmowę, bo głos jest głośniejszy od wentylacji obok</button>
+    <button class="opt">Buczenie wentylacji, bo jest niskie i prawie się nie zmienia</button>
+    <button class="opt">Oba tak samo, bo mikrofon słyszy wszystkie dźwięki</button>
+  </div>
+  <div class="fb" hidden data-ok="Równe, niskie buczenie ma długą falę. Małe spóźnienie fali z głośnika prawie nie psuje wygaszania. Głos zmienia się szybko i ma w sobie wiele wysokich tonów." data-no="Mikrofon słyszy oba dźwięki, ale wygaszanie działa najlepiej na równe, niskie buczenie. Przy wysokich tonach głosu spóźnienie fali z głośnika psuje wygaszanie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Błąd w układzie</h2>
+  <p>Przez błąd układ przestaje odwracać dźwięk. Głośnik gra dokładną kopię hałasu, bez odwracania. Co słychać?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Ciszę, bo każdy dodatkowy dźwięk przykrywa hałas</button>
+    <button class="opt">To samo co bez słuchawek, bo kopie się nie liczą</button>
+    <button class="opt">Głośniejszy hałas, bo grzbiety dodają się do siebie</button>
+  </div>
+  <div class="fb" hidden data-ok="Fale się sumują. Grzbiet z grzbietem daje wyższy grzbiet, więc hałas robi się głośniejszy. Cisza wychodzi tylko wtedy, gdy grzbiet trafia na dolinę." data-no="Fale się sumują. Kopia ma grzbiety tam, gdzie hałas, więc dodaje się do niego i jest głośniej. Cisza wychodzi tylko wtedy, gdy grzbiet trafia na dolinę."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Rozładowana bateria</h2>
+  <p>W pociągu rozładowały się słuchawki, ale dalej masz je na uszach. Co się zmieni w tym, co słyszysz?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Wróci niskie dudnienie, a wysokie dźwięki dalej przycichną</button>
+    <button class="opt">Wrócą wysokie dźwięki, a niskie dudnienie dalej zniknie</button>
+    <button class="opt">Nic się nie zmieni, bo hałas zatrzymują głównie poduszki</button>
+  </div>
+  <div class="fb" hidden data-ok="Bez prądu nie działa elektronika, która wycina niskie dźwięki. Poduszki i muszla prądu nie potrzebują, więc wysokie dźwięki dalej tłumią." data-no="Bez prądu znika praca elektroniki, a ona wycinała głównie niskie dźwięki. Poduszki działają bez prądu i dalej tłumią wysokie dźwięki."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Szybszy układ</h2>
+  <p>Inżynierom udało się skrócić czas, którego potrzebują mikrofon, układ i głośnik. Co to da?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Cisza także przy głosach, bo układ nadąży za każdym dźwiękiem</button>
+    <button class="opt">Lepsze wygaszanie głównie najniższego, równego buczenia</button>
+    <button class="opt">Wygaszanie sięgnie trochę wyższych dźwięków niż dotąd</button>
+  </div>
+  <div class="fb" hidden data-ok="Mniejsze spóźnienie to mniejsza część krótkiej fali. Dolina lepiej trafia w grzbiet, więc wygaszanie sięga wyżej." data-no="Niskie buczenie i tak wygasza się dobrze, a przy głosach zostaje drugi kłopot: głośnik stoi dalej od bębenka. Mniejsze spóźnienie pomaga krótkim falom: dolina lepiej trafia w grzbiet, więc wygaszanie sięga wyżej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Przejście dla pieszych</h2>
+  <p>Idziesz ulicą w szczelnych słuchawkach i chcesz słyszeć samochody bez zdejmowania słuchawek. Co pomoże i dlaczego?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Redukcja szumów, bo słyszy samochody i ich nie wycina</button>
+    <button class="opt">Tryb przezroczysty, bo głośnik gra dźwięki z mikrofonów</button>
+    <button class="opt">Tryb przezroczysty, bo rozszczelnia poduszki na uszach</button>
+  </div>
+  <div class="fb" hidden data-ok="Zewnętrzne mikrofony zbierają dźwięki ulicy, a głośnik je odtwarza. Muszle nadal zakrywają uszy, a słychać otoczenie." data-no="Redukcja szumów nie wybiera samochodów: wycina też ich niskie, równe buczenie. Poduszki się nie zmieniają i dalej tłumią. W trybie przezroczystym głośnik odtwarza to, co zbierają zewnętrzne mikrofony."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Pomysł, żeby gasić dźwięk dźwiękiem, ma już 90 lat. Patent na taki układ dostał Paul Lueg w 1936 roku. Pierwsze słuchawki z aktywną redukcją szumów trafiły do sprzedaży dopiero pod koniec lat 80. i powstały z myślą o pilotach.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Wszystko się zgadza."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Fale dźwięku się sumują. Grzbiet z grzbietem daje głośniej, grzbiet z doliną się znoszą.</li>
+    <li>Mikrofon słyszy hałas, układ go odwraca, a głośnik gra falę w przeciwnej fazie. Przy uchu hałas w dużej części znika.</li>
+    <li>Elektronika jest odrobinę spóźniona. Długim, niskim falom to prawie nie przeszkadza, krótkim, wysokim tak. Dlatego buczenie znika lepiej niż głosy.</li>
+    <li>Wysokie dźwięki tłumią poduszki i muszla, bez prądu. Tryb przezroczysty robi odwrotnie: głośnik gra dźwięki z zewnętrznych mikrofonów.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Mikrofon zbiera hałas, głośnik gra falę w przeciwnej fazie, fale się znoszą (interferencja); najlepiej na niskie częstotliwości; powyżej ok. 1000 Hz wygaszanie staje się nieprzewidywalne; patent Lueg 1936; pierwsze zestawy w sprzedaży pod koniec lat 80.: https://en.wikipedia.org/wiki/Active_noise_control</p>
+    <p>Najlepiej działa na stały, buczący hałas (np. szum drogi), słabiej na głosy; mikrofon wewnątrz muszli (układ ze sprzężeniem zwrotnym) słyszy, co zostało; krótka fala wymagałaby głośnika bliżej bębenka niż się da; wysokie dźwięki tłumi izolacja pasywna; pierwsze słuchawki dla pilotów; tryb przezroczysty: https://en.wikipedia.org/wiki/Noise-cancelling_headphones</p>
+    <p>Stałe opóźnienie to większa różnica faz przy wyższych częstotliwościach: https://vbn.aau.dk/ws/files/548713620/EUSIPCO_2023_camera_ready.pdf</p>
+    <p>Tryb przezroczysty: mikrofony zbierają dźwięki otoczenia, głośniki je odtwarzają: https://blog-en.beyerdynamic.com/transparency-mode-in-headphones-simply-explained/</p>
+    <p>Prędkość dźwięku w powietrzu ok. 343 m/s (20 °C): https://en.wikipedia.org/wiki/Speed_of_sound</p>
+    <p>Pasmo telefoniczne mowy ok. 300–3400 Hz, ważna część mowy do ok. 3400 Hz: https://en.wikipedia.org/wiki/Voice_frequency</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TAU=Math.PI*2, FREQS=[50,100,200,300,500,700,1000,1500,2000], V=343;
+const NOISE="#8A929D", PAD="#9AA2AC";
+// hałas „jak buczenie”: ton podstawowy + wyższa składowa
+const hum=p=>Math.sin(p)+.45*Math.sin(2.7*p+.8);
+function wave(ctx,x0,x1,yc,amp,fn,color,lw=2,dash){ ctx.save(); ctx.beginPath();
+  for(let x=x0;x<=x1;x+=1){ const y=yc-amp*fn(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  if(dash) ctx.setLineDash(dash); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineJoin="round"; ctx.stroke(); ctx.restore(); }
+function zero(ctx,x0,x1,y){ ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke(); ctx.restore(); }
+const fmtM=m=>m>=1?m.toFixed(1).replace(".",",")+" m":Math.round(m*100)+" cm";
+
+// ---------- przekrój słuchawki na uchu (ucho po prawej) ----------
+const CUP={x:150,w:90,h:160};
+function cup(ctx,cy,on){
+  emboss(ctx,rr(270,cy-105,140,210,56),"#D9DCE0",6);           // głowa
+  ctx.fillStyle=C.cavity; ctx.fill(rr(266,cy-9,36,18,9));          // przewód słuchowy
+  emboss(ctx,rr(CUP.x,cy-CUP.h/2,CUP.w,CUP.h,36),C.shell,6);      // muszla
+  ctx.fillStyle=C.cavity; ctx.fill(rr(166,cy-62,74,124,22));
+  emboss(ctx,rr(232,cy-80,36,46,16),PAD,3); emboss(ctx,rr(232,cy+34,36,46,16),PAD,3); // poduszki
+  ctx.fillStyle=on?C.accent:C.metal; ctx.beginPath(); ctx.moveTo(206,cy-30); ctx.lineTo(220,cy-44); ctx.lineTo(220,cy+44); ctx.lineTo(206,cy+30); ctx.closePath(); ctx.fill();
+  emboss(ctx,rr(196,cy-34,10,68,3),C.darkpart,2);                  // głośnik
+  for(const [x,y,r] of [[153,cy-46,4.5],[228,cy+24,3.5]]){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=on?C.accent:C.darkpart; ctx.fill(); }
+}
+
+// ---------- haczyk: statyczny ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return; const cy=140;
+  zero(ctx,14,140,cy); wave(ctx,14,140,cy,22,x=>hum((x-14)/20),NOISE,2.5);
+  cup(ctx,cy,false);
+  ctx.save(); ctx.lineWidth=2; ctx.strokeStyle=C.accent; ctx.beginPath(); ctx.moveTo(244,cy); ctx.lineTo(266,cy); ctx.stroke(); ctx.restore();
+  callout(ctx,"Hałas z zewnątrz",78,22,78,cy-34);
+  callout(ctx,"Przy uchu cicho",298,22,282,cy);
+}
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+// ---------- fala i jej długość ----------
+const slWave=document.getElementById("sl-wave");
+function drawWave(cv,f){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,196,16);
+  const x0=30,x1=330, PXM=(x1-x0)/2, lam=V/f, lp=lam*PXM, yc=110, A=52;
+  text(ctx,"CIŚNIENIE",22,24,{size:12,weight:700,color:C.sub});
+  text(ctx,"wyższe",x1,24,{size:12,align:"right",color:C.sub}); text(ctx,"niższe",x1,190,{size:12,align:"right",color:C.sub});
+  zero(ctx,x0,x1,yc); wave(ctx,x0,x1,yc,A,x=>Math.cos((x-x0)/lp*TAU),C.accent,2.5);
+  if(lp<=x1-x0){ const y=yc-A-12; ctx.strokeStyle=C.ink; ctx.lineWidth=1.2; ctx.beginPath();
+    ctx.moveTo(x0,y+5); ctx.lineTo(x0,y); ctx.lineTo(x0+lp,y); ctx.lineTo(x0+lp,y+5); ctx.stroke();
+    if(lp>=60) text(ctx,"1 fala",x0+lp/2,y-9,{size:12,weight:700,align:"center"}); }
+  // linijka 0–2 m
+  const ry=226; ctx.strokeStyle=C.sub; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(x0,ry); ctx.lineTo(x1,ry); ctx.stroke();
+  [0,1,2].forEach(m=>{ const x=x0+m*PXM; ctx.beginPath(); ctx.moveTo(x,ry-5); ctx.lineTo(x,ry+5); ctx.stroke();
+    text(ctx,m+" m",x,ry+16,{size:12,align:m==0?"left":m==2?"right":"center",color:C.sub}); });
+}
+function updWave(){ const i=+slWave.value, f=FREQS[i], lam=V/f;
+  document.getElementById("ro-wave").textContent=`${f} Hz · fala ok. ${fmtM(lam)}`;
+  drawWave(document.getElementById("cv-wave"),f);
+  document.getElementById("tx-wave").textContent =
+    `Dźwięk biegnie ok. 343 m na sekundę. Przy ${f} Hz w tym czasie mija ${f} grzbietów, więc odstęp między nimi, czyli długość fali, to ok. ${fmtM(lam)}. `
+    + (f<=200 ? "To niski ton, jak buczenie." : f<1000 ? "To średni ton." : "To wysoki ton: im wyższy, tym fala krótsza."); }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:259,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Przesuń palcem w bok, żeby zmienić ton"}]);
+K.bind("sl-wave",updWave); K.onShow["s-wave"]=updWave;
+
+// ---------- interferencja: przesuwanie fali z głośnika ----------
+const slCancel=document.getElementById("sl-cancel"), LC=156, XC0=24, XC1=336, AC=20;
+const STRIPS=[{y:8,h:88,l:"HAŁAS"},{y:104,h:88,l:"FALA Z GŁOŚNIKA"},{y:200,h:136,l:"SUMA: TO TRAFIA DO UCHA"}];
+function drawCancel(cv,p){ const ctx=setup(cv); if(!ctx) return; const sh=p/100*LC, res=2*Math.abs(Math.cos(Math.PI*p/100));
+  STRIPS.forEach((s,i)=>{ inset(ctx,8,s.y,344,s.h,14); text(ctx,s.l,22,s.y+14,{size:12,weight:700,color:C.sub}); zero(ctx,XC0,XC1,s.y+s.h/2+6); });
+  const c=STRIPS.map(s=>s.y+s.h/2+6), n=x=>Math.sin((x-XC0)/LC*TAU), a=x=>Math.sin((x-XC0-sh)/LC*TAU);
+  wave(ctx,XC0,XC1,c[0],AC,n,NOISE,2.5);
+  wave(ctx,XC0,XC1,c[1],AC,a,C.accent,2.5);
+  wave(ctx,XC0,XC1,c[2],AC,n,"rgba(138,146,157,.45)",1.5,[4,4]);
+  wave(ctx,XC0,XC1,c[2],AC,x=>n(x)+a(x),res<.15?C.ok:C.ink,3);
+  return res; }
+let lastZero=null;
+function updCancel(){ const p=+slCancel.value, res=drawCancel(document.getElementById("cv-cancel"),p);
+  const r=Math.round(2*Math.abs(Math.cos(Math.PI*p/100))*100);
+  document.getElementById("ro-cancel").textContent=`${p==50?"Pół fali":`Przesunięcie ${p}%`} · suma ${r}% hałasu`;
+  const z=p==50; if(lastZero!==null&&z&&!lastZero) haptic("success"); lastZero=z;
+  document.getElementById("tx-cancel").textContent = z
+    ? "Pół fali przesunięcia: każdy grzbiet hałasu trafia na dolinę fali z głośnika. Suma jest płaska, czyli cisza."
+    : r>100 ? "Grzbiety trafiają na grzbiety albo blisko nich. Fale się dodają i suma jest wyższa niż sam hałas: jest głośniej. Przesuń niebieską falę."
+    : r>=40 ? "Fale tylko częściowo się znoszą. Suma jest niższa niż hałas, ale dalej go słychać."
+    : "Prawie się udało. Grzbiety niemal trafiają na doliny i suma jest już niska."; }
+K.hot("cv-cancel",[{x:8,y:96,w:344,h:104,drag:{slider:"sl-cancel",axis:"x"},hides:["sl-cancel"],hint:"Przesuń niebieską falę palcem"}]);
+K.bind("sl-cancel",updCancel); K.onShow["s-cancel"]=updCancel;
+
+// ---------- mikrofon, układ, głośnik ----------
+function drawMic(cv,on){ const ctx=setup(cv); if(!ctx) return; const cy=160;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Redukcja szumów włączona":"Redukcja szumów wyłączona").toUpperCase(),30,14,{size:12.5,weight:700});
+  zero(ctx,14,130,cy); wave(ctx,14,130,cy,20,x=>hum((x-14)/16),NOISE,2.5);
+  cup(ctx,cy,on);
+  // przewody i układ
+  ctx.save(); ctx.strokeStyle=on?C.accent:C.edge; ctx.lineWidth=2; ctx.beginPath();
+  ctx.moveTo(149,cy-46); ctx.lineTo(138,cy-46); ctx.lineTo(138,47); ctx.lineTo(150,47);
+  ctx.moveTo(201,60); ctx.lineTo(201,cy-34); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(150,34,80,26,8),on?C.accent:C.darkpart,3); text(ctx,"Układ",190,47,{size:12.5,weight:700,align:"center",color:"#fff"});
+  text(ctx,"Ucho",322,cy,{size:12.5,align:"center",color:C.sub});
+  callout(ctx,"Mikrofon zewnętrzny",72,82,153,cy-46);
+  callout(ctx,"Głośnik",166,252,201,cy+28);
+  callout(ctx,"Mikrofon wewnętrzny",290,252,228,cy+24);
+  // przy uchu
+  inset(ctx,8,266,344,80,14); text(ctx,"PRZY UCHU",22,280,{size:12,weight:700,color:C.sub});
+  const yc=314, x0=112, x1=340, f=x=>hum((x-x0)/14);
+  [["hałas",NOISE],["z głośnika",on?C.accent:C.edge],["suma",C.ink]].forEach(([l,c],i)=>{ const y=298+i*16;
+    ctx.fillStyle=c; ctx.fillRect(22,y-1.5,14,3); text(ctx,l,42,y,{size:12,color:C.sub}); });
+  zero(ctx,x0,x1,yc);
+  wave(ctx,x0,x1,yc,12,f,NOISE,1.5);
+  if(on){ wave(ctx,x0,x1,yc,12,x=>-.9*f(x),C.accent,1.5); wave(ctx,x0,x1,yc,12,x=>.1*f(x),C.ink,3); }
+  else wave(ctx,x0,x1,yc,12,f,C.ink,3);
+}
+const micOn=K.toggle("tg-mic",["Włącz redukcję szumów","Wyłącz redukcję szumów"],on=>{ updMic(); if(on) haptic("success"); });
+function updMic(){ drawMic(document.getElementById("cv-mic"),micOn());
+  document.getElementById("tx-mic").textContent = micOn()
+    ? "Mikrofon słyszy hałas, układ go odwraca, a głośnik gra falę w przeciwnej fazie. Przy uchu suma jest prawie płaska."
+    : "Redukcja wyłączona. Do ucha dociera hałas, który przeszedł przez muszlę. Stuknij słuchawkę na rysunku."; }
+K.hot("cv-mic",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-mic").click(),hides:["tg-mic"],hint:"Stuknij słuchawkę"}]);
+K.onShow["s-mic"]=updMic;
+
+// ---------- spóźnienie a częstotliwość ----------
+const slDelay=document.getElementById("sl-delay"), DLY=80e-6, LD=156, XD0=24, XD1=336;
+const resid=f=>2*Math.sin(Math.PI*f*DLY);
+function drawDelay(cv,f){ const ctx=setup(cv); if(!ctx) return; const s=f*DLY*LD, r=resid(f), yc=108, A=40;
+  inset(ctx,8,8,344,196,16);
+  const n=x=>Math.sin((x-XD0)/LD*TAU), a=x=>-Math.sin((x-XD0-s)/LD*TAU);
+  zero(ctx,XD0,XD1,yc);
+  wave(ctx,XD0,XD1,yc,A,n,NOISE,2); wave(ctx,XD0,XD1,yc,A,a,C.accent,2); wave(ctx,XD0,XD1,yc,A,x=>n(x)+a(x),C.ink,3);
+  // klamra „spóźnienie” przy dolinie hałasu
+  const xt=XD0+.75*LD, y=yc+A+16; ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath();
+  ctx.moveTo(xt,y-5); ctx.lineTo(xt,y); ctx.lineTo(xt+s,y); ctx.lineTo(xt+s,y-5); ctx.stroke();
+  text(ctx,"spóźnienie",xt+Math.max(s,0)/2,y+12,{size:12,align:"center",color:C.accent});
+  [["hałas",NOISE],["z głośnika",C.accent],["suma",C.ink]].forEach(([l,c],i)=>{ const x=22+i*110;
+    ctx.fillStyle=c; ctx.fillRect(x,22-1.5,14,3); text(ctx,l,x+20,22,{size:12,color:C.sub}); });
+  text(ctx,"ZOSTAJE Z HAŁASU",22,230,{size:12,weight:700,color:C.sub});
+  text(ctx,`ok. ${Math.round(r*100)}%`,338,230,{size:12.5,weight:700,align:"right",color:r>.4?C.bad:C.accent});
+  inset(ctx,8,244,344,20,10); ctx.fillStyle=r>.4?C.bad:C.accent; ctx.fill(rr(10,246,Math.max(14,340*clamp(r,0,1)),16,8));
+}
+let lastBand=-1;
+function updDelay(){ const f=FREQS[+slDelay.value], r=Math.round(resid(f)*100);
+  document.getElementById("ro-delay").textContent=`${f} Hz · zostaje ok. ${r}%`;
+  drawDelay(document.getElementById("cv-delay"),f);
+  const band=f<=200?0:f<1000?1:2; if(lastBand>=0&&band!=lastBand) haptic("selection"); lastBand=band;
+  document.getElementById("tx-delay").textContent=[
+    "Niskie buczenie: fala jest długa, a spóźnienie to jej drobny ułamek. Dolina trafia prawie w grzbiet i suma jest niemal płaska.",
+    "Średni ton: to samo spóźnienie jest już większą częścią fali. Wygaszanie słabnie.",
+    "Wysoki ton: fala jest krótka, a spóźnienie to spory jej kawałek. Dolina mija grzbiet i duża część hałasu zostaje."][band]; }
+K.hot("cv-delay",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-delay",axis:"x"},hides:["sl-delay"],hint:"Przesuń palcem w bok, żeby zmienić ton hałasu"}]);
+K.bind("sl-delay",updDelay); K.onShow["s-delay"]=updDelay;
+
+// ---------- izolacja pasywna: schemat ----------
+function drawPassive(cv){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,164,16);
+  const x0=30,x1=330,yb=150,H=104, X=u=>x0+u*(x1-x0), Y=v=>yb-v*H;
+  const anc=u=>1/(1+Math.exp((u-.42)/.07)), pas=u=>.08+.86/(1+Math.exp(-(u-.5)/.11));
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  for(const [fn,c] of [[pas,C.darkpart],[anc,C.accent]]){ ctx.beginPath();
+    for(let i=0;i<=100;i++){ const u=i/100, x=X(u), y=Y(fn(u)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=c; ctx.lineWidth=3; ctx.stroke(); }
+  text(ctx,"elektronika",X(.05),Y(1)-14,{size:12.5,weight:700,color:C.accent});
+  text(ctx,"poduszki i muszla",X(.98),Y(.94)-14,{size:12.5,weight:700,align:"right",color:C.darkpart});
+  text(ctx,"ile wycina",X(0),Y(.5),{size:12,color:C.sub});
+  [["buczenie",.1],["głos",.5],["brzęk szkła",.9]].forEach(([l,u])=>{ ctx.beginPath(); ctx.arc(X(u),yb,3,0,7); ctx.fillStyle=C.ink; ctx.fill();
+    text(ctx,l,X(u),190,{size:12.5,align:"center"}); });
+  text(ctx,"niższe dźwięki",x0,210,{size:12,color:C.sub}); text(ctx,"wyższe dźwięki",x1,210,{size:12,align:"right",color:C.sub}); }
+K.onShow["s-passive"]=()=>drawPassive(document.getElementById("cv-passive"));
+
+K.start();
+</script>
+</body></html>

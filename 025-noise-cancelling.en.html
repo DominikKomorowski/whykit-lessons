@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>How do headphones cancel noise?</title>
+<script type="application/json" id="meta">{"number":25,"slug":"noise-cancelling","title":{"pl":"Jak słuchawki wycinają hałas?","en":"How do headphones cancel noise?"},"release_date":"2026-12-22","icon":"headphones","category":"Electronics"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #025 · Electronics</p>
+  <h1>How do headphones cancel noise?</h1>
+  <p>On a plane, you switch on noise cancelling in your headphones. The drone of the engines suddenly gets clearly quieter, even though the headphones sit on your ears just as they did a moment ago.</p>
+  <p>Yet you can still hear the voice of the person in the next seat. What is going on?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Cross-section of a headphone on an ear: a large noise wave outside, quiet at the ear"></canvas></div>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>When noise cancelling is on, the headphones don't clamp down any harder. So what does the electronics inside do?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Stiffens the ear cups so vibrations don't reach the ear</button>
+    <button class="opt" data-i="1">Plays a second sound that combines with the noise to make silence</button>
+    <button class="opt" data-i="2">Turns the speaker down when the microphone detects noise</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess and we'll come back to it in a moment.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-wave" hidden>
+  <h2>Sound is a wave</h2>
+  <p>Sound is very fast, tiny changes in air pressure. In the picture, the wave goes up where the pressure is a little higher. The highest point is a crest, the lowest is a trough.</p>
+  <p>Frequency tells you how many crests pass your ear in one second. It is measured in hertz (Hz). A low hum has a low frequency, a high squeal a high one.</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.72" aria-label="A sound wave over two meters; the wavelength depends on the frequency"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">100 Hz</span></div>
+  <input type="range" id="sl-wave" min="0" max="8" step="1" value="1" aria-label="Sound frequency">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-cancel" hidden>
+  <h2>Crest plus trough is zero</h2>
+  <p>When two waves meet in the same place, their displacements add up. Physicists call this interference.</p>
+  <p>A crest meeting a crest makes a higher crest, which means louder. A crest meeting a trough cancels out: the pressure returns to normal and it is quiet. Such a wave, a mirror image of the noise, is called an anti-phase wave.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The headphones add a sound that cancels with the noise. Check it in the picture." data-no="Your guess: “{typ}”. The electronics don't change the ear cups or turn the speaker down. The speaker plays an extra sound that cancels with the noise. Check it in the picture."></div>
+  <div class="card"><canvas id="cv-cancel" data-h="0.95" aria-label="The noise wave, the speaker wave and their sum"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cancel">Shift 0% · sum 200% of the noise</span></div>
+  <input type="range" id="sl-cancel" min="0" max="100" step="5" value="0" aria-label="Shift of the speaker wave">
+  <div class="scale"><span>0%</span><span>half a wave</span><span>full wave</span></div>
+  <p class="sub" id="tx-cancel" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-mic" hidden>
+  <h2>Microphone, circuit, speaker</h2>
+  <p>There is a small microphone on the outside of the ear cup. It hears the noise before it reaches the ear.</p>
+  <p>An electronic circuit in the headphone inverts this sound: where the noise has a crest, it makes a trough. The speaker plays this inverted wave along with the music. At the ear, the noise and the speaker wave largely cancel out.</p>
+  <p>Many headphones also have a second microphone inside the ear cup. It hears how much noise is still left, and the circuit keeps correcting for it.</p>
+  <div class="card"><canvas id="cv-mic" data-h="0.98" aria-label="Cross-section of a headphone: outer microphone, circuit, speaker, inner microphone and the waves at the ear"></canvas></div>
+  <button class="chip" id="tg-mic" aria-pressed="false">Turn noise cancelling on</button>
+  <p class="sub" id="tx-mic" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-delay" hidden>
+  <h2>Why voices get through</h2>
+  <p>The microphone, circuit and speaker need a tiny bit of time. Meanwhile the noise keeps travelling, so the inverted wave lands on a slightly later moment of the noise. It is a little late.</p>
+  <p>With a low hum the wave is long, and the delay is only a small fraction of it. With a high tone the wave is short, so the same delay is a large part of it. The trough no longer lands on the crest, and some of the noise is left.</p>
+  <p>It also matters whether the noise is steady. An engine hum or road noise lasts a long time and hardly changes. Noise cancelling removes this kind of steady, low noise best.</p>
+  <p>There is a second problem. A high sound changes every few centimeters. The speaker sits a bit away from the eardrum, so its wave and the noise don't line up exactly in the ear.</p>
+  <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="The noise, the delayed speaker wave and their sum for the chosen frequency"></canvas></div>
+  <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
+  <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Noise frequency">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-delay" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The picture always shows the same stretch: two crests. At a higher tone one crest lasts a shorter time, so the same delay takes up a larger part of it. The delay is fixed and only an example; in real headphones it depends on the design.</p>
+  <details><summary>Deeper: what about voices?</summary><div>
+    <p>A voice is not one steady tone. It changes all the time and contains many high tones. The part of speech that matters for understanding reaches up to about 3400 Hz, well above 1000 Hz. A phone carries only about 300–3400 Hz, and that is enough to understand speech.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-passive" hidden>
+  <h2>The cushions do the rest</h2>
+  <p>High sounds are stopped by a plain barrier: tight cushions and a hard shell. This is passive isolation, meaning damping without power and without electronics.</p>
+  <p>That is why good headphones combine the two. The electronics mainly remove the low hum, and the cushions mainly block high sounds.</p>
+  <p>Voices sit in the middle: the electronics are already fading, and the cushions are not enough yet. That is why conversation is the easiest thing to hear.</p>
+  <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Diagram: electronics damp low sounds, cushions damp high ones"></canvas></div>
+  <p class="note">Diagram not to scale. Exact values depend on the model and on how well the headphones fit.</p>
+  <h3>Transparency mode</h3>
+  <p>Sometimes you want to hear your surroundings without taking the headphones off. Transparency mode works the opposite way from noise cancelling. The same outer microphones pick up sounds from around you, and the speaker plays them. You can then hear the street or a conversation, even though the headphones still cover your ears.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how headphones cancel noise. It takes about 2 minutes.</p>
+  <p class="sub">This is optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>In the office</h2>
+  <p>In the office the ventilation hums quietly, and at the next desk someone is talking on the phone. What will noise cancelling remove better?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The conversation, because the voice is louder than the ventilation</button>
+    <button class="opt">The ventilation hum, because it is low and hardly changes</button>
+    <button class="opt">Both the same, because the microphone hears all sounds</button>
+  </div>
+  <div class="fb" hidden data-ok="A steady, low hum has a long wave. A small delay of the speaker wave hardly spoils the cancelling. A voice changes quickly and contains many high tones." data-no="The microphone hears both sounds, but cancelling works best on a steady, low hum. With the high tones of a voice, the delay of the speaker wave spoils the cancelling."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A circuit fault</h2>
+  <p>Because of a fault, the circuit stops inverting the sound. The speaker plays an exact copy of the noise, not inverted. What do you hear?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Silence, because any extra sound covers up the noise</button>
+    <button class="opt">The same as without headphones, because copies don't count</button>
+    <button class="opt">Louder noise, because crests add to each other</button>
+  </div>
+  <div class="fb" hidden data-ok="Waves add up. A crest meeting a crest makes a higher crest, so the noise gets louder. Silence happens only when a crest meets a trough." data-no="Waves add up. The copy has crests where the noise has crests, so it adds to it and it gets louder. Silence happens only when a crest meets a trough."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A dead battery</h2>
+  <p>On the train your headphones run out of battery, but you keep them on your ears. What changes in what you hear?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The low rumble comes back, and high sounds are still muffled</button>
+    <button class="opt">High sounds come back, and the low rumble stays gone</button>
+    <button class="opt">Nothing changes, because the cushions mainly stop the noise</button>
+  </div>
+  <div class="fb" hidden data-ok="Without power, the electronics that remove low sounds stop working. The cushions and shell need no power, so they still damp high sounds." data-no="Without power, the electronics stop working, and they mainly removed low sounds. The cushions work without power and still damp high sounds."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A faster circuit</h2>
+  <p>Engineers manage to shorten the time the microphone, circuit and speaker need. What will that do?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Silence even with voices, because the circuit keeps up with every sound</button>
+    <button class="opt">Better cancelling mainly of the lowest, steadiest hum</button>
+    <button class="opt">Cancelling will reach somewhat higher sounds than before</button>
+  </div>
+  <div class="fb" hidden data-ok="A smaller delay is a smaller part of a short wave. The trough lands better on the crest, so the cancelling reaches higher." data-no="Low hum is cancelled well anyway, and with voices the second problem remains: the speaker sits farther from the eardrum. A smaller delay helps short waves: the trough lands better on the crest, so the cancelling reaches higher."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Crossing the street</h2>
+  <p>You are walking down the street in tight-fitting headphones and want to hear cars without taking them off. What helps, and why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Noise cancelling, because it hears the cars and doesn't remove them</button>
+    <button class="opt">Transparency mode, because the speaker plays sounds from the microphones</button>
+    <button class="opt">Transparency mode, because it unseals the cushions on your ears</button>
+  </div>
+  <div class="fb" hidden data-ok="The outer microphones pick up the sounds of the street, and the speaker plays them. The cups still cover your ears, yet you hear your surroundings." data-no="Noise cancelling doesn't pick out cars: it also removes their low, steady hum. The cushions don't change and keep damping. In transparency mode the speaker plays what the outer microphones pick up."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The idea of cancelling sound with sound is already 90 years old. Paul Lueg received a patent for such a system in 1936. The first headphones with active noise cancelling went on sale only in the late 1980s, and were made with pilots in mind.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Perfect score. Everything is right."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Sound waves add up. Crest with crest is louder; crest with trough cancels out.</li>
+    <li>The microphone hears the noise, the circuit inverts it, and the speaker plays an anti-phase wave. At the ear, much of the noise disappears.</li>
+    <li>The electronics are a tiny bit late. That hardly matters for long, low waves, but it does for short, high ones. That is why hum disappears better than voices.</li>
+    <li>High sounds are damped by the cushions and shell, without power. Transparency mode does the opposite: the speaker plays sounds from the outer microphones.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Microphone picks up noise, speaker plays an anti-phase wave, waves cancel (interference); works best at low frequencies; above approx. 1000 Hz cancelling becomes unpredictable; Lueg patent 1936; first sets on sale in the late 1980s: https://en.wikipedia.org/wiki/Active_noise_control</p>
+    <p>Works best on steady, droning noise (e.g. road noise), less well on voices; a microphone inside the cup (feedback design) hears what is left; a short wave would need the speaker closer to the eardrum than is possible; high sounds are damped by passive isolation; first headphones for pilots; transparency mode: https://en.wikipedia.org/wiki/Noise-cancelling_headphones</p>
+    <p>A fixed delay means a larger phase difference at higher frequencies: https://vbn.aau.dk/ws/files/548713620/EUSIPCO_2023_camera_ready.pdf</p>
+    <p>Transparency mode: microphones pick up ambient sounds, speakers play them back: https://blog-en.beyerdynamic.com/transparency-mode-in-headphones-simply-explained/</p>
+    <p>Speed of sound in air approx. 343 m/s (20 °C): https://en.wikipedia.org/wiki/Speed_of_sound</p>
+    <p>Telephone speech band approx. 300–3400 Hz, the important part of speech up to approx. 3400 Hz: https://en.wikipedia.org/wiki/Voice_frequency</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TAU=Math.PI*2, FREQS=[50,100,200,300,500,700,1000,1500,2000], V=343;
+const NOISE="#8A929D", PAD="#9AA2AC";
+// noise like a hum: base tone + a higher component
+const hum=p=>Math.sin(p)+.45*Math.sin(2.7*p+.8);
+function wave(ctx,x0,x1,yc,amp,fn,color,lw=2,dash){ ctx.save(); ctx.beginPath();
+  for(let x=x0;x<=x1;x+=1){ const y=yc-amp*fn(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  if(dash) ctx.setLineDash(dash); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineJoin="round"; ctx.stroke(); ctx.restore(); }
+function zero(ctx,x0,x1,y){ ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke(); ctx.restore(); }
+const fmtM=m=>m>=1?m.toFixed(1)+" m":Math.round(m*100)+" cm";
+
+// ---------- headphone cross-section on the ear (ear on the right) ----------
+const CUP={x:150,w:90,h:160};
+function cup(ctx,cy,on){
+  emboss(ctx,rr(270,cy-105,140,210,56),"#D9DCE0",6);           // head
+  ctx.fillStyle=C.cavity; ctx.fill(rr(266,cy-9,36,18,9));          // ear canal
+  emboss(ctx,rr(CUP.x,cy-CUP.h/2,CUP.w,CUP.h,36),C.shell,6);      // ear cup
+  ctx.fillStyle=C.cavity; ctx.fill(rr(166,cy-62,74,124,22));
+  emboss(ctx,rr(232,cy-80,36,46,16),PAD,3); emboss(ctx,rr(232,cy+34,36,46,16),PAD,3); // cushions
+  ctx.fillStyle=on?C.accent:C.metal; ctx.beginPath(); ctx.moveTo(206,cy-30); ctx.lineTo(220,cy-44); ctx.lineTo(220,cy+44); ctx.lineTo(206,cy+30); ctx.closePath(); ctx.fill();
+  emboss(ctx,rr(196,cy-34,10,68,3),C.darkpart,2);                  // speaker
+  for(const [x,y,r] of [[153,cy-46,4.5],[228,cy+24,3.5]]){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=on?C.accent:C.darkpart; ctx.fill(); }
+}
+
+// ---------- hook: static ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return; const cy=140;
+  zero(ctx,14,140,cy); wave(ctx,14,140,cy,22,x=>hum((x-14)/20),NOISE,2.5);
+  cup(ctx,cy,false);
+  ctx.save(); ctx.lineWidth=2; ctx.strokeStyle=C.accent; ctx.beginPath(); ctx.moveTo(244,cy); ctx.lineTo(266,cy); ctx.stroke(); ctx.restore();
+  callout(ctx,"Noise from outside",78,22,78,cy-34);
+  callout(ctx,"Quiet at the ear",298,22,282,cy);
+}
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+// ---------- wave and its length ----------
+const slWave=document.getElementById("sl-wave");
+function drawWave(cv,f){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,196,16);
+  const x0=30,x1=330, PXM=(x1-x0)/2, lam=V/f, lp=lam*PXM, yc=110, A=52;
+  text(ctx,"PRESSURE",22,24,{size:12,weight:700,color:C.sub});
+  text(ctx,"higher",x1,24,{size:12,align:"right",color:C.sub}); text(ctx,"lower",x1,190,{size:12,align:"right",color:C.sub});
+  zero(ctx,x0,x1,yc); wave(ctx,x0,x1,yc,A,x=>Math.cos((x-x0)/lp*TAU),C.accent,2.5);
+  if(lp<=x1-x0){ const y=yc-A-12; ctx.strokeStyle=C.ink; ctx.lineWidth=1.2; ctx.beginPath();
+    ctx.moveTo(x0,y+5); ctx.lineTo(x0,y); ctx.lineTo(x0+lp,y); ctx.lineTo(x0+lp,y+5); ctx.stroke();
+    if(lp>=60) text(ctx,"1 wave",x0+lp/2,y-9,{size:12,weight:700,align:"center"}); }
+  // 0–2 m ruler
+  const ry=226; ctx.strokeStyle=C.sub; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(x0,ry); ctx.lineTo(x1,ry); ctx.stroke();
+  [0,1,2].forEach(m=>{ const x=x0+m*PXM; ctx.beginPath(); ctx.moveTo(x,ry-5); ctx.lineTo(x,ry+5); ctx.stroke();
+    text(ctx,m+" m",x,ry+16,{size:12,align:m==0?"left":m==2?"right":"center",color:C.sub}); });
+}
+function updWave(){ const i=+slWave.value, f=FREQS[i], lam=V/f;
+  document.getElementById("ro-wave").textContent=`${f} Hz · wave approx. ${fmtM(lam)}`;
+  drawWave(document.getElementById("cv-wave"),f);
+  document.getElementById("tx-wave").textContent =
+    `Sound travels about 343 m per second. At ${f} Hz, ${f} crests pass in that time, so the distance between them, the wavelength, is approx. ${fmtM(lam)}. `
+    + (f<=200 ? "This is a low tone, like a hum." : f<1000 ? "This is a middle tone." : "This is a high tone: the higher it is, the shorter the wave."); }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:259,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Swipe sideways to change the tone"}]);
+K.bind("sl-wave",updWave); K.onShow["s-wave"]=updWave;
+
+// ---------- interference: shifting the speaker wave ----------
+const slCancel=document.getElementById("sl-cancel"), LC=156, XC0=24, XC1=336, AC=20;
+const STRIPS=[{y:8,h:88,l:"NOISE"},{y:104,h:88,l:"SPEAKER WAVE"},{y:200,h:136,l:"SUM: WHAT REACHES THE EAR"}];
+function drawCancel(cv,p){ const ctx=setup(cv); if(!ctx) return; const sh=p/100*LC, res=2*Math.abs(Math.cos(Math.PI*p/100));
+  STRIPS.forEach((s,i)=>{ inset(ctx,8,s.y,344,s.h,14); text(ctx,s.l,22,s.y+14,{size:12,weight:700,color:C.sub}); zero(ctx,XC0,XC1,s.y+s.h/2+6); });
+  const c=STRIPS.map(s=>s.y+s.h/2+6), n=x=>Math.sin((x-XC0)/LC*TAU), a=x=>Math.sin((x-XC0-sh)/LC*TAU);
+  wave(ctx,XC0,XC1,c[0],AC,n,NOISE,2.5);
+  wave(ctx,XC0,XC1,c[1],AC,a,C.accent,2.5);
+  wave(ctx,XC0,XC1,c[2],AC,n,"rgba(138,146,157,.45)",1.5,[4,4]);
+  wave(ctx,XC0,XC1,c[2],AC,x=>n(x)+a(x),res<.15?C.ok:C.ink,3);
+  return res; }
+let lastZero=null;
+function updCancel(){ const p=+slCancel.value, res=drawCancel(document.getElementById("cv-cancel"),p);
+  const r=Math.round(2*Math.abs(Math.cos(Math.PI*p/100))*100);
+  document.getElementById("ro-cancel").textContent=`${p==50?"Half a wave":`Shift ${p}%`} · sum ${r}% of the noise`;
+  const z=p==50; if(lastZero!==null&&z&&!lastZero) haptic("success"); lastZero=z;
+  document.getElementById("tx-cancel").textContent = z
+    ? "Half a wave of shift: every crest of the noise lands on a trough of the speaker wave. The sum is flat, which means silence."
+    : r>100 ? "Crests land on crests or close to them. The waves add up and the sum is higher than the noise alone: it is louder. Move the blue wave."
+    : r>=40 ? "The waves only partly cancel. The sum is lower than the noise, but you can still hear it."
+    : "Almost there. Crests nearly land on troughs and the sum is already low."; }
+K.hot("cv-cancel",[{x:8,y:96,w:344,h:104,drag:{slider:"sl-cancel",axis:"x"},hides:["sl-cancel"],hint:"Drag the blue wave with your finger"}]);
+K.bind("sl-cancel",updCancel); K.onShow["s-cancel"]=updCancel;
+
+// ---------- microphone, circuit, speaker ----------
+function drawMic(cv,on){ const ctx=setup(cv); if(!ctx) return; const cy=160;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Noise cancelling on":"Noise cancelling off").toUpperCase(),30,14,{size:12.5,weight:700});
+  zero(ctx,14,130,cy); wave(ctx,14,130,cy,20,x=>hum((x-14)/16),NOISE,2.5);
+  cup(ctx,cy,on);
+  // wires and circuit
+  ctx.save(); ctx.strokeStyle=on?C.accent:C.edge; ctx.lineWidth=2; ctx.beginPath();
+  ctx.moveTo(149,cy-46); ctx.lineTo(138,cy-46); ctx.lineTo(138,47); ctx.lineTo(150,47);
+  ctx.moveTo(201,60); ctx.lineTo(201,cy-34); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(150,34,80,26,8),on?C.accent:C.darkpart,3); text(ctx,"Circuit",190,47,{size:12.5,weight:700,align:"center",color:"#fff"});
+  text(ctx,"Ear",322,cy,{size:12.5,align:"center",color:C.sub});
+  callout(ctx,"Outer microphone",72,82,153,cy-46);
+  callout(ctx,"Speaker",166,252,201,cy+28);
+  callout(ctx,"Inner microphone",290,252,228,cy+24);
+  // at the ear
+  inset(ctx,8,266,344,80,14); text(ctx,"AT THE EAR",22,280,{size:12,weight:700,color:C.sub});
+  const yc=314, x0=112, x1=340, f=x=>hum((x-x0)/14);
+  [["noise",NOISE],["from speaker",on?C.accent:C.edge],["sum",C.ink]].forEach(([l,c],i)=>{ const y=298+i*16;
+    ctx.fillStyle=c; ctx.fillRect(22,y-1.5,14,3); text(ctx,l,42,y,{size:12,color:C.sub}); });
+  zero(ctx,x0,x1,yc);
+  wave(ctx,x0,x1,yc,12,f,NOISE,1.5);
+  if(on){ wave(ctx,x0,x1,yc,12,x=>-.9*f(x),C.accent,1.5); wave(ctx,x0,x1,yc,12,x=>.1*f(x),C.ink,3); }
+  else wave(ctx,x0,x1,yc,12,f,C.ink,3);
+}
+const micOn=K.toggle("tg-mic",["Turn noise cancelling on","Turn noise cancelling off"],on=>{ updMic(); if(on) haptic("success"); });
+function updMic(){ drawMic(document.getElementById("cv-mic"),micOn());
+  document.getElementById("tx-mic").textContent = micOn()
+    ? "The microphone hears the noise, the circuit inverts it, and the speaker plays an anti-phase wave. At the ear, the sum is almost flat."
+    : "Noise cancelling is off. The noise that got through the ear cup reaches the ear. Tap the headphone in the picture."; }
+K.hot("cv-mic",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-mic").click(),hides:["tg-mic"],hint:"Tap the headphone"}]);
+K.onShow["s-mic"]=updMic;
+
+// ---------- delay vs. frequency ----------
+const slDelay=document.getElementById("sl-delay"), DLY=80e-6, LD=156, XD0=24, XD1=336;
+const resid=f=>2*Math.sin(Math.PI*f*DLY);
+function drawDelay(cv,f){ const ctx=setup(cv); if(!ctx) return; const s=f*DLY*LD, r=resid(f), yc=108, A=40;
+  inset(ctx,8,8,344,196,16);
+  const n=x=>Math.sin((x-XD0)/LD*TAU), a=x=>-Math.sin((x-XD0-s)/LD*TAU);
+  zero(ctx,XD0,XD1,yc);
+  wave(ctx,XD0,XD1,yc,A,n,NOISE,2); wave(ctx,XD0,XD1,yc,A,a,C.accent,2); wave(ctx,XD0,XD1,yc,A,x=>n(x)+a(x),C.ink,3);
+  // "delay" bracket at the noise trough
+  const xt=XD0+.75*LD, y=yc+A+16; ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath();
+  ctx.moveTo(xt,y-5); ctx.lineTo(xt,y); ctx.lineTo(xt+s,y); ctx.lineTo(xt+s,y-5); ctx.stroke();
+  text(ctx,"delay",xt+Math.max(s,0)/2,y+12,{size:12,align:"center",color:C.accent});
+  [["noise",NOISE],["from speaker",C.accent],["sum",C.ink]].forEach(([l,c],i)=>{ const x=22+i*110;
+    ctx.fillStyle=c; ctx.fillRect(x,22-1.5,14,3); text(ctx,l,x+20,22,{size:12,color:C.sub}); });
+  text(ctx,"NOISE LEFT",22,230,{size:12,weight:700,color:C.sub});
+  text(ctx,`approx. ${Math.round(r*100)}%`,338,230,{size:12.5,weight:700,align:"right",color:r>.4?C.bad:C.accent});
+  inset(ctx,8,244,344,20,10); ctx.fillStyle=r>.4?C.bad:C.accent; ctx.fill(rr(10,246,Math.max(14,340*clamp(r,0,1)),16,8));
+}
+let lastBand=-1;
+function updDelay(){ const f=FREQS[+slDelay.value], r=Math.round(resid(f)*100);
+  document.getElementById("ro-delay").textContent=`${f} Hz · approx. ${r}% left`;
+  drawDelay(document.getElementById("cv-delay"),f);
+  const band=f<=200?0:f<1000?1:2; if(lastBand>=0&&band!=lastBand) haptic("selection"); lastBand=band;
+  document.getElementById("tx-delay").textContent=[
+    "Low hum: the wave is long, and the delay is a small fraction of it. The trough lands almost on the crest and the sum is nearly flat.",
+    "Middle tone: the same delay is now a larger part of the wave. The cancelling weakens.",
+    "High tone: the wave is short, and the delay is a big chunk of it. The trough misses the crest and a large part of the noise is left."][band]; }
+K.hot("cv-delay",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-delay",axis:"x"},hides:["sl-delay"],hint:"Swipe sideways to change the noise tone"}]);
+K.bind("sl-delay",updDelay); K.onShow["s-delay"]=updDelay;
+
+// ---------- passive isolation: diagram ----------
+function drawPassive(cv){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,164,16);
+  const x0=30,x1=330,yb=150,H=104, X=u=>x0+u*(x1-x0), Y=v=>yb-v*H;
+  const anc=u=>1/(1+Math.exp((u-.42)/.07)), pas=u=>.08+.86/(1+Math.exp(-(u-.5)/.11));
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  for(const [fn,c] of [[pas,C.darkpart],[anc,C.accent]]){ ctx.beginPath();
+    for(let i=0;i<=100;i++){ const u=i/100, x=X(u), y=Y(fn(u)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=c; ctx.lineWidth=3; ctx.stroke(); }
+  text(ctx,"electronics",X(.05),Y(1)-14,{size:12.5,weight:700,color:C.accent});
+  text(ctx,"cushions and shell",X(.98),Y(.94)-14,{size:12.5,weight:700,align:"right",color:C.darkpart});
+  text(ctx,"how much is removed",X(0),Y(.5),{size:12,color:C.sub});
+  [["hum",.1],["voice",.5],["clinking glass",.9]].forEach(([l,u])=>{ ctx.beginPath(); ctx.arc(X(u),yb,3,0,7); ctx.fillStyle=C.ink; ctx.fill();
+    text(ctx,l,X(u),190,{size:12.5,align:"center"}); });
+  text(ctx,"lower sounds",x0,210,{size:12,color:C.sub}); text(ctx,"higher sounds",x1,210,{size:12,align:"right",color:C.sub}); }
+K.onShow["s-passive"]=()=>drawPassive(document.getElementById("cv-passive"));
+
+K.start();
+</script>
+</body></html>

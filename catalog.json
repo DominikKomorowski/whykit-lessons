@@ -1,5 +1,5 @@
 {
- "catalog_version": 26,
+ "catalog_version": 27,
  "lessons": [
   {
    "number": 1,
@@ -479,6 +479,54 @@
     "path": "covers/020.png",
     "sha256": "ff149e5f9d397d8bafce561ab83bfb771ec5629669002037892ca35b8ca1fc47",
     "bytes": 14458
+   }
+  },
+  {
+   "number": 24,
+   "slug": "smoke-detector",
+   "title": {
+    "pl": "Czujka dymu",
+    "en": "Smoke detector"
+   },
+   "release_date": "2026-12-21",
+   "min_schema_version": 2,
+   "path": "024-smoke-detector.html",
+   "sha256": "8ae5112fe09b488d58e151692aee5bab4fd82ce14e4eb81f536f1dc10ce82dff",
+   "bytes": 37386,
+   "icon": "smoke.fill",
+   "en": {
+    "path": "024-smoke-detector.en.html",
+    "sha256": "29116ac3ded65bb9ee74b9b4780b7b7c499334f8247db512cd6f5c35307d83fa",
+    "bytes": 37711
+   },
+   "cover": {
+    "path": "covers/024.png",
+    "sha256": "a3c6539bc6bc33d74115f0c00ef027af5c8d86bc6177e4bbb88aa81cbb3167af",
+    "bytes": 16595
+   }
+  },
+  {
+   "number": 25,
+   "slug": "noise-cancelling",
+   "title": {
+    "pl": "Jak słuchawki wycinają hałas?",
+    "en": "How do headphones cancel noise?"
+   },
+   "release_date": "2026-12-22",
+   "min_schema_version": 2,
+   "path": "025-noise-cancelling.html",
+   "sha256": "718a35362674306eb16d576097fd655302c19ce2565a1c94c01d49fed599fed8",
+   "bytes": 28968,
+   "icon": "headphones",
+   "en": {
+    "path": "025-noise-cancelling.en.html",
+    "sha256": "3d1f9e95778b9fb5ee67ef0157688b8eada9203cd435dd2bf34e5f5a887596a7",
+    "bytes": 28855
+   },
+   "cover": {
+    "path": "covers/025.png",
+    "sha256": "ca35a2dde5219d1034dbd1e745edcf578719d46055bc881d85ae46103a39345a",
+    "bytes": 20475
    }
   },
   {

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Czujka dymu</title>
+<script type="application/json" id="meta">{"number":24,"slug":"smoke-detector","title":{"pl":"Czujka dymu","en":"Smoke detector"},"release_date":"2026-12-21","icon":"smoke.fill","category":"Dom"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #024 · Dom</p>
+  <h1>Jak działa czujka dymu?</h1>
+  <p>Przypalasz tosta. Ognia nie ma, a krążek na suficie zaczyna przeraźliwie piszczeć.</p>
+  <p>Najciekawsze: w środku jest maleńki detektor światła (fotodioda). Dopóki nie ma dymu, siedzi w ciemności. Jak dym może go obudzić?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Kuchnia: z tostera unosi się dym, a czujka na suficie piszczy"></canvas></div>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Fotodioda siedzi w ciemnej komorze czujki. Co się dzieje, gdy wpada do niej dym z tosta?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Dym nagrzewa fotodiodę, a ciepło włącza alarm</button>
+    <button class="opt" data-i="1">Dym zasłania promień, który zwykle pada na fotodiodę</button>
+    <button class="opt" data-i="2">Drobiny dymu odbijają światło na fotodiodę w ciemności</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego, gdy wpuścisz dym do czujki.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-chamber" hidden>
+  <h2>Ciemna komora</h2>
+  <p>Czujka to całe urządzenie na suficie. Czujka optyczna to jeden z dwóch głównych rodzajów czujek dymu. W środku ma małą, ciemną komorę.</p>
+  <p>Dookoła komory stoją ścianki ustawione pod kątem, tzw. labirynt. Wpuszcza dym, ale zatrzymuje światło z pokoju.</p>
+  <div class="card"><canvas id="cv-chamber" data-h="0.98" aria-label="Przekrój komory czujki: dioda, promień, fotodioda z boku i labirynt dookoła"></canvas></div>
+  <button class="chip" id="tg-maze" aria-pressed="false">Zdejmij labirynt</button>
+  <p class="sub" id="tx-maze" style="margin-top:12px;min-height:4.5em"></p>
+  <p>Z boku komory świeci dioda LED, czyli maleńka lampka. Często świeci w podczerwieni: to światło, którego oko nie widzi.</p>
+  <p>Fotodioda to czujnik, który zamienia światło na prąd. Stoi z boku, a nie na wprost diody. W czystym powietrzu promień leci obok niej i trafia w ciemną ściankę naprzeciw diody.</p>
+  <p class="note">Promień jest na rysunku pomarańczowy, żeby było go widać. Naprawdę często jest niewidzialny.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>Dym odbija światło w bok</h2>
+  <p>W dymie oprócz gazów unoszą się drobiny: maleńkie kawałki sadzy i innych resztek spalania.</p>
+  <p>Drobiny w promieniu rozpraszają światło, czyli odbijają je w różne strony. Część trafia na fotodiodę. Gdy jej sygnał przekroczy ustaloną wartość (próg), czujka włącza alarm.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Drobiny dymu odbijają światło diody na fotodiodę, która zwykle jest w ciemności." data-no="Twój typ: „{typ}”. Fotodioda stoi poza promieniem, w ciemności. To drobiny dymu odbijają na nią światło. Sprawdź to na rysunku." data-no0="Twój typ: „{typ}”. Czujka optyczna nie mierzy ciepła. Fotodioda stoi w ciemności, a drobiny dymu odbijają na nią światło. Sprawdź to na rysunku." data-no1="Twój typ: „{typ}”. Promień w ogóle nie pada na fotodiodę, więc nie ma czego zasłaniać. To drobiny dymu odbijają na nią światło z boku. Sprawdź to na rysunku."></div>
+  <div class="card"><canvas id="cv-scatter" data-h="1.0" aria-label="Chmura dymu wchodzi do komory, drobiny odbijają światło diody na fotodiodę"></canvas></div>
+  <div class="center"><span class="readout" id="ro-scatter">Sygnał: 0% (próg 100%)</span></div>
+  <input type="range" id="sl-scatter" min="0" max="100" step="1" value="0" aria-label="Położenie chmury dymu">
+  <div class="scale"><span>dym z dala</span><span>przy czujce</span><span>w komorze</span></div>
+  <p class="sub" id="tx-scatter" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Rysunek jest uproszczony: drobiny są w rzeczywistości o wiele mniejsze i jest ich bardzo dużo.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-ion" hidden>
+  <h2>Druga metoda: jony</h2>
+  <p>Drugi główny rodzaj to czujka jonizacyjna. W jej komorze są dwie metalowe płytki pod napięciem i odrobina ameryku (pierwiastka, który sam z siebie wysyła promieniowanie).</p>
+  <p>Promieniowanie ładuje cząsteczki powietrza elektrycznie. Takie naładowane cząsteczki to jony. Wędrują do płytek, więc przez komorę płynie słaby prąd.</p>
+  <div class="card"><canvas id="cv-ion" data-h="0.92" aria-label="Komora jonizacyjna: płytki, jony, drobiny dymu i miernik prądu"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ion">Prąd: 100% (próg 60%)</span></div>
+  <input type="range" id="sl-ion" min="0" max="100" step="1" value="0" aria-label="Ilość dymu w komorze">
+  <div class="scale"><span>czyste powietrze</span><span>trochę dymu</span><span>dużo dymu</span></div>
+  <p class="sub" id="tx-ion" style="margin-top:12px;min-height:5em"></p>
+  <p>Dym wyłapuje jony i prąd słabnie. Gdy spadnie poniżej progu, czujka włącza alarm. Tu jest odwrotnie niż w czujce optycznej: tam alarm daje więcej światła, tu mniej prądu.</p>
+  <p class="sub">Ameryk wysyła dwa rodzaje promieniowania. Pierwsze (alfa) zatrzyma już warstwa powietrza i plastikowa obudowa. Drugie (gamma) jest słabe, a ameryku jest tak mało, że działająca czujka nie jest groźna. Komory nie należy jednak otwierać.</p>
+  <details><summary>Głębiej: który rodzaj na jaki pożar</summary><div>
+    <p>Ogień z płomieniem daje bardzo drobne drobiny, mniejsze niż 0,3 mikrometra (mikrometr to tysięczna część milimetra). Na taki dym czujka jonizacyjna reaguje lepiej.</p>
+    <p>Tlący się pożar, bez płomienia, daje większe drobiny, od 0,3 do 10 mikrometrów. Na taki dym lepiej reaguje czujka optyczna.</p>
+    <p>Ameryku jest w czujce ok. 0,3 mikrograma (mikrogram to milionowa część grama).</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-false" hidden>
+  <h2>Tost i prysznic</h2>
+  <p>Czujka nie sprawdza, skąd są drobiny. Liczy się tylko to, co dzieje się w jej komorze.</p>
+  <div class="card"><canvas id="cv-false" data-h="0.86" aria-label="Komora czujki z drobinami dymu albo kropelkami wody, w obu przypadkach alarm"></canvas></div>
+  <button class="chip" id="tg-src" aria-pressed="false">Pokaż parę z prysznica</button>
+  <p class="sub" id="tx-false" style="margin-top:12px;min-height:3.5em"></p>
+  <p>Przypalony tost daje prawdziwy dym, więc czujka robi to, do czego ją zbudowano. Mgiełka nad prysznicem to drobne kropelki wody. One też rozpraszają światło, więc czujka może wziąć je za dym.</p>
+  <p>Dlatego brytyjska straż pożarna radzi nie montować czujki dymu w kuchni ani w łazience. W kuchni lepiej sprawdza się czujka ciepła (reaguje na wysoką temperaturę, nie na dym).</p>
+  <p>Ta sama straż radzi też, by niezależnie od miejsca sprawdzać czujkę co miesiąc, np. przyciskiem testu.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-co" hidden>
+  <h2>Czad to inna sprawa</h2>
+  <p>Czad to tlenek węgla: trujący gaz bez barwy i zapachu. Czujka dymu nie jest zbudowana, żeby go wykryć.</p>
+  <div class="card"><canvas id="cv-co" data-h="0.8" aria-label="Czujka dymu i czujka czadu w pokoju z czadem"></canvas></div>
+  <button class="chip" id="tg-co" aria-pressed="false">Wpuść czad</button>
+  <p class="sub" id="tx-co" style="margin-top:12px;min-height:4.5em"></p>
+  <p>Czad powstaje, gdy coś spala się niecałkowicie, np. w niesprawnym piecu albo piecyku. To pojedyncze cząsteczki gazu wymieszane z powietrzem, bez drobin, które rozpraszałyby światło jak dym.</p>
+  <p>Do czadu służy osobna czujka z czujnikiem elektrochemicznym. Działa on trochę jak mała bateria: czad w nim reaguje i wytwarza prąd. Im więcej czadu, tym większy prąd. Bywają też urządzenia z oboma czujnikami w jednej obudowie.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o to, jak działa czujka dymu. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Owad w komorze</h2>
+  <p>Przez szczelinę do komory czujki optycznej wpełzł mały owad i zatrzymał się w promieniu diody. Co może się stać?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nic, bo owad nie wydziela dymu ani ciepła</button>
+    <button class="opt">Alarm, bo owad odbija światło na fotodiodę</button>
+    <button class="opt">Nic, bo owad zasłoni fotodiodę przed światłem</button>
+  </div>
+  <div class="fb" hidden data-ok="Czujka nie wie, co jest w promieniu. Owad odbija światło diody w bok, także na fotodiodę, więc może włączyć alarm bez dymu." data-no="Czujka nie szuka dymu ani ciepła, tylko światła na fotodiodzie. Owad w promieniu odbija światło w bok, także na fotodiodę, więc może włączyć alarm."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Folia na czujce</h2>
+  <p>Przy malowaniu sufitu ktoś szczelnie okleił czujkę folią i zapomniał ją zdjąć. Co to zmienia?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Dym nie wejdzie do komory, czujka może milczeć</button>
+    <button class="opt">Nic, bo czujka wyczuje dym przez cienką folię</button>
+    <button class="opt">Alarm będzie szybciej, bo dym zbierze się pod folią</button>
+  </div>
+  <div class="fb" hidden data-ok="Drobiny muszą wejść przez labirynt do komory, w promień diody. Folia zamyka im drogę, więc przy pożarze czujka może nic nie wykryć." data-no="Czujka reaguje tylko na to, co jest w jej komorze. Szczelna folia nie wpuści dymu do labiryntu ani pod siebie, więc przy pożarze czujka może milczeć."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Dwa pokoje</h2>
+  <p>W dwóch pokojach wiszą takie same czujki jonizacyjne. W pierwszym pokoju prąd w komorze czujki jest pełny, w drugim wyraźnie słabszy. W którym jest dym?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">W pierwszym, bo dym ułatwia przepływ prądu</button>
+    <button class="opt">Nie wiadomo, bo prąd zależy tylko od światła</button>
+    <button class="opt">W drugim, bo drobiny dymu wyłapują jony</button>
+  </div>
+  <div class="fb" hidden data-ok="Jony przyczepiają się do drobin dymu i przestają nieść prąd. Słabszy prąd to znak, że w komorze jest dym." data-no="Czujka jonizacyjna nie korzysta ze światła, a dym nie pomaga prądowi. Drobiny wyłapują jony, więc prąd słabnie tam, gdzie jest dym: w drugim pokoju."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Cicha sypialnia</h2>
+  <p>W sypialni wisi tylko czujka dymu i milczy. W tym samym pokoju działa niesprawny piecyk, który nie dymi. Co wynika z ciszy czujki?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Czadu nie ma, bo czujka na pewno by zapiszczała</button>
+    <button class="opt">Nic o czadzie, bo czujka dymu go nie wykrywa</button>
+    <button class="opt">Czujka jest zepsuta, bo powinna wyczuć piecyk</button>
+  </div>
+  <div class="fb" hidden data-ok="Czujka dymu reaguje na drobiny, które odbijają światło. Czad to gaz bez drobin, więc jej cisza nic o nim nie mówi. Do czadu potrzebna jest osobna czujka." data-no="Czujka dymu reaguje na drobiny, które odbijają światło, a czad to gaz bez drobin. Jej cisza nie znaczy, że czadu nie ma, ani że jest zepsuta. Potrzebna jest osobna czujka czadu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Fotodioda na wprost</h2>
+  <p>Ktoś buduje czujkę optyczną i stawia fotodiodę na wprost diody, prosto w promieniu. Co jest z tym nie tak?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Światło trafia w nią zawsze, nawet bez dymu</button>
+    <button class="opt">Dym nie dostanie się wtedy do komory</button>
+    <button class="opt">Dioda przestanie świecić w podczerwieni</button>
+  </div>
+  <div class="fb" hidden data-ok="Fotodioda z boku jest w ciemności, dopóki dym nie odbije na nią światła. Na wprost dostaje światło cały czas, więc trudno odróżnić czyste powietrze od dymu." data-no="Dioda i labirynt działają tak samo. Kłopot w tym, że fotodioda na wprost dostaje światło cały czas, także bez dymu. Z boku jest ciemna, dopóki dym nie odbije na nią światła."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Według popularnej opowieści czujkę jonizacyjną odkryto przez przypadek. Pod koniec lat 30. XX wieku szwajcarski fizyk Walter Jaeger próbował zbudować czujnik trującego gazu. Małe ilości gazu nie zmieniały wskazań. Zniechęcony zapalił papierosa i zauważył, że prąd w urządzeniu spadł. Zrobił to dym z papierosa.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Czujka dymu nie ma przed Tobą tajemnic."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Czujka optyczna ma ciemną komorę z diodą i fotodiodą ustawioną z boku. Labirynt wpuszcza dym, ale nie światło z pokoju.</li>
+    <li>Drobiny dymu rozpraszają światło na fotodiodę. Gdy sygnał przekroczy próg, czujka piszczy. Kropelki wody z prysznica albo owad w promieniu też odbijają światło, więc też mogą ją włączyć.</li>
+    <li>Czujka jonizacyjna mierzy prąd jonów między płytkami. Dym wyłapuje jony, prąd słabnie i to włącza alarm.</li>
+    <li>Czad to gaz bez barwy i zapachu, bez drobin. Czujka dymu nie jest do niego zbudowana. Do czadu służy osobna czujka z czujnikiem elektrochemicznym.</li>
+    <li>W kuchni i łazience czujka dymu może piszczeć bez pożaru (tost, para). W kuchni lepsza jest czujka ciepła. Co miesiąc warto nacisnąć przycisk testu.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Dwa główne rodzaje czujek; czujka optyczna (światło podczerwone, widzialne lub UV, często z LED, rozpraszanie na dymie), jonizacyjna (ameryk ok. 0,3 µg, jony przyczepiają się do drobin, prąd spada), rozmiary drobin 0,01–0,3 µm i 0,3–10 µm, który rodzaj na jaki pożar, jonizacyjne częściej dają fałszywe alarmy, optyczne mniej podatne przy kuchni, w kuchni lepsza czujka ciepła, promieniowanie alfa ameryku zatrzymuje powietrze lub obudowa, słabe gamma, brak istotnego zagrożenia, test przyciskiem raz w miesiącu (NFPA), historia Waltera Jaegera: https://en.wikipedia.org/wiki/Smoke_detector</p>
+    <p>Dioda podczerwona, fotodioda, komora zatrzymuje światło z otoczenia i wpuszcza dym: https://patents.google.com/patent/US6778091</p>
+    <p>Ciemna komora z labiryntem, czujnik poza promieniem, alarm po przekroczeniu progu: https://patents.google.com/patent/US5400014</p>
+    <p>Dioda i odbiornik ustawione tak, że światło nie trafia wprost na odbiornik; dym rozprasza światło; owad w komorze też rozprasza światło: https://patents.google.com/patent/US5642099</p>
+    <p>Dym to zawieszone w powietrzu drobiny i gazy: https://en.wikipedia.org/wiki/Smoke</p>
+    <p>Para z kuchni lub łazienki może wywołać fałszywy alarm czujki optycznej: https://patents.google.com/patent/US8232885</p>
+    <p>Widoczna „para” to mgiełka kropelek wody: https://en.wikipedia.org/wiki/Steam</p>
+    <p>Brytyjska straż pożarna (Hertfordshire): nie montować czujki dymu w kuchni ani łazience (opary, para), sprawdzać ją co miesiąc: https://www.hertfordshire.gov.uk/services/fire-and-rescue/home-fire-safety/</p>
+    <p>Para może włączyć czujkę dymu: https://www.northyorksfire.gov.uk/business-safety/reducing-false-alarms/common-causes/</p>
+    <p>Czujka ciepła reaguje na temperaturę: https://en.wikipedia.org/wiki/Heat_detector</p>
+    <p>Czad: gaz bez barwy i zapachu z niecałkowitego spalania; czujki czadu i dymu to osobne urządzenia; czujnik elektrochemiczny działa jak ogniwo paliwowe; czujki łączone: https://en.wikipedia.org/wiki/Carbon_monoxide_detector</p>
+    <p>Źródła czadu w domu (niesprawne piece, grzejniki): https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do WhyKit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const BEAM="rgba(224,122,60,.55)", SMOKE="#6E7480", DROP="#5A8BC8";
+// stały „losowy” rozkład punktów
+function rand(seed){ let s=seed; return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function circ(x,y,r){ const p=new Path2D(); p.arc(x,y,r,0,Math.PI*2); return p; }
+
+// ---------- części wspólne: komora optyczna ----------
+// G: {cx,cy,R,W} — R promień wnętrza, W grubość labiryntu
+function chamberGeo(cx,cy,R,W){ return {cx,cy,R,W, led:{x:cx-R+10,y:cy}, trap:{x:cx+R-6,y:cy}, pd:{x:cx,y:cy+R-12}}; }
+function drawMaze(ctx,G,on){ if(!on) return; const n=18;
+  ctx.strokeStyle="#9AA2AC"; ctx.lineWidth=5; ctx.lineCap="round";
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, b=a+0.2;
+    ctx.beginPath(); ctx.moveTo(G.cx+(G.R+3)*Math.cos(a),G.cy+(G.R+3)*Math.sin(a)); ctx.lineTo(G.cx+(G.R+G.W)*Math.cos(b),G.cy+(G.R+G.W)*Math.sin(b)); ctx.stroke(); } }
+function drawChamberBase(ctx,G,maze){
+  ctx.fillStyle="#E4E8EE"; ctx.fill(circ(G.cx,G.cy,G.R+G.W+6));
+  ctx.fillStyle=C.cavity; ctx.fill(circ(G.cx,G.cy,G.R));
+  drawMaze(ctx,G,maze);
+  // dioda
+  emboss(ctx,rr(G.led.x-12,G.led.y-9,18,18,5),C.darkpart,2);
+  ctx.fillStyle=C.hot; ctx.fill(rr(G.led.x+4,G.led.y-5,5,10,2));
+  // pochłaniacz promienia
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(G.trap.x-4,G.trap.y-12,8,24,3)); }
+function drawPD(ctx,G,lit){
+  emboss(ctx,rr(G.pd.x-11,G.pd.y-4,22,16,4),C.darkpart,2);
+  ctx.fillStyle=lit>0?`rgba(224,122,60,${.35+.65*clamp(lit,0,1)})`:"#3B4350"; ctx.fill(rr(G.pd.x-7,G.pd.y-6,14,5,2)); }
+function drawBeam(ctx,G){ ctx.strokeStyle=BEAM; ctx.lineWidth=7; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(G.led.x+9,G.led.y); ctx.lineTo(G.trap.x-4,G.trap.y); ctx.stroke(); }
+function status(ctx,s,alarm){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=alarm?C.bad:C.edge; ctx.fill();
+  text(ctx,s.toUpperCase(),30,14,{size:12.5,weight:700,color:alarm?C.bad:C.ink}); }
+function soundWaves(ctx,x,y,col){ ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const r of [10,18]){ ctx.beginPath(); ctx.arc(x,y,r,-0.6,0.6); ctx.stroke(); } }
+
+// ---------- haczyk (statyczny) ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  ctx.fillStyle="#E4E8EE"; ctx.fillRect(0,0,360,22);
+  // czujka na suficie
+  emboss(ctx,rr(130,20,100,22,11),C.shell,4);
+  ctx.beginPath(); ctx.arc(208,31,3.5,0,7); ctx.fillStyle=C.bad; ctx.fill();
+  for(const x of [146,156,166]){ ctx.fillStyle="rgba(94,104,118,.35)"; ctx.fillRect(x,28,5,6); }
+  // fale dźwięku
+  ctx.save(); ctx.translate(0,0); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  ctx.save(); ctx.translate(360,0); ctx.scale(-1,1); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  // blat
+  ctx.fillStyle="#D9DEE5"; ctx.fill(rr(20,222,320,12,4));
+  // toster
+  emboss(ctx,rr(118,162,124,60,20),C.shell,6);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(144,158,22,8,3)); ctx.fill(rr(194,158,22,8,3));
+  ctx.fillStyle="#5B3E28"; ctx.fill(rr(147,140,16,22,4)); ctx.fill(rr(197,140,16,22,4));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(240,184,14,8,3));
+  // dym: smugi i drobiny
+  ctx.strokeStyle="rgba(110,116,128,.45)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(const [x,dx] of [[155,-14],[205,12],[180,0]]){ ctx.beginPath(); ctx.moveTo(x,136);
+    ctx.bezierCurveTo(x+dx-14,112,x+dx+16,92,x+dx,70); ctx.bezierCurveTo(x+dx-12,58,x+dx+4,52,x+dx*0.5,46); ctx.stroke(); }
+  const r=rand(7); ctx.fillStyle="rgba(90,96,108,.55)";
+  for(let i=0;i<34;i++){ const y=50+r()*86, x=180+(r()-.5)*(30+ (136-y)*0.9); ctx.beginPath(); ctx.arc(x,y,1.4+r()*1.4,0,7); ctx.fill(); }
+  callout(ctx,"Czujka",70,64,132,34);
+  callout(ctx,"Dym z tosta",300,92,214,96);
+}
+
+// ---------- komora i labirynt ----------
+const GC=chamberGeo(180,178,96,26);
+function drawChamber(cv,removed){ const ctx=setup(cv); if(!ctx) return; const G=GC;
+  status(ctx,removed?"Fotodioda: światło z pokoju":"Fotodioda: ciemno",removed);
+  drawChamberBase(ctx,G,!removed);
+  drawBeam(ctx,G);
+  // światło z pokoju: lampa po lewej na dole
+  const L={x:30,y:322}; ctx.fillStyle="#F3C75B"; ctx.fill(circ(L.x,L.y,9));
+  ctx.strokeStyle="#E3B23C"; ctx.lineWidth=2; for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; ctx.beginPath(); ctx.moveTo(L.x+12*Math.cos(a),L.y+12*Math.sin(a)); ctx.lineTo(L.x+16*Math.cos(a),L.y+16*Math.sin(a)); ctx.stroke(); }
+  const targets=[{x:G.pd.x-6,y:G.pd.y-6},{x:G.pd.x,y:G.pd.y-6},{x:G.pd.x+6,y:G.pd.y-6}];
+  const outer=G.R+G.W+2;
+  targets.forEach((t,i)=>{ const sx=L.x+14, sy=L.y-8-i*6;
+    let ex=t.x, ey=t.y;
+    if(!removed){ // zatrzymaj na zewnętrznej krawędzi labiryntu
+      const dx=t.x-sx, dy=t.y-sy; let lo=0,hi=1; for(let k=0;k<30;k++){ const m=(lo+hi)/2; const px=sx+dx*m, py=sy+dy*m; if(Math.hypot(px-G.cx,py-G.cy)>outer) lo=m; else hi=m; }
+      ex=sx+dx*lo; ey=sy+dy*lo; }
+    ctx.strokeStyle="rgba(227,178,60,.85)"; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.stroke(); ctx.setLineDash([]);
+    if(!removed){ ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(ex-4,ey-4); ctx.lineTo(ex+4,ey+4); ctx.moveTo(ex+4,ey-4); ctx.lineTo(ex-4,ey+4); ctx.stroke(); } });
+  drawPD(ctx,G,removed?1:0);
+  callout(ctx,"Dioda LED",62,44,G.led.x-4,G.led.y-10);
+  callout(ctx,"Promień",250,44,G.cx+30,G.cy-4);
+  if(!removed) callout(ctx,"Labirynt",318,92,G.cx+(G.R+G.W*0.6)*Math.cos(-0.6),G.cy+(G.R+G.W*0.6)*Math.sin(-0.6));
+  callout(ctx,"Fotodioda",300,336,G.pd.x+10,G.pd.y+8);
+  callout(ctx,"Ciemna ścianka",306,268,G.trap.x+2,G.trap.y+12);
+  text(ctx,"Światło z pokoju",48,346,{size:12,color:C.sub});
+}
+
+// ---------- rozpraszanie: chmura dymu ----------
+const GS=chamberGeo(226,170,92,22), CLOUD_R=46, CLOUD_X0=62, CLOUD_X1=GS.cx, CLOUD_Y=GS.cy;
+const PARTS=(()=>{ const r=rand(11), a=[]; while(a.length<70){ const x=(r()*2-1)*CLOUD_R, y=(r()*2-1)*CLOUD_R; if(Math.hypot(x,y)<CLOUD_R) a.push({x,y,s:1.3+r()*1.4}); } return a; })();
+function scatterState(v){ const cx=lerp(CLOUD_X0,CLOUD_X1,v/100); const G=GS; const hits=[]; let inside=0;
+  for(const p of PARTS){ const x=cx+p.x, y=CLOUD_Y+p.y;
+    const inC=Math.hypot(x-G.cx,y-G.cy)<G.R-4, inBeam=Math.abs(y-G.cy)<6 && x>G.led.x+10 && x<G.trap.x-6;
+    if(inC) inside++; if(inC&&inBeam) hits.push({x,y}); }
+  // sygnał rośnie z liczbą drobin w komorze; światło odbijają te w promieniu
+  const sig=hits.length?inside/IN_THR:0; return {cx,hits,sig,alarm:sig>=THR_S}; }
+const THR_S=1, IN_THR=PARTS.length*.45;
+function drawScatter(cv,v){ const ctx=setup(cv); if(!ctx) return; const G=GS, st=scatterState(v);
+  status(ctx,st.alarm?"Alarm!":"Cisza",st.alarm);
+  drawChamberBase(ctx,G,true);
+  drawBeam(ctx,G);
+  // chmura
+  ctx.fillStyle="rgba(110,116,128,.16)";
+  for(const [dx,dy,r] of [[0,0,CLOUD_R],[-24,-14,26],[22,-18,24],[18,20,26],[-20,22,22]]) ctx.fill(circ(st.cx+dx,CLOUD_Y+dy,r));
+  ctx.fillStyle="rgba(80,86,98,.75)";
+  for(const p of PARTS){ ctx.beginPath(); ctx.arc(st.cx+p.x,CLOUD_Y+p.y,p.s,0,7); ctx.fill(); }
+  // rozproszone światło
+  st.hits.forEach((h,i)=>{ ctx.fillStyle=C.hot; ctx.beginPath(); ctx.arc(h.x,h.y,3,0,7); ctx.fill();
+    if(i%Math.ceil(st.hits.length/6)) return;
+    arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6);
+    ctx.strokeStyle="rgba(224,122,60,.5)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(h.x,h.y-4); ctx.lineTo(h.x+(h.x<G.cx?-12:12),h.y-18); ctx.stroke(); });
+  drawPD(ctx,G,st.sig/THR_S);
+  if(st.alarm) soundWaves(ctx,96,14,C.bad);
+  // pasek sygnału
+  const bx=60,bw=240,by=318; text(ctx,"FOTODIODA",8,by+8,{size:12,weight:700,color:C.sub});
+  inset(ctx,bx+28,by,bw,16,8); const f=clamp(st.sig/(THR_S*2),0,1);
+  ctx.fillStyle=st.alarm?C.bad:C.accent; ctx.fill(rr(bx+30,by+2,Math.max(12,(bw-4)*f),12,6));
+  const tx=bx+30+(bw-4)*.5; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+20); ctx.stroke();
+  text(ctx,"próg",tx,by+32,{size:12,align:"center",color:C.sub});
+  callout(ctx,"Chmura dymu",64,64,st.cx,CLOUD_Y-CLOUD_R+4);
+  return st; }
+
+// ---------- jonizacja ----------
+const ION={L:96,R:236,T:44,B:200}, IONS=(()=>{ const r=rand(23), a=[]; for(let j=0;j<5;j++) for(let i=0;i<5;i++) a.push({x:ION.L+22+i*24+(r()-.5)*12, y:ION.T+20+j*29+(r()-.5)*12, q:(i+j)%2?1:-1}); for(let k=a.length-1;k>0;k--){ const m=Math.floor(r()*(k+1)); [a[k],a[m]]=[a[m],a[k]]; } return a; })();
+const DUST=(()=>{ const r=rand(5), a=[]; for(let i=0;i<14;i++) a.push({x:ION.L+22+r()*(ION.R-ION.L-44), y:ION.T+18+r()*(ION.B-ION.T-36)}); return a; })();
+const THR_I=.6;
+function ionCurrent(v){ return 1-.75*v/100; }
+function drawIon(cv,v){ const ctx=setup(cv); if(!ctx) return; const cur=ionCurrent(v), alarm=cur<THR_I;
+  status(ctx,alarm?"Alarm!":"Cisza",alarm);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(ION.L,ION.T,ION.R-ION.L,ION.B-ION.T,10));
+  // płytki
+  emboss(ctx,rr(ION.L-12,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  emboss(ctx,rr(ION.R+2,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  text(ctx,"+",ION.L-7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  text(ctx,"−",ION.R+7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  // ameryk
+  ctx.fillStyle="#5B6270"; ctx.fill(rr(ION.L-2,(ION.T+ION.B)/2-10,7,20,2));
+  // drobiny i jony
+  const nd=Math.round(DUST.length*v/100), dust=DUST.slice(0,nd);
+  for(const d of dust){ ctx.fillStyle="rgba(80,86,98,.8)"; ctx.beginPath(); ctx.arc(d.x,d.y,5,0,7); ctx.fill(); }
+  const caught=Math.round(IONS.length*.75*v/100);
+  IONS.forEach((o,i)=>{ let x=o.x,y=o.y, free=i>=caught;
+    if(!free&&dust.length){ const d=dust[i%dust.length], a=i*2.4; x=d.x+8*Math.cos(a); y=d.y+8*Math.sin(a); }
+    ctx.fillStyle=free?C.accent:"#9AA2AC"; ctx.beginPath(); ctx.arc(x,y,5.5,0,7); ctx.fill();
+    text(ctx,o.q>0?"+":"−",x,y,{size:12,weight:800,align:"center",color:"#fff"}); });
+  // obwód i miernik
+  const M={x:166,y:262};
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(ION.L-7,ION.B+4); ctx.lineTo(ION.L-7,M.y); ctx.lineTo(M.x-40,M.y); ctx.moveTo(M.x+40,M.y); ctx.lineTo(ION.R+7,M.y); ctx.lineTo(ION.R+7,ION.B+4); ctx.stroke();
+  inset(ctx,M.x-40,M.y-30,80,50,10);
+  const ang=c=>Math.PI*(1.2+.6*c), oy=M.y+14;
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(1)); ctx.stroke();
+  ctx.strokeStyle="rgba(214,80,80,.45)"; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(THR_I)); ctx.stroke();
+  const a=ang(cur); ctx.strokeStyle=alarm?C.bad:C.accent; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(M.x,oy); ctx.lineTo(M.x+28*Math.cos(a),oy+28*Math.sin(a)); ctx.stroke();
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(M.x,oy,3,0,7); ctx.fill();
+  if(alarm) soundWaves(ctx,96,14,C.bad);
+  callout(ctx,"Ameryk",36,236,ION.L+1,(ION.T+ION.B)/2+8);
+  callout(ctx,"Płytka",312,64,ION.R+10,ION.T+20);
+  callout(ctx,"Miernik prądu",300,304,M.x+36,M.y+14);
+  if(nd) callout(ctx,"Drobiny dymu",312,124,dust[0].x+4,dust[0].y);
+  else callout(ctx,"Jony",312,124,IONS[3].x+4,IONS[3].y);
+  return {cur,alarm}; }
+
+// ---------- tost i prysznic ----------
+const GF=chamberGeo(236,166,80,20);
+function drawFalse(cv,steam){ const ctx=setup(cv); if(!ctx) return; const G=GF;
+  status(ctx,steam?"Para z prysznica: alarm!":"Dym z tosta: alarm!",true);
+  // źródło
+  if(steam){ // słuchawka prysznica
+    ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(30,70); ctx.lineTo(30,52); ctx.lineTo(70,52); ctx.stroke();
+    emboss(ctx,rr(56,52,36,14,6),C.metal,2);
+    ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.6; for(const x of [62,70,78,86]){ ctx.beginPath(); ctx.moveTo(x,70); ctx.lineTo(x-4,170); ctx.stroke(); }
+  } else {
+    emboss(ctx,rr(20,190,100,48,16),C.shell,5); ctx.fillStyle="#5B3E28"; ctx.fill(rr(42,172,14,22,4)); ctx.fill(rr(84,172,14,22,4));
+  }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G);
+  const r=rand(steam?31:17), col=steam?DROP:"rgba(80,86,98,.85)", hits=[];
+  // smuga drobin od źródła do komory
+  for(let i=0;i<46;i++){ const t=r(), x=lerp(steam?90:70,G.cx+40,t), y=lerp(steam?150:170,G.cy,t)+(r()-.5)*60*(1-t*.4);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?2.4:1.9,0,7); ctx.fill(); }
+  for(const dx of [-40,-12,16,42]){ const x=G.cx+dx, y=G.cy+(dx%3?1:-1)*2; hits.push({x,y});
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?3:2.6,0,7); ctx.fill(); }
+  for(const h of hits){ arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6); }
+  drawPD(ctx,G,1);
+  callout(ctx,steam?"Kropelki wody":"Drobiny dymu",steam?110:80,steam?250:104,118,steam?158:150);
+  callout(ctx,"Fotodioda",300,296,G.pd.x+10,G.pd.y+8); }
+
+// ---------- czad ----------
+function drawCO(cv,co){ const ctx=setup(cv); if(!ctx) return;
+  const G=chamberGeo(100,150,62,16);
+  text(ctx,"CZUJKA DYMU",G.cx,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,"CZUJKA CZADU",276,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  // cząsteczki czadu w pokoju
+  if(co){ for(const [x,y] of [[24,48],[176,48],[340,52],[202,104],[200,170],[344,150],[344,226],[24,262],[200,234]]){
+      ctx.fillStyle="rgba(94,104,118,.10)"; ctx.fill(rr(x-11,y-8,22,16,8)); text(ctx,"CO",x,y,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.55)"}); } }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G); drawPD(ctx,G,0);
+  if(co){ for(const [dx,dy] of [[-22,-26],[18,-18],[-4,24],[26,20]]) text(ctx,"CO",G.cx+dx,G.cy+dy,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.7)"}); }
+  text(ctx,"cisza",G.cx,G.cy+G.R+G.W+22,{size:13,weight:700,align:"center",color:C.sub});
+  // czujka czadu
+  emboss(ctx,rr(226,76,100,130,18),C.shell,5);
+  inset(ctx,242,92,68,34,8);
+  text(ctx,co?"ALARM":"OK",276,109,{size:14,weight:800,align:"center",mono:true,color:co?C.bad:C.ok});
+  ctx.fillStyle=co?C.accent:"#9AA2AC"; ctx.fill(rr(252,140,48,30,6));
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; for(const y of [148,155,162]){ ctx.beginPath(); ctx.moveTo(258,y); ctx.lineTo(294,y); ctx.stroke(); }
+  if(co) soundWaves(ctx,334,100,C.bad);
+  callout(ctx,"Czujnik elektrochemiczny",230,262,276,170);
+}
+
+// ---------- ekrany ----------
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+const mazeOff=K.toggle("tg-maze",["Zdejmij labirynt","Załóż labirynt"],on=>{
+  document.getElementById("tx-maze").textContent = on
+    ? "Bez labiryntu światło z pokoju wpada do komory i trafia na fotodiodę. Czujka nie odróżniłaby go od dymu."
+    : "Labirynt zatrzymuje światło z pokoju. Fotodioda jest w ciemności, bo promień diody leci obok niej.";
+  drawChamber(document.getElementById("cv-chamber"),on); });
+K.hot("cv-chamber",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-maze").click(),hides:["tg-maze"],hint:"Stuknij komorę, żeby zdjąć lub założyć labirynt"}]);
+K.onShow["s-chamber"]=()=>{ const on=mazeOff(); document.getElementById("tx-maze").textContent = on
+    ? "Bez labiryntu światło z pokoju wpada do komory i trafia na fotodiodę. Czujka nie odróżniłaby go od dymu."
+    : "Labirynt zatrzymuje światło z pokoju. Fotodioda jest w ciemności, bo promień diody leci obok niej.";
+  drawChamber(document.getElementById("cv-chamber"),on); };
+
+let lastAlarmS=null; const slS=document.getElementById("sl-scatter");
+function guessBackSpecific(){ const gb=document.querySelector("#s-scatter .guess-back"), g=K.guess, q=document.getElementById("q-guess");
+  if(!gb||g<0||gb.dataset["no"+g]===undefined) return; gb.hidden=false; gb.textContent=gb.dataset["no"+g].replace("{typ}",q.querySelectorAll(".opt")[g].textContent.trim()); }
+function updScatter(){ const v=+slS.value, st=scatterState(v); guessBackSpecific();
+  document.getElementById("ro-scatter").textContent=`Sygnał: ${Math.min(250,Math.round(st.sig/THR_S*100))}% (próg 100%)`;
+  drawScatter(document.getElementById("cv-scatter"),v);
+  if(lastAlarmS!==null&&st.alarm!==lastAlarmS&&st.alarm) haptic("warning"); lastAlarmS=st.alarm;
+  document.getElementById("tx-scatter").textContent = v<25
+    ? "Dym jest jeszcze poza czujką. W komorze czyste powietrze: promień leci obok fotodiody, która zostaje w ciemności."
+    : !st.hits.length ? "Dym przechodzi przez labirynt, ale żadna drobina nie wpadła jeszcze w promień. Fotodioda dalej jest w ciemności."
+    : !st.alarm ? "Pierwsze drobiny wpadły w promień i odbijają trochę światła na fotodiodę. Sygnał jest jeszcze poniżej progu."
+    : "Drobin w promieniu jest dużo. Fotodioda dostaje tyle odbitego światła, że sygnał przekracza próg i czujka piszczy."; }
+K.hot("cv-scatter",[{x:0,y:60,w:360,h:240,drag:{slider:"sl-scatter",axis:"x"},hides:["sl-scatter"],hint:"Przeciągnij chmurę dymu do komory"}]);
+K.bind("sl-scatter",updScatter); K.onShow["s-scatter"]=updScatter;
+
+let lastAlarmI=null; const slI=document.getElementById("sl-ion");
+function updIon(){ const v=+slI.value, cur=ionCurrent(v), alarm=cur<THR_I;
+  document.getElementById("ro-ion").textContent=`Prąd: ${Math.round(cur*100)}% (próg ${Math.round(THR_I*100)}%)`;
+  drawIon(document.getElementById("cv-ion"),v);
+  if(lastAlarmI!==null&&alarm!==lastAlarmI&&alarm) haptic("warning"); lastAlarmI=alarm;
+  document.getElementById("tx-ion").textContent = v==0
+    ? "Czyste powietrze: jony swobodnie płyną do płytek, a miernik pokazuje pełny prąd."
+    : !alarm ? "Trochę dymu: część jonów przyczepia się do drobin. Prąd lekko słabnie, ale jest jeszcze powyżej progu."
+    : "Dużo dymu: drobiny wyłapują wiele jonów. Prąd spada poniżej progu i czujka włącza alarm."; }
+K.hot("cv-ion",[{x:60,y:30,w:220,h:200,drag:{slider:"sl-ion",axis:"x"},hides:["sl-ion"],hint:"Przesuń palcem po komorze w prawo, żeby wpuścić dym"}]);
+K.bind("sl-ion",updIon); K.onShow["s-ion"]=updIon;
+
+const TX_FALSE=["Dym z tosta: drobiny odbijają światło na fotodiodę i czujka piszczy, choć ognia nie ma.",
+  "Para z prysznica: kropelki wody robią to samo, więc czujka też piszczy."];
+const srcSteam=K.toggle("tg-src",["Pokaż parę z prysznica","Pokaż dym z tosta"],on=>{
+  document.getElementById("tx-false").textContent=TX_FALSE[on?1:0];
+  drawFalse(document.getElementById("cv-false"),on); });
+K.hot("cv-false",[{x:0,y:0,w:360,h:310,tap:()=>document.getElementById("tg-src").click(),hides:["tg-src"],hint:"Stuknij rysunek: tost albo prysznic"}]);
+K.onShow["s-false"]=()=>{ const on=srcSteam(); document.getElementById("tx-false").textContent=TX_FALSE[on?1:0]; drawFalse(document.getElementById("cv-false"),on); };
+
+const TX_CO=["Czyste powietrze. Obie czujki milczą.",
+  "Czad wypełnia pokój i wchodzi do obu czujek. W komorze czujki dymu nie ma drobin, więc fotodioda zostaje w ciemności. Alarm włącza tylko czujka czadu."];
+const coOn=K.toggle("tg-co",["Wpuść czad","Przewietrz pokój"],on=>{
+  document.getElementById("tx-co").textContent=TX_CO[on?1:0]; if(on) haptic("warning");
+  drawCO(document.getElementById("cv-co"),on); });
+K.hot("cv-co",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-co").click(),hides:["tg-co"],hint:"Stuknij pokój, żeby wpuścić czad lub przewietrzyć"}]);
+K.onShow["s-co"]=()=>{ const on=coOn(); document.getElementById("tx-co").textContent=TX_CO[on?1:0]; drawCO(document.getElementById("cv-co"),on); };
+
+K.start();
+</script>
+</body></html>
