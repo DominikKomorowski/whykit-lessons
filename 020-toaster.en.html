@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Toaster</title>
-<script type="application/json" id="meta">{"number":20,"slug":"toaster","title":{"pl":"Toster","en":"Toaster"},"release_date":"2026-12-20","icon":"heater.vertical.fill","category":"Kitchen","tell":"Second batch of toast darker than the first? Blame the toaster’s timer."}</script>
+<script type="application/json" id="meta">{"number":20,"slug":"toaster","title":{"pl":"Toster","en":"Toaster"},"release_date":"2026-12-20","icon":"heater.vertical.fill","category":"Kitchen","tell":"The second batch of toast comes out darker because the timer doesn’t know the toaster is already hot."}</script>
 <link rel="stylesheet" href="kit.css">
 <script src="kit.js"></script>
 </head>
@@ -17,7 +17,7 @@
 <section id="s-hook">
   <p class="tag">Lesson #020 · Kitchen</p>
   <h1>How does a toaster know when to pop the slice?</h1>
-  <p>You push the lever down and it stays there. After a while the slice pops up with a clack. There is no camera and no motor inside, and yet the toaster picks the moment by itself.</p>
+  <p>You push the lever down and it stays there. After a while the slice pops up with a clack. There is usually no camera and no motor inside, and yet the toaster picks the moment by itself.</p>
   <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Cross-section of a toaster with two slices and glowing wires"></canvas></div>
   <button class="btn primary next">Next</button>
 </section>
@@ -37,12 +37,12 @@
 <section id="s-heat" hidden>
   <h2>A wire that glows</h2>
   <p>On both sides of the slice runs a thin wire wound on sheets of mica. Mica is a mineral that does not conduct electricity and withstands high temperatures.</p>
-  <p>The wire is made of nichrome, an alloy of nickel and chromium. It has a high electrical resistance, meaning current passes through it with difficulty, so the wire heats up strongly until it glows red. An ordinary iron wire would quickly rust under such conditions.</p>
+  <p>The wire is made of nichrome, an alloy of nickel and chromium. It has a high electrical resistivity, so a short, thin wire has the right resistance for heating: mains current heats it red-hot. Hot nichrome gets a protective oxide layer, so it lasts through many heatings.</p>
   <p>The glowing wire emits infrared radiation: light that the eye cannot see but the skin feels as warmth, like at a campfire. It travels straight to the bread and heats mainly its surface.</p>
   <div class="card"><canvas id="cv-heat" data-h="0.72" aria-label="Cross-section of a toaster slot: wires on mica sheets heating the slice with radiation"></canvas></div>
   <p class="sub">A two-slice toaster usually draws from 600 to 1200 W. The wires are live, which is why you should not put metal objects into a toaster.</p>
   <details><summary>Deeper: why nichrome</summary><div>
-    <p>Typical nichrome is 80% nickel and 20% chromium. Its resistance is about 66 times that of copper, so a thin wire gives off a lot of heat.</p>
+    <p>Typical nichrome is 80% nickel and 20% chromium. Its resistivity is about 66 times that of copper, so a short, thin wire has the right resistance for heating.</p>
     <p>When heated red-hot, it gets covered with a thin layer of chromium oxide. This layer protects the metal from further oxidation, so the wire survives a great many heatings.</p>
   </div></details>
   <button class="btn primary next">Next</button>
@@ -66,7 +66,7 @@
   <h2>The latch and the spring</h2>
   <p>The slice sits on a carriage, a movable shelf connected to the lever. A spring is always pulling the carriage up.</p>
   <p>When you push the lever all the way down, you close a contact, completing the circuit. Current flows to the wires and to the electromagnet, a coil (a wound wire) that acts like a magnet when current flows. It attracts a small plate on the carriage and holds it down.</p>
-  <p>All it takes is cutting the electromagnet's current, and the spring throws the carriage up. On the way up the carriage opens the contact, so the wires stop heating.</p>
+  <p>In many toasters, all it takes is cutting the electromagnet's current, and the spring throws the carriage up. On the way up the carriage opens the contact, so the wires stop heating.</p>
   <div class="card"><canvas id="cv-latch" data-h="1.04" aria-label="Cross-section of the mechanism: carriage, spring, electromagnet and lever"></canvas></div>
   <button class="chip" id="tg-latch" aria-pressed="false">Push the lever down</button>
   <p class="sub" id="tx-latch" style="margin-top:12px;min-height:6em">The carriage is up. The spring is almost slack. Pull the lever down, then tap the electromagnet.</p>
@@ -92,7 +92,7 @@
 <section id="s-second" hidden>
   <h2>The second batch</h2>
   <p>The timer alone does not know the toaster is already hot. The second batch starts in a warmed-up interior, reaches browning sooner and, for the same time, comes out darker.</p>
-  <p>That is why in many toasters the time also depends on heat. Older ones have a bimetal strip next to the slice, a strip of two metals that bends with heat. Newer ones have a thermistor: a resistor whose resistance changes with temperature. In a warmed-up toaster both end toasting sooner.</p>
+  <p>That is why in many toasters the time also depends on heat. Some have a bimetal strip next to the slice, a strip of two metals that bends with heat. Others have a thermistor: a resistor whose resistance changes with temperature. In a warmed-up toaster both end toasting sooner.</p>
   <div class="card"><canvas id="cv-second" data-h="0.56" aria-label="First and second batch: with a timer alone and with a heat sensor"></canvas></div>
   <button class="btn primary next">Next</button>
 </section>
@@ -108,7 +108,7 @@
 <section id="s-q1" hidden class="quiz">
   <p class="tag">Question 1 of 5</p>
   <h2>Bread from the freezer</h2>
-  <p>You put a slice straight from the freezer into the toaster and set the dial as usual. How will it come out?</p>
+  <p>You put a slice straight from the freezer into a toaster with only a timer and set the dial as usual. How will it come out?</p>
   <div class="q" data-correct="2">
     <button class="opt">Darker, because cold speeds up browning</button>
     <button class="opt">The same, because the toasting time did not change</button>
@@ -181,15 +181,15 @@
   <div id="end-score" data-hi="Perfect score. The toaster holds no secrets from you."></div>
   <h3>Remember</h3>
   <ul class="remember">
-    <li>A nichrome wire has a high resistance. Current heats it red-hot, and it heats the bread with infrared radiation, mainly from the surface.</li>
+    <li>A nichrome wire has a high resistivity. Current heats it red-hot, and it heats the bread with infrared radiation, mainly from the surface.</li>
     <li>As long as the surface is wet, it does not go above about 100 °C. Browning, the Maillard reaction, speeds up from about 140 °C.</li>
-    <li>The electromagnet holds the carriage down while the spring waits. Without current in the electromagnet, the carriage pops up.</li>
+    <li>In many toasters the electromagnet holds the carriage down while the spring waits. Without current in the electromagnet, the carriage pops up.</li>
     <li>The dial changes the resistance: the higher it is, the slower the capacitor charges and the longer the toaster heats. The timer alone does not know the toaster is hot, so the second batch comes out darker.</li>
   </ul>
   <details><summary>Sources</summary><div class="note">
     <p>Nichrome wire, radiant heat, power 600–1200 W, bimetal strip by the slice, Strite's patent of October 18, 1921: https://en.wikipedia.org/wiki/Toaster</p>
-    <p>80/20 composition, resistance about 66 times that of copper, chromium oxide layer: https://en.wikipedia.org/wiki/Nichrome</p>
-    <p>Infrared radiation from a glowing wire, wire on a mica sheet, an iron wire would rust: https://home.howstuffworks.com/toaster1.htm</p>
+    <p>80/20 composition, resistivity about 66 times that of copper, chromium oxide layer: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Infrared radiation from a glowing wire, wire on a mica sheet: https://home.howstuffworks.com/toaster1.htm</p>
     <p>Mica as a heat-resistant electrical insulator: https://en.wikipedia.org/wiki/Mica</p>
     <p>The surface dries first (water keeps it below 100 °C), then browning; drying takes longer: https://patents.google.com/patent/US10682014B2/en</p>
     <p>The Maillard reaction is fast from about 140–165 °C, with compounds breaking down at higher temperatures: https://en.wikipedia.org/wiki/Maillard_reaction</p>
@@ -266,9 +266,9 @@ function drawHeat(cv){ const ctx=setup(cv); if(!ctx) return;
 const TMAX=240;
 function surfT(t){ if(t<20) return 20+80*Math.sin(t/20*Math.PI/2); if(t<130) return 100;
   const u=(t-130)/110; return 100+130*u*u*(2-u); }
-function phase(t){ return t<20?0:t<175?1:t<215?2:3; }
-function breadColor(t){ if(t<165) return BREAD; if(t<200) return mix(BREAD,"#D9A25A",(t-165)/35);
-  if(t<215) return mix("#D9A25A","#9A6434",(t-200)/15); return mix("#9A6434","#3A2A20",(t-215)/25); }
+function phase(t){ return t<20?0:t<180?1:t<215?2:3; }
+function breadColor(t){ if(t<180) return BREAD; if(t<203) return mix(BREAD,"#D9A25A",(t-180)/23);
+  if(t<215) return mix("#D9A25A","#9A6434",(t-203)/12); return mix("#9A6434","#3A2A20",(t-215)/25); }
 const PHASES=["Warming up","Water evaporates","Browning","Burning"];
 function drawBrown(cv,t){ const ctx=setup(cv); if(!ctx) return; const ph=phase(t);
   sliceFace(ctx,36,46,100,112,breadColor(t));
@@ -333,7 +333,7 @@ function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=
 }
 
 // ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
-const tRel=n=>40+30*(n-1), THR=.8, TAX=300;
+const tRel=n=>130+13*(n-1), THR=.8, TAX=300;
 function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
   // pokrętło
   const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);
@@ -354,7 +354,7 @@ function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n)
   text(ctx,`releases after ${tr} s`,338,176,{size:12.5,weight:700,align:"right",color:C.accent});
   ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-4); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
   ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x0,Y(THR)); ctx.lineTo(x1,Y(THR)); ctx.stroke(); ctx.setLineDash([]);
-  text(ctx,"threshold",x0-6,Y(THR),{size:12,align:"right",color:C.sub});
+  text(ctx,"threshold",x0+4,Y(THR)-9,{size:12,align:"left",color:C.sub});
   // pozostałe położenia blado
   for(let k=1;k<=7;k++){ if(k==n) continue; const tk=tRel(k), tu=tk/Math.log(1/(1-THR));
     ctx.beginPath(); for(let s=0;s<=tk;s+=2){ const x=X(s),y=Y(1-Math.exp(-s/tu)); s==0?ctx.moveTo(x,y):ctx.lineTo(x,y); }

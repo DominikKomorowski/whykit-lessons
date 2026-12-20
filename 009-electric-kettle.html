@@ -17,7 +17,7 @@
 <section id="s-hook">
   <p class="tag">Lekcja #009 · Kuchnia</p>
   <h1>Skąd czajnik wie, że woda już wrze?</h1>
-  <p>Czajnik nie ma ekranu ani zegara. W wielu modelach nie ma w ogóle elektroniki. A jednak chwilę po zagotowaniu sam robi „pstryk” i przestaje grzać.</p>
+  <p>Prosty czajnik nie ma ekranu ani zegara. W klasycznych modelach nie ma w ogóle elektroniki. A jednak chwilę po zagotowaniu sam robi „pstryk” i przestaje grzać.</p>
   <div class="card"><canvas id="cv-hook" data-h="0.86" aria-label="Czajnik w przekroju: woda się gotuje, potem wyłącznik przeskakuje"></canvas></div>
   <button class="btn primary next">Dalej</button>
 </section>
@@ -26,9 +26,9 @@
   <h2>Jak myślisz?</h2>
   <p>Coś w czajniku daje sygnał: „woda wrze, wyłącz grzanie”. Co to jest?</p>
   <div id="q-guess" data-correct="1">
-    <button class="opt" data-i="0">Czujnik w wodzie, który wyczuwa 100 °C</button>
-    <button class="opt" data-i="1">Para, która dociera rurką do wyłącznika</button>
-    <button class="opt" data-i="2">Zegar, który odlicza czas od włączenia</button>
+    <button class="opt" data-i="0">Czujnik w wodzie, który wyczuwa wrzenie</button>
+    <button class="opt" data-i="1">Para z wrzącej wody, która uruchamia wyłącznik</button>
+    <button class="opt" data-i="2">Zegar, który odlicza czas grzania</button>
   </div>
   <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy drodze pary.</p>
   <button class="btn primary next" disabled>Dalej</button>
@@ -65,28 +65,28 @@
 
 <section id="s-steam" hidden>
   <h2>Para niesie wiadomość</h2>
-  <p>Zanim woda zawrze, pary jest bardzo mało. Gdy wrze, pary nagle jest dużo. Pod zamkniętą pokrywą nie ma gdzie uciec, więc płynie rurką prosto na krążek bimetalu.</p>
-  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sprawdź suwakiem, jak para wyłącza grzałkę." data-no="Twój typ: „{typ}”. W klasycznym czajniku nie ma czujnika w wodzie ani zegara, który zresztą nie wiedziałby, ile wody nalano. Sygnał daje para. Sprawdź suwakiem."></div>
+  <p>Zanim woda zawrze, pary jest bardzo mało. Gdy wrze, pary nagle jest dużo. Pod zamkniętą pokrywą większość pary nie ma dokąd uciec, więc płynie rurką prosto na krążek bimetalu.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Przesuń palcem po rysunku i zobacz, jak para wyłącza grzałkę." data-no="Twój typ: „{typ}”. W klasycznym czajniku nie ma czujnika w wodzie ani zegara. Zegar nie wie, ile wody nalano. Sygnał daje para. Przesuń palcem po rysunku."></div>
   <div class="card"><canvas id="cv-steam" data-h="1.05" aria-label="Czajnik grzeje wodę, para płynie rurką do krążka"></canvas></div>
   <div class="center"><span class="readout" id="ro-steam">Czas 0:00 · woda 20 °C</span></div>
   <input type="range" id="sl-steam" min="0" max="240" value="0" step="1" aria-label="Czas grzania">
   <div class="scale"><span>0:00</span><span>2:00</span><span>4:00</span></div>
   <button class="chip" id="tg-lid" aria-pressed="false">Otwórz pokrywę</button>
   <p class="sub" id="tx-steam" style="margin-top:12px;min-height:6em">Przesuń palcem w prawo po rysunku: mija czas, grzałka grzeje wodę. Stuknij pokrywę, żeby ją otworzyć.</p>
-  <p>Krążek przeskakuje w temperaturze wyraźnie niższej niż 100 °C. Przed wrzeniem pary jest za mało, żeby go tak nagrzać, a gorąca para z wrzątku robi to szybko. Dlatego czajnik wyłącza się także wysoko w górach, gdzie woda wrze w niższej temperaturze.</p>
+  <p>Krążek przeskakuje w temperaturze wyraźnie niższej niż 100 °C. Przed wrzeniem pary jest za mało, żeby go tak nagrzać, a gorąca para z wrzątku robi to szybko. Dlatego czajnik wyłącza się także w górach, gdzie woda wrze w niższej temperaturze, o ile wciąż powyżej progu krążka.</p>
   <details><summary>Głębiej: ile to trwa</summary><div>
-    <p>Żeby ogrzać 1 litr wody o 1 °C, trzeba ok. 4,2 kJ energii. Od 20 do 100 °C to ok. 335 kJ. Grzałka 2 kW daje 2 kJ na sekundę, więc potrzeba ok. 170 sekund, prawie 3 minut. W prawdziwym czajniku trochę dłużej, bo część ciepła ucieka.</p>
+    <p>Żeby ogrzać 1 litr wody o 1 °C, trzeba ok. 4,2 kJ energii. Od 20 do 100 °C to ok. 335 kJ. Grzałka 2 kW daje 2 kJ na sekundę, więc potrzeba ok. 170 sekund, czyli prawie 3 minuty. W prawdziwym czajniku trochę dłużej, bo część ciepła ucieka.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
 </section>
 
 <section id="s-dry" hidden>
   <h2>Drugi strażnik: czajnik bez wody</h2>
-  <p>Co, jeśli ktoś włączy pusty czajnik? Woda nie wrze, bo jej nie ma, więc nie ma też pary. Krążek przy rurce nic nie poczuje.</p>
+  <p>Co, jeśli ktoś włączy pusty czajnik? Woda nie wrze, bo jej nie ma, więc nie ma też pary. Krążek przy rurce nie dostanie sygnału pary.</p>
   <p>Grzałka bez wody bardzo szybko się przegrzewa. Dlatego tuż przy niej, pod dnem, siedzi drugi bimetal. Gdy dno robi się za gorące, on też przeskakuje i odcina prąd.</p>
   <p>To samo ratuje czajnik, gdy woda wygotuje się do końca. Para mówi „woda wrze”, a dolny bimetal „dno się przegrzewa”.</p>
   <details><summary>Głębiej: zapas na zapas</summary><div>
-    <p>W niektórych konstrukcjach pod dnem są dwa bimetale. Drugi przeskakuje w wyższej temperaturze i działa, gdyby pierwszy zawiódł, np. gdyby jego styki się skleiły.</p>
+    <p>W niektórych konstrukcjach pod dnem są dwa bimetale. Drugi przeskakuje w wyższej temperaturze i działa, gdyby pierwszy zawiódł.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
 </section>
@@ -115,7 +115,7 @@
 <section id="s-q2" hidden class="quiz">
   <p class="tag">Pytanie 2 z 5</p>
   <h2>Schronisko w górach</h2>
-  <p>Wysoko w górach woda wrze w temperaturze niższej niż 100 °C. Co zrobi tam zwykły czajnik?</p>
+  <p>W schronisku na ok. 2500 m woda wrze w ok. 92 °C. Co zrobi tam zwykły czajnik?</p>
   <div class="q" data-correct="0">
     <button class="opt">Wyłączy się, bo krążek przeskakuje poniżej 100 °C</button>
     <button class="opt">Nie wyłączy się, bo woda nie dojdzie do 100 °C</button>
@@ -130,7 +130,7 @@
   <h2>Pusty czajnik</h2>
   <p>Ktoś włączył czajnik bez wody. Pary nie ma wcale. Co wyłączy grzałkę?</p>
   <div class="q" data-correct="1">
-    <button class="opt">Krążek przy rurce, bo czuje gorące powietrze</button>
+    <button class="opt">Krążek przy rurce, bo odbierze sygnał pary</button>
     <button class="opt">Bimetal pod dnem, gdy dno się przegrzeje</button>
     <button class="opt">Nic, czajnik będzie grzał, aż go wyłączysz</button>
   </div>
@@ -166,7 +166,7 @@
 
 <section id="s-fact" hidden>
   <h2>Na koniec ciekawostka</h2>
-  <p>Pierwszy w pełni automatyczny czajnik, model K1, wypuściła brytyjska firma Russell Hobbs w 1955 roku. Wyłączał go właśnie bimetal grzany parą z rurki. Ten pomysł przejęli potem inni producenci i działa w czajnikach do dziś.</p>
+  <p>Pierwszy w pełni automatyczny czajnik, model K1, wypuściła brytyjska firma Russell Hobbs w 1955 roku. Wyłączał się sam po zagotowaniu wody. Podobna zasada, para i bimetal, działa w czajnikach do dziś.</p>
   <button class="btn primary next">Dalej</button>
 </section>
 
@@ -178,15 +178,15 @@
     <li>Bimetal to dwa złączone metale, które po ogrzaniu rosną różnie. Dlatego się wyginają. Dwie warstwy tego samego metalu by się nie wygięły.</li>
     <li>Krążek bimetalu nie wygina się płynnie, tylko nagle przeskakuje. Dzięki temu szybko i pewnie rozsuwa styk i odcina prąd.</li>
     <li>Sygnał „woda wrze” daje para: rurką płynie do krążka. Przy otwartej pokrywie para ucieka i czajnik może się nie wyłączyć.</li>
-    <li>Krążek przeskakuje poniżej 100 °C, więc czajnik działa też w górach. Pusty czajnik wyłącza drugi bimetal, pod dnem.</li>
+    <li>Krążek przeskakuje poniżej 100 °C, więc czajnik działa też w górach, dopóki woda wrze powyżej progu krążka. Pusty czajnik wyłącza drugi bimetal, pod dnem.</li>
   </ul>
   <details><summary>Źródła</summary><div class="note">
     <p>Moc 2–3 kW, grzałka zamknięta w dnie, bimetal grzany parą z rurki, próg wyraźnie poniżej 100 °C i działanie w górach, Russell Hobbs K1 (1955): https://en.wikipedia.org/wiki/Kettle</p>
     <p>Bimetal: dwa metale o różnej rozszerzalności, stal z miedzią lub mosiądzem: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
     <p>Wyłącznik parowy czajnika: otwór doprowadzający parę, wypukły krążek bimetalu, który przeskakuje i rozwiera styki, powrót ok. 30 °C poniżej progu, ręczny przycisk: https://patents.google.com/patent/US6914514</p>
-    <p>Szybki przeskok niezależny od tempa ruchu i czyste rozłączenie obwodu: https://en.wikipedia.org/wiki/Miniature_snap-action_switch</p>
+    <p>Krążek bimetalu przeskakuje i rozwiera styki: https://patents.google.com/patent/US6914514</p>
     <p>Zabezpieczenie przed grzaniem bez wody: bimetale przy grzałce, drugi jako zapas w wyższej temperaturze: https://patents.google.com/patent/US4539468A/en</p>
-    <p>Pokrywa musi być zamknięta, żeby czajnik się wyłączył: https://help.dualit.com/en-US/classic-kettle-support-255899</p>
+    <p>Pokrywa powinna być dokładnie zamknięta (wskazówka dla czajnika, który się nie wyłącza): https://help.dualit.com/en-US/classic-kettle-support-255899</p>
     <p>Ciepło właściwe wody ok. 4,2 kJ na kilogram i stopień: https://en.wikipedia.org/wiki/Specific_heat_capacity</p>
   </div></details>
   <button class="btn primary" id="finish">Wróć do Howbit</button>
@@ -305,7 +305,7 @@ function drawBi(cv,T){ const ctx=setup(cv); if(!ctx) return;
   callout(ctx,"Styk",330,262,TIP+5,AY+8);
   const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
   dot(20,326,closed?C.ok:C.bad); text(ctx,(closed?"Prąd: płynie":"Prąd: odcięty").toUpperCase(),30,326,{size:12.5,weight:700});
-  text(ctx,`Próg: ${SNAP} °C`.toUpperCase(),342,326,{size:12.5,weight:700,align:"right",color:C.sub});
+  text(ctx,`Np. próg: ${SNAP} °C`.toUpperCase(),342,326,{size:12.5,weight:700,align:"right",color:C.sub});
   return closed; }
 
 // ---------- para: symulacja czasu grzania ----------

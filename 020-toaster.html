@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Toster</title>
-<script type="application/json" id="meta">{"number":20,"slug":"toaster","title":{"pl":"Toster","en":"Toaster"},"release_date":"2026-12-20","icon":"heater.vertical.fill","category":"Kuchnia","tell":"Za ciemniejszą drugą partię tostów odpowiada zegar w tosterze."}</script>
+<script type="application/json" id="meta">{"number":20,"slug":"toaster","title":{"pl":"Toster","en":"Toaster"},"release_date":"2026-12-20","icon":"heater.vertical.fill","category":"Kuchnia","tell":"Druga partia tostów wychodzi ciemniejsza, bo zegar nie wie, że toster jest już gorący."}</script>
 <link rel="stylesheet" href="kit.css">
 <script src="kit.js"></script>
 </head>
@@ -17,7 +17,7 @@
 <section id="s-hook">
   <p class="tag">Lekcja #020 · Kuchnia</p>
   <h1>Skąd toster wie, kiedy wyrzucić kromkę?</h1>
-  <p>Wciskasz dźwignię, a ona zostaje na dole. Po chwili kromka wyskakuje z trzaskiem. W środku nie ma kamery ani silnika, a jednak toster sam wybiera moment.</p>
+  <p>Wciskasz dźwignię, a ona zostaje na dole. Po chwili kromka wyskakuje z trzaskiem. W środku zwykle nie ma kamery ani silnika, a jednak toster sam wybiera moment.</p>
   <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Przekrój tostera z dwiema kromkami i świecącymi drutami"></canvas></div>
   <button class="btn primary next">Dalej</button>
 </section>
@@ -37,12 +37,12 @@
 <section id="s-heat" hidden>
   <h2>Drut, który świeci</h2>
   <p>Po obu stronach kromki biegnie cienki drut nawinięty na płytki z miki. Mika to minerał, który nie przewodzi prądu i znosi wysoką temperaturę.</p>
-  <p>Drut jest z nichromu, czyli stopu niklu i chromu. Ma duży opór elektryczny, czyli prąd przepływa przez niego z trudem, więc drut mocno się grzeje, aż drut świeci na czerwono. Zwykły drut żelazny szybko by przy tym zardzewiał.</p>
+  <p>Drut jest z nichromu, czyli stopu niklu i chromu. Ma dużą oporność elektryczną, więc krótki, cienki drut ma opór odpowiedni do grzania: prąd z gniazdka rozgrzewa go do czerwoności. Rozgrzany nichrom pokrywa się ochronną warstwą tlenku, więc wytrzymuje wiele grzań.</p>
   <p>Rozżarzony drut wysyła promieniowanie podczerwone: światło, którego oko nie widzi, a skóra czuje jako ciepło, jak przy ognisku. Leci ono prosto na chleb i grzeje przede wszystkim jego powierzchnię.</p>
   <div class="card"><canvas id="cv-heat" data-h="0.72" aria-label="Przekrój szczeliny tostera: druty na płytkach z miki grzeją kromkę promieniowaniem"></canvas></div>
   <p class="sub">Toster na dwie kromki pobiera zwykle od 600 do 1200 W. Druty są pod napięciem, dlatego do tostera nie wkłada się metalowych przedmiotów.</p>
   <details><summary>Głębiej: dlaczego nichrom</summary><div>
-    <p>Typowy nichrom to 80% niklu i 20% chromu. Jego opór jest ok. 66 razy większy niż miedzi, więc cienki drut wydziela dużo ciepła.</p>
+    <p>Typowy nichrom to 80% niklu i 20% chromu. Jego oporność właściwa jest ok. 66 razy większa niż miedzi, więc krótki, cienki drut ma opór odpowiedni do grzania.</p>
     <p>Rozgrzany do czerwoności pokrywa się cienką warstwą tlenku chromu. Ta warstwa chroni metal przed dalszym utlenianiem, więc drut wytrzymuje bardzo wiele grzań.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
@@ -66,7 +66,7 @@
   <h2>Zaczep i sprężyna</h2>
   <p>Kromka stoi na sankach, czyli ruchomej półce połączonej z dźwignią. Sprężyna cały czas ciągnie sanki do góry.</p>
   <p>Gdy wciskasz dźwignię do końca, zamykasz styk, czyli łączysz obwód. Prąd płynie do drutów i do elektromagnesu, czyli cewki (zwiniętego drutu), która z prądem działa jak magnes. Przyciąga ona blaszkę na sankach i trzyma je na dole.</p>
-  <p>Wystarczy odciąć prąd elektromagnesu, a sprężyna wyrzuca sanki do góry. Sanki po drodze rozłączają styk, więc druty przestają grzać.</p>
+  <p>W wielu tosterach wystarczy odciąć prąd elektromagnesu, a sprężyna wyrzuca sanki do góry. Sanki po drodze rozłączają styk, więc druty przestają grzać.</p>
   <div class="card"><canvas id="cv-latch" data-h="1.04" aria-label="Przekrój mechanizmu: sanki, sprężyna, elektromagnes i dźwignia"></canvas></div>
   <button class="chip" id="tg-latch" aria-pressed="false">Wciśnij dźwignię</button>
   <p class="sub" id="tx-latch" style="margin-top:12px;min-height:6em">Sanki są na górze. Sprężyna jest prawie luźna. Pociągnij dźwignię w dół, a potem stuknij elektromagnes.</p>
@@ -92,7 +92,7 @@
 <section id="s-second" hidden>
   <h2>Druga partia</h2>
   <p>Sam zegar nie wie, że toster jest już gorący. Druga partia startuje w nagrzanym wnętrzu, szybciej dochodzi do brązowienia i przy tym samym czasie wychodzi ciemniejsza.</p>
-  <p>Dlatego w wielu tosterach czas zależy też od ciepła. W starszych przy kromce stoi bimetal, czyli pasek z dwóch metali, który wygina się od ciepła. W nowszych jest termistor: opornik, którego opór zmienia się z temperaturą. W nagrzanym tosterze oba kończą opiekanie szybciej.</p>
+  <p>Dlatego w wielu tosterach czas zależy też od ciepła. W niektórych przy kromce stoi bimetal, czyli pasek z dwóch metali, który wygina się od ciepła. W innych jest termistor: opornik, którego opór zmienia się z temperaturą. W nagrzanym tosterze oba kończą opiekanie szybciej.</p>
   <div class="card"><canvas id="cv-second" data-h="0.56" aria-label="Pierwsza i druga partia: z samym zegarem i z czujnikiem ciepła"></canvas></div>
   <button class="btn primary next">Dalej</button>
 </section>
@@ -108,7 +108,7 @@
 <section id="s-q1" hidden class="quiz">
   <p class="tag">Pytanie 1 z 5</p>
   <h2>Chleb z zamrażarki</h2>
-  <p>Wkładasz kromkę prosto z zamrażarki i ustawiasz pokrętło jak zwykle. Jaka wyjdzie?</p>
+  <p>Wkładasz kromkę prosto z zamrażarki do tostera z samym zegarem i ustawiasz pokrętło jak zwykle. Jaka wyjdzie?</p>
   <div class="q" data-correct="2">
     <button class="opt">Ciemniejsza, bo zimno przyspiesza brązowienie</button>
     <button class="opt">Taka sama, bo czas opiekania się nie zmienił</button>
@@ -181,15 +181,15 @@
   <div id="end-score" data-hi="Komplet. Toster nie ma przed Tobą tajemnic."></div>
   <h3>Zapamiętaj</h3>
   <ul class="remember">
-    <li>Drut z nichromu ma duży opór. Prąd rozgrzewa go do czerwoności, a on grzeje chleb promieniowaniem podczerwonym, głównie od powierzchni.</li>
+    <li>Drut z nichromu ma dużą oporność. Prąd rozgrzewa go do czerwoności, a on grzeje chleb promieniowaniem podczerwonym, głównie od powierzchni.</li>
     <li>Dopóki powierzchnia jest mokra, nie przekracza ok. 100 °C. Brązowienie, czyli reakcja Maillarda, rusza szybko od ok. 140 °C.</li>
-    <li>Elektromagnes trzyma sanki na dole, a sprężyna czeka. Bez prądu w elektromagnesie sanki wyskakują.</li>
+    <li>W wielu tosterach elektromagnes trzyma sanki na dole, a sprężyna czeka. Bez prądu w elektromagnesie sanki wyskakują.</li>
     <li>Pokrętło zmienia opór: im większy, tym wolniej ładuje się kondensator i tym dłużej toster grzeje. Sam zegar nie wie, że toster jest gorący, więc druga partia wychodzi ciemniejsza.</li>
   </ul>
   <details><summary>Źródła</summary><div class="note">
     <p>Drut z nichromu, ciepło promieniowania, moc 600–1200 W, bimetal przy kromce, patent Strite’a z 18.10.1921: https://en.wikipedia.org/wiki/Toaster</p>
-    <p>Skład 80/20, opór ok. 66 razy większy niż miedzi, warstwa tlenku chromu: https://en.wikipedia.org/wiki/Nichrome</p>
-    <p>Promieniowanie podczerwone z rozżarzonego drutu, drut na płytce z miki, drut żelazny by rdzewiał: https://home.howstuffworks.com/toaster1.htm</p>
+    <p>Skład 80/20, oporność właściwa ok. 66 razy większa niż miedzi, warstwa tlenku chromu: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Promieniowanie podczerwone z rozżarzonego drutu, drut na płytce z miki: https://home.howstuffworks.com/toaster1.htm</p>
     <p>Mika jako izolator elektryczny odporny na wysoką temperaturę: https://en.wikipedia.org/wiki/Mica</p>
     <p>Najpierw wysycha powierzchnia (woda trzyma ją poniżej 100 °C), potem brązowienie; suszenie trwa dłużej: https://patents.google.com/patent/US10682014B2/en</p>
     <p>Reakcja Maillarda szybko od ok. 140–165 °C, wyżej rozpad związków: https://en.wikipedia.org/wiki/Maillard_reaction</p>
@@ -266,9 +266,9 @@ function drawHeat(cv){ const ctx=setup(cv); if(!ctx) return;
 const TMAX=240;
 function surfT(t){ if(t<20) return 20+80*Math.sin(t/20*Math.PI/2); if(t<130) return 100;
   const u=(t-130)/110; return 100+130*u*u*(2-u); }
-function phase(t){ return t<20?0:t<175?1:t<215?2:3; }
-function breadColor(t){ if(t<165) return BREAD; if(t<200) return mix(BREAD,"#D9A25A",(t-165)/35);
-  if(t<215) return mix("#D9A25A","#9A6434",(t-200)/15); return mix("#9A6434","#3A2A20",(t-215)/25); }
+function phase(t){ return t<20?0:t<180?1:t<215?2:3; }
+function breadColor(t){ if(t<180) return BREAD; if(t<203) return mix(BREAD,"#D9A25A",(t-180)/23);
+  if(t<215) return mix("#D9A25A","#9A6434",(t-203)/12); return mix("#9A6434","#3A2A20",(t-215)/25); }
 const PHASES=["Nagrzewanie","Woda paruje","Brązowienie","Przypalanie"];
 function drawBrown(cv,t){ const ctx=setup(cv); if(!ctx) return; const ph=phase(t);
   sliceFace(ctx,36,46,100,112,breadColor(t));
@@ -333,7 +333,7 @@ function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=
 }
 
 // ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
-const tRel=n=>40+30*(n-1), THR=.8, TAX=300;
+const tRel=n=>130+13*(n-1), THR=.8, TAX=300;
 function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
   // pokrętło
   const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);

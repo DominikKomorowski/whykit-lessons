@@ -17,7 +17,7 @@ const TX={
  tomorrow:["Jutro","Tomorrow"], soon:["Wkrótce","Coming soon"], nextLesson:["Następna lekcja","Next lesson"], share:["Udostępnij lekcję","Share this lesson"],
  done:["Lekcja ukończona","Lesson completed"], behind:["Ta lekcja jest za Tobą","You've finished this lesson"], quizSkipped:["Quiz pominięty.","Quiz skipped."],
  yourScore2:["Twój wynik z quizu","Your quiz score"], resume:["Kontynuuj od miejsca przerwy","Continue where you left off"], again:["Przejdź jeszcze raz","Go through it again"],
- onlyQuiz:["Tylko quiz","Quiz only"], factSum:["Ciekawostka i podsumowanie","Fun fact and summary"], back:["Wróć","Back"]};
+ onlyQuiz:["Tylko quiz","Quiz only"], factSum:["Ciekawostka i podsumowanie","Fun fact and summary"], back:["Wróć","Back"], dragHint:["Przesuń palcem po rysunku","Slide your finger across the drawing"]};
 const EN=()=>/^en/i.test(document.documentElement.lang||"");
 const tr=(k,v)=>{ let s=(TX[k]||[k,k])[EN()?1:0]; for(const x in (v||{})) s=s.replace("{"+x+"}",v[x]); return s; };
 // ---------- kolory i rysowanie ----------
@@ -82,12 +82,29 @@ function setToggle(id,v){ const t=toggles[id]; if(!t||t.get()==!!v) return; cons
 // współrzędne jak przy rysowaniu (szerokość 360). Pionowe przesunięcie poza strefami „y” przewija stronę.
 const hots=new Map();
 function hot(cv,list){ if(typeof cv=="string") cv=document.getElementById(cv); hots.set(cv,list);
-  // hides:[id] — kontrolka chowa się wizualnie (zostaje dla VoiceOver); SUWAKI nigdy się nie chowają (decyzja Dominika 20.12: pod wykresem zawsze suwak); hint — krótka notka pod rysunkiem
+  // hides:[id] — kontrolka chowa się wizualnie (zostaje dla VoiceOver); o SUWAKACH decyduje sliderRule() w start(); hint — krótka notka pod rysunkiem
   const card=cv.closest(".card")||cv; let box=card.nextElementSibling&&card.nextElementSibling.classList.contains("hints")?card.nextElementSibling:null;
-  list.forEach(z=>{ (z.hides||[]).forEach(id=>{ const el=document.getElementById(id); if(!el||el.type=="range") return; el.classList.add("sr-only"); el.setAttribute("tabindex","-1");
+  list.forEach(z=>{ (z.hides||[]).forEach(id=>{ const el=document.getElementById(id); if(!el||el.type=="range") return; /* suwaki: sliderRule() */ el.classList.add("sr-only"); el.setAttribute("tabindex","-1");
       const sc=el.nextElementSibling; if(sc&&sc.classList.contains("scale")) sc.classList.add("sr-only"); });
     if(z.hint){ if(!box){ box=document.createElement("div"); box.className="hints"; box.setAttribute("aria-hidden","true"); card.after(box); }
       const h=document.createElement("div"); h.className="hint"; h.textContent=z.hint; box.append(h); } }); }
+// Suwak pod wykresem (decyzja Dominika 20.12, wersja 2): widoczny TYLKO, gdy jedyną interakcją z wykresem jest przeciąganie palcem.
+// Gdy ekran ma inny kontroler (pokrętło = drag "rot", stuknięcie, pociągnięcie, przełącznik/przycisk), suwak chowa się wizualnie (zostaje dla VoiceOver).
+function sliderRule(){
+  document.querySelectorAll("main>section").forEach(sec=>{
+    const ranges=[...sec.querySelectorAll("input[type=range]")]; if(!ranges.length) return;
+    const cvs=[...sec.querySelectorAll("canvas")], zones=cvs.flatMap(cv=>hots.get(cv)||[]);
+    const knob=d=>d&&d.axis=="rot"&&Math.abs(d.cx)<1000; // „rot” z dalekim środkiem to zwykłe przeciąganie w linii (np. dragY)
+    const other=zones.some(z=>z.tap||z.pull||knob(z.drag))||!!sec.querySelector("button.chip");
+    if(!other) return;
+    ranges.forEach(el=>{ el.classList.add("sr-only"); el.setAttribute("tabindex","-1");
+      const sc=el.nextElementSibling; if(sc&&sc.classList.contains("scale")) sc.classList.add("sr-only"); });
+    const dragHint=zones.some(z=>z.drag&&z.hint);
+    if(!dragHint&&cvs[0]){ const card=cvs[0].closest(".card")||cvs[0];
+      let box=card.nextElementSibling&&card.nextElementSibling.classList.contains("hints")?card.nextElementSibling:null;
+      if(!box){ box=document.createElement("div"); box.className="hints"; box.setAttribute("aria-hidden","true"); card.after(box); }
+      const h=document.createElement("div"); h.className="hint"; h.textContent=tr("dragHint"); box.prepend(h); } });
+}
 function local(cv,e){ const r=cv.getBoundingClientRect(), k=360/r.width; return {x:(e.clientX-r.left)*k, y:(e.clientY-r.top)*k, k}; }
 function zoneAt(cv,p){ return (hots.get(cv)||[]).find(z=>p.x>=z.x&&p.x<=z.x+z.w&&p.y>=z.y&&p.y<=z.y+z.h); }
 function setSlider(sl,v){ v=Math.max(+sl.min,Math.min(+sl.max,v)); const st=+(sl.step||1)||1; v=Math.round(v/st)*st;
@@ -266,6 +283,7 @@ function start(){
   screens=[...document.querySelectorAll("main>section")]; bar=document.getElementById("bar"); back=document.getElementById("back");
   screens.forEach((s,i)=>s.hidden=i>0);
   document.querySelectorAll("main section canvas").forEach(touchCanvas);
+  sliderRule();
   document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>{ haptic("light"); next(); }));
   back.addEventListener("click",()=>{ if(!hist.length) return; haptic("light"); show(hist.pop(),false); });
   feedbackUI(); endExtras(); deeperUI(); detailsScroll();

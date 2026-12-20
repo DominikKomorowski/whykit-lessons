@@ -1,5 +1,5 @@
 {
- "catalog_version": 36,
+ "catalog_version": 42,
  "lessons": [
   {
    "number": 1,
@@ -151,13 +151,13 @@
    "release_date": "2026-12-06",
    "min_schema_version": 2,
    "path": "006-touchscreen.html",
-   "sha256": "5421d4e3b7619bd204da27b863acb2c0d8e86829d514c1e1ffef060de839e176",
-   "bytes": 25715,
+   "sha256": "c59031539ff7db1469dcc5a62b6368e1bd6795aa95675ec52436e34225deb1f6",
+   "bytes": 25728,
    "icon": "hand.tap.fill",
    "en": {
     "path": "006-touchscreen.en.html",
-    "sha256": "d8cbd2f136e89266c82859dece9289e4239ac35ff61666976b29b9b14867fb5e",
-    "bytes": 26376
+    "sha256": "0eff5da00a820eac831ac54f0c158aff8c2fc34ba427ce4cf8dae691651fcc8c",
+    "bytes": 26385
    },
    "tell": {
     "pl": "Ekran dotykowy w twoim telefonie najpewniej nie wie, jak mocno go naciskasz.",
@@ -235,13 +235,13 @@
    "release_date": "2026-12-09",
    "min_schema_version": 2,
    "path": "009-electric-kettle.html",
-   "sha256": "40faa1dcc781e470282c822c1d5fcc23f6ba0800d917ee8c332ee1a89ea74a88",
-   "bytes": 27919,
+   "sha256": "f463cd819083da39047da80c9e95c1e3c6ab895bb071741cf42eae0fe7f4d714",
+   "bytes": 27972,
    "icon": "cup.and.heat.waves.fill",
    "en": {
     "path": "009-electric-kettle.en.html",
-    "sha256": "1e58958f23e40e694c08c301b9d874ad5dd2d41752b42df652af5a53b84b1be5",
-    "bytes": 28510
+    "sha256": "98bfc34d8bf025341ecf8a317e6ed80eb4ccf70ee3e335c54ddb93dfaedbfbe5",
+    "bytes": 28563
    },
    "tell": {
     "pl": "Czajnik z otwartą pokrywą może się nie wyłączyć. Wiesz czemu?",
@@ -543,17 +543,17 @@
    "release_date": "2026-12-20",
    "min_schema_version": 2,
    "path": "020-toaster.html",
-   "sha256": "44b8d32039a8f1c0ea099eacbcf5b95235a4ba9bcaca5dad7d9637b8a7a007f0",
-   "bytes": 31973,
+   "sha256": "a5388226cf31ff58c773cfbc86f1793e1ad5ae5b84e267d94656eb77c4441f3d",
+   "bytes": 32138,
    "icon": "heater.vertical.fill",
    "en": {
     "path": "020-toaster.en.html",
-    "sha256": "59cdd161b36f31cee38073cf282fd2e2922d78dcd4bbed626d2484166f5ec6ff",
-    "bytes": 32383
+    "sha256": "e33a3c065cdb7837d71275472952e16ad254447d403bad75a0f2cd196fdb222f",
+    "bytes": 32469
    },
    "tell": {
-    "pl": "Za ciemniejszą drugą partię tostów odpowiada zegar w tosterze.",
-    "en": "Second batch of toast darker than the first? Blame the toaster’s timer."
+    "pl": "Druga partia tostów wychodzi ciemniejsza, bo zegar nie wie, że toster jest już gorący.",
+    "en": "The second batch of toast comes out darker because the timer doesn’t know the toaster is already hot."
    },
    "cover": {
     "path": "covers/020.png",
@@ -901,8 +901,8 @@
  "assets": [
   {
    "path": "kit.js",
-   "sha256": "4ba4afb7568bfda325f46eb0c594010e8effbe5597c2b7f3aa82f4b20ade7e77",
-   "bytes": 28776
+   "sha256": "6e78f94aa321642a19ff34861579e236a97074612b51d89a724de1ad98be5c69",
+   "bytes": 30370
   },
   {
    "path": "kit.css",

@@ -17,7 +17,7 @@
 <section id="s-hook">
   <p class="tag">Lesson #009 · Kitchen</p>
   <h1>How does a kettle know the water is boiling?</h1>
-  <p>A kettle has no screen and no clock. Many models have no electronics at all. Yet shortly after the water boils, it goes “click” by itself and stops heating.</p>
+  <p>A simple kettle has no screen and no clock. Classic models have no electronics at all. Yet shortly after the water boils, it goes “click” by itself and stops heating.</p>
   <div class="card"><canvas id="cv-hook" data-h="0.86" aria-label="A kettle in cross-section: the water boils, then the switch snaps"></canvas></div>
   <button class="btn primary next">Next</button>
 </section>
@@ -26,9 +26,9 @@
   <h2>What do you think?</h2>
   <p>Something in the kettle gives the signal: “the water is boiling, stop heating.” What is it?</p>
   <div id="q-guess" data-correct="1">
-    <button class="opt" data-i="0">A sensor in the water that detects 100 °C</button>
-    <button class="opt" data-i="1">Steam that travels through a tube to the switch</button>
-    <button class="opt" data-i="2">A timer that counts the time since switch-on</button>
+    <button class="opt" data-i="0">A sensor in the water that detects boiling</button>
+    <button class="opt" data-i="1">Steam from the boiling water that trips a switch</button>
+    <button class="opt" data-i="2">A timer that counts the heating time</button>
   </div>
   <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we follow the steam's path.</p>
   <button class="btn primary next" disabled>Next</button>
@@ -65,15 +65,15 @@
 
 <section id="s-steam" hidden>
   <h2>Steam carries the message</h2>
-  <p>Before the water boils, there's very little steam. When it boils, there's suddenly a lot. Under a closed lid it has nowhere to escape, so it flows through the tube straight onto the bimetal disc.</p>
-  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Use the slider to see how steam switches off the heating element." data-no="Your guess: “{typ}”. A classic kettle has no sensor in the water and no timer, which couldn't know how much water you poured in anyway. The signal comes from steam. Check it with the slider."></div>
+  <p>Before the water boils, there's very little steam. When it boils, there's suddenly a lot. Under a closed lid most of the steam has nowhere to escape, so it flows through the tube straight onto the bimetal disc.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Slide your finger across the drawing to see how steam switches off the heating element." data-no="Your guess: “{typ}”. A classic kettle has no sensor in the water and no timer, which couldn't know how much water you poured in anyway. The signal comes from steam. Slide your finger across the drawing."></div>
   <div class="card"><canvas id="cv-steam" data-h="1.05" aria-label="The kettle heats the water, steam flows through the tube to the disc"></canvas></div>
   <div class="center"><span class="readout" id="ro-steam">Time 0:00 · water 20 °C</span></div>
   <input type="range" id="sl-steam" min="0" max="240" value="0" step="1" aria-label="Heating time">
   <div class="scale"><span>0:00</span><span>2:00</span><span>4:00</span></div>
   <button class="chip" id="tg-lid" aria-pressed="false">Open the lid</button>
   <p class="sub" id="tx-steam" style="margin-top:12px;min-height:6em">Slide your finger to the right across the drawing: time passes and the element heats the water. Tap the lid to open it.</p>
-  <p>The disc snaps at a temperature clearly below 100 °C. Before boiling there's too little steam to heat it that far, while hot steam from boiling water does it quickly. That's why a kettle also switches off high in the mountains, where water boils at a lower temperature.</p>
+  <p>The disc snaps at a temperature clearly below 100 °C. Before boiling there's too little steam to heat it that far, while hot steam from boiling water does it quickly. That's why a kettle also switches off in the mountains, where water boils at a lower temperature, as long as it is still above the disc's threshold.</p>
   <details><summary>Deeper: how long it takes</summary><div>
     <p>To heat 1 liter of water by 1 °C takes about 4.2 kJ of energy. From 20 to 100 °C that's about 335 kJ. A 2 kW element delivers 2 kJ per second, so it takes about 170 seconds, almost 3 minutes. In a real kettle it takes a bit longer, because some heat escapes.</p>
   </div></details>
@@ -82,11 +82,11 @@
 
 <section id="s-dry" hidden>
   <h2>A second guard: a kettle with no water</h2>
-  <p>What if someone switches on an empty kettle? There's no water to boil, so there's no steam either. The disc by the tube won't feel anything.</p>
+  <p>What if someone switches on an empty kettle? There's no water to boil, so there's no steam either. The disc by the tube gets no steam signal.</p>
   <p>An element with no water overheats very quickly. That's why right next to it, under the base, sits a second bimetal. When the base gets too hot, it snaps too and cuts the current.</p>
   <p>The same thing saves the kettle when the water boils away completely. The steam says “the water is boiling,” and the lower bimetal says “the base is overheating.”</p>
   <details><summary>Deeper: a backup for the backup</summary><div>
-    <p>Some designs have two bimetals under the base. The second snaps at a higher temperature and kicks in if the first one fails, for example if its contacts stick together.</p>
+    <p>Some designs have two bimetals under the base. The second snaps at a higher temperature and kicks in if the first one fails.</p>
   </div></details>
   <button class="btn primary next">Next</button>
 </section>
@@ -115,7 +115,7 @@
 <section id="s-q2" hidden class="quiz">
   <p class="tag">Question 2 of 5</p>
   <h2>A mountain hut</h2>
-  <p>High in the mountains, water boils at a temperature below 100 °C. What will an ordinary kettle do there?</p>
+  <p>In a mountain hut at about 2,500 m, water boils at about 92 °C. What will an ordinary kettle do there?</p>
   <div class="q" data-correct="0">
     <button class="opt">It will switch off, because the disc snaps below 100 °C</button>
     <button class="opt">It won't switch off, because the water never reaches 100 °C</button>
@@ -130,7 +130,7 @@
   <h2>An empty kettle</h2>
   <p>Someone switched on a kettle with no water. There's no steam at all. What will switch off the element?</p>
   <div class="q" data-correct="1">
-    <button class="opt">The disc by the tube, because it feels hot air</button>
+    <button class="opt">The disc by the tube, because it senses steam</button>
     <button class="opt">The bimetal under the base, when the base overheats</button>
     <button class="opt">Nothing, the kettle will heat until you turn it off</button>
   </div>
@@ -166,7 +166,7 @@
 
 <section id="s-fact" hidden>
   <h2>One last fun fact</h2>
-  <p>The first fully automatic kettle, the K1, was released by the British company Russell Hobbs in 1955. It was switched off by exactly this: a bimetal heated by steam from a tube. Other makers later adopted the idea, and it still works in kettles today.</p>
+  <p>The first fully automatic kettle, the K1, was released by the British company Russell Hobbs in 1955. It switched itself off once the water boiled. A similar principle, steam and a bimetal, still works in kettles today.</p>
   <button class="btn primary next">Next</button>
 </section>
 
@@ -178,15 +178,15 @@
     <li>A bimetal is two joined metals that expand differently when heated. That's why they bend. Two layers of the same metal wouldn't bend.</li>
     <li>A bimetal disc doesn't bend smoothly, it suddenly snaps. That lets it pull the contact apart quickly and reliably and cut the current.</li>
     <li>The “water is boiling” signal comes from steam: it flows through the tube to the disc. With the lid open, steam escapes and the kettle may not switch off.</li>
-    <li>The disc snaps below 100 °C, so the kettle works in the mountains too. An empty kettle is switched off by the second bimetal, under the base.</li>
+    <li>The disc snaps below 100 °C, so the kettle works in the mountains too, as long as water boils above the disc's threshold. An empty kettle is switched off by the second bimetal, under the base.</li>
   </ul>
   <details><summary>Sources</summary><div class="note">
     <p>Power 2–3 kW, element sealed in the base, bimetal heated by steam from a tube, threshold clearly below 100 °C and operation in the mountains, Russell Hobbs K1 (1955): https://en.wikipedia.org/wiki/Kettle</p>
     <p>Bimetal: two metals with different expansion, steel with copper or brass: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
     <p>Kettle steam switch: steam inlet opening, domed bimetal disc that snaps and opens the contacts, return about 30 °C below the threshold, manual button: https://patents.google.com/patent/US6914514</p>
-    <p>Fast snap independent of the speed of movement and a clean break of the circuit: https://en.wikipedia.org/wiki/Miniature_snap-action_switch</p>
+    <p>The bimetal disc snaps and opens the contacts: https://patents.google.com/patent/US6914514</p>
     <p>Protection against heating without water: bimetals by the element, a second one as a backup at a higher temperature: https://patents.google.com/patent/US4539468A/en</p>
-    <p>The lid must be closed for the kettle to switch off: https://help.dualit.com/en-US/classic-kettle-support-255899</p>
+    <p>The lid should be firmly closed (a tip for a kettle that does not switch off): https://help.dualit.com/en-US/classic-kettle-support-255899</p>
     <p>Specific heat of water about 4.2 kJ per kilogram per degree: https://en.wikipedia.org/wiki/Specific_heat_capacity</p>
   </div></details>
   <button class="btn primary" id="finish">Back to Howbit</button>
@@ -305,7 +305,7 @@ function drawBi(cv,T){ const ctx=setup(cv); if(!ctx) return;
   callout(ctx,"Contact",330,262,TIP+5,AY+8);
   const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
   dot(20,326,closed?C.ok:C.bad); text(ctx,(closed?"Current: flowing":"Current: cut off").toUpperCase(),30,326,{size:12.5,weight:700});
-  text(ctx,`Threshold: ${SNAP} °C`.toUpperCase(),342,326,{size:12.5,weight:700,align:"right",color:C.sub});
+  text(ctx,`E.g. threshold: ${SNAP} °C`.toUpperCase(),342,326,{size:12.5,weight:700,align:"right",color:C.sub});
   return closed; }
 
 // ---------- para: symulacja czasu grzania ----------
