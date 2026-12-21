@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>How does your satnav know about traffic jams?</title>
+<script type="application/json" id="meta">{"number":48,"slug":"traffic-map","title":{"pl":"Skąd nawigacja wie o korku?","en":"How does your satnav know about traffic jams?"},"release_date":"2027-01-17","icon":"car.fill","category":"Transport","tell":"The map hears about jams from the phones of drivers who are stuck in them right now."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #048 · Transport</p>
+  <h1>How does your satnav know about traffic jams?</h1>
+  <p>You're driving along happily with an empty road ahead. Suddenly the satnav says: traffic jam in two kilometres, take another route. How does it know?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="A map with a route: the stretch ahead of the car turns red"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Drive on</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Who most often tells the satnav about a jam?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Cameras above the road that count cars</button>
+    <button class="opt" data-i="1">Satellites that photograph the streets from above</button>
+    <button class="opt" data-i="2">The phones of people who are already there</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-phones" hidden>
+  <h2>Phones as sensors</h2>
+  <p>A phone with navigation switched on keeps checking where it is. From two positions in a row you can work out the speed: how many metres it covered and in what time.</p>
+  <p>If you agree, your phone sends this data to the company that makes the map. It collects it from very many people, without your name on it, and works out an average for every stretch of road. What counts is what most people do, not one phone.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. Many drivers' phones send their location. When they all slow down, the map works out that there's a jam." data-no="Your guess: “{typ}”. Not quite. Cameras and sensors help on some roads, and satellites don't track cars live. Most of the information comes from drivers' phones."></div>
+  <div class="card"><canvas id="cv-phones" data-h="0.84" aria-label="A street with cars: the more phones send data, the more reliable the result"></canvas></div>
+  <div class="center"><span class="readout" id="ro-phones">Phones: 1</span></div>
+  <input type="range" id="sl-phones" min="0" max="10" step="1" value="1" aria-label="How many phones are sending data">
+  <div class="scale"><span>0</span><span>5</span><span>10</span></div>
+  <p class="sub" id="tx-phones" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-color" hidden>
+  <h2>Where the colour on the map comes from</h2>
+  <p>Speed alone isn't enough. 40 km/h on a narrow street is good going, but on a motorway it's a jam.</p>
+  <p>So the map compares how fast cars are going now with how fast people drive there when the road is empty. The bigger the gap, the closer to red.</p>
+  <div class="card"><canvas id="cv-color" data-h="0.84" aria-label="Motorway and street: the same speed gives different colours on the map"></canvas></div>
+  <div class="center"><span class="readout" id="ro-speed">Cars at: 40 km/h</span></div>
+  <input type="range" id="sl-speed" min="10" max="120" step="5" value="40" aria-label="Speed of the cars">
+  <div class="scale"><span>10</span><span>65</span><span>120</span></div>
+  <p class="sub" id="tx-speed" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The colour thresholds are examples. Every map has its own.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-hist" hidden>
+  <h2>Guessing what will happen in an hour</h2>
+  <p>The map also remembers what happened before. It knows what a road is usually like on each day of the week and at each time of day.</p>
+  <p>When you set off on a longer trip, it's not just the jam there now that matters. What counts is what it will be like when you get there. So the map combines what's happening now with how the road looked in previous weeks.</p>
+  <div class="card"><canvas id="cv-hist" data-h="0.86" aria-label="Graph of the typical speed on a road over a day: it drops in the morning and afternoon"></canvas></div>
+  <div class="center"><span class="readout" id="ro-hour">Leaving: 6:00</span></div>
+  <input type="range" id="sl-hour" min="5" max="22" step="1" value="6" aria-label="Departure time">
+  <div class="scale"><span>5:00</span><span>13:00</span><span>22:00</span></div>
+  <p class="sub" id="tx-hour" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">An example working day on a road into a big city.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-route" hidden>
+  <h2>Longer, but quicker</h2>
+  <p>Knowing the speed on every stretch, the satnav works out the journey time for different roads and suggests the quickest.</p>
+  <p>That's why it sometimes sends you the long way round. More kilometres, but fewer minutes.</p>
+  <div class="card"><canvas id="cv-route" data-h="0.86" aria-label="Two routes: a shorter one through a jam and a longer but empty one"></canvas></div>
+  <button class="chip" id="tg-route" aria-pressed="false">Work out time</button>
+  <details><summary>Going deeper: what if everyone takes the detour?</summary><div>
+  <p>Then it gets crowded there too. Cars on the detour slow down, the map notices and changes the journey time. Some drivers will then be sent back to the main road.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about traffic jams on the map. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>An empty country road</h2>
+  <p>A fallen tree has blocked a road, but nobody has driven there for an hour. The map shows nothing. Why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Because the map only shows a jam the next day</button>
+    <button class="opt">Because there were no phones that could slow down</button>
+    <button class="opt">Because in the countryside the map only shows main roads</button>
+  </div>
+  <div class="fb" hidden data-ok="Without moving phones, the map has no way of knowing. It has to wait until someone drives there or reports the obstacle." data-no="The map works live and shows small roads too, but it can't see obstacles. It sees phones slowing down, and there weren't any."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A bus at a stop</h2>
+  <p>One phone is standing still while ten next to it are moving normally. What will the map show?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Free-flowing traffic, because most are moving</button>
+    <button class="opt">A jam, because someone has already stopped</button>
+    <button class="opt">Nothing, until they all drive the same way</button>
+  </div>
+  <div class="fb" hidden data-ok="A single stationary phone could be someone at a bus stop. What most phones do is what counts." data-no="The map doesn't trust a single phone, and it doesn't wait for them all to agree. It looks at what most are doing."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>50 an hour</h2>
+  <p>On two roads cars are doing 50 km/h. One shows green, the other red. How can that be?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">There are more cars on the red one</button>
+    <button class="opt">There are fewer phones on the green one</button>
+    <button class="opt">On the red one people usually drive much faster</button>
+  </div>
+  <div class="fb" hidden data-ok="The map compares the speed with what is normal on that road." data-no="The colour isn't set by the number of cars or phones, but by the speed compared with what's usual on that road."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Leaving at 15:00</h2>
+  <p>At 15:00 the road is empty, yet the satnav still adds 20 minutes. How does it know?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It has been given the traffic light timings for the whole route</button>
+    <button class="opt">It remembers that a jam usually starts around this time</button>
+    <button class="opt">It adds a safety margin to every route</button>
+  </div>
+  <div class="fb" hidden data-ok="Before you get there, the afternoon rush will begin. The map knows it from previous weeks." data-no="The map doesn't add a fixed margin. It uses what this road was like at this time before."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A detour</h2>
+  <p>The satnav suggests a route that is 4 km longer. What does that most likely mean?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Cars on the shorter road are going much more slowly</button>
+    <button class="opt">The satnav prefers big roads, even when the trip takes longer</button>
+    <button class="opt">There are fewer phones on the shorter one, so the map doesn't know it</button>
+  </div>
+  <div class="fb" hidden data-ok="The satnav compares minutes, not kilometres." data-no="A satnav usually looks for the shortest time. If it picks the longer road, the shorter one must be much slower."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In 2020 an artist from Berlin announced that he had put 99 phones in a small handcart and pulled it slowly through the streets. On the map on a phone, the streets he walked down turned red.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know who warns you about traffic jams."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Drivers' phones send their location, and the map works out speed from it.</li>
+    <li>One phone isn't enough. What counts is what most of them do.</li>
+    <li>The colour depends on how slow it is compared with an empty road.</li>
+    <li>The map remembers previous weeks, and that helps it predict.</li>
+    <li>A satnav usually picks the shortest time, not the shortest road.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Phone data, patterns from the past and prediction: https://blog.google/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/; https://en.wikipedia.org/wiki/Google_Traffic</p>
+    <p>Cars and phones as traffic sensors: https://en.wikipedia.org/wiki/Floating_car_data</p>
+    <p>Colour and speed on an empty road: https://docs.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data; https://docs.tomtom.com/route-monitoring/documentation/user-guide/route-results/segment-information</p>
+    <p>The handcart with 99 phones in Berlin: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/google/2020/02/03/artist-fakes-google-maps-traffic-jam-with-99-phones/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const MAP="#E6EBDD", ROAD="#FFFFFF", G="#36A35A", Y="#E3A21A", R="#D9483B";
+function car(ctx,x,y,col,a=0,s=1){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.scale(s,s); emboss(ctx,rr(-17,-9,34,18,6),col,2); ctx.fillStyle="rgba(255,255,255,.65)"; ctx.fill(rr(3,-6,7,12,2)); ctx.fill(rr(-12,-6,5,12,2)); ctx.restore(); }
+function line(ctx,pts,col,w){ ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineCap=ctx.lineJoin="round"; ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); ctx.lineCap="butt"; ctx.lineJoin="miter"; }
+flip("s-hook","cv-hook","tg-hook",["Drive on","Start over"],"Tap to drive on",1200,(ctx,p)=>{ inset(ctx,8,8,344,243,16); ctx.save(); ctx.clip(rr(8,8,344,243,16)); ctx.fillStyle=MAP; ctx.fillRect(8,8,344,243); ctx.fillStyle="#D3DFC2"; ctx.fill(rr(34,30,86,60,10)); ctx.fill(rr(230,170,90,60,10)); line(ctx,[[0,190],[200,190],[200,0]],ROAD,24); line(ctx,[[200,70],[360,70]],ROAD,18); line(ctx,[[100,190],[100,130],[200,130]],ROAD,12); line(ctx,[[0,190],[200,190],[200,130]],"#5A8BC8",10); line(ctx,[[200,130],[200,0]],p>.6?R:"#5A8BC8",10); ctx.restore(); car(ctx,lerp(40,150,smooth(p)),190,"#2F6FB5"); if(p>.6){ emboss(ctx,rr(222,96,118,42,10),"#FFFFFF",3); text(ctx,"jam in 2 km",281,117,{size:13,weight:800,align:"center",color:R}); } });
+let sd=5; const rn=()=>{ sd=(sd*9301+49297)%233280; return sd/233280; }; const CARS=Array.from({length:10},(_,i)=>({x:46+(i%5)*63+rn()*12,y:i<5?104:148,v:[8,31,11,7,12,9,10,13,8,11][(i+1)%10]})), ORD=[3,6,8,0,1,5,9,2,7,4];
+slide("s-phones","cv-phones","phones","Swipe right: more phones",(ctx,n)=>{ inset(ctx,8,8,344,286,16); ctx.fillStyle="#6B7583"; ctx.fill(rr(20,78,320,96,6)); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2; ctx.setLineDash([14,12]); ctx.beginPath(); ctx.moveTo(24,126); ctx.lineTo(336,126); ctx.stroke(); ctx.setLineDash([]); const on=ORD.slice(0,n); CARS.forEach((c,i)=>{ const s=on.includes(i); car(ctx,c.x,c.y,s?"#5A8BC8":"#B9C0C8"); if(s){ const y=i<5?56:196; text(ctx,String(c.v),c.x,y,{size:13,weight:800,align:"center",color:"#2F6FB5"}); ctx.strokeStyle="#5A8BC8"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(c.x,i<5?66:186); ctx.lineTo(c.x,i<5?92:160); ctx.stroke(); } });
+  text(ctx,"SPEED IN KM/H",24,32,{size:12.5,weight:700,color:C.sub}); const v=on.map(i=>CARS[i].v).sort((a,b)=>a-b), avg=n?Math.round(v.reduce((a,b)=>a+b,0)/n):0; text(ctx,n?"average "+avg+" km/h":"no data",180,234,{size:18,weight:800,align:"center"}); text(ctx,n<1?"the map knows nothing":n<3?"it could be chance":n<6?"looks like a jam":"definitely a jam",180,264,{size:13.5,weight:800,align:"center",color:n<3?C.sub:R});
+},n=>["Phones: "+n,n<1?"Without phones the map doesn't know what's happening here.":n<3?"One or two slow phones could be someone looking for a parking space.":n<6?"Several phones have slowed down at once. That means something.":"Almost everyone is going slowly. One faster car won't change that.",n<1?0:n<3?1:n<6?2:3]);
+const zone=(v,f)=>v/f>.75?0:v/f>.45?1:2, ZC=[G,Y,R], ZN=["flowing","slower","jam"];
+slide("s-color","cv-color","speed","Swipe sideways: change the speed",(ctx,v)=>{ inset(ctx,8,8,344,286,16); [["Motorway","if empty: 120",120,24],["Narrow street","if empty: 40",40,152]].forEach(([n,s,f,y])=>{ const w=Math.min(v,f), z=zone(w,f); ctx.fillStyle=MAP; ctx.fill(rr(24,y,312,112,10)); text(ctx,n,38,y+20,{size:14,weight:800}); text(ctx,s,322,y+20,{size:12.5,weight:700,align:"right",color:C.sub}); line(ctx,[[44,y+54],[316,y+54]],ROAD,24); line(ctx,[[44,y+54],[316,y+54]],ZC[z],14); text(ctx,"now "+w+" km/h",38,y+92,{size:13,weight:700}); text(ctx,ZN[z],322,y+92,{size:14,weight:800,align:"right",color:["#1F7A3E","#96650A",R][z]}); });
+},v=>["Cars at: "+v+" km/h",v<=15?"This slow means a jam on both roads.":v<=30?"A bit slower than usual on the narrow street, and a jam on the motorway.":v<=50?"Normal pace on the narrow street, but a jam on the motorway.":v<=90?"Still slower than usual on the motorway. On the street nobody goes above 40.":"Both are flowing. For the street, the drawing stops at 40 km/h.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
+const TYP=[62,60,44,24,30,46,52,52,50,44,32,22,26,42,54,58,60,62], tv=h=>TYP[h-5], hh=h=>h+":00", mins=h=>Math.round(20/tv(h)*60);
+slide("s-hist","cv-hist","hour","Swipe sideways: change the time",(ctx,h)=>{ inset(ctx,8,8,344,293,16); text(ctx,"USUAL SPEED",24,30,{size:12.5,weight:700,color:C.sub}); for(let i=5;i<=22;i++){ const x=30+(i-5)*17.2, t=tv(i)*2.25; ctx.globalAlpha=i==h?1:.42; ctx.fillStyle=ZC[zone(tv(i),62)]; ctx.fill(rr(x,206-t,13,t,4)); ctx.globalAlpha=1; } [5,9,13,17,22].forEach(i=>text(ctx,String(i),36.5+(i-5)*17.2,222,{size:12,weight:700,align:"center",color:C.sub})); const x=36.5+(h-5)*17.2; ctx.fillStyle=C.ink; ctx.beginPath(); ctx.moveTo(x,206-tv(h)*2.25-5); ctx.lineTo(x-6,206-tv(h)*2.25-14); ctx.lineTo(x+6,206-tv(h)*2.25-14); ctx.fill();
+  text(ctx,"20 km takes about "+mins(h)+" min",180,262,{size:17,weight:800,align:"center"});
+},h=>{ const z=zone(tv(h),62), a=h<11; return ["Leaving: "+hh(h),z==0?"It's usually quiet at this time.":z==1?"Cars usually go more slowly here then.":a?"The morning rush, the busiest time. The map expects it before it starts.":"The afternoon rush. The map knows it from previous weeks.",z*2+(a?0:1)]; });
+flip("s-route","cv-route","tg-route",["Work out time","Show distance"],"Tap to work out the time",400,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const t=p>.5; ctx.fillStyle=MAP; ctx.fill(rr(20,20,320,196,10)); const A=[[52,176],[308,176]], B=[[52,176],[52,66],[308,66],[308,176]]; [A,B].forEach(q=>line(ctx,q,ROAD,20)); line(ctx,B,t?G:"#9FB4CC",10); line(ctx,A,t?R:"#5A8BC8",10); [[52,176,"A"],[308,176,"B"]].forEach(([x,y,n])=>{ ctx.beginPath(); ctx.arc(x,y,15,0,7); ctx.fillStyle="#2A3340"; ctx.fill(); text(ctx,n,x,y,{size:14,weight:800,align:"center",color:"#FFFFFF"}); }); const tag=(y,s,c)=>{ emboss(ctx,rr(126,y-15,108,30,8),"#FFFFFF",2); text(ctx,s,180,y,{size:14,weight:800,align:"center",color:c}); }; tag(66,t?"12 min":"9 km",t?"#1F7A3E":C.ink); tag(176,t?"30 min":"6 km",t?R:C.ink); text(ctx,t?"the detour wins by 18 minutes":"the lower road is 3 km shorter",180,246,{size:14,weight:800,align:"center",color:t?C.ok:C.ink}); text(ctx,t?"9 km at 45 km/h, 6 km at 12 km/h":"which would you take?",180,272,{size:12.5,weight:700,align:"center",color:C.sub}); });
+
+K.start();
+</script>
+</body></html>

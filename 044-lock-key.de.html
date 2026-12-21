@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Woher weiß das Schloss, dass es dein Schlüssel ist?</title>
+<script type="application/json" id="meta">{"number":44,"slug":"lock-key","title":{"pl":"Skąd zamek wie, że to twój klucz?","en":"How does a lock know it's your key?","de":"Woher weiß das Schloss, dass es dein Schlüssel ist?"},"release_date":"2027-01-13","icon":"key.fill","category":"Zuhause","tell":"Ein Türschloss misst die Zacken des Schlüssels mit kleinen Stiften. Eine ähnliche Idee kannten schon die alten Ägypter."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #044 · Zuhause</p>
+  <h1>Woher weiß das Schloss, dass es dein Schlüssel ist?</h1>
+  <p>Der Schlüssel vom Nachbarn geht leicht und ganz in dein Schloss. Er sieht fast genauso aus. Trotzdem dreht er sich keinen Millimeter.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Zwei ähnliche Schlüssel im Schloss: Einer dreht sich, der andere nicht"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Anderer Schlüssel</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Was prüft im Schloss den Schlüssel?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Ein Magnet, der das Metall des Schlüssels erkennt</button>
+    <button class="opt" data-i="1">Ein einzelner Knopf ganz hinten, den die Spitze drückt</button>
+    <button class="opt" data-i="2">Kleine Stifte, die auf seinen Zacken stehen</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen gleich darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-pins" hidden>
+  <h2>Stifte auf Federn</h2>
+  <p>Im Schloss sitzt der Zylinderkern, eine Walze, in die du den Schlüssel steckst. Damit die Tür aufgeht, muss sich der Kern drehen.</p>
+  <p>Daran hindern ihn mehrere Stiftpaare in einer Reihe. Federn drücken sie nach unten. Ohne Schlüssel steckt der obere Stift jedes Paars halb im Kern und halb darüber, wie ein kleiner Riegel.</p>
+  <div class="card"><canvas id="cv-pins" data-h="0.86" aria-label="Schnitt durchs Schloss: Stifte auf Federn sperren den Kern, der Schlüssel hebt sie unterschiedlich hoch"></canvas></div>
+  <button class="chip" id="tg-pins" aria-pressed="false">Reinstecken</button>
+  <p class="note">Die Zeichnung ist vereinfacht. So funktionieren viele normale Türschlösser.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-cut" hidden>
+  <h2>Alles hängt an einer Linie</h2>
+  <p>Bei jedem Stiftpaar gibt es eine Stelle, an der der untere Stift den oberen berührt. Die Zacken müssen diese Stelle genau auf den Rand des Kerns heben.</p>
+  <p>Ist eine Zacke zu niedrig, sperrt der obere Stift weiter. Ist sie zu hoch, ragt der untere Stift nach oben und sperrt genauso. Ein Bruchteil eines Millimeters reicht.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Stifte liegen auf dem Schlüssel auf und werden unterschiedlich hoch gehoben. Nur eine Anordnung passt." data-no="Dein Tipp: „{typ}“. Leider nicht. Der Schlüssel vom Nachbarn ist aus dem gleichen Metall und hat die gleiche Spitze. Anders sind die Zacken, und kleine Stifte prüfen ihre Höhe."></div>
+  <div class="card"><canvas id="cv-cut" data-h="0.92" aria-label="Ein Stiftpaar ganz nah: Die Zacke hebt es zu wenig, genau richtig oder zu hoch"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cut">Zacke: zu niedrig</span></div>
+  <input type="range" id="sl-cut" min="0" max="100" step="5" value="20" aria-label="Höhe der Zacke am Schlüssel">
+  <div class="scale"><span>niedrig</span><span>passt</span><span>hoch</span></div>
+  <p class="sub" id="tx-cut" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-turn" hidden>
+  <h2>Erst jetzt dreht er sich</h2>
+  <p>Stehen alle Paare richtig, verbindet nichts mehr den Kern mit dem Rest des Schlosses. Die oberen Stifte bleiben oben, die unteren wandern mit dem Schlüssel mit, und der Kern dreht sich.</p>
+  <p>Am anderen Ende des Kerns sitzt ein kleines Metallplättchen, das den Riegel bewegt. Der Riegel ist ein Metallbolzen, der in den Türrahmen fährt und die Tür hält.</p>
+  <div class="card"><canvas id="cv-turn" data-h="0.8" aria-label="Der Schlüssel dreht den Kern, und der Riegel fährt aus dem Rahmen"></canvas></div>
+  <button class="chip" id="tg-turn" aria-pressed="false">Schlüssel drehen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-count" hidden>
+  <h2>Wie viele verschiedene Schlüssel es geben kann</h2>
+  <p>Angenommen, jede Zacke kann eine von 6 Höhen haben. Bei einem Stiftpaar sind das nur 6 Schlüssel. Jedes weitere Paar nimmt die Zahl mal 6.</p>
+  <p>Bei 5 Paaren sind es schon 7776 Möglichkeiten. In der Praxis sind es etwas weniger, weil sich manche nicht fräsen lassen. Eine sehr tiefe Kerbe kann zum Beispiel nicht direkt neben einer sehr flachen liegen.</p>
+  <div class="card"><canvas id="cv-count" data-h="0.8" aria-label="Ein Schlüssel mit immer mehr Zacken und die Zahl der Möglichkeiten"></canvas></div>
+  <div class="center"><span class="readout" id="ro-count">5 Paare Stifte</span></div>
+  <input type="range" id="sl-count" min="1" max="7" step="1" value="5" aria-label="Wie viele Stiftpaare das Schloss hat">
+  <div class="scale"><span>1</span><span>4</span><span>7</span></div>
+  <p class="sub" id="tx-count" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Mehr dazu: ein Schlüssel für viele Türen</summary><div>
+  <p>In Hotels oder Bürohäusern gibt es manchmal einen Schlüssel für alle Türen. Dort liegt zwischen unterem und oberem Stift manchmal noch ein dritter, ganz kurzer. So passen zwei Zackenhöhen: eine vom Gästeschlüssel, die andere vom Generalschlüssel.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zu Schlössern und Schlüsseln. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Der Schlüssel vom Nachbarn</h2>
+  <p>Der Schlüssel vom Nachbarn geht ganz hinein, dreht sich aber nicht. Was passiert innen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ein fremder Schlüssel berührt keinen Stift</button>
+    <button class="opt">Mindestens ein Stiftpaar sperrt den Kern</button>
+    <button class="opt">Der Kern ist für diesen Schlüssel zu eng</button>
+  </div>
+  <div class="fb" hidden data-ok="Schon ein Paar auf falscher Höhe reicht, und der Kern steht still." data-no="Der Schlüssel ging ganz hinein, also passt die Größe. Es sperrt ein Stiftpaar, das zu tief oder zu hoch steht."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Abgenutzter Schlüssel</h2>
+  <p>Ein alter Schlüssel lässt sich nach vielen Jahren schwer drehen, ein neuer nach Werksvorlage läuft dagegen prima. Warum?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die Zacken sind abgerieben und heben die Stifte nicht hoch genug</button>
+    <button class="opt">Das Metall des Schlüssels hat mit der Zeit seinen Magnetismus verloren</button>
+    <button class="opt">Der neue Schlüssel ist dicker und sitzt fester im Schloss</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine abgeriebene Zacke ist um einen Bruchteil eines Millimeters niedriger. Die Stifte stehen dann etwas zu tief." data-no="Ein Schlüssel funktioniert durch die Form seiner Zacken, nicht durch Magnetismus oder Dicke. Abgenutzte Zacken sind niedriger, also stehen die Stifte nicht richtig."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Eine zu hohe Zacke</h2>
+  <p>Der Schlüsseldienst hat eine Zacke zu hoch gelassen. Was sperrt den Kern?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Der obere Stift, der tief in den Kern fällt</button>
+    <button class="opt">Der Riegel, der nicht in den Türrahmen passt</button>
+    <button class="opt">Der untere Stift, der über den Kern hinausragt</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine zu hohe Zacke schiebt den unteren Stift über den Rand des Kerns, und er wirkt wie ein Riegel." data-no="Bei einer zu hohen Zacke ist der obere Stift ganz oben. Über den Kern ragt der untere Stift, und er sperrt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Noch ein Paar</h2>
+  <p>Ein Schloss hat 5 Stiftpaare und 6 Zackenhöhen. Der Hersteller baut ein sechstes Paar ein. Wie ändert sich die Zahl der Möglichkeiten?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sie wächst um 6</button>
+    <button class="opt">Sie wird 6-mal so groß</button>
+    <button class="opt">Sie wird doppelt so groß</button>
+  </div>
+  <div class="fb" hidden data-ok="Zu jeder bisherigen Anordnung passen 6 Höhen der neuen Zacke." data-no="Jede alte Anordnung lässt sich mit jeder der 6 Höhen der neuen Zacke verbinden. Darum nimmt man die Zahl mal 6."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Schloss ohne Schlüssel</h2>
+  <p>Warum dreht sich der Kern ohne Schlüssel nicht?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Federn drücken die oberen Stifte in den Kern</button>
+    <button class="opt">Schmierfett hält den Kern fest, bis der Schlüssel es anwärmt</button>
+    <button class="opt">Der Riegel drückt von der Türseite gegen den Kern</button>
+  </div>
+  <div class="fb" hidden data-ok="Die oberen Stifte sind dann zugleich im Kern und darüber. Sie wirken wie mehrere kleine Riegel." data-no="Fett macht die Bewegung nur leichter, und der Riegel hält den Kern nicht. Es sperren die oberen Stifte, die von Federn nach unten gedrückt werden."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Hölzerne Stiftschlösser gab es schon im alten Ägypten. Der Schlüssel sah aus wie eine riesige Zahnbürste und hob die Stifte von unten an. Das kleine Metallschloss mit flachem Schlüssel ließ Linus Yale junior 1861 patentieren.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, was das Schloss misst."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Stiftpaare, die von Federn nach unten gedrückt werden, sperren den Zylinderkern.</li>
+    <li>Die Zacken des Schlüssels heben jedes Paar unterschiedlich hoch.</li>
+    <li>Der Kern dreht sich erst, wenn bei jedem Paar die Trennstelle auf seinem Rand liegt.</li>
+    <li>Eine zu niedrige und eine zu hohe Zacke sperren gleich gut.</li>
+    <li>Jedes weitere Stiftpaar vervielfacht die Zahl der möglichen Schlüssel.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Zylinderschloss: Stifte, Federn, Trennlinie, Generalschlüssel, Ägypten, Linus Yale: https://en.wikipedia.org/wiki/Pin_tumbler_lock; https://en.wikipedia.org/wiki/Master_keying</p>
+    <p>Geschichte der Schlösser und das Patent von 1861: https://en.wikipedia.org/wiki/Linus_Yale_Jr.; https://en.wikipedia.org/wiki/Lock_and_key</p>
+    <p>Zahl der Schlüsselvarianten und die, die Hersteller auslassen: https://www.locksmithledger.com/keys-tools/key-control-systems/article/21095739/masterkeying-by-the-numbers</p>
+    <p>Der ägyptische Schlüssel, der wie eine Zahnbürste aussieht: https://patents.google.com/patent/US6651470B1/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const BR="#D9B15A", BR2="#C89A3C", UP="#5A8BC8", DN="#D9773B", BODY="#B7BDC5";
+// zamek z boku: brzeg bębenka na y=SH; kołki w kolumnach X[i]; długości dolnych kołków D[i]
+const D=[34,48,28,42,36], SH=130, KB=182; // KB: dolna krawędź klucza
+function spring(ctx,x,y0,y1){ ctx.beginPath(); ctx.moveTo(x-5,y0); const n=6; for(let i=1;i<=n;i++) ctx.lineTo(x+(i%2?5:-5),lerp(y0,y1,i/n)); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; ctx.stroke(); }
+function pin(ctx,x,y0,y1,col,w=16,tip=false){ const p=new Path2D(); if(tip){ p.moveTo(x-w/2,y0); p.lineTo(x+w/2,y0); p.lineTo(x+w/2,y1-6); p.lineTo(x,y1); p.lineTo(x-w/2,y1-6); p.closePath(); } else p.roundRect(x-w/2,y0,w,y1-y0,3); ctx.fillStyle=col; ctx.fill(p); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(p); }
+
+flip("s-hook","cv-hook","tg-hook",["Tauschen","Zurück zu deinem"],"Tippe: anderer Schlüssel rein",800,(ctx,p)=>{ inset(ctx,8,8,344,222,16); const mine=p<.5, q=mine?0:clamp((p-.5)*2,0,1), a=mine?Math.PI/2:Math.sin(q*18)*.09*(1-q); const l=new Path2D(); l.arc(116,106,62,0,7); emboss(ctx,l,BODY,4); ctx.save(); ctx.translate(116,106); ctx.rotate(a); const b=new Path2D(); b.arc(0,0,34,0,7); emboss(ctx,b,BR,3); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3.5,-24,7,48); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2.5,-23,5,46); ctx.restore();
+  const D0=mine?[16,8,20,11,15]:[10,18,9,19,12]; const k=new Path2D(); k.moveTo(206,84); k.lineTo(212,78); for(let i=0;i<5;i++){ k.lineTo(214+i*13,78+D0[i]*.7); k.lineTo(220+i*13,78+D0[i]*.7); k.lineTo(224+i*13,78); } k.lineTo(284,78); k.lineTo(284,100); k.lineTo(212,100); k.closePath(); emboss(ctx,k,mine?BR:"#B9C0C8",2); const o=new Path2D(); o.arc(304,89,23,0,7); emboss(ctx,o,mine?BR:"#B9C0C8",3); ctx.beginPath(); ctx.arc(312,89,6,0,7); ctx.fillStyle=C.well; ctx.fill();
+  text(ctx,mine?"dein Schlüssel":"vom Nachbarn",262,138,{size:13,weight:800,align:"center"}); text(ctx,mine?"dreht sich":"dreht nicht",116,198,{size:14,weight:800,align:"center",color:mine?C.ok:C.bad}); });
+
+function lock(ctx,p){ // p: 0 bez klucza, 1 klucz włożony
+  ctx.fillStyle=BODY; ctx.fill(rr(40,30,264,190,10)); ctx.fillStyle="#E7D39C"; ctx.fillRect(40,SH,264,76); ctx.fillStyle="#F2EAD2"; ctx.fillRect(40,150,264,44);
+  const off=lerp(330,0,smooth(p)), X=i=>78+i*46; const top=i=>SH+D[i]; // wierzch klucza pod kołkiem i
+  const k=new Path2D(); k.moveTo(52+off,186); k.lineTo(60+off,152); for(let i=0;i<5;i++){ const x=X(i)+off; k.lineTo(x-12,152); k.lineTo(x-4,top(i)); k.lineTo(x+4,top(i)); k.lineTo(x+12,152); } k.lineTo(304+off,152); k.lineTo(304+off,192); k.lineTo(58+off,192); k.closePath(); ctx.save(); ctx.clip(rr(8,8,344,294,16)); ctx.fillStyle=BR2; ctx.fill(k); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(k); const h=new Path2D(); h.arc(328+off,179,24,0,7); ctx.fill(h); ctx.stroke(h); ctx.restore();
+  for(let i=0;i<5;i++){ const x=X(i); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-9,44,18,SH-44); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-9,SH,18,36); const on=p>=.999, bot=on?top(i):top(i)+18*(D[i]<40?1:.5)+0, y=on?SH:bot-D[i]; pin(ctx,x,y,bot,DN,15,true); pin(ctx,x,y-34,y,UP,15); spring(ctx,x,46,y-34); }
+  ctx.strokeStyle=p>=.999?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.moveTo(24,SH); ctx.lineTo(312,SH); ctx.stroke(); ctx.setLineDash([]); }
+flip("s-pins","cv-pins","tg-pins",["Reinstecken","Rausziehen"],"Tippe: Schlüssel rein",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); lock(ctx,p); ctx.fillStyle=UP; ctx.fill(rr(24,236,12,12,3)); text(ctx,"oberer Stift",42,242,{size:12.5,weight:700}); ctx.fillStyle=DN; ctx.fill(rr(134,236,12,12,3)); text(ctx,"unterer Stift",152,242,{size:12.5,weight:700}); ctx.strokeStyle=p>=1?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([5,3]); ctx.beginPath(); ctx.moveTo(240,242); ctx.lineTo(258,242); ctx.stroke(); ctx.setLineDash([]); text(ctx,"Rand",264,242,{size:12.5,weight:700}); ctx.fillStyle="#E7D39C"; ctx.fill(rr(24,256,12,12,3)); text(ctx,"Kern",42,262,{size:12.5,weight:700}); ctx.fillStyle=BODY; ctx.fill(rr(134,256,12,12,3)); text(ctx,"Gehäuse",152,262,{size:12.5,weight:700});
+  text(ctx,p>=1?"alle Stifte bündig am Rand":"obere Stifte sperren den Kern",180,287,{size:14,weight:800,align:"center",color:p>=1?C.ok:C.bad}); });
+
+slide("s-cut","cv-cut","cut","Wisch nach rechts: höhere Zacke",(ctx,v)=>{ inset(ctx,8,8,344,315,16); const S=140, lift=(v-50)*.8, L=56, x=150, y=S-lift, bot=y+L, ok=v==50; ctx.fillStyle=BODY; ctx.fill(rr(50,26,200,S-26,8)); ctx.fillStyle="#E7D39C"; ctx.fillRect(50,S,200,124); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-24,26,48,S-26); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-24,S,48,124);
+  const k=new Path2D(); k.moveTo(58,264); k.lineTo(58,250); k.lineTo(104,250); k.lineTo(x-12,bot); k.lineTo(x+12,bot); k.lineTo(196,250); k.lineTo(242,250); k.lineTo(242,264); k.closePath(); ctx.fillStyle=BR2; ctx.fill(k); pin(ctx,x,y,bot,DN,42,true); pin(ctx,x,Math.max(44,y-56),y,UP,42); spring(ctx,x,28,Math.max(44,y-56)); ctx.strokeStyle=ok?C.ok:C.bad; ctx.lineWidth=3; ctx.setLineDash([7,4]); ctx.beginPath(); ctx.moveTo(34,S); ctx.lineTo(266,S); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"Rand",272,S-9,{size:12.5,weight:700}); text(ctx,"vom Kern",272,S+7,{size:12.5,weight:700}); text(ctx,"oben",272,70,{size:12.5,weight:800,color:UP}); text(ctx,"unten",272,206,{size:12.5,weight:800,color:DN}); text(ctx,"Schlüssel",272,257,{size:12.5,weight:800,color:"#8A6A1E"}); text(ctx,ok?"der Kern kann sich drehen":v<50?"der obere Stift sperrt":"der untere Stift sperrt",180,296,{size:14,weight:800,align:"center",color:ok?C.ok:C.bad});
+},v=>["Zacke: "+(v<50?"zu niedrig":v>50?"zu hoch":"passt genau"),v<50?"Die Trennstelle liegt unter dem Rand. Der obere Stift steckt im Kern und hält ihn.":v>50?"Die Trennstelle liegt über dem Rand. Der untere Stift ragt hoch und hält den Kern.":"Die Trennstelle liegt genau auf dem Rand. Dieses Paar stört nicht mehr.",Math.sign(v-50)]);
+
+flip("s-turn","cv-turn","tg-turn",["Schlüssel drehen","Wieder abschließen"],"Tippe: Schlüssel drehen",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p); ctx.fillStyle="#C99A6B"; ctx.fill(rr(24,24,196,232,6)); ctx.fillStyle="#A97C50"; ctx.fill(rr(236,24,92,232,6)); ctx.fillStyle="#5E4630"; ctx.fill(rr(236,112,56,40,3)); const rx=lerp(150,86,q); emboss(ctx,rr(rx,116,132,32,4),"#8C96A3",3); text(ctx,"Riegel",rx+92,132,{size:12.5,weight:800,align:"center",color:"#FFFFFF"});
+  const b=new Path2D(); b.arc(92,132,44,0,7); emboss(ctx,b,BODY,4); ctx.save(); ctx.translate(92,132); ctx.rotate(-q*Math.PI/2); const c=new Path2D(); c.arc(0,0,27,0,7); emboss(ctx,c,BR,2); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3,-20,6,40); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2,-19,4,38); ctx.restore(); text(ctx,"Tür",122,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"Rahmen",282,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,p<.5?"zu":"offen",122,232,{size:15,weight:800,align:"center",color:"#FFFFFF"}); });
+
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "), par=n=>n+(n==1?" Paar":n<5?" Paare":" Paare")+" Stifte";
+slide("s-count","cv-count","count","Wisch nach rechts: mehr Stiftpaare",(ctx,n)=>{ inset(ctx,8,8,344,272,16); const H0=[14,30,8,24,18,34,12]; const k=new Path2D(); k.moveTo(34,128); k.lineTo(44,96); for(let i=0;i<n;i++){ const x=66+i*28; k.lineTo(x-9,90); k.lineTo(x-4,90+H0[i]*.8); k.lineTo(x+4,90+H0[i]*.8); k.lineTo(x+9,90); } k.lineTo(262,90); k.lineTo(262,138); k.lineTo(42,138); k.closePath(); emboss(ctx,k,BR,3); const o=new Path2D(); o.arc(294,114,36,0,7); emboss(ctx,o,BR,4); ctx.beginPath(); ctx.arc(308,114,9,0,7); ctx.fillStyle=C.well; ctx.fill(); for(let i=0;i<n;i++) text(ctx,"6",66+i*28,68,{size:14,weight:800,align:"center",color:C.accent}); for(let i=0;i<n-1;i++) text(ctx,"×",80+i*28,68,{size:12,align:"center",color:C.sub});
+  text(ctx,fmt(6**n),180,196,{size:34,weight:800,align:"center"}); text(ctx,"Möglichkeiten",180,232,{size:13,weight:700,align:"center",color:C.sub});
+},n=>[par(n),n<3?"Sehr wenige. Der Schlüssel vom Nachbarn könnte zufällig passen.":n<5?"Schon besser, aber für eine ganze Stadt zu wenig.":n<7?"Türschlösser haben meist 5 oder 6 Paare.":"Jedes Paar nimmt die Zahl noch einmal mal 6.",n]);
+
+K.start();
+</script>
+</body></html>

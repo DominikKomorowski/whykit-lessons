@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Para qué es el agujerito de la ventanilla del avión?</title>
+<script type="application/json" id="meta">{"number":46,"slug":"plane-window","title":{"pl":"Po co w oknie samolotu jest dziurka?","en":"Why is there a tiny hole in plane windows?","es":"¿Para qué es el agujerito de la ventanilla del avión?"},"release_date":"2027-01-15","icon":"airplane","category":"Transporte","tell":"La ventanilla de un avión de pasajeros suele tener tres cristales, y solo el del medio tiene agujero."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #046 · Transporte</p>
+  <h1>¿Para qué es el agujerito de la ventanilla del avión?</h1>
+  <p>Vuelas a 11 kilómetros del suelo y fuera hace más de cincuenta grados bajo cero. Miras la ventanilla y, abajo del todo, ves un agujerito. Alguien lo ha hecho a propósito.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Ventanilla de avión con un agujerito en la parte baja del cristal"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Acerca el agujero</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Para qué sirve ese agujero?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Para que entre aire fresco en la cabina</button>
+    <button class="opt" data-i="1">Para que el aire empuje solo uno de los cristales</button>
+    <button class="opt" data-i="2">Para que el cristal pueda encogerse con el frío</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella enseguida.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>El aire empuja la ventanilla hacia fuera</h2>
+  <p>Muy arriba, el aire es tan escaso que cuesta respirar. Por eso el avión bombea aire a la cabina.</p>
+  <p>Así que dentro el aire presiona las paredes y las ventanillas mucho más fuerte que fuera. Decimos que tiene más presión. Por eso cada ventanilla es empujada hacia fuera.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.86" aria-label="Ventanilla de lado: cuanto más alto vuela el avión, más fuerte empuja el aire de la cabina"></canvas></div>
+  <div class="center"><span class="readout" id="ro-alt">Altura: 0 km</span></div>
+  <input type="range" id="sl-alt" min="0" max="11" step="1" value="0" aria-label="Altura de vuelo">
+  <div class="scale"><span>en tierra</span><span>5–6 km</span><span>11 km</span></div>
+  <p class="sub" id="tx-alt" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Valores aproximados, para una ventanilla de unos 25 por 35 cm.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-panes" hidden>
+  <h2>Tres cristales, no uno</h2>
+  <p>La ventanilla parece de un solo cristal, pero suele tener tres. El exterior es el principal y es el que aguanta la presión. El del medio es de reserva.</p>
+  <p>El tercero, del lado del asiento, es fino. Protege a los otros de arañazos y de dedos curiosos. El agujero está en el cristal del medio.</p>
+  <div class="card"><canvas id="cv-panes" data-h="0.86" aria-label="Ventanilla en corte: tres cristales, con el agujero en el del medio"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pane">Cristal exterior</span></div>
+  <input type="range" id="sl-pane" min="1" max="3" step="1" value="1" aria-label="Qué cristal">
+  <div class="scale"><span>lado cielo</span><span>medio</span><span>lado asiento</span></div>
+  <p class="sub" id="tx-pane" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-load" hidden>
+  <h2>El agujero decide qué cristal aguanta</h2>
+  <p>Por el agujero, el aire de la cabina pasa al hueco entre el cristal del medio y el exterior. A los dos lados del cristal del medio hay entonces la misma presión, así que nada lo empuja.</p>
+  <p>Todo el empuje lo soporta el cristal exterior. El del medio descansa y espera. Si el exterior se raja, el del medio aguanta la presión él solo.</p>
+  <p>El aire no se escapa del avión por el agujero, porque el cristal exterior está entero y bien sellado.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El agujero iguala la presión entre los cristales. Así todo el empuje lo soporta el cristal exterior." data-no="Tu respuesta: «{typ}». No es eso. El agujero no comunica la cabina con el exterior, y los cristales soportan el frío sin él. Se trata de a qué cristal empuja el aire."></div>
+  <div class="card"><canvas id="cv-load" data-h="0.86" aria-label="Corte de la ventanilla sin y con agujero: las flechas muestran qué cristal soporta el empuje"></canvas></div>
+  <button class="chip" id="tg-load" aria-pressed="false">Haz un agujero</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-fog" hidden>
+  <h2>La segunda tarea: ver bien</h2>
+  <p>El cristal exterior está helado. En el aire entre los cristales hay un poco de vapor de agua, que sobre el cristal frío se convierte en vaho o escarcha.</p>
+  <p>Por el agujero, el aire del hueco se puede renovar con el de la cabina. Así la ventanilla se empaña menos. A veces algo de humedad de la cabina se congela junto al agujero en cristalitos de hielo. Es normal.</p>
+  <div class="card"><canvas id="cv-fog" data-h="0.8" aria-label="Vista por la ventanilla: empañada sin agujero y clara con agujero"></canvas></div>
+  <button class="chip" id="tg-fog" aria-pressed="false">Añade agujero</button>
+  <details><summary>Más a fondo: ¿por qué estas ventanillas son redondeadas?</summary><div>
+  <p>En las esquinas afiladas la fuerza se concentra en un punto y el metal se agrieta antes. Se aprendió en los años 50, tras los accidentes de uno de los primeros aviones a reacción. Los bordes redondeados reparten mejor la fuerza.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre la ventanilla del avión. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Alguien tapa el agujero</h2>
+  <p>A la persona de al lado le preocupa que el aire de la cabina se escape por el agujero. ¿Qué le dices?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Se escapa, pero solo a mucha altura</button>
+    <button class="opt">Se escapa, por eso lo tapan antes de despegar</button>
+    <button class="opt">No se escapa, porque detrás hay otro cristal entero</button>
+  </div>
+  <div class="fb" hidden data-ok="El cristal exterior no tiene agujero y está sellado." data-no="Solo el cristal del medio tiene agujero. Detrás está el exterior, entero y sellado."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>En el aeropuerto</h2>
+  <p>El avión está parado en el aeropuerto. ¿Con cuánta fuerza empuja la ventanilla hacia fuera el aire de la cabina?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Casi nada, porque la presión es igual a los dos lados</button>
+    <button class="opt">Con la máxima, porque junto al suelo el aire es más denso</button>
+    <button class="opt">Igual que en vuelo, porque la ventanilla es la misma</button>
+  </div>
+  <div class="fb" hidden data-ok="Lo que cuenta es la diferencia de presión, y en tierra casi no la hay." data-no="Hay aire denso a los dos lados del cristal, así que los empujes se compensan. Cuenta la diferencia."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Cristal rajado</h2>
+  <p>En pleno vuelo se raja el cristal exterior. ¿Qué pasa con la ventanilla?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La presión pasa al cristal fino del lado del asiento</button>
+    <button class="opt">La presión pasa al cristal del medio</button>
+    <button class="opt">El agujero se cierra y corta el paso del aire</button>
+  </div>
+  <div class="fb" hidden data-ok="El cristal del medio es la reserva para ese caso y aguanta la presión él solo." data-no="El cristal fino solo protege de arañazos, y el agujero no puede cerrarse. La reserva es el cristal del medio."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Escarcha en el agujero</h2>
+  <p>Alrededor del agujero ves cristalitos de hielo. ¿De dónde han salido?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">De una nube que ha atravesado el avión</button>
+    <button class="opt">De un cristal exterior mal sellado</button>
+    <button class="opt">De la humedad del aire que pasa por el agujero</button>
+  </div>
+  <div class="fb" hidden data-ok="La humedad de la cabina llega al cristal helado y se congela." data-no="La nube se queda fuera y el cristal está sellado. Lo que se congela es la humedad del aire de la cabina."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Sin agujero</h2>
+  <p>Supongamos que el cristal del medio no tiene agujero. ¿Qué cambia en vuelo?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El cristal del medio también tendrá que aguantar parte del empuje</button>
+    <button class="opt">En la cabina empezará a faltar aire</button>
+    <button class="opt">La ventanilla se empañará menos</button>
+  </div>
+  <div class="fb" hidden data-ok="La presión a los dos lados del cristal del medio no podría igualarse." data-no="El agujero no lleva aire a la cabina, y sin él la ventanilla se empaña más. El agujero iguala la presión a los dos lados del cristal del medio para que no cargue con nada."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El aire de la cabina no es como el de tierra. Su presión es como la de una montaña a unos 1800–2400 m. Por eso se te tapan los oídos al despegar y al aterrizar.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ahora ya sabes qué estás mirando en la ventanilla."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Muy arriba, el aire de la cabina empuja con fuerza las ventanillas.</li>
+    <li>La ventanilla suele tener tres cristales: el principal exterior, el de reserva en medio y uno fino junto al asiento.</li>
+    <li>El agujero del cristal del medio iguala la presión, así que todo el empuje lo soporta el cristal exterior.</li>
+    <li>El agujero también deja salir la humedad, y así la ventanilla se empaña menos.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Tres cristales, el agujero, la presión y el vapor: https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371; https://time.com/4725944/tiny-hole-airplane-windows-travel; https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes</p>
+    <p>Escarcha en el agujero: https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433; https://thepointsguy.com/news/what-are-airplane-windows-made-of/</p>
+    <p>Presión en la cabina y altitud de cabina: https://en.wikipedia.org/wiki/Cabin_pressurization</p>
+    <p>Presión y temperatura a distintas alturas: https://en.wikipedia.org/wiki/International_Standard_Atmosphere</p>
+    <p>Ventanillas redondeadas y grietas en las esquinas: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKY="#8FC1EC", GLS="rgba(120,175,215,.55)", CAB="#F0E7D6", WALLP="#EEF0F3";
+function sky(ctx,x,y,w,h){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,"#3F7FC4"); g.addColorStop(1,"#BFE0F7"); ctx.fillStyle=g; ctx.fillRect(x,y,w,h); ctx.fillStyle="#FFFFFF"; [[.2,.78,.2],[.5,.84,.26],[.82,.76,.18]].forEach(([a,b,r])=>{ ctx.beginPath(); ctx.ellipse(x+w*a,y+h*b,w*r,h*.07,0,0,7); ctx.fill(); }); }
+function win(ctx,cx,cy,w,h,hole,fog){ emboss(ctx,rr(cx-w/2-14,cy-h/2-14,w+28,h+28,w*.42),WALLP,4); ctx.save(); ctx.clip(rr(cx-w/2,cy-h/2,w,h,w*.34)); sky(ctx,cx-w/2,cy-h/2,w,h); if(fog){ ctx.fillStyle="rgba(240,244,248,"+.82*fog+")"; ctx.fillRect(cx-w/2,cy-h/2,w,h); } ctx.restore(); if(hole){ ctx.beginPath(); ctx.arc(cx,cy+h/2-h*.12,hole,0,7); ctx.fillStyle="#F7FAFC"; ctx.fill(); ctx.strokeStyle="#3D4C5E"; ctx.lineWidth=Math.max(1.5,hole*.28); ctx.stroke(); } }
+flip("s-hook","cv-hook","tg-hook",["Acerca el agujero","Aleja"],"Toca para acercar el agujero",800,(ctx,p)=>{ inset(ctx,8,8,344,243,16); const q=smooth(p); ctx.save(); ctx.clip(rr(8,8,344,243,16)); const s=lerp(1,3.4,q); ctx.translate(180,130); ctx.scale(s,s); ctx.translate(-180,-lerp(130,190,q)); win(ctx,180,130,130,170,4,0); ctx.restore(); });
+
+const pAt=km=>1013*Math.pow(1-.0225577*km,5.25588), cabin=km=>pAt(km*2.4/11), push=km=>Math.round((cabin(km)-pAt(km))*100*.08/9.81/10)*10;
+slide("s-press","cv-press","alt","Desliza a la derecha: vuela más alto",(ctx,km)=>{ inset(ctx,8,8,344,293,16); ctx.save(); ctx.clip(rr(20,44,320,176,10)); sky(ctx,20,44,150,176); ctx.fillStyle="rgba(20,40,90,"+km/11*.45+")"; ctx.fillRect(20,44,150,176); ctx.fillStyle=CAB; ctx.fillRect(170,44,170,176); ctx.fillStyle="#D5DAE0"; ctx.fillRect(160,44,20,34); ctx.fillRect(160,186,20,34); ctx.restore(); ctx.fillStyle="#7FB3D8"; ctx.fill(rr(163,78,14,108,3));
+  text(ctx,"fuera",90,30,{size:12.5,weight:700,align:"center",color:C.sub}); text(ctx,"cabina",255,30,{size:12.5,weight:700,align:"center",color:C.sub});
+  // kropki = powietrze, gęstość wg ciśnienia
+  let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; for(let i=0;i<90;i++){ const a=r(),b=r(),c=r(); if(i/90<pAt(km)/1013){ ctx.fillStyle="#FFFFFF"; ctx.beginPath(); ctx.arc(28+a*124,52+b*160,2.3,0,7); ctx.fill(); } if(i/90<cabin(km)/1013){ ctx.fillStyle="#A8906A"; ctx.beginPath(); ctx.arc(190+c*142,52+a*160,2.3,0,7); ctx.fill(); } }
+  const f=push(km); if(km>0) [104,132,160].forEach(y=>fat(ctx,182+lerp(18,56,km/11),y,181,y,C.bad,lerp(2.5,7,km/11)));
+  text(ctx,f?"empuje de unos "+f+" kg":"mismo empuje a los dos lados",180,250,{size:16,weight:800,align:"center",color:f>200?C.bad:C.ink}); text(ctx,"los puntos muestran lo denso que es el aire",180,278,{size:12,align:"center",color:C.sub});
+},km=>["Altura: "+km+" km",km==0?"En tierra, el aire empuja el cristal igual por los dos lados.":km<5?"Fuera, el aire disminuye más rápido que en la cabina.":km<9?"La diferencia crece. La ventanilla recibe cada vez más empuje.":"Cada ventanilla soporta lo que pesan varios adultos.",km==0?0:km<5?1:km<9?2:3]);
+
+// przekrój: zewnętrzna x=112, środkowa 176, wewnętrzna 250
+function cut(ctx,o){ ctx.save(); ctx.clip(rr(20,40,320,200,10)); sky(ctx,20,40,102,200); ctx.fillStyle="rgba(20,40,90,.4)"; ctx.fillRect(20,40,102,200); ctx.fillStyle=o.gap||CAB; ctx.fillRect(122,40,60,200); ctx.fillStyle=CAB; ctx.fillRect(182,40,158,200); ctx.restore(); const P=(x,w,c)=>{ ctx.fillStyle=c; ctx.fillRect(x-w/2,40,w,200); ctx.strokeStyle="rgba(42,51,64,.45)"; ctx.lineWidth=1.2; ctx.strokeRect(x-w/2,40,w,200); }; P(112,22,o.a||"#7FB3D8"); P(180,14,o.b||"#A9CFE6"); P(252,6,"#CFE4F0"); if(o.hole){ ctx.fillStyle=CAB; ctx.fillRect(171,200,18,9); } }
+slide("s-panes","cv-panes","pane","Desliza de lado: elige un cristal",(ctx,k)=>{ inset(ctx,8,8,344,293,16);
+  cut(ctx,{hole:true}); text(ctx,"fuera",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"cabina",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"exterior",92,258,{size:12.5,weight:800,align:"center"}); text(ctx,"aguanta presión",92,276,{size:12,align:"center",color:C.sub}); text(ctx,"medio",180,258,{size:12.5,weight:800,align:"center"}); text(ctx,"reserva",180,276,{size:12,align:"center",color:C.sub}); text(ctx,"asiento",268,258,{size:12.5,weight:800,align:"center"}); text(ctx,"protector",268,276,{size:12,align:"center",color:C.sub}); text(ctx,"agujero",216,190,{size:12,weight:700,align:"center"}); const [bx,bw]=[[98,28],[170,20],[246,12]][k-1]; ctx.strokeStyle=C.bad; ctx.lineWidth=4; ctx.stroke(rr(bx,38,bw,204,5));
+},k=>[["Cristal exterior","Cristal del medio","Cristal del lado del asiento"][k-1],["El principal. En vuelo aguanta toda la presión.","El de reserva. Tiene el agujero por donde pasa el aire.","Un protector fino. Es el que tocas con la mano."][k-1],k]);
+flip("s-load","cv-load","tg-load",["Haz un agujero","Tapa el agujero"],"Toca para hacer un agujero",700,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const h=p>.35, q=smooth(clamp((p-.35)/.65,0,1)); cut(ctx,{hole:h,gap:h?CAB:"#D9E4EE",a:h?"#E9A09A":"#B9CFDF",b:h?"#A9CFE6":"#E9A09A"}); if(!h) [80,130,180].forEach(y=>fat(ctx,238,y,189,y,C.bad,6)); else { [80,130,180].forEach(y=>fat(ctx,lerp(178,168,q),y,125,y,C.bad,lerp(3,6,q))); fat(ctx,236,204,150,204,C.accent,3); }
+  text(ctx,"fuera",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"cabina",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,h?"aguanta el cristal exterior":"también aguanta el del medio",180,262,{size:14,weight:800,align:"center",color:h?C.ok:C.bad}); text(ctx,h?"la reserva descansa":"la reserva sufre",180,282,{size:12,align:"center",color:C.sub}); });
+flip("s-fog","cv-fog","tg-fog",["Añade agujero","Quita agujero"],"Toca para añadir el agujero",1100,(ctx,p)=>{ inset(ctx,8,8,344,272,16); win(ctx,180,128,130,176,p>0?5:0,1-smooth(p)); text(ctx,p<.5?"sin agujero: cristal empañado":"con agujero: se ve bien",180,258,{size:13.5,weight:800,align:"center",color:p<.5?C.bad:C.ok}); });
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Por qué el metal parece más frío que la madera?</title>
+<script type="application/json" id="meta">{"number":47,"slug":"cold-metal","title":{"pl":"Dlaczego metal wydaje się zimniejszy niż drewno?","en":"Why does metal feel colder than wood?","es":"¿Por qué el metal parece más frío que la madera?"},"release_date":"2027-01-16","icon":"thermometer.snowflake","category":"Casa","tell":"Una barandilla de metal y una de madera en la misma habitación están a la misma temperatura. La que se equivoca es la piel."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #047 · Casa</p>
+  <h1>¿Por qué el metal parece más frío que la madera?</h1>
+  <p>Tocas una manilla de metal: helada. Tocas la puerta de madera de al lado: bastante agradable. Y el termómetro marca lo mismo en las dos.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.68" aria-label="Puerta de madera con manilla de metal y dos termómetros con el mismo resultado"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Toma la temperatura</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿De dónde sale esa sensación de frío?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">El metal le quita calor a la mano más deprisa</button>
+    <button class="opt" data-i="1">El metal guarda una reserva de frío que pasa a la mano</button>
+    <button class="opt" data-i="2">Una superficie lisa ya da por sí sola sensación de frío</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella enseguida.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-skin" hidden>
+  <h2>La piel se mide a sí misma</h2>
+  <p>En la piel tienes terminaciones nerviosas que reaccionan a la temperatura. Pero están en tu cuerpo, no en la manilla. Notan si la propia piel se enfría o se calienta.</p>
+  <p>La mano suele estar a más de 30 °C y la habitación a unos 20 °C. Así que, al tocar algo, el calor se escapa de la mano hacia esa cosa. Cuanto más rápido se escapa, más frío te parece.</p>
+  <div class="card"><canvas id="cv-skin" data-h="0.78" aria-label="Una mano toca algo más frío y el calor sale de la mano"></canvas></div>
+  <button class="chip" id="tg-skin" aria-pressed="false">Toca</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-flow" hidden>
+  <h2>El metal reparte, la madera retiene</h2>
+  <p>La madera conduce mal el calor, así que lo deja pasar despacio. La fina capa bajo el dedo se calienta enseguida y ya casi no se escapa nada más. Al momento estás tocando un punto templado.</p>
+  <p>El metal hace lo contrario. El calor se reparte al instante por toda la manilla, así que el punto bajo el dedo sigue frío y sigue quitando calor.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. La piel no mide la temperatura de la manilla. Nota lo rápido que se enfría ella misma." data-no="Tu respuesta: «{typ}». No es eso. El metal no guarda frío y no importa que sea liso. Lo que cuenta es lo rápido que una cosa le quita calor a la mano."></div>
+  <div class="card"><canvas id="cv-flow" data-h="0.84" aria-label="Un dedo sobre madera y sobre metal: hasta dónde llega el calor tras unos segundos"></canvas></div>
+  <button class="chip" id="tg-flow" aria-pressed="false">Toca el metal</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-temp" hidden>
+  <h2>¿Y cuando están calientes?</h2>
+  <p>Ahora calienta las dos cosas. Cuando tienen una temperatura parecida a la de la piel, el metal y la madera se notan casi igual. El calor no tiene adónde ir.</p>
+  <p>Cuando están más calientes que la piel, se cambian los papeles. El metal suelta calor deprisa y puede quemarte. Por eso en la sauna te sientas sobre madera y no sobre metal.</p>
+  <div class="card"><canvas id="cv-temp" data-h="0.9" aria-label="Dos barras: la temperatura de la piel donde toca el metal y la madera"></canvas></div>
+  <div class="center"><span class="readout" id="ro-temp">Metal y madera: 20 °C</span></div>
+  <input type="range" id="sl-temp" min="0" max="60" step="1" value="20" aria-label="Temperatura del metal y la madera">
+  <div class="scale"><span>0 °C</span><span>30 °C</span><span>60 °C</span></div>
+  <p class="sub" id="tx-temp" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Valores aproximados: primer instante del contacto, acero y madera dura, piel a 33 °C.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-ice" hidden>
+  <h2>La prueba del cubito</h2>
+  <p>Dale la vuelta a una cazuela de metal fría y pon encima un cubito de hielo. Pon otro sobre una tabla de madera. Parece que sobre el metal «frío» el hielo aguantará más.</p>
+  <p>Es al revés. El metal lleva deprisa al cubito el calor de toda la cazuela, así que allí el hielo desaparece bastante antes.</p>
+  <div class="card"><canvas id="cv-ice" data-h="0.76" aria-label="Dos cubitos de hielo, sobre metal y sobre madera, se derriten a distinto ritmo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ice">Tiempo: inicio</span></div>
+  <input type="range" id="sl-ice" min="0" max="100" step="5" value="0" aria-label="Cuánto tiempo ha pasado">
+  <div class="scale"><span>inicio</span><span>pronto</span><span>después</span></div>
+  <p class="sub" id="tx-ice" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: ¿solo cuenta la conducción?</summary><div>
+  <p>No solo. También importa cuánto calor hace falta para calentar un trozo de ese material. La espuma conduce mal y se calienta enseguida, por eso parece templada desde el primer momento.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre el calor y el tacto. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Baldosas y alfombrilla</h2>
+  <p>En el baño, los pies descalzos se hielan sobre las baldosas secas, pero no sobre la alfombrilla seca. La alfombrilla está ahí desde ayer. ¿Por qué?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Las baldosas están de verdad unos grados más frías</button>
+    <button class="opt">Las baldosas quitan calor a los pies más deprisa</button>
+    <button class="opt">La alfombrilla calienta los pies con su propio calor</button>
+  </div>
+  <div class="fb" hidden data-ok="La alfombrilla está llena de aire, que conduce mal el calor." data-no="Las baldosas y la alfombrilla están a la misma temperatura y ninguna calienta. Cambia la rapidez con la que quitan calor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Tobogán en pleno verano</h2>
+  <p>Un día de calor, un tobogán de metal y un banco de madera están a 50 °C. ¿Qué notarás?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El metal estará más fresco, como siempre</button>
+    <button class="opt">Los dos te quemarán igual, porque están a 50 °C</button>
+    <button class="opt">El metal te quemará más que la madera</button>
+  </div>
+  <div class="fb" hidden data-ok="El metal pasa calor a la piel deprisa, porque ahora es él el que está más caliente." data-no="El metal solo enfría cuando está más frío que la piel. A 50 °C el calor va hacia la mano, y desde el metal va más rápido."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>El termómetro en casa</h2>
+  <p>Una cuchara de metal y una de madera pasan toda la noche en un cajón. ¿Qué marcará el termómetro?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Las dos están a la misma temperatura</button>
+    <button class="opt">La de metal está unos grados más fría</button>
+    <button class="opt">La de madera está más fría, porque se calienta más despacio</button>
+  </div>
+  <div class="fb" hidden data-ok="Al cabo de unas horas, las dos están a la temperatura del cajón." data-no="El metal solo parece más frío, y la madera ha tenido toda la noche para adaptarse. Las dos cucharas están a la temperatura del cajón."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Descongelar</h2>
+  <p>Quieres que un panecillo congelado se descongele antes. ¿Dónde lo pones?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sobre una tabla de madera, porque al tacto está más templada</button>
+    <button class="opt">Sobre una sartén de metal fría, porque lleva calor deprisa</button>
+    <button class="opt">Sobre una toalla doblada, porque lo calentará</button>
+  </div>
+  <div class="fb" hidden data-ok="Pasa como con el cubito: el metal recoge calor de alrededor y se lo da al panecillo." data-no="La tabla y la toalla conducen mal, así que el panecillo sigue frío mucho rato. El metal lleva el calor deprisa."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Un guante</h2>
+  <p>Tocas una barandilla de metal con un guante de lana. ¿Por qué ya no está fría?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">La lana calienta la barandilla</button>
+    <button class="opt">El guante frena el frío de la barandilla</button>
+    <button class="opt">La lana frena la salida de calor de la mano</button>
+  </div>
+  <div class="fb" hidden data-ok="Entre la mano y el metal hay ahora un material que conduce mal." data-no="La lana no calienta por sí sola, y el frío no entra en la mano. Es el calor el que sale de la mano, y la lana lo frena."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Cuando hiela mucho, mejor no tocar metal con la mano húmeda, y menos con la lengua. El metal quita calor tan deprisa que el agua de la piel se congela y deja la piel pegada al metal.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ahora ninguna manilla te va a engañar."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Las cosas que llevan mucho tiempo en la misma habitación están a la misma temperatura.</li>
+    <li>La piel no mide el objeto, sino lo rápido que se enfría ella.</li>
+    <li>El metal reparte deprisa el calor y se lo quita a la mano.</li>
+    <li>La madera se calienta rápido bajo el dedo, por eso parece templada.</li>
+    <li>Cuando el metal está más caliente que la piel, te quema más que la madera.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Acero y madera a la misma temperatura, fríos y calientes: https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html; https://van.physics.illinois.edu/ask/listing/1829</p>
+    <p>La temperatura en el punto de contacto: https://en.wikipedia.org/wiki/Thermal_effusivity; https://en.wikipedia.org/wiki/Thermal_conductivity</p>
+    <p>Cómo nota la piel la temperatura: https://en.wikipedia.org/wiki/Thermoreceptor</p>
+    <p>Hielo sobre metal y sobre un aislante: https://ucscphysicsdemo.sites.ucsc.edu/?p=4978</p>
+    <p>Quedarse pegado al metal helado: https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843; https://www.scienceabc.com/humans/hands-fingers-stick-ice-freeze-hydrogen-bond</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const WD="#C99A6B", WD2="#B28252", MT="#AEB7C1", SK="#E8BE9C";
+const heatCol=t=>{ t=clamp(t,0,1); const a=[90,139,200], b=[217,72,59]; return "rgb("+a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(",")+")"; };
+function finger(ctx,x,y,s=1){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); emboss(ctx,rr(-24,-110,48,110,24),SK,3); ctx.fillStyle="#F6DCC8"; ctx.fill(rr(-12,-34,24,22,9)); ctx.restore(); }
+function thermo(ctx,x,y,t){ ctx.fillStyle="#FFFFFF"; ctx.fill(rr(x-8,y-60,16,64,8)); ctx.beginPath(); ctx.arc(x,y+10,13,0,7); ctx.fill(); ctx.fillStyle=C.bad; ctx.beginPath(); ctx.arc(x,y+10,9,0,7); ctx.fill(); ctx.fill(rr(x-3,y-46*t,6,46*t+6,3)); }
+flip("s-hook","cv-hook","tg-hook",["Toma la temperatura","Toca"],"Toca para medir la temperatura",500,(ctx,p)=>{ inset(ctx,8,8,344,229,16); emboss(ctx,rr(26,22,308,200,6),WD,3); ctx.strokeStyle=WD2; ctx.lineWidth=1.5; [54,92,196].forEach(y=>{ ctx.beginPath(); ctx.moveTo(30,y); ctx.bezierCurveTo(130,y-9,230,y+9,330,y); ctx.stroke(); }); emboss(ctx,rr(218,72,34,96,10),"#8C96A3",2); emboss(ctx,rr(224,104,92,20,10),MT,4); const m=p>.5; if(m){ thermo(ctx,110,108,.6); thermo(ctx,286,98,.6); text(ctx,"20 °C",110,150,{size:16,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"20 °C",286,150,{size:16,weight:800,align:"center",color:"#FFFFFF"}); } else { text(ctx,"«agradable»",110,116,{size:14,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"«helada»",298,144,{size:14,weight:800,align:"center",color:"#FFFFFF"}); } });
+flip("s-skin","cv-skin","tg-skin",["Toca","Quita el dedo"],"Toca para probar",600,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p); emboss(ctx,rr(40,182,280,46,8),MT,3); text(ctx,"20 °C",290,205,{size:13,weight:800,align:"center"}); finger(ctx,150,lerp(140,182,q),1); text(ctx,"33 °C",150,lerp(66,108,q),{size:13,weight:800,align:"center"}); if(p>=1){ [128,150,172].forEach(x=>fat(ctx,x,170,x,214,C.bad,4)); text(ctx,"sale calor",196,150,{size:13.5,weight:800,color:C.bad}); text(ctx,"nervios: «¡me enfrío!»",180,250,{size:13,weight:700,align:"center"}); } else text(ctx,"no notas nada",180,250,{size:13,weight:700,align:"center",color:C.sub}); });
+flip("s-flow","cv-flow","tg-flow",["Toca el metal","Toca madera"],"Toca para cambiar material",300,(ctx,p)=>{ inset(ctx,8,8,344,286,16); const m=p>.5; const y=140; emboss(ctx,rr(28,y,304,96,8),m?MT:WD,3); ctx.save(); ctx.clip(rr(28,y,304,96,8)); const g=ctx.createRadialGradient(180,y,4,180,y,m?190:40); g.addColorStop(0,m?"rgba(217,72,59,.38)":"rgba(217,72,59,.95)"); g.addColorStop(1,"rgba(217,72,59,0)"); ctx.fillStyle=g; ctx.fillRect(28,y,304,96); ctx.restore(); finger(ctx,180,y,1); if(m) [[150,162,84,186],[180,166,180,222],[210,162,276,186]].forEach(a=>fat(ctx,...a,C.bad,4)); else fat(ctx,180,146,180,166,"#FFFFFF",3);
+  text(ctx,m?"METAL":"MADERA",36,30,{size:12.5,weight:700,color:C.sub}); text(ctx,m?"el calor fluye":"el calor se queda",222,62,{size:12.5,weight:800}); text(ctx,m?"por toda la manilla":"bajo el dedo",222,80,{size:12.5,weight:800}); text(ctx,m?"se enfría rápido":"casi no se enfría",180,264,{size:14,weight:800,align:"center",color:m?C.bad:C.ok}); });
+// temperatura styku: średnia ważona zdolnością oddawania ciepła (skóra 1,2; stal 13,5; twarde drewno 0,45)
+const SKIN=33, touch=(e,t)=>(1.2*SKIN+e*t)/(1.2+e), deg=v=>Math.round(v)+" °C";
+slide("s-temp","cv-temp","temp","Desliza de lado: cambia la temperatura",(ctx,t)=>{ inset(ctx,8,8,344,308,16); text(ctx,"PIEL EN EL PUNTO DE CONTACTO",24,30,{size:12.5,weight:700,color:C.sub}); const Y=v=>252-v*3.1; [["metal",13.5,106,MT],["madera",.45,250,WD]].forEach(([n,e,x,c])=>{ const v=touch(e,t); ctx.fillStyle="#C9CED6"; ctx.fill(rr(x-34,Y(62),68,252-Y(62),8)); ctx.fillStyle=heatCol((v-12)/40); const h=Math.max(10,252-Y(v)); ctx.fill(rr(x-34,252-h,68,h,8)); text(ctx,deg(v),x,v<9?Y(v)-16:238,{size:15,weight:800,align:"center",color:v<9?C.ink:"#FFFFFF"}); ctx.fillStyle=c; ctx.fill(rr(x-46,258,92,12,4)); text(ctx,n,x,286,{size:13.5,weight:800,align:"center"}); });
+  ctx.strokeStyle=C.ink; ctx.lineWidth=1.6; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(56,Y(SKIN)); ctx.lineTo(302,Y(SKIN)); ctx.stroke(); ctx.setLineDash([]); text(ctx,"piel",178,Y(SKIN)-25,{size:11.5,weight:700,align:"center"}); text(ctx,"33 °C",178,Y(SKIN)-10,{size:11.5,weight:700,align:"center"});
+},t=>{ const z=t<30?0:t<=36?1:2; return ["Metal y madera: "+t+" °C",["Sobre metal la piel se enfría al instante; sobre madera, solo un poco.","Casi no hay diferencia. Apenas pasa calor en ningún sentido.","Ahora el metal calienta más. Sobre la madera la piel se calienta mucho menos."][z],z]; });
+slide("s-ice","cv-ice","ice","Desliza a la derecha: espera",(ctx,v)=>{ const p=v/100; inset(ctx,8,8,344,258,16); [["sobre metal",100,MT,1.15],["sobre madera",260,WD,.22]].forEach(([n,x,c,k])=>{ const m=clamp(p*k,0,1), s=62*Math.sqrt(1-m); ctx.fillStyle="rgba(110,170,220,.55)";  emboss(ctx,rr(x-66,178,132,20,6),c,3); if(m>0){ ctx.fillStyle="#9CC8E8"; ctx.beginPath(); ctx.ellipse(x,178,10+50*Math.sqrt(m),4,0,Math.PI,0); ctx.fill(); } if(s>4){ emboss(ctx,rr(x-s/2,178-s,s,s,Math.min(9,s/3)),"#CFE8F8",2); ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fill(rr(x-s/2+s*.14,178-s*.86,s*.22,s*.4,3)); } text(ctx,n,x,222,{size:13.5,weight:800,align:"center"}); }); const m=p*1.15, s=m<=0?"aún no se derrite nada":m<1?"en el metal se derrite antes":"en el metal solo queda agua"; text(ctx,s,180,246,{size:13,weight:800,align:"center",color:C.sub});
+},v=>["Tiempo: "+(v<1?"inicio":v<87?"pronto":"después"),v<1?"Los dos cubitos son iguales.":v<87?"El metal lleva calor al cubito desde una zona grande. La madera, solo desde la zona de debajo.":"En la madera todavía queda un buen trozo de hielo.",v<1?0:v<87?1:2]);
+
+K.start();
+</script>
+</body></html>

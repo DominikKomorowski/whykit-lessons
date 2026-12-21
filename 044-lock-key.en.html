@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>How does a lock know it's your key?</title>
+<script type="application/json" id="meta">{"number":44,"slug":"lock-key","title":{"pl":"Skąd zamek wie, że to twój klucz?","en":"How does a lock know it's your key?"},"release_date":"2027-01-13","icon":"key.fill","category":"Home","tell":"A door lock measures the teeth of a key with little pins. The ancient Egyptians already knew a similar idea."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #044 · Home</p>
+  <h1>How does a lock know it's your key?</h1>
+  <p>Your neighbour's key slides into your lock smoothly, all the way in. It looks almost the same as yours. Yet it won't turn even a millimetre.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Two similar keys in a lock: one turns, the other doesn't"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Swap the key</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>What in the lock checks the key?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">A magnet that recognises the metal of the key</button>
+    <button class="opt" data-i="1">A single button at the back, pressed by the tip of the key</button>
+    <button class="opt" data-i="2">Little pins that rest on the key's teeth</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-pins" hidden>
+  <h2>Pins on springs</h2>
+  <p>Inside the lock is a barrel, a cylinder that you put the key into. To open the door, the barrel has to turn.</p>
+  <p>Several pairs of pins in a row get in its way. Springs push them down. Without a key, the top pin of each pair sits partly in the barrel and partly above it, like a little latch.</p>
+  <div class="card"><canvas id="cv-pins" data-h="0.86" aria-label="Cross-section of a lock: spring-loaded pins block the barrel, the key lifts them to different heights"></canvas></div>
+  <button class="chip" id="tg-pins" aria-pressed="false">Insert key</button>
+  <p class="note">The drawing is simplified. Many ordinary door locks work like this.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-cut" hidden>
+  <h2>It all comes down to one line</h2>
+  <p>Each pair of pins has a point where the bottom pin meets the top one. The key's teeth have to lift that point exactly to the edge of the barrel.</p>
+  <p>If a tooth is too low, the top pin still blocks. If it's too high, the bottom pin sticks up and blocks just the same. A fraction of a millimetre is enough.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The pins rest on the key and rise to different heights. Only one combination fits." data-no="Your guess: “{typ}”. Not quite. Your neighbour's key is made of the same kind of metal and has the same kind of tip. The teeth are what differ, and little pins check their height."></div>
+  <div class="card"><canvas id="cv-cut" data-h="0.92" aria-label="One pair of pins close up: the key's tooth lifts them too low, just right or too high"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cut">Tooth: too low</span></div>
+  <input type="range" id="sl-cut" min="0" max="100" step="5" value="20" aria-label="Height of the key's tooth">
+  <div class="scale"><span>low</span><span>just right</span><span>high</span></div>
+  <p class="sub" id="tx-cut" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-turn" hidden>
+  <h2>Only now does it turn</h2>
+  <p>When all the pairs line up, nothing joins the barrel to the rest of the lock any more. The top pins stay up, the bottom ones go round with the key, and the barrel turns.</p>
+  <p>At the other end of the barrel is a small tab that moves the bolt. The bolt is a metal bar that slides into the door frame and holds the door shut.</p>
+  <div class="card"><canvas id="cv-turn" data-h="0.8" aria-label="The key turns the barrel and the bolt slides out of the frame"></canvas></div>
+  <button class="chip" id="tg-turn" aria-pressed="false">Turn the key</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-count" hidden>
+  <h2>How many different keys there can be</h2>
+  <p>Say each tooth can have one of 6 heights. With one pair of pins that's only 6 keys. Each extra pair multiplies the number by 6.</p>
+  <p>With 5 pairs you already get 7,776 combinations. In practice there are a few fewer, because some can't be cut. For example, a very deep notch can't sit right next to a very shallow one.</p>
+  <div class="card"><canvas id="cv-count" data-h="0.8" aria-label="A key with a growing number of teeth and the number of possible combinations"></canvas></div>
+  <div class="center"><span class="readout" id="ro-count">5 pairs of pins</span></div>
+  <input type="range" id="sl-count" min="1" max="7" step="1" value="5" aria-label="How many pairs of pins the lock has">
+  <div class="scale"><span>1</span><span>4</span><span>7</span></div>
+  <p class="sub" id="tx-count" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Going deeper: one key for many doors</summary><div>
+  <p>Hotels and office blocks sometimes have a key that opens every door. There, a third, very short pin can sit between the bottom pin and the top one. It lets two tooth heights work: one from the guest's key and one from the master key.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about locks and keys. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>The neighbour's key</h2>
+  <p>Your neighbour's key goes all the way in but won't turn. What's happening inside?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Someone else's key doesn't touch any of the pins</button>
+    <button class="opt">At least one pair of pins is blocking the barrel</button>
+    <button class="opt">The barrel is too tight for this key</button>
+  </div>
+  <div class="fb" hidden data-ok="Just one pair at the wrong height is enough to stop the barrel." data-no="The key went all the way in, so the size is right. A pair of pins sitting too low or too high is blocking it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A worn key</h2>
+  <p>After many years an old key is hard to turn, but a new one cut from the factory pattern works beautifully. Why?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The teeth have worn down and don't lift the pins high enough</button>
+    <button class="opt">Over time the key's metal has lost its magnetism</button>
+    <button class="opt">The new key is thicker and sits more tightly in the lock</button>
+  </div>
+  <div class="fb" hidden data-ok="A worn tooth is lower by a fraction of a millimetre. The pins then sit a bit too low." data-no="A key works by the shape of its teeth, not by magnetism or thickness. Worn teeth are lower, so the pins don't line up."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A tooth too high</h2>
+  <p>A locksmith has left one tooth too high. What will block the barrel?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The top pin, which drops deep into the barrel</button>
+    <button class="opt">The bolt, which won't fit into the door frame</button>
+    <button class="opt">The bottom pin, which sticks out above the barrel</button>
+  </div>
+  <div class="fb" hidden data-ok="A tooth that's too high pushes the bottom pin past the edge of the barrel, and that pin acts as a latch." data-no="With a tooth that's too high, the top pin is right up out of the way. The bottom pin sticks out above the barrel and blocks it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>One more pair</h2>
+  <p>A lock has 5 pairs of pins and 6 tooth heights. The maker adds a sixth pair. How does the number of possible combinations change?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">It goes up by 6</button>
+    <button class="opt">It becomes 6 times bigger</button>
+    <button class="opt">It doubles</button>
+  </div>
+  <div class="fb" hidden data-ok="Each existing combination can be paired with any of 6 heights of the new tooth." data-no="Every old combination goes with each of the 6 heights of the new tooth. So you multiply the number by 6."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A lock with no key</h2>
+  <p>Why won't the barrel turn without a key?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Springs push the top pins into the barrel</button>
+    <button class="opt">Grease holds the barrel until the key warms it up</button>
+    <button class="opt">The bolt presses against the barrel from the door side</button>
+  </div>
+  <div class="fb" hidden data-ok="The top pins are then both in the barrel and above it. They work like several little latches." data-no="Grease only helps things move, and the bolt doesn't hold the barrel. The top pins, pushed down by springs, block it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>Wooden pin locks were being made back in ancient Egypt. The key looked like a giant toothbrush and lifted the pins from below. The small metal lock with a flat key was patented by Linus Yale Jr in 1861.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you can see what a lock measures."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Pairs of pins, pushed down by springs, block the barrel of the lock.</li>
+    <li>The key's teeth lift each pair to a different height.</li>
+    <li>The barrel only moves when the join in every pair of pins sits on its edge.</li>
+    <li>A tooth that's too low and one that's too high both block the barrel just as well.</li>
+    <li>Each extra pair of pins multiplies the number of possible keys.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Pin tumbler lock: pins, springs, shear line, master key, Egypt, Linus Yale: https://en.wikipedia.org/wiki/Pin_tumbler_lock; https://en.wikipedia.org/wiki/Master_keying</p>
+    <p>History of locks and the 1861 patent: https://en.wikipedia.org/wiki/Linus_Yale_Jr.; https://en.wikipedia.org/wiki/Lock_and_key</p>
+    <p>The number of key combinations and those that makers leave out: https://www.locksmithledger.com/keys-tools/key-control-systems/article/21095739/masterkeying-by-the-numbers</p>
+    <p>The Egyptian key that looks like a toothbrush: https://patents.google.com/patent/US6651470B1/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const BR="#D9B15A", BR2="#C89A3C", UP="#5A8BC8", DN="#D9773B", BODY="#B7BDC5";
+// zamek z boku: brzeg bębenka na y=SH; kołki w kolumnach X[i]; długości dolnych kołków D[i]
+const D=[34,48,28,42,36], SH=130, KB=182; // KB: dolna krawędź klucza
+function spring(ctx,x,y0,y1){ ctx.beginPath(); ctx.moveTo(x-5,y0); const n=6; for(let i=1;i<=n;i++) ctx.lineTo(x+(i%2?5:-5),lerp(y0,y1,i/n)); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; ctx.stroke(); }
+function pin(ctx,x,y0,y1,col,w=16,tip=false){ const p=new Path2D(); if(tip){ p.moveTo(x-w/2,y0); p.lineTo(x+w/2,y0); p.lineTo(x+w/2,y1-6); p.lineTo(x,y1); p.lineTo(x-w/2,y1-6); p.closePath(); } else p.roundRect(x-w/2,y0,w,y1-y0,3); ctx.fillStyle=col; ctx.fill(p); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(p); }
+
+flip("s-hook","cv-hook","tg-hook",["Swap key","Back to yours"],"Tap to try the other key",800,(ctx,p)=>{ inset(ctx,8,8,344,222,16); const mine=p<.5, q=mine?0:clamp((p-.5)*2,0,1), a=mine?Math.PI/2:Math.sin(q*18)*.09*(1-q); const l=new Path2D(); l.arc(116,106,62,0,7); emboss(ctx,l,BODY,4); ctx.save(); ctx.translate(116,106); ctx.rotate(a); const b=new Path2D(); b.arc(0,0,34,0,7); emboss(ctx,b,BR,3); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3.5,-24,7,48); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2.5,-23,5,46); ctx.restore();
+  const D0=mine?[16,8,20,11,15]:[10,18,9,19,12]; const k=new Path2D(); k.moveTo(206,84); k.lineTo(212,78); for(let i=0;i<5;i++){ k.lineTo(214+i*13,78+D0[i]*.7); k.lineTo(220+i*13,78+D0[i]*.7); k.lineTo(224+i*13,78); } k.lineTo(284,78); k.lineTo(284,100); k.lineTo(212,100); k.closePath(); emboss(ctx,k,mine?BR:"#B9C0C8",2); const o=new Path2D(); o.arc(304,89,23,0,7); emboss(ctx,o,mine?BR:"#B9C0C8",3); ctx.beginPath(); ctx.arc(312,89,6,0,7); ctx.fillStyle=C.well; ctx.fill();
+  text(ctx,mine?"your key":"neighbour's key",262,138,{size:13,weight:800,align:"center"}); text(ctx,mine?"it turns":"won't budge",116,198,{size:14,weight:800,align:"center",color:mine?C.ok:C.bad}); });
+
+function lock(ctx,p){ // p: 0 bez klucza, 1 klucz włożony
+  ctx.fillStyle=BODY; ctx.fill(rr(40,30,264,190,10)); ctx.fillStyle="#E7D39C"; ctx.fillRect(40,SH,264,76); ctx.fillStyle="#F2EAD2"; ctx.fillRect(40,150,264,44);
+  const off=lerp(330,0,smooth(p)), X=i=>78+i*46; const top=i=>SH+D[i]; // wierzch klucza pod kołkiem i
+  const k=new Path2D(); k.moveTo(52+off,186); k.lineTo(60+off,152); for(let i=0;i<5;i++){ const x=X(i)+off; k.lineTo(x-12,152); k.lineTo(x-4,top(i)); k.lineTo(x+4,top(i)); k.lineTo(x+12,152); } k.lineTo(304+off,152); k.lineTo(304+off,192); k.lineTo(58+off,192); k.closePath(); ctx.save(); ctx.clip(rr(8,8,344,294,16)); ctx.fillStyle=BR2; ctx.fill(k); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(k); const h=new Path2D(); h.arc(328+off,179,24,0,7); ctx.fill(h); ctx.stroke(h); ctx.restore();
+  for(let i=0;i<5;i++){ const x=X(i); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-9,44,18,SH-44); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-9,SH,18,36); const on=p>=.999, bot=on?top(i):top(i)+18*(D[i]<40?1:.5)+0, y=on?SH:bot-D[i]; pin(ctx,x,y,bot,DN,15,true); pin(ctx,x,y-34,y,UP,15); spring(ctx,x,46,y-34); }
+  ctx.strokeStyle=p>=.999?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.moveTo(24,SH); ctx.lineTo(312,SH); ctx.stroke(); ctx.setLineDash([]); }
+flip("s-pins","cv-pins","tg-pins",["Insert key","Remove key"],"Tap to insert the key",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); lock(ctx,p); ctx.fillStyle=UP; ctx.fill(rr(24,236,12,12,3)); text(ctx,"top pin",42,242,{size:12.5,weight:700}); ctx.fillStyle=DN; ctx.fill(rr(134,236,12,12,3)); text(ctx,"bottom pin",152,242,{size:12.5,weight:700}); ctx.strokeStyle=p>=1?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([5,3]); ctx.beginPath(); ctx.moveTo(240,242); ctx.lineTo(258,242); ctx.stroke(); ctx.setLineDash([]); text(ctx,"edge",264,242,{size:12.5,weight:700}); ctx.fillStyle="#E7D39C"; ctx.fill(rr(24,256,12,12,3)); text(ctx,"barrel",42,262,{size:12.5,weight:700}); ctx.fillStyle=BODY; ctx.fill(rr(134,256,12,12,3)); text(ctx,"rest of lock",152,262,{size:12.5,weight:700});
+  text(ctx,p>=1?"all pins level with the edge":"the top pins block the barrel",180,287,{size:14,weight:800,align:"center",color:p>=1?C.ok:C.bad}); });
+
+slide("s-cut","cv-cut","cut","Swipe right: taller tooth",(ctx,v)=>{ inset(ctx,8,8,344,315,16); const S=140, lift=(v-50)*.8, L=56, x=150, y=S-lift, bot=y+L, ok=v==50; ctx.fillStyle=BODY; ctx.fill(rr(50,26,200,S-26,8)); ctx.fillStyle="#E7D39C"; ctx.fillRect(50,S,200,124); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-24,26,48,S-26); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-24,S,48,124);
+  const k=new Path2D(); k.moveTo(58,264); k.lineTo(58,250); k.lineTo(104,250); k.lineTo(x-12,bot); k.lineTo(x+12,bot); k.lineTo(196,250); k.lineTo(242,250); k.lineTo(242,264); k.closePath(); ctx.fillStyle=BR2; ctx.fill(k); pin(ctx,x,y,bot,DN,42,true); pin(ctx,x,Math.max(44,y-56),y,UP,42); spring(ctx,x,28,Math.max(44,y-56)); ctx.strokeStyle=ok?C.ok:C.bad; ctx.lineWidth=3; ctx.setLineDash([7,4]); ctx.beginPath(); ctx.moveTo(34,S); ctx.lineTo(266,S); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"edge",272,S-9,{size:12.5,weight:700}); text(ctx,"of barrel",272,S+7,{size:12.5,weight:700}); text(ctx,"top",272,70,{size:12.5,weight:800,color:UP}); text(ctx,"bottom",272,206,{size:12.5,weight:800,color:DN}); text(ctx,"key",272,257,{size:12.5,weight:800,color:"#8A6A1E"}); text(ctx,ok?"the barrel can turn":v<50?"the top pin blocks it":"the bottom pin blocks it",180,296,{size:14,weight:800,align:"center",color:ok?C.ok:C.bad});
+},v=>["Tooth: "+(v<50?"too low":v>50?"too high":"just right"),v<50?"The join is below the edge. The top pin sits in the barrel and holds it.":v>50?"The join is above the edge. The bottom pin sticks up and holds the barrel.":"The join is exactly on the edge. This pair is no longer in the way.",Math.sign(v-50)]);
+
+flip("s-turn","cv-turn","tg-turn",["Turn the key","Lock it again"],"Tap to turn the key",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p); ctx.fillStyle="#C99A6B"; ctx.fill(rr(24,24,196,232,6)); ctx.fillStyle="#A97C50"; ctx.fill(rr(236,24,92,232,6)); ctx.fillStyle="#5E4630"; ctx.fill(rr(236,112,56,40,3)); const rx=lerp(150,86,q); emboss(ctx,rr(rx,116,132,32,4),"#8C96A3",3); text(ctx,"bolt",rx+92,132,{size:12.5,weight:800,align:"center",color:"#FFFFFF"});
+  const b=new Path2D(); b.arc(92,132,44,0,7); emboss(ctx,b,BODY,4); ctx.save(); ctx.translate(92,132); ctx.rotate(-q*Math.PI/2); const c=new Path2D(); c.arc(0,0,27,0,7); emboss(ctx,c,BR,2); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3,-20,6,40); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2,-19,4,38); ctx.restore(); text(ctx,"door",122,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"frame",282,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,p<.5?"locked":"open",122,232,{size:15,weight:800,align:"center",color:"#FFFFFF"}); });
+
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "), par=n=>n+(n==1?" pair":n<5?" pairs":" pairs")+" of pins";
+slide("s-count","cv-count","count","Swipe right: more pairs of pins",(ctx,n)=>{ inset(ctx,8,8,344,272,16); const H0=[14,30,8,24,18,34,12]; const k=new Path2D(); k.moveTo(34,128); k.lineTo(44,96); for(let i=0;i<n;i++){ const x=66+i*28; k.lineTo(x-9,90); k.lineTo(x-4,90+H0[i]*.8); k.lineTo(x+4,90+H0[i]*.8); k.lineTo(x+9,90); } k.lineTo(262,90); k.lineTo(262,138); k.lineTo(42,138); k.closePath(); emboss(ctx,k,BR,3); const o=new Path2D(); o.arc(294,114,36,0,7); emboss(ctx,o,BR,4); ctx.beginPath(); ctx.arc(308,114,9,0,7); ctx.fillStyle=C.well; ctx.fill(); for(let i=0;i<n;i++) text(ctx,"6",66+i*28,68,{size:14,weight:800,align:"center",color:C.accent}); for(let i=0;i<n-1;i++) text(ctx,"×",80+i*28,68,{size:12,align:"center",color:C.sub});
+  text(ctx,fmt(6**n),180,196,{size:34,weight:800,align:"center"}); text(ctx,"possible combinations",180,232,{size:13,weight:700,align:"center",color:C.sub});
+},n=>[par(n),n<3?"Very few. Your neighbour's key could fit by chance.":n<5?"Getting better, but still not enough for a whole town.":n<7?"Door locks usually have 5 or 6 pairs.":"Each pair adds another multiplication by 6.",n]);
+
+K.start();
+</script>
+</body></html>

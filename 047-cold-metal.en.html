@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why does metal feel colder than wood?</title>
+<script type="application/json" id="meta">{"number":47,"slug":"cold-metal","title":{"pl":"Dlaczego metal wydaje się zimniejszy niż drewno?","en":"Why does metal feel colder than wood?"},"release_date":"2027-01-16","icon":"thermometer.snowflake","category":"Home","tell":"A metal handrail and a wooden one in the same room are at the same temperature. It's your skin that gets it wrong."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #047 · Home</p>
+  <h1>Why does metal feel colder than wood?</h1>
+  <p>You touch a metal door handle: icy. You touch the wooden door next to it: quite pleasant. Yet a thermometer shows the same on both.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.68" aria-label="A wooden door with a metal handle and two thermometers showing the same reading"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Take the temperature</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Where does that feeling of cold come from?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">Metal draws heat out of your hand faster</button>
+    <button class="opt" data-i="1">Metal holds a store of cold that flows into your hand</button>
+    <button class="opt" data-i="2">A smooth surface by itself makes skin feel cold</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-skin" hidden>
+  <h2>Your skin measures itself</h2>
+  <p>Your skin has nerve endings that react to temperature. But they sit in your body, not in the door handle. They sense whether the skin itself is cooling down or warming up.</p>
+  <p>A hand is usually over 30 °C and a room about 20 °C. So when you touch something, heat escapes from your hand into it. The faster it escapes, the colder it feels.</p>
+  <div class="card"><canvas id="cv-skin" data-h="0.78" aria-label="A hand touches something cooler and heat flows out of the hand"></canvas></div>
+  <button class="chip" id="tg-skin" aria-pressed="false">Touch it</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-flow" hidden>
+  <h2>Metal spreads it, wood holds it</h2>
+  <p>Wood is a poor conductor, so heat passes through it slowly. The thin layer under your finger quickly warms up, and after that hardly anything more escapes. Soon you're touching a warm spot.</p>
+  <p>Metal does the opposite. The heat spreads through the whole handle straight away, so the spot under your finger stays cool and keeps drawing heat.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. Your skin doesn't measure the temperature of the handle. It senses how fast it's cooling down itself." data-no="Your guess: “{typ}”. Not quite. Metal has no store of cold, and smoothness isn't the point. What counts is how fast a thing draws heat from your hand."></div>
+  <div class="card"><canvas id="cv-flow" data-h="0.84" aria-label="A finger on wood and on metal: how far the heat spreads after a few seconds"></canvas></div>
+  <button class="chip" id="tg-flow" aria-pressed="false">Touch the metal</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-temp" hidden>
+  <h2>And when it's hot?</h2>
+  <p>Now warm both things up. When they're about the same temperature as your skin, metal and wood feel almost the same. The heat has nowhere to flow.</p>
+  <p>When they're hotter than your skin, the roles swap. Metal gives off heat quickly and can burn you. That's why in a sauna you sit on wood, not metal.</p>
+  <div class="card"><canvas id="cv-temp" data-h="0.9" aria-label="Two bars: the skin temperature where it touches metal and wood"></canvas></div>
+  <div class="center"><span class="readout" id="ro-temp">Metal and wood: 20 °C</span></div>
+  <input type="range" id="sl-temp" min="0" max="60" step="1" value="20" aria-label="Temperature of the metal and wood">
+  <div class="scale"><span>0 °C</span><span>30 °C</span><span>60 °C</span></div>
+  <p class="sub" id="tx-temp" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Approximate values: the first moment of touch, steel and hardwood, skin at 33 °C.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-ice" hidden>
+  <h2>The ice cube test</h2>
+  <p>Put one ice cube on the bottom of a cold metal pan turned upside down, and another on a wooden board. You'd think the ice would last longer on the “cold” metal.</p>
+  <p>It's the other way round. Metal quickly brings heat from the whole pan to the cube, so the ice there vanishes noticeably sooner.</p>
+  <div class="card"><canvas id="cv-ice" data-h="0.76" aria-label="Two ice cubes, on metal and on wood, melting at different speeds"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ice">Time: start</span></div>
+  <input type="range" id="sl-ice" min="0" max="100" step="5" value="0" aria-label="How much time has passed">
+  <div class="scale"><span>start</span><span>soon</span><span>later</span></div>
+  <p class="sub" id="tx-ice" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Going deeper: is it only about conduction?</summary><div>
+  <p>Not only. It also matters how much heat it takes to warm up a piece of the material. Foam conducts poorly and warms up fast, so it feels warm from the very first moment.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about heat and touch. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Tiles and bath mat</h2>
+  <p>In the bathroom your bare feet freeze on dry tiles but not on a dry bath mat. The mat has been lying there since yesterday. Why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The tiles really are a few degrees colder</button>
+    <button class="opt">The tiles draw heat from your feet faster</button>
+    <button class="opt">The mat warms your feet with its own heat</button>
+  </div>
+  <div class="fb" hidden data-ok="The mat is full of air, which is a poor conductor of heat." data-no="The tiles and the mat are at the same temperature and neither of them gives off heat. What differs is how fast they take it away."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A slide in a heatwave</h2>
+  <p>On a scorching day a metal slide and a wooden bench are both at 50 °C. What will you feel?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The metal will be cooler, as always</button>
+    <button class="opt">Both will feel equally hot, as they're both at 50 °C</button>
+    <button class="opt">The metal will burn you more than the wood</button>
+  </div>
+  <div class="fb" hidden data-ok="Metal quickly gives heat to your skin, because now it's the hotter one." data-no="Metal only cools when it's colder than your skin. At 50 °C heat flows into your hand, and from metal it flows faster."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A thermometer indoors</h2>
+  <p>A metal spoon and a wooden spoon spend all night in a drawer. What will a thermometer show?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Both are at the same temperature</button>
+    <button class="opt">The metal one is a few degrees cooler</button>
+    <button class="opt">The wooden one is cooler, because it warms up more slowly</button>
+  </div>
+  <div class="fb" hidden data-ok="After a few hours both are at the temperature of the drawer." data-no="The metal only feels colder, and the wood had all night to adjust. Both spoons are at the temperature of the drawer."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Defrosting</h2>
+  <p>You want a frozen bread roll to thaw faster. What do you put it on?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">On a wooden board, because it feels warmer</button>
+    <button class="opt">On a cold metal frying pan, because it brings in heat quickly</button>
+    <button class="opt">On a folded towel, because it will warm the roll</button>
+  </div>
+  <div class="fb" hidden data-ok="It works just like with the ice cube: metal gathers heat from around it and passes it to the roll." data-no="A board and a towel conduct poorly, so the roll stays cold for ages. Metal brings the heat in fast."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A glove</h2>
+  <p>You touch a metal handrail through a woollen glove. Why doesn't it feel cold any more?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">The wool warms up the handrail</button>
+    <button class="opt">The glove holds back the cold from the handrail</button>
+    <button class="opt">The wool slows down the heat leaving your hand</button>
+  </div>
+  <div class="fb" hidden data-ok="There's now a material between your hand and the metal that conducts poorly." data-no="Wool doesn't heat anything, and cold doesn't flow into your hand. Heat escapes from your hand, and the wool slows it down."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In a hard frost, it's best not to touch metal with a damp hand, let alone your tongue. Metal draws heat so fast that the water on your skin freezes and sticks the skin to the metal.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. That door handle won't fool you now."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Things that have been in the same room for a long time are at the same temperature.</li>
+    <li>Your skin doesn't measure the object, only how fast it's cooling down itself.</li>
+    <li>Metal quickly spreads heat and takes it from your hand.</li>
+    <li>Wood warms up quickly under your finger, so it feels warm.</li>
+    <li>When metal is hotter than your skin, it burns you more than wood does.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Steel and wood at the same temperature, cold and hot: https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html; https://van.physics.illinois.edu/ask/listing/1829</p>
+    <p>Temperature at the point of contact: https://en.wikipedia.org/wiki/Thermal_effusivity; https://en.wikipedia.org/wiki/Thermal_conductivity</p>
+    <p>How skin senses temperature: https://en.wikipedia.org/wiki/Thermoreceptor</p>
+    <p>Ice on metal and on an insulator: https://ucscphysicsdemo.sites.ucsc.edu/?p=4978</p>
+    <p>Freezing to metal: https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843; https://www.scienceabc.com/humans/hands-fingers-stick-ice-freeze-hydrogen-bond</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const WD="#C99A6B", WD2="#B28252", MT="#AEB7C1", SK="#E8BE9C";
+const heatCol=t=>{ t=clamp(t,0,1); const a=[90,139,200], b=[217,72,59]; return "rgb("+a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(",")+")"; };
+function finger(ctx,x,y,s=1){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); emboss(ctx,rr(-24,-110,48,110,24),SK,3); ctx.fillStyle="#F6DCC8"; ctx.fill(rr(-12,-34,24,22,9)); ctx.restore(); }
+function thermo(ctx,x,y,t){ ctx.fillStyle="#FFFFFF"; ctx.fill(rr(x-8,y-60,16,64,8)); ctx.beginPath(); ctx.arc(x,y+10,13,0,7); ctx.fill(); ctx.fillStyle=C.bad; ctx.beginPath(); ctx.arc(x,y+10,9,0,7); ctx.fill(); ctx.fill(rr(x-3,y-46*t,6,46*t+6,3)); }
+flip("s-hook","cv-hook","tg-hook",["Take the temperature","Touch it"],"Tap to take the temperature",500,(ctx,p)=>{ inset(ctx,8,8,344,229,16); emboss(ctx,rr(26,22,308,200,6),WD,3); ctx.strokeStyle=WD2; ctx.lineWidth=1.5; [54,92,196].forEach(y=>{ ctx.beginPath(); ctx.moveTo(30,y); ctx.bezierCurveTo(130,y-9,230,y+9,330,y); ctx.stroke(); }); emboss(ctx,rr(218,72,34,96,10),"#8C96A3",2); emboss(ctx,rr(224,104,92,20,10),MT,4); const m=p>.5; if(m){ thermo(ctx,110,108,.6); thermo(ctx,286,98,.6); text(ctx,"20 °C",110,150,{size:16,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"20 °C",286,150,{size:16,weight:800,align:"center",color:"#FFFFFF"}); } else { text(ctx,"“pleasant”",110,116,{size:14,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"“icy”",298,144,{size:14,weight:800,align:"center",color:"#FFFFFF"}); } });
+flip("s-skin","cv-skin","tg-skin",["Touch it","Lift finger"],"Tap to touch",600,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p); emboss(ctx,rr(40,182,280,46,8),MT,3); text(ctx,"20 °C",290,205,{size:13,weight:800,align:"center"}); finger(ctx,150,lerp(140,182,q),1); text(ctx,"33 °C",150,lerp(66,108,q),{size:13,weight:800,align:"center"}); if(p>=1){ [128,150,172].forEach(x=>fat(ctx,x,170,x,214,C.bad,4)); text(ctx,"heat escapes",196,150,{size:13.5,weight:800,color:C.bad}); text(ctx,"nerves in the skin: “cooling!”",180,250,{size:13,weight:700,align:"center"}); } else text(ctx,"you feel nothing",180,250,{size:13,weight:700,align:"center",color:C.sub}); });
+flip("s-flow","cv-flow","tg-flow",["Touch the metal","Touch the wood"],"Tap to change material",300,(ctx,p)=>{ inset(ctx,8,8,344,286,16); const m=p>.5; const y=140; emboss(ctx,rr(28,y,304,96,8),m?MT:WD,3); ctx.save(); ctx.clip(rr(28,y,304,96,8)); const g=ctx.createRadialGradient(180,y,4,180,y,m?190:40); g.addColorStop(0,m?"rgba(217,72,59,.38)":"rgba(217,72,59,.95)"); g.addColorStop(1,"rgba(217,72,59,0)"); ctx.fillStyle=g; ctx.fillRect(28,y,304,96); ctx.restore(); finger(ctx,180,y,1); if(m) [[150,162,84,186],[180,166,180,222],[210,162,276,186]].forEach(a=>fat(ctx,...a,C.bad,4)); else fat(ctx,180,146,180,166,"#FFFFFF",3);
+  text(ctx,m?"METAL":"WOOD",36,30,{size:12.5,weight:700,color:C.sub}); text(ctx,m?"heat flows":"heat stays",222,62,{size:12.5,weight:800}); text(ctx,m?"all over the handle":"under your finger",222,80,{size:12.5,weight:800}); text(ctx,m?"skin cools fast":"skin barely cools",180,264,{size:14,weight:800,align:"center",color:m?C.bad:C.ok}); });
+// temperatura styku: średnia ważona zdolnością oddawania ciepła (skóra 1,2; stal 13,5; twarde drewno 0,45)
+const SKIN=33, touch=(e,t)=>(1.2*SKIN+e*t)/(1.2+e), deg=v=>Math.round(v)+" °C";
+slide("s-temp","cv-temp","temp","Swipe sideways: change the temperature",(ctx,t)=>{ inset(ctx,8,8,344,308,16); text(ctx,"SKIN WHERE IT TOUCHES",24,30,{size:12.5,weight:700,color:C.sub}); const Y=v=>252-v*3.1; [["metal",13.5,106,MT],["wood",.45,250,WD]].forEach(([n,e,x,c])=>{ const v=touch(e,t); ctx.fillStyle="#C9CED6"; ctx.fill(rr(x-34,Y(62),68,252-Y(62),8)); ctx.fillStyle=heatCol((v-12)/40); const h=Math.max(10,252-Y(v)); ctx.fill(rr(x-34,252-h,68,h,8)); text(ctx,deg(v),x,v<9?Y(v)-16:238,{size:15,weight:800,align:"center",color:v<9?C.ink:"#FFFFFF"}); ctx.fillStyle=c; ctx.fill(rr(x-46,258,92,12,4)); text(ctx,n,x,286,{size:13.5,weight:800,align:"center"}); });
+  ctx.strokeStyle=C.ink; ctx.lineWidth=1.6; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(56,Y(SKIN)); ctx.lineTo(302,Y(SKIN)); ctx.stroke(); ctx.setLineDash([]); text(ctx,"skin",178,Y(SKIN)-25,{size:11.5,weight:700,align:"center"}); text(ctx,"33 °C",178,Y(SKIN)-10,{size:11.5,weight:700,align:"center"});
+},t=>{ const z=t<30?0:t<=36?1:2; return ["Metal and wood: "+t+" °C",["On metal your skin cools at once, on wood only a little.","Hardly any difference. Heat barely flows either way.","Now metal heats more strongly. On wood your skin warms up much less."][z],z]; });
+slide("s-ice","cv-ice","ice","Swipe right: wait",(ctx,v)=>{ const p=v/100; inset(ctx,8,8,344,258,16); [["on metal",100,MT,1.15],["on wood",260,WD,.22]].forEach(([n,x,c,k])=>{ const m=clamp(p*k,0,1), s=62*Math.sqrt(1-m); ctx.fillStyle="rgba(110,170,220,.55)";  emboss(ctx,rr(x-66,178,132,20,6),c,3); if(m>0){ ctx.fillStyle="#9CC8E8"; ctx.beginPath(); ctx.ellipse(x,178,10+50*Math.sqrt(m),4,0,Math.PI,0); ctx.fill(); } if(s>4){ emboss(ctx,rr(x-s/2,178-s,s,s,Math.min(9,s/3)),"#CFE8F8",2); ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fill(rr(x-s/2+s*.14,178-s*.86,s*.22,s*.4,3)); } text(ctx,n,x,222,{size:13.5,weight:800,align:"center"}); }); const m=p*1.15, s=m<=0?"nothing is melting yet":m<1?"it melts faster on metal":"only water left on the metal"; text(ctx,s,180,246,{size:13,weight:800,align:"center",color:C.sub});
+},v=>["Time: "+(v<1?"start":v<87?"soon":"later"),v<1?"Both cubes are the same.":v<87?"Metal brings heat to the cube from a large area. Wood only from the spot underneath.":"There's still a good chunk of ice on the wood.",v<1?0:v<87?1:2]);
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Por qué una nota adhesiva se puede pegar una y otra vez?</title>
+<script type="application/json" id="meta">{"number":45,"slug":"sticky-note","title":{"pl":"Dlaczego karteczkę można przyklejać wiele razy?","en":"Why can you re-stick a sticky note?","es":"¿Por qué una nota adhesiva se puede pegar una y otra vez?"},"release_date":"2027-01-14","icon":"note.text","category":"Casa","tell":"El pegamento de las notas amarillas nació de un error: un químico intentaba hacer un pegamento muy fuerte."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #045 · Casa</p>
+  <h1>¿Por qué una nota adhesiva se puede pegar una y otra vez?</h1>
+  <p>Pegas una nota en el monitor. Aguanta. La despegas, la pegas en la puerta de la nevera y vuelve a aguantar. El celo normal, después de una aventura así, acaba en la basura o deja marca.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.68" aria-label="Una nota adhesiva pasa del monitor a la puerta de la nevera y sigue pegada"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Mueve la nota</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Por qué una nota adhesiva se puede despegar y volver a pegar?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">El pegamento solo toca la superficie en puntos sueltos</button>
+    <button class="opt" data-i="1">El pegamento está casi seco y por eso pega poco</button>
+    <button class="opt" data-i="2">El pegamento actúa como una ventosa y expulsa el aire</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella enseguida.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-balls" hidden>
+  <h2>Bolitas en lugar de una capa</h2>
+  <p>El pegamento del celo normal es una capa lisa. Al apretarlo, rellena los pequeños desniveles y toca la superficie casi por todas partes.</p>
+  <p>En la nota adhesiva, el pegamento son bolitas diminutas y elásticas. Una bolita es aproximadamente igual de ancha que un pelo. Cada una toca la superficie solo con la punta, así que el conjunto aguanta menos.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El pegamento son bolitas diminutas, por eso toca la superficie solo en puntos pequeños." data-no="Tu respuesta: «{typ}». No es eso. El pegamento no se ha secado ni actúa como una ventosa. Son bolitas que tocan la superficie solo en puntos."></div>
+  <div class="card"><canvas id="cv-balls" data-h="0.8" aria-label="El pegamento ampliado: en el celo, una capa continua; en la nota, bolitas sueltas"></canvas></div>
+  <button class="chip" id="tg-balls" aria-pressed="false">Ver el celo</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>Por qué hay que apretar</h2>
+  <p>La bolita es elástica. Cuando aprietas la nota con el dedo, las bolitas se aplastan y tocan la superficie con una zona mayor. Por eso una nota bien apretada aguanta mejor.</p>
+  <p>Al despegarla vuelven a ser redondas. Se quedan en el papel porque las sujeta una capa de base especial. Por eso el sitio donde estaba la nota queda limpio.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.8" aria-label="Las bolitas de pegamento se aplastan bajo el dedo y agarran más fuerte"></canvas></div>
+  <div class="center"><span class="readout" id="ro-press">Presión: suave</span></div>
+  <input type="range" id="sl-press" min="0" max="100" step="5" value="10" aria-label="Cuánto aprietas la nota">
+  <div class="scale"><span>suave</span><span>media</span><span>fuerte</span></div>
+  <p class="sub" id="tx-press" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Dibujo orientativo. Las bolitas son en realidad mucho más pequeñas.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-peel" hidden>
+  <h2>Se despega desde el borde</h2>
+  <p>Intenta deslizar la nota hacia abajo por la pared. Se resiste, porque la sujetan todas las bolitas a la vez.</p>
+  <p>Ahora levanta una esquina. Solo despegas una tira estrecha de bolitas, luego la siguiente y la siguiente. Para eso basta muy poca fuerza, aunque el pegamento es el mismo.</p>
+  <div class="card"><canvas id="cv-peel" data-h="0.84" aria-label="Si tiras hacia abajo, la nota aguanta con toda la tira; si la levantas por la esquina, se suelta poco a poco"></canvas></div>
+  <button class="chip" id="tg-peel" aria-pressed="false">Sube el borde</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-dust" hidden>
+  <h2>Cuándo deja de pegar</h2>
+  <p>Las bolitas son bastante resistentes. Lo que más les daña es el polvo. Cada vez que despegas la nota, se llevan algo de polvo y fibras de la superficie.</p>
+  <p>Una bolita con polvo ya no toca la pared, solo el polvo. Tras muchas mudanzas quedan pocas bolitas limpias y la nota se cae. En un cristal liso durará más que en el yeso.</p>
+  <div class="card"><canvas id="cv-dust" data-h="0.8" aria-label="Cada vez que se pega, hay más bolitas cubiertas de polvo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-dust">Despegada: 0 veces</span></div>
+  <input type="range" id="sl-dust" min="0" max="30" step="1" value="0" aria-label="Cuántas veces se ha despegado la nota">
+  <div class="scale"><span>0</span><span>15</span><span>30</span></div>
+  <p class="sub" id="tx-dust" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">El dibujo muestra la idea. Las veces que aguanta una nota real dependen del pegamento y de la superficie.</p>
+  <details><summary>Más a fondo: ¿por qué se enrollan las notas del taco?</summary><div>
+  <p>Si tiras de una nota de abajo hacia arriba, la doblas mucho junto al pegamento y se queda curvada. Despégala de lado, a lo largo de la tira de pegamento, y quedará plana.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre el pegamento de las notas. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Celo y nota</h2>
+  <p>El celo pega mucho más fuerte que una nota. ¿Cuál es la principal diferencia?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El celo tiene simplemente un plástico mucho más grueso</button>
+    <button class="opt">El pegamento del celo se seca en la superficie y se endurece</button>
+    <button class="opt">El pegamento del celo toca la superficie casi por todas partes</button>
+  </div>
+  <div class="fb" hidden data-ok="Una capa lisa de pegamento tiene muchos más puntos de contacto que unas bolitas sueltas." data-no="El plástico del celo es fino y su pegamento sigue blando. Lo que cuenta es cuánto pegamento toca de verdad la superficie."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Apenas apoyada</h2>
+  <p>Dos notas iguales: una solo apoyada y otra apretada con el dedo. ¿Cuál se caerá más tarde?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La apoyada, porque sus bolitas no están aplastadas</button>
+    <button class="opt">La apretada, porque sus bolitas se adhieren mejor</button>
+    <button class="opt">Las dos igual, porque tienen el mismo pegamento</button>
+  </div>
+  <div class="fb" hidden data-ok="La presión aplasta las bolitas, así que cada una toca la pared con una zona mayor." data-no="Hay el mismo pegamento, pero lo que cuenta es el contacto. Las bolitas apretadas se aplastan y aguantan mejor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Esquina arriba</h2>
+  <p>Cuesta deslizar la nota hacia abajo por la pared, pero si tiras de una esquina sale sin problema. ¿Por qué?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Desde la esquina despegas solo unas pocas bolitas a la vez</button>
+    <button class="opt">El pegamento de la esquina siempre es el más débil</button>
+    <button class="opt">El papel levantado aspira aire y se separa solo</button>
+  </div>
+  <div class="fb" hidden data-ok="Toda la fuerza se concentra en una tira estrecha. Las tiras se van soltando una tras otra." data-no="El pegamento de la esquina es igual. Tirando hacia abajo aguantan todas las bolitas; desde la esquina se sueltan de pocas en pocas."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Estante con polvo</h2>
+  <p>Después de pegarla una sola vez en un estante con polvo, la nota casi no aguanta. ¿Qué ha pasado?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El polvo ha disuelto el pegamento de la nota</button>
+    <button class="opt">El pegamento se ha quedado en el estante con el polvo</button>
+    <button class="opt">El polvo ha cubierto las bolitas y no tocan la superficie</button>
+  </div>
+  <div class="fb" hidden data-ok="Entre el pegamento y la nueva superficie hay ahora una capa de polvo." data-no="El pegamento sigue en la nota y nada lo ha disuelto. Simplemente ya se ha pegado al polvo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Marca en un libro</h2>
+  <p>¿Por qué una buena nota adhesiva no suele dejar pegamento en la página de un libro?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Porque el pegamento se seca antes de tocar el papel</button>
+    <button class="opt">Porque las bolitas se agarran más a la nota que al libro</button>
+    <button class="opt">Porque el pegamento solo agarra cosas lisas</button>
+  </div>
+  <div class="fb" hidden data-ok="En la nota, una capa de base especial sujeta las bolitas, y al libro solo lo tocan con la punta." data-no="El pegamento no se seca y en el papel también pega. Las bolitas están mejor sujetas a la nota, así que se van con ella."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En 1968, el químico estadounidense Spencer Silver buscaba un pegamento muy fuerte y le salió uno flojo. Durante años nadie supo qué hacer con él. Hasta que un compañero de la empresa, Art Fry, lo usó para marcapáginas, porque los normales se le caían del libro de cantos.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ahora la nota de la nevera ya no tiene secretos."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El pegamento de la nota son bolitas diminutas que tocan la superficie solo en puntos.</li>
+    <li>Al apretar, las bolitas se aplastan y la nota aguanta mejor.</li>
+    <li>Si tiras hacia abajo, aguanta con toda la tira; desde la esquina se suelta poco a poco.</li>
+    <li>Las bolitas se quedan en el papel. Dejan de pegar sobre todo por el polvo.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Bolitas de pegamento, contacto en puntos, pegar muchas veces, Spencer Silver y Art Fry: https://en.wikipedia.org/wiki/Post-it_note; https://en.wikipedia.org/wiki/Spencer_Silver</p>
+    <p>Pegamento que agarra al presionar: https://en.wikipedia.org/wiki/Pressure-sensitive_adhesive</p>
+    <p>Cómo funciona el pegamento de bolitas y qué hace el polvo: https://sciencefocus.hkust.edu.hk/how-do-sticky-notes-work</p>
+    <p>La capa de base que sujeta las bolitas al papel: https://patents.google.com/patent/US3857731A/en</p>
+    <p>Por qué se enrollan las notas: https://www.bustle.com/articles/145442-weve-been-using-sticky-notes-wrong-our-entire-lives-so-heres-how-to-do-it-right</p>
+    <p>Despegar desde el borde y fuerza a lo largo de la superficie: https://www.stevenabbott.co.uk/practical-adhesion/Peel.php</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const PAP="#F7DD6B", PAP2="#EFCB43", GL="#E58F3C", WALL="#8C96A3";
+let seed=21; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; }; const RN=Array.from({length:80},()=>[rnd(),rnd(),rnd()]);
+function note(ctx,x,y,s,a=0,t="comprar leche"){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); emboss(ctx,rr(-s/2,-s/2,s,s,2),PAP,4); ctx.fillStyle=PAP2; ctx.fillRect(-s/2,-s/2,s,s*.16); text(ctx,t,0,s*.1,{size:s*.17,weight:700,align:"center"}); ctx.restore(); }
+
+flip("s-hook","cv-hook","tg-hook",["Mueve la nota","Desde el principio"],"Toca para mover la nota",1100,(ctx,p)=>{ inset(ctx,8,8,344,229,16); emboss(ctx,rr(28,44,136,96,8),"#4A535F",4); ctx.fillStyle="#BFD7F2"; ctx.fill(rr(36,52,120,80,3)); ctx.fillStyle="#4A535F"; ctx.fillRect(86,140,20,24); ctx.fill(rr(62,162,68,9,4)); emboss(ctx,rr(216,28,108,190,12),"#F4F5F7",4); ctx.strokeStyle="#C9CED6"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(216,92); ctx.lineTo(324,92); ctx.stroke(); ctx.fillStyle="#9AA3AF"; ctx.fill(rr(226,54,6,26,3)); ctx.fill(rr(226,106,6,44,3)); const q=smooth(p); note(ctx,lerp(122,278,q),lerp(98,146,q)-Math.sin(q*3.14)*50,58,Math.sin(q*3.14)*.35); if(p>=1) text(ctx,"sigue pegada",96,206,{size:13.5,weight:800,align:"center",color:C.ok}); });
+
+function rough(ctx,y){ ctx.beginPath(); ctx.moveTo(24,y); for(let i=0;i<=52;i++) ctx.lineTo(24+i*6,y+Math.sin(i*1.9)*2.4+Math.sin(i*.7)*2); ctx.lineTo(336,y+44); ctx.lineTo(24,y+44); ctx.closePath(); ctx.fillStyle=WALL; ctx.fill(); }
+flip("s-balls","cv-balls","tg-balls",["Ver el celo","Ver la nota"],"Toca para comparar con el celo",400,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const tape=p>.5, y=156; text(ctx,tape?"CELO NORMAL":"NOTA ADHESIVA",24,30,{size:12.5,weight:700,color:C.sub}); ctx.fillStyle=tape?"#CFE0EE":PAP; ctx.fill(rr(24,76,312,34,4)); text(ctx,tape?"plástico":"papel",180,93,{size:13,weight:800,align:"center"});
+  if(tape){ ctx.fillStyle=GL; ctx.fillRect(24,110,312,y-104); rough(ctx,y); } else { rough(ctx,y);     for(let i=0;i<6;i++){ const r=[23,21,23,23,21,23][i], b=new Path2D(); b.arc(50+i*52,110+r,r,0,7); emboss(ctx,b,GL,2); } }
+  text(ctx,tape?"cola":"bolitas de cola",tape?180:180,tape?132:60,{size:13,weight:800,align:"center",color:tape?"#FFFFFF":"#A85A14"}); text(ctx,"superficie",180,184,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,tape?"la cola toca casi todo":"la cola toca solo en puntos",180,256,{size:13.5,weight:800,align:"center"}); });
+
+slide("s-press","cv-press","press","Desliza a la derecha: aprieta más",(ctx,v)=>{ inset(ctx,8,8,344,272,16); const f=v/100, H=lerp(46,26,f), y=196, W=lerp(46,57,f); ctx.fillStyle=WALL; ctx.fill(rr(24,y,312,40,4)); text(ctx,"superficie",180,y+21,{size:13,weight:800,align:"center",color:"#FFFFFF"}); const top=y-H; ctx.fillStyle=PAP; ctx.fill(rr(24,top-22,312,22,3));
+  let c=0; for(let i=0;i<5;i++){ const x=64+i*58, b=rr(x-W/2,top,W,H,H/2); emboss(ctx,b,GL,2); const w=lerp(9,40,f); ctx.fillStyle=C.ok; ctx.fillRect(x-w/2,y-2.5,w,5); }
+  const fy=top-22; ctx.fillStyle="#E8BE9C"; ctx.fill(rr(158,fy-64,44,64,20)); ctx.fillStyle="#F6DCC8"; ctx.fill(rr(168,fy-20,24,14,7)); if(v>0) fat(ctx,226,fy-24-f*36,226,fy-8,C.accent,2+f*6); ctx.fillStyle=C.ok; ctx.fillRect(24,28,18,5); text(ctx,"aquí toca",48,31,{size:12.5,weight:700});
+},v=>{ const z=v<35?0:v<70?1:2; return ["Presión: "+["suave","media","fuerte"][z],["Las bolitas son casi redondas y solo tocan con la punta. La nota aguanta poco.","Las bolitas se aplastan. Las zonas verdes de contacto crecen.","Las bolitas están aplastadas y tocan una zona grande. Así la nota aguanta mejor."][z],z]; });
+
+flip("s-peel","cv-peel","tg-peel",["Sube el borde","Tira abajo"],"Toca para cambiar el sentido",700,(ctx,p)=>{ inset(ctx,8,8,344,286,16); const peel=p>.5, q=smooth(clamp((p-.5)*2,0,1)); ctx.fillStyle=WALL; ctx.fill(rr(60,26,34,220,4)); ctx.save(); ctx.translate(77,136); ctx.rotate(-Math.PI/2); text(ctx,"pared",0,0,{size:13,weight:800,align:"center",color:"#FFFFFF"}); ctx.restore();
+  const n=8, free=peel?Math.round(q*4):0; for(let i=0;i<n;i++){ const y=52+i*15, off=i>=n-free; const act=peel?i==n-free-1:true; const b=new Path2D(); const k=off?i-(n-free)+1:0; b.ellipse(101+k*k*3.2,y+(off?-k*2:0),7,6.5,0,0,7); ctx.fillStyle=act?C.bad:GL; ctx.fill(b); }
+  ctx.strokeStyle=PAP2; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(111,42); if(!peel){ ctx.lineTo(111,226); } else { const y0=52+(n-free-1)*15; ctx.lineTo(111,y0); ctx.quadraticCurveTo(113,y0+42,111+q*92,y0+58+(1-q)*60); } ctx.stroke(); ctx.lineCap="butt";
+  if(!peel) fat(ctx,140,150,140,220,C.accent,5); else fat(ctx,206,150,262,122,C.accent,3); ctx.fillStyle=C.bad; ctx.beginPath(); ctx.arc(182,46,6,0,7); ctx.fill(); text(ctx,peel?"despegas estas":"estas resisten",194,46,{size:12.5,weight:700}); text(ctx,peel?"solo una fila":"todas las filas",194,72,{size:12.5,weight:800,color:C.bad}); text(ctx,peel?"sale fácil":"cuesta moverla",180,272,{size:14,weight:800,align:"center",color:peel?C.ok:C.ink}); });
+
+const razy=n=>n+(n==1?" vez":" veces");
+slide("s-dust","cv-dust","dust","Desliza a la derecha: despega más",(ctx,n)=>{ inset(ctx,8,8,344,272,16); const dirty=Math.round(48*(1-Math.exp(-n/13))), fall=n>=24; emboss(ctx,rr(26,34,214,150,3),PAP,4); ctx.fillStyle=PAP2; ctx.fillRect(26,34,214,150); text(ctx,"tira de cola por detrás",133,200,{size:12,weight:700,align:"center",color:C.sub});
+  for(let i=0;i<48;i++){ const x=42+(i%8)*26, y=48+Math.floor(i/8)*24, d=((i*29)%48)<dirty; const b=new Path2D(); b.arc(x,y,8,0,7); emboss(ctx,b,d?"#A9AEB6":GL,1.5); if(d){ ctx.strokeStyle="#5E6876"; ctx.lineWidth=1.2; const [a,c]=RN[i]; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.moveTo(x-7+a*5+k*4,y-6+c*4); ctx.lineTo(x-3+k*4,y+5-a*4); ctx.stroke(); } } }
+  text(ctx,"aguanta",296,48,{size:12.5,weight:700,align:"center",color:C.sub}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(284,62,24,122,8)); const h=Math.max(12,122*(1-dirty/48)); ctx.fillStyle=fall?C.bad:h>70?C.ok:C.hot; ctx.fill(rr(284,184-h,24,h,8)); text(ctx,fall?"la nota se cae":"la nota aguanta",180,246,{size:14,weight:800,align:"center",color:fall?C.bad:C.ok});
+},n=>{ const z=n<8?0:n<24?1:2; return ["Despegada: "+razy(n),[n==0?"Todas las bolitas están limpias.":"Las primeras bolitas han cogido polvo. Casi no se nota.","Cada vez más bolitas se pegan al polvo en vez de a la pared.","Quedan muy pocas bolitas limpias para sujetar el papel."][z],z]; });
+
+K.start();
+</script>
+</body></html>

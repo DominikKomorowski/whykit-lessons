@@ -1,5 +1,5 @@
 {
- "catalog_version": 46,
+ "catalog_version": 47,
  "lessons": [
   {
    "number": 1,
@@ -1805,6 +1805,216 @@
     "path": "covers/043.png",
     "sha256": "5e21d0b1f986275c46a643e177833c9cfa29a55fb3c3148872adcdf88af0c7aa",
     "bytes": 5663
+   }
+  },
+  {
+   "number": 44,
+   "slug": "lock-key",
+   "title": {
+    "pl": "Skąd zamek wie, że to twój klucz?",
+    "en": "How does a lock know it's your key?",
+    "de": "Woher weiß das Schloss, dass es dein Schlüssel ist?",
+    "es": "¿Cómo sabe la cerradura que es tu llave?"
+   },
+   "release_date": "2027-01-13",
+   "min_schema_version": 2,
+   "path": "044-lock-key.html",
+   "sha256": "a941b4628842d66a622fd9308bddddb0b53b2df4dbcad8518117aaa3a5075b29",
+   "bytes": 22654,
+   "icon": "key.fill",
+   "en": {
+    "path": "044-lock-key.en.html",
+    "sha256": "4789e63bd94195f846ac4aff75527ef40628b466f8e1a06b9b2b35571c0c24f8",
+    "bytes": 22443
+   },
+   "tell": {
+    "pl": "Zamek w drzwiach mierzy ząbki klucza małymi kołkami. Podobny pomysł znali już starożytni Egipcjanie.",
+    "en": "A door lock measures the teeth of a key with little pins. The ancient Egyptians already knew a similar idea.",
+    "de": "Ein Türschloss misst die Zacken des Schlüssels mit kleinen Stiften. Eine ähnliche Idee kannten schon die alten Ägypter.",
+    "es": "La cerradura de una puerta mide los dientes de la llave con pequeños pernos. Los antiguos egipcios ya conocían una idea parecida."
+   },
+   "de": {
+    "path": "044-lock-key.de.html",
+    "sha256": "9ee2b26725c2fd3abcbde9850bb5ca3a8f8f2c2c6714d6480b13f48c132cbd79",
+    "bytes": 23262
+   },
+   "es": {
+    "path": "044-lock-key.es.html",
+    "sha256": "80f187410d6f8e74898209eaeec9ede18179827a7744f799aa07b90afacc65ca",
+    "bytes": 23154
+   },
+   "cover": {
+    "path": "covers/044.png",
+    "sha256": "fe6b4d5b26f52898a2720eaa4d9e2921d4f8fa9c6a005a7439f957bf6dba4758",
+    "bytes": 16903
+   }
+  },
+  {
+   "number": 45,
+   "slug": "sticky-note",
+   "title": {
+    "pl": "Dlaczego karteczkę można przyklejać wiele razy?",
+    "en": "Why can you re-stick a sticky note?",
+    "de": "Warum kann man Haftzettel immer wieder ankleben?",
+    "es": "¿Por qué una nota adhesiva se puede pegar una y otra vez?"
+   },
+   "release_date": "2027-01-14",
+   "min_schema_version": 2,
+   "path": "045-sticky-note.html",
+   "sha256": "14baaeb758e089c6803c4546f5c6bf786df82cab849e21b95ae93a381a9ed540",
+   "bytes": 21187,
+   "icon": "note.text",
+   "en": {
+    "path": "045-sticky-note.en.html",
+    "sha256": "d075333ca5f5122435378b1952a48b10704f7a81999e441f124816a817bd16f5",
+    "bytes": 21038
+   },
+   "tell": {
+    "pl": "Klej z żółtych karteczek powstał przez pomyłkę: chemik próbował zrobić klej wyjątkowo mocny.",
+    "en": "The glue on yellow sticky notes came about by mistake: a chemist was trying to make an extra-strong glue.",
+    "de": "Der Kleber der gelben Haftzettel war ein Versehen: Ein Chemiker wollte einen besonders starken Klebstoff machen.",
+    "es": "El pegamento de las notas amarillas nació de un error: un químico intentaba hacer un pegamento muy fuerte."
+   },
+   "de": {
+    "path": "045-sticky-note.de.html",
+    "sha256": "986f551558c82066195f87dd2120c1f27cf3ab31ae976e037ee3109799be400c",
+    "bytes": 21737
+   },
+   "es": {
+    "path": "045-sticky-note.es.html",
+    "sha256": "98a5c03ea8909ddae2041197a36720aa50fe326d7cd714a873df2c0ed1ac9152",
+    "bytes": 21590
+   },
+   "cover": {
+    "path": "covers/045.png",
+    "sha256": "56fbb9865167e2b7c62fd9627a381127c7da7af02319b98208402fedab8f2371",
+    "bytes": 8109
+   }
+  },
+  {
+   "number": 46,
+   "slug": "plane-window",
+   "title": {
+    "pl": "Po co w oknie samolotu jest dziurka?",
+    "en": "Why is there a tiny hole in plane windows?",
+    "de": "Wozu ist das kleine Loch im Flugzeugfenster da?",
+    "es": "¿Para qué es el agujerito de la ventanilla del avión?"
+   },
+   "release_date": "2027-01-15",
+   "min_schema_version": 2,
+   "path": "046-plane-window.html",
+   "sha256": "130a646df5d39c712f91981ae0d1aeddf23c7812bd910298d38fe1898fe82407",
+   "bytes": 20360,
+   "icon": "airplane",
+   "en": {
+    "path": "046-plane-window.en.html",
+    "sha256": "db0fb2b94ec2baad56d3615e156d35f66a836be808195514243ce972ef6ceaf5",
+    "bytes": 20271
+   },
+   "tell": {
+    "pl": "Okno w samolocie pasażerskim ma zwykle trzy szyby, a dziurka jest tylko w środkowej.",
+    "en": "A passenger plane window usually has three panes, and only the middle one has a hole.",
+    "de": "Ein Fenster im Passagierflugzeug hat meist drei Scheiben, und nur die mittlere hat ein Loch.",
+    "es": "La ventanilla de un avión de pasajeros suele tener tres cristales, y solo el del medio tiene agujero."
+   },
+   "de": {
+    "path": "046-plane-window.de.html",
+    "sha256": "73b72f5beb44e5fb01ed97c3644498da005a2553812a789c3370e8270dad1b2b",
+    "bytes": 20732
+   },
+   "es": {
+    "path": "046-plane-window.es.html",
+    "sha256": "bf1d6e6b5a61477e1a680b9c9870f8493661e451b96497dac0faae37cb09340d",
+    "bytes": 20878
+   },
+   "cover": {
+    "path": "covers/046.png",
+    "sha256": "eff01eb89274b9a82169fe3200563fd7090520a2cd06a32e5606d060a87e3bf8",
+    "bytes": 12936
+   }
+  },
+  {
+   "number": 47,
+   "slug": "cold-metal",
+   "title": {
+    "pl": "Dlaczego metal wydaje się zimniejszy niż drewno?",
+    "en": "Why does metal feel colder than wood?",
+    "de": "Warum fühlt sich Metall kälter an als Holz?",
+    "es": "¿Por qué el metal parece más frío que la madera?"
+   },
+   "release_date": "2027-01-16",
+   "min_schema_version": 2,
+   "path": "047-cold-metal.html",
+   "sha256": "c2fabf3aacc6fe92c7296741c1a7fb9789305b4ed202235240eb1f4ff3c07fe5",
+   "bytes": 20137,
+   "icon": "thermometer.snowflake",
+   "en": {
+    "path": "047-cold-metal.en.html",
+    "sha256": "515dc32b96658c38ec01aac536f1cf9ea337cab0b6af3971ef247f80374bf6b3",
+    "bytes": 20005
+   },
+   "tell": {
+    "pl": "Metalowa i drewniana poręcz w tym samym pokoju mają tę samą temperaturę. To skóra się myli.",
+    "en": "A metal handrail and a wooden one in the same room are at the same temperature. It's your skin that gets it wrong.",
+    "de": "Ein Metallgeländer und ein Holzgeländer im selben Raum sind gleich warm. Deine Haut irrt sich.",
+    "es": "Una barandilla de metal y una de madera en la misma habitación están a la misma temperatura. La que se equivoca es la piel."
+   },
+   "de": {
+    "path": "047-cold-metal.de.html",
+    "sha256": "5c2879c5c28008461a5e87104ffdf5560eaad4d6b39e9fc344c0e86453d286ad",
+    "bytes": 20451
+   },
+   "es": {
+    "path": "047-cold-metal.es.html",
+    "sha256": "dc54103fbc7e2965927c026f48d724bf90be6a7cfe30381589a18f02ab5e1719",
+    "bytes": 20585
+   },
+   "cover": {
+    "path": "covers/047.png",
+    "sha256": "5063880a35305760f16d7393603322514b981b18672f08caded4e7223817190f",
+    "bytes": 11530
+   }
+  },
+  {
+   "number": 48,
+   "slug": "traffic-map",
+   "title": {
+    "pl": "Skąd nawigacja wie o korku?",
+    "en": "How does your satnav know about traffic jams?",
+    "de": "Woher weiß das Navi vom Stau?",
+    "es": "¿Cómo sabe el navegador que hay atasco?"
+   },
+   "release_date": "2027-01-17",
+   "min_schema_version": 2,
+   "path": "048-traffic-map.html",
+   "sha256": "861d14f0ebece497eb8dd6af16d47fc61180b0497a85c7fd70dc8ea8de964a28",
+   "bytes": 21059,
+   "icon": "car.fill",
+   "en": {
+    "path": "048-traffic-map.en.html",
+    "sha256": "91d7464d8137571d25bbf3b8b123d35a7e7780de4975049240ca1b4acde105ef",
+    "bytes": 21085
+   },
+   "tell": {
+    "pl": "O korkach donoszą mapie telefony kierowców, którzy właśnie w nich stoją.",
+    "en": "The map hears about jams from the phones of drivers who are stuck in them right now.",
+    "de": "Von Staus erfährt die Karte durch die Handys der Leute, die gerade darin stehen.",
+    "es": "El mapa se entera de los atascos por los móviles de quienes están metidos en ellos ahora mismo."
+   },
+   "de": {
+    "path": "048-traffic-map.de.html",
+    "sha256": "234e72ef83f6828afc0215fb8f4c685f1ae343066b5addd9dc03f7f1891edf89",
+    "bytes": 21351
+   },
+   "es": {
+    "path": "048-traffic-map.es.html",
+    "sha256": "bb5223bc53988b88d61fc63409640e1ffbd9e9d240bc97180a61f0466a58ccac",
+    "bytes": 21466
+   },
+   "cover": {
+    "path": "covers/048.png",
+    "sha256": "8a176ee821fc200fe8a3b5073b3aeb922d0f1819045a5a3fa57c379a588bcdc4",
+    "bytes": 4770
    }
   }
  ],

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why is there a tiny hole in plane windows?</title>
+<script type="application/json" id="meta">{"number":46,"slug":"plane-window","title":{"pl":"Po co w oknie samolotu jest dziurka?","en":"Why is there a tiny hole in plane windows?"},"release_date":"2027-01-15","icon":"airplane","category":"Transport","tell":"A passenger plane window usually has three panes, and only the middle one has a hole."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #046 · Transport</p>
+  <h1>Why is there a tiny hole in plane windows?</h1>
+  <p>You're flying 11 kilometres above the ground, and outside it's more than fifty degrees below zero. You look at the window and right at the bottom you see a tiny hole. Someone put it there on purpose.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="A plane window with a tiny hole at the bottom of the pane"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Zoom in on the hole</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>What is that hole for?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">To let fresh air into the cabin</button>
+    <button class="opt" data-i="1">So that the air only pushes on one of the panes</button>
+    <button class="opt" data-i="2">So the pane can shrink in the cold</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>The air pushes the window outwards</h2>
+  <p>High above the ground the air is thin and hard to breathe. So the plane pumps air into the cabin.</p>
+  <p>Inside, the air therefore presses on the walls and windows much harder than it does outside. We say it's at a higher pressure. That pushes every window outwards.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.86" aria-label="A window seen from the side: the higher the plane flies, the harder the cabin air pushes on the pane"></canvas></div>
+  <div class="center"><span class="readout" id="ro-alt">Altitude: 0 km</span></div>
+  <input type="range" id="sl-alt" min="0" max="11" step="1" value="0" aria-label="Flight altitude">
+  <div class="scale"><span>on the ground</span><span>5–6 km</span><span>11 km</span></div>
+  <p class="sub" id="tx-alt" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Approximate values, for a window of about 25 by 35 cm.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-panes" hidden>
+  <h2>Three panes, not one</h2>
+  <p>A window that looks like a single pane usually has three. The outer one is the main one, and it holds the pressure. The middle one is a spare.</p>
+  <p>The third one, on the seat side, is thin. It protects the others from scratches and curious fingers. The hole is in the middle pane.</p>
+  <div class="card"><canvas id="cv-panes" data-h="0.86" aria-label="A window in cross-section: three panes, with a hole in the middle one"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pane">Outer pane</span></div>
+  <input type="range" id="sl-pane" min="1" max="3" step="1" value="1" aria-label="Which pane">
+  <div class="scale"><span>sky side</span><span>middle</span><span>seat side</span></div>
+  <p class="sub" id="tx-pane" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-load" hidden>
+  <h2>The hole decides who does the work</h2>
+  <p>Cabin air passes through the hole into the gap between the middle and outer panes. So the pressure is the same on both sides of the middle pane, and nothing pushes on it.</p>
+  <p>The outer pane takes all the load. The middle one rests and waits. If the outer one cracks, the middle one can hold the pressure by itself.</p>
+  <p>Air doesn't escape from the plane through the hole, because the outer pane is whole and airtight.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The hole evens out the pressure between the panes, so the outer pane takes all the load." data-no="Your guess: “{typ}”. Not quite. The hole doesn't connect the cabin to the outside world, and the panes cope with the cold without it. It's about which pane the air pushes on."></div>
+  <div class="card"><canvas id="cv-load" data-h="0.86" aria-label="Cross-section of the window without and with the hole: arrows show which pane takes the load"></canvas></div>
+  <button class="chip" id="tg-load" aria-pressed="false">Make a hole</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-fog" hidden>
+  <h2>The second job: a clear view</h2>
+  <p>The outer pane is freezing cold. The air between the panes contains a little water vapour, which turns into mist or frost on cold glass.</p>
+  <p>The hole lets the air in the gap swap with the air in the cabin, so the window mists up less. Sometimes a bit of moisture from the cabin freezes around the hole into tiny ice crystals. That's normal.</p>
+  <div class="card"><canvas id="cv-fog" data-h="0.8" aria-label="View from the window: misted up without the hole and clear with it"></canvas></div>
+  <button class="chip" id="tg-fog" aria-pressed="false">Add the hole</button>
+  <details><summary>Going deeper: why are these windows rounded?</summary><div>
+  <p>At the sharp corners of a window the force builds up in one spot and the metal cracks sooner. This was learned in the 1950s, after disasters involving one of the first jet airliners. Rounded edges spread the force more evenly.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about plane windows. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Your neighbour blocks the hole</h2>
+  <p>A passenger worries that cabin air will escape through the hole. What do you tell them?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It escapes, but only at high altitude</button>
+    <button class="opt">It escapes, so it gets plugged before take-off</button>
+    <button class="opt">It doesn't, because there's a whole other pane behind it</button>
+  </div>
+  <div class="fb" hidden data-ok="The outer pane has no hole and is airtight." data-no="Only the middle pane has a hole. Behind it is the whole, airtight outer pane."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>At the airport</h2>
+  <p>The plane is standing at the airport. How hard is the cabin air pushing the window out?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Hardly at all, because the pressure is the same on both sides</button>
+    <button class="opt">Hardest of all, because the air is densest near the ground</button>
+    <button class="opt">The same as in flight, because it's the same window</button>
+  </div>
+  <div class="fb" hidden data-ok="What counts is the difference in pressure, and on the ground there's almost none." data-no="The air is dense on both sides of the pane, so the pushes balance out. It's the difference that counts."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A cracked pane</h2>
+  <p>In flight, the outer pane cracks. What happens to the window?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The thin pane on the seat side takes the load</button>
+    <button class="opt">The middle pane takes the load</button>
+    <button class="opt">The hole closes and shuts off the air</button>
+  </div>
+  <div class="fb" hidden data-ok="The middle pane is the spare for exactly this case and can hold the pressure by itself." data-no="The thin pane only protects against scratches, and the hole can't close. The spare is the middle pane."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Frost by the hole</h2>
+  <p>You see tiny ice crystals around the hole. Where did they come from?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">From a cloud the plane flew through</button>
+    <button class="opt">From a leaky outer pane</button>
+    <button class="opt">From moisture in the air passing through the hole</button>
+  </div>
+  <div class="fb" hidden data-ok="Moisture from the cabin reaches the freezing pane and turns to ice." data-no="The cloud stays outside and the pane is airtight. It's moisture from the cabin air that freezes."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>No hole</h2>
+  <p>Say the middle pane had no hole. What would change in flight?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The middle pane would have to take some of the load too</button>
+    <button class="opt">The cabin would start running out of air</button>
+    <button class="opt">The window would mist up less</button>
+  </div>
+  <div class="fb" hidden data-ok="The pressure on the two sides of the middle pane couldn't even out." data-no="The hole doesn't supply air to the cabin, and without it the window mists up more. The hole evens out the pressure on both sides of the middle pane, so that it carries no load."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The air in the cabin isn't quite like the air on the ground. Its pressure is like that in the mountains at about 1,800–2,400 m. That's why your ears pop during take-off and landing.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know what you're looking at by the window."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>High up, the cabin air presses hard on the windows.</li>
+    <li>A window usually has three panes: the main outer one, a spare middle one and a thin one on the seat side.</li>
+    <li>The hole in the middle pane evens out the pressure, so only the outer one takes the load.</li>
+    <li>The hole also lets moisture out, so the window mists up less.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Three panes, the hole, pressure and water vapour: https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371; https://time.com/4725944/tiny-hole-airplane-windows-travel; https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes</p>
+    <p>Frost by the hole: https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433; https://thepointsguy.com/news/what-are-airplane-windows-made-of/</p>
+    <p>Cabin pressure and cabin altitude: https://en.wikipedia.org/wiki/Cabin_pressurization</p>
+    <p>Pressure and temperature at different heights: https://en.wikipedia.org/wiki/International_Standard_Atmosphere</p>
+    <p>Rounded windows and cracks at the corners: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKY="#8FC1EC", GLS="rgba(120,175,215,.55)", CAB="#F0E7D6", WALLP="#EEF0F3";
+function sky(ctx,x,y,w,h){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,"#3F7FC4"); g.addColorStop(1,"#BFE0F7"); ctx.fillStyle=g; ctx.fillRect(x,y,w,h); ctx.fillStyle="#FFFFFF"; [[.2,.78,.2],[.5,.84,.26],[.82,.76,.18]].forEach(([a,b,r])=>{ ctx.beginPath(); ctx.ellipse(x+w*a,y+h*b,w*r,h*.07,0,0,7); ctx.fill(); }); }
+function win(ctx,cx,cy,w,h,hole,fog){ emboss(ctx,rr(cx-w/2-14,cy-h/2-14,w+28,h+28,w*.42),WALLP,4); ctx.save(); ctx.clip(rr(cx-w/2,cy-h/2,w,h,w*.34)); sky(ctx,cx-w/2,cy-h/2,w,h); if(fog){ ctx.fillStyle="rgba(240,244,248,"+.82*fog+")"; ctx.fillRect(cx-w/2,cy-h/2,w,h); } ctx.restore(); if(hole){ ctx.beginPath(); ctx.arc(cx,cy+h/2-h*.12,hole,0,7); ctx.fillStyle="#F7FAFC"; ctx.fill(); ctx.strokeStyle="#3D4C5E"; ctx.lineWidth=Math.max(1.5,hole*.28); ctx.stroke(); } }
+flip("s-hook","cv-hook","tg-hook",["Zoom in on the hole","Zoom out"],"Tap to zoom in on the hole",800,(ctx,p)=>{ inset(ctx,8,8,344,243,16); const q=smooth(p); ctx.save(); ctx.clip(rr(8,8,344,243,16)); const s=lerp(1,3.4,q); ctx.translate(180,130); ctx.scale(s,s); ctx.translate(-180,-lerp(130,190,q)); win(ctx,180,130,130,170,4,0); ctx.restore(); });
+
+const pAt=km=>1013*Math.pow(1-.0225577*km,5.25588), cabin=km=>pAt(km*2.4/11), push=km=>Math.round((cabin(km)-pAt(km))*100*.08/9.81/10)*10;
+slide("s-press","cv-press","alt","Swipe right: fly higher",(ctx,km)=>{ inset(ctx,8,8,344,293,16); ctx.save(); ctx.clip(rr(20,44,320,176,10)); sky(ctx,20,44,150,176); ctx.fillStyle="rgba(20,40,90,"+km/11*.45+")"; ctx.fillRect(20,44,150,176); ctx.fillStyle=CAB; ctx.fillRect(170,44,170,176); ctx.fillStyle="#D5DAE0"; ctx.fillRect(160,44,20,34); ctx.fillRect(160,186,20,34); ctx.restore(); ctx.fillStyle="#7FB3D8"; ctx.fill(rr(163,78,14,108,3));
+  text(ctx,"outside",90,30,{size:12.5,weight:700,align:"center",color:C.sub}); text(ctx,"cabin",255,30,{size:12.5,weight:700,align:"center",color:C.sub});
+  // kropki = powietrze, gęstość wg ciśnienia
+  let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; for(let i=0;i<90;i++){ const a=r(),b=r(),c=r(); if(i/90<pAt(km)/1013){ ctx.fillStyle="#FFFFFF"; ctx.beginPath(); ctx.arc(28+a*124,52+b*160,2.3,0,7); ctx.fill(); } if(i/90<cabin(km)/1013){ ctx.fillStyle="#A8906A"; ctx.beginPath(); ctx.arc(190+c*142,52+a*160,2.3,0,7); ctx.fill(); } }
+  const f=push(km); if(km>0) [104,132,160].forEach(y=>fat(ctx,182+lerp(18,56,km/11),y,181,y,C.bad,lerp(2.5,7,km/11)));
+  text(ctx,f?"push of about "+f+" kg":"equal push on both sides",180,250,{size:16,weight:800,align:"center",color:f>200?C.bad:C.ink}); text(ctx,"the dots show how dense the air is",180,278,{size:12,align:"center",color:C.sub});
+},km=>["Altitude: "+km+" km",km==0?"On the ground the air pushes the pane equally from both sides.":km<5?"Outside, the air thins out faster than in the cabin.":km<9?"The difference grows. The window is pushed out harder and harder.":"Each window bears the weight of several adults.",km==0?0:km<5?1:km<9?2:3]);
+
+// przekrój: zewnętrzna x=112, środkowa 176, wewnętrzna 250
+function cut(ctx,o){ ctx.save(); ctx.clip(rr(20,40,320,200,10)); sky(ctx,20,40,102,200); ctx.fillStyle="rgba(20,40,90,.4)"; ctx.fillRect(20,40,102,200); ctx.fillStyle=o.gap||CAB; ctx.fillRect(122,40,60,200); ctx.fillStyle=CAB; ctx.fillRect(182,40,158,200); ctx.restore(); const P=(x,w,c)=>{ ctx.fillStyle=c; ctx.fillRect(x-w/2,40,w,200); ctx.strokeStyle="rgba(42,51,64,.45)"; ctx.lineWidth=1.2; ctx.strokeRect(x-w/2,40,w,200); }; P(112,22,o.a||"#7FB3D8"); P(180,14,o.b||"#A9CFE6"); P(252,6,"#CFE4F0"); if(o.hole){ ctx.fillStyle=CAB; ctx.fillRect(171,200,18,9); } }
+slide("s-panes","cv-panes","pane","Swipe sideways: pick a pane",(ctx,k)=>{ inset(ctx,8,8,344,293,16);
+  cut(ctx,{hole:true}); text(ctx,"outside",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"cabin",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"outer",92,258,{size:12.5,weight:800,align:"center"}); text(ctx,"takes the load",92,276,{size:12,align:"center",color:C.sub}); text(ctx,"middle",180,258,{size:12.5,weight:800,align:"center"}); text(ctx,"spare",180,276,{size:12,align:"center",color:C.sub}); text(ctx,"seat side",268,258,{size:12.5,weight:800,align:"center"}); text(ctx,"cover",268,276,{size:12,align:"center",color:C.sub}); text(ctx,"hole",216,190,{size:12,weight:700,align:"center"}); const [bx,bw]=[[98,28],[170,20],[246,12]][k-1]; ctx.strokeStyle=C.bad; ctx.lineWidth=4; ctx.stroke(rr(bx,38,bw,204,5));
+},k=>[["Outer pane","Middle pane","Seat-side pane"][k-1],["The main one. In flight it holds all the pressure.","The spare. It has the hole that the air passes through.","A thin cover. This is the one you touch."][k-1],k]);
+flip("s-load","cv-load","tg-load",["Make a hole","Plug the hole"],"Tap to make a hole",700,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const h=p>.35, q=smooth(clamp((p-.35)/.65,0,1)); cut(ctx,{hole:h,gap:h?CAB:"#D9E4EE",a:h?"#E9A09A":"#B9CFDF",b:h?"#A9CFE6":"#E9A09A"}); if(!h) [80,130,180].forEach(y=>fat(ctx,238,y,189,y,C.bad,6)); else { [80,130,180].forEach(y=>fat(ctx,lerp(178,168,q),y,125,y,C.bad,lerp(3,6,q))); fat(ctx,236,204,150,204,C.accent,3); }
+  text(ctx,"outside",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"cabin",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,h?"the outer pane takes the load":"the middle one gets loaded too",180,262,{size:14,weight:800,align:"center",color:h?C.ok:C.bad}); text(ctx,h?"the spare is resting":"the spare is straining",180,282,{size:12,align:"center",color:C.sub}); });
+flip("s-fog","cv-fog","tg-fog",["Add the hole","Remove hole"],"Tap to add the hole",1100,(ctx,p)=>{ inset(ctx,8,8,344,272,16); win(ctx,180,128,130,176,p>0?5:0,1-smooth(p)); text(ctx,p<.5?"no hole: misted pane":"with the hole: clear view",180,258,{size:13.5,weight:800,align:"center",color:p<.5?C.bad:C.ok}); });
+
+K.start();
+</script>
+</body></html>

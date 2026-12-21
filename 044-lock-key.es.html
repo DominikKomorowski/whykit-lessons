@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Cómo sabe la cerradura que es tu llave?</title>
+<script type="application/json" id="meta">{"number":44,"slug":"lock-key","title":{"pl":"Skąd zamek wie, że to twój klucz?","en":"How does a lock know it's your key?","es":"¿Cómo sabe la cerradura que es tu llave?"},"release_date":"2027-01-13","icon":"key.fill","category":"Casa","tell":"La cerradura de una puerta mide los dientes de la llave con pequeños pernos. Los antiguos egipcios ya conocían una idea parecida."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #044 · Casa</p>
+  <h1>¿Cómo sabe la cerradura que es tu llave?</h1>
+  <p>La llave del vecino entra en tu cerradura suavemente y hasta el fondo. Parece casi igual que la tuya. Pero no gira ni un milímetro.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Dos llaves parecidas en una cerradura: una gira y la otra no"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Cambiar llave</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Qué parte de la cerradura comprueba la llave?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Un imán que reconoce el metal de la llave</button>
+    <button class="opt" data-i="1">Un solo botón al fondo, pulsado por la punta de la llave</button>
+    <button class="opt" data-i="2">Unos pequeños pernos que se apoyan en sus dientes</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella enseguida.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-pins" hidden>
+  <h2>Pernos con muelles</h2>
+  <p>Dentro de la cerradura hay un tambor, un cilindro en el que metes la llave. Para abrir la puerta, el tambor tiene que girar.</p>
+  <p>Se lo impiden varios pares de pernos puestos en fila. Unos muelles los empujan hacia abajo. Sin llave, el perno de arriba de cada par queda parte dentro del tambor y parte por encima, como un pestillo.</p>
+  <div class="card"><canvas id="cv-pins" data-h="0.86" aria-label="Corte de una cerradura: los pernos con muelles bloquean el tambor y la llave los sube a distintas alturas"></canvas></div>
+  <button class="chip" id="tg-pins" aria-pressed="false">Mete la llave</button>
+  <p class="note">El dibujo está simplificado. Así funcionan muchas cerraduras normales de puerta.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-cut" hidden>
+  <h2>Todo depende de una línea</h2>
+  <p>En cada par de pernos hay un punto donde el de abajo toca al de arriba. Los dientes de la llave tienen que subir ese punto justo hasta el borde del tambor.</p>
+  <p>Si un diente es demasiado bajo, el perno de arriba sigue bloqueando. Si es demasiado alto, el de abajo sobresale y bloquea igual. Basta una fracción de milímetro.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Los pernos se apoyan en la llave y suben a distintas alturas. Solo encaja una combinación." data-no="Tu respuesta: «{typ}». No es eso. La llave del vecino es del mismo tipo de metal y tiene la misma punta. Lo que cambia son los dientes, y unos pequeños pernos comprueban su altura."></div>
+  <div class="card"><canvas id="cv-cut" data-h="0.92" aria-label="Un par de pernos de cerca: el diente los sube muy poco, lo justo o demasiado"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cut">Diente: muy bajo</span></div>
+  <input type="range" id="sl-cut" min="0" max="100" step="5" value="20" aria-label="Altura del diente de la llave">
+  <div class="scale"><span>bajo</span><span>justo</span><span>alto</span></div>
+  <p class="sub" id="tx-cut" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-turn" hidden>
+  <h2>Solo ahora gira</h2>
+  <p>Cuando todos los pares están a la altura justa, ya nada une el tambor con el resto de la cerradura. Los pernos de arriba se quedan arriba, los de abajo giran con la llave y el tambor da la vuelta.</p>
+  <p>En el otro extremo del tambor hay una pequeña leva de metal que mueve el cerrojo. El cerrojo es una barra de metal que entra en el marco y sujeta la puerta.</p>
+  <div class="card"><canvas id="cv-turn" data-h="0.8" aria-label="La llave gira el tambor y el cerrojo sale del marco"></canvas></div>
+  <button class="chip" id="tg-turn" aria-pressed="false">Gira la llave</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-count" hidden>
+  <h2>Cuántas llaves distintas puede haber</h2>
+  <p>Supongamos que cada diente puede tener una de 6 alturas. Con un par de pernos solo hay 6 llaves. Cada par más multiplica esa cifra por 6.</p>
+  <p>Con 5 pares ya salen 7776 combinaciones. En la práctica son algunas menos, porque no todas se pueden tallar. Por ejemplo, una muesca muy profunda no puede estar justo al lado de una muy poco profunda.</p>
+  <div class="card"><canvas id="cv-count" data-h="0.8" aria-label="Una llave con cada vez más dientes y el número de combinaciones posibles"></canvas></div>
+  <div class="center"><span class="readout" id="ro-count">5 pares de pernos</span></div>
+  <input type="range" id="sl-count" min="1" max="7" step="1" value="5" aria-label="Cuántos pares de pernos tiene la cerradura">
+  <div class="scale"><span>1</span><span>4</span><span>7</span></div>
+  <p class="sub" id="tx-count" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: una llave para muchas puertas</summary><div>
+  <p>En hoteles u oficinas a veces hay una llave que abre todas las puertas. Allí, entre el perno de abajo y el de arriba puede haber un tercero, muy corto. Así valen dos alturas de diente: la de la llave del huésped y la de la llave maestra.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cerraduras y llaves. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>La llave del vecino</h2>
+  <p>La llave del vecino entra hasta el fondo, pero no gira. ¿Qué pasa dentro?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Una llave ajena no toca ningún perno</button>
+    <button class="opt">Al menos un par de pernos bloquea el tambor</button>
+    <button class="opt">El tambor es demasiado estrecho para esa llave</button>
+  </div>
+  <div class="fb" hidden data-ok="Basta un par a una altura equivocada para que el tambor no se mueva." data-no="La llave entró hasta el fondo, así que el tamaño vale. Bloquea un par de pernos que queda demasiado bajo o demasiado alto."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Una llave gastada</h2>
+  <p>Una llave vieja cuesta girarla después de muchos años, pero una nueva hecha con el patrón de fábrica va de maravilla. ¿Por qué?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Los dientes se han gastado y no suben los pernos lo suficiente</button>
+    <button class="opt">Con el tiempo, el metal de la llave ha perdido el magnetismo</button>
+    <button class="opt">La llave nueva es más gruesa y entra más ajustada</button>
+  </div>
+  <div class="fb" hidden data-ok="Un diente gastado es una fracción de milímetro más bajo. Entonces los pernos quedan un poco bajos." data-no="La llave funciona por la forma de los dientes, no por imanes ni por el grosor. Los dientes gastados son más bajos y los pernos no quedan a su altura."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Un diente demasiado alto</h2>
+  <p>El cerrajero ha dejado un diente demasiado alto. ¿Qué bloqueará el tambor?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El perno de arriba, que caerá muy dentro del tambor</button>
+    <button class="opt">El cerrojo, que no cabrá en el marco</button>
+    <button class="opt">El perno de abajo, que sobresale del tambor</button>
+  </div>
+  <div class="fb" hidden data-ok="Un diente demasiado alto empuja el perno de abajo más allá del borde del tambor, y ese perno hace de pestillo." data-no="Con un diente demasiado alto, el perno de arriba queda del todo arriba. Por encima del tambor sobresale el de abajo, y ese es el que bloquea."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Un par más</h2>
+  <p>Una cerradura tiene 5 pares de pernos y 6 alturas de diente. El fabricante añade un sexto par. ¿Cómo cambia el número de combinaciones posibles?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Aumenta en 6</button>
+    <button class="opt">Se multiplica por 6</button>
+    <button class="opt">Se multiplica por 2</button>
+  </div>
+  <div class="fb" hidden data-ok="A cada combinación que ya había se le pueden añadir 6 alturas del nuevo diente." data-no="Cada combinación antigua se junta con cada una de las 6 alturas del nuevo diente. Por eso se multiplica por 6."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Cerradura sin llave</h2>
+  <p>¿Por qué el tambor no gira sin llave?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Los muelles empujan los pernos de arriba dentro del tambor</button>
+    <button class="opt">La grasa sujeta el tambor hasta que la llave la calienta</button>
+    <button class="opt">El cerrojo aprieta el tambor desde el lado de la puerta</button>
+  </div>
+  <div class="fb" hidden data-ok="Los pernos de arriba están entonces dentro y encima del tambor a la vez. Funcionan como varios pestillos pequeños." data-no="La grasa solo ayuda a moverse y el cerrojo no sujeta el tambor. Bloquean los pernos de arriba, que los muelles empujan hacia abajo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En el antiguo Egipto ya se hacían cerraduras de madera con pernos. La llave parecía un cepillo de dientes gigante y levantaba los pernos desde abajo. La pequeña cerradura de metal con llave plana la patentó Linus Yale hijo en 1861.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ahora ya ves qué mide la cerradura."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Unos pares de pernos, empujados por muelles, bloquean el tambor de la cerradura.</li>
+    <li>Los dientes de la llave suben cada par a una altura distinta.</li>
+    <li>El tambor solo se mueve cuando la unión de cada par queda en su borde.</li>
+    <li>Un diente demasiado bajo y uno demasiado alto bloquean igual de bien.</li>
+    <li>Cada par de pernos más multiplica el número de llaves posibles.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Cerradura de pernos: pernos, muelles, línea de corte, llave maestra, Egipto, Linus Yale: https://en.wikipedia.org/wiki/Pin_tumbler_lock; https://en.wikipedia.org/wiki/Master_keying</p>
+    <p>Historia de las cerraduras y la patente de 1861: https://en.wikipedia.org/wiki/Linus_Yale_Jr.; https://en.wikipedia.org/wiki/Lock_and_key</p>
+    <p>Número de combinaciones de llave y las que descartan los fabricantes: https://www.locksmithledger.com/keys-tools/key-control-systems/article/21095739/masterkeying-by-the-numbers</p>
+    <p>La llave egipcia parecida a un cepillo de dientes: https://patents.google.com/patent/US6651470B1/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const BR="#D9B15A", BR2="#C89A3C", UP="#5A8BC8", DN="#D9773B", BODY="#B7BDC5";
+// zamek z boku: brzeg bębenka na y=SH; kołki w kolumnach X[i]; długości dolnych kołków D[i]
+const D=[34,48,28,42,36], SH=130, KB=182; // KB: dolna krawędź klucza
+function spring(ctx,x,y0,y1){ ctx.beginPath(); ctx.moveTo(x-5,y0); const n=6; for(let i=1;i<=n;i++) ctx.lineTo(x+(i%2?5:-5),lerp(y0,y1,i/n)); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; ctx.stroke(); }
+function pin(ctx,x,y0,y1,col,w=16,tip=false){ const p=new Path2D(); if(tip){ p.moveTo(x-w/2,y0); p.lineTo(x+w/2,y0); p.lineTo(x+w/2,y1-6); p.lineTo(x,y1); p.lineTo(x-w/2,y1-6); p.closePath(); } else p.roundRect(x-w/2,y0,w,y1-y0,3); ctx.fillStyle=col; ctx.fill(p); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(p); }
+
+flip("s-hook","cv-hook","tg-hook",["Cambiar llave","Vuelve a la tuya"],"Toca para meter la otra llave",800,(ctx,p)=>{ inset(ctx,8,8,344,222,16); const mine=p<.5, q=mine?0:clamp((p-.5)*2,0,1), a=mine?Math.PI/2:Math.sin(q*18)*.09*(1-q); const l=new Path2D(); l.arc(116,106,62,0,7); emboss(ctx,l,BODY,4); ctx.save(); ctx.translate(116,106); ctx.rotate(a); const b=new Path2D(); b.arc(0,0,34,0,7); emboss(ctx,b,BR,3); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3.5,-24,7,48); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2.5,-23,5,46); ctx.restore();
+  const D0=mine?[16,8,20,11,15]:[10,18,9,19,12]; const k=new Path2D(); k.moveTo(206,84); k.lineTo(212,78); for(let i=0;i<5;i++){ k.lineTo(214+i*13,78+D0[i]*.7); k.lineTo(220+i*13,78+D0[i]*.7); k.lineTo(224+i*13,78); } k.lineTo(284,78); k.lineTo(284,100); k.lineTo(212,100); k.closePath(); emboss(ctx,k,mine?BR:"#B9C0C8",2); const o=new Path2D(); o.arc(304,89,23,0,7); emboss(ctx,o,mine?BR:"#B9C0C8",3); ctx.beginPath(); ctx.arc(312,89,6,0,7); ctx.fillStyle=C.well; ctx.fill();
+  text(ctx,mine?"tu llave":"del vecino",262,138,{size:13,weight:800,align:"center"}); text(ctx,mine?"gira":"no se mueve",116,198,{size:14,weight:800,align:"center",color:mine?C.ok:C.bad}); });
+
+function lock(ctx,p){ // p: 0 bez klucza, 1 klucz włożony
+  ctx.fillStyle=BODY; ctx.fill(rr(40,30,264,190,10)); ctx.fillStyle="#E7D39C"; ctx.fillRect(40,SH,264,76); ctx.fillStyle="#F2EAD2"; ctx.fillRect(40,150,264,44);
+  const off=lerp(330,0,smooth(p)), X=i=>78+i*46; const top=i=>SH+D[i]; // wierzch klucza pod kołkiem i
+  const k=new Path2D(); k.moveTo(52+off,186); k.lineTo(60+off,152); for(let i=0;i<5;i++){ const x=X(i)+off; k.lineTo(x-12,152); k.lineTo(x-4,top(i)); k.lineTo(x+4,top(i)); k.lineTo(x+12,152); } k.lineTo(304+off,152); k.lineTo(304+off,192); k.lineTo(58+off,192); k.closePath(); ctx.save(); ctx.clip(rr(8,8,344,294,16)); ctx.fillStyle=BR2; ctx.fill(k); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(k); const h=new Path2D(); h.arc(328+off,179,24,0,7); ctx.fill(h); ctx.stroke(h); ctx.restore();
+  for(let i=0;i<5;i++){ const x=X(i); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-9,44,18,SH-44); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-9,SH,18,36); const on=p>=.999, bot=on?top(i):top(i)+18*(D[i]<40?1:.5)+0, y=on?SH:bot-D[i]; pin(ctx,x,y,bot,DN,15,true); pin(ctx,x,y-34,y,UP,15); spring(ctx,x,46,y-34); }
+  ctx.strokeStyle=p>=.999?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.moveTo(24,SH); ctx.lineTo(312,SH); ctx.stroke(); ctx.setLineDash([]); }
+flip("s-pins","cv-pins","tg-pins",["Mete la llave","Saca la llave"],"Toca para meter la llave",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); lock(ctx,p); ctx.fillStyle=UP; ctx.fill(rr(24,236,12,12,3)); text(ctx,"perno alto",42,242,{size:12.5,weight:700}); ctx.fillStyle=DN; ctx.fill(rr(134,236,12,12,3)); text(ctx,"perno bajo",152,242,{size:12.5,weight:700}); ctx.strokeStyle=p>=1?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([5,3]); ctx.beginPath(); ctx.moveTo(240,242); ctx.lineTo(258,242); ctx.stroke(); ctx.setLineDash([]); text(ctx,"borde",264,242,{size:12.5,weight:700}); ctx.fillStyle="#E7D39C"; ctx.fill(rr(24,256,12,12,3)); text(ctx,"tambor",42,262,{size:12.5,weight:700}); ctx.fillStyle=BODY; ctx.fill(rr(134,256,12,12,3)); text(ctx,"cuerpo",152,262,{size:12.5,weight:700});
+  text(ctx,p>=1?"todos los pernos a ras del borde":"los de arriba bloquean el tambor",180,287,{size:14,weight:800,align:"center",color:p>=1?C.ok:C.bad}); });
+
+slide("s-cut","cv-cut","cut","Desliza a la derecha: diente más alto",(ctx,v)=>{ inset(ctx,8,8,344,315,16); const S=140, lift=(v-50)*.8, L=56, x=150, y=S-lift, bot=y+L, ok=v==50; ctx.fillStyle=BODY; ctx.fill(rr(50,26,200,S-26,8)); ctx.fillStyle="#E7D39C"; ctx.fillRect(50,S,200,124); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-24,26,48,S-26); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-24,S,48,124);
+  const k=new Path2D(); k.moveTo(58,264); k.lineTo(58,250); k.lineTo(104,250); k.lineTo(x-12,bot); k.lineTo(x+12,bot); k.lineTo(196,250); k.lineTo(242,250); k.lineTo(242,264); k.closePath(); ctx.fillStyle=BR2; ctx.fill(k); pin(ctx,x,y,bot,DN,42,true); pin(ctx,x,Math.max(44,y-56),y,UP,42); spring(ctx,x,28,Math.max(44,y-56)); ctx.strokeStyle=ok?C.ok:C.bad; ctx.lineWidth=3; ctx.setLineDash([7,4]); ctx.beginPath(); ctx.moveTo(34,S); ctx.lineTo(266,S); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"borde",272,S-9,{size:12.5,weight:700}); text(ctx,"del tambor",272,S+7,{size:12.5,weight:700}); text(ctx,"arriba",272,70,{size:12.5,weight:800,color:UP}); text(ctx,"abajo",272,206,{size:12.5,weight:800,color:DN}); text(ctx,"llave",272,257,{size:12.5,weight:800,color:"#8A6A1E"}); text(ctx,ok?"el tambor puede girar":v<50?"bloquea el perno alto":"bloquea el perno bajo",180,296,{size:14,weight:800,align:"center",color:ok?C.ok:C.bad});
+},v=>["Diente: "+(v<50?"muy bajo":v>50?"muy alto":"justo"),v<50?"La unión está por debajo del borde. El perno de arriba se mete en el tambor y lo sujeta.":v>50?"La unión está por encima del borde. El perno de abajo sobresale y sujeta el tambor.":"La unión está justo en el borde. Este par ya no estorba.",Math.sign(v-50)]);
+
+flip("s-turn","cv-turn","tg-turn",["Gira la llave","Vuelve a cerrar"],"Toca para girar la llave",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p); ctx.fillStyle="#C99A6B"; ctx.fill(rr(24,24,196,232,6)); ctx.fillStyle="#A97C50"; ctx.fill(rr(236,24,92,232,6)); ctx.fillStyle="#5E4630"; ctx.fill(rr(236,112,56,40,3)); const rx=lerp(150,86,q); emboss(ctx,rr(rx,116,132,32,4),"#8C96A3",3); text(ctx,"cerrojo",rx+92,132,{size:12.5,weight:800,align:"center",color:"#FFFFFF"});
+  const b=new Path2D(); b.arc(92,132,44,0,7); emboss(ctx,b,BODY,4); ctx.save(); ctx.translate(92,132); ctx.rotate(-q*Math.PI/2); const c=new Path2D(); c.arc(0,0,27,0,7); emboss(ctx,c,BR,2); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3,-20,6,40); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2,-19,4,38); ctx.restore(); text(ctx,"puerta",122,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"marco",282,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,p<.5?"cerrado":"abierto",122,232,{size:15,weight:800,align:"center",color:"#FFFFFF"}); });
+
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "), par=n=>n+(n==1?" par":n<5?" pares":" pares")+" de pernos";
+slide("s-count","cv-count","count","Desliza a la derecha: más pares de pernos",(ctx,n)=>{ inset(ctx,8,8,344,272,16); const H0=[14,30,8,24,18,34,12]; const k=new Path2D(); k.moveTo(34,128); k.lineTo(44,96); for(let i=0;i<n;i++){ const x=66+i*28; k.lineTo(x-9,90); k.lineTo(x-4,90+H0[i]*.8); k.lineTo(x+4,90+H0[i]*.8); k.lineTo(x+9,90); } k.lineTo(262,90); k.lineTo(262,138); k.lineTo(42,138); k.closePath(); emboss(ctx,k,BR,3); const o=new Path2D(); o.arc(294,114,36,0,7); emboss(ctx,o,BR,4); ctx.beginPath(); ctx.arc(308,114,9,0,7); ctx.fillStyle=C.well; ctx.fill(); for(let i=0;i<n;i++) text(ctx,"6",66+i*28,68,{size:14,weight:800,align:"center",color:C.accent}); for(let i=0;i<n-1;i++) text(ctx,"×",80+i*28,68,{size:12,align:"center",color:C.sub});
+  text(ctx,fmt(6**n),180,196,{size:34,weight:800,align:"center"}); text(ctx,"combinaciones posibles",180,232,{size:13,weight:700,align:"center",color:C.sub});
+},n=>[par(n),n<3?"Muy pocas. La llave del vecino podría encajar por casualidad.":n<5?"Cada vez mejor, pero para toda una ciudad aún son pocas.":n<7?"Las cerraduras de puerta suelen tener 5 o 6 pares.":"Cada par añade otra multiplicación por 6.",n]);
+
+K.start();
+</script>
+</body></html>

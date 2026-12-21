@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Po co w oknie samolotu jest dziurka?</title>
+<script type="application/json" id="meta">{"number":46,"slug":"plane-window","title":{"pl":"Po co w oknie samolotu jest dziurka?","en":"Why is there a tiny hole in plane windows?"},"release_date":"2027-01-15","icon":"airplane","category":"Transport","tell":"Okno w samolocie pasażerskim ma zwykle trzy szyby, a dziurka jest tylko w środkowej."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #046 · Transport</p>
+  <h1>Po co w oknie samolotu jest dziurka?</h1>
+  <p>Lecisz 11 kilometrów nad ziemią, na zewnątrz jest minus pięćdziesiąt kilka stopni. Patrzysz w okno i na samym dole widzisz małą dziurkę. Ktoś zrobił ją specjalnie.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Okno samolotu z małą dziurką u dołu szyby"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Przybliż dziurkę</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Po co jest ta dziurka?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Żeby do kabiny wpadało świeże powietrze</button>
+    <button class="opt" data-i="1">Żeby powietrze naciskało tylko na jedną z szyb</button>
+    <button class="opt" data-i="2">Żeby szyba mogła się kurczyć na mrozie</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>Powietrze pcha okno na zewnątrz</h2>
+  <p>Wysoko nad ziemią powietrze jest rzadkie i trudno nim oddychać. Dlatego samolot pompuje powietrze do kabiny.</p>
+  <p>W środku powietrze napiera więc na ściany i okna dużo mocniej niż na zewnątrz. Mówimy, że ma większe ciśnienie. Każde okno jest przez to wypychane na zewnątrz.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.86" aria-label="Okno z boku: im wyżej leci samolot, tym mocniej powietrze z kabiny pcha szybę"></canvas></div>
+  <div class="center"><span class="readout" id="ro-alt">Wysokość: 0 km</span></div>
+  <input type="range" id="sl-alt" min="0" max="11" step="1" value="0" aria-label="Wysokość lotu">
+  <div class="scale"><span>na ziemi</span><span>5–6 km</span><span>11 km</span></div>
+  <p class="sub" id="tx-alt" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Wartości są przybliżone, dla okna wielkości ok. 25 na 35 cm.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-panes" hidden>
+  <h2>Trzy szyby, a nie jedna</h2>
+  <p>Okno, które wygląda na jedną szybę, ma ich zwykle trzy. Zewnętrzna jest główna i to ona trzyma ciśnienie. Środkowa jest zapasowa.</p>
+  <p>Trzecia, od strony fotela, jest cienka. Chroni pozostałe przed zadrapaniem i przed ciekawskimi palcami. Dziurka jest w szybie środkowej.</p>
+  <div class="card"><canvas id="cv-panes" data-h="0.86" aria-label="Okno w przekroju: trzy szyby, dziurka w środkowej"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pane">Szyba zewnętrzna</span></div>
+  <input type="range" id="sl-pane" min="1" max="3" step="1" value="1" aria-label="Która szyba">
+  <div class="scale"><span>od nieba</span><span>w środku</span><span>od fotela</span></div>
+  <p class="sub" id="tx-pane" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-load" hidden>
+  <h2>Dziurka wybiera, kto dźwiga</h2>
+  <p>Przez dziurkę powietrze z kabiny wchodzi do szczeliny między szybą środkową a zewnętrzną. Po obu stronach szyby środkowej ciśnienie jest wtedy takie samo, więc nic jej nie pcha.</p>
+  <p>Cały nacisk bierze szyba zewnętrzna. Środkowa odpoczywa i czeka. Jeśli zewnętrzna pęknie, środkowa utrzyma ciśnienie sama.</p>
+  <p>Powietrze nie ucieka przez dziurkę z samolotu, bo szyba zewnętrzna jest cała i szczelna.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Dziurka wyrównuje ciśnienie między szybami. Dzięki temu cały nacisk bierze szyba zewnętrzna." data-no="Twój typ: „{typ}”. To nie to. Dziurka nie łączy kabiny ze światem na zewnątrz, a szyby radzą sobie z mrozem bez niej. Chodzi o to, na którą szybę napiera powietrze."></div>
+  <div class="card"><canvas id="cv-load" data-h="0.86" aria-label="Przekrój okna bez dziurki i z dziurką: strzałki pokazują, która szyba dźwiga nacisk"></canvas></div>
+  <button class="chip" id="tg-load" aria-pressed="false">Zrób dziurkę</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-fog" hidden>
+  <h2>Drugie zadanie: czysty widok</h2>
+  <p>Szyba zewnętrzna jest lodowata. W powietrzu między szybami jest trochę pary wodnej, która na zimnym szkle zamienia się w mgiełkę albo szron.</p>
+  <p>Przez dziurkę powietrze w szczelinie może się wymieniać z powietrzem w kabinie. Dzięki temu okno mniej paruje. Czasem trochę wilgoci z kabiny zamarza przy dziurce w małe kryształki lodu. To normalne.</p>
+  <div class="card"><canvas id="cv-fog" data-h="0.8" aria-label="Widok z okna: zaparowane bez dziurki i czyste z dziurką"></canvas></div>
+  <button class="chip" id="tg-fog" aria-pressed="false">Dodaj dziurkę</button>
+  <details><summary>Głębiej: czemu te okna są zaokrąglone?</summary><div>
+  <p>W ostrych rogach okna siła skupia się w jednym miejscu i metal szybciej pęka. W latach 50. przekonano się o tym po katastrofach jednego z pierwszych samolotów odrzutowych. Zaokrąglone brzegi rozkładają siłę równiej.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o okno samolotu. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Sąsiad zatyka dziurkę</h2>
+  <p>Pasażer martwi się, że przez dziurkę ucieknie powietrze z kabiny. Co mu powiesz?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Ucieka, ale dopiero na dużej wysokości</button>
+    <button class="opt">Ucieka, dlatego przed startem się ją zatyka</button>
+    <button class="opt">Nie ucieka, bo za nią jest jeszcze cała szyba</button>
+  </div>
+  <div class="fb" hidden data-ok="Szyba zewnętrzna nie ma dziurki i jest szczelna." data-no="Dziurka jest tylko w szybie środkowej. Za nią jest cała, szczelna szyba zewnętrzna."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Na lotnisku</h2>
+  <p>Samolot stoi na lotnisku. Jak mocno powietrze z kabiny wypycha wtedy okno?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Prawie wcale, bo ciśnienie po obu stronach jest równe</button>
+    <button class="opt">Najmocniej, bo przy ziemi powietrze jest najgęstsze</button>
+    <button class="opt">Tak samo jak w locie, bo okno jest to samo</button>
+  </div>
+  <div class="fb" hidden data-ok="Liczy się różnica ciśnień, a na ziemi prawie jej nie ma." data-no="Gęste powietrze jest wtedy po obu stronach szyby, więc nacisk się równoważy. Liczy się różnica."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Pęknięta szyba</h2>
+  <p>W locie pęka szyba zewnętrzna. Co się dzieje z oknem?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nacisk przejmuje cienka szyba od strony fotela</button>
+    <button class="opt">Nacisk przejmuje szyba środkowa</button>
+    <button class="opt">Dziurka zamyka się i odcina powietrze</button>
+  </div>
+  <div class="fb" hidden data-ok="Środkowa szyba jest zapasem na taki wypadek i sama wytrzyma ciśnienie." data-no="Cienka szyba chroni tylko przed zadrapaniem, a dziurka nie umie się zamknąć. Zapasem jest szyba środkowa."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Szron przy dziurce</h2>
+  <p>Wokół dziurki widzisz małe kryształki lodu. Skąd się wzięły?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Z chmury, przez którą przeleciał samolot</button>
+    <button class="opt">Z nieszczelnej szyby zewnętrznej</button>
+    <button class="opt">Z wilgoci w powietrzu, które przechodzi przez dziurkę</button>
+  </div>
+  <div class="fb" hidden data-ok="Wilgoć z kabiny trafia na lodowatą szybę i zamarza." data-no="Chmura zostaje na zewnątrz, a szyba jest szczelna. Zamarza wilgoć z powietrza w kabinie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Bez dziurki</h2>
+  <p>Załóżmy, że w szybie środkowej nie ma dziurki. Co się zmieni w locie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Szyba środkowa też będzie musiała dźwigać nacisk</button>
+    <button class="opt">W kabinie zacznie brakować powietrza</button>
+    <button class="opt">Okno będzie mniej parować</button>
+  </div>
+  <div class="fb" hidden data-ok="Ciśnienie po obu stronach szyby środkowej nie mogłoby się wyrównać." data-no="Dziurka nie dostarcza powietrza do kabiny, a bez niej okno paruje bardziej. Dziurka wyrównuje ciśnienie po obu stronach szyby środkowej, żeby niczego nie dźwigała."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Powietrze w kabinie nie jest takie jak na ziemi. Ciśnienie jest tam takie jak w górach na wysokości ok. 1800–2400 m. Dlatego podczas startu i lądowania zatykają się uszy.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, na co patrzysz przy oknie."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Wysoko w górze powietrze z kabiny mocno napiera na okna.</li>
+    <li>Okno ma zwykle trzy szyby: główną zewnętrzną, zapasową środkową i cienką od strony fotela.</li>
+    <li>Dziurka w środkowej szybie wyrównuje ciśnienie, więc nacisk bierze tylko zewnętrzna.</li>
+    <li>Dziurka wypuszcza też wilgoć, dzięki czemu okno mniej paruje.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Trzy szyby, dziurka, ciśnienie i para: https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371; https://time.com/4725944/tiny-hole-airplane-windows-travel; https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes</p>
+    <p>Szron przy dziurce: https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433; https://thepointsguy.com/news/what-are-airplane-windows-made-of/</p>
+    <p>Ciśnienie w kabinie i wysokość kabinowa: https://en.wikipedia.org/wiki/Cabin_pressurization</p>
+    <p>Ciśnienie i temperatura na różnych wysokościach: https://en.wikipedia.org/wiki/International_Standard_Atmosphere</p>
+    <p>Zaokrąglone okna i pęknięcia w narożnikach: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKY="#8FC1EC", GLS="rgba(120,175,215,.55)", CAB="#F0E7D6", WALLP="#EEF0F3";
+function sky(ctx,x,y,w,h){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,"#3F7FC4"); g.addColorStop(1,"#BFE0F7"); ctx.fillStyle=g; ctx.fillRect(x,y,w,h); ctx.fillStyle="#FFFFFF"; [[.2,.78,.2],[.5,.84,.26],[.82,.76,.18]].forEach(([a,b,r])=>{ ctx.beginPath(); ctx.ellipse(x+w*a,y+h*b,w*r,h*.07,0,0,7); ctx.fill(); }); }
+function win(ctx,cx,cy,w,h,hole,fog){ emboss(ctx,rr(cx-w/2-14,cy-h/2-14,w+28,h+28,w*.42),WALLP,4); ctx.save(); ctx.clip(rr(cx-w/2,cy-h/2,w,h,w*.34)); sky(ctx,cx-w/2,cy-h/2,w,h); if(fog){ ctx.fillStyle="rgba(240,244,248,"+.82*fog+")"; ctx.fillRect(cx-w/2,cy-h/2,w,h); } ctx.restore(); if(hole){ ctx.beginPath(); ctx.arc(cx,cy+h/2-h*.12,hole,0,7); ctx.fillStyle="#F7FAFC"; ctx.fill(); ctx.strokeStyle="#3D4C5E"; ctx.lineWidth=Math.max(1.5,hole*.28); ctx.stroke(); } }
+flip("s-hook","cv-hook","tg-hook",["Przybliż dziurkę","Oddal"],"Stuknij, żeby przybliżyć dziurkę",800,(ctx,p)=>{ inset(ctx,8,8,344,243,16); const q=smooth(p); ctx.save(); ctx.clip(rr(8,8,344,243,16)); const s=lerp(1,3.4,q); ctx.translate(180,130); ctx.scale(s,s); ctx.translate(-180,-lerp(130,190,q)); win(ctx,180,130,130,170,4,0); ctx.restore(); });
+
+const pAt=km=>1013*Math.pow(1-.0225577*km,5.25588), cabin=km=>pAt(km*2.4/11), push=km=>Math.round((cabin(km)-pAt(km))*100*.08/9.81/10)*10;
+slide("s-press","cv-press","alt","Przesuń palcem w prawo: leć wyżej",(ctx,km)=>{ inset(ctx,8,8,344,293,16); ctx.save(); ctx.clip(rr(20,44,320,176,10)); sky(ctx,20,44,150,176); ctx.fillStyle="rgba(20,40,90,"+km/11*.45+")"; ctx.fillRect(20,44,150,176); ctx.fillStyle=CAB; ctx.fillRect(170,44,170,176); ctx.fillStyle="#D5DAE0"; ctx.fillRect(160,44,20,34); ctx.fillRect(160,186,20,34); ctx.restore(); ctx.fillStyle="#7FB3D8"; ctx.fill(rr(163,78,14,108,3));
+  text(ctx,"na zewnątrz",90,30,{size:12.5,weight:700,align:"center",color:C.sub}); text(ctx,"kabina",255,30,{size:12.5,weight:700,align:"center",color:C.sub});
+  // kropki = powietrze, gęstość wg ciśnienia
+  let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; for(let i=0;i<90;i++){ const a=r(),b=r(),c=r(); if(i/90<pAt(km)/1013){ ctx.fillStyle="#FFFFFF"; ctx.beginPath(); ctx.arc(28+a*124,52+b*160,2.3,0,7); ctx.fill(); } if(i/90<cabin(km)/1013){ ctx.fillStyle="#A8906A"; ctx.beginPath(); ctx.arc(190+c*142,52+a*160,2.3,0,7); ctx.fill(); } }
+  const f=push(km); if(km>0) [104,132,160].forEach(y=>fat(ctx,182+lerp(18,56,km/11),y,181,y,C.bad,lerp(2.5,7,km/11)));
+  text(ctx,f?"nacisk jak ok. "+f+" kg":"nacisk po obu stronach równy",180,250,{size:16,weight:800,align:"center",color:f>200?C.bad:C.ink}); text(ctx,"kropki pokazują, jak gęste jest powietrze",180,278,{size:12,align:"center",color:C.sub});
+},km=>["Wysokość: "+km+" km",km==0?"Na ziemi powietrze pcha szybę tak samo z obu stron.":km<5?"Na zewnątrz powietrza ubywa szybciej niż w kabinie.":km<9?"Różnica rośnie. Okno jest wypychane coraz mocniej.":"Na każde okno napiera tyle, ile waży kilka dorosłych osób.",km==0?0:km<5?1:km<9?2:3]);
+
+// przekrój: zewnętrzna x=112, środkowa 176, wewnętrzna 250
+function cut(ctx,o){ ctx.save(); ctx.clip(rr(20,40,320,200,10)); sky(ctx,20,40,102,200); ctx.fillStyle="rgba(20,40,90,.4)"; ctx.fillRect(20,40,102,200); ctx.fillStyle=o.gap||CAB; ctx.fillRect(122,40,60,200); ctx.fillStyle=CAB; ctx.fillRect(182,40,158,200); ctx.restore(); const P=(x,w,c)=>{ ctx.fillStyle=c; ctx.fillRect(x-w/2,40,w,200); ctx.strokeStyle="rgba(42,51,64,.45)"; ctx.lineWidth=1.2; ctx.strokeRect(x-w/2,40,w,200); }; P(112,22,o.a||"#7FB3D8"); P(180,14,o.b||"#A9CFE6"); P(252,6,"#CFE4F0"); if(o.hole){ ctx.fillStyle=CAB; ctx.fillRect(171,200,18,9); } }
+slide("s-panes","cv-panes","pane","Przesuń palcem w bok: wybierz szybę",(ctx,k)=>{ inset(ctx,8,8,344,293,16);
+  cut(ctx,{hole:true}); text(ctx,"na zewnątrz",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"kabina",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"zewnętrzna",92,258,{size:12.5,weight:800,align:"center"}); text(ctx,"trzyma nacisk",92,276,{size:12,align:"center",color:C.sub}); text(ctx,"środkowa",180,258,{size:12.5,weight:800,align:"center"}); text(ctx,"zapas",180,276,{size:12,align:"center",color:C.sub}); text(ctx,"od fotela",268,258,{size:12.5,weight:800,align:"center"}); text(ctx,"osłona",268,276,{size:12,align:"center",color:C.sub}); text(ctx,"dziurka",216,190,{size:12,weight:700,align:"center"}); const [bx,bw]=[[98,28],[170,20],[246,12]][k-1]; ctx.strokeStyle=C.bad; ctx.lineWidth=4; ctx.stroke(rr(bx,38,bw,204,5));
+},k=>[["Szyba zewnętrzna","Szyba środkowa","Szyba od strony fotela"][k-1],["Główna. W locie to ona trzyma całe ciśnienie.","Zapasowa. W niej jest dziurka, przez którą przechodzi powietrze.","Cienka osłona. To jej dotykasz ręką."][k-1],k]);
+flip("s-load","cv-load","tg-load",["Zrób dziurkę","Zaklej dziurkę"],"Stuknij, żeby zrobić dziurkę",700,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const h=p>.35, q=smooth(clamp((p-.35)/.65,0,1)); cut(ctx,{hole:h,gap:h?CAB:"#D9E4EE",a:h?"#E9A09A":"#B9CFDF",b:h?"#A9CFE6":"#E9A09A"}); if(!h) [80,130,180].forEach(y=>fat(ctx,238,y,189,y,C.bad,6)); else { [80,130,180].forEach(y=>fat(ctx,lerp(178,168,q),y,125,y,C.bad,lerp(3,6,q))); fat(ctx,236,204,150,204,C.accent,3); }
+  text(ctx,"na zewnątrz",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"kabina",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,h?"dźwiga szyba zewnętrzna":"nacisk spada też na środkową",180,262,{size:14,weight:800,align:"center",color:h?C.ok:C.bad}); text(ctx,h?"zapasowa odpoczywa":"zapasowa się męczy",180,282,{size:12,align:"center",color:C.sub}); });
+flip("s-fog","cv-fog","tg-fog",["Dodaj dziurkę","Usuń dziurkę"],"Stuknij, żeby dodać dziurkę",1100,(ctx,p)=>{ inset(ctx,8,8,344,272,16); win(ctx,180,128,130,176,p>0?5:0,1-smooth(p)); text(ctx,p<.5?"bez dziurki: szyba zaparowana":"z dziurką: widok czysty",180,258,{size:13.5,weight:800,align:"center",color:p<.5?C.bad:C.ok}); });
+
+K.start();
+</script>
+</body></html>

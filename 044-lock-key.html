@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skąd zamek wie, że to twój klucz?</title>
+<script type="application/json" id="meta">{"number":44,"slug":"lock-key","title":{"pl":"Skąd zamek wie, że to twój klucz?","en":"How does a lock know it's your key?"},"release_date":"2027-01-13","icon":"key.fill","category":"Dom","tell":"Zamek w drzwiach mierzy ząbki klucza małymi kołkami. Podobny pomysł znali już starożytni Egipcjanie."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #044 · Dom</p>
+  <h1>Skąd zamek wie, że to twój klucz?</h1>
+  <p>Klucz sąsiada wchodzi do twojego zamka gładko i do samego końca. Z wyglądu jest prawie taki sam. A jednak nie obróci się nawet o milimetr.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Dwa podobne klucze w zamku: jeden się obraca, drugi nie"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Zmień klucz</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Co w zamku sprawdza klucz?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Magnes, który rozpoznaje metal klucza</button>
+    <button class="opt" data-i="1">Jeden przycisk w głębi, który naciska czubek klucza</button>
+    <button class="opt" data-i="2">Małe kołki, które stają na jego ząbkach</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-pins" hidden>
+  <h2>Kołki na sprężynach</h2>
+  <p>W zamku jest bębenek, czyli walec, w który wkładasz klucz. Żeby otworzyć drzwi, bębenek musi się obrócić.</p>
+  <p>Przeszkadza mu kilka par kołków ustawionych w rzędzie. Sprężyny spychają je w dół. Bez klucza górny kołek z każdej pary tkwi trochę w bębenku, a trochę nad nim, jak zasuwka.</p>
+  <div class="card"><canvas id="cv-pins" data-h="0.86" aria-label="Przekrój zamka: kołki na sprężynach blokują bębenek, klucz podnosi je na różne wysokości"></canvas></div>
+  <button class="chip" id="tg-pins" aria-pressed="false">Włóż klucz</button>
+  <p class="note">Rysunek jest uproszczony. Tak działa wiele zwykłych zamków w drzwiach.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-cut" hidden>
+  <h2>Wszystko zależy od jednej linii</h2>
+  <p>Każda para kołków ma miejsce, w którym dolny kołek styka się z górnym. Ząbki klucza muszą podnieść to miejsce dokładnie na brzeg bębenka.</p>
+  <p>Gdy ząbek jest za niski, górny kołek dalej blokuje. Gdy jest za wysoki, do góry wystaje dolny kołek i blokuje tak samo. Wystarczy różnica ułamka milimetra.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Kołki opierają się o klucz i podnoszą na różne wysokości. Pasuje tylko jeden układ." data-no="Twój typ: „{typ}”. To nie to. Klucze sąsiadów są z takiego samego metalu i mają taki sam czubek. Różnią się ząbkami, a ich wysokość sprawdzają małe kołki."></div>
+  <div class="card"><canvas id="cv-cut" data-h="0.92" aria-label="Jedna para kołków z bliska: ząbek klucza podnosi je za nisko, w sam raz albo za wysoko"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cut">Ząbek: za niski</span></div>
+  <input type="range" id="sl-cut" min="0" max="100" step="5" value="20" aria-label="Wysokość ząbka klucza">
+  <div class="scale"><span>niski</span><span>w sam raz</span><span>wysoki</span></div>
+  <p class="sub" id="tx-cut" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-turn" hidden>
+  <h2>Dopiero teraz się obraca</h2>
+  <p>Gdy wszystkie pary stoją równo, nic już nie łączy bębenka z resztą zamka. Górne kołki zostają na górze, dolne jadą razem z kluczem i bębenek się obraca.</p>
+  <p>Na drugim końcu bębenka jest mała wystająca blaszka, która przesuwa rygiel. Rygiel to metalowa sztaba, która wchodzi w futrynę i trzyma drzwi.</p>
+  <div class="card"><canvas id="cv-turn" data-h="0.8" aria-label="Klucz obraca bębenek, a rygiel wysuwa się z futryny"></canvas></div>
+  <button class="chip" id="tg-turn" aria-pressed="false">Przekręć klucz</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-count" hidden>
+  <h2>Ile może być różnych kluczy</h2>
+  <p>Załóżmy, że każdy ząbek może mieć jedną z 6 wysokości. Przy jednej parze kołków to tylko 6 kluczy. Każda następna para mnoży tę liczbę przez 6.</p>
+  <p>Przy 5 parach wychodzi już 7776 układów. W praktyce jest ich trochę mniej, bo niektórych nie da się wyciąć. Na przykład bardzo głębokie wcięcie nie może być tuż obok bardzo płytkiego.</p>
+  <div class="card"><canvas id="cv-count" data-h="0.8" aria-label="Klucz z rosnącą liczbą ząbków i liczba możliwych układów"></canvas></div>
+  <div class="center"><span class="readout" id="ro-count">5 par kołków</span></div>
+  <input type="range" id="sl-count" min="1" max="7" step="1" value="5" aria-label="Ile par kołków ma zamek">
+  <div class="scale"><span>1</span><span>4</span><span>7</span></div>
+  <p class="sub" id="tx-count" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Głębiej: jeden klucz do wielu drzwi</summary><div>
+  <p>W hotelu albo biurowcu bywa klucz, który otwiera wszystkie drzwi. Między dolnym a górnym kołkiem leży tam czasem jeszcze trzeci, bardzo krótki. Dzięki niemu pasują dwie wysokości ząbka: jedna z klucza gościa, druga z klucza ogólnego.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o zamki i klucze. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Klucz sąsiada</h2>
+  <p>Klucz sąsiada wchodzi do końca, ale się nie obraca. Co się dzieje w środku?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Obcy klucz nie dotyka żadnego kołka</button>
+    <button class="opt">Co najmniej jedna para kołków blokuje bębenek</button>
+    <button class="opt">Bębenek jest za ciasny dla tego klucza</button>
+  </div>
+  <div class="fb" hidden data-ok="Wystarczy jedna para na złej wysokości, żeby bębenek stał." data-no="Skoro klucz wszedł do końca, to rozmiar pasuje. Blokuje para kołków, która stoi za nisko albo za wysoko."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Wytarty klucz</h2>
+  <p>Stary klucz po wielu latach trudno przekręcić, a nowy, zrobiony według fabrycznego wzoru, działa świetnie. Dlaczego?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Ząbki się starły i nie podnoszą kołków dość wysoko</button>
+    <button class="opt">Metal klucza z czasem stracił magnetyzm</button>
+    <button class="opt">Nowy klucz jest grubszy i ciaśniej siedzi w zamku</button>
+  </div>
+  <div class="fb" hidden data-ok="Starty ząbek jest niższy o ułamek milimetra. Kołki stają wtedy trochę za nisko." data-no="Klucz działa kształtem ząbków, nie magnesem ani grubością. Starte ząbki są niższe, więc kołki nie stają równo."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Za wysoki ząbek</h2>
+  <p>Ślusarz zostawił jeden ząbek za wysoki. Co zablokuje bębenek?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Górny kołek, który wpadnie głęboko do bębenka</button>
+    <button class="opt">Rygiel, który nie zmieści się w futrynie</button>
+    <button class="opt">Dolny kołek, który wystaje ponad bębenek</button>
+  </div>
+  <div class="fb" hidden data-ok="Za wysoki ząbek wypycha dolny kołek ponad brzeg bębenka i to on działa jak zasuwka." data-no="Przy za wysokim ząbku górny kołek jest cały na górze. Ponad bębenek wystaje dolny i to on blokuje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Jeszcze jedna para</h2>
+  <p>Zamek ma 5 par kołków i 6 wysokości ząbków. Producent dodaje szóstą parę. Jak zmieni się liczba możliwych układów?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zwiększy się o 6</button>
+    <button class="opt">Zwiększy się 6 razy</button>
+    <button class="opt">Zwiększy się 2 razy</button>
+  </div>
+  <div class="fb" hidden data-ok="Do każdego dotychczasowego układu można dobrać 6 wysokości nowego ząbka." data-no="Każdy stary układ łączy się z każdą z 6 wysokości nowego ząbka. Dlatego liczbę mnoży się przez 6."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Zamek bez klucza</h2>
+  <p>Dlaczego bez klucza bębenek się nie obraca?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sprężyny spychają górne kołki do bębenka</button>
+    <button class="opt">Smar trzyma bębenek, dopóki klucz go nie rozgrzeje</button>
+    <button class="opt">Rygiel dociska bębenek od strony drzwi</button>
+  </div>
+  <div class="fb" hidden data-ok="Górne kołki są wtedy jednocześnie w bębenku i nad nim. Działają jak kilka małych zasuwek." data-no="Smar tylko ułatwia ruch, a rygiel go nie trzyma. Blokują górne kołki, które sprężyny spychają w dół."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Drewniane zamki z kołkami robiono już w starożytnym Egipcie. Klucz przypominał wielką szczoteczkę do zębów i podnosił kołki od dołu. Mały metalowy zamek z płaskim kluczem opatentował Linus Yale junior w 1861 r.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz widzisz, co mierzy zamek."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Bębenek zamka blokują pary kołków, które sprężyny spychają w dół.</li>
+    <li>Ząbki klucza podnoszą każdą parę na inną wysokość.</li>
+    <li>Bębenek rusza dopiero, gdy styk kołków w każdej parze wypada na jego brzegu.</li>
+    <li>Za niski i za wysoki ząbek blokują tak samo skutecznie.</li>
+    <li>Każda dodatkowa para kołków mnoży liczbę możliwych kluczy.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Zamek bębenkowy: kołki, sprężyny, linia podziału, klucz ogólny, Egipt, Linus Yale: https://en.wikipedia.org/wiki/Pin_tumbler_lock; https://en.wikipedia.org/wiki/Master_keying</p>
+    <p>Historia zamków i patent z 1861 r.: https://en.wikipedia.org/wiki/Linus_Yale_Jr.; https://en.wikipedia.org/wiki/Lock_and_key</p>
+    <p>Liczba układów klucza i układy pomijane przez producentów: https://www.locksmithledger.com/keys-tools/key-control-systems/article/21095739/masterkeying-by-the-numbers</p>
+    <p>Klucz egipski podobny do szczoteczki: https://patents.google.com/patent/US6651470B1/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const BR="#D9B15A", BR2="#C89A3C", UP="#5A8BC8", DN="#D9773B", BODY="#B7BDC5";
+// zamek z boku: brzeg bębenka na y=SH; kołki w kolumnach X[i]; długości dolnych kołków D[i]
+const D=[34,48,28,42,36], SH=130, KB=182; // KB: dolna krawędź klucza
+function spring(ctx,x,y0,y1){ ctx.beginPath(); ctx.moveTo(x-5,y0); const n=6; for(let i=1;i<=n;i++) ctx.lineTo(x+(i%2?5:-5),lerp(y0,y1,i/n)); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; ctx.stroke(); }
+function pin(ctx,x,y0,y1,col,w=16,tip=false){ const p=new Path2D(); if(tip){ p.moveTo(x-w/2,y0); p.lineTo(x+w/2,y0); p.lineTo(x+w/2,y1-6); p.lineTo(x,y1); p.lineTo(x-w/2,y1-6); p.closePath(); } else p.roundRect(x-w/2,y0,w,y1-y0,3); ctx.fillStyle=col; ctx.fill(p); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(p); }
+
+flip("s-hook","cv-hook","tg-hook",["Zmień klucz","Wróć do swojego"],"Stuknij, żeby włożyć drugi klucz",800,(ctx,p)=>{ inset(ctx,8,8,344,222,16); const mine=p<.5, q=mine?0:clamp((p-.5)*2,0,1), a=mine?Math.PI/2:Math.sin(q*18)*.09*(1-q); const l=new Path2D(); l.arc(116,106,62,0,7); emboss(ctx,l,BODY,4); ctx.save(); ctx.translate(116,106); ctx.rotate(a); const b=new Path2D(); b.arc(0,0,34,0,7); emboss(ctx,b,BR,3); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3.5,-24,7,48); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2.5,-23,5,46); ctx.restore();
+  const D0=mine?[16,8,20,11,15]:[10,18,9,19,12]; const k=new Path2D(); k.moveTo(206,84); k.lineTo(212,78); for(let i=0;i<5;i++){ k.lineTo(214+i*13,78+D0[i]*.7); k.lineTo(220+i*13,78+D0[i]*.7); k.lineTo(224+i*13,78); } k.lineTo(284,78); k.lineTo(284,100); k.lineTo(212,100); k.closePath(); emboss(ctx,k,mine?BR:"#B9C0C8",2); const o=new Path2D(); o.arc(304,89,23,0,7); emboss(ctx,o,mine?BR:"#B9C0C8",3); ctx.beginPath(); ctx.arc(312,89,6,0,7); ctx.fillStyle=C.well; ctx.fill();
+  text(ctx,mine?"twój klucz":"klucz sąsiada",262,138,{size:13,weight:800,align:"center"}); text(ctx,mine?"obraca się":"ani drgnie",116,198,{size:14,weight:800,align:"center",color:mine?C.ok:C.bad}); });
+
+function lock(ctx,p){ // p: 0 bez klucza, 1 klucz włożony
+  ctx.fillStyle=BODY; ctx.fill(rr(40,30,264,190,10)); ctx.fillStyle="#E7D39C"; ctx.fillRect(40,SH,264,76); ctx.fillStyle="#F2EAD2"; ctx.fillRect(40,150,264,44);
+  const off=lerp(330,0,smooth(p)), X=i=>78+i*46; const top=i=>SH+D[i]; // wierzch klucza pod kołkiem i
+  const k=new Path2D(); k.moveTo(52+off,186); k.lineTo(60+off,152); for(let i=0;i<5;i++){ const x=X(i)+off; k.lineTo(x-12,152); k.lineTo(x-4,top(i)); k.lineTo(x+4,top(i)); k.lineTo(x+12,152); } k.lineTo(304+off,152); k.lineTo(304+off,192); k.lineTo(58+off,192); k.closePath(); ctx.save(); ctx.clip(rr(8,8,344,294,16)); ctx.fillStyle=BR2; ctx.fill(k); ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; ctx.stroke(k); const h=new Path2D(); h.arc(328+off,179,24,0,7); ctx.fill(h); ctx.stroke(h); ctx.restore();
+  for(let i=0;i<5;i++){ const x=X(i); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-9,44,18,SH-44); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-9,SH,18,36); const on=p>=.999, bot=on?top(i):top(i)+18*(D[i]<40?1:.5)+0, y=on?SH:bot-D[i]; pin(ctx,x,y,bot,DN,15,true); pin(ctx,x,y-34,y,UP,15); spring(ctx,x,46,y-34); }
+  ctx.strokeStyle=p>=.999?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.moveTo(24,SH); ctx.lineTo(312,SH); ctx.stroke(); ctx.setLineDash([]); }
+flip("s-pins","cv-pins","tg-pins",["Włóż klucz","Wyjmij klucz"],"Stuknij, żeby włożyć klucz",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); lock(ctx,p); ctx.fillStyle=UP; ctx.fill(rr(24,236,12,12,3)); text(ctx,"górny kołek",42,242,{size:12.5,weight:700}); ctx.fillStyle=DN; ctx.fill(rr(134,236,12,12,3)); text(ctx,"dolny kołek",152,242,{size:12.5,weight:700}); ctx.strokeStyle=p>=1?C.ok:C.bad; ctx.lineWidth=2.5; ctx.setLineDash([5,3]); ctx.beginPath(); ctx.moveTo(240,242); ctx.lineTo(258,242); ctx.stroke(); ctx.setLineDash([]); text(ctx,"brzeg",264,242,{size:12.5,weight:700}); ctx.fillStyle="#E7D39C"; ctx.fill(rr(24,256,12,12,3)); text(ctx,"bębenek",42,262,{size:12.5,weight:700}); ctx.fillStyle=BODY; ctx.fill(rr(134,256,12,12,3)); text(ctx,"reszta zamka",152,262,{size:12.5,weight:700});
+  text(ctx,p>=1?"wszystkie kołki równo z brzegiem":"górne kołki blokują bębenek",180,287,{size:14,weight:800,align:"center",color:p>=1?C.ok:C.bad}); });
+
+slide("s-cut","cv-cut","cut","Przesuń palcem w prawo: wyższy ząbek",(ctx,v)=>{ inset(ctx,8,8,344,315,16); const S=140, lift=(v-50)*.8, L=56, x=150, y=S-lift, bot=y+L, ok=v==50; ctx.fillStyle=BODY; ctx.fill(rr(50,26,200,S-26,8)); ctx.fillStyle="#E7D39C"; ctx.fillRect(50,S,200,124); ctx.fillStyle="#DADDE1"; ctx.fillRect(x-24,26,48,S-26); ctx.fillStyle="#F2EAD2"; ctx.fillRect(x-24,S,48,124);
+  const k=new Path2D(); k.moveTo(58,264); k.lineTo(58,250); k.lineTo(104,250); k.lineTo(x-12,bot); k.lineTo(x+12,bot); k.lineTo(196,250); k.lineTo(242,250); k.lineTo(242,264); k.closePath(); ctx.fillStyle=BR2; ctx.fill(k); pin(ctx,x,y,bot,DN,42,true); pin(ctx,x,Math.max(44,y-56),y,UP,42); spring(ctx,x,28,Math.max(44,y-56)); ctx.strokeStyle=ok?C.ok:C.bad; ctx.lineWidth=3; ctx.setLineDash([7,4]); ctx.beginPath(); ctx.moveTo(34,S); ctx.lineTo(266,S); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"brzeg",272,S-9,{size:12.5,weight:700}); text(ctx,"bębenka",272,S+7,{size:12.5,weight:700}); text(ctx,"górny",272,70,{size:12.5,weight:800,color:UP}); text(ctx,"dolny",272,206,{size:12.5,weight:800,color:DN}); text(ctx,"klucz",272,257,{size:12.5,weight:800,color:"#8A6A1E"}); text(ctx,ok?"bębenek może się obrócić":v<50?"blokuje górny kołek":"blokuje dolny kołek",180,296,{size:14,weight:800,align:"center",color:ok?C.ok:C.bad});
+},v=>["Ząbek: "+(v<50?"za niski":v>50?"za wysoki":"w sam raz"),v<50?"Styk kołków jest poniżej brzegu. Górny kołek tkwi w bębenku i go trzyma.":v>50?"Styk kołków jest powyżej brzegu. Dolny kołek wystaje do góry i trzyma bębenek.":"Styk kołków leży dokładnie na brzegu. Ta para już nie przeszkadza.",Math.sign(v-50)]);
+
+flip("s-turn","cv-turn","tg-turn",["Przekręć klucz","Zamknij z powrotem"],"Stuknij, żeby przekręcić klucz",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p); ctx.fillStyle="#C99A6B"; ctx.fill(rr(24,24,196,232,6)); ctx.fillStyle="#A97C50"; ctx.fill(rr(236,24,92,232,6)); ctx.fillStyle="#5E4630"; ctx.fill(rr(236,112,56,40,3)); const rx=lerp(150,86,q); emboss(ctx,rr(rx,116,132,32,4),"#8C96A3",3); text(ctx,"rygiel",rx+92,132,{size:12.5,weight:800,align:"center",color:"#FFFFFF"});
+  const b=new Path2D(); b.arc(92,132,44,0,7); emboss(ctx,b,BODY,4); ctx.save(); ctx.translate(92,132); ctx.rotate(-q*Math.PI/2); const c=new Path2D(); c.arc(0,0,27,0,7); emboss(ctx,c,BR,2); ctx.fillStyle="#4A3A18"; ctx.fillRect(-3,-20,6,40); ctx.fillStyle="#EFEFEF"; ctx.fillRect(-2,-19,4,38); ctx.restore(); text(ctx,"drzwi",122,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"futryna",282,46,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,p<.5?"zamknięte":"otwarte",122,232,{size:15,weight:800,align:"center",color:"#FFFFFF"}); });
+
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "), par=n=>n+(n==1?" para":n<5?" pary":" par")+" kołków";
+slide("s-count","cv-count","count","Przesuń palcem w prawo: więcej par kołków",(ctx,n)=>{ inset(ctx,8,8,344,272,16); const H0=[14,30,8,24,18,34,12]; const k=new Path2D(); k.moveTo(34,128); k.lineTo(44,96); for(let i=0;i<n;i++){ const x=66+i*28; k.lineTo(x-9,90); k.lineTo(x-4,90+H0[i]*.8); k.lineTo(x+4,90+H0[i]*.8); k.lineTo(x+9,90); } k.lineTo(262,90); k.lineTo(262,138); k.lineTo(42,138); k.closePath(); emboss(ctx,k,BR,3); const o=new Path2D(); o.arc(294,114,36,0,7); emboss(ctx,o,BR,4); ctx.beginPath(); ctx.arc(308,114,9,0,7); ctx.fillStyle=C.well; ctx.fill(); for(let i=0;i<n;i++) text(ctx,"6",66+i*28,68,{size:14,weight:800,align:"center",color:C.accent}); for(let i=0;i<n-1;i++) text(ctx,"×",80+i*28,68,{size:12,align:"center",color:C.sub});
+  text(ctx,fmt(6**n),180,196,{size:34,weight:800,align:"center"}); text(ctx,"możliwych układów",180,232,{size:13,weight:700,align:"center",color:C.sub});
+},n=>[par(n),n<3?"Bardzo mało. Klucz sąsiada mógłby pasować przypadkiem.":n<5?"Coraz lepiej, ale na całe miasto to wciąż mało.":n<7?"Zamki w drzwiach mają zwykle 5 albo 6 par.":"Każda para dokłada kolejne mnożenie przez 6.",n]);
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skąd nawigacja wie o korku?</title>
+<script type="application/json" id="meta">{"number":48,"slug":"traffic-map","title":{"pl":"Skąd nawigacja wie o korku?","en":"How does your satnav know about traffic jams?"},"release_date":"2027-01-17","icon":"car.fill","category":"Transport","tell":"O korkach donoszą mapie telefony kierowców, którzy właśnie w nich stoją."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #048 · Transport</p>
+  <h1>Skąd nawigacja wie o korku?</h1>
+  <p>Jedziesz spokojnie, droga przed tobą pusta. Nagle nawigacja mówi: za dwa kilometry korek, pojedź inaczej. Skąd ona to wie?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Mapa z trasą: odcinek przed samochodem robi się czerwony"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Jedź dalej</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Kto najczęściej mówi nawigacji o korku?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Kamery nad drogą, które liczą samochody</button>
+    <button class="opt" data-i="1">Satelity, które fotografują ulice z góry</button>
+    <button class="opt" data-i="2">Telefony ludzi, którzy już tam jadą</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-phones" hidden>
+  <h2>Telefony jako czujniki</h2>
+  <p>Telefon z włączoną nawigacją co chwilę sprawdza, gdzie jest. Z dwóch kolejnych miejsc można policzyć prędkość: ile metrów przejechał i w jakim czasie.</p>
+  <p>Jeśli się na to zgodzisz, telefon wysyła te dane do firmy, która robi mapę. Ona zbiera je od bardzo wielu osób, bez podpisywania imieniem, i liczy średnią dla każdego kawałka drogi. Liczy się to, co robi większość, a nie jeden telefon.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Telefony wielu kierowców wysyłają swoje położenie. Gdy wszystkie zwalniają, mapa domyśla się, że jest korek." data-no="Twój typ: „{typ}”. To nie to. Kamery i czujniki pomagają na części dróg, a satelity nie śledzą aut na bieżąco. Najwięcej mówią telefony jadących."></div>
+  <div class="card"><canvas id="cv-phones" data-h="0.84" aria-label="Ulica z samochodami: im więcej telefonów wysyła dane, tym pewniejszy wynik"></canvas></div>
+  <div class="center"><span class="readout" id="ro-phones">Telefony: 1</span></div>
+  <input type="range" id="sl-phones" min="0" max="10" step="1" value="1" aria-label="Ile telefonów wysyła dane">
+  <div class="scale"><span>0</span><span>5</span><span>10</span></div>
+  <p class="sub" id="tx-phones" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-color" hidden>
+  <h2>Skąd kolor na mapie</h2>
+  <p>Sama prędkość nie wystarczy. 40 km/h na wąskiej ulicy to dobry wynik, a na autostradzie to korek.</p>
+  <p>Dlatego mapa porównuje: jak szybko auta jadą teraz i jak szybko jeździ się tędy, gdy jest pusto. Im większa różnica, tym bliżej czerwonego.</p>
+  <div class="card"><canvas id="cv-color" data-h="0.84" aria-label="Autostrada i ulica: ta sama prędkość daje na mapie różne kolory"></canvas></div>
+  <div class="center"><span class="readout" id="ro-speed">Auta jadą: 40 km/h</span></div>
+  <input type="range" id="sl-speed" min="10" max="120" step="5" value="40" aria-label="Prędkość samochodów">
+  <div class="scale"><span>10</span><span>65</span><span>120</span></div>
+  <p class="sub" id="tx-speed" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Progi kolorów są przykładowe. Każda mapa ma swoje.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-hist" hidden>
+  <h2>Zgadywanie, co będzie za godzinę</h2>
+  <p>Mapa pamięta też, co działo się wcześniej. Wie, jak zwykle wygląda ta droga w każdy dzień tygodnia i o każdej porze.</p>
+  <p>Gdy ruszasz w dłuższą trasę, liczy się nie tylko korek, który jest teraz. Ważne jest, co będzie, gdy tam dojedziesz. Dlatego mapa łączy dane z tej chwili z tym, jak ta droga wyglądała w poprzednich tygodniach.</p>
+  <div class="card"><canvas id="cv-hist" data-h="0.86" aria-label="Wykres typowej prędkości na drodze w ciągu dnia: rano i po południu spada"></canvas></div>
+  <div class="center"><span class="readout" id="ro-hour">Wyjazd: 6:00</span></div>
+  <input type="range" id="sl-hour" min="5" max="22" step="1" value="6" aria-label="Godzina wyjazdu">
+  <div class="scale"><span>5:00</span><span>13:00</span><span>22:00</span></div>
+  <p class="sub" id="tx-hour" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Przykładowy dzień roboczy na drodze do dużego miasta.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-route" hidden>
+  <h2>Dłużej, a szybciej</h2>
+  <p>Znając prędkość na każdym kawałku, nawigacja liczy czas przejazdu różnymi drogami i proponuje najkrótszy.</p>
+  <p>Dlatego czasem wysyła cię naokoło. Kilometrów jest więcej, ale minut mniej.</p>
+  <div class="card"><canvas id="cv-route" data-h="0.86" aria-label="Dwie trasy: krótsza przez korek i dłuższa, ale pusta"></canvas></div>
+  <button class="chip" id="tg-route" aria-pressed="false">Policz czas</button>
+  <details><summary>Głębiej: a gdy wszyscy pojadą objazdem?</summary><div>
+  <p>Wtedy i tam zrobi się tłoczno. Auta na objeździe zwolnią, mapa to zauważy i zmieni czas przejazdu. Część kierowców dostanie wtedy znowu główną drogę.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o korki na mapie. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Pusta droga na wsi</h2>
+  <p>Drogę zablokowało drzewo, ale od godziny nikt tędy nie jechał. Mapa nic nie pokazuje. Dlaczego?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Bo mapa pokazuje korek dopiero następnego dnia</button>
+    <button class="opt">Bo nie było telefonów, które mogłyby zwolnić</button>
+    <button class="opt">Bo na wsi mapa pokazuje tylko główne drogi</button>
+  </div>
+  <div class="fb" hidden data-ok="Bez jadących telefonów mapa nie ma skąd wiedzieć. Musi poczekać, aż ktoś tam pojedzie albo zgłosi przeszkodę." data-no="Mapa działa na bieżąco i pokazuje też małe drogi, ale nie widzi samych przeszkód. Widzi zwalniające telefony, a tu żadnego nie było."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Autobus na przystanku</h2>
+  <p>Jeden telefon stoi w miejscu, a dziesięć obok jedzie normalnie. Co pokaże mapa?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Płynny ruch, bo większość jedzie</button>
+    <button class="opt">Korek, bo ktoś już stoi</button>
+    <button class="opt">Nic, dopóki wszystkie nie pojadą tak samo</button>
+  </div>
+  <div class="fb" hidden data-ok="Jeden stojący telefon to może być ktoś na przystanku. Liczy się to, co robi większość." data-no="Mapa nie wierzy jednemu telefonowi i nie czeka na zgodność wszystkich. Patrzy, co robi większość."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>50 na godzinę</h2>
+  <p>Na dwóch drogach auta jadą po 50 km/h. Jedna świeci na zielono, druga na czerwono. Jak to możliwe?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Na czerwonej jedzie więcej samochodów</button>
+    <button class="opt">Na zielonej jest mniej telefonów</button>
+    <button class="opt">Na czerwonej zwykle jeździ się dużo szybciej</button>
+  </div>
+  <div class="fb" hidden data-ok="Mapa porównuje prędkość z tym, co na danej drodze jest normalne." data-no="O kolorze nie decyduje liczba aut ani telefonów, tylko prędkość w porównaniu ze zwykłą na tej drodze."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Wyjazd o 15:00</h2>
+  <p>O 15:00 droga jest pusta, a nawigacja i tak dolicza 20 minut. Skąd to wie?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Dostała plan pracy świateł na całej trasie</button>
+    <button class="opt">Pamięta, że zwykle o tej porze zaraz robi się korek</button>
+    <button class="opt">Dolicza zapas do każdej trasy</button>
+  </div>
+  <div class="fb" hidden data-ok="Zanim dojedziesz, zacznie się popołudniowy szczyt. Mapa zna go z poprzednich tygodni." data-no="Mapa nie dolicza stałego zapasu. Korzysta z tego, jak ta droga wyglądała o tej porze wcześniej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Objazd</h2>
+  <p>Nawigacja proponuje trasę dłuższą o 4 km. Co to najpewniej znaczy?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Na krótszej drodze auta jadą dużo wolniej</button>
+    <button class="opt">Nawigacja woli duże drogi, nawet gdy jazda trwa dłużej</button>
+    <button class="opt">Na krótszej jest mniej telefonów, więc mapa jej nie zna</button>
+  </div>
+  <div class="fb" hidden data-ok="Nawigacja porównuje minuty, a nie kilometry." data-no="Nawigacja zwykle szuka najkrótszego czasu. Skoro wybiera dłuższą drogę, to na krótszej jedzie się dużo wolniej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>W 2020 r. artysta z Berlina ogłosił, że włożył 99 telefonów do małego wózka i ciągnął go powoli ulicami. Na mapie w telefonie ulice, którymi szedł, zrobiły się czerwone.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, kto ostrzega cię przed korkiem."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Telefony jadących osób wysyłają położenie, a z niego mapa liczy prędkość.</li>
+    <li>Jeden telefon to za mało. Liczy się to, co robi większość.</li>
+    <li>Kolor zależy od tego, jak wolno jest w porównaniu z pustą drogą.</li>
+    <li>Mapa pamięta poprzednie tygodnie i dzięki temu przewiduje.</li>
+    <li>Nawigacja wybiera zwykle najkrótszy czas, a nie najkrótszą drogę.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Dane z telefonów, wzory z przeszłości i przewidywanie: https://blog.google/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/; https://en.wikipedia.org/wiki/Google_Traffic</p>
+    <p>Samochody i telefony jako czujniki ruchu: https://en.wikipedia.org/wiki/Floating_car_data</p>
+    <p>Kolor a prędkość na pustej drodze: https://docs.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data; https://docs.tomtom.com/route-monitoring/documentation/user-guide/route-results/segment-information</p>
+    <p>Wózek z 99 telefonami w Berlinie: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/google/2020/02/03/artist-fakes-google-maps-traffic-jam-with-99-phones/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const MAP="#E6EBDD", ROAD="#FFFFFF", G="#36A35A", Y="#E3A21A", R="#D9483B";
+function car(ctx,x,y,col,a=0,s=1){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.scale(s,s); emboss(ctx,rr(-17,-9,34,18,6),col,2); ctx.fillStyle="rgba(255,255,255,.65)"; ctx.fill(rr(3,-6,7,12,2)); ctx.fill(rr(-12,-6,5,12,2)); ctx.restore(); }
+function line(ctx,pts,col,w){ ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineCap=ctx.lineJoin="round"; ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); ctx.lineCap="butt"; ctx.lineJoin="miter"; }
+flip("s-hook","cv-hook","tg-hook",["Jedź dalej","Od początku"],"Stuknij, żeby jechać dalej",1200,(ctx,p)=>{ inset(ctx,8,8,344,243,16); ctx.save(); ctx.clip(rr(8,8,344,243,16)); ctx.fillStyle=MAP; ctx.fillRect(8,8,344,243); ctx.fillStyle="#D3DFC2"; ctx.fill(rr(34,30,86,60,10)); ctx.fill(rr(230,170,90,60,10)); line(ctx,[[0,190],[200,190],[200,0]],ROAD,24); line(ctx,[[200,70],[360,70]],ROAD,18); line(ctx,[[100,190],[100,130],[200,130]],ROAD,12); line(ctx,[[0,190],[200,190],[200,130]],"#5A8BC8",10); line(ctx,[[200,130],[200,0]],p>.6?R:"#5A8BC8",10); ctx.restore(); car(ctx,lerp(40,150,smooth(p)),190,"#2F6FB5"); if(p>.6){ emboss(ctx,rr(222,96,118,42,10),"#FFFFFF",3); text(ctx,"korek za 2 km",281,117,{size:13,weight:800,align:"center",color:R}); } });
+let sd=5; const rn=()=>{ sd=(sd*9301+49297)%233280; return sd/233280; }; const CARS=Array.from({length:10},(_,i)=>({x:46+(i%5)*63+rn()*12,y:i<5?104:148,v:[8,31,11,7,12,9,10,13,8,11][(i+1)%10]})), ORD=[3,6,8,0,1,5,9,2,7,4];
+slide("s-phones","cv-phones","phones","Przesuń palcem w prawo: więcej telefonów",(ctx,n)=>{ inset(ctx,8,8,344,286,16); ctx.fillStyle="#6B7583"; ctx.fill(rr(20,78,320,96,6)); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2; ctx.setLineDash([14,12]); ctx.beginPath(); ctx.moveTo(24,126); ctx.lineTo(336,126); ctx.stroke(); ctx.setLineDash([]); const on=ORD.slice(0,n); CARS.forEach((c,i)=>{ const s=on.includes(i); car(ctx,c.x,c.y,s?"#5A8BC8":"#B9C0C8"); if(s){ const y=i<5?56:196; text(ctx,String(c.v),c.x,y,{size:13,weight:800,align:"center",color:"#2F6FB5"}); ctx.strokeStyle="#5A8BC8"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(c.x,i<5?66:186); ctx.lineTo(c.x,i<5?92:160); ctx.stroke(); } });
+  text(ctx,"PRĘDKOŚĆ W KM/H",24,32,{size:12.5,weight:700,color:C.sub}); const v=on.map(i=>CARS[i].v).sort((a,b)=>a-b), avg=n?Math.round(v.reduce((a,b)=>a+b,0)/n):0; text(ctx,n?"średnio "+avg+" km/h":"brak danych",180,234,{size:18,weight:800,align:"center"}); text(ctx,n<1?"mapa nic nie wie":n<3?"to może być przypadek":n<6?"wygląda na korek":"to na pewno korek",180,264,{size:13.5,weight:800,align:"center",color:n<3?C.sub:R});
+},n=>["Telefony: "+n,n<1?"Bez telefonów mapa nie wie, co się tu dzieje.":n<3?"Jeden czy dwa wolne telefony to może być ktoś, kto szuka miejsca do parkowania.":n<6?"Kilka telefonów zwolniło naraz. To już coś znaczy.":"Prawie wszyscy jadą wolno. Jedno szybsze auto tego nie zmieni.",n<1?0:n<3?1:n<6?2:3]);
+const zone=(v,f)=>v/f>.75?0:v/f>.45?1:2, ZC=[G,Y,R], ZN=["płynnie","wolniej","korek"];
+slide("s-color","cv-color","speed","Przesuń palcem w bok: zmień prędkość",(ctx,v)=>{ inset(ctx,8,8,344,286,16); [["Autostrada","gdy pusto: 120",120,24],["Wąska ulica","gdy pusto: 40",40,152]].forEach(([n,s,f,y])=>{ const w=Math.min(v,f), z=zone(w,f); ctx.fillStyle=MAP; ctx.fill(rr(24,y,312,112,10)); text(ctx,n,38,y+20,{size:14,weight:800}); text(ctx,s,322,y+20,{size:12.5,weight:700,align:"right",color:C.sub}); line(ctx,[[44,y+54],[316,y+54]],ROAD,24); line(ctx,[[44,y+54],[316,y+54]],ZC[z],14); text(ctx,"teraz "+w+" km/h",38,y+92,{size:13,weight:700}); text(ctx,ZN[z],322,y+92,{size:14,weight:800,align:"right",color:["#1F7A3E","#96650A",R][z]}); });
+},v=>["Auta jadą: "+v+" km/h",v<=15?"Tak wolno to korek na obu drogach.":v<=30?"Na wąskiej ulicy trochę wolniej niż zwykle, a na autostradzie korek.":v<=50?"Na wąskiej ulicy to zwykłe tempo, a na autostradzie korek.":v<=90?"Na autostradzie wciąż wolniej niż zwykle. Na ulicy szybciej niż 40 się nie jeździ.":"Na obu jedzie się płynnie. Na ulicy rysunek zatrzymuje się na 40 km/h.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
+const TYP=[62,60,44,24,30,46,52,52,50,44,32,22,26,42,54,58,60,62], tv=h=>TYP[h-5], hh=h=>h+":00", mins=h=>Math.round(20/tv(h)*60);
+slide("s-hist","cv-hist","hour","Przesuń palcem w bok: zmień godzinę",(ctx,h)=>{ inset(ctx,8,8,344,293,16); text(ctx,"ZWYKŁA PRĘDKOŚĆ",24,30,{size:12.5,weight:700,color:C.sub}); for(let i=5;i<=22;i++){ const x=30+(i-5)*17.2, t=tv(i)*2.25; ctx.globalAlpha=i==h?1:.42; ctx.fillStyle=ZC[zone(tv(i),62)]; ctx.fill(rr(x,206-t,13,t,4)); ctx.globalAlpha=1; } [5,9,13,17,22].forEach(i=>text(ctx,String(i),36.5+(i-5)*17.2,222,{size:12,weight:700,align:"center",color:C.sub})); const x=36.5+(h-5)*17.2; ctx.fillStyle=C.ink; ctx.beginPath(); ctx.moveTo(x,206-tv(h)*2.25-5); ctx.lineTo(x-6,206-tv(h)*2.25-14); ctx.lineTo(x+6,206-tv(h)*2.25-14); ctx.fill();
+  text(ctx,"20 km zajmie ok. "+mins(h)+" min",180,262,{size:17,weight:800,align:"center"});
+},h=>{ const z=zone(tv(h),62), a=h<11; return ["Wyjazd: "+hh(h),z==0?"O tej porze zwykle jest luźno.":z==1?"Zwykle auta jadą tu wtedy wolniej.":a?"Poranny szczyt, czyli największy ruch. Mapa spodziewa się go, zanim się zacznie.":"Popołudniowy szczyt. Mapa zna go z poprzednich tygodni.",z*2+(a?0:1)]; });
+flip("s-route","cv-route","tg-route",["Policz czas","Pokaż odległość"],"Stuknij, żeby policzyć czas",400,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const t=p>.5; ctx.fillStyle=MAP; ctx.fill(rr(20,20,320,196,10)); const A=[[52,176],[308,176]], B=[[52,176],[52,66],[308,66],[308,176]]; [A,B].forEach(q=>line(ctx,q,ROAD,20)); line(ctx,B,t?G:"#9FB4CC",10); line(ctx,A,t?R:"#5A8BC8",10); [[52,176,"A"],[308,176,"B"]].forEach(([x,y,n])=>{ ctx.beginPath(); ctx.arc(x,y,15,0,7); ctx.fillStyle="#2A3340"; ctx.fill(); text(ctx,n,x,y,{size:14,weight:800,align:"center",color:"#FFFFFF"}); }); const tag=(y,s,c)=>{ emboss(ctx,rr(126,y-15,108,30,8),"#FFFFFF",2); text(ctx,s,180,y,{size:14,weight:800,align:"center",color:c}); }; tag(66,t?"12 min":"9 km",t?"#1F7A3E":C.ink); tag(176,t?"30 min":"6 km",t?R:C.ink); text(ctx,t?"objazd wygrywa o 18 minut":"dolna droga jest krótsza o 3 km",180,246,{size:14,weight:800,align:"center",color:t?C.ok:C.ink}); text(ctx,t?"9 km po 45 km/h, 6 km po 12 km/h":"którą wybierzesz?",180,272,{size:12.5,weight:700,align:"center",color:C.sub}); });
+
+K.start();
+</script>
+</body></html>

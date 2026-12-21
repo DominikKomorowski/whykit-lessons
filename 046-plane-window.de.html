@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Wozu ist das kleine Loch im Flugzeugfenster da?</title>
+<script type="application/json" id="meta">{"number":46,"slug":"plane-window","title":{"pl":"Po co w oknie samolotu jest dziurka?","en":"Why is there a tiny hole in plane windows?","de":"Wozu ist das kleine Loch im Flugzeugfenster da?"},"release_date":"2027-01-15","icon":"airplane","category":"Verkehr","tell":"Ein Fenster im Passagierflugzeug hat meist drei Scheiben, und nur die mittlere hat ein Loch."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #046 · Verkehr</p>
+  <h1>Wozu ist das kleine Loch im Flugzeugfenster da?</h1>
+  <p>Du fliegst 11 Kilometer über der Erde, draußen ist es kälter als minus fünfzig Grad. Du schaust zum Fenster und siehst ganz unten ein winziges Loch. Das hat jemand absichtlich gemacht.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Flugzeugfenster mit einem kleinen Loch unten in der Scheibe"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Zum Loch zoomen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Wozu ist dieses Loch da?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Damit frische Luft in die Kabine kommt</button>
+    <button class="opt" data-i="1">Damit die Luft nur auf eine der Scheiben drückt</button>
+    <button class="opt" data-i="2">Damit sich die Scheibe in der Kälte zusammenziehen kann</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen gleich darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>Die Luft drückt das Fenster nach außen</h2>
+  <p>Hoch oben ist die Luft dünn, und man kann schlecht atmen. Deshalb pumpt das Flugzeug Luft in die Kabine.</p>
+  <p>Innen drückt die Luft also viel stärker gegen Wände und Fenster als außen. Man sagt, sie hat einen höheren Druck. Deshalb wird jedes Fenster nach außen gedrückt.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.86" aria-label="Fenster von der Seite: Je höher das Flugzeug fliegt, desto stärker drückt die Kabinenluft auf die Scheibe"></canvas></div>
+  <div class="center"><span class="readout" id="ro-alt">Höhe: 0 km</span></div>
+  <input type="range" id="sl-alt" min="0" max="11" step="1" value="0" aria-label="Flughöhe">
+  <div class="scale"><span>am Boden</span><span>5–6 km</span><span>11 km</span></div>
+  <p class="sub" id="tx-alt" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Ungefähre Werte für ein Fenster von etwa 25 mal 35 cm.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-panes" hidden>
+  <h2>Drei Scheiben, nicht eine</h2>
+  <p>Ein Fenster, das wie eine Scheibe aussieht, hat meist drei. Die äußere ist die wichtigste und hält den Druck. Die mittlere ist die Reserve.</p>
+  <p>Die dritte auf der Sitzseite ist dünn. Sie schützt die anderen vor Kratzern und neugierigen Fingern. Das Loch ist in der mittleren Scheibe.</p>
+  <div class="card"><canvas id="cv-panes" data-h="0.86" aria-label="Fenster im Querschnitt: drei Scheiben, das Loch in der mittleren"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pane">Äußere Scheibe</span></div>
+  <input type="range" id="sl-pane" min="1" max="3" step="1" value="1" aria-label="Welche Scheibe">
+  <div class="scale"><span>außen</span><span>Mitte</span><span>am Sitz</span></div>
+  <p class="sub" id="tx-pane" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-load" hidden>
+  <h2>Das Loch bestimmt, wer die Last trägt</h2>
+  <p>Durch das Loch kommt Kabinenluft in den Spalt zwischen mittlerer und äußerer Scheibe. Auf beiden Seiten der mittleren Scheibe ist der Druck dann gleich, also drückt nichts auf sie.</p>
+  <p>Die ganze Last trägt die äußere Scheibe. Die mittlere ruht und wartet. Reißt die äußere, hält die mittlere den Druck allein.</p>
+  <p>Durch das Loch entweicht keine Luft aus dem Flugzeug, denn die äußere Scheibe ist ganz und dicht.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Das Loch gleicht den Druck zwischen den Scheiben aus. So trägt die äußere Scheibe die ganze Last." data-no="Dein Tipp: „{typ}“. Leider nicht. Das Loch verbindet die Kabine nicht mit draußen, und mit der Kälte kommen die Scheiben auch ohne Loch zurecht. Es geht darum, auf welche Scheibe die Luft drückt."></div>
+  <div class="card"><canvas id="cv-load" data-h="0.86" aria-label="Querschnitt ohne und mit Loch: Pfeile zeigen, welche Scheibe die Last trägt"></canvas></div>
+  <button class="chip" id="tg-load" aria-pressed="false">Loch machen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-fog" hidden>
+  <h2>Die zweite Aufgabe: klare Sicht</h2>
+  <p>Die äußere Scheibe ist eiskalt. In der Luft zwischen den Scheiben ist etwas Wasserdampf, der auf kaltem Glas zu Beschlag oder Reif wird.</p>
+  <p>Durch das Loch kann sich die Luft im Spalt mit der Kabinenluft austauschen. So beschlägt das Fenster weniger. Manchmal gefriert etwas Feuchtigkeit aus der Kabine am Loch zu kleinen Eiskristallen. Das ist normal.</p>
+  <div class="card"><canvas id="cv-fog" data-h="0.8" aria-label="Blick aus dem Fenster: ohne Loch beschlagen, mit Loch klar"></canvas></div>
+  <button class="chip" id="tg-fog" aria-pressed="false">Loch einbauen</button>
+  <details><summary>Mehr dazu: Warum sind diese Fenster abgerundet?</summary><div>
+  <p>In scharfen Fensterecken sammelt sich die Kraft an einer Stelle, und das Metall reißt schneller. Das lernte man in den 1950er-Jahren nach Unglücken mit einem der ersten Düsenflugzeuge. Runde Kanten verteilen die Kraft gleichmäßiger.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zum Flugzeugfenster. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Loch zuhalten</h2>
+  <p>Jemand neben dir fürchtet, dass durch das Loch die Kabinenluft entweicht. Was sagst du?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Sie entweicht, aber erst in großer Höhe</button>
+    <button class="opt">Sie entweicht, deshalb wird es vor dem Start verstopft</button>
+    <button class="opt">Sie entweicht nicht, denn dahinter ist noch eine ganze Scheibe</button>
+  </div>
+  <div class="fb" hidden data-ok="Die äußere Scheibe hat kein Loch und ist dicht." data-no="Nur die mittlere Scheibe hat ein Loch. Dahinter ist die ganze, dichte äußere Scheibe."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Am Flughafen</h2>
+  <p>Das Flugzeug steht am Flughafen. Wie stark drückt die Kabinenluft jetzt das Fenster nach außen?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Fast gar nicht, weil der Druck auf beiden Seiten gleich ist</button>
+    <button class="opt">Am stärksten, weil die Luft am Boden am dichtesten ist</button>
+    <button class="opt">So stark wie im Flug, weil es dasselbe Fenster ist</button>
+  </div>
+  <div class="fb" hidden data-ok="Es zählt der Druckunterschied, und am Boden gibt es fast keinen." data-no="Dann ist auf beiden Seiten der Scheibe dichte Luft, der Druck hebt sich auf. Der Unterschied zählt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Gerissene Scheibe</h2>
+  <p>Im Flug reißt die äußere Scheibe. Was passiert mit dem Fenster?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die dünne Scheibe auf der Sitzseite übernimmt den Druck</button>
+    <button class="opt">Die mittlere Scheibe übernimmt den Druck</button>
+    <button class="opt">Das Loch schließt sich und sperrt die Luft ab</button>
+  </div>
+  <div class="fb" hidden data-ok="Die mittlere Scheibe ist die Reserve für genau diesen Fall und hält den Druck allein." data-no="Die dünne Scheibe schützt nur vor Kratzern, und das Loch kann sich nicht schließen. Die Reserve ist die mittlere Scheibe."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Reif am Loch</h2>
+  <p>Rund um das Loch siehst du kleine Eiskristalle. Woher kommen sie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Aus einer Wolke, durch die das Flugzeug geflogen ist</button>
+    <button class="opt">Von einer undichten äußeren Scheibe</button>
+    <button class="opt">Aus der Feuchtigkeit der Luft, die durch das Loch strömt</button>
+  </div>
+  <div class="fb" hidden data-ok="Feuchtigkeit aus der Kabine trifft auf die eiskalte Scheibe und gefriert." data-no="Die Wolke bleibt draußen, und die Scheibe ist dicht. Was gefriert, ist die Feuchtigkeit aus der Kabinenluft."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Ohne Loch</h2>
+  <p>Angenommen, die mittlere Scheibe hat kein Loch. Was ändert sich im Flug?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die mittlere Scheibe muss auch einen Teil der Last tragen</button>
+    <button class="opt">In der Kabine wird die Luft knapp</button>
+    <button class="opt">Das Fenster beschlägt weniger</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Druck auf beiden Seiten der mittleren Scheibe könnte sich nicht ausgleichen." data-no="Das Loch bringt keine Luft in die Kabine, und ohne es beschlägt das Fenster stärker. Es gleicht den Druck auf beiden Seiten der mittleren Scheibe aus, damit sie nichts tragen muss."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Die Kabinenluft ist nicht wie am Boden. Der Druck entspricht etwa dem in den Bergen auf 1800–2400 m. Deshalb gehen beim Starten und Landen die Ohren zu.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, was du am Fenster siehst."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Hoch oben drückt die Kabinenluft stark gegen die Fenster.</li>
+    <li>Ein Fenster hat meist drei Scheiben: die äußere Hauptscheibe, die mittlere Reserve und eine dünne am Sitz.</li>
+    <li>Das Loch in der mittleren Scheibe gleicht den Druck aus, so trägt nur die äußere die Last.</li>
+    <li>Durch das Loch zieht auch Feuchtigkeit ab, so beschlägt das Fenster weniger.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Drei Scheiben, das Loch, Druck und Wasserdampf: https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371; https://time.com/4725944/tiny-hole-airplane-windows-travel; https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes</p>
+    <p>Reif am Loch: https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433; https://thepointsguy.com/news/what-are-airplane-windows-made-of/</p>
+    <p>Kabinendruck und Kabinenhöhe: https://en.wikipedia.org/wiki/Cabin_pressurization</p>
+    <p>Druck und Temperatur in verschiedenen Höhen: https://en.wikipedia.org/wiki/International_Standard_Atmosphere</p>
+    <p>Abgerundete Fenster und Risse an den Ecken: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKY="#8FC1EC", GLS="rgba(120,175,215,.55)", CAB="#F0E7D6", WALLP="#EEF0F3";
+function sky(ctx,x,y,w,h){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,"#3F7FC4"); g.addColorStop(1,"#BFE0F7"); ctx.fillStyle=g; ctx.fillRect(x,y,w,h); ctx.fillStyle="#FFFFFF"; [[.2,.78,.2],[.5,.84,.26],[.82,.76,.18]].forEach(([a,b,r])=>{ ctx.beginPath(); ctx.ellipse(x+w*a,y+h*b,w*r,h*.07,0,0,7); ctx.fill(); }); }
+function win(ctx,cx,cy,w,h,hole,fog){ emboss(ctx,rr(cx-w/2-14,cy-h/2-14,w+28,h+28,w*.42),WALLP,4); ctx.save(); ctx.clip(rr(cx-w/2,cy-h/2,w,h,w*.34)); sky(ctx,cx-w/2,cy-h/2,w,h); if(fog){ ctx.fillStyle="rgba(240,244,248,"+.82*fog+")"; ctx.fillRect(cx-w/2,cy-h/2,w,h); } ctx.restore(); if(hole){ ctx.beginPath(); ctx.arc(cx,cy+h/2-h*.12,hole,0,7); ctx.fillStyle="#F7FAFC"; ctx.fill(); ctx.strokeStyle="#3D4C5E"; ctx.lineWidth=Math.max(1.5,hole*.28); ctx.stroke(); } }
+flip("s-hook","cv-hook","tg-hook",["Zum Loch zoomen","Zurück"],"Tippe, um zum Loch zu zoomen",800,(ctx,p)=>{ inset(ctx,8,8,344,243,16); const q=smooth(p); ctx.save(); ctx.clip(rr(8,8,344,243,16)); const s=lerp(1,3.4,q); ctx.translate(180,130); ctx.scale(s,s); ctx.translate(-180,-lerp(130,190,q)); win(ctx,180,130,130,170,4,0); ctx.restore(); });
+
+const pAt=km=>1013*Math.pow(1-.0225577*km,5.25588), cabin=km=>pAt(km*2.4/11), push=km=>Math.round((cabin(km)-pAt(km))*100*.08/9.81/10)*10;
+slide("s-press","cv-press","alt","Wisch nach rechts: flieg höher",(ctx,km)=>{ inset(ctx,8,8,344,293,16); ctx.save(); ctx.clip(rr(20,44,320,176,10)); sky(ctx,20,44,150,176); ctx.fillStyle="rgba(20,40,90,"+km/11*.45+")"; ctx.fillRect(20,44,150,176); ctx.fillStyle=CAB; ctx.fillRect(170,44,170,176); ctx.fillStyle="#D5DAE0"; ctx.fillRect(160,44,20,34); ctx.fillRect(160,186,20,34); ctx.restore(); ctx.fillStyle="#7FB3D8"; ctx.fill(rr(163,78,14,108,3));
+  text(ctx,"außen",90,30,{size:12.5,weight:700,align:"center",color:C.sub}); text(ctx,"Kabine",255,30,{size:12.5,weight:700,align:"center",color:C.sub});
+  // kropki = powietrze, gęstość wg ciśnienia
+  let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; for(let i=0;i<90;i++){ const a=r(),b=r(),c=r(); if(i/90<pAt(km)/1013){ ctx.fillStyle="#FFFFFF"; ctx.beginPath(); ctx.arc(28+a*124,52+b*160,2.3,0,7); ctx.fill(); } if(i/90<cabin(km)/1013){ ctx.fillStyle="#A8906A"; ctx.beginPath(); ctx.arc(190+c*142,52+a*160,2.3,0,7); ctx.fill(); } }
+  const f=push(km); if(km>0) [104,132,160].forEach(y=>fat(ctx,182+lerp(18,56,km/11),y,181,y,C.bad,lerp(2.5,7,km/11)));
+  text(ctx,f?"Druck wie ca. "+f+" kg":"gleicher Druck von beiden Seiten",180,250,{size:16,weight:800,align:"center",color:f>200?C.bad:C.ink}); text(ctx,"die Punkte zeigen, wie dicht die Luft ist",180,278,{size:12,align:"center",color:C.sub});
+},km=>["Höhe: "+km+" km",km==0?"Am Boden drückt die Luft von beiden Seiten gleich auf die Scheibe.":km<5?"Draußen wird die Luft schneller dünner als in der Kabine.":km<9?"Der Unterschied wächst. Das Fenster wird immer stärker hinausgedrückt.":"Auf jedem Fenster lastet so viel, wie mehrere Erwachsene wiegen.",km==0?0:km<5?1:km<9?2:3]);
+
+// przekrój: zewnętrzna x=112, środkowa 176, wewnętrzna 250
+function cut(ctx,o){ ctx.save(); ctx.clip(rr(20,40,320,200,10)); sky(ctx,20,40,102,200); ctx.fillStyle="rgba(20,40,90,.4)"; ctx.fillRect(20,40,102,200); ctx.fillStyle=o.gap||CAB; ctx.fillRect(122,40,60,200); ctx.fillStyle=CAB; ctx.fillRect(182,40,158,200); ctx.restore(); const P=(x,w,c)=>{ ctx.fillStyle=c; ctx.fillRect(x-w/2,40,w,200); ctx.strokeStyle="rgba(42,51,64,.45)"; ctx.lineWidth=1.2; ctx.strokeRect(x-w/2,40,w,200); }; P(112,22,o.a||"#7FB3D8"); P(180,14,o.b||"#A9CFE6"); P(252,6,"#CFE4F0"); if(o.hole){ ctx.fillStyle=CAB; ctx.fillRect(171,200,18,9); } }
+slide("s-panes","cv-panes","pane","Wisch zur Seite: wähle eine Scheibe",(ctx,k)=>{ inset(ctx,8,8,344,293,16);
+  cut(ctx,{hole:true}); text(ctx,"außen",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"Kabine",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"außen",92,258,{size:12.5,weight:800,align:"center"}); text(ctx,"hält den Druck",92,276,{size:12,align:"center",color:C.sub}); text(ctx,"Mitte",180,258,{size:12.5,weight:800,align:"center"}); text(ctx,"Reserve",180,276,{size:12,align:"center",color:C.sub}); text(ctx,"am Sitz",268,258,{size:12.5,weight:800,align:"center"}); text(ctx,"Schutz",268,276,{size:12,align:"center",color:C.sub}); text(ctx,"Loch",216,190,{size:12,weight:700,align:"center"}); const [bx,bw]=[[98,28],[170,20],[246,12]][k-1]; ctx.strokeStyle=C.bad; ctx.lineWidth=4; ctx.stroke(rr(bx,38,bw,204,5));
+},k=>[["Äußere Scheibe","Mittlere Scheibe","Scheibe am Sitz"][k-1],["Die wichtigste. Im Flug hält sie den ganzen Druck.","Die Reserve. In ihr ist das Loch, durch das die Luft strömt.","Ein dünner Schutz. Diese Scheibe berührst du."][k-1],k]);
+flip("s-load","cv-load","tg-load",["Loch machen","Loch zukleben"],"Tippe, um ein Loch zu machen",700,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const h=p>.35, q=smooth(clamp((p-.35)/.65,0,1)); cut(ctx,{hole:h,gap:h?CAB:"#D9E4EE",a:h?"#E9A09A":"#B9CFDF",b:h?"#A9CFE6":"#E9A09A"}); if(!h) [80,130,180].forEach(y=>fat(ctx,238,y,189,y,C.bad,6)); else { [80,130,180].forEach(y=>fat(ctx,lerp(178,168,q),y,125,y,C.bad,lerp(3,6,q))); fat(ctx,236,204,150,204,C.accent,3); }
+  text(ctx,"außen",62,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,"Kabine",300,28,{size:12,weight:700,align:"center",color:C.sub}); text(ctx,h?"die äußere Scheibe trägt":"auch die mittlere wird belastet",180,262,{size:14,weight:800,align:"center",color:h?C.ok:C.bad}); text(ctx,h?"die Reserve ruht":"die Reserve leidet",180,282,{size:12,align:"center",color:C.sub}); });
+flip("s-fog","cv-fog","tg-fog",["Loch einbauen","Loch weg"],"Tippe, um ein Loch einzubauen",1100,(ctx,p)=>{ inset(ctx,8,8,344,272,16); win(ctx,180,128,130,176,p>0?5:0,1-smooth(p)); text(ctx,p<.5?"ohne Loch: beschlagen":"mit Loch: klare Sicht",180,258,{size:13.5,weight:800,align:"center",color:p<.5?C.bad:C.ok}); });
+
+K.start();
+</script>
+</body></html>
