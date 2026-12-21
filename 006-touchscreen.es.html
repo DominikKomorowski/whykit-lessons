@@ -292,7 +292,7 @@ function drawMap(cv,x,two){ const ctx=setup(cv); if(!ctx) return; const fingers=
 let hookRaf=0;
 K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
   if(K.reduced()){ drawHook(cv,400); return; }
-  const loop=now=>{ drawHook(cv,now-t0); hookRaf=requestAnimationFrame(loop); }; hookRaf=requestAnimationFrame(loop); };
+  const loop=now=>{ drawHook(cv,Math.max(0,now-t0)); hookRaf=requestAnimationFrame(loop); }; hookRaf=requestAnimationFrame(loop); };
 K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
 
 let gridTimer=0, gridRow=0;

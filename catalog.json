@@ -1,5 +1,5 @@
 {
- "catalog_version": 48,
+ "catalog_version": 49,
  "lessons": [
   {
    "number": 1,
@@ -223,13 +223,13 @@
    "release_date": "2026-12-06",
    "min_schema_version": 2,
    "path": "006-touchscreen.html",
-   "sha256": "d50fc78797976ed454f9247e2be5fb971014bf9fdec6ff05c6380c0d63d995e6",
-   "bytes": 26208,
+   "sha256": "85b4f6fadb25cf29a6e45870782e2986b76937e6685e9af615b0352b4fcc8cab",
+   "bytes": 26220,
    "icon": "hand.tap.fill",
    "en": {
     "path": "006-touchscreen.en.html",
-    "sha256": "369317cace93321e8526bbe6cc1bca0ac2dbade733114ac52da8520a7caac310",
-    "bytes": 26817
+    "sha256": "a87fd54ecbb20ccd8abe198708ea4beb729a1154f8d980b6c8aef4adf2ec7671",
+    "bytes": 26829
    },
    "tell": {
     "pl": "Ekran dotykowy w twoim telefonie najpewniej nie wie, jak mocno go naciskasz.",
@@ -239,13 +239,13 @@
    },
    "de": {
     "path": "006-touchscreen.de.html",
-    "sha256": "19c06ac166157453dfd48e6073a5218f7182167098ba98fae99ea7c2e09bcbbb",
-    "bytes": 27574
+    "sha256": "1965c82e2b8ed2c082ec82a05e8e1e81b513b650794ccd4f88079b368cc52fa6",
+    "bytes": 27586
    },
    "es": {
     "path": "006-touchscreen.es.html",
-    "sha256": "424a08317e6d690683e886149cb17a732a9929faee042040d88e5ca80b37f02a",
-    "bytes": 27005
+    "sha256": "45d0c8f57262efcf5ee488d82a73fd962680044d994a641b65fc835c9340aadf",
+    "bytes": 27017
    },
    "cover": {
     "path": "covers/006.png",
@@ -1350,15 +1350,15 @@
    "slug": "foggy-glasses",
    "title": {
     "pl": "Dlaczego okulary parują?",
-    "en": "Why do glasses fog up?",
+    "en": "Why do glasses steam up?",
     "de": "Warum beschlagen Brillen?",
     "es": "¿Por qué se empañan las gafas?"
    },
    "release_date": "2027-01-02",
    "min_schema_version": 2,
    "path": "034-foggy-glasses.html",
-   "sha256": "764d40019382e11af83bd0cd7e140475f6cb075a54d3c6603e10f7f806de5c54",
-   "bytes": 26963,
+   "sha256": "58fdc848abf4a9cc5683540c876cbf1d18088995af93aa7fee44458db74c2b69",
+   "bytes": 26965,
    "icon": "eyeglasses",
    "en": {
     "path": "034-foggy-glasses.en.html",
@@ -1373,13 +1373,13 @@
    },
    "de": {
     "path": "034-foggy-glasses.de.html",
-    "sha256": "15bc5d652c41e7bc7b50884699c4f55af0fb4cc09db6ac2ed470dcac66fada32",
-    "bytes": 27662
+    "sha256": "63155974113f6cc810959d23a1611e38dd6f8653f8ba6c22afd256dee59d9279",
+    "bytes": 27664
    },
    "es": {
     "path": "034-foggy-glasses.es.html",
-    "sha256": "d8656dc85b61341e7f74d675b8150834691df80ae77573faa96c51f01264a301",
-    "bytes": 27882
+    "sha256": "c74c38fa30898cb4197895f5e710b2e9d1beab744c4a23c3e47ebc92ed4a16b9",
+    "bytes": 27884
    },
    "cover": {
     "path": "covers/034.png",
@@ -1434,15 +1434,15 @@
    "slug": "radiator-valve",
    "title": {
     "pl": "Co robi pokrętło na kaloryferze?",
-    "en": "What does the radiator knob do?",
+    "en": "What does the dial on a radiator do?",
     "de": "Was macht der Drehknopf an der Heizung?",
     "es": "¿Qué hace la rueda del radiador?"
    },
    "release_date": "2027-01-04",
    "min_schema_version": 2,
    "path": "035-radiator-valve.html",
-   "sha256": "f9178a753465e6e5b36546402a7df5e6c9e85092132c889954394bf1b0c6038b",
-   "bytes": 24942,
+   "sha256": "1c113cd05d7cd8b11c92c41a6c3dd1cbd66d83ca57c0a0242489d8fd53705d1d",
+   "bytes": 24947,
    "icon": "heater.vertical.fill",
    "en": {
     "path": "035-radiator-valve.en.html",
@@ -1457,13 +1457,13 @@
    },
    "de": {
     "path": "035-radiator-valve.de.html",
-    "sha256": "e9ce557bb7c68515defa747229ab6af20d44f8de400b260656a8bf23eef0292f",
-    "bytes": 25706
+    "sha256": "fb97eccec4d5882c37f02671a3026633cd57838a58b56374b1a60785dde1d08d",
+    "bytes": 25711
    },
    "es": {
     "path": "035-radiator-valve.es.html",
-    "sha256": "ab4d501f1219ab024721e09b0c1f187bab49d698b2ee9998e99ebd0eb47cf79c",
-    "bytes": 25615
+    "sha256": "04686892aa05466cecce479f72da29a8121c9a63b2f514496dce3407e2e400b6",
+    "bytes": 25620
    },
    "cover": {
     "path": "covers/035.png",
