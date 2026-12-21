@@ -1,5 +1,5 @@
 {
- "catalog_version": 44,
+ "catalog_version": 45,
  "lessons": [
   {
    "number": 1,
@@ -1469,6 +1469,174 @@
     "path": "covers/035.png",
     "sha256": "fb00602bac2b6e8dd27cd93ad61fdae7ae59a1920887cc6ab1e27510e655659b",
     "bytes": 18357
+   }
+  },
+  {
+   "number": 36,
+   "slug": "road-salt",
+   "title": {
+    "pl": "Dlaczego sól roztapia lód?",
+    "en": "Why does salt melt ice?",
+    "de": "Warum lässt Salz Eis schmelzen?",
+    "es": "¿Por qué la sal derrite el hielo?"
+   },
+   "release_date": "2027-01-05",
+   "min_schema_version": 2,
+   "path": "036-road-salt.html",
+   "sha256": "6e71949edd4bf4b3f0e46fa6817337a2528a03c502e55ed15719d0800e23adbd",
+   "bytes": 23985,
+   "icon": "snowflake",
+   "en": {
+    "path": "036-road-salt.en.html",
+    "sha256": "0ad188cb9132a232f1b86f2b2579efb159f8dbbf4d2e6f19cc6c55b9eb94c03a",
+    "bytes": 23958
+   },
+   "tell": {
+    "pl": "Lód posypany solą topi się, ale sam robi się przy tym jeszcze zimniejszy.",
+    "en": "Ice sprinkled with salt melts, but gets even colder as it does so.",
+    "de": "Eis mit Salz darauf schmilzt, wird dabei aber selbst noch kälter.",
+    "es": "El hielo con sal se derrite, pero al hacerlo se enfría todavía más."
+   },
+   "de": {
+    "path": "036-road-salt.de.html",
+    "sha256": "bfb2f492aa94b388e93e7c62e84d4ebe56442a3ae4e2d8d29abe619f52ceb87b",
+    "bytes": 24541
+   },
+   "es": {
+    "path": "036-road-salt.es.html",
+    "sha256": "d396017e151d597eb417ad494bd45fe162887eb181680d92498e6c956d7be929",
+    "bytes": 24523
+   },
+   "cover": {
+    "path": "covers/036.png",
+    "sha256": "79ffae3a590e063e7ed6a5ff9e60eeb1c6e1c8c75568ebc52940f47e79a998e3",
+    "bytes": 5636
+   }
+  },
+  {
+   "number": 37,
+   "slug": "north-star",
+   "title": {
+    "pl": "Dlaczego Gwiazda Polarna stoi w miejscu?",
+    "en": "Why does the North Star stay put?",
+    "de": "Warum steht der Polarstern still?",
+    "es": "¿Por qué la Estrella Polar no se mueve?"
+   },
+   "release_date": "2027-01-06",
+   "min_schema_version": 2,
+   "path": "037-north-star.html",
+   "sha256": "0d4e564aa38d5328dc841f9a13ac96ff881249f24b2615802e145af17e577a07",
+   "bytes": 24136,
+   "icon": "star.fill",
+   "en": {
+    "path": "037-north-star.en.html",
+    "sha256": "eadfc071aa30ecacb6f0227f83caaf81ff0c000bc4418f0858d3a9002396566c",
+    "bytes": 23927
+   },
+   "tell": {
+    "pl": "Za jakieś 12 tysięcy lat na północ będzie wskazywać inna gwiazda: Wega.",
+    "en": "In about 12,000 years a different star will point north: Vega.",
+    "de": "In etwa 12.000 Jahren wird ein anderer Stern nach Norden zeigen: die Wega.",
+    "es": "Dentro de unos 12.000 años señalará el norte otra estrella: Vega."
+   },
+   "de": {
+    "path": "037-north-star.de.html",
+    "sha256": "918cfe0c58ff303a0ff612cff2dae9ee424e56da6c8aae9c29308b1ce2d86425",
+    "bytes": 24494
+   },
+   "es": {
+    "path": "037-north-star.es.html",
+    "sha256": "43f52838bf3e50875ca1eadf72a13e4778a79329f08e5b2a006f162509cb00ee",
+    "bytes": 24307
+   },
+   "cover": {
+    "path": "covers/037.png",
+    "sha256": "7ae5b7c6d7f0ffe22b7834d7a44d1b6b6fadcc2f78fc70d09c3fb256e9e6a13d",
+    "bytes": 7214
+   }
+  },
+  {
+   "number": 38,
+   "slug": "lift-brake",
+   "title": {
+    "pl": "Co zatrzyma windę, gdy pęknie lina?",
+    "en": "What stops a lift if its rope snaps?",
+    "de": "Was stoppt den Aufzug, wenn das Seil reißt?",
+    "es": "¿Qué detiene un ascensor si se rompe el cable?"
+   },
+   "release_date": "2027-01-07",
+   "min_schema_version": 2,
+   "path": "038-lift-brake.html",
+   "sha256": "e85eac40af8704591135f3f26278d4f025ecf5c6840ef3b134f9921526619f08",
+   "bytes": 23913,
+   "icon": "arrow.up.arrow.down",
+   "en": {
+    "path": "038-lift-brake.en.html",
+    "sha256": "ab1f8e37342fa6e07fc6c47799981571daa4ebce7189b5eaa6b7544edb4394f0",
+    "bytes": 23936
+   },
+   "tell": {
+    "pl": "Winda w bloku wisi zwykle na kilku linach, a każda z nich utrzymałaby ją sama.",
+    "en": "A lift in a block of flats usually hangs on several ropes, and any one of them could hold it on its own.",
+    "de": "Ein Aufzug im Wohnhaus hängt meist an mehreren Seilen, und jedes einzelne könnte ihn allein halten.",
+    "es": "Un ascensor de un bloque de pisos suele colgar de varios cables, y cada uno podría sostenerlo por sí solo."
+   },
+   "de": {
+    "path": "038-lift-brake.de.html",
+    "sha256": "c9371128eb8df4f946bc028cd17eaa46336e03237fd562a1d65822c39d02a646",
+    "bytes": 24685
+   },
+   "es": {
+    "path": "038-lift-brake.es.html",
+    "sha256": "92a5766a56c12f8d0891ecd852e2e58de34713663fd70ce0516053875cd47bf5",
+    "bytes": 24558
+   },
+   "cover": {
+    "path": "covers/038.png",
+    "sha256": "502bc814c19ee08fef5dcc74e66e3932af40935eedbfd3788f4c1fc88ceea99e",
+    "bytes": 8851
+   }
+  },
+  {
+   "number": 39,
+   "slug": "onion-tears",
+   "title": {
+    "pl": "Dlaczego cebula wyciska łzy?",
+    "en": "Why do onions make you cry?",
+    "de": "Warum muss man beim Zwiebelschneiden weinen?",
+    "es": "¿Por qué la cebolla te hace llorar?"
+   },
+   "release_date": "2027-01-08",
+   "min_schema_version": 2,
+   "path": "039-onion-tears.html",
+   "sha256": "831433b2f7af212040a7994505ee3a7bdfa15140eef348982108023b1fc477f3",
+   "bytes": 23789,
+   "icon": "drop.fill",
+   "en": {
+    "path": "039-onion-tears.en.html",
+    "sha256": "93a57614435f5a74a85fd6c0f3060826aa9f831408161f4c05d68f2d8aeee523",
+    "bytes": 23834
+   },
+   "tell": {
+    "pl": "Cała cebula nie szczypie w oczy. Drażniący gaz powstaje dopiero po przecięciu.",
+    "en": "A whole onion doesn't sting your eyes. The irritating gas only forms once it's cut.",
+    "de": "Eine ganze Zwiebel brennt nicht in den Augen. Das reizende Gas entsteht erst beim Anschneiden.",
+    "es": "Una cebolla entera no pica en los ojos. El gas irritante solo aparece al cortarla."
+   },
+   "de": {
+    "path": "039-onion-tears.de.html",
+    "sha256": "96aed41d67b9039c2d87bfde6d8c6d87cbe9be7ef3d9f8d3fc9e273530ee171e",
+    "bytes": 24655
+   },
+   "es": {
+    "path": "039-onion-tears.es.html",
+    "sha256": "399e6419daa50ddb69a4e0182544ceb80706ceaa6e33e046cd26e428f7147260",
+    "bytes": 24241
+   },
+   "cover": {
+    "path": "covers/039.png",
+    "sha256": "fe55c2baf74ccbf179d3002ef5f4e8d69483d6e9ec1ea708f971e1056b3cec3b",
+    "bytes": 12650
    }
   }
  ],

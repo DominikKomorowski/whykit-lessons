@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Was stoppt den Aufzug, wenn das Seil reißt?</title>
+<script type="application/json" id="meta">{"number":38,"slug":"lift-brake","title":{"pl":"Co zatrzyma windę, gdy pęknie lina?","en":"What stops a lift if its rope snaps?","de":"Was stoppt den Aufzug, wenn das Seil reißt?"},"release_date":"2027-01-07","icon":"arrow.up.arrow.down","category":"Zuhause","tell":"Ein Aufzug im Wohnhaus hängt meist an mehreren Seilen, und jedes einzelne könnte ihn allein halten."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #038 · Zuhause</p>
+  <h1>Was stoppt den Aufzug, wenn das Seil reißt?</h1>
+  <p>Im Film reißt das Seil, und der Aufzug stürzt wie ein Stein in die Tiefe. In einem echten Gebäude bleibt die Kabine selbst dann nach kurzem Weg stehen, wenn alle Seile reißen. Ganz ohne Strom, ohne Computer und ohne fremde Hilfe.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.8" aria-label="Aufzugschacht: Die Kabine beginnt zu fallen und bleibt an den Schienen stehen"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Seile kappen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Was stoppt eine Kabine, die zu fallen beginnt?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Ein Polster aus zusammengedrückter Luft unten im Schacht</button>
+    <button class="opt" data-i="1">Keile unter der Kabine, die sich an die Schienen klemmen</button>
+    <button class="opt" data-i="2">Ein Motor oben, der anfängt, sich rückwärts zu drehen</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Bei den Keilen kommen wir darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-ropes" hidden>
+  <h2>Nicht am seidenen Faden</h2>
+  <p>Ein üblicher Aufzug hängt an mehreren Stahlseilen zugleich. Die Reserve ist so groß, dass ein Seil die volle Kabine halten würde.</p>
+  <p>Am anderen Ende der Seile hängt ein Gegengewicht, ein schwerer Block. Es wiegt so viel wie die leere Kabine plus etwa die Hälfte der größten Ladung. So hebt der Motor nicht die ganze Kabine, sondern nur den Unterschied.</p>
+  <div class="card"><canvas id="cv-ropes" data-h="0.86" aria-label="Kabine und Gegengewicht an den zwei Enden der Seile, mit unterschiedlich vielen Personen in der Kabine"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ropes">Kabine: 2 Personen</span></div>
+  <input type="range" id="sl-ropes" min="0" max="8" step="1" value="2" aria-label="Anzahl der Personen in der Kabine">
+  <div class="scale"><span>0</span><span>4</span><span>8 Personen</span></div>
+  <p class="sub" id="tx-ropes" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Beispiel: ein Aufzug für 8 Personen. Es gibt auch andere, etwa hydraulische, die ein Kolben anhebt.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-power" hidden>
+  <h2>Kein Strom heißt: Bremsen</h2>
+  <p>Am Motor sitzt eine Bremse. Starke Federn drücken ständig ihre Backen an eine Trommel, also eine sich drehende Walze.</p>
+  <p>Damit der Aufzug fährt, muss ein Elektromagnet (ein Magnet, der nur mit Strom wirkt) die Backen wegziehen. Fällt der Strom aus, lässt der Magnet los, und die Federn bremsen von selbst. Deshalb bleibt der Aufzug bei Stromausfall stehen, statt von allein loszufahren.</p>
+  <div class="card"><canvas id="cv-power" data-h="0.8" aria-label="Bremse am Motor: Mit Strom sind die Backen abgehoben, ohne Strom drücken die Federn sie an"></canvas></div>
+  <button class="chip" id="tg-power" aria-pressed="false">Strom aus</button>
+  <p class="note">Die Zeichnung ist vereinfacht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-gov" hidden>
+  <h2>Der Tempowächter</h2>
+  <p>Und wenn die Kabine trotzdem zu schnell abwärtsfährt? Darauf achtet der Geschwindigkeitsbegrenzer: ein Rad mit Gewichten. Ein eigenes dünnes Seil, an der Kabine befestigt, dreht es.</p>
+  <p>Je schneller es sich dreht, desto weiter schwingen die Gewichte nach außen. Das spürst du auch im Karussell. Bei zu hohem Tempo verhaken sie sich an einer Sperre, und das Rad steht. Auch das Seil steht und zieht ruckartig an einem Hebel an der Kabine. Der löst die Keile aus.</p>
+  <div class="card"><canvas id="cv-gov" data-h="0.84" aria-label="Geschwindigkeitsbegrenzer: Die Gewichte schwingen aus und blockieren bei zu hohem Tempo das Rad"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gov">Tempo: 100 %</span></div>
+  <input type="range" id="sl-gov" min="0" max="130" step="5" value="100" aria-label="Tempo der Kabine in Prozent des normalen Tempos">
+  <div class="scale"><span>steht</span><span>65%</span><span>130%</span></div>
+  <p class="sub" id="tx-gov" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">100 % ist das normale Tempo dieses Aufzugs. Die Keile greifen frühestens bei 115 %.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-wedge" hidden>
+  <h2>Keile, die sich selbst festziehen</h2>
+  <p>Die Kabine fährt zwischen zwei Stahlschienen. Unter ihr sitzt an jeder Schiene ein Keil in einem schrägen Gehäuse.</p>
+  <p>Zieht der Hebel den Keil hoch, berührt er die Schiene. Die Kabine fährt weiter abwärts, also zieht die Reibung den Keil ins schräge Gehäuse und drückt ihn immer fester an.</p>
+  <p>In einem üblichen Aufzug begrenzen Federn diesen Druck. So bremst die Kabine auf kurzer Strecke und nicht mit einem einzigen Ruck. Strom braucht es dafür nicht.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Kabine fährt an Stahlschienen, und die Keile klemmen sich von selbst daran fest." data-no="Dein Tipp: „{typ}“. Leider nicht. Die Luft entweicht an den Seiten, und ohne Seile hat der Motor nichts zu ziehen. Die Kabine halten Keile, die sich von selbst an die Schienen klemmen."></div>
+  <div class="card"><canvas id="cv-wedge" data-h="0.9" aria-label="Schnitt durch den Keil zwischen Kabine und Schiene: Die Kabine fährt abwärts, der Keil rutscht tiefer hinein"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wedge">Keil: lose</span></div>
+  <input type="range" id="sl-wedge" min="0" max="100" step="5" value="0" aria-label="Wie weit der Keil ins Gehäuse gerutscht ist">
+  <div class="scale"><span>lose</span><span>berührt</span><span>fest</span></div>
+  <p class="sub" id="tx-wedge" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Mehr dazu: Was ist unten im Schacht?</summary><div>
+  <p>Unten stehen Puffer: Federn oder Kolben mit Öl. Sie dämpfen den Stoß, falls die Kabine etwas zu tief fährt. Das ist die letzte Sicherung, nicht die wichtigste.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zur Sicherheit im Aufzug. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Ein Seil ist gerissen</h2>
+  <p>Ein Aufzug hängt an fünf Seilen. Eines reißt. Was passiert mit der vollen Kabine?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Sie beginnt zu fallen, weil die Last zu groß ist</button>
+    <button class="opt">Sie kippt und verkeilt sich schräg im Schacht</button>
+    <button class="opt">Sie bleibt, wo sie ist, weil die anderen Seile sie halten</button>
+  </div>
+  <div class="fb" hidden data-ok="Es sind mehrere Seile mit großer Reserve. Schon eines würde die volle Kabine halten." data-no="Die Kabine hängt nicht von einem Seil ab. Die anderen vier halten sie mit viel Reserve."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Stromausfall im Haus</h2>
+  <p>Du fährst Aufzug, und plötzlich fällt im ganzen Gebäude der Strom aus. Was macht die Bremse am Motor?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sie greift, weil nichts mehr die Federn zurückhält</button>
+    <button class="opt">Sie löst sich, weil ohne Strom die Bremskraft fehlt</button>
+    <button class="opt">Nichts, sie wirkt erst, wenn alle Seile gerissen sind</button>
+  </div>
+  <div class="fb" hidden data-ok="Ohne Strom lässt der Elektromagnet los, und die Federn drücken die Backen an. Der Aufzug steht." data-no="Die Federn bremsen, der Strom hält sie nur zurück. Fehlt er, greift die Bremse von selbst."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Leere Kabine</h2>
+  <p>In einen Aufzug mit Gegengewicht ist niemand eingestiegen. Was ist dann schwerer?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die Kabine, weil das Gegengewicht nur ausbalanciert</button>
+    <button class="opt">Das Gegengewicht, weil es auch einen Teil der Last aufwiegt</button>
+    <button class="opt">Keins von beiden, weil beide Seiten immer gleich viel wiegen</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Gegengewicht wiegt so viel wie die leere Kabine plus etwa die Hälfte der größten Ladung." data-no="Gleich schwer sind beide erst bei etwa halber Ladung. Die leere Kabine ist leichter als das Gegengewicht."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Schneller als sonst</h2>
+  <p>Die Kabine fährt doppelt so schnell abwärts, wie sie sollte. Was passiert der Reihe nach?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die Keile ziehen am Seil, und das Seil stoppt die Gewichte</button>
+    <button class="opt">Die Gewichte blockieren das Rad, das Seil löst die Keile aus</button>
+    <button class="opt">Die Puffer unten fahren aus und fangen die Kabine</button>
+  </div>
+  <div class="fb" hidden data-ok="Durch die schnelle Drehung schwingen die Gewichte aus und blockieren das Rad. Das Seil steht, zieht am Hebel, und die Keile greifen die Schienen." data-no="Zuerst reagiert der Geschwindigkeitsbegrenzer: Die Gewichte blockieren das Rad. Erst das gestoppte Seil löst die Keile aus."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Tiefer ins Gehäuse</h2>
+  <p>Der Keil hat die Schiene berührt, die Kabine fährt noch. Was zieht ihn tiefer ins Gehäuse?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die Reibung an der Schiene, während die Kabine abwärtsfährt</button>
+    <button class="opt">Das Begrenzerseil, das ihn bis zum Ende zieht</button>
+    <button class="opt">Sein Gewicht, mit dem er nach unten ins Gehäuse sinkt</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Schiene hält den Keil zurück, und das schräge Gehäuse drückt ihn daran." data-no="Das Seil schiebt den Keil nur an die Schiene. Danach zieht ihn die Reibung hinein, während die Kabine abwärtsfährt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>1854 stellte sich Elisha Otis in New York auf eine angehobene Plattform und ließ das Seil durchschneiden. Sie sackte nur ein kleines Stück ab, weil seine Sicherung griff. Drei Jahre später fuhr in der Stadt der erste Personenaufzug mit so einer Sicherung.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Die nächste Aufzugfahrt wird entspannter."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Ein üblicher Aufzug hängt an mehreren Seilen, und jedes könnte die volle Kabine halten.</li>
+    <li>Das Gegengewicht wiegt so viel wie die leere Kabine plus etwa die halbe Ladung, also hebt der Motor nur den Unterschied.</li>
+    <li>Federn drücken die Motorbremse zu. Strom hält sie offen, also stoppt ein Stromausfall den Aufzug.</li>
+    <li>Fährt die Kabine zu schnell abwärts, blockieren die Gewichte des Begrenzers das Rad, und das Seil löst die Keile aus.</li>
+    <li>Keile in schrägen Gehäusen klemmen sich durch die Bewegung der Kabine an die Schienen, ganz ohne Strom.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Mehrere Seile, Sicherheitsreserve, Gegengewicht (Kabine + 40–50 % der Ladung), Puffer, Hydraulikaufzüge: https://en.wikipedia.org/wiki/Elevator</p>
+    <p>Elektromagnetische Bremse, von Federn angelegt und mit Strom gelöst: https://science.howstuffworks.com/transport/engines-equipment/elevator6.htm; https://patents.google.com/patent/US2439350</p>
+    <p>Geschwindigkeitsbegrenzer und Fangvorrichtung an den Schienen, Federn zur Druckbegrenzung: https://science.howstuffworks.com/transport/engines-equipment/elevator5.htm; https://patents.google.com/patent/US5377788A/en; https://patents.google.com/patent/US4538706A/en</p>
+    <p>Schwelle von mindestens 115 % des Tempos (Entsprechung der Norm EN 81-20): https://www.normsplash.com/Samples/AS/183538815/AS-1735.1.2-2021-en-2.pdf</p>
+    <p>Vorführung von Otis 1854 und erster Personenaufzug mit Sicherung (1857): https://en.wikipedia.org/wiki/Elisha_Otis; https://www.asme.org/topics-resources/content/elisha-graves-otis</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const RAIL="#7E8896", CAB="#F4F5F7", STEEL="#B7BDC5";
+function rails(ctx,x1,x2,y0,y1){ ctx.fillStyle=RAIL; ctx.fillRect(x1-4,y0,8,y1-y0); ctx.fillRect(x2-4,y0,8,y1-y0); }
+function person(ctx,x,y,s=1){ ctx.beginPath(); ctx.arc(x,y-20*s,5*s,0,7); ctx.fill(); ctx.fill(rr(x-6*s,y-14*s,12*s,14*s,4*s)); }
+function cabin(ctx,x,y,w,h){ emboss(ctx,rr(x,y,w,h,8),CAB,4); ctx.fillStyle="#DCE4EC"; ctx.fill(rr(x+6,y+6,w-12,h-12,5)); }
+
+flip("s-hook","cv-hook","tg-hook",["Seile kappen","Von vorn"],"Tippe, um die Seile zu kappen",1500,(ctx,p)=>{ inset(ctx,70,8,220,272,14); rails(ctx,96,264,12,276);
+  const f=p<.6?Math.pow(p/.6,2):1, y=62+64*f; if(p<=0){ ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; for(const d of [-9,-3,3,9]){ ctx.beginPath(); ctx.moveTo(180+d,10); ctx.lineTo(180+d,y); ctx.stroke(); } }
+  else { ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; for(const d of [-9,-3,3,9]){ ctx.beginPath(); ctx.moveTo(180+d,10); ctx.quadraticCurveTo(180+d*2,24,180+d*2.4,34+Math.abs(d)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(180+d,y); ctx.quadraticCurveTo(180+d*1.6,y-8,180+d*2.6,y-13); ctx.stroke(); } }
+  cabin(ctx,110,y,140,92); ctx.fillStyle="#8FA3BC"; person(ctx,160,y+84,1.3); person(ctx,200,y+84,1.3);
+  if(0) for(const [x,s] of [[100,1],[260,-1]]){ const o=g?0:s*5; ctx.beginPath(); ctx.moveTo(x+o,y+94); ctx.lineTo(x+o+s*13,y+94); ctx.lineTo(x+o+s*7,y+118); ctx.lineTo(x+o,y+118); ctx.closePath(); ctx.fill(); }
+  
+  text(ctx,p<=0?"Kabine an Seilen":p<.6?"fällt…":"steht!",180,264,{size:13,weight:800,align:"center",color:p>0&&p<.6?C.bad:C.ink}); });
+
+const os=n=>n+(n==1?" Person":n>1&&n<5?" Personen":" Personen");
+slide("s-ropes","cv-ropes","ropes","Wisch nach rechts: mehr steigen ein",(ctx,n)=>{ inset(ctx,8,8,344,293,16); const d=(n-4)*7;
+  ctx.strokeStyle="#5E6876"; ctx.lineWidth=1.6; for(let i=0;i<4;i++){ ctx.beginPath(); ctx.moveTo(113.5+i*3,50); ctx.lineTo(113.5+i*3,120+d); ctx.stroke(); ctx.beginPath(); ctx.moveTo(249.5+i*3,50); ctx.lineTo(249.5+i*3,120-d); ctx.stroke(); }
+  ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(138,50); ctx.lineTo(234,50); ctx.stroke(); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(138,30.5); ctx.lineTo(234,30.5); ctx.stroke(); for(const x of [138,234]){ const w=new Path2D(); w.arc(x,50,20,0,7); emboss(ctx,w,STEEL,3); ctx.beginPath(); ctx.arc(x,50,5,0,7); ctx.fillStyle="#5E6876"; ctx.fill(); }
+  cabin(ctx,54,120+d,126,92); ctx.fillStyle=C.accent; for(let i=0;i<n;i++) person(ctx,74+(i%4)*28,120+d+(i<4?86:46),1);
+  emboss(ctx,rr(222,112-d,66,104,8),"#8C96A3",4); text(ctx,"Gegen-",255,156-d,{size:12,weight:700,align:"center",color:"#FFFFFF"}); text(ctx,"gewicht",255,171-d,{size:12,weight:700,align:"center",color:"#FFFFFF"});
+  text(ctx,n<4?"Gegengewicht ist schwerer":n>4?"Kabine ist schwerer":"Gleichgewicht",180,280,{size:13.5,weight:800,align:"center",color:n==4?C.ok:C.ink});
+},n=>["Kabine: "+os(n),n<4?"Die Kabine ist leichter als das Gegengewicht. Ohne Motor und Bremse würde sie nach oben fahren.":n>4?"Die Kabine ist schwerer als das Gegengewicht. Der Motor hebt nur den Unterschied.":"Beide Seiten wiegen etwa gleich viel. Der Motor hat jetzt am wenigsten zu tun.",Math.sign(n-4)]);
+
+function spring(ctx,x0,x1,y,n=6,a=9){ ctx.beginPath(); ctx.moveTo(x0,y); for(let i=1;i<n*2;i++) ctx.lineTo(lerp(x0,x1,i/(n*2)),y+(i%2?-a:a)); ctx.lineTo(x1,y); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2.5; ctx.stroke(); }
+flip("s-power","cv-power","tg-power",["Strom aus","Strom an"],"Tippe: Strom abschalten",500,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const g=12*(1-smooth(p)), cx=180, cy=136, R=54;
+  const w=new Path2D(); w.arc(cx,cy,R,0,7); emboss(ctx,w,STEEL,4); text(ctx,"Trommel",cx,cy,{size:13,weight:800,align:"center"});
+  for(const s of [-1,1]){ const x=cx+s*(R+g); ctx.beginPath(); const a0=s>0?-.62:Math.PI-.62; ctx.arc(cx+s*g,cy,R+9,a0,a0+1.24); ctx.lineWidth=16; ctx.strokeStyle=p>.5?C.bad:"#8C96A3"; ctx.stroke();
+    spring(ctx,x+s*18,cx+s*150,cy); ctx.fillStyle="#5C6470"; ctx.fillRect(cx+s*150-(s<0?6:0),cy-26,6,52);
+    emboss(ctx,rr(cx+s*112-25,cy-76,50,26,6),p<.5?C.accent:"#C9CED6",3); if(p<.5) arrow(ctx,x+s*14,cy-42,x+s*40,cy-42,C.accent,2.5); }
+  text(ctx,"Magnet",cx-112,cy-63,{size:12,weight:700,align:"center",color:p<.5?"#FFFFFF":C.sub}); text(ctx,"Magnet",cx+112,cy-63,{size:12,weight:700,align:"center",color:p<.5?"#FFFFFF":C.sub});
+  text(ctx,"Feder",cx-116,cy+34,{size:12,align:"center",color:C.sub}); text(ctx,"Feder",cx+116,cy+34,{size:12,align:"center",color:C.sub}); text(ctx,p<.5?"Strom fließt":"kein Strom",cx,38,{size:13.5,weight:800,align:"center",color:p<.5?C.accent:C.bad});
+  text(ctx,p<.5?"Backen offen: Aufzug kann fahren":"Federn drücken Backen: Stillstand",cx,250,{size:13,weight:800,align:"center"}); });
+
+slide("s-gov","cv-gov","gov","Wisch nach rechts: schneller",(ctx,v)=>{ inset(ctx,8,8,344,286,16); const trip=v>=120, cx=130, cy=136, e=Math.min(1,Math.pow(v/120,2));
+  ctx.beginPath(); ctx.arc(cx,cy,92,0,7); ctx.lineWidth=12; ctx.strokeStyle="#C9CED6"; ctx.stroke(); ctx.fillStyle="#7E8896"; for(let i=0;i<8;i++){ const a=i*Math.PI/4+.39; ctx.save(); ctx.translate(cx+86*Math.cos(a),cy+86*Math.sin(a)); ctx.rotate(a); ctx.fill(rr(-9,-6,12,12,2)); ctx.restore(); }
+  const w=new Path2D(); w.arc(cx,cy,48,0,7); emboss(ctx,w,"#E3E6EA",4);
+  for(const s of [0,Math.PI]){ const r=lerp(38,69,e), a=s+.39; ctx.strokeStyle="#5E6876"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)); ctx.stroke(); const b=new Path2D(); b.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),13,0,7); emboss(ctx,b,trip?C.bad:C.accent,3); }
+  ctx.beginPath(); ctx.arc(cx,cy,6,0,7); ctx.fillStyle="#5E6876"; ctx.fill();
+  if(v>0&&!trip){ ctx.beginPath(); ctx.arc(cx,cy,28,-2.4,-2.4+.5+v/60); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(); }
+  callout(ctx,"Gewicht",286,70,cx+lerp(38,69,e)*Math.cos(.39)+8,cy+lerp(38,69,e)*Math.sin(.39)-10); callout(ctx,"Sperre",286,206,cx+86*Math.cos(.39)+4,cy+86*Math.sin(.39)+6);
+  text(ctx,v==0?"Aufzug steht":trip?"Rad blockiert: Keile!":v>105?"zu schnell…":"alles in Ordnung",180,264,{size:13.5,weight:800,align:"center",color:trip||v>105?C.bad:C.ok});
+},v=>{ const z=v==0?0:v<=105?1:v<120?2:3; return ["Tempo: "+v+"%",["Die Kabine steht, das Rad auch. Die Gewichte sind nahe der Mitte.","Die Gewichte schwingen etwas aus, bis zur Sperre ist es noch weit.","Die Gewichte berühren fast die Sperre.","Die Gewichte haben sich an der Sperre verhakt, das Rad steht. Das Seil hat am Hebel gezogen, die Keile greifen die Schienen."][z],z]; });
+
+slide("s-wedge","cv-wedge","wedge","Wisch nach rechts: Keil rutscht rein",(ctx,v)=>{ inset(ctx,8,8,344,308,16); const up=lerp(0,58,v/100), touch=v>=50;
+  // szyna po lewej, gniazdo kabiny po prawej ze skośną ścianką
+  ctx.fillStyle=RAIL; ctx.fill(rr(96,16,30,250,4)); text(ctx,"Schiene",88,34,{size:12.5,weight:700,align:"right",color:C.sub});
+  const S=y=>190-(236-y)*.26, b=new Path2D(); b.moveTo(S(76),76); b.lineTo(300,76); b.lineTo(300,250); b.lineTo(S(250),250); b.closePath(); emboss(ctx,b,CAB,4); text(ctx,"Kabine",254,120,{size:13,weight:800,align:"center"});
+  const y0=170-up, y1=250-up, gap=touch?0:lerp(14,0,v/50), k=new Path2D(); const L=126+gap; k.moveTo(L,y0); k.lineTo(S(y0)-1,y0); k.lineTo(S(y1)-1,y1); k.lineTo(L,y1); k.closePath(); ctx.fillStyle=touch?C.accent:"#8C96A3"; ctx.fill(k); text(ctx,"Keil",(L+S(y1))/2-2,y1-18,{size:12.5,weight:800,align:"center",color:"#FFFFFF"});
+  fat(ctx,254,146,254,206,"#5E6876",5); text(ctx,"Gewicht",254,226,{size:12,weight:700,align:"center",color:C.sub});
+  if(touch){ const f=(v-50)/50; const my=(y0+y1)/2+8; fat(ctx,S(my)+30+f*14,my,S(my)+2,my,C.accent,3+f*6); text(ctx,"Druck",S(my)+8,my+24,{size:12,weight:700,color:C.accent}); }
+  text(ctx,v<50?"Kabine fährt noch":v<95?"Keil bremst":"Kabine steht",180,288,{size:13.5,weight:800,align:"center",color:v<50?C.bad:C.ok});
+},v=>{ const z=v<50?0:v<95?1:2; return ["Keil: "+["lose","an der Schiene","fest"][z],["Der Hebel zieht den Keil langsam hoch. Zwischen Keil und Schiene ist noch ein Spalt.","Der Keil berührt die Schiene. Die Kabine fährt weiter und zieht ihn immer fester hinein.","Der Keil klemmt fest an der Schiene. Die Kabine hat gebremst und steht."][z],z]; });
+
+K.start();
+</script>
+</body></html>

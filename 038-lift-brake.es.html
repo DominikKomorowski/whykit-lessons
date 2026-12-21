@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Qué detiene un ascensor si se rompe el cable?</title>
+<script type="application/json" id="meta">{"number":38,"slug":"lift-brake","title":{"pl":"Co zatrzyma windę, gdy pęknie lina?","en":"What stops a lift if its rope snaps?","es":"¿Qué detiene un ascensor si se rompe el cable?"},"release_date":"2027-01-07","icon":"arrow.up.arrow.down","category":"Casa","tell":"Un ascensor de un bloque de pisos suele colgar de varios cables, y cada uno podría sostenerlo por sí solo."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #038 · Casa</p>
+  <h1>¿Qué detiene un ascensor si se rompe el cable?</h1>
+  <p>En las películas se rompe el cable y el ascensor cae como una piedra. En un edificio de verdad, aunque se rompan todos los cables, la cabina se detiene tras un recorrido corto. Y sin electricidad, sin ordenador y sin ayuda de nadie.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.8" aria-label="Hueco del ascensor: la cabina empieza a caer y se detiene en las guías"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Corta los cables</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Qué detiene una cabina que empieza a caer?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Un colchón de aire comprimido en el fondo del hueco</button>
+    <button class="opt" data-i="1">Unas cuñas bajo la cabina que se aprietan contra las guías</button>
+    <button class="opt" data-i="2">Un motor arriba que empieza a girar al revés</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de las cuñas.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-ropes" hidden>
+  <h2>La cabina no pende de un hilo</h2>
+  <p>Un ascensor típico cuelga de varios cables de acero a la vez. El margen es tan grande que un solo cable aguantaría la cabina llena.</p>
+  <p>En el otro extremo de los cables cuelga un contrapeso, un bloque pesado. Pesa lo mismo que la cabina vacía más, aproximadamente, la mitad de la carga máxima. Así el motor no levanta toda la cabina, solo la diferencia.</p>
+  <div class="card"><canvas id="cv-ropes" data-h="0.86" aria-label="Cabina y contrapeso en los dos extremos de los cables, con distinto número de personas en la cabina"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ropes">Cabina: 2 personas</span></div>
+  <input type="range" id="sl-ropes" min="0" max="8" step="1" value="2" aria-label="Número de personas en la cabina">
+  <div class="scale"><span>0</span><span>4</span><span>8 personas</span></div>
+  <p class="sub" id="tx-ropes" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Ejemplo: un ascensor para 8 personas. Hay otros, como los hidráulicos, a los que empuja un pistón.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-power" hidden>
+  <h2>Sin corriente, frena</h2>
+  <p>Junto al motor hay un freno. Unos muelles fuertes aprietan sin parar sus zapatas contra un tambor, es decir, un cilindro que gira.</p>
+  <p>Para que el ascensor se mueva, un electroimán (un imán que solo funciona con corriente) tiene que separar las zapatas. Si se va la luz, el imán suelta y los muelles frenan solos. Por eso en un apagón el ascensor se queda quieto en vez de moverse solo.</p>
+  <div class="card"><canvas id="cv-power" data-h="0.8" aria-label="Freno junto al motor: con corriente las zapatas están separadas; sin ella, los muelles las aprietan"></canvas></div>
+  <button class="chip" id="tg-power" aria-pressed="false">Cortar la luz</button>
+  <p class="note">El dibujo está simplificado.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-gov" hidden>
+  <h2>El vigilante de la velocidad</h2>
+  <p>¿Y si aun así la cabina baja demasiado rápido? De eso se encarga el limitador de velocidad: una rueda con pesas. La hace girar un cable fino aparte, sujeto a la cabina.</p>
+  <p>Cuanto más rápido gira, más se abren las pesas hacia fuera. Lo mismo notas en un tiovivo. A demasiada velocidad se enganchan en un tope y la rueda se para. El cable también se para y da un tirón a una palanca de la cabina. Eso acciona las cuñas.</p>
+  <div class="card"><canvas id="cv-gov" data-h="0.84" aria-label="Limitador de velocidad: las pesas se abren y, si va demasiado rápido, bloquean la rueda"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gov">Velocidad: 100 %</span></div>
+  <input type="range" id="sl-gov" min="0" max="130" step="5" value="100" aria-label="Velocidad de la cabina en porcentaje de la normal">
+  <div class="scale"><span>parada</span><span>65%</span><span>130%</span></div>
+  <p class="sub" id="tx-gov" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">El 100 % es la velocidad normal de este ascensor. Las cuñas no pueden actuar antes del 115 %.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-wedge" hidden>
+  <h2>Cuñas que se aprietan solas</h2>
+  <p>La cabina circula entre dos guías de acero. Debajo, junto a cada guía, hay una cuña en un alojamiento inclinado.</p>
+  <p>Cuando la palanca sube la cuña, esta toca la guía. La cabina sigue bajando, así que la fricción mete la cuña en el alojamiento inclinado y la aprieta cada vez más.</p>
+  <p>En un ascensor típico, unos muelles limitan esa presión. Así la cabina frena en un tramo corto, no de un solo tirón. No hace falta electricidad.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. La cabina va por guías de acero y las cuñas se aprietan contra ellas solas." data-no="Tu respuesta: «{typ}». No es eso. El aire se escapa por los lados y, sin cables, el motor no tiene de qué tirar. A la cabina la sujetan unas cuñas que se aprietan solas contra las guías."></div>
+  <div class="card"><canvas id="cv-wedge" data-h="0.9" aria-label="Corte de la cuña entre la cabina y la guía: la cabina baja y la cuña se mete más"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wedge">Cuña: suelta</span></div>
+  <input type="range" id="sl-wedge" min="0" max="100" step="5" value="0" aria-label="Cuánto se ha metido la cuña en su alojamiento">
+  <div class="scale"><span>suelta</span><span>toca</span><span>apretada</span></div>
+  <p class="sub" id="tx-wedge" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: ¿qué hay en el fondo del hueco?</summary><div>
+  <p>Abajo hay amortiguadores: muelles o pistones de aceite. Suavizan el golpe si la cabina baja un poco de más. Son la última protección, no la principal.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre la seguridad del ascensor. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Se ha roto un cable</h2>
+  <p>Un ascensor cuelga de cinco cables. Uno se rompe. ¿Qué le pasa a la cabina llena?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Empieza a caer, porque la carga es demasiado grande</button>
+    <button class="opt">Se inclina y se queda atascada de lado en el hueco</button>
+    <button class="opt">Se queda en su sitio, porque la sujetan los otros cables</button>
+  </div>
+  <div class="fb" hidden data-ok="Hay varios cables con mucho margen. Incluso uno solo aguantaría la cabina llena." data-no="La cabina no depende de un solo cable. Los otros cuatro la sujetan de sobra."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Apagón en el edificio</h2>
+  <p>Vas en el ascensor y de repente se va la luz en todo el edificio. ¿Qué hará el freno del motor?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Se apretará, porque ya nada retiene los muelles</button>
+    <button class="opt">Se soltará, porque sin corriente no tiene fuerza para frenar</button>
+    <button class="opt">Nada, porque solo actúa si se rompen todos los cables</button>
+  </div>
+  <div class="fb" hidden data-ok="Sin corriente, el electroimán suelta y los muelles aprietan las zapatas. El ascensor se para." data-no="Frenan los muelles y la electricidad solo los retiene. Si falta, el freno se aprieta solo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Cabina vacía</h2>
+  <p>En un ascensor con contrapeso no ha subido nadie. ¿Qué pesa más entonces?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La cabina, porque el contrapeso solo sirve para equilibrar</button>
+    <button class="opt">El contrapeso, porque compensa también parte de la carga</button>
+    <button class="opt">Ninguno, porque los dos lados pesan siempre igual</button>
+  </div>
+  <div class="fb" hidden data-ok="El contrapeso pesa lo mismo que la cabina vacía más la mitad de la carga máxima, aproximadamente." data-no="Se igualan con media carga, más o menos. La cabina vacía pesa menos que el contrapeso."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Más rápido de lo normal</h2>
+  <p>La cabina baja el doble de rápido de lo que debería. ¿Qué pasa, por orden?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Las cuñas tiran del cable y el cable frena las pesas</button>
+    <button class="opt">Las pesas bloquean la rueda y el cable acciona las cuñas</button>
+    <button class="opt">Los amortiguadores de abajo suben y atrapan la cabina</button>
+  </div>
+  <div class="fb" hidden data-ok="Al girar rápido, las pesas se abren y bloquean la rueda. El cable se para, tira de la palanca y las cuñas agarran las guías." data-no="Primero reacciona el limitador: las pesas bloquean la rueda. Después, el cable detenido acciona las cuñas."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Más adentro</h2>
+  <p>La cuña ya toca la guía y la cabina aún baja. ¿Qué la mete más en su alojamiento?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">La fricción con la guía mientras la cabina baja</button>
+    <button class="opt">El cable del limitador, que tira de ella hasta el final</button>
+    <button class="opt">Su propio peso, que la hace caer hasta el fondo</button>
+  </div>
+  <div class="fb" hidden data-ok="La guía retiene la cuña y el alojamiento inclinado la aprieta contra ella." data-no="El cable solo acerca la cuña a la guía. Luego la mete la fricción, mientras la cabina baja."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En 1854 Elisha Otis se subió en Nueva York a una plataforma elevada y mandó cortar el cable. La plataforma bajó solo un poco, porque actuó su sistema de seguridad. Tres años después empezó a funcionar en la ciudad el primer ascensor de pasajeros con ese sistema.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Tu próximo viaje en ascensor será más tranquilo."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Un ascensor típico cuelga de varios cables, y cada uno aguantaría la cabina llena.</li>
+    <li>El contrapeso pesa lo mismo que la cabina vacía más media carga, aproximadamente, así que el motor solo levanta la diferencia.</li>
+    <li>Unos muelles aprietan el freno del motor. La electricidad lo separa, así que un apagón detiene el ascensor.</li>
+    <li>Si la cabina baja demasiado rápido, las pesas del limitador bloquean la rueda y el cable acciona las cuñas.</li>
+    <li>Las cuñas en alojamientos inclinados se aprietan contra las guías gracias al movimiento de la cabina, sin electricidad.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Varios cables, margen de resistencia, contrapeso (cabina + 40–50 % de la carga), amortiguadores, ascensores hidráulicos: https://en.wikipedia.org/wiki/Elevator</p>
+    <p>Freno electromagnético aplicado por muelles y liberado con corriente: https://science.howstuffworks.com/transport/engines-equipment/elevator6.htm; https://patents.google.com/patent/US2439350</p>
+    <p>Limitador de velocidad y paracaídas en las guías, muelles que limitan la presión: https://science.howstuffworks.com/transport/engines-equipment/elevator5.htm; https://patents.google.com/patent/US5377788A/en; https://patents.google.com/patent/US4538706A/en</p>
+    <p>Umbral de al menos el 115 % de la velocidad (equivalente de la norma EN 81-20): https://www.normsplash.com/Samples/AS/183538815/AS-1735.1.2-2021-en-2.pdf</p>
+    <p>La demostración de Otis en 1854 y el primer ascensor de pasajeros con sistema de seguridad (1857): https://en.wikipedia.org/wiki/Elisha_Otis; https://www.asme.org/topics-resources/content/elisha-graves-otis</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const RAIL="#7E8896", CAB="#F4F5F7", STEEL="#B7BDC5";
+function rails(ctx,x1,x2,y0,y1){ ctx.fillStyle=RAIL; ctx.fillRect(x1-4,y0,8,y1-y0); ctx.fillRect(x2-4,y0,8,y1-y0); }
+function person(ctx,x,y,s=1){ ctx.beginPath(); ctx.arc(x,y-20*s,5*s,0,7); ctx.fill(); ctx.fill(rr(x-6*s,y-14*s,12*s,14*s,4*s)); }
+function cabin(ctx,x,y,w,h){ emboss(ctx,rr(x,y,w,h,8),CAB,4); ctx.fillStyle="#DCE4EC"; ctx.fill(rr(x+6,y+6,w-12,h-12,5)); }
+
+flip("s-hook","cv-hook","tg-hook",["Corta los cables","Desde el principio"],"Toca para cortar los cables",1500,(ctx,p)=>{ inset(ctx,70,8,220,272,14); rails(ctx,96,264,12,276);
+  const f=p<.6?Math.pow(p/.6,2):1, y=62+64*f; if(p<=0){ ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; for(const d of [-9,-3,3,9]){ ctx.beginPath(); ctx.moveTo(180+d,10); ctx.lineTo(180+d,y); ctx.stroke(); } }
+  else { ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; for(const d of [-9,-3,3,9]){ ctx.beginPath(); ctx.moveTo(180+d,10); ctx.quadraticCurveTo(180+d*2,24,180+d*2.4,34+Math.abs(d)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(180+d,y); ctx.quadraticCurveTo(180+d*1.6,y-8,180+d*2.6,y-13); ctx.stroke(); } }
+  cabin(ctx,110,y,140,92); ctx.fillStyle="#8FA3BC"; person(ctx,160,y+84,1.3); person(ctx,200,y+84,1.3);
+  if(0) for(const [x,s] of [[100,1],[260,-1]]){ const o=g?0:s*5; ctx.beginPath(); ctx.moveTo(x+o,y+94); ctx.lineTo(x+o+s*13,y+94); ctx.lineTo(x+o+s*7,y+118); ctx.lineTo(x+o,y+118); ctx.closePath(); ctx.fill(); }
+  
+  text(ctx,p<=0?"cuelga de los cables":p<.6?"cae…":"¡parada!",180,264,{size:13,weight:800,align:"center",color:p>0&&p<.6?C.bad:C.ink}); });
+
+const os=n=>n+(n==1?" persona":n>1&&n<5?" personas":" personas");
+slide("s-ropes","cv-ropes","ropes","Desliza a la derecha: sube gente",(ctx,n)=>{ inset(ctx,8,8,344,293,16); const d=(n-4)*7;
+  ctx.strokeStyle="#5E6876"; ctx.lineWidth=1.6; for(let i=0;i<4;i++){ ctx.beginPath(); ctx.moveTo(113.5+i*3,50); ctx.lineTo(113.5+i*3,120+d); ctx.stroke(); ctx.beginPath(); ctx.moveTo(249.5+i*3,50); ctx.lineTo(249.5+i*3,120-d); ctx.stroke(); }
+  ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(138,50); ctx.lineTo(234,50); ctx.stroke(); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(138,30.5); ctx.lineTo(234,30.5); ctx.stroke(); for(const x of [138,234]){ const w=new Path2D(); w.arc(x,50,20,0,7); emboss(ctx,w,STEEL,3); ctx.beginPath(); ctx.arc(x,50,5,0,7); ctx.fillStyle="#5E6876"; ctx.fill(); }
+  cabin(ctx,54,120+d,126,92); ctx.fillStyle=C.accent; for(let i=0;i<n;i++) person(ctx,74+(i%4)*28,120+d+(i<4?86:46),1);
+  emboss(ctx,rr(222,112-d,66,104,8),"#8C96A3",4); text(ctx,"contra-",255,156-d,{size:12,weight:700,align:"center",color:"#FFFFFF"}); text(ctx,"peso",255,171-d,{size:12,weight:700,align:"center",color:"#FFFFFF"});
+  text(ctx,n<4?"pesa más el contrapeso":n>4?"pesa más la cabina":"equilibrio",180,280,{size:13.5,weight:800,align:"center",color:n==4?C.ok:C.ink});
+},n=>["Cabina: "+os(n),n<4?"La cabina pesa menos que el contrapeso. Sin motor ni freno se iría hacia arriba.":n>4?"La cabina pesa más que el contrapeso. El motor solo levanta la diferencia.":"Los dos lados pesan más o menos igual. Ahora el motor trabaja lo mínimo.",Math.sign(n-4)]);
+
+function spring(ctx,x0,x1,y,n=6,a=9){ ctx.beginPath(); ctx.moveTo(x0,y); for(let i=1;i<n*2;i++) ctx.lineTo(lerp(x0,x1,i/(n*2)),y+(i%2?-a:a)); ctx.lineTo(x1,y); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2.5; ctx.stroke(); }
+flip("s-power","cv-power","tg-power",["Cortar la luz","Dar la luz"],"Toca para cortar la luz",500,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const g=12*(1-smooth(p)), cx=180, cy=136, R=54;
+  const w=new Path2D(); w.arc(cx,cy,R,0,7); emboss(ctx,w,STEEL,4); text(ctx,"tambor",cx,cy,{size:13,weight:800,align:"center"});
+  for(const s of [-1,1]){ const x=cx+s*(R+g); ctx.beginPath(); const a0=s>0?-.62:Math.PI-.62; ctx.arc(cx+s*g,cy,R+9,a0,a0+1.24); ctx.lineWidth=16; ctx.strokeStyle=p>.5?C.bad:"#8C96A3"; ctx.stroke();
+    spring(ctx,x+s*18,cx+s*150,cy); ctx.fillStyle="#5C6470"; ctx.fillRect(cx+s*150-(s<0?6:0),cy-26,6,52);
+    emboss(ctx,rr(cx+s*112-25,cy-76,50,26,6),p<.5?C.accent:"#C9CED6",3); if(p<.5) arrow(ctx,x+s*14,cy-42,x+s*40,cy-42,C.accent,2.5); }
+  text(ctx,"imán",cx-112,cy-63,{size:12,weight:700,align:"center",color:p<.5?"#FFFFFF":C.sub}); text(ctx,"imán",cx+112,cy-63,{size:12,weight:700,align:"center",color:p<.5?"#FFFFFF":C.sub});
+  text(ctx,"muelle",cx-116,cy+34,{size:12,align:"center",color:C.sub}); text(ctx,"muelle",cx+116,cy+34,{size:12,align:"center",color:C.sub}); text(ctx,p<.5?"hay corriente":"sin corriente",cx,38,{size:13.5,weight:800,align:"center",color:p<.5?C.accent:C.bad});
+  text(ctx,p<.5?"zapatas separadas: puede moverse":"los muelles aprietan: parado",cx,250,{size:13,weight:800,align:"center"}); });
+
+slide("s-gov","cv-gov","gov","Desliza a la derecha: más rápido",(ctx,v)=>{ inset(ctx,8,8,344,286,16); const trip=v>=120, cx=130, cy=136, e=Math.min(1,Math.pow(v/120,2));
+  ctx.beginPath(); ctx.arc(cx,cy,92,0,7); ctx.lineWidth=12; ctx.strokeStyle="#C9CED6"; ctx.stroke(); ctx.fillStyle="#7E8896"; for(let i=0;i<8;i++){ const a=i*Math.PI/4+.39; ctx.save(); ctx.translate(cx+86*Math.cos(a),cy+86*Math.sin(a)); ctx.rotate(a); ctx.fill(rr(-9,-6,12,12,2)); ctx.restore(); }
+  const w=new Path2D(); w.arc(cx,cy,48,0,7); emboss(ctx,w,"#E3E6EA",4);
+  for(const s of [0,Math.PI]){ const r=lerp(38,69,e), a=s+.39; ctx.strokeStyle="#5E6876"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)); ctx.stroke(); const b=new Path2D(); b.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),13,0,7); emboss(ctx,b,trip?C.bad:C.accent,3); }
+  ctx.beginPath(); ctx.arc(cx,cy,6,0,7); ctx.fillStyle="#5E6876"; ctx.fill();
+  if(v>0&&!trip){ ctx.beginPath(); ctx.arc(cx,cy,28,-2.4,-2.4+.5+v/60); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(); }
+  callout(ctx,"pesa",286,70,cx+lerp(38,69,e)*Math.cos(.39)+8,cy+lerp(38,69,e)*Math.sin(.39)-10); callout(ctx,"tope",286,206,cx+86*Math.cos(.39)+4,cy+86*Math.sin(.39)+6);
+  text(ctx,v==0?"ascensor parado":trip?"rueda bloqueada: ¡cuñas!":v>105?"demasiado rápido…":"todo en orden",180,264,{size:13.5,weight:800,align:"center",color:trip||v>105?C.bad:C.ok});
+},v=>{ const z=v==0?0:v<=105?1:v<120?2:3; return ["Velocidad: "+v+"%",["La cabina está quieta y la rueda también. Las pesas están junto al centro.","Las pesas se abren un poco, pero aún les falta mucho para el tope.","Las pesas casi tocan el tope.","Las pesas se han enganchado en el tope y la rueda se ha parado. El cable ha tirado de la palanca y las cuñas agarran las guías."][z],z]; });
+
+slide("s-wedge","cv-wedge","wedge","Desliza a la derecha: entra la cuña",(ctx,v)=>{ inset(ctx,8,8,344,308,16); const up=lerp(0,58,v/100), touch=v>=50;
+  // szyna po lewej, gniazdo kabiny po prawej ze skośną ścianką
+  ctx.fillStyle=RAIL; ctx.fill(rr(96,16,30,250,4)); text(ctx,"guía",88,34,{size:12.5,weight:700,align:"right",color:C.sub});
+  const S=y=>190-(236-y)*.26, b=new Path2D(); b.moveTo(S(76),76); b.lineTo(300,76); b.lineTo(300,250); b.lineTo(S(250),250); b.closePath(); emboss(ctx,b,CAB,4); text(ctx,"cabina",254,120,{size:13,weight:800,align:"center"});
+  const y0=170-up, y1=250-up, gap=touch?0:lerp(14,0,v/50), k=new Path2D(); const L=126+gap; k.moveTo(L,y0); k.lineTo(S(y0)-1,y0); k.lineTo(S(y1)-1,y1); k.lineTo(L,y1); k.closePath(); ctx.fillStyle=touch?C.accent:"#8C96A3"; ctx.fill(k); text(ctx,"cuña",(L+S(y1))/2-2,y1-18,{size:12.5,weight:800,align:"center",color:"#FFFFFF"});
+  fat(ctx,254,146,254,206,"#5E6876",5); text(ctx,"peso",254,226,{size:12,weight:700,align:"center",color:C.sub});
+  if(touch){ const f=(v-50)/50; const my=(y0+y1)/2+8; fat(ctx,S(my)+30+f*14,my,S(my)+2,my,C.accent,3+f*6); text(ctx,"presión",S(my)+8,my+24,{size:12,weight:700,color:C.accent}); }
+  text(ctx,v<50?"la cabina sigue":v<95?"la cuña frena":"cabina parada",180,288,{size:13.5,weight:800,align:"center",color:v<50?C.bad:C.ok});
+},v=>{ const z=v<50?0:v<95?1:2; return ["Cuña: "+["suelta","toca la guía","apretada"][z],["La palanca empieza a subir la cuña. Aún queda un hueco entre ella y la guía.","La cuña ya toca la guía. La cabina sigue bajando y la mete cada vez más fuerte.","La cuña aprieta con fuerza la guía. La cabina ha frenado y está parada."][z],z]; });
+
+K.start();
+</script>
+</body></html>

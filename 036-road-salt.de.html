@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warum lässt Salz Eis schmelzen?</title>
+<script type="application/json" id="meta">{"number":36,"slug":"road-salt","title":{"pl":"Dlaczego sól roztapia lód?","en":"Why does salt melt ice?","de":"Warum lässt Salz Eis schmelzen?"},"release_date":"2027-01-05","icon":"snowflake","category":"Welt","tell":"Eis mit Salz darauf schmilzt, wird dabei aber selbst noch kälter."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #036 · Welt</p>
+  <h1>Warum lässt Salz Eis schmelzen?</h1>
+  <p>Es sind −5 °C, auf dem Gehweg liegt Eis. Jemand streut eine Handvoll Salz darauf, und nach einer Weile ist statt Eis nasser Matsch da. Dabei zeigt das Thermometer draußen immer noch −5 °C.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Vereister Gehweg bei −5 °C: Nach dem Salzstreuen wird das Eis zu Wasser"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Streu Salz</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Wie bringt Salz Eis zum Schmelzen, obwohl draußen noch Frost herrscht?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Es wird warm, wenn es das Eis berührt</button>
+    <button class="opt" data-i="1">Es saugt wie ein Schwamm Wasser aus dem Eis</button>
+    <button class="opt" data-i="2">Es mischt sich mit Wasser, das dann schwerer gefriert</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Beim Salzwasser kommen wir darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-swap" hidden>
+  <h2>Am Eis ist immer etwas los</h2>
+  <p>Eis und Wasser bestehen aus denselben Molekülen. Im Eis sind sie ordentlich aufgereiht, im Wasser schwimmen sie frei herum.</p>
+  <p>Wo Eis und Wasser sich berühren, wechseln ständig Moleküle die Seite. Einige lösen sich vom Eis, andere bleiben daran haften. Die Temperatur entscheidet, welche in der Überzahl sind.</p>
+  <div class="card"><canvas id="cv-swap" data-h="0.72" aria-label="Grenze zwischen Eis und Wasser: Pfeile zeigen, wie viele Moleküle sich lösen und wie viele anfrieren"></canvas></div>
+  <div class="center"><span class="readout" id="ro-swap">0 °C</span></div>
+  <input type="range" id="sl-swap" min="-10" max="10" step="1" value="0" aria-label="Temperatur von Eis und Wasser">
+  <div class="scale"><span>−10 °C</span><span>0 °C</span><span>10 °C</span></div>
+  <p class="sub" id="tx-swap" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Hier ist das Wasser rein, ohne Salz. Die Zeichnung ist vereinfacht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-salt" hidden>
+  <h2>Salz stört das Gleichgewicht</h2>
+  <p>Auf Eis knapp unter null liegt meist eine sehr dünne Wasserschicht. Darin löst sich das Salz, und es entsteht Sole, also Salzwasser.</p>
+  <p>Im Wasser zerfällt Salz in winzige Teilchen (Ionen). Sie nehmen etwas Platz weg, also kehren weniger Wassermoleküle ins Eis zurück. Vom Eis lösen sich aber genauso viele wie vorher. So wird das Eis weniger, trotz Frost.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Salzwasser gefriert erst bei tieferer Temperatur, also kann es bei −5 °C flüssig bleiben." data-no="Dein Tipp: „{typ}“. Leider nicht. Salz heizt nicht und saugt kein Wasser auf. Es löst sich darin, und Salzwasser gefriert erst bei tieferer Temperatur."></div>
+  <div class="card"><canvas id="cv-salt" data-h="0.86" aria-label="Diagramm: Je mehr Salz im Wasser, desto tiefer der Gefrierpunkt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-salt">Salz: 0 %</span></div>
+  <input type="range" id="sl-salt" min="0" max="23" step="1" value="0" aria-label="Wie viel Salz im Wasser ist, in Prozent">
+  <div class="scale"><span>0%</span><span>12%</span><span>23%</span></div>
+  <p class="sub" id="tx-salt" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Prozentzahl sagt, welcher Teil der Sole (nach Gewicht) Salz ist. 10 % sind 10 g Salz in 100 g Sole.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-limit" hidden>
+  <h2>Wann Salz nicht hilft</h2>
+  <p>Je strenger der Frost, desto mehr Salz braucht das Wasser, damit es nicht gefriert. Am meisten Kälte hält eine Sole mit etwa 23 % Salz aus. Sie gefriert erst bei etwa −21 °C.</p>
+  <p>Ist es noch kälter, taut normales Salz das Eis nicht mehr. In der Praxis wirkt es schon bei etwa −10 °C schlecht: Man braucht viel davon, und das Eis schmilzt sehr langsam.</p>
+  <p>Dann ist Sand besser. Er taut das Eis gar nicht, macht aber die Oberfläche rau. So rutschen Schuhe und Reifen weniger.</p>
+  <div class="card"><canvas id="cv-limit" data-h="0.72" aria-label="Straße bei unterschiedlichem Frost: wie viel Salz nötig ist, damit das Wasser nicht gefriert"></canvas></div>
+  <div class="center"><span class="readout" id="ro-limit">Straße: −5 °C</span></div>
+  <input type="range" id="sl-limit" min="-25" max="0" step="1" value="-5" aria-label="Temperatur der Straße">
+  <div class="scale"><span>−25 °C</span><span>−12 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-limit" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Mehr dazu: Salz für strengeren Frost</summary><div>
+  <p>Bei strengerem Frost nimmt man Calciumchlorid. Das ist ein anderes Salz. Seine Sole kann selbst bei etwa −50 °C flüssig bleiben.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-cold" hidden>
+  <h2>Schmelzendes Eis wird kälter</h2>
+  <p>Um Eis zu schmelzen, braucht es Wärme. Wenn Salz das Eis taut, muss diese Wärme irgendwoher kommen: aus der Straße, aus der Luft und aus dem Eis selbst.</p>
+  <p>Deshalb kühlt eine Mischung aus Eis und Salz stark ab. So machte man früher Speiseeis ohne Gefrierschrank: Ein Gefäß mit Sahne stand in einem Eimer mit Eis und Salz.</p>
+  <div class="card"><canvas id="cv-cold" data-h="0.78" aria-label="Eimer mit Eis und Thermometer: Nach Zugabe von Salz fällt die Temperatur unter null"></canvas></div>
+  <button class="chip" id="tg-cold" aria-pressed="false">Mehr Salz</button>
+  <p class="note">Um wie viel Grad genau es kälter wird, hängt von der Menge Salz und Eis ab. Tiefer als etwa −21 °C geht es nicht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zu Salz und Eis. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Zwei Töpfe</h2>
+  <p>In einem Topf mit Wasser ist Salz gelandet. Er steht bei −1 °C auf dem Balkon. Daneben steht ein gleicher Topf mit reinem Wasser. Was gefriert zuerst?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Das Salzwasser, weil das Salz es zusätzlich kühlt</button>
+    <button class="opt">Das reine Wasser, weil es schon bei 0 °C gefriert</button>
+    <button class="opt">Beide gleichzeitig, weil es für beide gleich kalt ist</button>
+  </div>
+  <div class="fb" hidden data-ok="Reines Wasser gefriert bei 0 °C, Salzwasser erst bei tieferer Temperatur." data-no="Gelöstes Salz senkt den Gefrierpunkt. Reines Wasser gefriert bei 0 °C, Salzwasser braucht strengeren Frost."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Eine eisige Nacht</h2>
+  <p>Nachts sind es −25 °C. Auf einen vereisten Gehweg wurde viel normales Salz gestreut. Was passiert?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Das Eis bleibt, weil auch diese Sole gefrieren würde</button>
+    <button class="opt">Das Eis schmilzt, wenn nur genug Salz da ist</button>
+    <button class="opt">Das Eis schmilzt so schnell wie bei −5 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="Die stärkste Sole aus normalem Salz gefriert bei etwa −21 °C. Bei −25 °C wäre selbst sie Eis." data-no="Mehr Salz hilft nur bis zu einer Grenze. Die stärkste Sole gefriert bei etwa −21 °C, also bleibt bei −25 °C das Eis."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Eis unter den Fingern</h2>
+  <p>Eiswürfel in einer Schüssel haben 0 °C. Du streust Salz darauf und rührst um. Was zeigt ein Thermometer in der Schüssel?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Mehr als 0 °C, weil das Eis schmilzt</button>
+    <button class="opt">Weiter genau 0 °C, weil Eis immer so kalt ist</button>
+    <button class="opt">Weniger als 0 °C, weil Schmelzen Wärme schluckt</button>
+  </div>
+  <div class="fb" hidden data-ok="Zum Schmelzen braucht Eis Wärme. Es holt sie auch aus sich selbst und der Sole, also kühlt alles ab." data-no="Schmelzen wärmt nicht, es schluckt Wärme. Deshalb wird eine Mischung aus Eis und Salz kälter als 0 °C."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Wieder glatt</h2>
+  <p>Morgens sind es −5 °C, und die mit Salz gestreute Straße ist nass. Tagsüber fällt Schnee und schmilzt darauf, es bleibt aber frostig. Abends gefriert das Wasser auf der Straße. Warum?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Das Salz ist mit dem Wasser verdunstet</button>
+    <button class="opt">Der geschmolzene Schnee hat die Sole verdünnt</button>
+    <button class="opt">Das Salz ist aufgebraucht und nicht mehr salzig</button>
+  </div>
+  <div class="fb" hidden data-ok="Je weniger Salz im Wasser, desto näher an 0 °C gefriert es. Der Schnee brachte Wasser dazu, und die Sole wurde zu schwach für −5 °C." data-no="Salz verschwindet beim Tauen nicht und verdunstet nicht. Der geschmolzene Schnee brachte Wasser dazu, die Sole wurde schwächer und gefror schon bei −5 °C."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Sand oder Salz</h2>
+  <p>Es sind −24 °C, die Treppe ist vereist. Du hast einen Sack normales Salz und einen Sack Sand. Was nimmst du?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sand, weil er die Oberfläche rau macht</button>
+    <button class="opt">Salz, weil es Eis bei jedem Frost taut</button>
+    <button class="opt">Salz, weil es die Treppe schneller wärmt als Sand</button>
+  </div>
+  <div class="fb" hidden data-ok="Bei −24 °C taut normales Salz kein Eis. Sand auch nicht, aber die Schuhe rutschen weniger." data-no="Normales Salz wirkt höchstens bis etwa −21 °C und wärmt nichts. Sand taut kein Eis, macht es aber weniger glatt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>1724 beschrieb Daniel Gabriel Fahrenheit seine Temperaturskala. Als Null nahm er die Temperatur einer Mischung aus Eis, Wasser und Salmiak (auch ein Salz, aber kein Kochsalz). Auf dieser Skala gefriert reines Wasser bei 32 °F, und 0 °F sind etwa −18 °C.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, was Salz mit Eis macht."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Reines Wasser gefriert bei 0 °C, Salzwasser bei tieferer Temperatur. Salz heizt das Eis nicht.</li>
+    <li>Wo Eis auf Wasser trifft, wechseln Moleküle ständig die Seite. In Salzwasser kehren weniger ins Eis zurück, also wird das Eis weniger.</li>
+    <li>Die stärkste Sole (etwa 23 % Salz) gefriert bei etwa −21 °C. Bei strengerem Frost wirkt normales Salz nicht.</li>
+    <li>Schmelzendes Eis schluckt Wärme. Deshalb wird eine Mischung aus Eis und Salz kälter als 0 °C.</li>
+    <li>Sand taut das Eis nicht, er macht es nur weniger rutschig.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Gefrierpunktserniedrigung und Erklärung durch den Austausch von Molekülen zwischen Eis und Wasser: https://en.wikipedia.org/wiki/Freezing-point_depression; https://www.scientificamerican.com/article/why-do-we-put-salt-on-icy/; https://www.ipm.org/amomentofscience/salt-ice/</p>
+    <p>Kochsalzsole: Zusammensetzung und Gefrierpunkte, am tiefsten etwa −21 °C bei etwa 23 % Salz: https://en.wikipedia.org/wiki/Brine; https://en.wikipedia.org/wiki/Sodium_chloride; Tabelle für verschiedene Konzentrationen: https://industrialh2osolutions.com/wp-content/uploads/2019/04/Sodium-Chloride-Brine-Table.pdf</p>
+    <p>Dünne Wasserschicht auf der Eisoberfläche unter 0 °C: https://en.wikipedia.org/wiki/Premelting</p>
+    <p>Streusalz, seine praktische Grenze und Calciumchlorid: https://en.wikipedia.org/wiki/Road_salt; https://en.wikipedia.org/wiki/Calcium_chloride</p>
+    <p>Sand sorgt nur für Halt: https://stormwater.pca.state.mn.us/Winter_Parking_Lot_and_Sidewalk_Maintenance_Factsheet</p>
+    <p>Eis und Salz als Kältemischung, Speiseeis aus dem Eimer: https://en.wikipedia.org/wiki/Cooling_bath; https://en.wikipedia.org/wiki/Ice_cream_maker</p>
+    <p>Fahrenheit-Skala, Null aus einer Mischung von Eis, Wasser und Salmiak: https://en.wikipedia.org/wiki/Fahrenheit</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const deg=v=>(v<0?"−":"")+String(Math.abs(Math.round(v*10)/10)).replace(".",",")+" °C";
+// temperatura zamarzania solanki [°C] dla s% soli (dane tabelaryczne)
+const FP=[[0,0],[5,-3],[10,-6.6],[15,-10.9],[20,-16.5],[23.3,-21.1]];
+const freeze=s=>{ for(let i=1;i<FP.length;i++) if(s<=FP[i][0]) return lerp(FP[i-1][1],FP[i][1],(s-FP[i-1][0])/(FP[i][0]-FP[i-1][0])); return -21.1; };
+const need=t=>{ for(let i=1;i<FP.length;i++) if(t>=FP[i][1]) return lerp(FP[i-1][0],FP[i][0],(t-FP[i-1][1])/(FP[i][1]-FP[i-1][1])); return null; };
+const ICE="#DCEBF7", WATER="#8FB6DE", STONE="#B9B4AB";
+let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const GR=Array.from({length:46},()=>[rnd(),rnd()]);
+
+flip("s-hook","cv-hook","tg-hook",["Streu Salz","Von vorn"],"Tippe und streu Salz",2600,(ctx,p)=>{
+  ctx.fillStyle="#E3EAF2"; ctx.fill(rr(8,8,344,207,18));
+  ctx.fillStyle=STONE; ctx.fill(rr(24,150,312,48,8)); ctx.strokeStyle="#9C968C"; ctx.lineWidth=2; for(const x of [128,232]){ ctx.beginPath(); ctx.moveTo(x,152); ctx.lineTo(x,196); ctx.stroke(); }
+  const m=smooth((p-.35)/.65), h=26*(1-m);
+  if(m>0){ ctx.fillStyle=WATER; ctx.globalAlpha=.75; ctx.fill(rr(24,142,312,8+2*m,4)); ctx.globalAlpha=1; }
+  if(h>1){ ctx.fillStyle=ICE; ctx.fill(rr(24,150-h,312,h,6)); ctx.strokeStyle="#A9C6DF"; ctx.lineWidth=1.5; ctx.stroke(rr(24,150-h,312,h,6)); }
+  if(p>0){ const f=smooth(p/.35); ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="#A9AEB6"; ctx.lineWidth=.8; GR.forEach(([a,b])=>{ const x=40+a*280, y=lerp(50+b*20,146-h-b*4,f), r=2.4*(1-m*.95); if(r<.3) return; ctx.fillRect(x-r,y-r,2*r,2*r); ctx.strokeRect(x-r,y-r,2*r,2*r); }); }
+  emboss(ctx,rr(250,24,86,34,12),"#FFFFFF",3); text(ctx,"−5 °C",293,41,{size:15,weight:800,align:"center",color:"#4B86C8"});
+  text(ctx,p<.05?"Eis":p<.95?"Salz wirkt…":"nass, trotz Frost",130,41,{size:13.5,weight:800,align:"center"}); });
+
+slide("s-swap","cv-swap","swap","Wisch zur Seite: Temperatur ändern",(ctx,t)=>{
+  ctx.fillStyle="#EAF2FA"; ctx.fill(rr(8,8,344,120,14)); ctx.fillStyle=ICE; ctx.fill(rr(8,128,344,122,14));
+  text(ctx,"Wasser",40,28,{size:13,weight:800,color:C.accent}); text(ctx,"Eis",30,234,{size:13,weight:800,color:"#4B7FAE"});
+  ctx.fillStyle="#6FA3D4"; for(let r=0;r<3;r++) for(let c=0;c<12;c++){ ctx.beginPath(); ctx.arc(36+c*26+(r%2)*13,146+r*26,7,0,7); ctx.fill(); }
+  ctx.fillStyle="#8FB6DE"; for(let i=0;i<14;i++){ const [a,b]=GR[i]; ctx.beginPath(); ctx.arc(94+(i%7)*36+a*16,30+Math.floor(i/7)*38+b*16,7,0,7); ctx.fill(); }
+  const off=clamp(4+t*.35,1,8), on=clamp(4-t*.2,1,8);
+  fat(ctx,120,140,120,140-30-off*8,C.hot,2+off*1.1); fat(ctx,240,106-on*8,240,138,C.accent,2+on*1.1);
+  text(ctx,"löst sich",120,240,{size:12.5,weight:800,align:"center",color:"#C8642A"}); text(ctx,"friert an",240,240,{size:12.5,weight:800,align:"center",color:C.accent});
+},t=>[deg(t),t<0?"Es frieren mehr Moleküle an, als sich lösen. Das Eis wächst, das Wasser gefriert.":t>0?"Es lösen sich mehr Moleküle, als anfrieren. Das Eis wird weniger, es schmilzt.":"Es lösen sich so viele Moleküle, wie anfrieren. Bei 0 °C können Eis und Wasser nebeneinander bleiben.",Math.sign(t)]);
+
+const X0=52,X1=336,Y0=44,Y1=236, SX=s=>lerp(X0,X1,s/23.3), SY=t=>lerp(Y0,Y1,-t/24);
+slide("s-salt","cv-salt","salt","Wisch nach rechts: mehr Salz",(ctx,s)=>{
+  inset(ctx,8,8,344,293,16); text(ctx,"WANN SALZWASSER GEFRIERT",22,26,{size:12.5,weight:700,color:C.sub});
+  ctx.fillStyle="rgba(143,182,222,.35)"; ctx.beginPath(); ctx.moveTo(X0,Y0); FP.forEach(([a,t])=>ctx.lineTo(SX(a),SY(t))); ctx.lineTo(X1,Y0); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.lineTo(X1,Y1); ctx.stroke();
+  for(const t of [0,-5,-10,-15,-20]) text(ctx,(t?"−":"")+Math.abs(t)+"°",X0-8,SY(t),{size:12,align:"right",color:C.sub});
+  for(const a of [0,10,20]) text(ctx,a+"%",SX(a),Y1+16,{size:12,align:"center",color:C.sub}); text(ctx,"Salz im Wasser",X1,Y1+36,{size:12,align:"right",color:C.sub});
+  text(ctx,"Wasser",280,66,{size:13,weight:800,align:"center",color:C.accent}); text(ctx,"Eis oder Matsch",130,212,{size:13,weight:800,align:"center",color:"#4B7FAE"});
+  ctx.setLineDash([5,5]); ctx.strokeStyle="#C8642A"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X0,SY(-5)); ctx.lineTo(X1,SY(-5)); ctx.stroke(); ctx.setLineDash([]); text(ctx,"Gehweg: −5 °C",X1-2,SY(-5)+12,{size:12,weight:700,align:"right",color:"#C8642A"});
+  ctx.beginPath(); FP.forEach(([a,t],i)=>i?ctx.lineTo(SX(a),SY(t)):ctx.moveTo(SX(a),SY(t))); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(SX(s),SY(freeze(s)),9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=3; ctx.stroke();
+},s=>{ const f=freeze(s), z=f<-5?1:0; return ["Salz: "+s+"%",s==0?"Reines Wasser gefriert bei 0 °C. Bei −5 °C liegt auf dem Gehweg Eis.":z?`Solches Wasser gefriert erst bei etwa ${deg(f)}. Der Gehweg hat −5 °C, also bleibt es flüssig und das Eis schmilzt.`:`Solches Wasser gefriert bei etwa ${deg(f)}. Der Gehweg hat −5 °C, also ist es noch zu wenig Salz.`,z]; });
+
+slide("s-limit","cv-limit","limit","Wisch nach links: mehr Frost",(ctx,t)=>{
+  const n=need(t); ctx.fillStyle="#E3EAF2"; ctx.fill(rr(8,8,344,243,18));
+  ctx.fillStyle="#6B7078"; ctx.fill(rr(24,176,312,56,8)); ctx.fillStyle="#E9E4D6"; for(let i=0;i<5;i++) ctx.fillRect(44+i*60,202,32,4);
+  if(n===null){ ctx.fillStyle=ICE; ctx.fill(rr(24,154,312,22,6)); ctx.strokeStyle="#A9C6DF"; ctx.lineWidth=1.5; ctx.stroke(rr(24,154,312,22,6)); }
+  else { ctx.fillStyle=WATER; ctx.fill(rr(24,168,312,8,4)); }
+  text(ctx,n===null?"bleibt Eis":"kann flüssig bleiben",180,140,{size:13,weight:800,align:"center",color:n===null?C.bad:C.ok});
+  text(ctx,"So viel Salz braucht das Wasser",24,34,{size:12.5,weight:700,color:C.sub}); inset(ctx,24,50,312,18,9);
+  const w=312*(n===null?1:Math.max(.05,n/23.3)); ctx.fillStyle=n===null?C.bad:C.accent; ctx.fill(rr(24,50,w,18,9));
+  text(ctx,n===null?"Kochsalz reicht nicht":t==0?"ein wenig reicht":"mindestens "+Math.round(n)+"%",180,90,{size:14,weight:800,align:"center",color:n===null?C.bad:C.ink});
+},t=>{ const n=need(t), z=n===null?2:t<=-10?1:0; return ["Straße: "+deg(t),z==2?"Hier ist selbst die stärkste Sole Eis. Normales Salz wirkt nicht.":t==0?"Bei 0 °C taut schon eine Prise Salz das Eis.":z?`Das Wasser braucht mindestens ${Math.round(n)} % Salz. In der Praxis ist das viel, und das Tauen geht langsam.`:`Es genügt, wenn das Wasser etwa ${Math.round(n)} % Salz enthält. ${t<=-7?"Das Salz wirkt noch, aber immer langsamer.":"Hier wirkt Salz gut."}`,z]; });
+
+flip("s-cold","cv-cold","tg-cold",["Mehr Salz","Von vorn"],"Tippe für mehr Salz",2600,(ctx,p)=>{ const q=smooth(p), t=-15*q;
+  ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,265,18));
+  const b=new Path2D(); b.moveTo(22,70); b.lineTo(196,70); b.lineTo(178,244); b.lineTo(40,244); b.closePath(); emboss(ctx,b,"#B58A5E",4); ctx.save(); ctx.clip(b);
+  ctx.fillStyle=WATER; ctx.globalAlpha=.8*q; ctx.fillRect(22,lerp(240,150,q),180,120); ctx.globalAlpha=1;
+  ctx.lineWidth=1.5; for(let i=0;i<18;i++){ const x=24+(i%5)*34+(Math.floor(i/5)%2)*14, y=88+Math.floor(i/5)*38+q*8, s=30-7*q; ctx.fillStyle=ICE; ctx.fill(rr(x,y,s,s,6)); ctx.strokeStyle="#9DBEDC"; ctx.stroke(rr(x,y,s,s,6)); } ctx.restore();
+  if(p>0&&p<1){ ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="#A9AEB6"; ctx.lineWidth=.8; GR.slice(0,26).forEach(([a,c])=>{ const y=28+c*24+p*70; ctx.fillRect(46+a*120,y,4,4); ctx.strokeRect(46+a*120,y,4,4); }); }
+  const X=288,y0=226,y1=54,Y=v=>lerp(y0,y1,(v+25)/30); inset(ctx,X-9,y1-8,18,y0-y1+14,9); ctx.fillStyle="#4B86C8"; ctx.beginPath(); ctx.arc(X,y0+14,14,0,7); ctx.fill(); ctx.fill(rr(X-5,Y(t),10,y0-Y(t)+10,5));
+  for(const v of [0,-10,-20]) text(ctx,(v?"−":"")+Math.abs(v)+"°",X+16,Y(v),{size:12,color:C.sub}); text(ctx,p<.05?"Eis: 0 °C":p<1?"kühlt ab…":"ca. −15 °C",X-16,Y(t),{size:13,weight:800,align:"right"});
+  text(ctx,p<.05?"nur Eis":"Eis + Salz",109,56,{size:13,weight:800,align:"center"}); });
+
+K.start();
+</script>
+</body></html>

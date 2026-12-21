@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warum muss man beim Zwiebelschneiden weinen?</title>
+<script type="application/json" id="meta">{"number":39,"slug":"onion-tears","title":{"pl":"Dlaczego cebula wyciska łzy?","en":"Why do onions make you cry?","de":"Warum muss man beim Zwiebelschneiden weinen?"},"release_date":"2027-01-08","icon":"drop.fill","category":"Küche","tell":"Eine ganze Zwiebel brennt nicht in den Augen. Das reizende Gas entsteht erst beim Anschneiden."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #039 · Küche</p>
+  <h1>Warum muss man beim Zwiebelschneiden weinen?</h1>
+  <p>Die Zwiebel liegt auf dem Brett, und nichts passiert. Du kannst daran riechen, sie drehen, sie dir direkt vors Gesicht halten. Aber ein paar Schnitte mit dem Messer, und schon fließen die Tränen von ganz allein.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Zwiebel auf dem Brett: Ganz tut sie nichts, angeschnitten beginnt das Auge zu tränen"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Zwiebel schneiden</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Woher kommen die Tränen beim Zwiebelschneiden?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">In der Zwiebel steckt ein fertiger scharfer Saft, der nur ausläuft</button>
+    <button class="opt" data-i="1">Der starke Geruch reizt die Nase und die Nase die Augen</button>
+    <button class="opt" data-i="2">Die angeschnittene Zwiebel bildet ein Gas, das ins Auge zieht</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Bei den Zwiebelzellen kommen wir darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-cell" hidden>
+  <h2>Zwei Stoffe in getrennten Fächern</h2>
+  <p>Eine Zwiebel besteht aus winzigen Zellen. In jeder stecken in getrennten Fächern zwei Dinge: ein schwefelhaltiger Stoff und ein Enzym (ein Eiweiß, das chemische Vorgänge beschleunigt).</p>
+  <p>Solange die Zelle heil ist, kommen die beiden nicht zusammen. Schneidet das Messer sie auf, mischen sie sich, und in Sekunden entsteht ein reizendes Gas. So wehrt sich die Zwiebel gegen Tiere, die sie fressen wollen.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Das Gas entsteht erst, wenn das Messer die Zellen der Zwiebel aufschneidet." data-no="Dein Tipp: „{typ}“. Leider nicht. Der scharfe Stoff wartet nicht fertig in der Zwiebel, und der Geruch allein reicht nicht. Er entsteht erst nach dem Schneiden und gelangt als Gas und feine Tröpfchen in die Augen."></div>
+  <div class="card"><canvas id="cv-cell" data-h="0.78" aria-label="Zwiebelzelle: Enzym und Schwefelstoff getrennt, nach dem Schneiden mischen sie sich und Gas entsteht"></canvas></div>
+  <button class="chip" id="tg-cell" aria-pressed="false">Zelle aufschneiden</button>
+  <details><summary>Mehr dazu: zwei Enzyme statt eins</summary><div>
+  <p>Das erste Enzym macht aus dem Schwefelstoff etwas sehr Unbeständiges. Das zweite bildet daraus schnell das reizende Gas. Knoblauch hat einen ähnlichen Schwefelstoff, erzeugt aber kaum dieses Gas. Deshalb weinst du dabei nicht.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-eye" hidden>
+  <h2>Das Auge spült sich selbst</h2>
+  <p>Das Gas steigt vom Brett auf und erreicht das Auge. Auf dessen Oberfläche liegt immer ein dünner Tränenfilm. Das Gas löst sich darin und reizt die Nerven.</p>
+  <p>Das Gehirn bekommt das Signal „etwas brennt“ und lässt viele Tränen fließen, um es wegzuspülen. Je mehr Gas ankommt, desto mehr Tränen.</p>
+  <div class="card"><canvas id="cv-eye" data-h="0.8" aria-label="Gas zieht vom Brett zum Auge, und je weiter du weg stehst, desto weniger kommt an"></canvas></div>
+  <div class="center"><span class="readout" id="ro-eye">Abstand: 30 cm</span></div>
+  <input type="range" id="sl-eye" min="20" max="80" step="5" value="30" aria-label="Abstand zwischen Auge und Zwiebel">
+  <div class="scale"><span>20 cm</span><span>50 cm</span><span>80 cm</span></div>
+  <p class="sub" id="tx-eye" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Zeichnung zeigt das Prinzip, keine genaue Messung. Auch eine laufende Dunstabzugshaube oder ein Ventilator nimmt einen Teil des Gases mit.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-knife" hidden>
+  <h2>Scharfes Messer, weniger Tränen</h2>
+  <p>Ein stumpfes Messer quetscht die Zwiebel, bevor es sie durchschneidet. Es zerdrückt viele Zellen auf einmal, also treten mehr Saft und Gas aus.</p>
+  <p>Forscher haben das aus der Nähe gefilmt. Die Klinge biegt zuerst die dünne Haut ein, eine stumpfe stärker. Dann spritzt Saft in feinen Tröpfchen hoch, die den scharfen Stoff in die Luft tragen. Mit scharfem Messer und ruhigen Schnitten sind es viel weniger.</p>
+  <div class="card"><canvas id="cv-knife" data-h="0.78" aria-label="Messer schneidet durch Zwiebelschichten: Ein scharfes trifft wenige Zellen, ein stumpfes zerquetscht viele"></canvas></div>
+  <div class="center"><span class="readout" id="ro-knife">Messer: scharf</span></div>
+  <input type="range" id="sl-knife" min="0" max="100" step="5" value="20" aria-label="Wie stumpf das Messer ist">
+  <div class="scale"><span>scharf</span><span>mittel</span><span>stumpf</span></div>
+  <p class="sub" id="tx-knife" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Schematische Zeichnung. Die Zahl der Zellen ist nur ein Beispiel.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-cold" hidden>
+  <h2>Kühlschrank und Topf</h2>
+  <p>In der Kälte arbeitet das Enzym langsamer, also entsteht auch das Gas langsamer. Deshalb wird oft geraten, Zwiebeln vor dem Schneiden zu kühlen.</p>
+  <p>Ganz geklärt ist das aber nicht. In einer Studie von 2025 spritzten aus stark gekühlten Zwiebeln mehr Tröpfchen, und gerade die tragen den scharfen Stoff. Die Tränen selbst wurden nicht gemessen.</p>
+  <p>Kochen wirkt anders. Große Hitze zerstört das Enzym endgültig. Deshalb brennt eine gekochte Zwiebel nicht mehr und wird mild und leicht süß.</p>
+  <div class="card"><canvas id="cv-cold" data-h="0.8" aria-label="Diagramm: wie viel Gas aus einer kalten, zimmerwarmen und gekochten Zwiebel entsteht"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cold">Zwiebel: 20 °C</span></div>
+  <input type="range" id="sl-cold" min="0" max="100" step="5" value="20" aria-label="Temperatur der Zwiebel">
+  <div class="scale"><span>0 °C</span><span>50 °C</span><span>100 °C</span></div>
+  <p class="sub" id="tx-cold" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Schematisches Diagramm: Es zeigt die Richtung der Änderung, keine genauen Werte. Die Temperaturen dazwischen sind nur Beispiele.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zu Zwiebeln und Tränen. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Zwiebeln im Korb</h2>
+  <p>In der Küche steht ein voller Korb mit ganzen Zwiebeln. Warum weint daneben niemand?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">In heilen Zellen mischen sich die Stoffe nicht</button>
+    <button class="opt">Die Zwiebeln im Korb sind schon ausgelüftet</button>
+    <button class="opt">Die Zwiebelschale macht aus dem Gas einen normalen Geruch</button>
+  </div>
+  <div class="fb" hidden data-ok="Schwefelstoff und Enzym sitzen in getrennten Fächern. Erst wenn sie sich mischen, entsteht Gas." data-no="In der ganzen Zwiebel entsteht gar kein Gas. Die Stoffe bleiben in getrennten Fächern, solange nichts zerschnitten wird."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Zwei Messer</h2>
+  <p>Zwei Personen schneiden gleiche Zwiebeln, eine mit scharfem, die andere mit sehr stumpfem Messer. Wer weint mehr?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wer das scharfe Messer hat, weil es tiefer schneidet</button>
+    <button class="opt">Wer das stumpfe Messer hat, weil es mehr Zellen zerquetscht</button>
+    <button class="opt">Beide gleich, weil die Zwiebeln gleich sind</button>
+  </div>
+  <div class="fb" hidden data-ok="Zerquetschte Zellen geben mehr Saft und Gas ab. Ein scharfes Messer trifft weniger davon." data-no="Entscheidend ist, wie viele Zellen platzen. Ein stumpfes Messer quetscht die Zwiebel, also treten mehr Saft und Gas aus."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Direkt aus dem Kühlschrank</h2>
+  <p>Warum kühlen manche die Zwiebel vor dem Schneiden?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Weil Kälte alle Zellen der Zwiebel abtötet</button>
+    <button class="opt">Weil bei kalten Zwiebeln der Saft vorher verdunstet</button>
+    <button class="opt">Weil das Enzym in der Kälte langsamer arbeitet</button>
+  </div>
+  <div class="fb" hidden data-ok="Arbeitet das Enzym langsamer, entsteht in derselben Zeit weniger Gas." data-no="Die Zellen sind noch heil, und der Saft bleibt drin. Kälte bremst das Enzym, also entsteht das Gas langsamer."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Zwiebelsuppe</h2>
+  <p>Im Topf kochen viele Zwiebeln, und die Augen brennen nicht. Was ist passiert?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die große Hitze hat das Enzym zerstört</button>
+    <button class="opt">Das Wasser im Topf hat das Gas in Salz verwandelt</button>
+    <button class="opt">Eine gekochte Zwiebel hat keine Zellen mehr</button>
+  </div>
+  <div class="fb" hidden data-ok="Ohne funktionierendes Enzym entsteht kein reizendes Gas." data-no="Entscheidend ist das Enzym. Kochen zerstört es, also entsteht kein neues reizendes Gas."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Ein Küchentipp</h2>
+  <p>Jemand rät, Zwiebeln unter der laufenden Dunstabzugshaube zu schneiden. Bringt das etwas?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nein, die Haube entfernt nur Dampf und Rauch</button>
+    <button class="opt">Ja, sie saugt etwas Gas ab, bevor es die Augen erreicht</button>
+    <button class="opt">Ja, sie kühlt die Zwiebel und bremst das Enzym</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Tränen kommen vom Gas, das vom Brett aufsteigt. Je weniger davon ins Auge gelangt, desto besser." data-no="Das Gas muss erst ins Auge gelangen. Die Haube saugt einen Teil ab, auch wenn sie die Zwiebel nicht verändert."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>2013 bekamen japanische Forscher den Ig-Nobelpreis für ihre Zwiebelforschung. Er ehrt Arbeiten, die erst zum Lachen und dann zum Nachdenken bringen. Sie hatten entdeckt, dass für die Tränen ein eigenes, zweites Enzym nötig ist. Später veränderten Forscher die Gene der Zwiebel so, dass sie es kaum noch bildet.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, was auf dem Brett passiert."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>In der ganzen Zwiebel sind Schwefelstoff und Enzym getrennt. Sie mischen sich erst, wenn Zellen zerschnitten werden.</li>
+    <li>Es entsteht ein reizendes Gas, das ins Auge zieht, und Tränen spülen es weg.</li>
+    <li>Ein stumpfes Messer zerquetscht mehr Zellen, also treten mehr Saft und Gas aus.</li>
+    <li>In der Kälte arbeitet das Enzym langsamer, und Kochen zerstört es.</li>
+    <li>Auch Dunstabzugshaube, Ventilator und mehr Abstand zum Brett helfen.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Woher das reizende Gas kommt, Zellen, Enzyme, Abwehr der Pflanze, Kühlen und Kochen: https://en.wikipedia.org/wiki/Onion; https://en.wikipedia.org/wiki/Syn-Propanethial-S-oxide; https://en.wikipedia.org/wiki/Alliinase</p>
+    <p>Kälte, Kochen, Ventilator, Knoblauch: https://www.mcgill.ca/oss/article/general-science-you-asked/why-do-onions-make-you-cry-when-you-cut-them-and-why-are-they-sweet-when-you-fry-them; https://news.wisc.edu/curiosities-why-do-onions-make-us-cry-when-we-cut-them; https://theconversation.com/why-onions-make-us-cry-and-why-some-dont-84486; https://www.healthline.com/health/why-do-onions-make-you-cry</p>
+    <p>Warum Zwiebeln uns zum Weinen bringen (Library of Congress, USA): https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/</p>
+    <p>Studie mit gefilmten Tröpfchen: stumpfe und schnelle Messer erzeugen mehr davon, stark gekühlte Zwiebeln ebenfalls: https://arxiv.org/abs/2505.06016; https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/</p>
+    <p>Reflextränen als Antwort auf eine Reizung: https://en.wikipedia.org/wiki/Tears</p>
+    <p>Ig-Nobelpreis 2013 für Chemie für das Enzym hinter den Tränen: https://improbable.com/ig/winners/; Zwiebel mit veränderten Genen: https://en.wikipedia.org/wiki/Onion</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+let seed=5; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const RN=Array.from({length:60},()=>[rnd(),rnd(),rnd()]);
+const GAS="#D9A21B", SULF="#E0A93A", ENZ="#8A6FC2";
+function dot(ctx,x,y,r,col){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=col; ctx.fill(); }
+function eye(ctx,x,y,s,red,tear){ const e=new Path2D(); e.moveTo(x-34*s,y); e.quadraticCurveTo(x,y-30*s,x+34*s,y); e.quadraticCurveTo(x,y+26*s,x-34*s,y); e.closePath(); ctx.fillStyle="#FFFFFF"; ctx.fill(e); ctx.save(); ctx.clip(e); if(red>0){ ctx.fillStyle=`rgba(224,96,60,${.28*red})`; ctx.fill(e); } dot(ctx,x,y-1,13*s,"#5A8BC8"); dot(ctx,x,y-1,6*s,"#2A3340"); dot(ctx,x+4*s,y-5*s,2.5*s,"#FFFFFF"); ctx.restore(); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2.5; ctx.stroke(e);
+  for(let i=0;i<tear;i++){ const tx=x-16*s+i*16*s, ty=y+(24+((i*7)%3)*8)*s; ctx.beginPath(); ctx.moveTo(tx,ty-8*s); ctx.quadraticCurveTo(tx+8*s,ty+4*s,tx,ty+7*s); ctx.quadraticCurveTo(tx-8*s,ty+4*s,tx,ty-8*s); ctx.fillStyle="#6FA3D4"; ctx.fill(); } }
+function onion(ctx,x,y,r,cut){ const o=new Path2D(); if(cut){ o.arc(x,y,r,Math.PI,0); o.closePath(); ctx.fillStyle="#F7F0E2"; ctx.fill(o); ctx.save(); ctx.clip(o); ctx.strokeStyle="#D9B7C8"; ctx.lineWidth=2; for(let k=r-7;k>5;k-=8){ ctx.beginPath(); ctx.arc(x,y,k,Math.PI,0); ctx.stroke(); } ctx.restore(); ctx.strokeStyle="#B8763E"; ctx.lineWidth=4; ctx.stroke(o); }
+  else { o.moveTo(x,y-r*1.35); o.bezierCurveTo(x+r*.3,y-r,x+r*1.1,y-r*.8,x+r,y); o.bezierCurveTo(x+r*.9,y+r*.75,x-r*.9,y+r*.75,x-r,y); o.bezierCurveTo(x-r*1.1,y-r*.8,x-r*.3,y-r,x,y-r*1.35); emboss(ctx,o,"#CF9152",4); ctx.save(); ctx.clip(o); ctx.strokeStyle="rgba(140,80,30,.4)"; ctx.lineWidth=1.5; for(const k of [-.6,-.25,.25,.6]){ ctx.beginPath(); ctx.moveTo(x,y-r*1.3); ctx.quadraticCurveTo(x+k*r*1.9,y-r*.1,x+k*r*.6,y+r*.7); ctx.stroke(); } ctx.restore(); } }
+
+flip("s-hook","cv-hook","tg-hook",["Zwiebel schneiden","Von vorn"],"Tippe, um die Zwiebel zu teilen",2200,(ctx,p)=>{ ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,222,18)); emboss(ctx,rr(30,186,190,18,7),"#B58A5E",3);
+  if(p<=0) onion(ctx,124,158,36,false); else { onion(ctx,80,186,36,true); onion(ctx,168,186,36,true); }
+  if(p>.15) for(let i=0;i<16;i++){ const [a,b,c]=RN[i], t=clamp((p-.15)*1.5-a*.35,0,1); if(t<=0) continue; const x=lerp(80+b*90,284,t), y=lerp(160,84,t)-Math.sin(t*3.1)*(20+c*24); dot(ctx,x,y,4,GAS); }
+  eye(ctx,290,84,1.1,p>.7?1:0,p>.85?3:0); text(ctx,p<=0?"nichts brennt":p<.85?"Messer am Werk…":"Tränen!",290,150,{size:12.5,weight:800,align:"center"}); });
+
+flip("s-cell","cv-cell","tg-cell",["Zelle aufschneiden","Von vorn"],"Tippe, um die Zelle aufzuschneiden",2200,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p);
+  const c=rr(56,64,248,150,28); emboss(ctx,c,"#EEF3E4",4); ctx.strokeStyle="#9DB37A"; ctx.lineWidth=4; if(p>0) ctx.setLineDash([26,9]); ctx.stroke(c); ctx.setLineDash([]);
+  const v=rr(206,92,78,94,24); ctx.fillStyle="#E4DDF2"; ctx.fill(v); ctx.strokeStyle=ENZ; ctx.lineWidth=2.5; if(p>0) ctx.setLineDash([10,9]); ctx.stroke(v); ctx.setLineDash([]);
+  for(let i=0;i<12;i++){ const [a,b]=RN[i], x=80+(i%4)*28+a*8, y=100+Math.floor(i/4)*30+b*10; ctx.fillStyle=SULF; ctx.globalAlpha=1-q*.75; ctx.fillRect(lerp(x,x+34,q)-5,y-5,10,10); ctx.globalAlpha=1; }
+  for(let i=0;i<7;i++){ const x=226+(i%3)*19, y=112+Math.floor(i/3)*24; dot(ctx,lerp(x,x-30-(i%4)*28,q),y+(i%2)*6*q,7,ENZ); }
+  if(p>.4) for(let i=0;i<18;i++){ const [a,b]=RN[i+20], t=clamp((p-.4)/.6-a*.3,0,1); if(t>0) dot(ctx,90+b*190,lerp(140,50+(i%3)*5,t),4,GAS); }
+  ctx.fillStyle=SULF; ctx.fillRect(24,240,10,10); text(ctx,"Schwefelstoff",40,245,{size:12,weight:700}); dot(ctx,182,245,6,ENZ); text(ctx,"Enzym",194,245,{size:12,weight:700}); dot(ctx,258,245,4,GAS); text(ctx,"Gas",268,245,{size:12,weight:700});
+  text(ctx,p<=0?"Zelle heil: Ruhe":p<1?"alles mischt sich…":"Gas entsteht",180,26,{size:13.5,weight:800,align:"center",color:C.ink}); });
+
+slide("s-eye","cv-eye","eye","Wisch nach rechts: weg vom Brett",(ctx,d)=>{ ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,272,18)); emboss(ctx,rr(18,236,120,16,6),"#B58A5E",3); onion(ctx,78,236,32,true);
+  const ex=lerp(150,290,(d-20)/60), ey=lerp(150,76,(d-20)/60), n=Math.round(lerp(26,5,(d-20)/60)); let k=0;
+  for(let i=0;i<46;i++){ const [a,b,c]=RN[i], t=a, hit=i<n; const x=hit?lerp(78,ex-14,t):78+(b-.35)*190*t, y=hit?lerp(200,ey+8,t)-Math.sin(t*3.1)*10:200-t*150-c*20; if(y<18||x>340||x<16) continue; dot(ctx,x+(b-.5)*40*Math.sin(t*3.1),y+(c-.5)*34*Math.sin(t*3.1),3.6,hit?GAS:"rgba(217,162,27,.4)"); }
+  const tears=d<=35?3:d<=55?2:d<=70?1:0; eye(ctx,ex,ey,1,tears/3,tears); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(78,264); ctx.lineTo(ex,264); ctx.stroke(); ctx.setLineDash([]); text(ctx,d+" cm",ex+8,264,{size:13,weight:800});
+},d=>{ const z=d<=35?0:d<=70?1:2; return ["Abstand: "+d+" cm",["Das Auge ist dicht über dem Brett. Viel Gas kommt an, also viele Tränen.","Ein Teil des Gases verteilt sich unterwegs. Weniger Tränen.","Wenig Gas erreicht das Auge. Es brennt kaum oder gar nicht."][z],z]; });
+
+slide("s-knife","cv-knife","knife","Wisch nach rechts: stumpfer",(ctx,v)=>{ inset(ctx,8,8,344,265,16); const w=lerp(3,34,v/100), dip=lerp(3,26,v/100), x=180;
+  const Y=(px,row)=>{ const u=Math.abs(px-x), s=lerp(26,74,v/100); return 134+row*26+(u<s?dip*Math.pow(1-u/s,1.4)*Math.max(0,1-row*.28):0); };
+  let broken=0; for(let r=0;r<4;r++) for(let c=0;c<11;c++){ const px=34+c*28+(r%2)*12, y=Y(px,r), hit=Math.abs(px-x)<w*1.6+13; if(hit) broken++; ctx.fillStyle=hit?"#F0C9A0":"#EEF3E4"; ctx.strokeStyle=hit?"#C8642A":"#9DB37A"; ctx.lineWidth=1.8; const p=rr(px-12,y-11,24,22,7); ctx.fill(p); ctx.stroke(p); }
+  const k=new Path2D(); k.moveTo(x-22,16); k.lineTo(x+22,16); k.lineTo(x+w/2,112+dip); k.quadraticCurveTo(x,116+dip+w*.25,x-w/2,112+dip); k.closePath(); emboss(ctx,k,"#C3CAD3",3);
+  const n=Math.round(lerp(2,26,v/100)); for(let i=0;i<n;i++){ const [a,b,c]=RN[i], s=i%2?1:-1; dot(ctx,x+s*(24+a*110),112-b*70*(.4+v/160)-c*8,2+c*1.8,GAS); }
+  text(ctx,"geplatzte Zellen: "+broken,180,254,{size:13,weight:800,align:"center",color:v>60?C.bad:C.ink});
+},v=>{ const z=v<35?0:v<70?1:2; return ["Messer: "+["scharf","mittel","stumpf"][z],["Die dünne Klinge trennt nur einen schmalen Streifen Zellen. Wenig Saft und Gas.","Die Klinge drückt die Zwiebel etwas ein, bevor sie schneidet. Mehr Zellen platzen.","Die Klinge zerquetscht alles rund um den Schnitt. Saft spritzt hoch, und es gibt viel Gas."][z],z]; });
+
+const CX=t=>lerp(46,334,t/100), act=t=>t<=40?.12+.88*Math.pow(t/40,1.3):t<=50?1:Math.max(.02,1-Math.pow((t-50)/25,1.6)), CY=a=>lerp(224,54,a);
+slide("s-cold","cv-cold","cold","Wisch nach links: Zwiebel kühlen",(ctx,t)=>{ inset(ctx,8,8,344,272,16); text(ctx,"WIE SCHNELL GAS ENTSTEHT",22,28,{size:12.5,weight:700,color:C.sub}); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(46,44); ctx.lineTo(46,224); ctx.lineTo(338,224); ctx.stroke();
+  for(const v of [0,20,50,100]) text(ctx,v+" °C",CX(v)-(v==100?8:0),240,{size:12,align:"center",color:C.sub}); text(ctx,"kalt: langsam",100,206,{size:12,weight:700,color:"#4B86C8"}); text(ctx,"Enzym",332,178,{size:12,weight:700,align:"right",color:C.hot}); text(ctx,"zerstört",332,194,{size:12,weight:700,align:"right",color:C.hot});
+  ctx.beginPath(); for(let v=0;v<=100;v++) v?ctx.lineTo(CX(v),CY(act(v))):ctx.moveTo(CX(v),CY(act(v))); ctx.strokeStyle=GAS; ctx.lineWidth=3; ctx.stroke(); const w=new Path2D(); w.arc(CX(t),CY(act(t)),9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(w); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(w);
+},t=>{ const z=t<=10?0:t<=50?1:t<80?2:3; return ["Zwiebel: "+t+" °C",["Wie frisch aus dem Kühlschrank. Das Enzym arbeitet langsam, es entsteht wenig Gas.","Das Enzym arbeitet schnell. Beim Schneiden sammelt sich rasch viel Gas.","Es wird heiß. Bei solcher Hitze hört das Enzym irgendwann auf zu arbeiten.","So ist es im Topf. Das Enzym ist zerstört, also brennt die gekochte Zwiebel nicht."][z],z]; });
+
+K.start();
+</script>
+</body></html>

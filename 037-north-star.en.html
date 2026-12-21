@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why does the North Star stay put?</title>
+<script type="application/json" id="meta">{"number":37,"slug":"north-star","title":{"pl":"Dlaczego Gwiazda Polarna stoi w miejscu?","en":"Why does the North Star stay put?"},"release_date":"2027-01-06","icon":"star.fill","category":"World","tell":"In about 12,000 years a different star will point north: Vega."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #037 · World</p>
+  <h1>Why does the North Star stay put?</h1>
+  <p>Look up at the sky in the evening and again before dawn. Almost all the stars have moved. But one, the North Star, is still hanging in the same spot above the same chimney.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="The night sky over a house: stars move along arcs, one stays put"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Wait all night</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Why doesn't this one star wander across the sky?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">It sits almost exactly above the North Pole</button>
+    <button class="opt" data-i="1">It flies through space together with the Earth</button>
+    <button class="opt" data-i="2">It's so far away that you can't see it move</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the Earth's axis.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-axis" hidden>
+  <h2>We're the ones spinning</h2>
+  <p>The stars barely move during a night. The Earth turns, and we turn with it. That's why the whole sky seems to circle above us.</p>
+  <p>Try it: stand under a ceiling light and spin round while looking up. The walls whirl past, but the light overhead stays where it is.</p>
+  <p>The Earth spins on its axis, a line running from pole to pole. Carry that line on upwards from the North Pole and you'll almost hit the North Star.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The Earth spins on its axis, and the North Star is almost in line with it." data-no="Your guess: “{typ}”. Not quite. All stars are very far away, and their movement across the sky comes from the Earth turning. The North Star is special because it's almost in line with the Earth's axis."></div>
+  <div class="card"><canvas id="cv-axis" data-h="0.9" aria-label="The sky around the North Star: stars circle, the North Star stays nearly in the middle"></canvas></div>
+  <div class="center"><span class="readout" id="ro-axis">Elapsed: 0 h</span></div>
+  <input type="range" id="sl-axis" min="0" max="24" step="1" value="0" aria-label="How many hours have passed">
+  <div class="scale"><span>0 h</span><span>12 h</span><span>24 h</span></div>
+  <p class="sub" id="tx-axis" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The stars circle in the daytime too, you just can't see them. A full turn takes about 23 hours and 56 minutes.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-lat" hidden>
+  <h2>Its height shows where you are</h2>
+  <p>At the North Pole the North Star shines straight overhead. The further south you go, the lower it sits. At the equator it's right by the horizon, and south of the equator you usually can't see it at all.</p>
+  <p>Its height above the horizon is almost exactly your latitude. That's the number that says how far you are from the equator: 0° at the equator, 90° at the pole. Sailors of old measured it just like that.</p>
+  <p>The North Star is enormously far away. So from anywhere you look at it in the same direction: the yellow arrow is always parallel to the Earth's axis.</p>
+  <div class="card"><canvas id="cv-lat" data-h="0.82" aria-label="An observer on Earth and the angle at which they see the North Star"></canvas></div>
+  <div class="center"><span class="readout" id="ro-lat">Latitude: 52°</span></div>
+  <input type="range" id="sl-lat" min="0" max="90" step="1" value="52" aria-label="Latitude">
+  <div class="scale"><span>equator</span><span>45°</span><span>pole</span></div>
+  <p class="sub" id="tx-lat" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-find" hidden>
+  <h2>How to find it</h2>
+  <p>Surprisingly, the North Star isn't the brightest. Nearly fifty stars outshine it. You need to know where to look.</p>
+  <p>Find the Plough: seven bright stars shaped like a saucepan. Take the two stars on the side of the pan opposite the handle. Draw a line from the lower one through the upper one and carry on, out of the open top of the pan. After about five times that distance you'll reach the North Star.</p>
+  <div class="card"><canvas id="cv-find" data-h="0.86" aria-label="The Plough and a line from two of its stars to the North Star"></canvas></div>
+  <button class="chip" id="tg-find" aria-pressed="false">Show the way</button>
+  <p class="note">The Plough circles the North Star too, so it can appear turned round. The line trick always works the same way.</p>
+  <details><summary>Going deeper: is the North Star completely still?</summary><div>
+  <p>Not quite. It's less than 1 degree away from the line of the Earth's axis. So it traces a tiny circle in the sky that you'd hardly notice with the naked eye.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-wobble" hidden>
+  <h2>A North Star for a while</h2>
+  <p>The Earth's axis slowly wobbles, like a spinning top just before it falls. One full circle takes about 26,000 years.</p>
+  <p>So over time the axis points at other stars. When the pyramids were being built, Thuban was closest to where the axis aims. In about 12,000 years bright Vega will take over the North Star's job.</p>
+  <div class="card"><canvas id="cv-wobble" data-h="0.94" aria-label="The circle the Earth's axis traces among the stars over 26,000 years"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wobble">Year 2000</span></div>
+  <input type="range" id="sl-wobble" min="-5000" max="15000" step="500" value="2000" aria-label="Year">
+  <div class="scale"><span>5000 BC</span><span>5000</span><span>15 000</span></div>
+  <p class="sub" id="tx-wobble" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The positions of the stars in the drawing are approximate.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about the North Star. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Two photos</h2>
+  <p>You photograph the northern sky at 8 pm and again at 2 am, from the same spot. What will you see?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">All the stars will be in the same places</button>
+    <button class="opt">The North Star stays, the others move round it</button>
+    <button class="opt">The North Star moves furthest, as it's the brightest</button>
+  </div>
+  <div class="fb" hidden data-ok="In 6 hours the Earth has made a quarter turn. The North Star is almost on the axis, so it barely moves in the photo." data-no="The Earth turns, so the stars shift. The exception is the North Star, which is almost in line with the axis."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A ship at sea</h2>
+  <p>A captain without GPS measures the North Star 30° above the horizon. A week later it's 40° above the horizon. Which way did the ship sail?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">South, closer to the equator</button>
+    <button class="opt">East, along the equator</button>
+    <button class="opt">North, closer to the pole</button>
+  </div>
+  <div class="fb" hidden data-ok="The closer to the pole, the higher the North Star. The ship sailed from about 30° latitude to about 40°." data-no="At the equator the North Star is on the horizon, at the pole it's overhead. If it rose, the ship sailed north."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Searching the crowd</h2>
+  <p>Someone looking for the North Star simply picks the brightest star in the sky. Is that a good method?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">No, because many stars outshine it</button>
+    <button class="opt">Yes, because the North Star is the brightest</button>
+    <button class="opt">Yes, but only in winter, when nights are long</button>
+  </div>
+  <div class="fb" hidden data-ok="Nearly fifty stars are brighter. It's safer to find it from the Plough." data-no="The North Star is fairly bright, but not the brightest. Find it from two stars of the Plough."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A holiday in Australia</h2>
+  <p>Australia is south of the equator. Will you find the North Star there at night?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Yes, it will shine straight overhead</button>
+    <button class="opt">No, because it's hidden below the horizon there</button>
+    <button class="opt">Yes, but it will have moved to the southern sky</button>
+  </div>
+  <div class="fb" hidden data-ok="At the equator the North Star is right by the horizon. Further south, the Earth itself blocks it." data-no="The North Star shines above the North Pole. South of the equator the Earth hides it, so you won't see it."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A new north star</h2>
+  <p>In about 12,000 years Vega will mark north instead of the North Star. What will change?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Vega and the North Star will swap places</button>
+    <button class="opt">The North Star will go out and vanish</button>
+    <button class="opt">The Earth's axis will point somewhere else</button>
+  </div>
+  <div class="fb" hidden data-ok="The Earth's axis slowly wobbles, tracing a circle. Thousands of years from now it will point near another star." data-no="The stars will stay roughly where they are. The direction of the Earth's axis will change, because it slowly wobbles."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The North Star is actually several stars. The main one is a supergiant, a huge and very bright star, with two smaller companions. You can see one of them through even a small telescope.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you can find north without your phone."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>The stars move across the sky because the Earth turns.</li>
+    <li>The North Star is almost in line with the Earth's axis, so it stays put.</li>
+    <li>Its height above the horizon is roughly your latitude. South of the equator you usually can't see it.</li>
+    <li>It isn't the brightest. Two stars of the Plough lead you to it.</li>
+    <li>The Earth's axis slowly wobbles (one circle takes about 26,000 years), so one day another star will mark north.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>The North Star: close to the celestial pole, less than 1° from it, height and latitude, a system of several stars: https://en.wikipedia.org/wiki/Polaris; https://en.wikipedia.org/wiki/Pole_star</p>
+    <p>The North Star isn't the brightest (about 47th), finding it from the Plough: https://en.wikipedia.org/wiki/Polaris; https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/; https://en.wikipedia.org/wiki/Big_Dipper</p>
+    <p>The Earth takes 23 h 56 min to turn once relative to the stars: https://en.wikipedia.org/wiki/Sidereal_time</p>
+    <p>The wobble of the Earth's axis, about 26,000 years, Thuban and Vega: https://en.wikipedia.org/wiki/Axial_precession; https://en.wikipedia.org/wiki/Thuban; https://en.wikipedia.org/wiki/Vega</p>
+    <p>Thuban and the age of the pyramids: https://science.nasa.gov/svs/tess-shows-ancient-north-star-has-eclipses</p>
+    <p>The North Star beyond the equator: https://astronomy.com/science/is-polaris-visible-from-the-southern-hemisphere</p>
+    <p>Latitude: https://en.wikipedia.org/wiki/Warsaw; https://en.wikipedia.org/wiki/Berlin; https://en.wikipedia.org/wiki/London</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKY="#1B2742", STAR="#F3F1E4", GOLD="#F5C02A";
+let seed=11; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const ST=Array.from({length:34},(_,i)=>[24+i*5.2+rnd()*8,rnd()*6.283,1+rnd()*1.6]); // promień, kąt, wielkość
+function dot(ctx,x,y,r,col){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=col; ctx.fill(); }
+function star(ctx,x,y,r,col=GOLD){ ctx.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4-Math.PI/2, q=i%2?r*.38:r; ctx.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)); } ctx.closePath(); ctx.fillStyle=col; ctx.fill(); }
+function sky(ctx,h){ ctx.save(); ctx.clip(rr(8,8,344,h-16,18)); ctx.fillStyle=SKY; ctx.fillRect(8,8,344,h); }
+// gwiazdy obracają się przeciwnie do wskazówek zegara
+function field(ctx,cx,cy,turn,trail){ for(const [r,a,s] of ST){ const e=a-turn; if(trail>0){ ctx.beginPath(); ctx.arc(cx,cy,r,e,e+Math.min(trail,6.283)); ctx.strokeStyle="rgba(243,241,228,.35)"; ctx.lineWidth=1.2; ctx.stroke(); } dot(ctx,cx+r*Math.cos(e),cy+r*Math.sin(e),s,STAR); } }
+
+flip("s-hook","cv-hook","tg-hook",["Wait all night","Start over"],"Tap to wait out the night",3000,(ctx,p)=>{ const H=252, t=p*Math.PI*.8; sky(ctx,H);
+  field(ctx,180,78,t,t); star(ctx,180,78,9);
+  ctx.fillStyle="#0F1626"; ctx.fillRect(8,206,344,60); ctx.beginPath(); ctx.moveTo(110,206); ctx.lineTo(180,158); ctx.lineTo(250,206); ctx.closePath(); ctx.fill(); ctx.fillRect(124,200,112,30); ctx.fillRect(172,140,16,34); ctx.fillStyle="#F1C75B"; ctx.fill(rr(196,204,16,16,2));
+  ctx.restore(); text(ctx,p<.05?"evening":p<.95?"night passes…":"nearly dawn",30,226,{size:13,weight:800,color:"#FFFFFF"}); text(ctx,"North Star",196,78,{size:12.5,weight:800,color:GOLD}); });
+
+slide("s-axis","cv-axis","axis","Swipe right: the hours pass",(ctx,h)=>{ const t=h/23.934*6.283; sky(ctx,324);
+  const cx=180,cy=162; field(ctx,cx,cy,t,t); ctx.strokeStyle="rgba(245,192,42,.55)"; ctx.setLineDash([3,4]); ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy,14,0,7); ctx.stroke(); ctx.setLineDash([]); star(ctx,cx,cy,9);
+  ctx.fillStyle="rgba(27,39,66,.8)"; ctx.fill(rr(202,152,62,20,6)); ctx.restore(); text(ctx,"North Star",206,162,{size:12.5,weight:800,color:GOLD});
+  text(ctx,h==0?"":h==24?"full turn":"turned "+Math.round(h/23.934*360)+"°",24,300,{size:12.5,weight:800,color:"#FFFFFF"});
+},h=>["Elapsed: "+h+" h",h==0?"Move time on and see what the stars do, and what the North Star does.":h<24?`After ${h} h the Earth has turned about ${Math.round(h/23.934*360)}°. The stars have moved by the same amount. The North Star stayed in the middle.`:"A day has passed. The Earth has made a full turn and the stars are almost back where they started.",Math.floor(h/6)]);
+
+slide("s-lat","cv-lat","lat","Swipe right: head north",(ctx,l)=>{ sky(ctx,295); const cx=110,cy=226,R=96,a=l*Math.PI/180;
+  ctx.fillStyle="#3E6FA5"; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fill(); ctx.fillStyle="rgba(120,170,110,.75)"; ctx.beginPath(); ctx.ellipse(cx+30,cy-40,34,20,.5,0,7); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(cx-R,cy); ctx.lineTo(cx+R,cy); ctx.stroke(); ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,24); ctx.stroke(); ctx.setLineDash([]);
+  star(ctx,cx,26,9); const px=cx+R*Math.cos(a), py=cy-R*Math.sin(a);
+  // horyzont (styczna) i kierunek na Polarną (równolegle do osi)
+  const hx=-Math.sin(a), hy=-Math.cos(a), L=62; ctx.strokeStyle="#8FD19E"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(px-hx*30,py-hy*30); ctx.lineTo(px+hx*L,py+hy*L); ctx.stroke();
+  if(py-L*1.1>20) arrow(ctx,px,py,px,py-L*1.1,GOLD,2.5); else arrow(ctx,px,py,px,24,GOLD,2.5);
+  if(l>0){ const s=Math.atan2(hy,hx); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(px,py,30,Math.min(s,-Math.PI/2),Math.max(s,-Math.PI/2)); ctx.stroke(); }
+  dot(ctx,px,py,6,"#FFFFFF"); ctx.restore();
+  text(ctx,"North Star",cx-16,28,{size:12.5,weight:800,align:"right",color:GOLD}); text(ctx,"equator",28,240,{size:12,color:"#FFFFFF"});
+  text(ctx,l+"° above horizon",338,40,{size:14,weight:800,align:"right",color:"#FFFFFF"}); text(ctx,"horizon",338,268,{size:12,weight:700,align:"right",color:"#8FD19E"}); ctx.strokeStyle="#8FD19E"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(250,268); ctx.lineTo(276,268); ctx.stroke();
+},l=>["Latitude: "+l+"°",l<1?"Equator. The North Star is right on the horizon and hard to see.":l>89?"North Pole. The North Star shines straight overhead.":l>=50&&l<=54?`It's much the same in London, at about 51.5°. The North Star sits a bit higher than halfway from the horizon to the point overhead.`:`The North Star is about ${l}° above the horizon. That's also your latitude.`,l<3?0:l>87?2:1]);
+
+// Wielki Wóz: Dubhe, Merak, Phecda, Megrez, Alioth, Mizar, Alkaid
+const WZ=[[226,236],[231,268],[184,275],[173,248],[138,248],[109,241],[78,260]];
+flip("s-find","cv-find","tg-find",["Show the way","Hide the way"],"Tap to see the way to the North Star",1600,(ctx,p)=>{ sky(ctx,310); const [A,B]=[WZ[0],WZ[1]], vx=A[0]-B[0], vy=A[1]-B[1], P=[A[0]+vx*5.2,A[1]+vy*5.2];
+  for(let i=0;i<26;i++){ const [r,a,s]=ST[i]; dot(ctx,20+(r*37)%320,20+(a*47)%270,s*.55,"rgba(243,241,228,.55)"); }
+  ctx.strokeStyle="rgba(156,192,255,.6)"; ctx.lineWidth=1.5; ctx.beginPath(); [0,1,2,3,0].forEach((k,i)=>i?ctx.lineTo(...WZ[k]):ctx.moveTo(...WZ[k])); [3,4,5,6].forEach((k,i)=>i?ctx.lineTo(...WZ[k]):ctx.moveTo(...WZ[k])); ctx.stroke();
+  WZ.forEach((w,i)=>dot(ctx,...w,i<2&&p>0?5:3.6,i<2&&p>0?GOLD:STAR));
+  if(p>0){ ctx.strokeStyle=GOLD; ctx.lineWidth=2; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(lerp(A[0],P[0],p),lerp(A[1],P[1],p)); ctx.stroke(); ctx.setLineDash([]); for(let k=1;k<=5;k++) if(p>=k/5.2) dot(ctx,A[0]+vx*k,A[1]+vy*k,3,GOLD); }
+  p>=1?star(ctx,...P,10):dot(ctx,...P,3.2,STAR); ctx.restore();
+  text(ctx,"The Plough",130,218,{size:13,weight:800,align:"center",color:"#9CC0FF"}); if(p>=1) text(ctx,"North Star",P[0]-16,P[1],{size:13,weight:800,align:"right",color:GOLD}); if(p>=1) text(ctx,"about 5×",240,150,{size:12.5,weight:800,color:GOLD}); });
+
+// koło precesji: rok 2100 u góry (Polarna), pełny obrót 25 800 lat
+const near=(n,y)=>n=="North Star"?y>=1500&&y<=2500:n=="Thuban"?y>=-3500&&y<=-2000:y>=13000;
+const OB=[["North Star",2100,0],["Thuban",-2800,-4],["Vega",14000,22]], ang=y=>-Math.PI/2-(y-2100)/25800*6.283;
+slide("s-wobble","cv-wobble","wobble","Swipe sideways: millennia pass",(ctx,y)=>{ sky(ctx,338); const cx=180,cy=172,R=104;
+  for(let i=0;i<28;i++){ const [r,a,s]=ST[i]; dot(ctx,16+(r*41)%328,18+(a*53)%300,s*.5,"rgba(243,241,228,.45)"); }
+  ctx.strokeStyle="rgba(156,192,255,.55)"; ctx.lineWidth=1.8; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke(); ctx.setLineDash([]);
+  const a=ang(y); ctx.strokeStyle=GOLD; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)); ctx.stroke(); dot(ctx,cx+R*Math.cos(a),cy+R*Math.sin(a),6,"#FFFFFF");
+  for(const [n,yy,d] of OB){ const b=ang(yy), x=cx+(R+d)*Math.cos(b), z=cy+(R+d)*Math.sin(b), nr=near(n,y); star(ctx,x,z,nr?11:8,nr?GOLD:STAR); const tx=n=="North Star"?[x+16,z-10,"left"]:n=="Thuban"?[x+12,z-14,"left"]:[x-16,z,"right"]; text(ctx,n,tx[0],tx[1],{size:13,weight:800,align:tx[2],color:nr?GOLD:STAR}); }
+  dot(ctx,cx,cy,4,C.accent); ctx.restore(); text(ctx,"Earth's axis aims here",338,312,{size:12,align:"right",color:"#FFFFFF"}); dot(ctx,206,312,5,"#FFFFFF");
+},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 BC":-y+" BC"):String(y); return ["Year "+yr,!n?"The axis points between these stars. None of them marks north as well as the North Star does today.":n[0]=="North Star"?"In these centuries the axis aims close to the North Star. It will be closest around 2100.":n[0]=="Thuban"?(y==-2500?"Around then, Egyptians were starting to build pyramids. ":"")+"Thuban, a fainter star than the North Star, marked north.":"Vega, one of the brightest stars in the sky, will mark north. But it won't be as close to the axis as the North Star is today.",n?n[0]:"-"]; });
+
+K.start();
+</script>
+</body></html>

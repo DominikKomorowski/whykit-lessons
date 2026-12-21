@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why does salt melt ice?</title>
+<script type="application/json" id="meta">{"number":36,"slug":"road-salt","title":{"pl":"Dlaczego sól roztapia lód?","en":"Why does salt melt ice?"},"release_date":"2027-01-05","icon":"snowflake","category":"World","tell":"Ice sprinkled with salt melts, but gets even colder as it does so."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #036 · World</p>
+  <h1>Why does salt melt ice?</h1>
+  <p>It's −5 °C and the pavement is covered in ice. Someone throws down a handful of salt, and after a while the ice has turned into wet slush. Yet the thermometer outside still reads −5 °C.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="An icy pavement at −5 °C: once salt is sprinkled on it, the ice turns to water"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Add salt</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>How does salt melt ice when it's still freezing outside?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">It warms up when it touches the ice</button>
+    <button class="opt" data-i="1">It soaks water out of the ice like a sponge</button>
+    <button class="opt" data-i="2">It mixes with water, which then freezes less easily</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with salty water.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-swap" hidden>
+  <h2>Ice is never at rest</h2>
+  <p>Ice and water are made of the same molecules. In ice they're neatly arranged, in water they drift around freely.</p>
+  <p>Where ice touches water, molecules keep swapping sides. Some break away from the ice, others stick to it. The temperature decides which side wins.</p>
+  <div class="card"><canvas id="cv-swap" data-h="0.72" aria-label="The boundary between ice and water: arrows show how many molecules break away and how many freeze on"></canvas></div>
+  <div class="center"><span class="readout" id="ro-swap">0 °C</span></div>
+  <input type="range" id="sl-swap" min="-10" max="10" step="1" value="0" aria-label="Temperature of the ice and water">
+  <div class="scale"><span>−10 °C</span><span>0 °C</span><span>10 °C</span></div>
+  <p class="sub" id="tx-swap" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The water here is pure, with no salt. The drawing is simplified.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-salt" hidden>
+  <h2>Salt upsets the balance</h2>
+  <p>Ice just below zero usually has a very thin layer of water on it. Salt dissolves in it and makes brine, which is salty water.</p>
+  <p>In water, salt splits into tiny particles (ions). They take up some of the room, so fewer water molecules return to the ice. Just as many break away from it as before. So the ice shrinks, even though it's freezing.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. Salty water only freezes at a lower temperature, so at −5 °C it can stay liquid." data-no="Your guess: “{typ}”. Not quite. Salt doesn't give off heat or suck up water. It dissolves in it, and salty water only freezes at a lower temperature."></div>
+  <div class="card"><canvas id="cv-salt" data-h="0.86" aria-label="Graph: the more salt in the water, the lower the freezing point"></canvas></div>
+  <div class="center"><span class="readout" id="ro-salt">Salt: 0%</span></div>
+  <input type="range" id="sl-salt" min="0" max="23" step="1" value="0" aria-label="How much salt is in the water, as a percentage">
+  <div class="scale"><span>0%</span><span>12%</span><span>23%</span></div>
+  <p class="sub" id="tx-salt" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The percentage says how much of the brine's mass is salt. 10% means 10 g of salt in 100 g of brine.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-limit" hidden>
+  <h2>When salt won't help</h2>
+  <p>The harder the frost, the more salt the water needs so it doesn't freeze. The brine that can take the most cold is about 23% salt. It only freezes at about −21 °C.</p>
+  <p>When it's colder than that, ordinary salt won't melt ice. In practice it already works poorly at about −10 °C: you need a lot, and the ice melts very slowly.</p>
+  <p>Then sand is better. It doesn't melt ice at all, but it makes the surface rough, so shoes and tyres slip less.</p>
+  <div class="card"><canvas id="cv-limit" data-h="0.72" aria-label="A road at different sub-zero temperatures: how much salt it takes to stop water freezing"></canvas></div>
+  <div class="center"><span class="readout" id="ro-limit">Road: −5 °C</span></div>
+  <input type="range" id="sl-limit" min="-25" max="0" step="1" value="-5" aria-label="Road temperature">
+  <div class="scale"><span>−25 °C</span><span>−12 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-limit" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Going deeper: salt for harder frosts</summary><div>
+  <p>For harder frosts, calcium chloride is used. It's a different salt. Its brine can stay liquid even at about −50 °C.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-cold" hidden>
+  <h2>Melting ice gets colder</h2>
+  <p>Melting ice takes heat. When salt melts ice, that heat has to come from somewhere: from the road, the air and the ice itself.</p>
+  <p>That's why a mix of ice and salt gets very cold. It's how ice cream was once frozen without a freezer: a pot of cream stood in a bucket of ice and salt.</p>
+  <div class="card"><canvas id="cv-cold" data-h="0.78" aria-label="A bucket of ice and a thermometer: after salt is added, the temperature drops below zero"></canvas></div>
+  <button class="chip" id="tg-cold" aria-pressed="false">More salt</button>
+  <p class="note">Exactly how many degrees it drops depends on the amounts of salt and ice. The lowest you can get is about −21 °C.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about salt and ice. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Two pans</h2>
+  <p>Someone has put salt into a pan of water. The pan is on the balcony, where it's −1 °C. Next to it is an identical pan of pure water. Which freezes first?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The salty water, because the salt cools it even more</button>
+    <button class="opt">The pure water, because it freezes at 0 °C</button>
+    <button class="opt">Both at once, because it's equally cold for both</button>
+  </div>
+  <div class="fb" hidden data-ok="Pure water freezes at 0 °C, salty water only at a lower temperature." data-no="Dissolved salt lowers the freezing point. Pure water freezes at 0 °C, but salty water needs it to be colder."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A bitterly cold night</h2>
+  <p>It's −25 °C at night. Lots of ordinary salt has been spread on an icy pavement. What will happen?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The ice will stay, because that brine would freeze too</button>
+    <button class="opt">The ice will melt, as long as there's enough salt</button>
+    <button class="opt">The ice will melt just as fast as at −5 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="The strongest brine made from ordinary salt freezes at about −21 °C. At −25 °C even that would be ice." data-no="Adding salt only helps up to a point. The strongest brine freezes at about −21 °C, so at −25 °C the ice stays."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Ice at your fingertips</h2>
+  <p>Ice cubes in a bowl are at 0 °C. You add salt and stir. What will a thermometer in the bowl show?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Above 0 °C, because the ice is melting</button>
+    <button class="opt">Still exactly 0 °C, because ice is always at 0 °C</button>
+    <button class="opt">Below 0 °C, because melting takes in heat</button>
+  </div>
+  <div class="fb" hidden data-ok="Melting ice takes heat. The ice takes it from itself and the brine too, so the whole mix gets colder." data-no="Melting doesn't give off heat, it takes it in. That's why a mix of ice and salt gets colder than 0 °C."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Slippery again</h2>
+  <p>In the morning it's −5 °C and the salted road is wet. Snow falls all day and melts on it, and it stays just as cold. By evening the water on the road freezes. Why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The salt evaporated off the road with the water</button>
+    <button class="opt">The melted snow watered down the brine</button>
+    <button class="opt">The salt got used up and stopped being salty</button>
+  </div>
+  <div class="fb" hidden data-ok="The less salt in water, the closer to 0 °C it freezes. The snow added water and the brine became too weak to cope with −5 °C." data-no="Salt doesn't vanish when ice melts, and it doesn't evaporate. The melted snow added water, the brine got weaker and froze at −5 °C."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Sand or salt</h2>
+  <p>It's −24 °C and the steps are icy. You have a bag of ordinary salt and a bag of sand. Which do you pick?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sand, because it gives a rough surface</button>
+    <button class="opt">Salt, because it melts ice however cold it is</button>
+    <button class="opt">Salt, because it will warm the steps faster than sand</button>
+  </div>
+  <div class="fb" hidden data-ok="At −24 °C ordinary salt won't melt ice. Sand won't either, but your shoes will slip less." data-no="Ordinary salt works down to about −21 °C at most, and it doesn't warm anything. Sand doesn't melt ice, but it makes it less slippery."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In 1724 Daniel Gabriel Fahrenheit described his temperature scale. For zero he took the temperature of a mix of ice, water and sal ammoniac (also a salt, but not table salt). On this scale pure water freezes at 32 °F, and 0 °F is about −18 °C.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know what salt does to ice."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Pure water freezes at 0 °C, salty water at a lower temperature. Salt doesn't heat the ice.</li>
+    <li>Where ice meets water, molecules keep swapping sides. In salty water fewer of them go back to the ice, so the ice shrinks.</li>
+    <li>The strongest brine (about 23% salt) freezes at about −21 °C. In harder frosts ordinary salt doesn't work.</li>
+    <li>Melting ice takes in heat, so a mix of ice and salt gets colder than 0 °C.</li>
+    <li>Sand doesn't melt ice, it just makes it less slippery.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Freezing-point lowering, explained by the exchange of molecules where ice meets water: https://en.wikipedia.org/wiki/Freezing-point_depression; https://www.scientificamerican.com/article/why-do-we-put-salt-on-icy/; https://www.ipm.org/amomentofscience/salt-ice/</p>
+    <p>Table salt brine: composition and freezing points, the lowest about −21 °C at about 23% salt: https://en.wikipedia.org/wiki/Brine; https://en.wikipedia.org/wiki/Sodium_chloride; table for various concentrations: https://industrialh2osolutions.com/wp-content/uploads/2019/04/Sodium-Chloride-Brine-Table.pdf</p>
+    <p>A thin layer of water on the surface of ice below 0 °C: https://en.wikipedia.org/wiki/Premelting</p>
+    <p>Road salt, its practical limit and calcium chloride: https://en.wikipedia.org/wiki/Road_salt; https://en.wikipedia.org/wiki/Calcium_chloride</p>
+    <p>Sand only gives grip: https://stormwater.pca.state.mn.us/Winter_Parking_Lot_and_Sidewalk_Maintenance_Factsheet</p>
+    <p>Ice and salt as a cooling mixture, ice cream made in a bucket: https://en.wikipedia.org/wiki/Cooling_bath; https://en.wikipedia.org/wiki/Ice_cream_maker</p>
+    <p>The Fahrenheit scale, zero from a mix of ice, water and sal ammoniac: https://en.wikipedia.org/wiki/Fahrenheit</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const deg=v=>(v<0?"−":"")+String(Math.abs(Math.round(v*10)/10))+" °C";
+// temperatura zamarzania solanki [°C] dla s% soli (dane tabelaryczne)
+const FP=[[0,0],[5,-3],[10,-6.6],[15,-10.9],[20,-16.5],[23.3,-21.1]];
+const freeze=s=>{ for(let i=1;i<FP.length;i++) if(s<=FP[i][0]) return lerp(FP[i-1][1],FP[i][1],(s-FP[i-1][0])/(FP[i][0]-FP[i-1][0])); return -21.1; };
+const need=t=>{ for(let i=1;i<FP.length;i++) if(t>=FP[i][1]) return lerp(FP[i-1][0],FP[i][0],(t-FP[i-1][1])/(FP[i][1]-FP[i-1][1])); return null; };
+const ICE="#DCEBF7", WATER="#8FB6DE", STONE="#B9B4AB";
+let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const GR=Array.from({length:46},()=>[rnd(),rnd()]);
+
+flip("s-hook","cv-hook","tg-hook",["Add salt","Start over"],"Tap to salt the ice",2600,(ctx,p)=>{
+  ctx.fillStyle="#E3EAF2"; ctx.fill(rr(8,8,344,207,18));
+  ctx.fillStyle=STONE; ctx.fill(rr(24,150,312,48,8)); ctx.strokeStyle="#9C968C"; ctx.lineWidth=2; for(const x of [128,232]){ ctx.beginPath(); ctx.moveTo(x,152); ctx.lineTo(x,196); ctx.stroke(); }
+  const m=smooth((p-.35)/.65), h=26*(1-m);
+  if(m>0){ ctx.fillStyle=WATER; ctx.globalAlpha=.75; ctx.fill(rr(24,142,312,8+2*m,4)); ctx.globalAlpha=1; }
+  if(h>1){ ctx.fillStyle=ICE; ctx.fill(rr(24,150-h,312,h,6)); ctx.strokeStyle="#A9C6DF"; ctx.lineWidth=1.5; ctx.stroke(rr(24,150-h,312,h,6)); }
+  if(p>0){ const f=smooth(p/.35); ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="#A9AEB6"; ctx.lineWidth=.8; GR.forEach(([a,b])=>{ const x=40+a*280, y=lerp(50+b*20,146-h-b*4,f), r=2.4*(1-m*.95); if(r<.3) return; ctx.fillRect(x-r,y-r,2*r,2*r); ctx.strokeRect(x-r,y-r,2*r,2*r); }); }
+  emboss(ctx,rr(250,24,86,34,12),"#FFFFFF",3); text(ctx,"−5 °C",293,41,{size:15,weight:800,align:"center",color:"#4B86C8"});
+  text(ctx,p<.05?"ice":p<.95?"salt works…":"wet, still freezing",130,41,{size:13.5,weight:800,align:"center"}); });
+
+slide("s-swap","cv-swap","swap","Swipe sideways: change the temperature",(ctx,t)=>{
+  ctx.fillStyle="#EAF2FA"; ctx.fill(rr(8,8,344,120,14)); ctx.fillStyle=ICE; ctx.fill(rr(8,128,344,122,14));
+  text(ctx,"water",40,28,{size:13,weight:800,color:C.accent}); text(ctx,"ice",30,234,{size:13,weight:800,color:"#4B7FAE"});
+  ctx.fillStyle="#6FA3D4"; for(let r=0;r<3;r++) for(let c=0;c<12;c++){ ctx.beginPath(); ctx.arc(36+c*26+(r%2)*13,146+r*26,7,0,7); ctx.fill(); }
+  ctx.fillStyle="#8FB6DE"; for(let i=0;i<14;i++){ const [a,b]=GR[i]; ctx.beginPath(); ctx.arc(94+(i%7)*36+a*16,30+Math.floor(i/7)*38+b*16,7,0,7); ctx.fill(); }
+  const off=clamp(4+t*.35,1,8), on=clamp(4-t*.2,1,8);
+  fat(ctx,120,140,120,140-30-off*8,C.hot,2+off*1.1); fat(ctx,240,106-on*8,240,138,C.accent,2+on*1.1);
+  text(ctx,"breaks away",120,240,{size:12.5,weight:800,align:"center",color:"#C8642A"}); text(ctx,"freezes on",240,240,{size:12.5,weight:800,align:"center",color:C.accent});
+},t=>[deg(t),t<0?"More molecules freeze on than break away. The ice grows and the water freezes.":t>0?"More molecules break away than freeze on. The ice shrinks and melts.":"As many molecules break away as freeze on. At 0 °C ice and water can sit side by side.",Math.sign(t)]);
+
+const X0=52,X1=336,Y0=44,Y1=236, SX=s=>lerp(X0,X1,s/23.3), SY=t=>lerp(Y0,Y1,-t/24);
+slide("s-salt","cv-salt","salt","Swipe right: more salt",(ctx,s)=>{
+  inset(ctx,8,8,344,293,16); text(ctx,"WHEN SALT WATER FREEZES",22,26,{size:12.5,weight:700,color:C.sub});
+  ctx.fillStyle="rgba(143,182,222,.35)"; ctx.beginPath(); ctx.moveTo(X0,Y0); FP.forEach(([a,t])=>ctx.lineTo(SX(a),SY(t))); ctx.lineTo(X1,Y0); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.lineTo(X1,Y1); ctx.stroke();
+  for(const t of [0,-5,-10,-15,-20]) text(ctx,(t?"−":"")+Math.abs(t)+"°",X0-8,SY(t),{size:12,align:"right",color:C.sub});
+  for(const a of [0,10,20]) text(ctx,a+"%",SX(a),Y1+16,{size:12,align:"center",color:C.sub}); text(ctx,"salt in water",X1,Y1+36,{size:12,align:"right",color:C.sub});
+  text(ctx,"water",280,66,{size:13,weight:800,align:"center",color:C.accent}); text(ctx,"ice or slush",130,212,{size:13,weight:800,align:"center",color:"#4B7FAE"});
+  ctx.setLineDash([5,5]); ctx.strokeStyle="#C8642A"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X0,SY(-5)); ctx.lineTo(X1,SY(-5)); ctx.stroke(); ctx.setLineDash([]); text(ctx,"pavement: −5 °C",X1-2,SY(-5)+12,{size:12,weight:700,align:"right",color:"#C8642A"});
+  ctx.beginPath(); FP.forEach(([a,t],i)=>i?ctx.lineTo(SX(a),SY(t)):ctx.moveTo(SX(a),SY(t))); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(SX(s),SY(freeze(s)),9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=3; ctx.stroke();
+},s=>{ const f=freeze(s), z=f<-5?1:0; return ["Salt: "+s+"%",s==0?"Pure water freezes at 0 °C. At −5 °C there's ice on the pavement.":z?`Water like this only freezes at about ${deg(f)}. The pavement is at −5 °C, so it stays liquid and the ice melts.`:`Water like this freezes at about ${deg(f)}. The pavement is at −5 °C, so there still isn't enough salt.`,z]; });
+
+slide("s-limit","cv-limit","limit","Swipe left: harder frost",(ctx,t)=>{
+  const n=need(t); ctx.fillStyle="#E3EAF2"; ctx.fill(rr(8,8,344,243,18));
+  ctx.fillStyle="#6B7078"; ctx.fill(rr(24,176,312,56,8)); ctx.fillStyle="#E9E4D6"; for(let i=0;i<5;i++) ctx.fillRect(44+i*60,202,32,4);
+  if(n===null){ ctx.fillStyle=ICE; ctx.fill(rr(24,154,312,22,6)); ctx.strokeStyle="#A9C6DF"; ctx.lineWidth=1.5; ctx.stroke(rr(24,154,312,22,6)); }
+  else { ctx.fillStyle=WATER; ctx.fill(rr(24,168,312,8,4)); }
+  text(ctx,n===null?"stays ice":"can stay liquid",180,140,{size:13,weight:800,align:"center",color:n===null?C.bad:C.ok});
+  text(ctx,"How much salt the water needs",24,34,{size:12.5,weight:700,color:C.sub}); inset(ctx,24,50,312,18,9);
+  const w=312*(n===null?1:Math.max(.05,n/23.3)); ctx.fillStyle=n===null?C.bad:C.accent; ctx.fill(rr(24,50,w,18,9));
+  text(ctx,n===null?"plain salt isn't enough":t==0?"just a pinch will do":"at least "+Math.round(n)+"%",180,90,{size:14,weight:800,align:"center",color:n===null?C.bad:C.ink});
+},t=>{ const n=need(t), z=n===null?2:t<=-10?1:0; return ["Road: "+deg(t),z==2?"Here even the strongest brine is ice. Ordinary salt won't work.":t==0?"At 0 °C just a pinch of salt is enough to start the ice melting.":z?`The water needs to be at least ${Math.round(n)}% salt. In practice that's a lot, and melting is slow.`:`The water only needs to be about ${Math.round(n)}% salt. ${t<=-7?"Salt still works, but more and more slowly.":"Salt works well here."}`,z]; });
+
+flip("s-cold","cv-cold","tg-cold",["More salt","Start over"],"Tap to add more salt",2600,(ctx,p)=>{ const q=smooth(p), t=-15*q;
+  ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,265,18));
+  const b=new Path2D(); b.moveTo(22,70); b.lineTo(196,70); b.lineTo(178,244); b.lineTo(40,244); b.closePath(); emboss(ctx,b,"#B58A5E",4); ctx.save(); ctx.clip(b);
+  ctx.fillStyle=WATER; ctx.globalAlpha=.8*q; ctx.fillRect(22,lerp(240,150,q),180,120); ctx.globalAlpha=1;
+  ctx.lineWidth=1.5; for(let i=0;i<18;i++){ const x=24+(i%5)*34+(Math.floor(i/5)%2)*14, y=88+Math.floor(i/5)*38+q*8, s=30-7*q; ctx.fillStyle=ICE; ctx.fill(rr(x,y,s,s,6)); ctx.strokeStyle="#9DBEDC"; ctx.stroke(rr(x,y,s,s,6)); } ctx.restore();
+  if(p>0&&p<1){ ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="#A9AEB6"; ctx.lineWidth=.8; GR.slice(0,26).forEach(([a,c])=>{ const y=28+c*24+p*70; ctx.fillRect(46+a*120,y,4,4); ctx.strokeRect(46+a*120,y,4,4); }); }
+  const X=288,y0=226,y1=54,Y=v=>lerp(y0,y1,(v+25)/30); inset(ctx,X-9,y1-8,18,y0-y1+14,9); ctx.fillStyle="#4B86C8"; ctx.beginPath(); ctx.arc(X,y0+14,14,0,7); ctx.fill(); ctx.fill(rr(X-5,Y(t),10,y0-Y(t)+10,5));
+  for(const v of [0,-10,-20]) text(ctx,(v?"−":"")+Math.abs(v)+"°",X+16,Y(v),{size:12,color:C.sub}); text(ctx,p<.05?"ice: 0 °C":p<1?"cooling…":"about −15 °C",X-16,Y(t),{size:13,weight:800,align:"right"});
+  text(ctx,p<.05?"just ice":"ice + salt",109,56,{size:13,weight:800,align:"center"}); });
+
+K.start();
+</script>
+</body></html>

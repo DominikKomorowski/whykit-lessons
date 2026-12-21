@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warum steht der Polarstern still?</title>
+<script type="application/json" id="meta">{"number":37,"slug":"north-star","title":{"pl":"Dlaczego Gwiazda Polarna stoi w miejscu?","en":"Why does the North Star stay put?","de":"Warum steht der Polarstern still?"},"release_date":"2027-01-06","icon":"star.fill","category":"Welt","tell":"In etwa 12.000 Jahren wird ein anderer Stern nach Norden zeigen: die Wega."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #037 · Welt</p>
+  <h1>Warum steht der Polarstern still?</h1>
+  <p>Schau abends in den Himmel und dann noch einmal gegen Morgen. Fast alle Sterne sind weitergewandert. Nur einer, der Polarstern, steht noch an derselben Stelle über demselben Schornstein.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Nachthimmel über einem Haus: Sterne ziehen auf Bögen, einer steht still"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Nacht abwarten</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Warum wandert gerade dieser eine Stern nicht über den Himmel?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">Er steht fast genau über dem Nordpol</button>
+    <button class="opt" data-i="1">Er fliegt zusammen mit der Erde durchs All</button>
+    <button class="opt" data-i="2">Er ist so weit weg, dass man keine Bewegung sieht</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Bei der Erdachse kommen wir darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-axis" hidden>
+  <h2>In Wahrheit drehen wir uns</h2>
+  <p>Die Sterne bewegen sich in einer Nacht kaum. Die Erde dreht sich, und wir mit ihr. Deshalb sieht es aus, als würde der ganze Himmel über uns kreisen.</p>
+  <p>Probier es aus: Stell dich unter eine Lampe, schau nach oben und dreh dich. Die Wände sausen vorbei, aber die Lampe über dir bleibt an ihrem Platz.</p>
+  <p>Die Erde dreht sich um ihre Achse, eine Linie von Pol zu Pol. Verlängerst du diese Linie am Nordpol nach oben, triffst du fast den Polarstern.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Erde dreht sich um ihre Achse, und der Polarstern liegt fast in ihrer Verlängerung." data-no="Dein Tipp: „{typ}“. Leider nicht. Alle Sterne sind sehr weit weg, und die Bewegung am Himmel kommt von der Drehung der Erde. Der Polarstern ist besonders, weil er fast in der Verlängerung der Erdachse liegt."></div>
+  <div class="card"><canvas id="cv-axis" data-h="0.9" aria-label="Himmel um den Polarstern: Sterne kreisen, der Polarstern bleibt fast in der Mitte"></canvas></div>
+  <div class="center"><span class="readout" id="ro-axis">Vergangen: 0 h</span></div>
+  <input type="range" id="sl-axis" min="0" max="24" step="1" value="0" aria-label="Wie viele Stunden vergangen sind">
+  <div class="scale"><span>0 h</span><span>12 h</span><span>24 h</span></div>
+  <p class="sub" id="tx-axis" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Am Tag kreisen die Sterne genauso, man sieht sie nur nicht. Eine ganze Umdrehung dauert etwa 23 Stunden und 56 Minuten.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-lat" hidden>
+  <h2>Seine Höhe verrät, wo du bist</h2>
+  <p>Am Nordpol leuchtet der Polarstern genau über dir. Je weiter südlich, desto tiefer steht er. Am Äquator liegt er knapp am Horizont, und südlich davon sieht man ihn meist nicht mehr.</p>
+  <p>Seine Höhe über dem Horizont ist fast genau der Breitengrad. Diese Zahl sagt, wie weit du vom Äquator entfernt bist: 0° am Äquator, 90° am Pol. Genau so haben Seefahrer früher ihren Breitengrad bestimmt.</p>
+  <p>Der Polarstern ist ungeheuer weit weg. Deshalb siehst du ihn von überall in derselben Richtung: Der gelbe Pfeil ist immer parallel zur Erdachse.</p>
+  <div class="card"><canvas id="cv-lat" data-h="0.82" aria-label="Ein Beobachter auf der Erde und der Winkel, unter dem er den Polarstern sieht"></canvas></div>
+  <div class="center"><span class="readout" id="ro-lat">Breite: 52°</span></div>
+  <input type="range" id="sl-lat" min="0" max="90" step="1" value="52" aria-label="Geografische Breite">
+  <div class="scale"><span>Äquator</span><span>45°</span><span>Pol</span></div>
+  <p class="sub" id="tx-lat" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-find" hidden>
+  <h2>So findest du ihn</h2>
+  <p>Anders als viele denken, ist der Polarstern nicht der hellste. Fast fünfzig Sterne leuchten stärker. Man muss wissen, wohin man schaut.</p>
+  <p>Such den Großen Wagen: sieben helle Sterne in Form eines Topfs mit Stiel. Nimm die zwei Sterne an der Topfwand gegenüber dem Stiel. Zieh eine Linie vom unteren durch den oberen und weiter, dorthin, wo der Topf offen ist. Nach etwa fünf solchen Abständen triffst du den Polarstern.</p>
+  <div class="card"><canvas id="cv-find" data-h="0.86" aria-label="Der Große Wagen und eine Linie von zwei seiner Sterne zum Polarstern"></canvas></div>
+  <button class="chip" id="tg-find" aria-pressed="false">Weg zeigen</button>
+  <p class="note">Auch der Große Wagen kreist um den Polarstern, steht also manchmal gedreht. Der Trick mit der Linie klappt immer gleich.</p>
+  <details><summary>Mehr dazu: Steht er ganz still?</summary><div>
+  <p>Nicht ganz. Von der Verlängerung der Erdachse trennt ihn weniger als 1 Grad. Er zieht also einen winzigen Kreis am Himmel, den man mit bloßem Auge kaum bemerkt.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-wobble" hidden>
+  <h2>Polarstern auf Zeit</h2>
+  <p>Die Erdachse taumelt langsam, wie die Achse eines Kreisels kurz vor dem Umfallen. Für einen ganzen Kreis braucht sie etwa 26.000 Jahre.</p>
+  <p>Deshalb zeigt die Achse mit der Zeit auf andere Sterne. Als die Pyramiden gebaut wurden, stand Thuban dem Zielpunkt der Achse am nächsten. In etwa 12.000 Jahren übernimmt die helle Wega die Rolle des Polarsterns.</p>
+  <div class="card"><canvas id="cv-wobble" data-h="0.94" aria-label="Der Kreis, den die Erdachse in 26.000 Jahren zwischen den Sternen zieht"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wobble">Jahr 2000</span></div>
+  <input type="range" id="sl-wobble" min="-5000" max="15000" step="500" value="2000" aria-label="Jahr">
+  <div class="scale"><span>5000 v. Chr.</span><span>5000</span><span>15 000</span></div>
+  <p class="sub" id="tx-wobble" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Sterne sind in der Zeichnung nur ungefähr platziert.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zum Polarstern. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Zwei Fotos</h2>
+  <p>Du fotografierst den Nordhimmel um 20 Uhr und noch einmal um 2 Uhr, vom selben Ort. Was siehst du?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Alle Sterne sind an denselben Stellen</button>
+    <button class="opt">Der Polarstern bleibt, die anderen ziehen um ihn herum</button>
+    <button class="opt">Der Polarstern wandert am weitesten, weil er am hellsten ist</button>
+  </div>
+  <div class="fb" hidden data-ok="In 6 Stunden hat die Erde eine Vierteldrehung gemacht. Der Polarstern liegt fast auf der Achse und verschiebt sich auf dem Foto kaum." data-no="Die Erde dreht sich, also wandern die Sterne. Die Ausnahme ist der Polarstern, der fast in der Verlängerung der Achse liegt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Schiff auf dem Ozean</h2>
+  <p>Ein Kapitän ohne GPS misst den Polarstern 30° über dem Horizont. Eine Woche später steht er 40° über dem Horizont. Wohin ist das Schiff gefahren?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nach Süden, näher an den Äquator</button>
+    <button class="opt">Nach Osten, am Äquator entlang</button>
+    <button class="opt">Nach Norden, näher an den Pol</button>
+  </div>
+  <div class="fb" hidden data-ok="Je näher am Pol, desto höher steht der Polarstern. Das Schiff fuhr von etwa 30° Breite auf etwa 40°." data-no="Am Äquator steht der Polarstern am Horizont, am Pol über dem Kopf. Ist er gestiegen, fuhr das Schiff nach Norden."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Suche im Gedränge</h2>
+  <p>Jemand sucht den Polarstern und nimmt einfach den hellsten Stern am Himmel. Ist das eine gute Methode?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nein, weil viele Sterne heller leuchten</button>
+    <button class="opt">Ja, weil der Polarstern der hellste ist</button>
+    <button class="opt">Ja, aber nur im Winter, wenn die Nächte lang sind</button>
+  </div>
+  <div class="fb" hidden data-ok="Fast fünfzig Sterne sind heller. Sicherer findest du ihn über den Großen Wagen." data-no="Der Polarstern ist recht hell, aber nicht der hellste. Such ihn von zwei Sternen des Großen Wagens aus."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Urlaub in Australien</h2>
+  <p>Australien liegt südlich des Äquators. Findest du dort nachts den Polarstern?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ja, er leuchtet dort genau über dir</button>
+    <button class="opt">Nein, er ist dort unter dem Horizont versteckt</button>
+    <button class="opt">Ja, aber er ist an den Südhimmel gerückt</button>
+  </div>
+  <div class="fb" hidden data-ok="Am Äquator steht der Polarstern knapp am Horizont. Weiter südlich verdeckt ihn die Erde selbst." data-no="Der Polarstern leuchtet über dem Nordpol. Südlich des Äquators verdeckt ihn die Erde, du siehst ihn also nicht."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Ein neuer Nordstern</h2>
+  <p>In etwa 12.000 Jahren zeigt die Wega statt des Polarsterns nach Norden. Was ändert sich dann?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wega und Polarstern tauschen die Plätze am Himmel</button>
+    <button class="opt">Der Polarstern erlischt und verschwindet</button>
+    <button class="opt">Die Erdachse zeigt dann woandershin</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Erdachse taumelt langsam und beschreibt einen Kreis. Nach Tausenden Jahren zeigt sie in die Nähe eines anderen Sterns." data-no="Die Sterne bleiben ungefähr, wo sie sind. Die Richtung der Erdachse ändert sich, weil sie langsam taumelt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Der Polarstern besteht eigentlich aus mehreren Sternen. Der Hauptstern ist ein Überriese, ein riesiger und sehr heller Stern, begleitet von zwei kleineren. Einen davon sieht man schon mit einem kleinen Teleskop.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt findest du Norden auch ohne Handy."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Die Sterne wandern über den Himmel, weil sich die Erde dreht.</li>
+    <li>Der Polarstern liegt fast in der Verlängerung der Erdachse, deshalb bleibt er stehen.</li>
+    <li>Seine Höhe über dem Horizont ist ungefähr der Breitengrad. Südlich des Äquators sieht man ihn meist nicht.</li>
+    <li>Er ist nicht der hellste. Zwei Sterne des Großen Wagens führen zu ihm.</li>
+    <li>Die Erdachse taumelt langsam (ein Kreis dauert etwa 26.000 Jahre), also zeigt einmal ein anderer Stern nach Norden.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Polarstern: nahe am Himmelspol, Abstand unter 1°, Höhe und geografische Breite, System aus mehreren Sternen: https://en.wikipedia.org/wiki/Polaris; https://en.wikipedia.org/wiki/Pole_star</p>
+    <p>Der Polarstern ist nicht der hellste (etwa Platz 47), Aufsuchen über den Großen Wagen: https://en.wikipedia.org/wiki/Polaris; https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/; https://en.wikipedia.org/wiki/Big_Dipper</p>
+    <p>Eine Erddrehung gegenüber den Sternen dauert 23 h 56 min: https://en.wikipedia.org/wiki/Sidereal_time</p>
+    <p>Das Taumeln der Erdachse, etwa 26.000 Jahre, Thuban und Wega: https://en.wikipedia.org/wiki/Axial_precession; https://en.wikipedia.org/wiki/Thuban; https://en.wikipedia.org/wiki/Vega</p>
+    <p>Thuban und die Zeit der Pyramiden: https://science.nasa.gov/svs/tess-shows-ancient-north-star-has-eclipses</p>
+    <p>Der Polarstern jenseits des Äquators: https://astronomy.com/science/is-polaris-visible-from-the-southern-hemisphere</p>
+    <p>Geografische Breite: https://en.wikipedia.org/wiki/Warsaw; https://en.wikipedia.org/wiki/Berlin; https://en.wikipedia.org/wiki/London</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKY="#1B2742", STAR="#F3F1E4", GOLD="#F5C02A";
+let seed=11; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const ST=Array.from({length:34},(_,i)=>[24+i*5.2+rnd()*8,rnd()*6.283,1+rnd()*1.6]); // promień, kąt, wielkość
+function dot(ctx,x,y,r,col){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=col; ctx.fill(); }
+function star(ctx,x,y,r,col=GOLD){ ctx.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4-Math.PI/2, q=i%2?r*.38:r; ctx.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)); } ctx.closePath(); ctx.fillStyle=col; ctx.fill(); }
+function sky(ctx,h){ ctx.save(); ctx.clip(rr(8,8,344,h-16,18)); ctx.fillStyle=SKY; ctx.fillRect(8,8,344,h); }
+// gwiazdy obracają się przeciwnie do wskazówek zegara
+function field(ctx,cx,cy,turn,trail){ for(const [r,a,s] of ST){ const e=a-turn; if(trail>0){ ctx.beginPath(); ctx.arc(cx,cy,r,e,e+Math.min(trail,6.283)); ctx.strokeStyle="rgba(243,241,228,.35)"; ctx.lineWidth=1.2; ctx.stroke(); } dot(ctx,cx+r*Math.cos(e),cy+r*Math.sin(e),s,STAR); } }
+
+flip("s-hook","cv-hook","tg-hook",["Nacht abwarten","Von vorn"],"Tippe: Nacht abwarten",3000,(ctx,p)=>{ const H=252, t=p*Math.PI*.8; sky(ctx,H);
+  field(ctx,180,78,t,t); star(ctx,180,78,9);
+  ctx.fillStyle="#0F1626"; ctx.fillRect(8,206,344,60); ctx.beginPath(); ctx.moveTo(110,206); ctx.lineTo(180,158); ctx.lineTo(250,206); ctx.closePath(); ctx.fill(); ctx.fillRect(124,200,112,30); ctx.fillRect(172,140,16,34); ctx.fillStyle="#F1C75B"; ctx.fill(rr(196,204,16,16,2));
+  ctx.restore(); text(ctx,p<.05?"Abend":p<.95?"Nacht läuft…":"fast Morgen",30,226,{size:13,weight:800,color:"#FFFFFF"}); text(ctx,"Polarstern",196,78,{size:12.5,weight:800,color:GOLD}); });
+
+slide("s-axis","cv-axis","axis","Wisch nach rechts: Stunden vergehen",(ctx,h)=>{ const t=h/23.934*6.283; sky(ctx,324);
+  const cx=180,cy=162; field(ctx,cx,cy,t,t); ctx.strokeStyle="rgba(245,192,42,.55)"; ctx.setLineDash([3,4]); ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy,14,0,7); ctx.stroke(); ctx.setLineDash([]); star(ctx,cx,cy,9);
+  ctx.fillStyle="rgba(27,39,66,.8)"; ctx.fill(rr(202,152,62,20,6)); ctx.restore(); text(ctx,"Polarstern",206,162,{size:12.5,weight:800,color:GOLD});
+  text(ctx,h==0?"":h==24?"volle Runde":"gedreht: "+Math.round(h/23.934*360)+"°",24,300,{size:12.5,weight:800,color:"#FFFFFF"});
+},h=>["Vergangen: "+h+" h",h==0?"Verschieb die Zeit: Was tun die Sterne, was der Polarstern?":h<24?`Nach ${h} h hat sich die Erde um etwa ${Math.round(h/23.934*360)}° gedreht. Um genauso viel sind die Sterne gewandert. Der Polarstern blieb in der Mitte.`:"Ein Tag ist um. Die Erde hat sich ganz gedreht, und die Sterne sind fast wieder am Anfang.",Math.floor(h/6)]);
+
+slide("s-lat","cv-lat","lat","Wisch nach rechts: ab nach Norden",(ctx,l)=>{ sky(ctx,295); const cx=110,cy=226,R=96,a=l*Math.PI/180;
+  ctx.fillStyle="#3E6FA5"; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fill(); ctx.fillStyle="rgba(120,170,110,.75)"; ctx.beginPath(); ctx.ellipse(cx+30,cy-40,34,20,.5,0,7); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(cx-R,cy); ctx.lineTo(cx+R,cy); ctx.stroke(); ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,24); ctx.stroke(); ctx.setLineDash([]);
+  star(ctx,cx,26,9); const px=cx+R*Math.cos(a), py=cy-R*Math.sin(a);
+  // horyzont (styczna) i kierunek na Polarną (równolegle do osi)
+  const hx=-Math.sin(a), hy=-Math.cos(a), L=62; ctx.strokeStyle="#8FD19E"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(px-hx*30,py-hy*30); ctx.lineTo(px+hx*L,py+hy*L); ctx.stroke();
+  if(py-L*1.1>20) arrow(ctx,px,py,px,py-L*1.1,GOLD,2.5); else arrow(ctx,px,py,px,24,GOLD,2.5);
+  if(l>0){ const s=Math.atan2(hy,hx); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(px,py,30,Math.min(s,-Math.PI/2),Math.max(s,-Math.PI/2)); ctx.stroke(); }
+  dot(ctx,px,py,6,"#FFFFFF"); ctx.restore();
+  text(ctx,"Polarstern",cx-16,28,{size:12.5,weight:800,align:"right",color:GOLD}); text(ctx,"Äquator",28,240,{size:12,color:"#FFFFFF"});
+  text(ctx,l+"° über Horizont",338,40,{size:14,weight:800,align:"right",color:"#FFFFFF"}); text(ctx,"Horizont",338,268,{size:12,weight:700,align:"right",color:"#8FD19E"}); ctx.strokeStyle="#8FD19E"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(250,268); ctx.lineTo(276,268); ctx.stroke();
+},l=>["Breite: "+l+"°",l<1?"Äquator. Der Polarstern liegt direkt am Horizont und ist schwer zu sehen.":l>89?"Nordpol. Der Polarstern leuchtet genau über dem Kopf.":l>=50&&l<=54?`In Berlin sieht es fast genauso aus (etwa 52,5°). Der Polarstern steht etwas höher als auf halbem Weg vom Horizont zum Punkt über dir.`:`Der Polarstern steht etwa ${l}° über dem Horizont. So groß ist auch die geografische Breite.`,l<3?0:l>87?2:1]);
+
+// Wielki Wóz: Dubhe, Merak, Phecda, Megrez, Alioth, Mizar, Alkaid
+const WZ=[[226,236],[231,268],[184,275],[173,248],[138,248],[109,241],[78,260]];
+flip("s-find","cv-find","tg-find",["Weg zeigen","Weg ausblenden"],"Tippe für den Weg zum Polarstern",1600,(ctx,p)=>{ sky(ctx,310); const [A,B]=[WZ[0],WZ[1]], vx=A[0]-B[0], vy=A[1]-B[1], P=[A[0]+vx*5.2,A[1]+vy*5.2];
+  for(let i=0;i<26;i++){ const [r,a,s]=ST[i]; dot(ctx,20+(r*37)%320,20+(a*47)%270,s*.55,"rgba(243,241,228,.55)"); }
+  ctx.strokeStyle="rgba(156,192,255,.6)"; ctx.lineWidth=1.5; ctx.beginPath(); [0,1,2,3,0].forEach((k,i)=>i?ctx.lineTo(...WZ[k]):ctx.moveTo(...WZ[k])); [3,4,5,6].forEach((k,i)=>i?ctx.lineTo(...WZ[k]):ctx.moveTo(...WZ[k])); ctx.stroke();
+  WZ.forEach((w,i)=>dot(ctx,...w,i<2&&p>0?5:3.6,i<2&&p>0?GOLD:STAR));
+  if(p>0){ ctx.strokeStyle=GOLD; ctx.lineWidth=2; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(lerp(A[0],P[0],p),lerp(A[1],P[1],p)); ctx.stroke(); ctx.setLineDash([]); for(let k=1;k<=5;k++) if(p>=k/5.2) dot(ctx,A[0]+vx*k,A[1]+vy*k,3,GOLD); }
+  p>=1?star(ctx,...P,10):dot(ctx,...P,3.2,STAR); ctx.restore();
+  text(ctx,"Großer Wagen",130,218,{size:13,weight:800,align:"center",color:"#9CC0FF"}); if(p>=1) text(ctx,"Polarstern",P[0]-16,P[1],{size:13,weight:800,align:"right",color:GOLD}); if(p>=1) text(ctx,"ca. 5-mal",240,150,{size:12.5,weight:800,color:GOLD}); });
+
+// koło precesji: rok 2100 u góry (Polarna), pełny obrót 25 800 lat
+const near=(n,y)=>n=="Polarstern"?y>=1500&&y<=2500:n=="Thuban"?y>=-3500&&y<=-2000:y>=13000;
+const OB=[["Polarstern",2100,0],["Thuban",-2800,-4],["Wega",14000,22]], ang=y=>-Math.PI/2-(y-2100)/25800*6.283;
+slide("s-wobble","cv-wobble","wobble","Wisch zur Seite: Jahrtausende",(ctx,y)=>{ sky(ctx,338); const cx=180,cy=172,R=104;
+  for(let i=0;i<28;i++){ const [r,a,s]=ST[i]; dot(ctx,16+(r*41)%328,18+(a*53)%300,s*.5,"rgba(243,241,228,.45)"); }
+  ctx.strokeStyle="rgba(156,192,255,.55)"; ctx.lineWidth=1.8; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke(); ctx.setLineDash([]);
+  const a=ang(y); ctx.strokeStyle=GOLD; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)); ctx.stroke(); dot(ctx,cx+R*Math.cos(a),cy+R*Math.sin(a),6,"#FFFFFF");
+  for(const [n,yy,d] of OB){ const b=ang(yy), x=cx+(R+d)*Math.cos(b), z=cy+(R+d)*Math.sin(b), nr=near(n,y); star(ctx,x,z,nr?11:8,nr?GOLD:STAR); const tx=n=="Polarstern"?[x+16,z-10,"left"]:n=="Thuban"?[x+12,z-14,"left"]:[x-16,z,"right"]; text(ctx,n,tx[0],tx[1],{size:13,weight:800,align:tx[2],color:nr?GOLD:STAR}); }
+  dot(ctx,cx,cy,4,C.accent); ctx.restore(); text(ctx,"Ziel der Erdachse",338,312,{size:12,align:"right",color:"#FFFFFF"}); dot(ctx,206,312,5,"#FFFFFF");
+},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 v. Chr.":-y+" v. Chr."):String(y); return ["Jahr "+yr,!n?"Die Achse zeigt zwischen diese Sterne. Keiner zeigt dann Norden so gut an wie heute der Polarstern.":n[0]=="Polarstern"?"In diesen Jahrhunderten zielt die Achse nahe am Polarstern vorbei. Am nächsten kommt sie ihm um 2100.":n[0]=="Thuban"?(y==-2500?"Damals begann man in Ägypten, Pyramiden zu bauen. ":"")+"Nach Norden zeigte Thuban, ein schwächerer Stern als der Polarstern.":"Nach Norden zeigt dann die Wega, einer der hellsten Sterne. So nah an der Achse wie heute der Polarstern ist sie aber nicht.",n?n[0]:"-"]; });
+
+K.start();
+</script>
+</body></html>

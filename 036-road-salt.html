@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego sól roztapia lód?</title>
+<script type="application/json" id="meta">{"number":36,"slug":"road-salt","title":{"pl":"Dlaczego sól roztapia lód?","en":"Why does salt melt ice?"},"release_date":"2027-01-05","icon":"snowflake","category":"Świat","tell":"Lód posypany solą topi się, ale sam robi się przy tym jeszcze zimniejszy."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #036 · Świat</p>
+  <h1>Dlaczego sól roztapia lód?</h1>
+  <p>Jest −5 °C, chodnik pokrywa lód. Ktoś sypie na niego garść soli i po pewnym czasie zamiast lodu jest mokra breja. A termometr za oknem dalej pokazuje −5 °C.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Chodnik pokryty lodem przy −5 °C, po posypaniu solą lód zamienia się w wodę"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Posyp solą</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Jak sól topi lód, skoro na dworze dalej jest mróz?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Rozgrzewa się, gdy dotyka lodu</button>
+    <button class="opt" data-i="1">Wyciąga z lodu wodę jak gąbka</button>
+    <button class="opt" data-i="2">Miesza się z wodą, a ta trudniej zamarza</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy słonej wodzie.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-swap" hidden>
+  <h2>Na lodzie ciągle trwa ruch</h2>
+  <p>Lód i woda to te same cząsteczki. W lodzie są równo ułożone, w wodzie pływają luźno.</p>
+  <p>Tam, gdzie lód styka się z wodą, cząsteczki bez przerwy zmieniają stronę. Jedne odrywają się od lodu, inne się do niego przyklejają. Temperatura decyduje, których jest więcej.</p>
+  <div class="card"><canvas id="cv-swap" data-h="0.72" aria-label="Granica lodu i wody: strzałki pokazują, ile cząsteczek odrywa się i ile przymarza"></canvas></div>
+  <div class="center"><span class="readout" id="ro-swap">0 °C</span></div>
+  <input type="range" id="sl-swap" min="-10" max="10" step="1" value="0" aria-label="Temperatura lodu i wody">
+  <div class="scale"><span>−10 °C</span><span>0 °C</span><span>10 °C</span></div>
+  <p class="sub" id="tx-swap" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Tu woda jest czysta, bez soli. Rysunek jest uproszczony.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-salt" hidden>
+  <h2>Sól psuje równowagę</h2>
+  <p>Na lodzie tuż poniżej zera zwykle jest bardzo cienka warstwa wody. Sól rozpuszcza się w niej i powstaje solanka, czyli słona woda.</p>
+  <p>Sól rozpada się w wodzie na bardzo małe cząstki (jony). Zajmują one część miejsca, więc do lodu wraca mniej cząsteczek wody. Od lodu odrywa się ich tyle samo co przedtem. Lodu ubywa, choć jest mróz.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Słona woda zamarza dopiero w niższej temperaturze, więc przy −5 °C może zostać wodą." data-no="Twój typ: „{typ}”. To nie to. Sól nie grzeje i nie wsysa wody. Rozpuszcza się w niej, a słona woda zamarza dopiero w niższej temperaturze."></div>
+  <div class="card"><canvas id="cv-salt" data-h="0.86" aria-label="Wykres: im więcej soli w wodzie, tym niższa temperatura zamarzania"></canvas></div>
+  <div class="center"><span class="readout" id="ro-salt">Sól: 0%</span></div>
+  <input type="range" id="sl-salt" min="0" max="23" step="1" value="0" aria-label="Ile soli jest w wodzie, w procentach">
+  <div class="scale"><span>0%</span><span>12%</span><span>23%</span></div>
+  <p class="sub" id="tx-salt" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Procent mówi, jaką część masy solanki stanowi sól. 10% to 10 g soli w 100 g solanki.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-limit" hidden>
+  <h2>Kiedy sól nie pomoże</h2>
+  <p>Im większy mróz, tym więcej soli musi być w wodzie, żeby nie zamarzła. Najsilniejszy mróz wytrzymuje solanka, w której sól stanowi ok. 23%. Zamarza dopiero przy ok. −21 °C.</p>
+  <p>Gdy jest jeszcze zimniej, zwykła sól lodu nie stopi. W praktyce słabo działa już przy ok. −10 °C: potrzeba jej dużo, a lód topi się bardzo wolno.</p>
+  <p>Wtedy lepszy jest piasek. Lodu nie topi wcale, ale robi szorstką powierzchnię, więc buty i opony mniej się ślizgają.</p>
+  <div class="card"><canvas id="cv-limit" data-h="0.72" aria-label="Droga przy różnym mrozie: ile soli trzeba, żeby woda nie zamarzła"></canvas></div>
+  <div class="center"><span class="readout" id="ro-limit">Droga: −5 °C</span></div>
+  <input type="range" id="sl-limit" min="-25" max="0" step="1" value="-5" aria-label="Temperatura drogi">
+  <div class="scale"><span>−25 °C</span><span>−12 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-limit" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Głębiej: sól na większy mróz</summary><div>
+  <p>Na większy mróz używa się chlorku wapnia. To inna sól. Jej solanka może zostać płynna nawet przy ok. −50 °C.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-cold" hidden>
+  <h2>Topiący się lód robi się zimniejszy</h2>
+  <p>Żeby stopić lód, trzeba ciepła. Gdy sól topi lód, to ciepło skądś musi przyjść: z drogi, z powietrza i z samego lodu.</p>
+  <p>Dlatego mieszanka lodu z solą mocno się ochładza. Tak kiedyś mrożono lody bez zamrażarki: naczynie ze śmietanką stało w wiadrze z lodem i solą.</p>
+  <div class="card"><canvas id="cv-cold" data-h="0.78" aria-label="Wiadro z lodem i termometr: po dodaniu soli temperatura spada poniżej zera"></canvas></div>
+  <button class="chip" id="tg-cold" aria-pressed="false">Dosyp soli</button>
+  <p class="note">Ile dokładnie stopni ubędzie, zależy od ilości soli i lodu. Najniżej można zejść do ok. −21 °C.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o sól i lód. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Dwa garnki</h2>
+  <p>Do wody w garnku trafiła sól. Garnek stoi na balkonie, gdzie jest −1 °C. Obok stoi taki sam garnek z czystą wodą. Co zamarznie wcześniej?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Słona woda, bo sól ją dodatkowo chłodzi</button>
+    <button class="opt">Czysta woda, bo zamarza już przy 0 °C</button>
+    <button class="opt">Obie naraz, bo mróz jest ten sam</button>
+  </div>
+  <div class="fb" hidden data-ok="Czysta woda zamarza przy 0 °C, a słona dopiero w niższej temperaturze." data-no="Rozpuszczona sól obniża temperaturę zamarzania. Czysta woda zamarza przy 0 °C, a słona potrzebuje większego mrozu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Bardzo mroźna noc</h2>
+  <p>W nocy jest −25 °C. Na oblodzony chodnik wysypano dużo zwykłej soli. Co się stanie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Lód zostanie, bo taka solanka też by zamarzła</button>
+    <button class="opt">Lód stopi się, byle soli było odpowiednio dużo</button>
+    <button class="opt">Lód stopi się tak samo szybko jak przy −5 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="Najmocniejsza solanka ze zwykłej soli zamarza przy ok. −21 °C. Przy −25 °C nawet ona byłaby lodem." data-no="Dosypywanie soli pomaga tylko do pewnej granicy. Najmocniejsza solanka zamarza przy ok. −21 °C, więc przy −25 °C lód zostaje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Lód pod palcami</h2>
+  <p>Kostki lodu w misce mają 0 °C. Dosypujesz do nich soli i mieszasz. Co pokaże termometr w misce?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Więcej niż 0 °C, bo lód się topi</button>
+    <button class="opt">Dalej równe 0 °C, bo lód zawsze tyle ma</button>
+    <button class="opt">Mniej niż 0 °C, bo topienie zabiera ciepło</button>
+  </div>
+  <div class="fb" hidden data-ok="Topienie lodu wymaga ciepła. Lód bierze je też z siebie i z solanki, więc całość się ochładza." data-no="Topienie nie grzeje, tylko zabiera ciepło. Dlatego mieszanka lodu z solą robi się zimniejsza niż 0 °C."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Znowu ślisko</h2>
+  <p>Rano jest −5 °C i posolona droga jest mokra. Przez dzień pada śnieg i topi się na niej, a mróz zostaje. Wieczorem woda na drodze zamarza. Dlaczego?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sól wyparowała z drogi razem z wodą</button>
+    <button class="opt">Stopiony śnieg rozcieńczył solankę</button>
+    <button class="opt">Sól zużyła się i przestała być słona</button>
+  </div>
+  <div class="fb" hidden data-ok="Im mniej soli w wodzie, tym bliżej 0 °C zamarza. Śnieg dolał wody i solanka zrobiła się za słaba, żeby wytrzymać −5 °C." data-no="Sól nie znika przy topieniu ani nie paruje. Stopiony śnieg dolał wody, solanka zrobiła się słabsza i zamarzła już przy −5 °C."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Piasek czy sól</h2>
+  <p>Jest −24 °C, a schody są oblodzone. Masz worek zwykłej soli i worek piasku. Co wybrać?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Piasek, bo da szorstką powierzchnię</button>
+    <button class="opt">Sól, bo topi lód przy każdym mrozie</button>
+    <button class="opt">Sól, bo ogrzeje schody szybciej niż piasek</button>
+  </div>
+  <div class="fb" hidden data-ok="Przy −24 °C zwykła sól lodu nie stopi. Piasek też go nie stopi, ale buty będą się mniej ślizgać." data-no="Zwykła sól działa najdalej do ok. −21 °C i niczego nie ogrzewa. Piasek nie topi lodu, ale robi go mniej śliskim."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>W 1724 r. Daniel Gabriel Fahrenheit opisał swoją skalę temperatury. Za zero przyjął temperaturę mieszanki lodu, wody i salmiaku (to też sól, ale nie kuchenna). Na tej skali czysta woda zamarza przy 32 °F, a 0 °F to ok. −18 °C.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, co sól robi z lodem."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Czysta woda zamarza przy 0 °C, a słona w niższej temperaturze. Sól nie grzeje lodu.</li>
+    <li>Na granicy lodu i wody cząsteczki ciągle zmieniają stronę. W słonej wodzie mniej ich wraca do lodu, więc lodu ubywa.</li>
+    <li>Najmocniejsza solanka (ok. 23% soli) zamarza przy ok. −21 °C. Na większy mróz zwykła sól nie działa.</li>
+    <li>Topienie lodu zabiera ciepło, dlatego mieszanka lodu z solą robi się zimniejsza niż 0 °C.</li>
+    <li>Piasek nie topi lodu, tylko zmniejsza poślizg.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Obniżenie temperatury zamarzania i wyjaśnienie przez wymianę cząsteczek na granicy lodu i wody: https://en.wikipedia.org/wiki/Freezing-point_depression; https://www.scientificamerican.com/article/why-do-we-put-salt-on-icy/; https://www.ipm.org/amomentofscience/salt-ice/</p>
+    <p>Solanka z soli kuchennej: skład i temperatury zamarzania, najniższa ok. −21 °C przy ok. 23% soli: https://en.wikipedia.org/wiki/Brine; https://en.wikipedia.org/wiki/Sodium_chloride; tabela dla różnych stężeń: https://industrialh2osolutions.com/wp-content/uploads/2019/04/Sodium-Chloride-Brine-Table.pdf</p>
+    <p>Cienka warstwa wody na powierzchni lodu poniżej 0 °C: https://en.wikipedia.org/wiki/Premelting</p>
+    <p>Sól drogowa, praktyczna granica działania i chlorek wapnia: https://en.wikipedia.org/wiki/Road_salt; https://en.wikipedia.org/wiki/Calcium_chloride</p>
+    <p>Piasek daje tylko przyczepność: https://stormwater.pca.state.mn.us/Winter_Parking_Lot_and_Sidewalk_Maintenance_Factsheet</p>
+    <p>Mieszanka lodu z solą jako mieszanina chłodząca, lody robione w wiadrze: https://en.wikipedia.org/wiki/Cooling_bath; https://en.wikipedia.org/wiki/Ice_cream_maker</p>
+    <p>Skala Fahrenheita, zero z mieszanki lodu, wody i salmiaku: https://en.wikipedia.org/wiki/Fahrenheit</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const deg=v=>(v<0?"−":"")+String(Math.abs(Math.round(v*10)/10)).replace(".",",")+" °C";
+// temperatura zamarzania solanki [°C] dla s% soli (dane tabelaryczne)
+const FP=[[0,0],[5,-3],[10,-6.6],[15,-10.9],[20,-16.5],[23.3,-21.1]];
+const freeze=s=>{ for(let i=1;i<FP.length;i++) if(s<=FP[i][0]) return lerp(FP[i-1][1],FP[i][1],(s-FP[i-1][0])/(FP[i][0]-FP[i-1][0])); return -21.1; };
+const need=t=>{ for(let i=1;i<FP.length;i++) if(t>=FP[i][1]) return lerp(FP[i-1][0],FP[i][0],(t-FP[i-1][1])/(FP[i][1]-FP[i-1][1])); return null; };
+const ICE="#DCEBF7", WATER="#8FB6DE", STONE="#B9B4AB";
+let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const GR=Array.from({length:46},()=>[rnd(),rnd()]);
+
+flip("s-hook","cv-hook","tg-hook",["Posyp solą","Od początku"],"Stuknij, żeby posypać lód solą",2600,(ctx,p)=>{
+  ctx.fillStyle="#E3EAF2"; ctx.fill(rr(8,8,344,207,18));
+  ctx.fillStyle=STONE; ctx.fill(rr(24,150,312,48,8)); ctx.strokeStyle="#9C968C"; ctx.lineWidth=2; for(const x of [128,232]){ ctx.beginPath(); ctx.moveTo(x,152); ctx.lineTo(x,196); ctx.stroke(); }
+  const m=smooth((p-.35)/.65), h=26*(1-m);
+  if(m>0){ ctx.fillStyle=WATER; ctx.globalAlpha=.75; ctx.fill(rr(24,142,312,8+2*m,4)); ctx.globalAlpha=1; }
+  if(h>1){ ctx.fillStyle=ICE; ctx.fill(rr(24,150-h,312,h,6)); ctx.strokeStyle="#A9C6DF"; ctx.lineWidth=1.5; ctx.stroke(rr(24,150-h,312,h,6)); }
+  if(p>0){ const f=smooth(p/.35); ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="#A9AEB6"; ctx.lineWidth=.8; GR.forEach(([a,b])=>{ const x=40+a*280, y=lerp(50+b*20,146-h-b*4,f), r=2.4*(1-m*.95); if(r<.3) return; ctx.fillRect(x-r,y-r,2*r,2*r); ctx.strokeRect(x-r,y-r,2*r,2*r); }); }
+  emboss(ctx,rr(250,24,86,34,12),"#FFFFFF",3); text(ctx,"−5 °C",293,41,{size:15,weight:800,align:"center",color:"#4B86C8"});
+  text(ctx,p<.05?"lód":p<.95?"sól działa…":"mokro, a dalej mróz",130,41,{size:13.5,weight:800,align:"center"}); });
+
+slide("s-swap","cv-swap","swap","Przesuń palcem w bok: zmień temperaturę",(ctx,t)=>{
+  ctx.fillStyle="#EAF2FA"; ctx.fill(rr(8,8,344,120,14)); ctx.fillStyle=ICE; ctx.fill(rr(8,128,344,122,14));
+  text(ctx,"woda",40,28,{size:13,weight:800,color:C.accent}); text(ctx,"lód",30,234,{size:13,weight:800,color:"#4B7FAE"});
+  ctx.fillStyle="#6FA3D4"; for(let r=0;r<3;r++) for(let c=0;c<12;c++){ ctx.beginPath(); ctx.arc(36+c*26+(r%2)*13,146+r*26,7,0,7); ctx.fill(); }
+  ctx.fillStyle="#8FB6DE"; for(let i=0;i<14;i++){ const [a,b]=GR[i]; ctx.beginPath(); ctx.arc(94+(i%7)*36+a*16,30+Math.floor(i/7)*38+b*16,7,0,7); ctx.fill(); }
+  const off=clamp(4+t*.35,1,8), on=clamp(4-t*.2,1,8);
+  fat(ctx,120,140,120,140-30-off*8,C.hot,2+off*1.1); fat(ctx,240,106-on*8,240,138,C.accent,2+on*1.1);
+  text(ctx,"odrywa się",120,240,{size:12.5,weight:800,align:"center",color:"#C8642A"}); text(ctx,"przymarza",240,240,{size:12.5,weight:800,align:"center",color:C.accent});
+},t=>[deg(t),t<0?"Więcej cząsteczek przymarza, niż się odrywa. Lodu przybywa, woda zamarza.":t>0?"Więcej cząsteczek się odrywa, niż przymarza. Lodu ubywa, lód się topi.":"Tyle samo cząsteczek się odrywa, ile przymarza. Przy 0 °C lód i woda mogą być obok siebie.",Math.sign(t)]);
+
+const X0=52,X1=336,Y0=44,Y1=236, SX=s=>lerp(X0,X1,s/23.3), SY=t=>lerp(Y0,Y1,-t/24);
+slide("s-salt","cv-salt","salt","Przesuń palcem w prawo: więcej soli",(ctx,s)=>{
+  inset(ctx,8,8,344,293,16); text(ctx,"KIEDY ZAMARZA SŁONA WODA",22,26,{size:12.5,weight:700,color:C.sub});
+  ctx.fillStyle="rgba(143,182,222,.35)"; ctx.beginPath(); ctx.moveTo(X0,Y0); FP.forEach(([a,t])=>ctx.lineTo(SX(a),SY(t))); ctx.lineTo(X1,Y0); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.lineTo(X1,Y1); ctx.stroke();
+  for(const t of [0,-5,-10,-15,-20]) text(ctx,(t?"−":"")+Math.abs(t)+"°",X0-8,SY(t),{size:12,align:"right",color:C.sub});
+  for(const a of [0,10,20]) text(ctx,a+"%",SX(a),Y1+16,{size:12,align:"center",color:C.sub}); text(ctx,"sól w wodzie",X1,Y1+36,{size:12,align:"right",color:C.sub});
+  text(ctx,"woda",280,66,{size:13,weight:800,align:"center",color:C.accent}); text(ctx,"lód albo breja",130,212,{size:13,weight:800,align:"center",color:"#4B7FAE"});
+  ctx.setLineDash([5,5]); ctx.strokeStyle="#C8642A"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X0,SY(-5)); ctx.lineTo(X1,SY(-5)); ctx.stroke(); ctx.setLineDash([]); text(ctx,"chodnik: −5 °C",X1-2,SY(-5)+12,{size:12,weight:700,align:"right",color:"#C8642A"});
+  ctx.beginPath(); FP.forEach(([a,t],i)=>i?ctx.lineTo(SX(a),SY(t)):ctx.moveTo(SX(a),SY(t))); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(SX(s),SY(freeze(s)),9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=3; ctx.stroke();
+},s=>{ const f=freeze(s), z=f<-5?1:0; return ["Sól: "+s+"%",s==0?"Czysta woda zamarza przy 0 °C. Przy −5 °C na chodniku jest lód.":z?`Taka woda zamarza dopiero przy ok. ${deg(f)}. Na chodniku jest −5 °C, więc zostaje płynna i lód się topi.`:`Taka woda zamarza przy ok. ${deg(f)}. Na chodniku jest −5 °C, więc soli jest jeszcze za mało.`,z]; });
+
+slide("s-limit","cv-limit","limit","Przesuń palcem w lewo: większy mróz",(ctx,t)=>{
+  const n=need(t); ctx.fillStyle="#E3EAF2"; ctx.fill(rr(8,8,344,243,18));
+  ctx.fillStyle="#6B7078"; ctx.fill(rr(24,176,312,56,8)); ctx.fillStyle="#E9E4D6"; for(let i=0;i<5;i++) ctx.fillRect(44+i*60,202,32,4);
+  if(n===null){ ctx.fillStyle=ICE; ctx.fill(rr(24,154,312,22,6)); ctx.strokeStyle="#A9C6DF"; ctx.lineWidth=1.5; ctx.stroke(rr(24,154,312,22,6)); }
+  else { ctx.fillStyle=WATER; ctx.fill(rr(24,168,312,8,4)); }
+  text(ctx,n===null?"zostaje lód":"może zostać płynne",180,140,{size:13,weight:800,align:"center",color:n===null?C.bad:C.ok});
+  text(ctx,"Ile soli musi być w wodzie",24,34,{size:12.5,weight:700,color:C.sub}); inset(ctx,24,50,312,18,9);
+  const w=312*(n===null?1:Math.max(.05,n/23.3)); ctx.fillStyle=n===null?C.bad:C.accent; ctx.fill(rr(24,50,w,18,9));
+  text(ctx,n===null?"zwykła sól nie wystarczy":t==0?"wystarczy odrobina":"co najmniej "+Math.round(n)+"%",180,90,{size:14,weight:800,align:"center",color:n===null?C.bad:C.ink});
+},t=>{ const n=need(t), z=n===null?2:t<=-10?1:0; return ["Droga: "+deg(t),z==2?"Tu nawet najmocniejsza solanka jest lodem. Zwykła sól nie zadziała.":t==0?"Przy 0 °C lód topi się już od odrobiny soli.":z?`Woda musi mieć co najmniej ${Math.round(n)}% soli. W praktyce to dużo, a topienie idzie wolno.`:`Wystarczy, że woda ma ok. ${Math.round(n)}% soli. ${t<=-7?"Sól jeszcze działa, ale coraz wolniej.":"Sól działa tu dobrze."}`,z]; });
+
+flip("s-cold","cv-cold","tg-cold",["Dosyp soli","Od początku"],"Stuknij, żeby dosypać soli",2600,(ctx,p)=>{ const q=smooth(p), t=-15*q;
+  ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,265,18));
+  const b=new Path2D(); b.moveTo(22,70); b.lineTo(196,70); b.lineTo(178,244); b.lineTo(40,244); b.closePath(); emboss(ctx,b,"#B58A5E",4); ctx.save(); ctx.clip(b);
+  ctx.fillStyle=WATER; ctx.globalAlpha=.8*q; ctx.fillRect(22,lerp(240,150,q),180,120); ctx.globalAlpha=1;
+  ctx.lineWidth=1.5; for(let i=0;i<18;i++){ const x=24+(i%5)*34+(Math.floor(i/5)%2)*14, y=88+Math.floor(i/5)*38+q*8, s=30-7*q; ctx.fillStyle=ICE; ctx.fill(rr(x,y,s,s,6)); ctx.strokeStyle="#9DBEDC"; ctx.stroke(rr(x,y,s,s,6)); } ctx.restore();
+  if(p>0&&p<1){ ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="#A9AEB6"; ctx.lineWidth=.8; GR.slice(0,26).forEach(([a,c])=>{ const y=28+c*24+p*70; ctx.fillRect(46+a*120,y,4,4); ctx.strokeRect(46+a*120,y,4,4); }); }
+  const X=288,y0=226,y1=54,Y=v=>lerp(y0,y1,(v+25)/30); inset(ctx,X-9,y1-8,18,y0-y1+14,9); ctx.fillStyle="#4B86C8"; ctx.beginPath(); ctx.arc(X,y0+14,14,0,7); ctx.fill(); ctx.fill(rr(X-5,Y(t),10,y0-Y(t)+10,5));
+  for(const v of [0,-10,-20]) text(ctx,(v?"−":"")+Math.abs(v)+"°",X+16,Y(v),{size:12,color:C.sub}); text(ctx,p<.05?"lód: 0 °C":p<1?"stygnie…":"ok. −15 °C",X-16,Y(t),{size:13,weight:800,align:"right"});
+  text(ctx,p<.05?"sam lód":"lód i sól",109,56,{size:13,weight:800,align:"center"}); });
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>What stops a lift if its rope snaps?</title>
+<script type="application/json" id="meta">{"number":38,"slug":"lift-brake","title":{"pl":"Co zatrzyma windę, gdy pęknie lina?","en":"What stops a lift if its rope snaps?"},"release_date":"2027-01-07","icon":"arrow.up.arrow.down","category":"Home","tell":"A lift in a block of flats usually hangs on several ropes, and any one of them could hold it on its own."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #038 · Home</p>
+  <h1>What stops a lift if its rope snaps?</h1>
+  <p>In films the rope snaps and the lift drops like a stone. In a real building, even if every rope broke, the car would stop after a short distance. And it needs no electricity, no computer and nobody's help.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.8" aria-label="A lift shaft: the car starts to fall and stops on the rails"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Cut the ropes</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>What stops a lift car that starts to fall?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">A cushion of compressed air at the bottom of the shaft</button>
+    <button class="opt" data-i="1">Wedges under the car that clamp onto the rails</button>
+    <button class="opt" data-i="2">A motor at the top that starts turning backwards</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the wedges.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-ropes" hidden>
+  <h2>The car isn't hanging by a thread</h2>
+  <p>A typical lift hangs on several steel ropes at once. The safety margin is so big that one rope could hold a full car.</p>
+  <p>At the other end of the ropes hangs a counterweight, a heavy block. It weighs as much as the empty car plus roughly half the maximum load. So the motor doesn't lift the whole car, only the difference.</p>
+  <div class="card"><canvas id="cv-ropes" data-h="0.86" aria-label="The car and counterweight at two ends of the ropes, with different numbers of people in the car"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ropes">In the lift: 2 people</span></div>
+  <input type="range" id="sl-ropes" min="0" max="8" step="1" value="2" aria-label="Number of people in the car">
+  <div class="scale"><span>0</span><span>4</span><span>8 people</span></div>
+  <p class="sub" id="tx-ropes" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Example: a lift for 8 people. There are other kinds too, such as hydraulic lifts, pushed up by a piston.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-power" hidden>
+  <h2>No power means braking</h2>
+  <p>There's a brake next to the motor. Strong springs constantly press its shoes against a drum, a turning cylinder.</p>
+  <p>For the lift to move, an electromagnet (a magnet that only works with current) has to pull the shoes away. When the power goes, the magnet lets go and the springs brake by themselves. So in a power cut the lift stays put instead of moving off on its own.</p>
+  <div class="card"><canvas id="cv-power" data-h="0.8" aria-label="The brake by the motor: with power the shoes are held back, without it the springs press them on"></canvas></div>
+  <button class="chip" id="tg-power" aria-pressed="false">Cut the power</button>
+  <p class="note">The drawing is simplified.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-gov" hidden>
+  <h2>The speed guard</h2>
+  <p>What if the car still goes down too fast? A speed governor watches for that: a wheel with weights. A separate thin rope fixed to the car turns it.</p>
+  <p>The faster it spins, the further the weights swing outwards. You feel the same on a merry-go-round. At too high a speed they snag on a catch and the wheel stops. The rope stops too and yanks a lever on the car. That sets off the wedges.</p>
+  <div class="card"><canvas id="cv-gov" data-h="0.84" aria-label="Speed governor: the weights swing out and, at too high a speed, lock the wheel"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gov">Speed: 100%</span></div>
+  <input type="range" id="sl-gov" min="0" max="130" step="5" value="100" aria-label="Car speed as a percentage of normal speed">
+  <div class="scale"><span>stopped</span><span>65%</span><span>130%</span></div>
+  <p class="sub" id="tx-gov" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">100% is this lift's normal speed. The wedges can engage at 115% at the earliest.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-wedge" hidden>
+  <h2>Wedges that tighten by themselves</h2>
+  <p>The car runs between two steel rails. Under it, beside each rail, a wedge sits in a slanted housing.</p>
+  <p>When the lever pulls a wedge up, it touches the rail. The car is still moving down, so friction drags the wedge into the slanted housing and presses it harder and harder.</p>
+  <p>In a typical lift, springs limit this pressure. So the car brakes over a short distance rather than with a single jolt. No electricity is needed.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The car runs on steel rails, and the wedges clamp onto them by themselves." data-no="Your guess: “{typ}”. Not quite. The air escapes round the sides, and with no ropes the motor has nothing to pull. The car is held by wedges that clamp onto the rails by themselves."></div>
+  <div class="card"><canvas id="cv-wedge" data-h="0.9" aria-label="Cross-section of a wedge between the car and the rail: the car slides down and the wedge goes in deeper"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wedge">Wedge: loose</span></div>
+  <input type="range" id="sl-wedge" min="0" max="100" step="5" value="0" aria-label="How far the wedge has gone into its housing">
+  <div class="scale"><span>loose</span><span>touching</span><span>clamped</span></div>
+  <p class="sub" id="tx-wedge" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Going deeper: what's at the bottom of the shaft?</summary><div>
+  <p>At the bottom are buffers: springs or oil-filled pistons. They soften the bump if the car goes a bit too low. They're the last safeguard, not the main one.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about lift safety. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>One rope has snapped</h2>
+  <p>A lift hangs on five ropes. One of them breaks. What happens to a full car?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It starts to fall, because the load is too heavy</button>
+    <button class="opt">It tilts and jams sideways in the shaft</button>
+    <button class="opt">It stays put, because the other ropes hold it</button>
+  </div>
+  <div class="fb" hidden data-ok="There are several ropes with a big safety margin. Even one could hold a full car." data-no="The car doesn't depend on one rope. The other four hold it with plenty to spare."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A power cut in the building</h2>
+  <p>You're in a lift when the whole building loses power. What will the brake by the motor do?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">It clamps on, as nothing holds back the springs</button>
+    <button class="opt">It lets go, as it can't brake without power</button>
+    <button class="opt">Nothing, as it only works after all the ropes break</button>
+  </div>
+  <div class="fb" hidden data-ok="Without current the electromagnet lets go and the springs press the shoes on. The lift stops." data-no="Springs do the braking, and electricity only holds them back. When it's gone, the brake clamps on by itself."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>An empty car</h2>
+  <p>Nobody has got into a lift with a counterweight. Which is heavier then?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The car, because the counterweight is just for balance</button>
+    <button class="opt">The counterweight, as it also matches part of the load</button>
+    <button class="opt">Neither, because both sides always weigh the same</button>
+  </div>
+  <div class="fb" hidden data-ok="The counterweight weighs as much as the empty car plus about half the maximum load." data-no="The two sides are only equal at roughly half load. An empty car is lighter than the counterweight."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Faster than usual</h2>
+  <p>The car is going down twice as fast as it should. What happens, and in what order?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The wedges yank the rope, and the rope stops the weights</button>
+    <button class="opt">The weights lock the wheel, and the rope sets off the wedges</button>
+    <button class="opt">The buffers at the bottom rise up and catch the car</button>
+  </div>
+  <div class="fb" hidden data-ok="Spinning fast, the weights swing out and lock the wheel. The rope stops, yanks the lever and the wedges grip the rails." data-no="The speed governor reacts first: the weights lock the wheel. Only then does the stopped rope set off the wedges."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Deeper into the housing</h2>
+  <p>The wedge has touched the rail, but the car is still moving down. What pulls the wedge in deeper?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Friction against the rail as the car moves down</button>
+    <button class="opt">The governor rope, which pulls it all the way</button>
+    <button class="opt">The wedge's weight, which makes it drop to the bottom</button>
+  </div>
+  <div class="fb" hidden data-ok="The rail holds the wedge back, and the slanted housing presses it against the rail." data-no="The rope only brings the wedge up to the rail. After that, friction drags it in as the car moves down."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In 1854 Elisha Otis stood on a raised platform in New York and had the rope cut. The platform dropped only a little way, because his safety device kicked in. Three years later the city's first passenger lift with such a device started running.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Your next lift ride will feel calmer."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>A typical lift hangs on several ropes, and each could hold a full car.</li>
+    <li>The counterweight weighs as much as the empty car plus about half the load, so the motor only lifts the difference.</li>
+    <li>Springs clamp the motor brake on. Electricity pulls it off, so a power cut stops the lift.</li>
+    <li>When the car goes down too fast, the governor's weights lock the wheel and the rope sets off the wedges.</li>
+    <li>Wedges in slanted housings clamp onto the rails thanks to the car's own movement, with no electricity.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Several ropes, safety margin, counterweight (car + 40–50% of the load), buffers, hydraulic lifts: https://en.wikipedia.org/wiki/Elevator</p>
+    <p>Electromagnetic brake applied by springs and released by current: https://science.howstuffworks.com/transport/engines-equipment/elevator6.htm; https://patents.google.com/patent/US2439350</p>
+    <p>Speed governor and safety gear on the rails, springs that limit the pressure: https://science.howstuffworks.com/transport/engines-equipment/elevator5.htm; https://patents.google.com/patent/US5377788A/en; https://patents.google.com/patent/US4538706A/en</p>
+    <p>Threshold of at least 115% speed (equivalent of standard EN 81-20): https://www.normsplash.com/Samples/AS/183538815/AS-1735.1.2-2021-en-2.pdf</p>
+    <p>Otis's demonstration in 1854 and the first passenger lift with a safety device (1857): https://en.wikipedia.org/wiki/Elisha_Otis; https://www.asme.org/topics-resources/content/elisha-graves-otis</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const RAIL="#7E8896", CAB="#F4F5F7", STEEL="#B7BDC5";
+function rails(ctx,x1,x2,y0,y1){ ctx.fillStyle=RAIL; ctx.fillRect(x1-4,y0,8,y1-y0); ctx.fillRect(x2-4,y0,8,y1-y0); }
+function person(ctx,x,y,s=1){ ctx.beginPath(); ctx.arc(x,y-20*s,5*s,0,7); ctx.fill(); ctx.fill(rr(x-6*s,y-14*s,12*s,14*s,4*s)); }
+function cabin(ctx,x,y,w,h){ emboss(ctx,rr(x,y,w,h,8),CAB,4); ctx.fillStyle="#DCE4EC"; ctx.fill(rr(x+6,y+6,w-12,h-12,5)); }
+
+flip("s-hook","cv-hook","tg-hook",["Cut the ropes","Start over"],"Tap to cut the ropes",1500,(ctx,p)=>{ inset(ctx,70,8,220,272,14); rails(ctx,96,264,12,276);
+  const f=p<.6?Math.pow(p/.6,2):1, y=62+64*f; if(p<=0){ ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; for(const d of [-9,-3,3,9]){ ctx.beginPath(); ctx.moveTo(180+d,10); ctx.lineTo(180+d,y); ctx.stroke(); } }
+  else { ctx.strokeStyle="#5E6876"; ctx.lineWidth=2; for(const d of [-9,-3,3,9]){ ctx.beginPath(); ctx.moveTo(180+d,10); ctx.quadraticCurveTo(180+d*2,24,180+d*2.4,34+Math.abs(d)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(180+d,y); ctx.quadraticCurveTo(180+d*1.6,y-8,180+d*2.6,y-13); ctx.stroke(); } }
+  cabin(ctx,110,y,140,92); ctx.fillStyle="#8FA3BC"; person(ctx,160,y+84,1.3); person(ctx,200,y+84,1.3);
+  if(0) for(const [x,s] of [[100,1],[260,-1]]){ const o=g?0:s*5; ctx.beginPath(); ctx.moveTo(x+o,y+94); ctx.lineTo(x+o+s*13,y+94); ctx.lineTo(x+o+s*7,y+118); ctx.lineTo(x+o,y+118); ctx.closePath(); ctx.fill(); }
+  
+  text(ctx,p<=0?"car hangs on ropes":p<.6?"falling…":"stopped!",180,264,{size:13,weight:800,align:"center",color:p>0&&p<.6?C.bad:C.ink}); });
+
+const os=n=>n+(n==1?" person":n>1&&n<5?" people":" people");
+slide("s-ropes","cv-ropes","ropes","Swipe right: more people get in",(ctx,n)=>{ inset(ctx,8,8,344,293,16); const d=(n-4)*7;
+  ctx.strokeStyle="#5E6876"; ctx.lineWidth=1.6; for(let i=0;i<4;i++){ ctx.beginPath(); ctx.moveTo(113.5+i*3,50); ctx.lineTo(113.5+i*3,120+d); ctx.stroke(); ctx.beginPath(); ctx.moveTo(249.5+i*3,50); ctx.lineTo(249.5+i*3,120-d); ctx.stroke(); }
+  ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(138,50); ctx.lineTo(234,50); ctx.stroke(); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(138,30.5); ctx.lineTo(234,30.5); ctx.stroke(); for(const x of [138,234]){ const w=new Path2D(); w.arc(x,50,20,0,7); emboss(ctx,w,STEEL,3); ctx.beginPath(); ctx.arc(x,50,5,0,7); ctx.fillStyle="#5E6876"; ctx.fill(); }
+  cabin(ctx,54,120+d,126,92); ctx.fillStyle=C.accent; for(let i=0;i<n;i++) person(ctx,74+(i%4)*28,120+d+(i<4?86:46),1);
+  emboss(ctx,rr(222,112-d,66,104,8),"#8C96A3",4); text(ctx,"counter-",255,156-d,{size:12,weight:700,align:"center",color:"#FFFFFF"}); text(ctx,"weight",255,171-d,{size:12,weight:700,align:"center",color:"#FFFFFF"});
+  text(ctx,n<4?"counterweight is heavier":n>4?"car is heavier":"balanced",180,280,{size:13.5,weight:800,align:"center",color:n==4?C.ok:C.ink});
+},n=>["In the lift: "+os(n),n<4?"The car is lighter than the counterweight. Without the motor and brake it would go up.":n>4?"The car is heavier than the counterweight. The motor only lifts the difference.":"Both sides weigh about the same. The motor has the least work now.",Math.sign(n-4)]);
+
+function spring(ctx,x0,x1,y,n=6,a=9){ ctx.beginPath(); ctx.moveTo(x0,y); for(let i=1;i<n*2;i++) ctx.lineTo(lerp(x0,x1,i/(n*2)),y+(i%2?-a:a)); ctx.lineTo(x1,y); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2.5; ctx.stroke(); }
+flip("s-power","cv-power","tg-power",["Power off","Power on"],"Tap to cut the power",500,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const g=12*(1-smooth(p)), cx=180, cy=136, R=54;
+  const w=new Path2D(); w.arc(cx,cy,R,0,7); emboss(ctx,w,STEEL,4); text(ctx,"drum",cx,cy,{size:13,weight:800,align:"center"});
+  for(const s of [-1,1]){ const x=cx+s*(R+g); ctx.beginPath(); const a0=s>0?-.62:Math.PI-.62; ctx.arc(cx+s*g,cy,R+9,a0,a0+1.24); ctx.lineWidth=16; ctx.strokeStyle=p>.5?C.bad:"#8C96A3"; ctx.stroke();
+    spring(ctx,x+s*18,cx+s*150,cy); ctx.fillStyle="#5C6470"; ctx.fillRect(cx+s*150-(s<0?6:0),cy-26,6,52);
+    emboss(ctx,rr(cx+s*112-25,cy-76,50,26,6),p<.5?C.accent:"#C9CED6",3); if(p<.5) arrow(ctx,x+s*14,cy-42,x+s*40,cy-42,C.accent,2.5); }
+  text(ctx,"magnet",cx-112,cy-63,{size:12,weight:700,align:"center",color:p<.5?"#FFFFFF":C.sub}); text(ctx,"magnet",cx+112,cy-63,{size:12,weight:700,align:"center",color:p<.5?"#FFFFFF":C.sub});
+  text(ctx,"spring",cx-116,cy+34,{size:12,align:"center",color:C.sub}); text(ctx,"spring",cx+116,cy+34,{size:12,align:"center",color:C.sub}); text(ctx,p<.5?"current flows":"no power",cx,38,{size:13.5,weight:800,align:"center",color:p<.5?C.accent:C.bad});
+  text(ctx,p<.5?"shoes released: lift can move":"springs press shoes: lift stops",cx,250,{size:13,weight:800,align:"center"}); });
+
+slide("s-gov","cv-gov","gov","Swipe right: the car speeds up",(ctx,v)=>{ inset(ctx,8,8,344,286,16); const trip=v>=120, cx=130, cy=136, e=Math.min(1,Math.pow(v/120,2));
+  ctx.beginPath(); ctx.arc(cx,cy,92,0,7); ctx.lineWidth=12; ctx.strokeStyle="#C9CED6"; ctx.stroke(); ctx.fillStyle="#7E8896"; for(let i=0;i<8;i++){ const a=i*Math.PI/4+.39; ctx.save(); ctx.translate(cx+86*Math.cos(a),cy+86*Math.sin(a)); ctx.rotate(a); ctx.fill(rr(-9,-6,12,12,2)); ctx.restore(); }
+  const w=new Path2D(); w.arc(cx,cy,48,0,7); emboss(ctx,w,"#E3E6EA",4);
+  for(const s of [0,Math.PI]){ const r=lerp(38,69,e), a=s+.39; ctx.strokeStyle="#5E6876"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)); ctx.stroke(); const b=new Path2D(); b.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),13,0,7); emboss(ctx,b,trip?C.bad:C.accent,3); }
+  ctx.beginPath(); ctx.arc(cx,cy,6,0,7); ctx.fillStyle="#5E6876"; ctx.fill();
+  if(v>0&&!trip){ ctx.beginPath(); ctx.arc(cx,cy,28,-2.4,-2.4+.5+v/60); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(); }
+  callout(ctx,"weight",286,70,cx+lerp(38,69,e)*Math.cos(.39)+8,cy+lerp(38,69,e)*Math.sin(.39)-10); callout(ctx,"catch",286,206,cx+86*Math.cos(.39)+4,cy+86*Math.sin(.39)+6);
+  text(ctx,v==0?"lift at rest":trip?"wheel locked: wedges!":v>105?"too fast…":"all is well",180,264,{size:13.5,weight:800,align:"center",color:trip||v>105?C.bad:C.ok});
+},v=>{ const z=v==0?0:v<=105?1:v<120?2:3; return ["Speed: "+v+"%",["The car is still, and so is the wheel. The weights sit near the centre.","The weights swing out a little, but they're still far from the catch.","The weights are almost touching the catch.","The weights have snagged on the catch and the wheel has stopped. The rope yanked the lever on the car and the wedges grip the rails."][z],z]; });
+
+slide("s-wedge","cv-wedge","wedge","Swipe right: the car draws the wedge in",(ctx,v)=>{ inset(ctx,8,8,344,308,16); const up=lerp(0,58,v/100), touch=v>=50;
+  // szyna po lewej, gniazdo kabiny po prawej ze skośną ścianką
+  ctx.fillStyle=RAIL; ctx.fill(rr(96,16,30,250,4)); text(ctx,"rail",88,34,{size:12.5,weight:700,align:"right",color:C.sub});
+  const S=y=>190-(236-y)*.26, b=new Path2D(); b.moveTo(S(76),76); b.lineTo(300,76); b.lineTo(300,250); b.lineTo(S(250),250); b.closePath(); emboss(ctx,b,CAB,4); text(ctx,"car",254,120,{size:13,weight:800,align:"center"});
+  const y0=170-up, y1=250-up, gap=touch?0:lerp(14,0,v/50), k=new Path2D(); const L=126+gap; k.moveTo(L,y0); k.lineTo(S(y0)-1,y0); k.lineTo(S(y1)-1,y1); k.lineTo(L,y1); k.closePath(); ctx.fillStyle=touch?C.accent:"#8C96A3"; ctx.fill(k); text(ctx,"wedge",(L+S(y1))/2-2,y1-18,{size:12.5,weight:800,align:"center",color:"#FFFFFF"});
+  fat(ctx,254,146,254,206,"#5E6876",5); text(ctx,"weight",254,226,{size:12,weight:700,align:"center",color:C.sub});
+  if(touch){ const f=(v-50)/50; const my=(y0+y1)/2+8; fat(ctx,S(my)+30+f*14,my,S(my)+2,my,C.accent,3+f*6); text(ctx,"push",S(my)+8,my+24,{size:12,weight:700,color:C.accent}); }
+  text(ctx,v<50?"car still moving":v<95?"wedge braking":"car stopped",180,288,{size:13.5,weight:800,align:"center",color:v<50?C.bad:C.ok});
+},v=>{ const z=v<50?0:v<95?1:2; return ["Wedge: "+["loose","touching rail","clamped"][z],["The lever has started to pull the wedge up. There's still a gap between it and the rail.","The wedge has touched the rail. The car slides on and draws it in ever tighter.","The wedge grips the rail hard. The car has braked and stopped."][z],z]; });
+
+K.start();
+</script>
+</body></html>

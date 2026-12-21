@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why do onions make you cry?</title>
+<script type="application/json" id="meta">{"number":39,"slug":"onion-tears","title":{"pl":"Dlaczego cebula wyciska łzy?","en":"Why do onions make you cry?"},"release_date":"2027-01-08","icon":"drop.fill","category":"Kitchen","tell":"A whole onion doesn't sting your eyes. The irritating gas only forms once it's cut."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #039 · Kitchen</p>
+  <h1>Why do onions make you cry?</h1>
+  <p>An onion sits on the chopping board and nothing happens. You can sniff it, turn it over, hold it right up to your face. But a few strokes of the knife, and soon the tears just flow.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="An onion on a board: whole it does nothing, once cut the eye starts to water"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Cut the onion</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Where do the tears come from when you chop onions?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">The onion holds a ready-made stinging juice that just leaks out</button>
+    <button class="opt" data-i="1">The strong smell irritates your nose, and the nose your eyes</button>
+    <button class="opt" data-i="2">A cut onion makes a gas that drifts to your eyes</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the onion's cells.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-cell" hidden>
+  <h2>Two things in separate compartments</h2>
+  <p>An onion is made of tiny cells. Each one holds two things in separate compartments: a compound containing sulphur and an enzyme (a protein that speeds up chemical changes).</p>
+  <p>While the cell is whole, the two don't touch. When a knife cuts it open, they mix, and within moments an irritating gas forms. That's how the onion defends itself against animals that want to eat it.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The gas only forms once the knife cuts open the onion's cells." data-no="Your guess: “{typ}”. Not quite. The stinging substance isn't waiting ready in the onion, and the smell alone isn't enough. It only forms after cutting and reaches your eyes as gas and tiny droplets."></div>
+  <div class="card"><canvas id="cv-cell" data-h="0.78" aria-label="An onion cell: the enzyme and the sulphur compound apart; after cutting they mix and gas forms"></canvas></div>
+  <button class="chip" id="tg-cell" aria-pressed="false">Cut the cell</button>
+  <details><summary>Going deeper: two enzymes, not one</summary><div>
+  <p>The first enzyme turns the sulphur compound into something very unstable. The second quickly turns that into the irritating gas. Garlic has a similar sulphur compound but makes hardly any of this gas, so it doesn't make you cry.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-eye" hidden>
+  <h2>The eye rinses itself</h2>
+  <p>The gas rises from the board and reaches your eye. There's always a thin film of tears on its surface. The gas dissolves in it and irritates the nerves.</p>
+  <p>Your brain gets the message “something stings” and orders lots of tears to wash it away. The more gas arrives, the more tears.</p>
+  <div class="card"><canvas id="cv-eye" data-h="0.8" aria-label="Gas drifts from the board to the eye; the further back you stand, the less arrives"></canvas></div>
+  <div class="center"><span class="readout" id="ro-eye">Distance: 30 cm</span></div>
+  <input type="range" id="sl-eye" min="20" max="80" step="5" value="30" aria-label="Distance from the eye to the onion">
+  <div class="scale"><span>20 cm</span><span>50 cm</span><span>80 cm</span></div>
+  <p class="sub" id="tx-eye" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The drawing shows the idea, not an exact measurement. A running cooker hood or fan also removes some of the gas.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-knife" hidden>
+  <h2>A sharp knife, fewer tears</h2>
+  <p>A blunt knife crushes the onion before cutting through. It squashes many cells at once, so more juice and gas are released.</p>
+  <p>Scientists filmed this close up. The blade first bends the thin skin, a blunt one more so. Then juice shoots up in tiny droplets that carry the stinging substance into the air. A sharp knife and gentle strokes produce far fewer of them.</p>
+  <div class="card"><canvas id="cv-knife" data-h="0.78" aria-label="A knife cutting through onion layers: a sharp one cuts few cells, a blunt one crushes many"></canvas></div>
+  <div class="center"><span class="readout" id="ro-knife">Knife: sharp</span></div>
+  <input type="range" id="sl-knife" min="0" max="100" step="5" value="20" aria-label="How blunt the knife is">
+  <div class="scale"><span>sharp</span><span>medium</span><span>blunt</span></div>
+  <p class="sub" id="tx-knife" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Illustrative drawing. The number of cells is just an example.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-cold" hidden>
+  <h2>Fridge and pan</h2>
+  <p>The enzyme works more slowly in the cold, so the gas forms more slowly too. That's why people often advise chilling onions before chopping.</p>
+  <p>But the matter isn't settled. In a 2025 study, well-chilled onions sprayed more droplets, and it's those that carry the stinging substance. The tears themselves weren't measured.</p>
+  <p>Cooking works differently. High heat destroys the enzyme for good, so a cooked onion no longer stings and turns mild and sweetish.</p>
+  <div class="card"><canvas id="cv-cold" data-h="0.8" aria-label="Graph: how much gas forms from a cold, room-temperature and cooked onion"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cold">Onion: 20 °C</span></div>
+  <input type="range" id="sl-cold" min="0" max="100" step="5" value="20" aria-label="Onion temperature">
+  <div class="scale"><span>0 °C</span><span>50 °C</span><span>100 °C</span></div>
+  <p class="sub" id="tx-cold" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Illustrative graph: it shows the direction of change, not exact values. The in-between temperatures are only examples.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about onions and tears. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>Onions in a basket</h2>
+  <p>There's a full basket of whole onions in the kitchen. Why does nobody cry near it?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">In whole cells the ingredients don't mix</button>
+    <button class="opt">The onions in the basket have already aired out</button>
+    <button class="opt">The onion's skin turns the gas into an ordinary smell</button>
+  </div>
+  <div class="fb" hidden data-ok="The sulphur compound and the enzyme sit in separate compartments. Gas only forms once they mix." data-no="A whole onion makes no gas at all. The ingredients stay in separate compartments until something cuts them."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Two knives</h2>
+  <p>Two people chop identical onions, one with a sharp knife, the other with a very blunt one. Who will cry more?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The one with the sharp knife, as it cuts deeper</button>
+    <button class="opt">The one with the blunt knife, as it crushes more cells</button>
+    <button class="opt">Both the same, because the onions are identical</button>
+  </div>
+  <div class="fb" hidden data-ok="Crushed cells release more juice and gas. A sharp knife cuts through fewer of them." data-no="What counts is how many cells burst. A blunt knife squashes the onion, so it releases more juice and gas."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Straight from the fridge</h2>
+  <p>Why do some people chill onions before chopping?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Because cold kills all the onion's cells</button>
+    <button class="opt">Because the juice has time to evaporate from a cold onion</button>
+    <button class="opt">Because the enzyme works more slowly in the cold</button>
+  </div>
+  <div class="fb" hidden data-ok="When the enzyme works more slowly, less gas forms in the same time." data-no="The cells are still intact and the juice stays inside. Cold slows the enzyme, so gas forms more slowly."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Onion soup</h2>
+  <p>Lots of onions are cooking in a pot, and nobody's eyes sting. What happened?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The high heat destroyed the enzyme</button>
+    <button class="opt">The water in the pot turned the gas into salt</button>
+    <button class="opt">A cooked onion has no cells left</button>
+  </div>
+  <div class="fb" hidden data-ok="Without a working enzyme, the irritating gas doesn't form." data-no="The enzyme is the key. Cooking destroys it, so no new irritating gas forms."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A cook's tip</h2>
+  <p>Someone suggests chopping onions with the cooker hood on. Does that make sense?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">No, a hood only removes steam and smoke</button>
+    <button class="opt">Yes, it draws away some gas before it reaches your eyes</button>
+    <button class="opt">Yes, it cools the onion and slows the enzyme</button>
+  </div>
+  <div class="fb" hidden data-ok="Tears are caused by gas rising from the board. The less of it reaches your eye, the better." data-no="The gas has to reach your eye. A hood draws some of it away, though it doesn't change the onion."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In 2013 Japanese researchers won an Ig Nobel for their onion research. It's a prize for work that first makes people laugh, and then makes them think. They found that a separate, second enzyme is needed to make you cry. Later, scientists changed the onion's genes so that it makes hardly any of that enzyme.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know what's going on on the chopping board."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>In a whole onion the sulphur compound and the enzyme are kept apart. They only mix once cells are cut.</li>
+    <li>An irritating gas forms and drifts to your eyes, and tears rinse it away.</li>
+    <li>A blunt knife crushes more cells, so it releases more juice and gas.</li>
+    <li>In the cold the enzyme works more slowly, and cooking destroys it.</li>
+    <li>A cooker hood, a fan and standing further from the board help too.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Where the irritating gas comes from, cells, enzymes, plant defence, chilling and cooking: https://en.wikipedia.org/wiki/Onion; https://en.wikipedia.org/wiki/Syn-Propanethial-S-oxide; https://en.wikipedia.org/wiki/Alliinase</p>
+    <p>Cold, cooking, fan, garlic: https://www.mcgill.ca/oss/article/general-science-you-asked/why-do-onions-make-you-cry-when-you-cut-them-and-why-are-they-sweet-when-you-fry-them; https://news.wisc.edu/curiosities-why-do-onions-make-us-cry-when-we-cut-them; https://theconversation.com/why-onions-make-us-cry-and-why-some-dont-84486; https://www.healthline.com/health/why-do-onions-make-you-cry</p>
+    <p>Why onions make you cry (Library of Congress, USA): https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/</p>
+    <p>Study filming the droplets: blunt and fast knives produce more, and well-chilled onions also produced more: https://arxiv.org/abs/2505.06016; https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/</p>
+    <p>Reflex tears as a response to irritation: https://en.wikipedia.org/wiki/Tears</p>
+    <p>2013 Ig Nobel in chemistry for the enzyme behind the tears: https://improbable.com/ig/winners/; gene-modified onion: https://en.wikipedia.org/wiki/Onion</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+let seed=5; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const RN=Array.from({length:60},()=>[rnd(),rnd(),rnd()]);
+const GAS="#D9A21B", SULF="#E0A93A", ENZ="#8A6FC2";
+function dot(ctx,x,y,r,col){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=col; ctx.fill(); }
+function eye(ctx,x,y,s,red,tear){ const e=new Path2D(); e.moveTo(x-34*s,y); e.quadraticCurveTo(x,y-30*s,x+34*s,y); e.quadraticCurveTo(x,y+26*s,x-34*s,y); e.closePath(); ctx.fillStyle="#FFFFFF"; ctx.fill(e); ctx.save(); ctx.clip(e); if(red>0){ ctx.fillStyle=`rgba(224,96,60,${.28*red})`; ctx.fill(e); } dot(ctx,x,y-1,13*s,"#5A8BC8"); dot(ctx,x,y-1,6*s,"#2A3340"); dot(ctx,x+4*s,y-5*s,2.5*s,"#FFFFFF"); ctx.restore(); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2.5; ctx.stroke(e);
+  for(let i=0;i<tear;i++){ const tx=x-16*s+i*16*s, ty=y+(24+((i*7)%3)*8)*s; ctx.beginPath(); ctx.moveTo(tx,ty-8*s); ctx.quadraticCurveTo(tx+8*s,ty+4*s,tx,ty+7*s); ctx.quadraticCurveTo(tx-8*s,ty+4*s,tx,ty-8*s); ctx.fillStyle="#6FA3D4"; ctx.fill(); } }
+function onion(ctx,x,y,r,cut){ const o=new Path2D(); if(cut){ o.arc(x,y,r,Math.PI,0); o.closePath(); ctx.fillStyle="#F7F0E2"; ctx.fill(o); ctx.save(); ctx.clip(o); ctx.strokeStyle="#D9B7C8"; ctx.lineWidth=2; for(let k=r-7;k>5;k-=8){ ctx.beginPath(); ctx.arc(x,y,k,Math.PI,0); ctx.stroke(); } ctx.restore(); ctx.strokeStyle="#B8763E"; ctx.lineWidth=4; ctx.stroke(o); }
+  else { o.moveTo(x,y-r*1.35); o.bezierCurveTo(x+r*.3,y-r,x+r*1.1,y-r*.8,x+r,y); o.bezierCurveTo(x+r*.9,y+r*.75,x-r*.9,y+r*.75,x-r,y); o.bezierCurveTo(x-r*1.1,y-r*.8,x-r*.3,y-r,x,y-r*1.35); emboss(ctx,o,"#CF9152",4); ctx.save(); ctx.clip(o); ctx.strokeStyle="rgba(140,80,30,.4)"; ctx.lineWidth=1.5; for(const k of [-.6,-.25,.25,.6]){ ctx.beginPath(); ctx.moveTo(x,y-r*1.3); ctx.quadraticCurveTo(x+k*r*1.9,y-r*.1,x+k*r*.6,y+r*.7); ctx.stroke(); } ctx.restore(); } }
+
+flip("s-hook","cv-hook","tg-hook",["Cut the onion","Start over"],"Tap to cut the onion",2200,(ctx,p)=>{ ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,222,18)); emboss(ctx,rr(30,186,190,18,7),"#B58A5E",3);
+  if(p<=0) onion(ctx,124,158,36,false); else { onion(ctx,80,186,36,true); onion(ctx,168,186,36,true); }
+  if(p>.15) for(let i=0;i<16;i++){ const [a,b,c]=RN[i], t=clamp((p-.15)*1.5-a*.35,0,1); if(t<=0) continue; const x=lerp(80+b*90,284,t), y=lerp(160,84,t)-Math.sin(t*3.1)*(20+c*24); dot(ctx,x,y,4,GAS); }
+  eye(ctx,290,84,1.1,p>.7?1:0,p>.85?3:0); text(ctx,p<=0?"no stinging":p<.85?"knife at work…":"tears!",290,150,{size:12.5,weight:800,align:"center"}); });
+
+flip("s-cell","cv-cell","tg-cell",["Cut the cell","Start over"],"Tap to cut the cell",2200,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p);
+  const c=rr(56,64,248,150,28); emboss(ctx,c,"#EEF3E4",4); ctx.strokeStyle="#9DB37A"; ctx.lineWidth=4; if(p>0) ctx.setLineDash([26,9]); ctx.stroke(c); ctx.setLineDash([]);
+  const v=rr(206,92,78,94,24); ctx.fillStyle="#E4DDF2"; ctx.fill(v); ctx.strokeStyle=ENZ; ctx.lineWidth=2.5; if(p>0) ctx.setLineDash([10,9]); ctx.stroke(v); ctx.setLineDash([]);
+  for(let i=0;i<12;i++){ const [a,b]=RN[i], x=80+(i%4)*28+a*8, y=100+Math.floor(i/4)*30+b*10; ctx.fillStyle=SULF; ctx.globalAlpha=1-q*.75; ctx.fillRect(lerp(x,x+34,q)-5,y-5,10,10); ctx.globalAlpha=1; }
+  for(let i=0;i<7;i++){ const x=226+(i%3)*19, y=112+Math.floor(i/3)*24; dot(ctx,lerp(x,x-30-(i%4)*28,q),y+(i%2)*6*q,7,ENZ); }
+  if(p>.4) for(let i=0;i<18;i++){ const [a,b]=RN[i+20], t=clamp((p-.4)/.6-a*.3,0,1); if(t>0) dot(ctx,90+b*190,lerp(140,50+(i%3)*5,t),4,GAS); }
+  ctx.fillStyle=SULF; ctx.fillRect(24,240,10,10); text(ctx,"sulphur compound",40,245,{size:12,weight:700}); dot(ctx,182,245,6,ENZ); text(ctx,"enzyme",194,245,{size:12,weight:700}); dot(ctx,258,245,4,GAS); text(ctx,"gas",268,245,{size:12,weight:700});
+  text(ctx,p<=0?"cell intact: calm":p<1?"mixing…":"gas forms",180,26,{size:13.5,weight:800,align:"center",color:C.ink}); });
+
+slide("s-eye","cv-eye","eye","Swipe right: step back from the board",(ctx,d)=>{ ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,272,18)); emboss(ctx,rr(18,236,120,16,6),"#B58A5E",3); onion(ctx,78,236,32,true);
+  const ex=lerp(150,290,(d-20)/60), ey=lerp(150,76,(d-20)/60), n=Math.round(lerp(26,5,(d-20)/60)); let k=0;
+  for(let i=0;i<46;i++){ const [a,b,c]=RN[i], t=a, hit=i<n; const x=hit?lerp(78,ex-14,t):78+(b-.35)*190*t, y=hit?lerp(200,ey+8,t)-Math.sin(t*3.1)*10:200-t*150-c*20; if(y<18||x>340||x<16) continue; dot(ctx,x+(b-.5)*40*Math.sin(t*3.1),y+(c-.5)*34*Math.sin(t*3.1),3.6,hit?GAS:"rgba(217,162,27,.4)"); }
+  const tears=d<=35?3:d<=55?2:d<=70?1:0; eye(ctx,ex,ey,1,tears/3,tears); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(78,264); ctx.lineTo(ex,264); ctx.stroke(); ctx.setLineDash([]); text(ctx,d+" cm",ex+8,264,{size:13,weight:800});
+},d=>{ const z=d<=35?0:d<=70?1:2; return ["Distance: "+d+" cm",["The eye is right over the board. Lots of gas reaches it, so there are lots of tears.","Some of the gas spreads out on the way. Fewer tears.","Little gas reaches the eye. It stings slightly or not at all."][z],z]; });
+
+slide("s-knife","cv-knife","knife","Swipe right: an ever blunter knife",(ctx,v)=>{ inset(ctx,8,8,344,265,16); const w=lerp(3,34,v/100), dip=lerp(3,26,v/100), x=180;
+  const Y=(px,row)=>{ const u=Math.abs(px-x), s=lerp(26,74,v/100); return 134+row*26+(u<s?dip*Math.pow(1-u/s,1.4)*Math.max(0,1-row*.28):0); };
+  let broken=0; for(let r=0;r<4;r++) for(let c=0;c<11;c++){ const px=34+c*28+(r%2)*12, y=Y(px,r), hit=Math.abs(px-x)<w*1.6+13; if(hit) broken++; ctx.fillStyle=hit?"#F0C9A0":"#EEF3E4"; ctx.strokeStyle=hit?"#C8642A":"#9DB37A"; ctx.lineWidth=1.8; const p=rr(px-12,y-11,24,22,7); ctx.fill(p); ctx.stroke(p); }
+  const k=new Path2D(); k.moveTo(x-22,16); k.lineTo(x+22,16); k.lineTo(x+w/2,112+dip); k.quadraticCurveTo(x,116+dip+w*.25,x-w/2,112+dip); k.closePath(); emboss(ctx,k,"#C3CAD3",3);
+  const n=Math.round(lerp(2,26,v/100)); for(let i=0;i<n;i++){ const [a,b,c]=RN[i], s=i%2?1:-1; dot(ctx,x+s*(24+a*110),112-b*70*(.4+v/160)-c*8,2+c*1.8,GAS); }
+  text(ctx,"burst cells: "+broken,180,254,{size:13,weight:800,align:"center",color:v>60?C.bad:C.ink});
+},v=>{ const z=v<35?0:v<70?1:2; return ["Knife: "+["sharp","medium","blunt"][z],["The thin blade cuts a narrow strip of cells. There's little juice and gas.","The blade squashes the onion a bit before cutting it. More cells burst.","The blade crushes everything around the cut. Juice shoots up and there's lots of gas."][z],z]; });
+
+const CX=t=>lerp(46,334,t/100), act=t=>t<=40?.12+.88*Math.pow(t/40,1.3):t<=50?1:Math.max(.02,1-Math.pow((t-50)/25,1.6)), CY=a=>lerp(224,54,a);
+slide("s-cold","cv-cold","cold","Swipe left: chill the onion",(ctx,t)=>{ inset(ctx,8,8,344,272,16); text(ctx,"HOW FAST GAS FORMS",22,28,{size:12.5,weight:700,color:C.sub}); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(46,44); ctx.lineTo(46,224); ctx.lineTo(338,224); ctx.stroke();
+  for(const v of [0,20,50,100]) text(ctx,v+" °C",CX(v)-(v==100?8:0),240,{size:12,align:"center",color:C.sub}); text(ctx,"cold: slow",100,206,{size:12,weight:700,color:"#4B86C8"}); text(ctx,"enzyme",332,178,{size:12,weight:700,align:"right",color:C.hot}); text(ctx,"destroyed",332,194,{size:12,weight:700,align:"right",color:C.hot});
+  ctx.beginPath(); for(let v=0;v<=100;v++) v?ctx.lineTo(CX(v),CY(act(v))):ctx.moveTo(CX(v),CY(act(v))); ctx.strokeStyle=GAS; ctx.lineWidth=3; ctx.stroke(); const w=new Path2D(); w.arc(CX(t),CY(act(t)),9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(w); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(w);
+},t=>{ const z=t<=10?0:t<=50?1:t<80?2:3; return ["Onion: "+t+" °C",["Just like out of the fridge. The enzyme works slowly and little gas forms.","The enzyme works fast. Chop now and lots of gas builds up quickly.","It's getting hot. With heat like this the enzyme eventually stops working.","This is what happens in the pot. The enzyme is destroyed, so a cooked onion doesn't sting."][z],z]; });
+
+K.start();
+</script>
+</body></html>

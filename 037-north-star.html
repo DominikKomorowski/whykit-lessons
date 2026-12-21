@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego Gwiazda Polarna stoi w miejscu?</title>
+<script type="application/json" id="meta">{"number":37,"slug":"north-star","title":{"pl":"Dlaczego Gwiazda Polarna stoi w miejscu?","en":"Why does the North Star stay put?"},"release_date":"2027-01-06","icon":"star.fill","category":"Świat","tell":"Za jakieś 12 tysięcy lat na północ będzie wskazywać inna gwiazda: Wega."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #037 · Świat</p>
+  <h1>Dlaczego Gwiazda Polarna stoi w miejscu?</h1>
+  <p>Spójrz w niebo wieczorem i jeszcze raz nad ranem. Prawie wszystkie gwiazdy zdążyły się przesunąć. A jedna, Gwiazda Polarna, wisi dalej w tym samym miejscu nad tym samym kominem.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Nocne niebo nad domem: gwiazdy przesuwają się po łukach, jedna stoi w miejscu"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Przeczekaj noc</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Dlaczego akurat ta jedna gwiazda nie wędruje po niebie?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">Leży prawie dokładnie nad biegunem północnym</button>
+    <button class="opt" data-i="1">Leci w kosmosie razem z Ziemią</button>
+    <button class="opt" data-i="2">Jest tak daleko, że nie widać jej ruchu</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy osi Ziemi.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-axis" hidden>
+  <h2>To my się kręcimy</h2>
+  <p>Gwiazdy w ciągu nocy prawie się nie ruszają. Obraca się Ziemia, a my razem z nią. Dlatego wydaje się, że całe niebo krąży nad nami.</p>
+  <p>Zrób próbę: stań pod lampą i obracaj się, patrząc w górę. Ściany wirują, a lampa nad głową zostaje w miejscu.</p>
+  <p>Ziemia obraca się wokół osi, czyli linii od bieguna do bieguna. Gdy przedłużysz tę linię w górę z bieguna północnego, trafisz prawie w Gwiazdę Polarną.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Ziemia obraca się wokół osi, a Polarna jest prawie na jej przedłużeniu." data-no="Twój typ: „{typ}”. To nie to. Wszystkie gwiazdy są bardzo daleko, a ruch na niebie bierze się z obrotu Ziemi. Polarna jest wyjątkowa, bo leży prawie na przedłużeniu osi Ziemi."></div>
+  <div class="card"><canvas id="cv-axis" data-h="0.9" aria-label="Niebo wokół Gwiazdy Polarnej: gwiazdy krążą, Polarna zostaje prawie w środku"></canvas></div>
+  <div class="center"><span class="readout" id="ro-axis">Minęło: 0 h</span></div>
+  <input type="range" id="sl-axis" min="0" max="24" step="1" value="0" aria-label="Ile godzin minęło">
+  <div class="scale"><span>0 h</span><span>12 h</span><span>24 h</span></div>
+  <p class="sub" id="tx-axis" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">W dzień gwiazdy krążą tak samo, tylko ich nie widać. Pełny obrót trwa ok. 23 godzin i 56 minut.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-lat" hidden>
+  <h2>Wysokość zdradza, gdzie jesteś</h2>
+  <p>Na biegunie północnym Polarna świeci prosto nad głową. Im dalej na południe, tym niżej wisi. Na równiku leży tuż przy horyzoncie, a za równikiem zwykle już jej nie widać.</p>
+  <p>Jej wysokość nad horyzontem to prawie dokładnie szerokość geograficzna. To liczba, która mówi, jak daleko jesteś od równika: 0° na równiku, 90° na biegunie. Dawni żeglarze mierzyli ją właśnie tak.</p>
+  <p>Polarna jest ogromnie daleko. Dlatego z każdego miejsca patrzysz na nią w tym samym kierunku: żółta strzałka zawsze jest równoległa do osi Ziemi.</p>
+  <div class="card"><canvas id="cv-lat" data-h="0.82" aria-label="Obserwator na Ziemi i kąt, pod jakim widzi Gwiazdę Polarną"></canvas></div>
+  <div class="center"><span class="readout" id="ro-lat">Szerokość: 52°</span></div>
+  <input type="range" id="sl-lat" min="0" max="90" step="1" value="52" aria-label="Szerokość geograficzna">
+  <div class="scale"><span>równik</span><span>45°</span><span>biegun</span></div>
+  <p class="sub" id="tx-lat" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-find" hidden>
+  <h2>Jak ją znaleźć</h2>
+  <p>Wbrew pozorom Polarna nie jest najjaśniejsza. Prawie pięćdziesiąt gwiazd świeci mocniej. Trzeba wiedzieć, gdzie patrzeć.</p>
+  <p>Znajdź Wielki Wóz: siedem jasnych gwiazd w kształcie garnka z rączką. Weź dwie gwiazdy ze ścianki garnka naprzeciw rączki. Poprowadź linię od dolnej przez górną i dalej, tam gdzie garnek jest otwarty. Po około pięciu takich odcinkach trafisz na Polarną.</p>
+  <div class="card"><canvas id="cv-find" data-h="0.86" aria-label="Wielki Wóz i linia od dwóch jego gwiazd do Gwiazdy Polarnej"></canvas></div>
+  <button class="chip" id="tg-find" aria-pressed="false">Pokaż drogę</button>
+  <p class="note">Wielki Wóz też krąży wokół Polarnej, więc bywa obrócony. Sposób z linią działa zawsze tak samo.</p>
+  <details><summary>Głębiej: czy Polarna stoi całkiem nieruchomo?</summary><div>
+  <p>Nie całkiem. Od przedłużenia osi Ziemi dzieli ją niecały 1 stopień. Zatacza więc na niebie malutkie kółko, którego gołym okiem prawie nie zauważysz.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-wobble" hidden>
+  <h2>Gwiazda Polarna na jakiś czas</h2>
+  <p>Oś Ziemi powoli się chwieje, jak oś bąka tuż przed upadkiem. Jedno pełne koło zajmuje jej około 26 tysięcy lat.</p>
+  <p>Dlatego oś wskazuje z czasem inne gwiazdy. Gdy budowano piramidy, najbliżej miejsca, w które celuje oś, był Thuban. Za jakieś 12 tysięcy lat rolę Polarnej przejmie jasna Wega.</p>
+  <div class="card"><canvas id="cv-wobble" data-h="0.94" aria-label="Koło, które oś Ziemi zatacza wśród gwiazd w ciągu 26 tysięcy lat"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wobble">Rok 2000</span></div>
+  <input type="range" id="sl-wobble" min="-5000" max="15000" step="500" value="2000" aria-label="Rok">
+  <div class="scale"><span>5000 p.n.e.</span><span>5000</span><span>15 000</span></div>
+  <p class="sub" id="tx-wobble" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Położenie gwiazd na rysunku jest przybliżone.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o Gwiazdę Polarną. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Dwa zdjęcia</h2>
+  <p>Robisz zdjęcie nieba na północy o 20:00 i drugie o 2:00, z tego samego miejsca. Co zobaczysz?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wszystkie gwiazdy będą na tych samych miejscach</button>
+    <button class="opt">Polarna zostanie, a inne gwiazdy przesuną się wokół niej</button>
+    <button class="opt">Polarna przesunie się najdalej, bo jest najjaśniejsza</button>
+  </div>
+  <div class="fb" hidden data-ok="Ziemia obróciła się przez 6 godzin o ćwierć obrotu. Polarna leży prawie na osi obrotu, więc na zdjęciu prawie się nie przesunie." data-no="Ziemia się obraca, więc gwiazdy zmieniają miejsce. Wyjątkiem jest Polarna, która leży prawie na przedłużeniu osi obrotu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Statek na oceanie</h2>
+  <p>Kapitan bez GPS mierzy, że Polarna wisi 30° nad horyzontem. Tydzień później wisi 40° nad horyzontem. Dokąd płynął?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Na południe, bliżej równika</button>
+    <button class="opt">Na wschód, wzdłuż równika</button>
+    <button class="opt">Na północ, bliżej bieguna</button>
+  </div>
+  <div class="fb" hidden data-ok="Im bliżej bieguna, tym wyżej Polarna. Statek przepłynął z szerokości ok. 30° na ok. 40°." data-no="Na równiku Polarna leży przy horyzoncie, a na biegunie nad głową. Jeśli się podniosła, statek popłynął na północ."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Szukanie w tłumie</h2>
+  <p>Ktoś szuka Polarnej i wybiera po prostu najjaśniejszą gwiazdę na niebie. Czy to dobry sposób?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nie, bo wiele gwiazd świeci mocniej od niej</button>
+    <button class="opt">Tak, bo Polarna jest najjaśniejsza na niebie</button>
+    <button class="opt">Tak, ale tylko w zimie, gdy noce są długie</button>
+  </div>
+  <div class="fb" hidden data-ok="Prawie pięćdziesiąt gwiazd jest jaśniejszych. Pewniej trafić do niej od Wielkiego Wozu." data-no="Polarna jest zwyczajnie jasna, ale nie najjaśniejsza. Szukaj jej od dwóch gwiazd Wielkiego Wozu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Wakacje w Australii</h2>
+  <p>Australia leży na południe od równika. Czy znajdziesz tam nocą Gwiazdę Polarną?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Tak, będzie tam świecić prosto nad głową</button>
+    <button class="opt">Nie, bo jest tam schowana pod horyzontem</button>
+    <button class="opt">Tak, ale przesunie się na południe nieba</button>
+  </div>
+  <div class="fb" hidden data-ok="Na równiku Polarna leży tuż przy horyzoncie. Dalej na południe zasłania ją sama Ziemia." data-no="Polarna świeci nad biegunem północnym. Po drugiej stronie równika zasłania ją Ziemia, więc jej nie zobaczysz."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Nowa gwiazda północna</h2>
+  <p>Za jakieś 12 tysięcy lat Wega będzie wskazywać północ zamiast Polarnej. Co się wtedy zmieni?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Wega i Polarna zamienią się miejscami na niebie</button>
+    <button class="opt">Polarna zgaśnie i zniknie z nieba</button>
+    <button class="opt">Oś Ziemi będzie skierowana w inne miejsce</button>
+  </div>
+  <div class="fb" hidden data-ok="Oś Ziemi powoli się chwieje i zatacza koło. Po tysiącach lat wskazuje w pobliże innej gwiazdy." data-no="Gwiazdy zostaną mniej więcej tam, gdzie są. Zmieni się kierunek osi Ziemi, bo powoli się ona chwieje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Gwiazda Polarna to tak naprawdę kilka gwiazd. Główna to nadolbrzym, wielka i bardzo jasna gwiazda, a towarzyszą jej dwie mniejsze. Jedną z nich można zobaczyć już przez niewielki teleskop.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz trafisz na północ bez telefonu."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Gwiazdy wędrują po niebie, bo obraca się Ziemia.</li>
+    <li>Polarna leży prawie na przedłużeniu osi Ziemi, więc zostaje w miejscu.</li>
+    <li>Jej wysokość nad horyzontem to mniej więcej szerokość geograficzna. Za równikiem zwykle jej nie widać.</li>
+    <li>Nie jest najjaśniejsza. Prowadzą do niej dwie gwiazdy Wielkiego Wozu.</li>
+    <li>Oś Ziemi powoli się chwieje (koło trwa ok. 26 tysięcy lat), więc kiedyś północ wskaże inna gwiazda.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Gwiazda Polarna: blisko bieguna nieba, odległość od niego poniżej 1°, wysokość a szerokość geograficzna, układ kilku gwiazd: https://en.wikipedia.org/wiki/Polaris; https://en.wikipedia.org/wiki/Pole_star</p>
+    <p>Polarna nie jest najjaśniejsza (ok. 47. miejsce), odnajdywanie od Wielkiego Wozu: https://en.wikipedia.org/wiki/Polaris; https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/; https://en.wikipedia.org/wiki/Big_Dipper</p>
+    <p>Obrót Ziemi względem gwiazd trwa 23 h 56 min: https://en.wikipedia.org/wiki/Sidereal_time</p>
+    <p>Chwianie się osi Ziemi, ok. 26 tysięcy lat, Thuban i Wega: https://en.wikipedia.org/wiki/Axial_precession; https://en.wikipedia.org/wiki/Thuban; https://en.wikipedia.org/wiki/Vega</p>
+    <p>Thuban i czasy piramid: https://science.nasa.gov/svs/tess-shows-ancient-north-star-has-eclipses</p>
+    <p>Polarna za równikiem: https://astronomy.com/science/is-polaris-visible-from-the-southern-hemisphere</p>
+    <p>Szerokość geograficzna Warszawy, Berlina i Londynu: https://en.wikipedia.org/wiki/Warsaw; https://en.wikipedia.org/wiki/Berlin; https://en.wikipedia.org/wiki/London</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKY="#1B2742", STAR="#F3F1E4", GOLD="#F5C02A";
+let seed=11; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const ST=Array.from({length:34},(_,i)=>[24+i*5.2+rnd()*8,rnd()*6.283,1+rnd()*1.6]); // promień, kąt, wielkość
+function dot(ctx,x,y,r,col){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=col; ctx.fill(); }
+function star(ctx,x,y,r,col=GOLD){ ctx.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4-Math.PI/2, q=i%2?r*.38:r; ctx.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)); } ctx.closePath(); ctx.fillStyle=col; ctx.fill(); }
+function sky(ctx,h){ ctx.save(); ctx.clip(rr(8,8,344,h-16,18)); ctx.fillStyle=SKY; ctx.fillRect(8,8,344,h); }
+// gwiazdy obracają się przeciwnie do wskazówek zegara
+function field(ctx,cx,cy,turn,trail){ for(const [r,a,s] of ST){ const e=a-turn; if(trail>0){ ctx.beginPath(); ctx.arc(cx,cy,r,e,e+Math.min(trail,6.283)); ctx.strokeStyle="rgba(243,241,228,.35)"; ctx.lineWidth=1.2; ctx.stroke(); } dot(ctx,cx+r*Math.cos(e),cy+r*Math.sin(e),s,STAR); } }
+
+flip("s-hook","cv-hook","tg-hook",["Przeczekaj noc","Od początku"],"Stuknij, żeby przeczekać noc",3000,(ctx,p)=>{ const H=252, t=p*Math.PI*.8; sky(ctx,H);
+  field(ctx,180,78,t,t); star(ctx,180,78,9);
+  ctx.fillStyle="#0F1626"; ctx.fillRect(8,206,344,60); ctx.beginPath(); ctx.moveTo(110,206); ctx.lineTo(180,158); ctx.lineTo(250,206); ctx.closePath(); ctx.fill(); ctx.fillRect(124,200,112,30); ctx.fillRect(172,140,16,34); ctx.fillStyle="#F1C75B"; ctx.fill(rr(196,204,16,16,2));
+  ctx.restore(); text(ctx,p<.05?"wieczór":p<.95?"noc mija…":"prawie rano",30,226,{size:13,weight:800,color:"#FFFFFF"}); text(ctx,"Polarna",196,78,{size:12.5,weight:800,color:GOLD}); });
+
+slide("s-axis","cv-axis","axis","Przesuń palcem w prawo: mijają godziny",(ctx,h)=>{ const t=h/23.934*6.283; sky(ctx,324);
+  const cx=180,cy=162; field(ctx,cx,cy,t,t); ctx.strokeStyle="rgba(245,192,42,.55)"; ctx.setLineDash([3,4]); ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy,14,0,7); ctx.stroke(); ctx.setLineDash([]); star(ctx,cx,cy,9);
+  ctx.fillStyle="rgba(27,39,66,.8)"; ctx.fill(rr(202,152,62,20,6)); ctx.restore(); text(ctx,"Polarna",206,162,{size:12.5,weight:800,color:GOLD});
+  text(ctx,h==0?"":h==24?"pełny obrót":"obrót o "+Math.round(h/23.934*360)+"°",24,300,{size:12.5,weight:800,color:"#FFFFFF"});
+},h=>["Minęło: "+h+" h",h==0?"Przesuń czas i patrz, co robią gwiazdy, a co Polarna.":h<24?`Po ${h} h Ziemia obróciła się o ok. ${Math.round(h/23.934*360)}°. O tyle samo przesunęły się gwiazdy. Polarna została w środku.`:"Minęła doba. Ziemia zrobiła pełny obrót i gwiazdy są prawie tam, gdzie zaczynały.",Math.floor(h/6)]);
+
+slide("s-lat","cv-lat","lat","Przesuń palcem w prawo: jedź na północ",(ctx,l)=>{ sky(ctx,295); const cx=110,cy=226,R=96,a=l*Math.PI/180;
+  ctx.fillStyle="#3E6FA5"; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fill(); ctx.fillStyle="rgba(120,170,110,.75)"; ctx.beginPath(); ctx.ellipse(cx+30,cy-40,34,20,.5,0,7); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(cx-R,cy); ctx.lineTo(cx+R,cy); ctx.stroke(); ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,24); ctx.stroke(); ctx.setLineDash([]);
+  star(ctx,cx,26,9); const px=cx+R*Math.cos(a), py=cy-R*Math.sin(a);
+  // horyzont (styczna) i kierunek na Polarną (równolegle do osi)
+  const hx=-Math.sin(a), hy=-Math.cos(a), L=62; ctx.strokeStyle="#8FD19E"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(px-hx*30,py-hy*30); ctx.lineTo(px+hx*L,py+hy*L); ctx.stroke();
+  if(py-L*1.1>20) arrow(ctx,px,py,px,py-L*1.1,GOLD,2.5); else arrow(ctx,px,py,px,24,GOLD,2.5);
+  if(l>0){ const s=Math.atan2(hy,hx); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(px,py,30,Math.min(s,-Math.PI/2),Math.max(s,-Math.PI/2)); ctx.stroke(); }
+  dot(ctx,px,py,6,"#FFFFFF"); ctx.restore();
+  text(ctx,"Polarna",cx-16,28,{size:12.5,weight:800,align:"right",color:GOLD}); text(ctx,"równik",28,240,{size:12,color:"#FFFFFF"});
+  text(ctx,l+"° nad horyzontem",338,40,{size:14,weight:800,align:"right",color:"#FFFFFF"}); text(ctx,"horyzont",338,268,{size:12,weight:700,align:"right",color:"#8FD19E"}); ctx.strokeStyle="#8FD19E"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(250,268); ctx.lineTo(276,268); ctx.stroke();
+},l=>["Szerokość: "+l+"°",l<1?"Równik. Polarna leży przy samym horyzoncie i trudno ją zobaczyć.":l>89?"Biegun północny. Polarna świeci prosto nad głową.":l>=50&&l<=54?`Tak jest w Warszawie: ok. 52°. Polarna wisi trochę wyżej niż w połowie drogi od horyzontu do punktu nad głową.`:`Polarna wisi ok. ${l}° nad horyzontem. Tyle samo wynosi szerokość geograficzna.`,l<3?0:l>87?2:1]);
+
+// Wielki Wóz: Dubhe, Merak, Phecda, Megrez, Alioth, Mizar, Alkaid
+const WZ=[[226,236],[231,268],[184,275],[173,248],[138,248],[109,241],[78,260]];
+flip("s-find","cv-find","tg-find",["Pokaż drogę","Schowaj drogę"],"Stuknij, żeby zobaczyć drogę do Polarnej",1600,(ctx,p)=>{ sky(ctx,310); const [A,B]=[WZ[0],WZ[1]], vx=A[0]-B[0], vy=A[1]-B[1], P=[A[0]+vx*5.2,A[1]+vy*5.2];
+  for(let i=0;i<26;i++){ const [r,a,s]=ST[i]; dot(ctx,20+(r*37)%320,20+(a*47)%270,s*.55,"rgba(243,241,228,.55)"); }
+  ctx.strokeStyle="rgba(156,192,255,.6)"; ctx.lineWidth=1.5; ctx.beginPath(); [0,1,2,3,0].forEach((k,i)=>i?ctx.lineTo(...WZ[k]):ctx.moveTo(...WZ[k])); [3,4,5,6].forEach((k,i)=>i?ctx.lineTo(...WZ[k]):ctx.moveTo(...WZ[k])); ctx.stroke();
+  WZ.forEach((w,i)=>dot(ctx,...w,i<2&&p>0?5:3.6,i<2&&p>0?GOLD:STAR));
+  if(p>0){ ctx.strokeStyle=GOLD; ctx.lineWidth=2; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(lerp(A[0],P[0],p),lerp(A[1],P[1],p)); ctx.stroke(); ctx.setLineDash([]); for(let k=1;k<=5;k++) if(p>=k/5.2) dot(ctx,A[0]+vx*k,A[1]+vy*k,3,GOLD); }
+  p>=1?star(ctx,...P,10):dot(ctx,...P,3.2,STAR); ctx.restore();
+  text(ctx,"Wielki Wóz",130,218,{size:13,weight:800,align:"center",color:"#9CC0FF"}); if(p>=1) text(ctx,"Polarna",P[0]-16,P[1],{size:13,weight:800,align:"right",color:GOLD}); if(p>=1) text(ctx,"ok. 5 razy",240,150,{size:12.5,weight:800,color:GOLD}); });
+
+// koło precesji: rok 2100 u góry (Polarna), pełny obrót 25 800 lat
+const near=(n,y)=>n=="Polarna"?y>=1500&&y<=2500:n=="Thuban"?y>=-3500&&y<=-2000:y>=13000;
+const OB=[["Polarna",2100,0],["Thuban",-2800,-4],["Wega",14000,22]], ang=y=>-Math.PI/2-(y-2100)/25800*6.283;
+slide("s-wobble","cv-wobble","wobble","Przesuń palcem w bok: mijają tysiące lat",(ctx,y)=>{ sky(ctx,338); const cx=180,cy=172,R=104;
+  for(let i=0;i<28;i++){ const [r,a,s]=ST[i]; dot(ctx,16+(r*41)%328,18+(a*53)%300,s*.5,"rgba(243,241,228,.45)"); }
+  ctx.strokeStyle="rgba(156,192,255,.55)"; ctx.lineWidth=1.8; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke(); ctx.setLineDash([]);
+  const a=ang(y); ctx.strokeStyle=GOLD; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)); ctx.stroke(); dot(ctx,cx+R*Math.cos(a),cy+R*Math.sin(a),6,"#FFFFFF");
+  for(const [n,yy,d] of OB){ const b=ang(yy), x=cx+(R+d)*Math.cos(b), z=cy+(R+d)*Math.sin(b), nr=near(n,y); star(ctx,x,z,nr?11:8,nr?GOLD:STAR); const tx=n=="Polarna"?[x+16,z-10,"left"]:n=="Thuban"?[x+12,z-14,"left"]:[x-16,z,"right"]; text(ctx,n,tx[0],tx[1],{size:13,weight:800,align:tx[2],color:nr?GOLD:STAR}); }
+  dot(ctx,cx,cy,4,C.accent); ctx.restore(); text(ctx,"tu wskazuje oś Ziemi",338,312,{size:12,align:"right",color:"#FFFFFF"}); dot(ctx,206,312,5,"#FFFFFF");
+},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 p.n.e.":-y+" p.n.e."):String(y); return ["Rok "+yr,!n?"Oś wskazuje miejsce między tymi gwiazdami. Żadna z nich nie pokazuje wtedy północy tak dobrze jak dziś Polarna.":n[0]=="Polarna"?"W tych wiekach oś celuje blisko Polarnej. Najbliżej będzie około 2100 roku.":n[0]=="Thuban"?(y==-2500?"W tym czasie w Egipcie zaczynano budować piramidy. ":"")+"Północ wskazywał Thuban, gwiazda słabsza od Polarnej.":"Północ wskaże Wega, jedna z najjaśniejszych gwiazd nieba. Nie będzie jednak tak blisko osi jak dziś Polarna.",n?n[0]:"-"]; });
+
+K.start();
+</script>
+</body></html>

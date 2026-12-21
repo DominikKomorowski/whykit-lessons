@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego cebula wyciska łzy?</title>
+<script type="application/json" id="meta">{"number":39,"slug":"onion-tears","title":{"pl":"Dlaczego cebula wyciska łzy?","en":"Why do onions make you cry?"},"release_date":"2027-01-08","icon":"drop.fill","category":"Kuchnia","tell":"Cała cebula nie szczypie w oczy. Drażniący gaz powstaje dopiero po przecięciu."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #039 · Kuchnia</p>
+  <h1>Dlaczego cebula wyciska łzy?</h1>
+  <p>Cebula leży na desce i nic się nie dzieje. Możesz ją wąchać, obracać, trzymać tuż przy twarzy. Wystarczy jednak kilka ruchów nożem, a po chwili łzy lecą same.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Cebula na desce: cała nic nie robi, po przecięciu oko zaczyna łzawić"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Przekrój cebulę</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Skąd biorą się łzy przy krojeniu cebuli?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">W cebuli jest gotowy szczypiący sok, który tylko wycieka</button>
+    <button class="opt" data-i="1">Mocny zapach cebuli drażni nos, a nos oczy</button>
+    <button class="opt" data-i="2">Przecięta cebula wytwarza gaz, który leci do oka</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy komórkach cebuli.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-cell" hidden>
+  <h2>Dwie rzeczy w osobnych przegródkach</h2>
+  <p>Cebula składa się z malutkich komórek. W każdej, w osobnych przegródkach, są dwie rzeczy: substancja zawierająca siarkę i enzym (białko, które przyspiesza zmiany chemiczne).</p>
+  <p>Dopóki komórka jest cała, nie stykają się ze sobą. Gdy nóż ją rozetnie, mieszają się i w kilka chwil powstaje drażniący gaz. Tak cebula broni się przed zwierzętami, które chciałyby ją zjeść.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Gaz powstaje dopiero wtedy, gdy nóż rozetnie komórki cebuli." data-no="Twój typ: „{typ}”. To nie to. Szczypiąca substancja nie czeka w cebuli gotowa, a sam zapach nie wystarcza. Powstaje dopiero po przecięciu i leci do oczu jako gaz i drobne kropelki."></div>
+  <div class="card"><canvas id="cv-cell" data-h="0.78" aria-label="Komórka cebuli: enzym i substancja z siarką osobno, po przecięciu mieszają się i powstaje gaz"></canvas></div>
+  <button class="chip" id="tg-cell" aria-pressed="false">Rozetnij komórkę</button>
+  <details><summary>Głębiej: dwa enzymy zamiast jednego</summary><div>
+  <p>Pierwszy enzym zamienia substancję z siarką w coś bardzo nietrwałego. Drugi szybko robi z tego drażniący gaz. Czosnek ma podobną substancję z siarką, ale prawie nie daje takiego gazu, więc przy nim nie płaczesz.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-eye" hidden>
+  <h2>Oko płucze się samo</h2>
+  <p>Gaz unosi się z deski i trafia do oka. Na jego powierzchni zawsze jest cienka warstwa łez. Gaz rozpuszcza się w niej i podrażnia nerwy.</p>
+  <p>Mózg dostaje sygnał „coś szczypie” i każe zrobić dużo łez, żeby to spłukać. Im więcej gazu doleci, tym więcej łez.</p>
+  <div class="card"><canvas id="cv-eye" data-h="0.8" aria-label="Gaz płynie od deski do oka, a im dalej stoisz, tym mniej go dolatuje"></canvas></div>
+  <div class="center"><span class="readout" id="ro-eye">Odległość: 30 cm</span></div>
+  <input type="range" id="sl-eye" min="20" max="80" step="5" value="30" aria-label="Odległość oka od cebuli">
+  <div class="scale"><span>20 cm</span><span>50 cm</span><span>80 cm</span></div>
+  <p class="sub" id="tx-eye" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek pokazuje zasadę, nie dokładny pomiar. Włączony okap albo wentylator też zabiera część gazu.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-knife" hidden>
+  <h2>Ostry nóż, mniej łez</h2>
+  <p>Tępy nóż miażdży cebulę, zanim ją przetnie. Gniecie wiele komórek naraz, więc uwalnia się więcej soku i gazu.</p>
+  <p>Naukowcy sfilmowali to z bliska. Ostrze najpierw ugina cienką błonkę, tępe mocniej. Potem sok wyskakuje w górę w drobnych kropelkach, które niosą szczypiącą substancję w powietrze. Ostry nóż i spokojne ruchy dają ich dużo mniej.</p>
+  <div class="card"><canvas id="cv-knife" data-h="0.78" aria-label="Nóż tnie warstwy cebuli: ostry przecina mało komórek, tępy miażdży wiele"></canvas></div>
+  <div class="center"><span class="readout" id="ro-knife">Nóż: ostry</span></div>
+  <input type="range" id="sl-knife" min="0" max="100" step="5" value="20" aria-label="Jak tępy jest nóż">
+  <div class="scale"><span>ostry</span><span>średni</span><span>tępy</span></div>
+  <p class="sub" id="tx-knife" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek poglądowy. Liczba komórek jest umowna.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-cold" hidden>
+  <h2>Lodówka i garnek</h2>
+  <p>Enzym w zimnie pracuje wolniej, więc gaz też powstaje wolniej. Dlatego często radzi się schłodzić cebulę przed krojeniem.</p>
+  <p>Sprawa nie jest jednak przesądzona. W badaniu z 2025 r. z mocno schłodzonych cebul pryskało więcej kropelek, a to one niosą szczypiącą substancję. Samych łez nie mierzono.</p>
+  <p>Gotowanie działa inaczej. Wysoka temperatura niszczy enzym na dobre, dlatego ugotowana cebula już nie szczypie, a robi się łagodna i słodkawa.</p>
+  <div class="card"><canvas id="cv-cold" data-h="0.8" aria-label="Wykres: ile gazu powstaje z cebuli zimnej, o temperaturze pokojowej i ugotowanej"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cold">Cebula: 20 °C</span></div>
+  <input type="range" id="sl-cold" min="0" max="100" step="5" value="20" aria-label="Temperatura cebuli">
+  <div class="scale"><span>0 °C</span><span>50 °C</span><span>100 °C</span></div>
+  <p class="sub" id="tx-cold" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Wykres poglądowy: pokazuje kierunek zmian, nie dokładne wartości. Temperatury pośrednie są umowne.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o cebulę i łzy. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Cebula w koszyku</h2>
+  <p>W kuchni stoi pełny kosz całych cebul. Dlaczego nikt przy nim nie płacze?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">W całych komórkach składniki się nie mieszają</button>
+    <button class="opt">Cebule w koszu zdążyły już wywietrzeć</button>
+    <button class="opt">Skórka cebuli zamienia gaz w zwykły zapach</button>
+  </div>
+  <div class="fb" hidden data-ok="Substancja z siarką i enzym siedzą w osobnych przegródkach. Gaz powstaje dopiero po ich zmieszaniu." data-no="W całej cebuli gaz w ogóle nie powstaje. Składniki są w osobnych przegródkach, dopóki czegoś się nie przetnie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Dwa noże</h2>
+  <p>Dwie osoby kroją takie same cebule, jedna ostrym nożem, druga bardzo tępym. Kto popłacze się bardziej?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Osoba z ostrym nożem, bo tnie głębiej</button>
+    <button class="opt">Osoba z tępym nożem, bo miażdży więcej komórek</button>
+    <button class="opt">Obie tak samo, bo cebule są jednakowe</button>
+  </div>
+  <div class="fb" hidden data-ok="Zmiażdżone komórki uwalniają więcej soku i gazu. Ostry nóż przecina ich mniej." data-no="Liczy się, ile komórek pęknie. Tępy nóż gniecie cebulę, więc uwalnia więcej soku i gazu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Prosto z lodówki</h2>
+  <p>Dlaczego niektórzy chłodzą cebulę przed krojeniem?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Bo zimno zabija wszystkie komórki cebuli</button>
+    <button class="opt">Bo z zimnej cebuli sok zdąży wyparować</button>
+    <button class="opt">Bo enzym w zimnie pracuje wolniej</button>
+  </div>
+  <div class="fb" hidden data-ok="Gdy enzym pracuje wolniej, gazu powstaje mniej w tym samym czasie." data-no="Komórki dalej są całe, a sok zostaje w środku. Zimno spowalnia enzym, więc gaz powstaje wolniej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Zupa cebulowa</h2>
+  <p>W garnku gotuje się dużo cebuli, a oczy nie szczypią. Co się stało?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Wysoka temperatura zniszczyła enzym</button>
+    <button class="opt">Woda w garnku zamieniła gaz w sól</button>
+    <button class="opt">Ugotowana cebula nie ma już komórek</button>
+  </div>
+  <div class="fb" hidden data-ok="Bez działającego enzymu drażniący gaz nie powstaje." data-no="Kluczowy jest enzym. Gotowanie go niszczy, więc nowy drażniący gaz już nie powstaje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Rada kucharki</h2>
+  <p>Ktoś radzi kroić cebulę pod włączonym okapem. Czy to ma sens?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nie, bo okap usuwa tylko parę i dym</button>
+    <button class="opt">Tak, bo wciąga część gazu, zanim doleci do oczu</button>
+    <button class="opt">Tak, bo chłodzi cebulę i spowalnia enzym</button>
+  </div>
+  <div class="fb" hidden data-ok="Łzy wywołuje gaz unoszący się z deski. Im mniej go doleci do oka, tym lepiej." data-no="Gaz musi dolecieć do oka. Okap wciąga jego część, choć samej cebuli nie zmienia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>W 2013 r. japońscy badacze dostali Ig Nobla za badania nad cebulą. To nagroda za prace, które najpierw śmieszą, a potem dają do myślenia. Odkryli, że do powstania łez potrzebny jest osobny, drugi enzym. Później naukowcy zmienili geny cebuli tak, żeby prawie go nie wytwarzała.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, co się dzieje na desce."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>W całej cebuli substancja z siarką i enzym są osobno. Mieszają się dopiero po przecięciu komórek.</li>
+    <li>Powstaje drażniący gaz, który leci do oka, a łzy go spłukują.</li>
+    <li>Tępy nóż miażdży więcej komórek, więc uwalnia więcej soku i gazu.</li>
+    <li>W zimnie enzym pracuje wolniej, a gotowanie go niszczy.</li>
+    <li>Pomaga też okap, wentylator i większa odległość od deski.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Skąd bierze się drażniący gaz, komórki, enzymy, obrona rośliny, chłodzenie i gotowanie: https://en.wikipedia.org/wiki/Onion; https://en.wikipedia.org/wiki/Syn-Propanethial-S-oxide; https://en.wikipedia.org/wiki/Alliinase</p>
+    <p>Zimno, gotowanie, wentylator, czosnek: https://www.mcgill.ca/oss/article/general-science-you-asked/why-do-onions-make-you-cry-when-you-cut-them-and-why-are-they-sweet-when-you-fry-them; https://news.wisc.edu/curiosities-why-do-onions-make-us-cry-when-we-cut-them; https://theconversation.com/why-onions-make-us-cry-and-why-some-dont-84486; https://www.healthline.com/health/why-do-onions-make-you-cry</p>
+    <p>Dlaczego cebula wywołuje łzy (Biblioteka Kongresu USA): https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/</p>
+    <p>Badanie z filmowaniem kropelek: tępe i szybkie noże dają ich więcej, z mocno schłodzonych cebul też było ich więcej: https://arxiv.org/abs/2505.06016; https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/</p>
+    <p>Łzy odruchowe jako reakcja na podrażnienie: https://en.wikipedia.org/wiki/Tears</p>
+    <p>Ig Nobel 2013 z chemii za enzym odpowiedzialny za łzy: https://improbable.com/ig/winners/; cebula ze zmienionymi genami: https://en.wikipedia.org/wiki/Onion</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+let seed=5; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const RN=Array.from({length:60},()=>[rnd(),rnd(),rnd()]);
+const GAS="#D9A21B", SULF="#E0A93A", ENZ="#8A6FC2";
+function dot(ctx,x,y,r,col){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=col; ctx.fill(); }
+function eye(ctx,x,y,s,red,tear){ const e=new Path2D(); e.moveTo(x-34*s,y); e.quadraticCurveTo(x,y-30*s,x+34*s,y); e.quadraticCurveTo(x,y+26*s,x-34*s,y); e.closePath(); ctx.fillStyle="#FFFFFF"; ctx.fill(e); ctx.save(); ctx.clip(e); if(red>0){ ctx.fillStyle=`rgba(224,96,60,${.28*red})`; ctx.fill(e); } dot(ctx,x,y-1,13*s,"#5A8BC8"); dot(ctx,x,y-1,6*s,"#2A3340"); dot(ctx,x+4*s,y-5*s,2.5*s,"#FFFFFF"); ctx.restore(); ctx.strokeStyle="#5E6876"; ctx.lineWidth=2.5; ctx.stroke(e);
+  for(let i=0;i<tear;i++){ const tx=x-16*s+i*16*s, ty=y+(24+((i*7)%3)*8)*s; ctx.beginPath(); ctx.moveTo(tx,ty-8*s); ctx.quadraticCurveTo(tx+8*s,ty+4*s,tx,ty+7*s); ctx.quadraticCurveTo(tx-8*s,ty+4*s,tx,ty-8*s); ctx.fillStyle="#6FA3D4"; ctx.fill(); } }
+function onion(ctx,x,y,r,cut){ const o=new Path2D(); if(cut){ o.arc(x,y,r,Math.PI,0); o.closePath(); ctx.fillStyle="#F7F0E2"; ctx.fill(o); ctx.save(); ctx.clip(o); ctx.strokeStyle="#D9B7C8"; ctx.lineWidth=2; for(let k=r-7;k>5;k-=8){ ctx.beginPath(); ctx.arc(x,y,k,Math.PI,0); ctx.stroke(); } ctx.restore(); ctx.strokeStyle="#B8763E"; ctx.lineWidth=4; ctx.stroke(o); }
+  else { o.moveTo(x,y-r*1.35); o.bezierCurveTo(x+r*.3,y-r,x+r*1.1,y-r*.8,x+r,y); o.bezierCurveTo(x+r*.9,y+r*.75,x-r*.9,y+r*.75,x-r,y); o.bezierCurveTo(x-r*1.1,y-r*.8,x-r*.3,y-r,x,y-r*1.35); emboss(ctx,o,"#CF9152",4); ctx.save(); ctx.clip(o); ctx.strokeStyle="rgba(140,80,30,.4)"; ctx.lineWidth=1.5; for(const k of [-.6,-.25,.25,.6]){ ctx.beginPath(); ctx.moveTo(x,y-r*1.3); ctx.quadraticCurveTo(x+k*r*1.9,y-r*.1,x+k*r*.6,y+r*.7); ctx.stroke(); } ctx.restore(); } }
+
+flip("s-hook","cv-hook","tg-hook",["Przekrój cebulę","Od początku"],"Stuknij, żeby przekroić cebulę",2200,(ctx,p)=>{ ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,222,18)); emboss(ctx,rr(30,186,190,18,7),"#B58A5E",3);
+  if(p<=0) onion(ctx,124,158,36,false); else { onion(ctx,80,186,36,true); onion(ctx,168,186,36,true); }
+  if(p>.15) for(let i=0;i<16;i++){ const [a,b,c]=RN[i], t=clamp((p-.15)*1.5-a*.35,0,1); if(t<=0) continue; const x=lerp(80+b*90,284,t), y=lerp(160,84,t)-Math.sin(t*3.1)*(20+c*24); dot(ctx,x,y,4,GAS); }
+  eye(ctx,290,84,1.1,p>.7?1:0,p>.85?3:0); text(ctx,p<=0?"nic nie szczypie":p<.85?"nóż poszedł w ruch…":"łzy!",290,150,{size:12.5,weight:800,align:"center"}); });
+
+flip("s-cell","cv-cell","tg-cell",["Rozetnij komórkę","Od początku"],"Stuknij, żeby rozciąć komórkę",2200,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p);
+  const c=rr(56,64,248,150,28); emboss(ctx,c,"#EEF3E4",4); ctx.strokeStyle="#9DB37A"; ctx.lineWidth=4; if(p>0) ctx.setLineDash([26,9]); ctx.stroke(c); ctx.setLineDash([]);
+  const v=rr(206,92,78,94,24); ctx.fillStyle="#E4DDF2"; ctx.fill(v); ctx.strokeStyle=ENZ; ctx.lineWidth=2.5; if(p>0) ctx.setLineDash([10,9]); ctx.stroke(v); ctx.setLineDash([]);
+  for(let i=0;i<12;i++){ const [a,b]=RN[i], x=80+(i%4)*28+a*8, y=100+Math.floor(i/4)*30+b*10; ctx.fillStyle=SULF; ctx.globalAlpha=1-q*.75; ctx.fillRect(lerp(x,x+34,q)-5,y-5,10,10); ctx.globalAlpha=1; }
+  for(let i=0;i<7;i++){ const x=226+(i%3)*19, y=112+Math.floor(i/3)*24; dot(ctx,lerp(x,x-30-(i%4)*28,q),y+(i%2)*6*q,7,ENZ); }
+  if(p>.4) for(let i=0;i<18;i++){ const [a,b]=RN[i+20], t=clamp((p-.4)/.6-a*.3,0,1); if(t>0) dot(ctx,90+b*190,lerp(140,50+(i%3)*5,t),4,GAS); }
+  ctx.fillStyle=SULF; ctx.fillRect(24,240,10,10); text(ctx,"substancja z siarką",40,245,{size:12,weight:700}); dot(ctx,182,245,6,ENZ); text(ctx,"enzym",194,245,{size:12,weight:700}); dot(ctx,258,245,4,GAS); text(ctx,"gaz",268,245,{size:12,weight:700});
+  text(ctx,p<=0?"cała komórka: spokój":p<1?"mieszają się…":"powstaje gaz",180,26,{size:13.5,weight:800,align:"center",color:C.ink}); });
+
+slide("s-eye","cv-eye","eye","Przesuń palcem w prawo: odsuń się od deski",(ctx,d)=>{ ctx.fillStyle="#F1EBDF"; ctx.fill(rr(8,8,344,272,18)); emboss(ctx,rr(18,236,120,16,6),"#B58A5E",3); onion(ctx,78,236,32,true);
+  const ex=lerp(150,290,(d-20)/60), ey=lerp(150,76,(d-20)/60), n=Math.round(lerp(26,5,(d-20)/60)); let k=0;
+  for(let i=0;i<46;i++){ const [a,b,c]=RN[i], t=a, hit=i<n; const x=hit?lerp(78,ex-14,t):78+(b-.35)*190*t, y=hit?lerp(200,ey+8,t)-Math.sin(t*3.1)*10:200-t*150-c*20; if(y<18||x>340||x<16) continue; dot(ctx,x+(b-.5)*40*Math.sin(t*3.1),y+(c-.5)*34*Math.sin(t*3.1),3.6,hit?GAS:"rgba(217,162,27,.4)"); }
+  const tears=d<=35?3:d<=55?2:d<=70?1:0; eye(ctx,ex,ey,1,tears/3,tears); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(78,264); ctx.lineTo(ex,264); ctx.stroke(); ctx.setLineDash([]); text(ctx,d+" cm",ex+8,264,{size:13,weight:800});
+},d=>{ const z=d<=35?0:d<=70?1:2; return ["Odległość: "+d+" cm",["Oko jest tuż nad deską. Dolatuje dużo gazu, więc łez jest dużo.","Część gazu rozprasza się po drodze. Łez jest mniej.","Do oka dociera niewiele gazu. Szczypie słabo albo wcale."][z],z]; });
+
+slide("s-knife","cv-knife","knife","Przesuń palcem w prawo: coraz bardziej tępy nóż",(ctx,v)=>{ inset(ctx,8,8,344,265,16); const w=lerp(3,34,v/100), dip=lerp(3,26,v/100), x=180;
+  const Y=(px,row)=>{ const u=Math.abs(px-x), s=lerp(26,74,v/100); return 134+row*26+(u<s?dip*Math.pow(1-u/s,1.4)*Math.max(0,1-row*.28):0); };
+  let broken=0; for(let r=0;r<4;r++) for(let c=0;c<11;c++){ const px=34+c*28+(r%2)*12, y=Y(px,r), hit=Math.abs(px-x)<w*1.6+13; if(hit) broken++; ctx.fillStyle=hit?"#F0C9A0":"#EEF3E4"; ctx.strokeStyle=hit?"#C8642A":"#9DB37A"; ctx.lineWidth=1.8; const p=rr(px-12,y-11,24,22,7); ctx.fill(p); ctx.stroke(p); }
+  const k=new Path2D(); k.moveTo(x-22,16); k.lineTo(x+22,16); k.lineTo(x+w/2,112+dip); k.quadraticCurveTo(x,116+dip+w*.25,x-w/2,112+dip); k.closePath(); emboss(ctx,k,"#C3CAD3",3);
+  const n=Math.round(lerp(2,26,v/100)); for(let i=0;i<n;i++){ const [a,b,c]=RN[i], s=i%2?1:-1; dot(ctx,x+s*(24+a*110),112-b*70*(.4+v/160)-c*8,2+c*1.8,GAS); }
+  text(ctx,"pęknięte komórki: "+broken,180,254,{size:13,weight:800,align:"center",color:v>60?C.bad:C.ink});
+},v=>{ const z=v<35?0:v<70?1:2; return ["Nóż: "+["ostry","średni","tępy"][z],["Cienkie ostrze przecina wąski pasek komórek. Soku i gazu jest mało.","Ostrze trochę ugniata cebulę, zanim ją przetnie. Pęka więcej komórek.","Ostrze miażdży całą okolicę cięcia. Sok wyskakuje w górę, a gazu jest dużo."][z],z]; });
+
+const CX=t=>lerp(46,334,t/100), act=t=>t<=40?.12+.88*Math.pow(t/40,1.3):t<=50?1:Math.max(.02,1-Math.pow((t-50)/25,1.6)), CY=a=>lerp(224,54,a);
+slide("s-cold","cv-cold","cold","Przesuń palcem w lewo: schłodź cebulę",(ctx,t)=>{ inset(ctx,8,8,344,272,16); text(ctx,"JAK SZYBKO POWSTAJE GAZ",22,28,{size:12.5,weight:700,color:C.sub}); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(46,44); ctx.lineTo(46,224); ctx.lineTo(338,224); ctx.stroke();
+  for(const v of [0,20,50,100]) text(ctx,v+" °C",CX(v)-(v==100?8:0),240,{size:12,align:"center",color:C.sub}); text(ctx,"zimno: wolno",100,206,{size:12,weight:700,color:"#4B86C8"}); text(ctx,"enzym",332,178,{size:12,weight:700,align:"right",color:C.hot}); text(ctx,"zniszczony",332,194,{size:12,weight:700,align:"right",color:C.hot});
+  ctx.beginPath(); for(let v=0;v<=100;v++) v?ctx.lineTo(CX(v),CY(act(v))):ctx.moveTo(CX(v),CY(act(v))); ctx.strokeStyle=GAS; ctx.lineWidth=3; ctx.stroke(); const w=new Path2D(); w.arc(CX(t),CY(act(t)),9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(w); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(w);
+},t=>{ const z=t<=10?0:t<=50?1:t<80?2:3; return ["Cebula: "+t+" °C",["Jak po wyjęciu z lodówki. Enzym pracuje wolno, gazu powstaje mało.","Enzym pracuje szybko. Przy krojeniu szybko zbiera się dużo gazu.","Robi się gorąco. Przy takim grzaniu enzym w końcu przestaje działać.","Tak jest w garnku. Enzym jest zniszczony, więc ugotowana cebula nie szczypie."][z],z]; });
+
+K.start();
+</script>
+</body></html>
