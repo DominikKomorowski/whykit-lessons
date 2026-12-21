@@ -1,12 +1,14 @@
 {
- "catalog_version": 42,
+ "catalog_version": 44,
  "lessons": [
   {
    "number": 1,
    "slug": "barcode-scanner",
    "title": {
     "pl": "Skaner kodów kreskowych",
-    "en": "Barcode scanner"
+    "en": "Barcode scanner",
+    "de": "Der Barcode-Scanner",
+    "es": "El lector de códigos de barras"
    },
    "release_date": "2026-12-01",
    "min_schema_version": 2,
@@ -21,7 +23,19 @@
    },
    "tell": {
     "pl": "Laserowy skaner przy kasie nie ogląda kodu jak aparat. To jak go czyta?",
-    "en": "A checkout laser scanner doesn’t look at the code like a camera. So how does it read it?"
+    "en": "A checkout laser scanner doesn’t look at the code like a camera. So how does it read it?",
+    "de": "Der Laserscanner an der Kasse schaut sich den Code nicht an wie eine Kamera. Wie liest er ihn dann?",
+    "es": "El lector láser de la caja no mira el código como una cámara. Entonces, ¿cómo lo lee?"
+   },
+   "de": {
+    "path": "001-barcode-scanner.de.html",
+    "sha256": "99e159eb03833581b4052ef1cccb80d5eb6817413da52e846a9b89bb34676995",
+    "bytes": 29731
+   },
+   "es": {
+    "path": "001-barcode-scanner.es.html",
+    "sha256": "1aa82aad66c886df2b7ca011dba44b8b2243832d67023450700763c362855f40",
+    "bytes": 29500
    },
    "cover": {
     "path": "covers/001.png",
@@ -34,7 +48,9 @@
    "slug": "induction-hob",
    "title": {
     "pl": "Płyta indukcyjna",
-    "en": "Induction hob"
+    "en": "Induction hob",
+    "de": "Das Induktionskochfeld",
+    "es": "La placa de inducción"
    },
    "release_date": "2026-12-02",
    "min_schema_version": 2,
@@ -49,7 +65,19 @@
    },
    "tell": {
     "pl": "Na indukcji to garnek grzeje szybę, a nie odwrotnie.",
-    "en": "On an induction hob, the pot heats the glass – not the other way round."
+    "en": "On an induction hob, the pot heats the glass – not the other way round.",
+    "de": "Bei Induktion heizt der Topf die Glasplatte auf, nicht umgekehrt.",
+    "es": "En inducción es la olla la que calienta el cristal, y no al revés."
+   },
+   "de": {
+    "path": "002-induction-hob.de.html",
+    "sha256": "efac224189dd277f6b6aa8356f11caf0c93d4ca6464dcd99778d2f808b7e9659",
+    "bytes": 27833
+   },
+   "es": {
+    "path": "002-induction-hob.es.html",
+    "sha256": "c2a4e93bfc28b5bde575ba3e34cdc4df5f61ba3cf7f59e22165f85704665f415",
+    "bytes": 28118
    },
    "cover": {
     "path": "covers/002.png",
@@ -62,7 +90,9 @@
    "slug": "microwave",
    "title": {
     "pl": "Kuchenka mikrofalowa",
-    "en": "Microwave oven"
+    "en": "Microwave oven",
+    "de": "Die Mikrowelle",
+    "es": "El microondas"
    },
    "release_date": "2026-12-03",
    "min_schema_version": 2,
@@ -77,7 +107,19 @@
    },
    "tell": {
     "pl": "Mikrofale wnikają w jedzenie tylko na ok. 1 cm. To czemu środek jest ciepły?",
-    "en": "Microwaves only get about 1 cm into your food. So how does the middle get hot?"
+    "en": "Microwaves only get about 1 cm into your food. So how does the middle get hot?",
+    "de": "Mikrowellen dringen nur etwa 1 cm ins Essen ein. Warum wird dann auch die Mitte warm?",
+    "es": "Las microondas solo penetran alrededor de 1 cm en la comida. Entonces, ¿por qué el centro está caliente?"
+   },
+   "de": {
+    "path": "003-microwave.de.html",
+    "sha256": "80b161d31cc8cbc700aff9ef4c82e1abee02c3ec529811feeb9c7a4d2e8689cc",
+    "bytes": 32765
+   },
+   "es": {
+    "path": "003-microwave.es.html",
+    "sha256": "723503c8dbd1837c0b726340258c30cffebfc33f570f2638ad3c87b402abcb81",
+    "bytes": 32687
    },
    "cover": {
     "path": "covers/003.png",
@@ -90,7 +132,9 @@
    "slug": "fridge",
    "title": {
     "pl": "Lodówka",
-    "en": "Fridge"
+    "en": "Fridge",
+    "de": "Der Kühlschrank",
+    "es": "La nevera"
    },
    "release_date": "2026-12-04",
    "min_schema_version": 2,
@@ -105,7 +149,19 @@
    },
    "tell": {
     "pl": "Otwarta lodówka nie ochłodzi pokoju – wręcz trochę go nagrzeje.",
-    "en": "Leave the fridge open and the room gets a bit warmer, not cooler."
+    "en": "Leave the fridge open and the room gets a bit warmer, not cooler.",
+    "de": "Ein offener Kühlschrank kühlt das Zimmer nicht ab. Er heizt es sogar ein wenig.",
+    "es": "Una nevera abierta no enfría la habitación. Al contrario, la calienta un poco."
+   },
+   "de": {
+    "path": "004-fridge.de.html",
+    "sha256": "510e2616803967384834563b7728d7cab393be3903715a842e35d8cfea7d281b",
+    "bytes": 28142
+   },
+   "es": {
+    "path": "004-fridge.es.html",
+    "sha256": "28ed42cd5cc4d77e734d70d468cb573bf67f6d85fb693fe2a02ac8c0320ef71e",
+    "bytes": 27770
    },
    "cover": {
     "path": "covers/004.png",
@@ -118,7 +174,9 @@
    "slug": "thermos",
    "title": {
     "pl": "Termos",
-    "en": "Vacuum flask"
+    "en": "Vacuum flask",
+    "de": "Die Thermoskanne",
+    "es": "El termo"
    },
    "release_date": "2026-12-05",
    "min_schema_version": 2,
@@ -133,7 +191,19 @@
    },
    "tell": {
     "pl": "Termos najwięcej ciepła traci nie przez ścianki, tylko przez szyjkę i korek.",
-    "en": "Most of a flask’s heat escapes not through the walls, but the neck and stopper."
+    "en": "Most of a flask’s heat escapes not through the walls, but the neck and stopper.",
+    "de": "Die Thermoskanne verliert die meiste Wärme nicht durch die Wände, sondern durch Hals und Verschluss.",
+    "es": "El termo no pierde la mayor parte del calor por las paredes, sino por el cuello y el tapón."
+   },
+   "de": {
+    "path": "005-thermos.de.html",
+    "sha256": "2660b179fd548d4834c6f65b607a1a90368a62228afeaf00546c3fd12cfd1c4e",
+    "bytes": 31889
+   },
+   "es": {
+    "path": "005-thermos.es.html",
+    "sha256": "9b01082ac449bcedf050f9b9eed36f6303d87122bb46c3e4c53f40b1b38db173",
+    "bytes": 31752
    },
    "cover": {
     "path": "covers/005.png",
@@ -146,7 +216,9 @@
    "slug": "touchscreen",
    "title": {
     "pl": "Ekran dotykowy",
-    "en": "Touchscreen"
+    "en": "Touchscreen",
+    "de": "Der Touchscreen",
+    "es": "La pantalla táctil"
    },
    "release_date": "2026-12-06",
    "min_schema_version": 2,
@@ -161,7 +233,19 @@
    },
    "tell": {
     "pl": "Ekran dotykowy w twoim telefonie najpewniej nie wie, jak mocno go naciskasz.",
-    "en": "Your phone’s touchscreen most likely has no idea how hard you’re pressing."
+    "en": "Your phone’s touchscreen most likely has no idea how hard you’re pressing.",
+    "de": "Der Touchscreen deines Handys weiß höchstwahrscheinlich nicht, wie fest du drückst.",
+    "es": "Lo más probable es que la pantalla táctil de tu móvil no sepa con cuánta fuerza la pulsas."
+   },
+   "de": {
+    "path": "006-touchscreen.de.html",
+    "sha256": "bcefc2232594c74216f8681b4a89fe2ef4bd8bca3262855b26bd3f9407f9296b",
+    "bytes": 27119
+   },
+   "es": {
+    "path": "006-touchscreen.es.html",
+    "sha256": "04856698094ea7115796bd8d906ca0ab1baa838e000c202b8220857774f0d407",
+    "bytes": 26560
    },
    "cover": {
     "path": "covers/006.png",
@@ -174,7 +258,9 @@
    "slug": "touchscreen-gloves",
    "title": {
     "pl": "Rękawiczki do ekranu",
-    "en": "Touchscreen gloves"
+    "en": "Touchscreen gloves",
+    "de": "Touchscreen-Handschuhe",
+    "es": "Guantes para pantallas táctiles"
    },
    "release_date": "2026-12-07",
    "min_schema_version": 2,
@@ -189,7 +275,19 @@
    },
    "tell": {
     "pl": "Telefon obsłużysz kiełbaską w dłoni, ale kawałkiem plastiku już nie.",
-    "en": "You can work a touchscreen with a sausage in your hand – but not with plastic."
+    "en": "You can work a touchscreen with a sausage in your hand – but not with plastic.",
+    "de": "Mit einem Würstchen in der Hand kannst du dein Handy bedienen, mit einem Stück Plastik nicht.",
+    "es": "Puedes manejar el móvil con una salchicha en la mano, pero no con un trozo de plástico."
+   },
+   "de": {
+    "path": "007-touchscreen-gloves.de.html",
+    "sha256": "6d0fb791de68fbbcf5bed11c0c27238e060ae2833b112293c1d40991173e0f44",
+    "bytes": 23884
+   },
+   "es": {
+    "path": "007-touchscreen-gloves.es.html",
+    "sha256": "f76ef129d29fa983e7f7930f2f0b87a3eee49d2648819952ae94f14d82cad0e8",
+    "bytes": 23397
    },
    "cover": {
     "path": "covers/007.png",
@@ -202,7 +300,9 @@
    "slug": "toilet-cistern",
    "title": {
     "pl": "Spłuczka",
-    "en": "Toilet cistern"
+    "en": "Toilet cistern",
+    "de": "Der Spülkasten",
+    "es": "La cisterna"
    },
    "release_date": "2026-12-08",
    "min_schema_version": 2,
@@ -217,7 +317,19 @@
    },
    "tell": {
     "pl": "W spłuczce woda sama zakręca sobie dopływ.",
-    "en": "In a toilet tank, the water shuts off its own supply."
+    "en": "In a toilet tank, the water shuts off its own supply.",
+    "de": "Im Spülkasten dreht sich das Wasser selbst den Hahn zu.",
+    "es": "En la cisterna, el agua se corta ella misma el paso."
+   },
+   "de": {
+    "path": "008-toilet-cistern.de.html",
+    "sha256": "80174be315a38067e16785a82d9d0f069b181fc061cd27d18b20c9da50798a50",
+    "bytes": 27906
+   },
+   "es": {
+    "path": "008-toilet-cistern.es.html",
+    "sha256": "6f21ac45e946cee45eb45d68d2d2af2be7ea2f0d21377876845264ae495ffcdf",
+    "bytes": 27433
    },
    "cover": {
     "path": "covers/008.png",
@@ -230,7 +342,9 @@
    "slug": "electric-kettle",
    "title": {
     "pl": "Czajnik z termostatem",
-    "en": "Electric kettle"
+    "en": "Electric kettle",
+    "de": "Wasserkocher mit Thermostat",
+    "es": "El hervidor con termostato"
    },
    "release_date": "2026-12-09",
    "min_schema_version": 2,
@@ -245,7 +359,19 @@
    },
    "tell": {
     "pl": "Czajnik z otwartą pokrywą może się nie wyłączyć. Wiesz czemu?",
-    "en": "Leave the kettle lid open and it may not switch itself off. Any idea why?"
+    "en": "Leave the kettle lid open and it may not switch itself off. Any idea why?",
+    "de": "Ein Wasserkocher mit offenem Deckel schaltet sich vielleicht nicht ab. Weißt du, warum?",
+    "es": "Un hervidor con la tapa abierta puede no apagarse. ¿Sabes por qué?"
+   },
+   "de": {
+    "path": "009-electric-kettle.de.html",
+    "sha256": "fd514f6a1ee2b39d34aa1607c164262b13e37c11e5712a05883b60ba1f1cbb2f",
+    "bytes": 29693
+   },
+   "es": {
+    "path": "009-electric-kettle.es.html",
+    "sha256": "630aa523099b4c4e63c4d27b1b8633419d3572bc3970dfb94601d8becb428713",
+    "bytes": 28872
    },
    "cover": {
     "path": "covers/009.png",
@@ -258,7 +384,9 @@
    "slug": "bike-derailleur",
    "title": {
     "pl": "Przerzutka rowerowa",
-    "en": "Bike derailleur"
+    "en": "Bike derailleur",
+    "de": "Die Kettenschaltung",
+    "es": "El cambio de la bicicleta"
    },
    "release_date": "2026-12-10",
    "min_schema_version": 2,
@@ -273,7 +401,19 @@
    },
    "tell": {
     "pl": "Przed 1937 rokiem kolarz Tour de France, żeby zmienić bieg, zdejmował tylne koło.",
-    "en": "Before 1937, a Tour de France rider had to take off the rear wheel to change gear."
+    "en": "Before 1937, a Tour de France rider had to take off the rear wheel to change gear.",
+    "de": "Vor 1937 baute ein Fahrer der Tour de France das Hinterrad aus, um den Gang zu wechseln.",
+    "es": "Antes de 1937, un ciclista del Tour de Francia quitaba la rueda trasera para cambiar de marcha."
+   },
+   "de": {
+    "path": "010-bike-derailleur.de.html",
+    "sha256": "6c27342235e100126e6c0ec7aa083a956256f8a4cdfac918f49d88a7e7065019",
+    "bytes": 27832
+   },
+   "es": {
+    "path": "010-bike-derailleur.es.html",
+    "sha256": "1b8fcb5e00f4678d90815afcf4594e4df8fc86914aa7146137f49c0b4b987b5f",
+    "bytes": 27659
    },
    "cover": {
     "path": "covers/010.png",
@@ -286,7 +426,9 @@
    "slug": "zipper",
    "title": {
     "pl": "Zamek błyskawiczny",
-    "en": "Zipper"
+    "en": "Zipper",
+    "de": "Der Reißverschluss",
+    "es": "La cremallera"
    },
    "release_date": "2026-12-11",
    "min_schema_version": 2,
@@ -301,7 +443,19 @@
    },
    "tell": {
     "pl": "Zamek błyskawiczny trzyma, gdy ciągniesz na boki. Puszcza dopiero zgięty.",
-    "en": "A zipper holds when you pull it sideways. It only lets go when bent."
+    "en": "A zipper holds when you pull it sideways. It only lets go when bent.",
+    "de": "Ein Reißverschluss hält, wenn du seitlich ziehst. Erst gebogen gibt er nach.",
+    "es": "Una cremallera aguanta si tiras hacia los lados. Solo cede cuando se dobla."
+   },
+   "de": {
+    "path": "011-zipper.de.html",
+    "sha256": "15869c7b827922594094721b84644fa2d60f6ab9b181976c5ec8fa13fd3ebff0",
+    "bytes": 28421
+   },
+   "es": {
+    "path": "011-zipper.es.html",
+    "sha256": "9a4219e2f38c89d92e95a1bc9de3d0f46349f0249a90d23adbbfc1e31f3b59a9",
+    "bytes": 27337
    },
    "cover": {
     "path": "covers/011.png",
@@ -314,7 +468,9 @@
    "slug": "ballpoint-pen",
    "title": {
     "pl": "Długopis",
-    "en": "Ballpoint pen"
+    "en": "Ballpoint pen",
+    "de": "Der Kugelschreiber",
+    "es": "El bolígrafo"
    },
    "release_date": "2026-12-12",
    "min_schema_version": 2,
@@ -329,7 +485,19 @@
    },
    "tell": {
     "pl": "Zwykły długopis działa dzięki grawitacji.",
-    "en": "An ordinary ballpoint pen runs on gravity."
+    "en": "An ordinary ballpoint pen runs on gravity.",
+    "de": "Ein normaler Kugelschreiber funktioniert dank der Schwerkraft.",
+    "es": "Un bolígrafo normal funciona gracias a la gravedad."
+   },
+   "de": {
+    "path": "012-ballpoint-pen.de.html",
+    "sha256": "200be3fdf2dae464db67374eb7e9dc2dca738e6dd21eb50524ac656b02bbf80b",
+    "bytes": 26016
+   },
+   "es": {
+    "path": "012-ballpoint-pen.es.html",
+    "sha256": "c3a65010daf144283293f6f85b6a9e196c170072d809c352563b7be8beb533d9",
+    "bytes": 25906
    },
    "cover": {
     "path": "covers/012.png",
@@ -342,7 +510,9 @@
    "slug": "moka-pot",
    "title": {
     "pl": "Kawiarka",
-    "en": "Moka pot"
+    "en": "Moka pot",
+    "de": "Der Espressokocher",
+    "es": "La cafetera italiana"
    },
    "release_date": "2026-12-13",
    "min_schema_version": 2,
@@ -357,7 +527,19 @@
    },
    "tell": {
     "pl": "Prochy syna wynalazcy kawiarki spoczęły w dużej kawiarce.",
-    "en": "The ashes of the moka pot inventor’s son were placed in a big moka pot."
+    "en": "The ashes of the moka pot inventor’s son were placed in a big moka pot.",
+    "de": "Die Asche des Sohnes des Espressokocher-Erfinders ruht in einem großen Espressokocher.",
+    "es": "Las cenizas del hijo del inventor de la cafetera italiana reposan en una cafetera grande."
+   },
+   "de": {
+    "path": "013-moka-pot.de.html",
+    "sha256": "f254cfa6e254148be1b222cf2319be56d4fbc1e6e505e653914b28e66d009b03",
+    "bytes": 29323
+   },
+   "es": {
+    "path": "013-moka-pot.es.html",
+    "sha256": "5c70376a888775637964ce37cf0f1269465ec687ebeec8a6e66a05cbe52c3844",
+    "bytes": 28699
    },
    "cover": {
     "path": "covers/013.png",
@@ -370,7 +552,9 @@
    "slug": "quartz-watch",
    "title": {
     "pl": "Zegarek kwarcowy",
-    "en": "Quartz watch"
+    "en": "Quartz watch",
+    "de": "Die Quarzuhr",
+    "es": "El reloj de cuarzo"
    },
    "release_date": "2026-12-14",
    "min_schema_version": 2,
@@ -385,7 +569,19 @@
    },
    "tell": {
     "pl": "Kryształ w zegarku kwarcowym drga 32 768 razy na sekundę. Czemu akurat tyle?",
-    "en": "The crystal in a quartz watch vibrates 32,768 times a second. Why that number?"
+    "en": "The crystal in a quartz watch vibrates 32,768 times a second. Why that number?",
+    "de": "Der Kristall in einer Quarzuhr schwingt 32 768-mal pro Sekunde. Warum gerade so oft?",
+    "es": "El cristal de un reloj de cuarzo vibra 32 768 veces por segundo. ¿Por qué justo tantas?"
+   },
+   "de": {
+    "path": "014-quartz-watch.de.html",
+    "sha256": "b0632235b0dbcdba8860a1499e112891fecd541fa02f8418ac708d9372ab2c12",
+    "bytes": 32808
+   },
+   "es": {
+    "path": "014-quartz-watch.es.html",
+    "sha256": "3c8d53c6eede92404a0d513bb786d799821ea3a7096304942dccd97620e58764",
+    "bytes": 32462
    },
    "cover": {
     "path": "covers/014.png",
@@ -398,7 +594,9 @@
    "slug": "washing-machine-spin",
    "title": {
     "pl": "Wirowanie w pralce",
-    "en": "Washing machine spin"
+    "en": "Washing machine spin",
+    "de": "Schleudern in der Waschmaschine",
+    "es": "El centrifugado de la lavadora"
    },
    "release_date": "2026-12-15",
    "min_schema_version": 2,
@@ -413,7 +611,19 @@
    },
    "tell": {
     "pl": "W pralce do zbiornika przykręcony jest ciężki blok betonu. Po co?",
-    "en": "A washing machine has a heavy block of concrete bolted to its tub. What for?"
+    "en": "A washing machine has a heavy block of concrete bolted to its tub. What for?",
+    "de": "In der Waschmaschine ist ein schwerer Betonblock an den Bottich geschraubt. Wozu?",
+    "es": "En la lavadora hay un pesado bloque de hormigón atornillado a la cuba. ¿Para qué?"
+   },
+   "de": {
+    "path": "015-washing-machine-spin.de.html",
+    "sha256": "46d6822a8635e44853076855eaee683b8faf246443494b1a78886bba49af0873",
+    "bytes": 31247
+   },
+   "es": {
+    "path": "015-washing-machine-spin.es.html",
+    "sha256": "4e5cb6db42975ef713d4af88af437270b3e9cacad18a1e56615ea8822b2e9824",
+    "bytes": 30702
    },
    "cover": {
     "path": "covers/015.png",
@@ -426,7 +636,9 @@
    "slug": "led-bulb",
    "title": {
     "pl": "Żarówka LED",
-    "en": "LED bulb"
+    "en": "LED bulb",
+    "de": "Die LED-Lampe",
+    "es": "La bombilla led"
    },
    "release_date": "2026-12-16",
    "min_schema_version": 2,
@@ -441,7 +653,19 @@
    },
    "tell": {
     "pl": "Zwykła żarówka to grzejnik, który przy okazji trochę świeci.",
-    "en": "An old-style bulb is really a heater that happens to glow a little."
+    "en": "An old-style bulb is really a heater that happens to glow a little.",
+    "de": "Eine Glühbirne ist eine Heizung, die nebenbei ein bisschen leuchtet.",
+    "es": "Una bombilla incandescente es una estufa que, de paso, alumbra un poco."
+   },
+   "de": {
+    "path": "016-led-bulb.de.html",
+    "sha256": "e76ee3f88b6c884aeae5f3854469d751c19ab5f1bbc0d17f307a326a85c8d326",
+    "bytes": 31472
+   },
+   "es": {
+    "path": "016-led-bulb.es.html",
+    "sha256": "be1562c5eaaf12a38abf5099dab10f514bb891e474543b98f5adec77ad7b9083",
+    "bytes": 31078
    },
    "cover": {
     "path": "covers/016.png",
@@ -454,7 +678,9 @@
    "slug": "hair-dryer",
    "title": {
     "pl": "Suszarka do włosów",
-    "en": "Hair dryer"
+    "en": "Hair dryer",
+    "de": "Föhn",
+    "es": "Secador de pelo"
    },
    "release_date": "2026-12-17",
    "min_schema_version": 2,
@@ -469,7 +695,19 @@
    },
    "tell": {
     "pl": "Pierwszą suszarkę do włosów grzał piec gazowy.",
-    "en": "The first hair dryer was heated by a gas stove."
+    "en": "The first hair dryer was heated by a gas stove.",
+    "de": "Den ersten Föhn beheizte ein Gasofen.",
+    "es": "El primer secador de pelo se calentaba con una estufa de gas."
+   },
+   "de": {
+    "path": "017-hair-dryer.de.html",
+    "sha256": "50f148365a404adc2506be4de804f02a3b89f763c34845aaef8a50981eac8b38",
+    "bytes": 28001
+   },
+   "es": {
+    "path": "017-hair-dryer.es.html",
+    "sha256": "e21cff116ab81d9eca4e0e8495e0185266f511468178c69410621f4be3d99c83",
+    "bytes": 27708
    },
    "cover": {
     "path": "covers/017.png",
@@ -482,7 +720,9 @@
    "slug": "pressure-cooker",
    "title": {
     "pl": "Szybkowar",
-    "en": "Pressure cooker"
+    "en": "Pressure cooker",
+    "de": "Schnellkochtopf",
+    "es": "Olla a presión"
    },
    "release_date": "2026-12-18",
    "min_schema_version": 2,
@@ -497,7 +737,19 @@
    },
    "tell": {
     "pl": "Woda w szybkowarze wrze dopiero w ok. 120 °C. Zgadniesz czemu?",
-    "en": "In a pressure cooker, water only boils at about 120 °C. Can you guess why?"
+    "en": "In a pressure cooker, water only boils at about 120 °C. Can you guess why?",
+    "de": "Im Schnellkochtopf siedet Wasser erst bei etwa 120 °C. Errätst du, warum?",
+    "es": "En la olla a presión el agua no hierve hasta unos 120 °C. ¿Adivinas por qué?"
+   },
+   "de": {
+    "path": "018-pressure-cooker.de.html",
+    "sha256": "bc058aba2c4dcc01766c40b7406e19ce2e86568d8ddf6f71c5f426c7326bfea9",
+    "bytes": 32000
+   },
+   "es": {
+    "path": "018-pressure-cooker.es.html",
+    "sha256": "51ba6046a5ae7f8a7d9cc9893ef7fa4dfa09c7b52d6aa1dd01c46c1020527499",
+    "bytes": 31827
    },
    "cover": {
     "path": "covers/018.png",
@@ -510,7 +762,9 @@
    "slug": "tv-remote",
    "title": {
     "pl": "Pilot do telewizora",
-    "en": "TV remote"
+    "en": "TV remote",
+    "de": "Die Fernbedienung",
+    "es": "El mando de la tele"
    },
    "release_date": "2026-12-19",
    "min_schema_version": 2,
@@ -525,7 +779,19 @@
    },
    "tell": {
     "pl": "Wiele aparatów w telefonach widzi światło pilota. Ty nie.",
-    "en": "Many phone cameras can see a remote’s light. You can’t."
+    "en": "Many phone cameras can see a remote’s light. You can’t.",
+    "de": "Viele Handykameras sehen das Licht der Fernbedienung. Du nicht.",
+    "es": "Muchas cámaras de móvil ven la luz del mando. Tú no."
+   },
+   "de": {
+    "path": "019-tv-remote.de.html",
+    "sha256": "39ec7fa648a741634df0f4cd4e3e505bc6e1055c545f04ab85fb2a5115d6dcce",
+    "bytes": 33409
+   },
+   "es": {
+    "path": "019-tv-remote.es.html",
+    "sha256": "73b94fa98cbc4a9c0a8c6bf30ac2fcf20fd477164a92b6e4e7a496ac10b738a7",
+    "bytes": 32569
    },
    "cover": {
     "path": "covers/019.png",
@@ -538,7 +804,9 @@
    "slug": "toaster",
    "title": {
     "pl": "Toster",
-    "en": "Toaster"
+    "en": "Toaster",
+    "de": "Toaster",
+    "es": "Tostadora"
    },
    "release_date": "2026-12-20",
    "min_schema_version": 2,
@@ -553,7 +821,19 @@
    },
    "tell": {
     "pl": "Druga partia tostów wychodzi ciemniejsza, bo zegar nie wie, że toster jest już gorący.",
-    "en": "The second batch of toast comes out darker because the timer doesn’t know the toaster is already hot."
+    "en": "The second batch of toast comes out darker because the timer doesn’t know the toaster is already hot.",
+    "de": "Die zweite Toastrunde wird dunkler, weil die Uhr nicht weiß, dass der Toaster schon heiß ist.",
+    "es": "La segunda tanda de tostadas sale más oscura porque el reloj no sabe que la tostadora ya está caliente."
+   },
+   "de": {
+    "path": "020-toaster.de.html",
+    "sha256": "dbdeaa9afe0883923de19909b4386be14c3e45ce7d445c133d0bdb7df9feac50",
+    "bytes": 33290
+   },
+   "es": {
+    "path": "020-toaster.es.html",
+    "sha256": "48e304077a3f33c7aded6c16b4d14f74d92c706c355c79da53fa8c5c241c80a8",
+    "bytes": 32943
    },
    "cover": {
     "path": "covers/020.png",
@@ -566,7 +846,9 @@
    "slug": "smoke-detector",
    "title": {
     "pl": "Czujka dymu",
-    "en": "Smoke detector"
+    "en": "Smoke detector",
+    "de": "Rauchmelder",
+    "es": "Detector de humo"
    },
    "release_date": "2026-12-21",
    "min_schema_version": 2,
@@ -581,7 +863,19 @@
    },
    "tell": {
     "pl": "Czujka dymu potrafi zapiszczeć od pary z prysznica, a do czadu się nie nadaje.",
-    "en": "Shower steam can set off a smoke detector – yet it isn’t built for carbon monoxide."
+    "en": "Shower steam can set off a smoke detector – yet it isn’t built for carbon monoxide.",
+    "de": "Ein Rauchmelder kann schon beim Duschdampf piepsen, taugt aber nicht gegen Kohlenmonoxid.",
+    "es": "Un detector de humo puede pitar por el vapor de la ducha y no sirve para el monóxido de carbono."
+   },
+   "de": {
+    "path": "024-smoke-detector.de.html",
+    "sha256": "9e87393988d0fd3703a505a204f880878a836c4bd5c84f253ab280ae1829e478",
+    "bytes": 38584
+   },
+   "es": {
+    "path": "024-smoke-detector.es.html",
+    "sha256": "3ecd59cc26aa66b64f363ae37836183f22c7922db76bbb4bdadb3db357bd0f79",
+    "bytes": 38283
    },
    "cover": {
     "path": "covers/024.png",
@@ -594,7 +888,9 @@
    "slug": "noise-cancelling",
    "title": {
     "pl": "Jak słuchawki wycinają hałas?",
-    "en": "How do headphones cancel noise?"
+    "en": "How do headphones cancel noise?",
+    "de": "Wie filtern Kopfhörer den Lärm weg?",
+    "es": "¿Cómo eliminan el ruido los auriculares?"
    },
    "release_date": "2026-12-22",
    "min_schema_version": 2,
@@ -609,7 +905,19 @@
    },
    "tell": {
     "pl": "Słuchawki z redukcją szumów uciszają hałas, grając jeszcze jeden dźwięk.",
-    "en": "Noise-cancelling headphones quiet the noise by playing even more sound."
+    "en": "Noise-cancelling headphones quiet the noise by playing even more sound.",
+    "de": "Kopfhörer mit Geräuschunterdrückung dämpfen Lärm, indem sie noch einen Ton abspielen.",
+    "es": "Los auriculares con cancelación apagan el ruido reproduciendo otro sonido más."
+   },
+   "de": {
+    "path": "025-noise-cancelling.de.html",
+    "sha256": "affe10eb9c9cdc42931044fc979c837ec2c14168a2be10ac8162e75dfe8643ec",
+    "bytes": 30179
+   },
+   "es": {
+    "path": "025-noise-cancelling.es.html",
+    "sha256": "1433b7bdbe2298d97fb90d23df9059e88b800a230b8a75772a30fc24937385aa",
+    "bytes": 29724
    },
    "cover": {
     "path": "covers/025.png",
@@ -622,7 +930,9 @@
    "slug": "dishwasher",
    "title": {
     "pl": "Zmywarka",
-    "en": "Dishwasher"
+    "en": "Dishwasher",
+    "de": "Die Spülmaschine",
+    "es": "El lavavajillas"
    },
    "release_date": "2026-12-23",
    "min_schema_version": 2,
@@ -637,7 +947,19 @@
    },
    "tell": {
     "pl": "Zmywarka myje naczynia tą samą wodą, puszczaną w kółko.",
-    "en": "A dishwasher cleans your dishes with the same water, round and round."
+    "en": "A dishwasher cleans your dishes with the same water, round and round.",
+    "de": "Die Spülmaschine wäscht das Geschirr mit demselben Wasser, das immer wieder im Kreis läuft.",
+    "es": "El lavavajillas friega los platos con la misma agua, que da vueltas sin parar."
+   },
+   "de": {
+    "path": "026-dishwasher.de.html",
+    "sha256": "7ea0d5488c426b905bded8dfb892bc55365e25b69347a22a37a6a7c62d7f1bb8",
+    "bytes": 44002
+   },
+   "es": {
+    "path": "026-dishwasher.es.html",
+    "sha256": "b1124730025c9cc740451b9f301829d28a49f81337748c879b801d12a039f41c",
+    "bytes": 43625
    },
    "cover": {
     "path": "covers/026.png",
@@ -650,7 +972,9 @@
    "slug": "fairy-lights",
    "title": {
     "pl": "Lampki choinkowe",
-    "en": "Fairy lights"
+    "en": "Fairy lights",
+    "de": "Die Lichterkette",
+    "es": "Las luces de Navidad"
    },
    "release_date": "2026-12-24",
    "min_schema_version": 2,
@@ -665,7 +989,19 @@
    },
    "tell": {
     "pl": "W lampkach połączonych szeregowo ciemne żarówki wykańczają te, które świecą.",
-    "en": "In series fairy lights, dark bulbs wear out the ones still glowing."
+    "en": "In series fairy lights, dark bulbs wear out the ones still glowing.",
+    "de": "Bei Lichterketten in Reihenschaltung machen die dunklen Lämpchen die leuchtenden kaputt.",
+    "es": "En las luces conectadas en serie, las bombillas apagadas acaban con las que siguen encendidas."
+   },
+   "de": {
+    "path": "027-fairy-lights.de.html",
+    "sha256": "518777c8f81e5cef255a52072ffba1655bd0338024a10d1ac505f9a3a08fe082",
+    "bytes": 39009
+   },
+   "es": {
+    "path": "027-fairy-lights.es.html",
+    "sha256": "9833aa2f8d8a13599a44da9fb60da585ac5ceb9e51ca59342a3c688f4da942f6",
+    "bytes": 37985
    },
    "cover": {
     "path": "covers/027.png",
@@ -678,22 +1014,36 @@
    "slug": "gingerbread",
    "title": {
     "pl": "Piernik bez drożdży",
-    "en": "Gingerbread without yeast"
+    "en": "Gingerbread without yeast",
+    "de": "Lebkuchen ohne Hefe",
+    "es": "Pan de jengibre sin levadura"
    },
    "release_date": "2026-12-25",
    "min_schema_version": 2,
    "path": "028-gingerbread.html",
-   "sha256": "3f79f7b57c7694a7c41f3be6d64a3bb0881e7f71bfe1b71bd83a5c2d0bad7f67",
-   "bytes": 29877,
+   "sha256": "9ea2e9975927c17ad88d99607a3d196e930c6ae6ca91f7969c06c64202d62d7a",
+   "bytes": 29879,
    "icon": "birthday.cake.fill",
    "en": {
     "path": "028-gingerbread.en.html",
-    "sha256": "7e3fca3225a33147005bef6f8e8d41684b392c936eff02ddd878013b2b3f0066",
+    "sha256": "4e2fa6ae95f4d409a4e894938a1388996f3a7ca88e7539e990c4a3135737888e",
     "bytes": 30428
    },
    "tell": {
     "pl": "Po niemiecku amoniak spożywczy to „sól z rogu jelenia”. I to nie przypadek.",
-    "en": "In German, baker’s ammonia means “salt of deer antler” – and that’s no accident."
+    "en": "In German, baker’s ammonia means “salt of deer antler” – and that’s no accident.",
+    "de": "Das Backtriebmittel Hirschhornsalz trägt den Hirsch nicht zufällig im Namen.",
+    "es": "En alemán, el amoníaco de repostería se llama «sal de cuerno de ciervo». Y no es casualidad."
+   },
+   "de": {
+    "path": "028-gingerbread.de.html",
+    "sha256": "7706656d5744dd3ea8ccce003b082b60fff2abdfbf9441579f35b2b51427db66",
+    "bytes": 30751
+   },
+   "es": {
+    "path": "028-gingerbread.es.html",
+    "sha256": "bafde4cbe45936377959af1cb56bc2753bc0d97a0cec13c26b3b89679f965ddd",
+    "bytes": 31061
    },
    "cover": {
     "path": "covers/028.png",
@@ -706,7 +1056,9 @@
    "slug": "blue-sky",
    "title": {
     "pl": "Dlaczego niebo jest niebieskie?",
-    "en": "Why is the sky blue?"
+    "en": "Why is the sky blue?",
+    "de": "Warum ist der Himmel blau?",
+    "es": "¿Por qué el cielo es azul?"
    },
    "release_date": "2026-12-26",
    "min_schema_version": 2,
@@ -721,7 +1073,19 @@
    },
    "tell": {
     "pl": "Na Marsie zachody Słońca bywają niebieskie.",
-    "en": "On Mars, sunsets can be blue."
+    "en": "On Mars, sunsets can be blue.",
+    "de": "Auf dem Mars sind Sonnenuntergänge manchmal blau.",
+    "es": "En Marte, las puestas de sol a veces son azules."
+   },
+   "de": {
+    "path": "021-blue-sky.de.html",
+    "sha256": "ebc53603a961322d743a06ff58c5858b14775cf9df4068b039f53856d0fc4eb5",
+    "bytes": 36696
+   },
+   "es": {
+    "path": "021-blue-sky.es.html",
+    "sha256": "b568f686f18835baf383b7fd86ab0c492a35573c1cb86b8536ccd850b373c8e6",
+    "bytes": 36127
    },
    "cover": {
     "path": "covers/021.png",
@@ -734,7 +1098,9 @@
    "slug": "zipper-history",
    "title": {
     "pl": "Historia zamka błyskawicznego",
-    "en": "History of the zipper"
+    "en": "History of the zipper",
+    "de": "Die Geschichte des Reißverschlusses",
+    "es": "La historia de la cremallera"
    },
    "release_date": "2026-12-27",
    "min_schema_version": 2,
@@ -749,7 +1115,19 @@
    },
    "tell": {
     "pl": "Angielska nazwa zamka błyskawicznego, „zipper”, wzięła się od kaloszy.",
-    "en": "The word “zipper” comes from… boots."
+    "en": "The word “zipper” comes from… boots.",
+    "de": "Der englische Name des Reißverschlusses, „zipper“, stammt von Gummiüberschuhen.",
+    "es": "El nombre inglés de la cremallera, «zipper», viene de unos chanclos."
+   },
+   "de": {
+    "path": "022-zipper-history.de.html",
+    "sha256": "80eb2f38df996b4c88cdcbafd5c09333281d46aeb0701f8c13146638621ae6ff",
+    "bytes": 32632
+   },
+   "es": {
+    "path": "022-zipper-history.es.html",
+    "sha256": "53f8e7e428ed76c4f10789d5c847f5a9f36cf4a71e137308b610a4c446919f4f",
+    "bytes": 31938
    },
    "cover": {
     "path": "covers/022.png",
@@ -762,22 +1140,36 @@
    "slug": "ice-skates",
    "title": {
     "pl": "Dlaczego lód jest śliski?",
-    "en": "Why is ice slippery?"
+    "en": "Why is ice slippery?",
+    "de": "Warum ist Eis rutschig?",
+    "es": "¿Por qué resbala el hielo?"
    },
    "release_date": "2026-12-28",
    "min_schema_version": 2,
    "path": "030-ice-skates.html",
-   "sha256": "1fab52c1d544cf1a3e0de4ceaa1eb9422b4bc8cba5898fe4e9af10dd94cad689",
+   "sha256": "2d65d196f5fbfed20d631a50df07340fe418b493ad4f703ed3afe41cac4366fc",
    "bytes": 27177,
    "icon": "figure.skating",
    "en": {
     "path": "030-ice-skates.en.html",
-    "sha256": "bf3a9cd2391817fdbb3b4e10d263087ec06763807e6ff2a623bfb8ce7750287d",
-    "bytes": 26623
+    "sha256": "f694dbccc844f2e18a53ea7f51df479fcc9802393c4f665ae623116cdd0c09c4",
+    "bytes": 26619
    },
    "tell": {
     "pl": "Szkolne wyjaśnienie śliskiego lodu nie tłumaczy jazdy na łyżwach w mrozie.",
-    "en": "The school explanation of slippery ice can't explain skating in hard frost."
+    "en": "The school explanation of slippery ice can't explain skating in hard frost.",
+    "de": "Die Schulweisheit über rutschiges Eis erklärt das Schlittschuhlaufen bei Frost nicht.",
+    "es": "Lo que se cuenta en el colegio sobre el hielo no explica cómo se patina con mucho frío."
+   },
+   "de": {
+    "path": "030-ice-skates.de.html",
+    "sha256": "fb149e1c86e6f5a1d86c3f8d0cc9a1e3a201721fb2f6513a4a60b3bcdbc2f2ad",
+    "bytes": 27608
+   },
+   "es": {
+    "path": "030-ice-skates.es.html",
+    "sha256": "8dabdc402fbbdc7a468c9de41c002d1ea852188736e43d28f55acb4a79426e97",
+    "bytes": 27702
    },
    "cover": {
     "path": "covers/030.png",
@@ -790,7 +1182,9 @@
    "slug": "hand-warmer",
    "title": {
     "pl": "Ogrzewacz z klikiem",
-    "en": "Click hand warmer"
+    "en": "Click hand warmer",
+    "de": "Der Klick-Handwärmer",
+    "es": "El calentador de manos con clic"
    },
    "release_date": "2026-12-29",
    "min_schema_version": 2,
@@ -805,7 +1199,19 @@
    },
    "tell": {
     "pl": "Woreczek z płynem robi się gorący po jednym zgięciu metalowej blaszki.",
-    "en": "A pouch of liquid gets hot after one bend of a small metal disc."
+    "en": "A pouch of liquid gets hot after one bend of a small metal disc.",
+    "de": "Ein Beutel mit Flüssigkeit wird heiß, sobald man ein Metallplättchen knickt.",
+    "es": "Una bolsita con líquido se pone caliente al doblar una chapita de metal."
+   },
+   "de": {
+    "path": "031-hand-warmer.de.html",
+    "sha256": "c1e3766ba78e3fa9a641d78e89296faf5da63230f7f87c4a528f9bd71f52e9d4",
+    "bytes": 28059
+   },
+   "es": {
+    "path": "031-hand-warmer.es.html",
+    "sha256": "cf29726d1f54e3b8a7e09ed47dc1ddad84f2366071306dd3262a26055b458c7e",
+    "bytes": 27849
    },
    "cover": {
     "path": "covers/031.png",
@@ -818,7 +1224,9 @@
    "slug": "snowflake",
    "title": {
     "pl": "Dlaczego płatek śniegu ma sześć ramion?",
-    "en": "Why does a snowflake have six arms?"
+    "en": "Why does a snowflake have six arms?",
+    "de": "Warum hat eine Schneeflocke sechs Arme?",
+    "es": "¿Por qué un copo de nieve tiene seis brazos?"
    },
    "release_date": "2026-12-30",
    "min_schema_version": 2,
@@ -833,7 +1241,19 @@
    },
    "tell": {
     "pl": "Kształt płatka śniegu zdradza, jak zimno było w chmurze, w której urósł.",
-    "en": "A snowflake's shape gives away how cold the cloud was where it grew."
+    "en": "A snowflake's shape gives away how cold the cloud was where it grew.",
+    "de": "Die Form einer Schneeflocke verrät, wie kalt es in der Wolke war, in der sie wuchs.",
+    "es": "La forma de un copo de nieve revela cuánto frío hacía en la nube donde creció."
+   },
+   "de": {
+    "path": "032-snowflake.de.html",
+    "sha256": "01d668897dd58ce99e531674b0223fc381ba1346270aaeb38de65f2aed1deb1e",
+    "bytes": 26753
+   },
+   "es": {
+    "path": "032-snowflake.es.html",
+    "sha256": "c2fbeca379bd5fd780a7471234aabcaa5b9f0bb2a5613bf584172a49a927864d",
+    "bytes": 26447
    },
    "cover": {
     "path": "covers/032.png",
@@ -846,7 +1266,9 @@
    "slug": "fireworks",
    "title": {
     "pl": "Skąd fajerwerki biorą kolory?",
-    "en": "Where do firework colours come from?"
+    "en": "Where do firework colours come from?",
+    "de": "Woher hat Feuerwerk seine Farben?",
+    "es": "¿De dónde salen los colores de los fuegos?"
    },
    "release_date": "2026-12-31",
    "min_schema_version": 2,
@@ -861,7 +1283,19 @@
    },
    "tell": {
     "pl": "Najtrudniejszy kolor fajerwerków do uzyskania to niebieski.",
-    "en": "Blue is the hardest firework colour to get."
+    "en": "Blue is the hardest firework colour to get.",
+    "de": "Die am schwersten zu erzeugende Feuerwerksfarbe ist Blau.",
+    "es": "El color más difícil de conseguir en los fuegos artificiales es el azul."
+   },
+   "de": {
+    "path": "029-fireworks.de.html",
+    "sha256": "5eb378205b2f57db6deab1461b39ce47e879b34540d74381c6807704b3d371c5",
+    "bytes": 38639
+   },
+   "es": {
+    "path": "029-fireworks.es.html",
+    "sha256": "43ec6bd9721e94896f8ba81875fdbcf1fe83b7c524566a39c353f4fbf34a1f12",
+    "bytes": 38928
    },
    "cover": {
     "path": "covers/029.png",
@@ -870,11 +1304,97 @@
    }
   },
   {
+   "number": 33,
+   "slug": "phone-clock",
+   "title": {
+    "pl": "Skąd telefon zna dokładny czas?",
+    "en": "How does your phone know the exact time?",
+    "de": "Woher weiß dein Handy die genaue Zeit?",
+    "es": "¿Cómo sabe tu móvil la hora exacta?"
+   },
+   "release_date": "2027-01-01",
+   "min_schema_version": 2,
+   "path": "033-phone-clock.html",
+   "sha256": "787a4f585af7839d9d62a55be66cc77ac11e1b2989b00590ba4207a86a55726b",
+   "bytes": 26826,
+   "icon": "clock.fill",
+   "en": {
+    "path": "033-phone-clock.en.html",
+    "sha256": "8c61b3228387db23e0246cc4c40245ad705207b60d402a6929d211ca369c2702",
+    "bytes": 26836
+   },
+   "tell": {
+    "pl": "Zegar w telefonie co jakiś czas po cichu ustawia się według zegarów atomowych.",
+    "en": "Every so often your phone's clock quietly sets itself by atomic clocks.",
+    "de": "Die Uhr in deinem Handy stellt sich ab und zu still und leise nach Atomuhren.",
+    "es": "Cada cierto tiempo, el reloj de tu móvil se pone en hora sin avisar, según los relojes atómicos."
+   },
+   "de": {
+    "path": "033-phone-clock.de.html",
+    "sha256": "96c3a7ee4ed41270674a915ff029a05fa6ae32dab919139c5b542bfcf3d4b844",
+    "bytes": 27654
+   },
+   "es": {
+    "path": "033-phone-clock.es.html",
+    "sha256": "6f578900ed9ef00a1a0d36c25c3faa4c79b862b77bbd61672d744c74f07e3755",
+    "bytes": 27796
+   },
+   "cover": {
+    "path": "covers/033.png",
+    "sha256": "e696f83fc1dacf5adbb82d8cfbbbf92ea113d9966878ec121ee2df58c93ac57c",
+    "bytes": 13011
+   }
+  },
+  {
+   "number": 34,
+   "slug": "foggy-glasses",
+   "title": {
+    "pl": "Dlaczego okulary parują?",
+    "en": "Why do glasses fog up?",
+    "de": "Warum beschlagen Brillen?",
+    "es": "¿Por qué se empañan las gafas?"
+   },
+   "release_date": "2027-01-02",
+   "min_schema_version": 2,
+   "path": "034-foggy-glasses.html",
+   "sha256": "764d40019382e11af83bd0cd7e140475f6cb075a54d3c6603e10f7f806de5c54",
+   "bytes": 26963,
+   "icon": "eyeglasses",
+   "en": {
+    "path": "034-foggy-glasses.en.html",
+    "sha256": "c9ecee1de24dba3cc5dcbdd2a720729e1ac64019437b21f4c0f5490455bb0a4a",
+    "bytes": 26871
+   },
+   "tell": {
+    "pl": "Mgiełka na okularach to miliony kropelek wody z powietrza w Twoim pokoju.",
+    "en": "The mist on your glasses is millions of droplets of water from the air in your own room.",
+    "de": "Der Schleier auf der Brille besteht aus Millionen Wassertröpfchen aus der Luft in deinem Zimmer.",
+    "es": "El vaho de las gafas son millones de gotitas de agua que salen del aire de tu propia habitación."
+   },
+   "de": {
+    "path": "034-foggy-glasses.de.html",
+    "sha256": "15bc5d652c41e7bc7b50884699c4f55af0fb4cc09db6ac2ed470dcac66fada32",
+    "bytes": 27662
+   },
+   "es": {
+    "path": "034-foggy-glasses.es.html",
+    "sha256": "d8656dc85b61341e7f74d675b8150834691df80ae77573faa96c51f01264a301",
+    "bytes": 27882
+   },
+   "cover": {
+    "path": "covers/034.png",
+    "sha256": "224a033df2f3af2128c7a2fa4602c21120fcee0b1918af8073e741fdfa6143f3",
+    "bytes": 10889
+   }
+  },
+  {
    "number": 23,
    "slug": "remembering-dates",
    "title": {
     "pl": "Jak zapamiętać datę",
-    "en": "How to remember a date"
+    "en": "How to remember a date",
+    "de": "Wie man sich ein Datum merkt",
+    "es": "Cómo recordar una fecha"
    },
    "release_date": "2027-01-03",
    "min_schema_version": 2,
@@ -889,20 +1409,74 @@
    },
    "tell": {
     "pl": "Ebbinghaus badał zapominanie na jednym człowieku: na sobie.",
-    "en": "Ebbinghaus studied forgetting on just one person: himself."
+    "en": "Ebbinghaus studied forgetting on just one person: himself.",
+    "de": "Ebbinghaus erforschte das Vergessen an einer einzigen Person: an sich selbst.",
+    "es": "Ebbinghaus estudió el olvido en una sola persona: él mismo."
+   },
+   "de": {
+    "path": "023-remembering-dates.de.html",
+    "sha256": "56c7b2585a36de95bda67c95078ff7871b00474dbcb563e1d3b11e748bbc8aa6",
+    "bytes": 37101
+   },
+   "es": {
+    "path": "023-remembering-dates.es.html",
+    "sha256": "1f048933b2f2e502b5cf09476d7720ce0774138dbc02fa6ad77325223f6a7531",
+    "bytes": 36310
    },
    "cover": {
     "path": "covers/023.png",
     "sha256": "ea5a85c8830e5b309b7ef0c3cb4960c0a9f7792f7f9de6e9f4c22a61c1a221d3",
     "bytes": 10097
    }
+  },
+  {
+   "number": 35,
+   "slug": "radiator-valve",
+   "title": {
+    "pl": "Co robi pokrętło na kaloryferze?",
+    "en": "What does the radiator knob do?",
+    "de": "Was macht der Drehknopf an der Heizung?",
+    "es": "¿Qué hace la rueda del radiador?"
+   },
+   "release_date": "2027-01-04",
+   "min_schema_version": 2,
+   "path": "035-radiator-valve.html",
+   "sha256": "814b262d87208521c7473e7508e7424911e0fd51157794e61b644f707b2c6506",
+   "bytes": 24956,
+   "icon": "heater.vertical.fill",
+   "en": {
+    "path": "035-radiator-valve.en.html",
+    "sha256": "5c78a1991070e6fb420c4641280bbd909c8bf1695e582268b0bc12121228f34a",
+    "bytes": 24773
+   },
+   "tell": {
+    "pl": "W zimnym pokoju kaloryfer ustawiony na 3 grzeje na początku tak samo mocno jak na 5.",
+    "en": "In a cold room, a radiator set to 3 starts off heating just as hard as one set to 5.",
+    "de": "In einem kalten Zimmer heizt ein Heizkörper auf 3 anfangs genauso stark wie auf 5.",
+    "es": "En una habitación fría, un radiador en el 3 calienta al principio igual que en el 5."
+   },
+   "de": {
+    "path": "035-radiator-valve.de.html",
+    "sha256": "5fbf9516e9bac5a7bcaa6b05afdf5a7403708eae2c52a70257fccfe59ace4455",
+    "bytes": 25730
+   },
+   "es": {
+    "path": "035-radiator-valve.es.html",
+    "sha256": "8dec017596625b3a1a17dabad09d9a4d68e3432a18a8797c0b8613c9a5aab6f1",
+    "bytes": 25627
+   },
+   "cover": {
+    "path": "covers/035.png",
+    "sha256": "fb00602bac2b6e8dd27cd93ad61fdae7ae59a1920887cc6ab1e27510e655659b",
+    "bytes": 18357
+   }
   }
  ],
  "assets": [
   {
    "path": "kit.js",
-   "sha256": "6e78f94aa321642a19ff34861579e236a97074612b51d89a724de1ad98be5c69",
-   "bytes": 30370
+   "sha256": "55a145ff7616b29a47d2c99fa0caada152af27749dca8468b90c1ad19a386f2e",
+   "bytes": 31810
   },
   {
    "path": "kit.css",

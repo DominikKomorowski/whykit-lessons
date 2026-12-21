@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why do glasses steam up?</title>
+<script type="application/json" id="meta">{"number":34,"slug":"foggy-glasses","title":{"pl":"Dlaczego okulary parują?","en":"Why do glasses steam up?"},"release_date":"2027-01-02","icon":"eyeglasses","category":"Home","tell":"The mist on your glasses is millions of droplets of water from the air in your own room."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #034 · Home</p>
+  <h1>Why do glasses steam up?</h1>
+  <p>You come in from the winter cold and within a second all you can see is white fog. A minute or two later the lenses clear by themselves. Yet outside in the frost they stayed clear. What appears on them, and why does it vanish?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Glasses steaming up on entering a warm house"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Step indoors</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Where does the white mist on the lenses come from?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">A sudden change of temperature covers the glass in tiny scratches</button>
+    <button class="opt" data-i="1">Water vapour from the warm air settles on the cold glass as droplets</button>
+    <button class="opt" data-i="2">The glass sweats from inside, because the cold draws water out of it</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-dew" hidden>
+  <h2>The dew point</h2>
+  <p>There's always some water vapour in the air. You can't see it, because it's single water molecules mixed in with the air.</p>
+  <p>Warm air can hold more vapour than cold air. Cool it down and at some point there's too much vapour, so it gathers into droplets. That's condensation. The temperature at which it begins is the dew point.</p>
+  <p>The cold glass chills a thin layer of air right next to it. If the glass is colder than the dew point, the vapour settles on it as droplets.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. It's vapour from the room air gathering into droplets on the cold glass. Now see when it happens." data-no="Your guess: “{typ}”. Not quite. The mist disappears without a trace, so it isn't the glass. It's vapour from the room air settling on the cold glass."></div>
+  <p class="note">An example: the room is at 20 °C and the air has average humidity. The dew point is then about 9 °C.</p>
+  <div class="card"><canvas id="cv-dew" data-h="0.78" aria-label="A spectacle lens and a thermometer: droplets appear below the dew point"></canvas></div>
+  <div class="center"><span class="readout" id="ro-dew">Lenses: −5 °C</span></div>
+  <input type="range" id="sl-dew" min="-10" max="25" step="1" value="-5" aria-label="Temperature of the lenses">
+  <div class="scale"><span>−10 °C</span><span>7.5 °C</span><span>25 °C</span></div>
+  <p class="sub" id="tx-dew" style="margin-top:12px;min-height:5em"></p>
+  <p>So why does the mist clear after you come in from the cold? The room air warms the lenses. Once they're warmer than the dew point, the droplets evaporate. Move the slider to the right: that's exactly what the room does to your glasses.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-humid" hidden>
+  <h2>Humidity moves the line</h2>
+  <p>Humidity tells you how much vapour is in the air compared with how much it could hold at that temperature. 100% means there's no room for any more.</p>
+  <p>The more humid it is, the higher the dew point. In a bathroom after a hot shower the dew point is close to room temperature, so even the mirror steams up. A mirror can be a little cooler than the air. Let's say it's at 17 °C. After a shower, that's enough for it to mist over.</p>
+  <div class="card"><canvas id="cv-humid" data-h="0.82" aria-label="Graph: the dew point rises with humidity, at a room temperature of 20 degrees"></canvas></div>
+  <div class="center"><span class="readout" id="ro-humid">Humidity: 50%</span></div>
+  <input type="range" id="sl-humid" min="20" max="100" step="5" value="50" aria-label="Humidity of the air in the room">
+  <div class="scale"><span>20%</span><span>60%</span><span>100%</span></div>
+  <p class="sub" id="tx-humid" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Values calculated with an approximate formula for a room at 20 °C.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-drops" hidden>
+  <h2>Why is it white?</h2>
+  <p>Each droplet on the glass is like a tiny lens and bends a ray of light differently from its neighbour. A million droplets throw light in all directions, in other words they scatter it. Instead of a picture you see a white glare.</p>
+  <p>An anti-fog coating doesn't stop the vapour. It makes the water spread into a thin, even film instead of forming droplets. An even film doesn't scatter light, so you can still see through.</p>
+  <div class="card"><canvas id="cv-drops" data-h="0.7" aria-label="Cross-section of a lens: droplets scatter the rays, while a thin film of water lets them through"></canvas></div>
+  <button class="chip" id="tg-drops" aria-pressed="false">Turn on the anti-fog coating</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-mask" hidden>
+  <h2>Breathing under a mask</h2>
+  <p>The air you breathe out is warm and very humid. Its dew point is much higher than that of the room air.</p>
+  <p>When a mask doesn't fit well around your nose, your breath escapes upwards, straight onto your lenses. Then your glasses steam up even in a warm room. Pressing the mask snugly over your nose helps.</p>
+  <div class="card"><canvas id="cv-mask" data-h="0.66" aria-label="A face in a mask: breath escapes over the nose onto the lenses"></canvas></div>
+  <div class="center"><span class="readout" id="ro-mask">Gap at the nose: large</span></div>
+  <input type="range" id="sl-mask" min="0" max="100" step="1" value="80" aria-label="Gap between the mask and the nose">
+  <div class="scale"><span>snug</span><span>loose</span></div>
+  <p class="sub" id="tx-mask" style="margin-top:12px;min-height:4em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about steamed-up glasses. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A sweating bottle</h2>
+  <p>On a warm day you take a bottle of water out of the fridge. A moment later it's wet on the outside. Where does that water come from?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It seeps through the sides of the bottle, because the cold makes them expand</button>
+    <button class="opt">It's frost from the fridge, melting in the warm air</button>
+    <button class="opt">It's vapour from the air, condensing on the cold bottle</button>
+  </div>
+  <div class="fb" hidden data-ok="The bottle is colder than the dew point of the kitchen air. Vapour settles on it as droplets, just as on your glasses." data-no="Water doesn't seep through the bottle, and the fridge compartment is above 0 °C, so there's no frost on the bottle. It's vapour from the air settling on a bottle that is colder than the dew point."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Cool, but not too cool</h2>
+  <p>A room is at 20 °C with 50% humidity, so the dew point is about 9 °C. You walk in from the stairwell wearing glasses at 15 °C. Will they steam up?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">No, because the lenses are warmer than the dew point</button>
+    <button class="opt">Yes, because any glass cooler than the room steams up</button>
+    <button class="opt">Yes, but only when the room is completely dry</button>
+  </div>
+  <div class="fb" hidden data-ok="The glass has to be colder than the dew point. 15 °C is higher than 9 °C, so vapour won't condense on it." data-no="The line is the dew point, not the room temperature. The lenses are at 15 °C and the dew point is about 9 °C, so no droplets will form."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>The bathroom mirror</h2>
+  <p>Normally the bathroom mirror is clear. After a hot shower it mists over, even though the mirror itself hasn't got any colder. Why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Hot water splashes onto the mirror and leaves drops on it</button>
+    <button class="opt">The air is very humid, so the dew point has shot up</button>
+    <button class="opt">Water vapour is heavier than air and sinks onto the mirror</button>
+  </div>
+  <div class="fb" hidden data-ok="The shower adds a lot of vapour. The more humid it is, the higher the dew point, until a mirror at its usual temperature is colder than that." data-no="It's about humidity. The shower adds a lot of vapour, the dew point rises and a mirror at its usual temperature is colder than that."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Coated lenses</h2>
+  <p>Glasses with an anti-fog coating come in from the frost to a warm house. What happens to the vapour?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">It doesn't condense at all, because the coating warms the glass</button>
+    <button class="opt">It never reaches the glass, because the coating stops it</button>
+    <button class="opt">It condenses, but in a thin, even film with no droplets</button>
+  </div>
+  <div class="fb" hidden data-ok="Vapour still condenses, because the glass is cold. The coating makes the water spread into an even film that doesn't scatter light." data-no="The coating neither warms nor stops the vapour. It makes the condensed water spread into an even film that doesn't scatter light."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>Warm room, wet lenses</h2>
+  <p>In a warm room someone puts on a mask and soon their glasses are steamed up. The lenses are at room temperature. What happened?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The mask traps heat, so the lenses warm up and steam up</button>
+    <button class="opt">Breath has a high dew point and escapes through a gap onto the lenses</button>
+    <button class="opt">The mask material gives off vapour that settles on the lenses</button>
+  </div>
+  <div class="fb" hidden data-ok="Exhaled air is warm and very humid. Its dew point is higher than the temperature of the lenses, so vapour condenses on them." data-no="A warmed lens would mist up less, and a mask doesn't give off anything. Exhaled air is very humid, so its dew point is higher than the temperature of the lenses."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The dew point takes its name from morning dew. On a clear night, grass gives off heat to the sky and cools more than the air does. Once it's colder than the dew point, vapour from the air settles on the blades. In the morning you see droplets, though it hasn't rained.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know why glasses steam up."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Glasses steam up when the glass is colder than the dew point of the air. Vapour from the air then condenses into droplets.</li>
+    <li>The more humid the air, the higher the dew point. That's why the mirror steams up after a shower.</li>
+    <li>The mist is white because the droplets scatter light. An anti-fog coating turns the droplets into an even, clear film.</li>
+    <li>Exhaled air has a high dew point, so breath from under a loose mask steams up your glasses.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Dew point: the temperature at which vapour starts to condense; the higher the humidity, the higher the dew point; approximate (Magnus) formula used to calculate that 20 °C at 50% gives ≈ 9 °C: https://en.wikipedia.org/wiki/Dew_point</p>
+    <p>Relative humidity, and the fact that warmer air can hold more vapour: https://en.wikipedia.org/wiki/Humidity</p>
+    <p>Condensation of vapour on a cold surface: https://en.wikipedia.org/wiki/Condensation</p>
+    <p>An anti-fog coating lowers surface tension, so water forms a thin film instead of droplets that scatter light: https://en.wikipedia.org/wiki/Anti-fog; https://news.mit.edu/2005/fog</p>
+    <p>Exhaled air is warm and humid: https://en.wikipedia.org/wiki/Breathing</p>
+    <p>Glasses steam up from breath escaping from under a mask; a good fit at the nose helps: https://www.aao.org/eye-health/tips-prevention/face-mask-foggy-glasses-coronavirus-covid</p>
+    <p>Dew: at night surfaces cool below the dew point by radiating heat: https://en.wikipedia.org/wiki/Dew; the name of the dew point: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Dew</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// punkt rosy (Magnus)
+function dewPoint(T,RH){ const b=17.62,c=243.12, g=Math.log(RH/100)+b*T/(c+T); return c*g/(b-g); }
+const ROOM=20, DEW=dewPoint(20,50);
+const fmt=v=>(v<0?"−":"")+Math.abs(v).toFixed(0)+" °C", fmt1=v=>(v<0?"−":"")+Math.abs(v).toFixed(1)+" °C";
+// mgiełka na soczewce: f 0..1
+function fogDots(ctx,clip,x,y,w,h,f,seed=1){ if(f<=0) return; ctx.save(); ctx.clip(clip);
+  ctx.fillStyle=`rgba(245,248,252,${.85*f})`; ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=`rgba(255,255,255,${f})`; let s=seed*9301;
+  for(let k=0;k<Math.floor(260*f);k++){ s=(s*9301+49297)%233280; const rx=x+s/233280*w; s=(s*9301+49297)%233280; const ry=y+s/233280*h; ctx.beginPath(); ctx.arc(rx,ry,1+(k%3)*.7,0,7); ctx.fill(); }
+  ctx.restore(); }
+function glasses(ctx,cx,cy,s,f){ const L=new Path2D(); L.ellipse(cx-56*s,cy,48*s,38*s,0,0,7); const R=new Path2D(); R.ellipse(cx+56*s,cy,48*s,38*s,0,0,7);
+  for(const P of [L,R]){ ctx.fillStyle="rgba(190,214,236,.35)"; ctx.fill(P); }
+  fogDots(ctx,L,cx-110*s,cy-40*s,110*s,80*s,f,1); fogDots(ctx,R,cx+4*s,cy-40*s,110*s,80*s,f,2);
+  ctx.lineWidth=6*s; ctx.strokeStyle="#3A414C"; ctx.stroke(L); ctx.stroke(R);
+  ctx.beginPath(); ctx.moveTo(cx-10*s,cy-6*s); ctx.quadraticCurveTo(cx,cy-16*s,cx+10*s,cy-6*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-104*s,cy-8*s); ctx.lineTo(cx-136*s,cy-16*s); ctx.moveTo(cx+104*s,cy-8*s); ctx.lineTo(cx+136*s,cy-16*s); ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.55)"; ctx.fill(rr(cx-84*s,cy-24*s,16*s,6*s,3)); ctx.fill(rr(cx+28*s,cy-24*s,16*s,6*s,3)); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  const f=p<.15?smooth(p/.15):p<.55?1:1-smooth((p-.55)/.45);
+  ctx.fillStyle=p>0?"#F3E6D3":"#DDE6EF"; ctx.fill(rr(8,8,344,200,18));
+  if(p==0){ ctx.fillStyle="#FFFFFF"; [[40,30],[90,60],[300,40],[250,80],[60,170],[320,160]].forEach(([x,y])=>{ ctx.beginPath(); ctx.arc(x,y,2.5,0,7); ctx.fill(); }); }
+  glasses(ctx,180,112,1,f);
+  text(ctx,p==0?"In the frost: −5 °C":p<.55?"Indoors: 20 °C, cold lenses":"Lenses warmed up",180,32,{size:13,weight:700,align:"center",color:p==0?"#4B86C8":"#C8642A"}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target&&K.reduced()?.3:target; drawHook(cv,hookP); return; }
+  const t0=performance.now(); haptic("light");
+  const step=now=>{ hookP=clamp((now-t0)/4000,0,1); drawHook(cv,hookP); if(hookP<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Step indoors","Start over"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tap to step indoors"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- punkt rosy ----------
+function fogOf(T,dew){ return clamp((dew-T)/6,0,1); }
+function thermo(ctx,X,y0,y1,t,tmin,tmax){ inset(ctx,X-8,y1-6,16,y0-y1+12,8); ctx.beginPath(); ctx.arc(X,y0+16,12,0,7);
+  const col=t<0?"#4B86C8":"#E07A3C"; ctx.fillStyle=col; ctx.fill(); const yy=lerp(y0,y1,clamp((t-tmin)/(tmax-tmin),0,1)); ctx.fill(rr(X-4,yy,8,y0-yy+12,4)); }
+function drawDew(cv,T){ const ctx=setup(cv); if(!ctx) return; const f=T<DEW?Math.max(.22,fogOf(T,DEW)):0;
+  const L=new Path2D(); L.ellipse(118,140,96,80,0,0,7);
+  ctx.fillStyle="#F3E6D3"; ctx.fill(rr(8,8,240,264,18));
+  ctx.fillStyle="rgba(190,214,236,.4)"; ctx.fill(L); fogDots(ctx,L,22,60,192,160,f,3); ctx.lineWidth=7; ctx.strokeStyle="#3A414C"; ctx.stroke(L);
+  // para w powietrzu
+  ctx.fillStyle="rgba(90,139,200,.45)"; for(let k=0;k<14;k++){ const a=k*1.9, r=112+8*Math.sin(k); const x=118+r*Math.cos(a), y=140+r*.85*Math.sin(a); if(y<16||y>266||x<14||x>244) continue; ctx.beginPath(); ctx.arc(x,y,2.2,0,7); ctx.fill(); }
+  text(ctx,"vapour in the air",128,28,{size:12,align:"center",color:C.sub});
+  text(ctx,f>0?"droplets on glass":"clear glass",118,252,{size:13,weight:800,align:"center",color:f>0?C.accent:C.ok});
+  // termometr
+  const X=300, y0=236, y1=40, Y=v=>lerp(y0,y1,(v+10)/35);
+  ctx.fillStyle="rgba(90,139,200,.16)"; ctx.fillRect(X-30,Y(DEW),60,y0-Y(DEW)+10);
+  thermo(ctx,X,y0,y1,T,-10,25);
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X-38,Y(DEW)); ctx.lineTo(X+38,Y(DEW)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"dew point",X,Y(DEW)-12,{size:12,weight:700,align:"center",color:C.accent});
+  text(ctx,"lens "+fmt(T),X,y1-20,{size:12.5,weight:800,align:"center"});
+}
+let lastD=-1;
+function updDew(){ const T=+$("sl-dew").value, z=T<DEW?1:0;
+  $("ro-dew").textContent="Lenses: "+fmt(T);
+  $("tx-dew").textContent=z?(T<DEW-5?"The glass is far colder than the dew point. Vapour settles thickly and the lenses are completely white.":"The glass is a little below the dew point. There are fewer droplets and the mist is lighter."):"The glass is warmer than the dew point (about 9 °C). Vapour has no reason to condense, so it stays clear.";
+  if(lastD>=0&&z!=lastD) haptic("selection"); lastD=z; drawDew($("cv-dew"),T); }
+K.hot("cv-dew",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-dew",axis:"x"},hint:"Swipe right: the glass warms up"}]);
+K.bind("sl-dew",updDew); K.onShow["s-dew"]=updDew;
+
+// ---------- wykres wilgotności ----------
+const HX0=50, HX1=336, HY0=228, HY1=44, HX=rh=>lerp(HX0,HX1,(rh-20)/80), HY=t=>lerp(HY0,HY1,(t+10)/32);
+const MIRROR=17;
+function drawHumid(cv,rh){ const ctx=setup(cv); if(!ctx) return; const d=dewPoint(ROOM,rh);
+  inset(ctx,8,8,344,280,16);
+  text(ctx,"DEW POINT IN A 20 °C ROOM",22,30,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(HX0,HY1-4); ctx.lineTo(HX0,HY0); ctx.lineTo(HX1,HY0); ctx.stroke();
+  for(const t of [-10,0,10,20]){ text(ctx,fmt(t),HX0-6,HY(t),{size:12,align:"right",color:C.sub}); }
+  for(const r of [20,60,100]) text(ctx,r+"%",HX(r),HY0+16,{size:12,align:"center",color:C.sub});
+  // linia lustra
+  ctx.setLineDash([4,4]); ctx.strokeStyle="rgba(224,122,60,.8)"; ctx.beginPath(); ctx.moveTo(HX0,HY(MIRROR)); ctx.lineTo(HX1,HY(MIRROR)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"mirror: 17 °C",HX0+8,HY(MIRROR)-10,{size:12,weight:700,color:"#C8642A"});
+  ctx.beginPath(); for(let r=20;r<=100;r++){ const x=HX(r), y=HY(dewPoint(ROOM,r)); r==20?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  const x=HX(rh), y=HY(d); ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.85)"; ctx.fill(rr(clamp(x,110,272)-68,clamp(y+26,60,HY0-12)-10,136,20,6));
+  text(ctx,"dew point "+fmt1(d),clamp(x,110,272),clamp(y+26,60,HY0-12),{size:12.5,weight:800,align:"center",color:C.ink});
+}
+let lastH=-1;
+function updHumid(){ const rh=+$("sl-humid").value, d=dewPoint(ROOM,rh), z=d>MIRROR?1:0;
+  $("ro-humid").textContent="Humidity: "+rh+"%";
+  $("tx-humid").textContent=z?`The dew point, ${fmt1(d)}, is higher than the mirror's temperature. The mirror mists over, as after a shower.`:`Dew point ${fmt1(d)}. The mirror (17 °C) is warmer than that, so it stays clear.`;
+  if(lastH>=0&&z!=lastH) haptic("selection"); lastH=z; drawHumid($("cv-humid"),rh); }
+K.hot("cv-humid",[{x:HX0-10,y:HY1-20,w:HX1-HX0+20,h:HY0-HY1+30,drag:{slider:"sl-humid",axis:"x"},hint:"Drag the dot sideways"}]);
+K.bind("sl-humid",updHumid); K.onShow["s-humid"]=updHumid;
+
+// ---------- kropelki a warstwa ----------
+let drP=0, drRaf=0;
+function drawDrops(cv,p){ const ctx=setup(cv); if(!ctx) return; const gy=120;
+  ctx.fillStyle="rgba(190,214,236,.55)"; ctx.fill(rr(20,gy,320,40,6)); text(ctx,"lens",330,gy+22,{size:12,align:"right",color:C.sub});
+  const film=smooth(p);
+  // kropelki → warstwa
+  ctx.fillStyle="rgba(90,139,200,.6)";
+  if(film<1){ for(let k=0;k<9;k++){ const x=44+k*34, r=lerp(11,2,film); ctx.beginPath(); ctx.ellipse(x,gy-r*.7+1,r+film*10,r*.8*(1-film)+1,0,Math.PI,0); ctx.fill(); } }
+  if(film>0){ ctx.globalAlpha=film; ctx.fillRect(20,gy-4,320,4); ctx.globalAlpha=1; }
+  // promienie światła z góry
+  for(let k=0;k<5;k++){ const x=60+k*60; ctx.strokeStyle="#F5C02A"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,20); ctx.lineTo(x,gy-14); ctx.stroke();
+    if(film<.5){ const a=(k-2)*.5+(k%2?.35:-.35); arrow(ctx,x,gy-14,x+60*Math.sin(a),gy-14-40*Math.cos(a)*(k%2?-1:1)*-1,"#F5C02A",2); }
+    else arrow(ctx,x,gy+44,x,gy+90,"#F5C02A",2); }
+  text(ctx,film<.5?"droplets scatter light: white fog":"even film lets light through: clear",180,232,{size:13,weight:800,align:"center",color:film<.5?C.sub:C.accent}); }
+function animDrops(on){ cancelAnimationFrame(drRaf); const cv=$("cv-drops");
+  if(K.reduced()||$("s-drops").hidden){ drP=on?1:0; drawDrops(cv,drP); return; }
+  const p0=drP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/900,0,1); drP=lerp(p0,on?1:0,f); drawDrops(cv,drP); if(f<1) drRaf=requestAnimationFrame(step); };
+  drRaf=requestAnimationFrame(step); }
+const drOn=K.toggle("tg-drops",["Turn on anti-fog coating","Turn off coating"],on=>animDrops(on));
+K.hot("cv-drops",[{x:0,y:0,w:360,h:252,tap:()=>$("tg-drops").click(),hides:["tg-drops"],hint:"Tap to turn on the coating"}]);
+K.onShow["s-drops"]=()=>{ cancelAnimationFrame(drRaf); drP=drOn()?1:0; drawDrops($("cv-drops"),drP); };
+K.onHide["s-drops"]=()=>{ cancelAnimationFrame(drRaf); drP=drOn()?1:0; };
+
+// ---------- maseczka ----------
+function drawMask(cv,g){ const ctx=setup(cv); if(!ctx) return; const f=g/100;
+  // profil głowy, twarz w prawo
+  const face=new Path2D(); face.moveTo(60,14); face.lineTo(140,14); face.quadraticCurveTo(178,22,178,80); face.lineTo(176,96); face.lineTo(206,130); face.lineTo(186,136); face.lineTo(190,156); face.lineTo(184,166); face.quadraticCurveTo(190,206,160,214); face.lineTo(150,240); face.lineTo(60,240); face.closePath();
+  ctx.fillStyle="#E9D2BD"; ctx.fill(face);
+  ctx.beginPath(); ctx.arc(164,88,3,0,7); ctx.fillStyle="#5E6876"; ctx.fill();
+  // maseczka
+  const m=new Path2D(); m.moveTo(176,120+14*f); m.lineTo(214,134); m.lineTo(214,190); m.quadraticCurveTo(190,226,140,214); m.lineTo(134,140); m.closePath();
+  ctx.fillStyle="#B9C9D8"; ctx.fill(m); ctx.strokeStyle="#8FA3BC"; ctx.lineWidth=2; for(const y of [168,186]){ ctx.beginPath(); ctx.moveTo(146,y); ctx.lineTo(210,y-2); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(136,150); ctx.lineTo(96,110); ctx.stroke();
+  // okulary
+  const lens=new Path2D(); lens.ellipse(194,86,7,24,0,0,7); ctx.fillStyle="rgba(190,214,236,.55)"; ctx.fill(lens);
+  fogDots(ctx,lens,186,62,16,48,f<.25?0:clamp(.3+(f-.25)/.5,0,1),4); ctx.strokeStyle="#3A414C"; ctx.lineWidth=4; ctx.stroke(lens);
+  ctx.beginPath(); ctx.moveTo(190,80); ctx.lineTo(110,76); ctx.stroke();
+  if(f>.25){ ctx.strokeStyle=`rgba(90,139,200,${.3+.6*f})`; ctx.lineWidth=2.5;
+    for(let k=0;k<3;k++){ ctx.beginPath(); ctx.moveTo(184+k*7,128+8*f); ctx.quadraticCurveTo(204+k*5,116,196+k*3,112); ctx.stroke(); }
+    text(ctx,"warm, humid",286,124,{size:12,weight:700,align:"center",color:C.accent}); text(ctx,"breath on lens",286,140,{size:12,weight:700,align:"center",color:C.accent}); }
+  else { text(ctx,"breath goes",286,166,{size:12,weight:700,align:"center",color:C.ok}); text(ctx,"through mask",286,182,{size:12,weight:700,align:"center",color:C.ok}); }
+  callout(ctx,"lens",286,52,202,70);
+}
+function updMask(){ const g=+$("sl-mask").value, z=g<25?0:g<60?1:2;
+  $("ro-mask").textContent="Gap at the nose: "+["none","small","large"][z];
+  $("tx-mask").textContent=["The mask fits snugly. Your breath passes through the fabric and doesn't reach the lenses.","Some breath escapes upwards. The lenses mist up slightly.","A big gap: your breath goes straight onto the lenses and they're steamed up."][z];
+  drawMask($("cv-mask"),g); }
+K.hot("cv-mask",[{x:0,y:0,w:360,h:238,drag:{slider:"sl-mask",axis:"x"},hint:"Swipe left: tighten the mask"}]);
+K.bind("sl-mask",updMask); K.onShow["s-mask"]=updMask;
+
+K.start();
+</script>
+</body></html>

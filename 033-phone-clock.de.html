@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Woher weiß dein Handy die genaue Zeit?</title>
+<script type="application/json" id="meta">{"number":33,"slug":"phone-clock","title":{"pl":"Skąd telefon zna dokładny czas?","en":"How does your phone know the exact time?","de":"Woher weiß dein Handy die genaue Zeit?"},"release_date":"2027-01-01","icon":"clock.fill","category":"Elektronik","tell":"Die Uhr in deinem Handy stellt sich ab und zu still und leise nach Atomuhren."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #033 · Elektronik</p>
+  <h1>Woher weiß dein Handy die genaue Zeit?</h1>
+  <p>An Silvester um Mitternacht zeigen die Handys in der ganzen Stadt fast im selben Moment 00:00. Küchenuhren weichen dagegen oft ein paar Minuten voneinander ab. Wie machen die Handys das?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Drei Handys zählen bis Mitternacht herunter"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Countdown</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Woher weiß dein Handy, wie spät es genau ist?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Es hat eine Atomuhr eingebaut</button>
+    <button class="opt" data-i="1">Es zählt die Zeit selbst, ganz ohne Fehler</button>
+    <button class="opt" data-i="2">Es fragt im Netz nach der Zeit</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Bei den Atomuhren kommen wir darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-quartz" hidden>
+  <h2>Die eigene Uhr des Handys</h2>
+  <p>Im Handy tickt wie in einer normalen Armbanduhr ein Quarzkristall. Er schwingt etwa 32 000-mal pro Sekunde, und eine kleine Elektronik zählt diese Schwingungen.</p>
+  <p>Quarz ist genau, aber nicht perfekt. Eine typische Quarzuhr kann in einem Monat 10 bis 20 Sekunden vor- oder nachgehen. Die Uhr im Handy hat einen ähnlichen Kristall. Sie kann sogar um mehrere Dutzend Sekunden im Monat abweichen, vor allem bei Kälte oder Hitze. Ein Handy, das nur auf sich selbst gestellt ist, könnte nach einem Jahr ein paar Minuten falsch gehen.</p>
+  <div class="card"><canvas id="cv-quartz" data-h="0.68" aria-label="Die Handyuhr und die echte Zeit laufen mit den Tagen auseinander"></canvas></div>
+  <div class="center"><span class="readout" id="ro-quartz">Ohne Stellen: 30 Tage</span></div>
+  <input type="range" id="sl-quartz" min="0" max="360" step="5" value="30" aria-label="Anzahl der Tage ohne Stellen der Uhr">
+  <div class="scale"><span>0</span><span>halbes Jahr</span><span>1 Jahr</span></div>
+  <p class="sub" id="tx-quartz" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Angenommen sind 15 Sekunden pro Monat. Der echte Fehler hängt vom einzelnen Gerät und von der Temperatur ab.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-atomic" hidden>
+  <h2>Die Atomuhr</h2>
+  <p>Die genauesten Uhren zählen die Schwingungen von Atomen. In einer Cäsiumuhr werden Cäsiumatome mit Mikrowellen bestrahlt, einer Art Funkwellen. Die Atome schlucken sie am stärksten, wenn die Welle in einem ganz bestimmten Tempo schwingt. Dieses Tempo ist der Maßstab.</p>
+  <p>Seit 1967 ist eine Sekunde als 9&nbsp;192&nbsp;631&nbsp;770 Schwingungen dieser Welle definiert. Cäsiumatome sind überall gleich, deshalb ist der Maßstab in jedem Land derselbe.</p>
+  <p>Solche Uhren laufen in Laboren auf der ganzen Welt. Aus ihren Werten wird eine gemeinsame Weltzeit gemittelt, UTC (koordinierte Weltzeit). Die deutsche Zeit ist UTC plus eine Stunde im Winter und plus zwei im Sommer.</p>
+  <p>Das Handy bekommt aus dem Netz die UTC und rechnet die Stunden seiner Zeitzone selbst dazu.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Das Handy hat keine Atomuhr, aber es fragt ab und zu im Netz Uhren, die mit Atomuhren abgeglichen sind." data-no="Dein Tipp: „{typ}“. Leider nicht. Eine Atomuhr ist für ein Handy zu teuer und braucht zu viel Strom, und Quarz allein läuft aus dem Takt. Deshalb fragt das Handy ab und zu Uhren im Netz, die nach Atomuhren gestellt werden."></div>
+  <div class="card"><canvas id="cv-atomic" data-h="0.84" aria-label="Die Kette: Atomuhren, Zeitserver, Handy"></canvas></div>
+  <button class="chip" id="tg-atomic" aria-pressed="false">Zeit ans Handy senden</button>
+  <details><summary>Mehr dazu: wie genau Atomuhren sind</summary><div>
+    <p>Die amerikanische Cäsiumuhr NIST-F2, 2014 vorgestellt, wurde so konstruiert, dass sie in 300 Millionen Jahren nicht einmal um eine Sekunde falsch geht.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-ntp" hidden>
+  <h2>Eine Frage übers Internet</h2>
+  <p>Das Handy fragt einen Zeitserver (einen Computer im Internet, der die genaue Zeit angibt): Wie spät ist es? Der Server antwortet. Nur muss die Antwort durchs Netz, und das dauert einen Moment. Wenn sie ankommt, ist sie schon etwas „alt“.</p>
+  <p>Deshalb misst das Handy, wie lange die ganze Reise gedauert hat, hin und zurück. Es nimmt an, dass der Rückweg die Hälfte davon war, und zählt diese Hälfte zur Zeit aus der Antwort dazu. So funktioniert das Protokoll NTP (Regeln für den Austausch der Uhrzeit im Netz).</p>
+  <div class="card"><canvas id="cv-ntp" data-h="0.78" aria-label="Das Handy schickt eine Frage an einen Zeitserver und bekommt die Antwort nach der Laufzeit"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-ntp">Hin und zurück: 80 ms</span></div>
+  <input type="range" id="sl-ntp" min="10" max="400" step="10" value="80" aria-label="Laufzeit von Frage und Antwort">
+  <div class="scale"><span>10 ms</span><span>200 ms</span><span>400 ms</span></div>
+  <p class="sub" id="tx-ntp" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">ms steht für Millisekunde, eine tausendstel Sekunde. Die Zeit bekommt das Handy auch vom Mobilfunknetz.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-gps" hidden>
+  <h2>Uhren auf Satelliten</h2>
+  <p>GPS-Satelliten haben Atomuhren an Bord und senden ständig ihre Zeit. Manche Handys können damit ihre eigene Uhr korrigieren.</p>
+  <p>Dieselbe Zeit dient auch zur Ortsbestimmung. Das Handy misst, wie lange das Signal von jedem Satelliten unterwegs war. Aus diesen Zeiten berechnet es, wo du bist.</p>
+  <p>Das Signal ist mit Lichtgeschwindigkeit unterwegs, etwa 300 m in einer Mikrosekunde (einer millionstel Sekunde). Ginge die Uhr eines Satelliten um eine Mikrosekunde falsch und niemand würde das korrigieren, läge die Entfernung zu ihm um etwa 300 m daneben. Deshalb werden die Satellitenuhren ständig von der Erde aus überwacht.</p>
+  <div class="card"><canvas id="cv-gps" data-h="0.84" aria-label="Karte eines Wohnviertels mit einem Kreis, der zeigt, um wie viele Meter die Entfernung zum Satelliten falsch ist"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-gps">Fehler der Satellitenuhr: 0,1 µs</span></div>
+  <input type="range" id="sl-gps" min="0" max="100" step="5" value="10" aria-label="Fehler der Satellitenuhr in Mikrosekunden">
+  <div class="scale"><span>0</span><span>0,5 µs</span><span>1 µs</span></div>
+  <p class="sub" id="tx-gps" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">µs heißt Mikrosekunde. Die Zeichnung ist vereinfacht: Ein echter Empfänger rechnet mit mindestens vier Satelliten und bestimmt auch den Fehler der eigenen Uhr.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zur Uhrzeit im Handy. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Ein Jahr in der Schublade</h2>
+  <p>Ein altes Handy lag ein Jahr in der Schublade, am Ladegerät, aber ohne SIM-Karte, ohne Internet und ohne GPS. Was zeigt seine Uhr?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die genaue Zeit, weil Quarz immer gleich schnell schwingt</button>
+    <button class="opt">Eine Zeit, die um ein paar Minuten danebenliegen kann, weil nichts sie korrigiert hat</button>
+    <button class="opt">00:00, weil die Uhr ohne Netz stehen bleibt und auf ein Signal wartet</button>
+  </div>
+  <div class="fb" hidden data-ok="Quarz kann im Monat um Sekunden oder sogar Dutzende Sekunden abweichen. Ohne Netz korrigiert das niemand, also können nach einem Jahr Minuten zusammenkommen." data-no="Ohne Netz bleibt die Uhr nicht stehen, aber Quarz ist nicht perfekt. Er weicht im Monat um Sekunden oder sogar Dutzende Sekunden ab, also können nach einem Jahr Minuten zusammenkommen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Langsames Netz</h2>
+  <p>Die Frage an den Zeitserver und die Antwort waren zusammen 200 ms unterwegs. Der Server hat „12:00:00,000“ geantwortet. Was stellt das Handy ein?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Etwa 12:00:00,100, weil es die halbe Reise dazurechnet, also 100 ms</button>
+    <button class="opt">Genau 12:00:00,000, weil sich ein Zeitserver nicht irrt</button>
+    <button class="opt">Etwa 12:00:00,200, weil es die ganze Reise hin und zurück dazurechnet</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Antwort war etwa die halbe Reisezeit zum Handy unterwegs, also rund 100 ms. Diese 100 ms rechnet das Handy dazu." data-no="Es zählt nur der Weg der Antwort zum Handy. Das Handy nimmt an, dass das die Hälfte der ganzen Reise ist, und rechnet 100 ms dazu."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Zwei Länder, eine Zeit</h2>
+  <p>Eine Atomuhr in Deutschland und eine in Japan messen Sekunden, die fast genau gleich lang sind. Warum?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Weil sie jede Sekunde ein Funksignal austauschen</button>
+    <button class="opt">Weil in beiden die gleiche Art Quarzkristall steckt</button>
+    <button class="opt">Weil Cäsiumatome überall gleich sind</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine Sekunde sind 9 192 631 770 Schwingungen der Welle, die Cäsiumatome am stärksten schlucken. Jedes Cäsiumatom ist gleich, deshalb sind Welle und Sekunde in jedem Land dieselben." data-no="Jeder Quarz schwingt ein bisschen anders, und ein Signal braucht es hier nicht. Der Maßstab sind Cäsiumatome, und die sind überall gleich."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Ein verspäteter Satellit</h2>
+  <p>Die Uhr auf einem GPS-Satelliten geht um zwei Mikrosekunden falsch, und niemand hat das korrigiert. Um wie viel ist die Entfernung zu ihm dann falsch?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Um etwa 2 Meter, weil eine Mikrosekunde ein Meter ist</button>
+    <button class="opt">Um etwa 600 Meter, weil das Signal in einer Mikrosekunde rund 300 m schafft</button>
+    <button class="opt">Gar nicht, weil sich die Entfernung aus der Signalstärke ergibt, nicht aus der Zeit</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Signal ist mit Lichtgeschwindigkeit unterwegs, etwa 300 m pro Mikrosekunde. Zwei Mikrosekunden sind rund 600 m Fehler." data-no="Die Entfernung ergibt sich aus der Flugzeit des Signals. Es schafft etwa 300 m pro Mikrosekunde, zwei Mikrosekunden sind also rund 600 m Fehler."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Eine Reise nach London</h2>
+  <p>Im Winter fliegst du von Berlin nach London, wo UTC gilt. Nach der Landung stellt sich dein Handy selbst eine Stunde zurück. Woher weiß es das?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Es bekommt aus dem Netz die UTC und weiß, wie viel vor Ort dazukommt</button>
+    <button class="opt">Es hat sich in Deutschland die Flugdauer gemerkt und selbst eine Stunde zurückgestellt</button>
+    <button class="opt">Die Uhr des Zeitservers in London ist eine Stunde zurückgestellt</button>
+  </div>
+  <div class="fb" hidden data-ok="Gemeinsam ist die UTC. Eine Zeitzone ist nur eine Verschiebung: in Deutschland im Winter UTC plus eine Stunde, in London im Winter genau UTC." data-no="Die Flugdauer sagt hier nichts aus, und Zeitserver auf der ganzen Welt geben dieselbe UTC an. Eine Zeitzone ist nur eine Verschiebung: im Winter in Deutschland plus eine Stunde, in London null."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Die Erde dreht sich etwas ungleichmäßig. Damit die Zeit der Atomuhren zur Erddrehung passt, wird ab und zu eine Sekunde eingefügt, die sogenannte Schaltsekunde. Seit 1972 waren es 27, die letzte Ende 2016. Im Oktober 2026 wurde beschlossen, dass es ab dem 20. Mai 2027 praktisch keine Schaltsekunden mehr gibt.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, woher dein Handy die Zeit kennt."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Das Handy hat eine Quarzuhr, die im Monat um Sekunden oder Dutzende Sekunden abweicht. Deshalb stellt es sich ab und zu.</li>
+    <li>Eine Sekunde sind 9 192 631 770 Schwingungen der Welle, die Cäsiumatome am stärksten schlucken. Atomuhren liefern die gemeinsame Zeit UTC, Zeitzonen sind Verschiebungen dazu.</li>
+    <li>Übers Internet rechnet das Handy zur Antwort des Servers die halbe Zeit für Hin- und Rückweg dazu (NTP).</li>
+    <li>Seine Zeitzone erfährt das Handy vom Mobilfunknetz oder über den Standort und rechnet sie auf die UTC an.</li>
+    <li>GPS-Satelliten senden die Zeit von Atomuhren. Geht eine Satellitenuhr um 1 µs falsch, liegt die Entfernung etwa 300 m daneben.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Quarzuhr: Kristall mit 32 768 Hz, Genauigkeit etwa ±15 s pro Monat, Temperaturabhängigkeit: https://en.wikipedia.org/wiki/Quartz_clock; 32-kHz-Kristalle in der Elektronik, Abweichung etwa 20 ppm (etwa 50 s pro Monat): https://docs.silabs.com/wiseconnect/4.1.0/wifi-siwg917-rtc-management/rtc-drift-management</p>
+    <p>Definition der Sekunde von 1967: 9 192 631 770 Perioden der Strahlung von Cäsium-133: https://en.wikipedia.org/wiki/Second; so funktioniert eine Cäsiumuhr (Mikrowellen, auf die Absorption durch Cäsium abgestimmt): https://en.wikipedia.org/wiki/Atomic_clock; Zeitzone automatisch nach Standort: https://support.apple.com/HT203483</p>
+    <p>UTC aus Atomuhren weltweit: https://en.wikipedia.org/wiki/Coordinated_Universal_Time; UTC+1 im Winter und UTC+2 im Sommer (Beispiel Polen, gleiche Zeitzone wie Deutschland): https://en.wikipedia.org/wiki/Time_in_Poland; London im Winter UTC: https://en.wikipedia.org/wiki/Time_in_the_United_Kingdom</p>
+    <p>NIST-F2: eine Sekunde in 300 Millionen Jahren: https://en.wikipedia.org/wiki/NIST-F2; Miniatur-Atomuhren, ihr Preis und Stromverbrauch: https://en.wikipedia.org/wiki/Chip-scale_atomic_clock; https://physicsworld.com/a/atomic-clock-is-smallest-on-the-market/</p>
+    <p>NTP: Messung der Zeit für Hin- und Rückweg, die Hälfte als Verzögerung: https://en.wikipedia.org/wiki/Network_Time_Protocol; Zeit und Zeitzone aus dem Mobilfunknetz (NITZ): https://en.wikipedia.org/wiki/NITZ; woher das Handy die Zeit nimmt (Internet, Mobilfunk, Satelliten): https://source.android.com/docs/core/connect/time-source; https://source.android.com/docs/core/connect/time/gnss-time-detection</p>
+    <p>GPS: Satelliten mit Atomuhren, Position aus den Laufzeiten der Signale: https://en.wikipedia.org/wiki/Global_Positioning_System; Lichtgeschwindigkeit 299 792 458 m/s: https://en.wikipedia.org/wiki/Speed_of_light</p>
+    <p>Schaltsekunden: 27 seit 1972, die letzte am 31. Dezember 2016, Beschluss vom Oktober 2026 (ab dem 20. Mai 2027 Zeit ohne Schaltsekunden): https://en.wikipedia.org/wiki/Leap_second; https://www.euronews.com/next/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const SCR="#1F2633", GLOW="#9CC0FF";
+function phone(ctx,x,y,w,h,label,col){ emboss(ctx,rr(x,y,w,h,14),"#3A414C",4); ctx.fillStyle=SCR; ctx.fill(rr(x+5,y+8,w-10,h-16,10));
+  ctx.fillStyle="#3A414C"; ctx.fill(rr(x+w/2-10,y+3,20,4,2));
+  text(ctx,label,x+w/2,y+h/2,{size:w>80?20:15,weight:800,align:"center",mono:true,color:col||"#FFFFFF"}); }
+const pad=n=>String(n).padStart(2,"0");
+const hms=s=>{ s=((s%86400)+86400)%86400; return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(Math.floor(s%60)); };
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const t=86398+Math.floor(p*2.999);
+  [[24,40],[136,26],[248,40]].forEach(([x,y],i)=>{ const s=t+(i==1?0:0); phone(ctx,x,y,88,150,hms(s).slice(0,5),s>=86400?"#F5C02A":"#FFFFFF");
+    text(ctx,":"+pad((s%86400+86400)%86400%60),x+44,y+108,{size:13,align:"center",mono:true,color:"#8A93A3"}); });
+  if(p>=1){ ctx.fillStyle="#F5C02A"; [[60,24],[180,14],[300,24]].forEach(([x,y])=>{ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); });
+    text(ctx,"Frohes neues Jahr!",180,212,{size:13,weight:800,align:"center",color:C.accent}); } }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const t0=performance.now(); let last=-1;
+  const step=now=>{ const f=clamp((now-t0)/2400,0,1); hookP=f; const sec=Math.floor(f*2.999); if(sec!=last){ last=sec; haptic(sec==2?"success":"light"); } drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Countdown","Von vorn"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tippe für den Countdown"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- kwarc ----------
+const DRIFT=15/30; // s na dzień
+function dial(ctx,cx,cy,r,sec,col,label){ const d=new Path2D(); d.arc(cx,cy,r,0,7); emboss(ctx,d,C.shell,4);
+  ctx.beginPath(); ctx.arc(cx,cy,r-8,0,7); ctx.fillStyle="#F4F3EF"; ctx.fill();
+  for(let k=0;k<12;k++){ const a=k/12*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx+(r-12)*Math.sin(a),cy-(r-12)*Math.cos(a)); ctx.lineTo(cx+(r-18)*Math.sin(a),cy-(r-18)*Math.cos(a)); ctx.strokeStyle=C.sub; ctx.lineWidth=2; ctx.stroke(); }
+  const am=(sec/3600)%1*Math.PI*2, as=(sec%60)/60*Math.PI*2;
+  ctx.lineCap="round"; ctx.strokeStyle=C.ink; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-26)*Math.sin(am),cy-(r-26)*Math.cos(am)); ctx.stroke();
+  ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-14)*Math.sin(as),cy-(r-14)*Math.cos(as)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,4,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,label,cx,cy+r+20,{size:12.5,weight:700,align:"center",color:col}); }
+function drawQuartz(cv,d){ const ctx=setup(cv); if(!ctx) return; const err=d*DRIFT, base=12*3600;
+  dial(ctx,96,108,74,base,C.ok,"Echte Zeit");
+  dial(ctx,264,108,74,base+err,d==0?C.ok:C.bad,"Handy ohne Netz");
+  const e=err<60?Math.round(err)+" s":(err/60).toFixed(1).replace(".",",")+" Min.";
+  text(ctx,d==0?"synchron":"Abstand: "+e,180,232,{size:13.5,weight:800,align:"center",color:d==0?C.ok:C.bad});
+}
+function updQuartz(){ const d=+$("sl-quartz").value, err=d*DRIFT;
+  $("ro-quartz").textContent="Ohne Stellen: "+d+" Tage";
+  $("tx-quartz").textContent=d==0?"Frisch gestellt: Die Handyuhr stimmt mit der echten Zeit überein.":err<60?`Nach ${d} Tagen sind es etwa ${Math.round(err)} s Abstand. Wenig, aber es wird jeden Tag mehr.`:`Nach ${d} Tagen kommen etwa ${(err/60).toFixed(1).replace(".",",")} Min. zusammen. Deshalb stellt sich das Handy ab und zu.`;
+  drawQuartz($("cv-quartz"),d); }
+K.hot("cv-quartz",[{x:0,y:0,w:360,h:245,drag:{slider:"sl-quartz",axis:"x"},hint:"Wisch nach rechts: Tage vergehen"}]);
+K.bind("sl-quartz",updQuartz); K.onShow["s-quartz"]=updQuartz;
+
+// ---------- łańcuch czasu ----------
+let atP=0, atRaf=0;
+function node(ctx,x,y,w,h,t1,t2,on){ emboss(ctx,rr(x,y,w,h,14),on?"#DCE7F5":C.shell,4); text(ctx,t1,x+w/2,y+h/2-8,{size:13,weight:800,align:"center"}); text(ctx,t2,x+w/2,y+h/2+10,{size:12,align:"center",color:C.sub}); }
+function drawAtomic(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  node(ctx,14,20,150,64,"Atomuhren","Labore",p>0);
+  node(ctx,196,20,150,64,"Weltzeit UTC","ein Maßstab",p>.25);
+  node(ctx,14,160,150,64,"Zeitserver","im Internet",p>.5);
+  node(ctx,196,160,150,64,"Mobilfunknetz","Sendemasten",p>.5);
+  phone(ctx,150,232,60,40,"",null);
+  const ar=(x1,y1,x2,y2,t)=>{ const f=clamp(t,0,1); if(f<=0) return; arrow(ctx,x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),C.accent,2.5); };
+  ar(166,52,192,52,p/.25); ar(250,88,110,154,(p-.25)/.25); ar(270,88,270,154,(p-.25)/.25);
+  ar(110,228,146,248,(p-.5)/.3); ar(250,228,214,248,(p-.5)/.3);
+  if(p>=1){ ctx.fillStyle=SCR; ctx.fill(rr(155,240,50,24,6)); text(ctx,"12:00",180,252,{size:12,weight:800,align:"center",mono:true,color:GLOW}); }
+  text(ctx,p>=1?"Handy gestellt":"",180,288,{size:13,weight:700,align:"center",color:C.accent}); }
+function animAt(on){ cancelAnimationFrame(atRaf); const cv=$("cv-atomic");
+  if(!on||K.reduced()||$("s-atomic").hidden){ atP=on?1:0; drawAtomic(cv,atP); return; }
+  const t0=performance.now();
+  const step=now=>{ atP=clamp((now-t0)/1800,0,1); drawAtomic(cv,atP); if(atP<1) atRaf=requestAnimationFrame(step); else haptic("success"); };
+  atRaf=requestAnimationFrame(step); }
+const atOn=K.toggle("tg-atomic",["Zeit ans Handy senden","Von vorn"],on=>animAt(on));
+K.hot("cv-atomic",[{x:0,y:0,w:360,h:302,tap:()=>$("tg-atomic").click(),hides:["tg-atomic"],hint:"Tippe, um die Zeit zu senden"}]);
+K.onShow["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; drawAtomic($("cv-atomic"),atP); };
+K.onHide["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; };
+
+// ---------- NTP ----------
+function drawNtp(cv,rt){ const ctx=setup(cv); if(!ctx) return; const half=rt/2;
+  // osie czasu
+  const xP=84, xS=300, y0=50, y1=230, Y=ms=>lerp(y0,y1,ms/440);
+  text(ctx,"Handy",xP,24,{size:13,weight:800,align:"center"}); text(ctx,"Zeitserver",xS,24,{size:13,weight:800,align:"center"});
+  for(const x of [xP,xS]){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1+12); ctx.stroke(); }
+  arrow(ctx,xP+4,Y(0),xS-4,Y(half),C.sub,2.2); text(ctx,"Wie spät ist es?",(xP+xS)/2,Y(0)-12,{size:12,align:"center",color:C.sub});
+  arrow(ctx,xS-4,Y(half),xP+4,Y(rt),C.accent,2.5);
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(xS-64,Y(half)-10,58,20,6)); text(ctx,"12:00:00",xS-35,Y(half),{size:12,weight:700,align:"center",mono:true,color:C.ink});
+  // klamra podróży
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(xP-18,Y(0)); ctx.lineTo(xP-24,Y(0)); ctx.lineTo(xP-24,Y(rt)); ctx.lineTo(xP-18,Y(rt)); ctx.stroke();
+  text(ctx,rt+" ms",xP-28,(Y(0)+Y(rt))/2,{size:12,weight:700,align:"right",color:C.accent});
+  ctx.fillStyle=C.accent; ctx.fill(rr(xP+12,Y(rt)+10,168,26,8));
+  text(ctx,"12:00:00,"+String(half).padStart(3,"0"),xP+96,Y(rt)+23,{size:12.5,weight:800,align:"center",mono:true,color:"#FFFFFF"});
+}
+function updNtp(){ const rt=+$("sl-ntp").value;
+  $("ro-ntp").textContent="Hin und zurück: "+rt+" ms";
+  $("tx-ntp").textContent=`Die Antwort des Servers war auf dem Rückweg etwa ${rt/2} ms unterwegs. Das Handy rechnet diese ${rt/2} ms dazu und stellt erst dann die Uhr.`+(rt>=250?" Bei langsamem Netz ist die Korrektur größer und etwas unsicherer.":"");
+  drawNtp($("cv-ntp"),rt); }
+K.hot("cv-ntp",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-ntp",axis:"y"},hint:"Wisch nach unten: langsameres Netz"}]);
+K.bind("sl-ntp",updNtp); K.onShow["s-ntp"]=updNtp;
+
+// ---------- GPS ----------
+function drawGps(cv,e){ const ctx=setup(cv); if(!ctx) return; const us=e/100, m=us*300;
+  ctx.save(); ctx.clip(rr(8,8,344,286,18)); ctx.fillStyle="#E4E9DF"; ctx.fillRect(8,8,344,286);
+  // ulice i bloki
+  ctx.fillStyle="#FFFFFF"; [[8,96,344,18],[8,200,344,18],[110,8,18,286],[236,8,18,286]].forEach(([x,y,w,h])=>ctx.fillRect(x,y,w,h));
+  ctx.fillStyle="#CBD2C4"; [[20,20,76,64],[140,20,84,64],[266,20,74,64],[20,126,76,62],[140,126,84,62],[266,126,74,62],[20,230,76,56],[140,230,84,56],[266,230,74,56]].forEach(([x,y,w,h])=>ctx.fill(rr(x,y,w,h,6)));
+  // skala: 100 m = 40 px
+  const cx=182, cy=158, R=m/100*40;
+  ctx.beginPath(); ctx.arc(cx,cy,Math.max(6,R),0,7); ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,7,0,7); ctx.fillStyle=C.accent; ctx.fill(); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(16,262,112,24,8)); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(24,276); ctx.lineTo(64,276); ctx.stroke();
+  text(ctx,"100 m",96,274,{size:12,weight:700,align:"center"});
+}
+function updGps(){ const e=+$("sl-gps").value, us=e/100, m=Math.round(us*300);
+  $("ro-gps").textContent="Fehler der Satellitenuhr: "+(e?us.toFixed(2).replace(/0$/,"").replace(".",","):"0")+" µs";
+  $("tx-gps").textContent=e==0?"Satellitenuhr ohne Fehler: Diese Abweichung verschwindet. Andere bleiben, meist ein paar Meter.":m<100?`Die Entfernung zum Satelliten ist um etwa ${m} m falsch. Ähnlich weit kann sich deine Position auf der Karte verschieben.`:`Die Entfernung zum Satelliten ist um etwa ${m} m falsch. Auf der Karte ist das schon eine andere Straße, obwohl die Uhr höchstens um eine millionstel Sekunde danebenlag.`;
+  drawGps($("cv-gps"),e); }
+K.hot("cv-gps",[{x:0,y:0,w:360,h:302,drag:{slider:"sl-gps",axis:"x"},hint:"Wisch nach rechts: größerer Uhrfehler"}]);
+K.bind("sl-gps",updGps); K.onShow["s-gps"]=updGps;
+
+K.start();
+</script>
+</body></html>

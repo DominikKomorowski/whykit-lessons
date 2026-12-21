@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Detector de humo</title>
+<script type="application/json" id="meta">{"number":24,"slug":"smoke-detector","title":{"pl":"Czujka dymu","en":"Smoke detector","es":"Detector de humo"},"release_date":"2026-12-21","icon":"smoke.fill","category":"Casa","tell":"Un detector de humo puede pitar por el vapor de la ducha y no sirve para el monóxido de carbono."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #024 · Casa</p>
+  <h1>¿Cómo funciona un detector de humo?</h1>
+  <p>Se te quema una tostada. No hay fuego, pero el disco del techo empieza a pitar de forma estridente.</p>
+  <p>Lo más curioso: dentro hay un diminuto sensor de luz (un fotodiodo). Mientras no hay humo, está a oscuras. ¿Cómo puede despertarlo el humo?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Cocina: de la tostadora sale humo y el detector del techo pita"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>El fotodiodo está en una cámara oscura del detector. ¿Qué pasa cuando entra el humo de la tostada?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">El humo calienta el fotodiodo y el calor dispara la alarma</button>
+    <button class="opt" data-i="1">El humo tapa el rayo que normalmente da en el fotodiodo</button>
+    <button class="opt" data-i="2">Las partículas de humo desvían luz al fotodiodo a oscuras</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella cuando metas humo en el detector.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-chamber" hidden>
+  <h2>La cámara oscura</h2>
+  <p>El detector es todo el aparato del techo. El detector óptico es uno de los dos tipos principales. Por dentro tiene una pequeña cámara oscura.</p>
+  <p>Alrededor de la cámara hay paredes inclinadas, el llamado laberinto. Deja entrar el humo, pero frena la luz de la habitación.</p>
+  <div class="card"><canvas id="cv-chamber" data-h="0.98" aria-label="Sección de la cámara del detector: led, rayo, fotodiodo a un lado y laberinto alrededor"></canvas></div>
+  <button class="chip" id="tg-maze" aria-pressed="false">Quitar el laberinto</button>
+  <p class="sub" id="tx-maze" style="margin-top:12px;min-height:4.5em"></p>
+  <p>A un lado de la cámara brilla un led, una lucecita diminuta. A menudo emite en infrarrojo: una luz que el ojo no ve.</p>
+  <p>El fotodiodo es un sensor que convierte la luz en corriente. Está a un lado, no enfrente del led. En aire limpio el rayo pasa junto a él y va a dar en la pared oscura de enfrente.</p>
+  <p class="note">En el dibujo el rayo es naranja para que se vea. En la realidad a menudo es invisible.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>El humo desvía la luz</h2>
+  <p>En el humo, además de gases, flotan partículas: trocitos diminutos de hollín y otros restos de la combustión.</p>
+  <p>Las partículas que están en el rayo dispersan la luz, es decir, la desvían en todas direcciones. Parte llega al fotodiodo. Cuando su señal supera un valor fijo (el umbral), el detector da la alarma.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Las partículas de humo desvían la luz del led al fotodiodo, que normalmente está a oscuras." data-no="Tu respuesta: «{typ}». El fotodiodo está fuera del rayo, a oscuras. Son las partículas de humo las que desvían luz hacia él. Míralo en el dibujo." data-no0="Tu respuesta: «{typ}». Un detector óptico no mide el calor. El fotodiodo está a oscuras y las partículas de humo desvían luz hacia él. Míralo en el dibujo." data-no1="Tu respuesta: «{typ}». El rayo nunca da en el fotodiodo, así que no hay nada que tapar. Son las partículas de humo las que le desvían luz desde un lado. Míralo en el dibujo."></div>
+  <div class="card"><canvas id="cv-scatter" data-h="1.0" aria-label="Una nube de humo entra en la cámara y sus partículas desvían la luz del led al fotodiodo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-scatter">Señal: 0 % (umbral 100 %)</span></div>
+  <input type="range" id="sl-scatter" min="0" max="100" step="1" value="0" aria-label="Posición de la nube de humo">
+  <div class="scale"><span>humo lejos</span><span>junto a él</span><span>en la cámara</span></div>
+  <p class="sub" id="tx-scatter" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">El dibujo está simplificado: en realidad las partículas son muchísimo más pequeñas y hay muchísimas.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-ion" hidden>
+  <h2>El otro método: iones</h2>
+  <p>El otro tipo principal es el detector iónico. En su cámara hay dos placas metálicas bajo tensión y una pizca de americio (un elemento que emite radiación por sí solo).</p>
+  <p>La radiación carga eléctricamente las moléculas del aire. Esas moléculas cargadas son iones. Viajan hacia las placas, así que por la cámara circula una corriente débil.</p>
+  <div class="card"><canvas id="cv-ion" data-h="0.92" aria-label="Cámara de ionización: placas, iones, partículas de humo y medidor de corriente"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ion">Corriente: 100 % (umbral 60 %)</span></div>
+  <input type="range" id="sl-ion" min="0" max="100" step="1" value="0" aria-label="Cantidad de humo en la cámara">
+  <div class="scale"><span>aire limpio</span><span>algo de humo</span><span>mucho humo</span></div>
+  <p class="sub" id="tx-ion" style="margin-top:12px;min-height:5em"></p>
+  <p>El humo atrapa iones y la corriente se debilita. Si cae por debajo del umbral, suena la alarma. Es al revés que en el detector óptico: allí la dispara más luz; aquí, menos corriente.</p>
+  <p class="sub">El americio emite dos tipos de radiación. La primera (alfa) la frenan ya una capa de aire y la carcasa de plástico. La segunda (gamma) es débil, y hay tan poco americio que un detector en buen estado no es peligroso. Aun así, no hay que abrir la cámara.</p>
+  <details><summary>Más a fondo: qué tipo para qué incendio</summary><div>
+    <p>El fuego con llama da partículas muy finas, de menos de 0,3 micrómetros (un micrómetro es la milésima parte de un milímetro). A ese humo reacciona mejor el detector iónico.</p>
+    <p>Un fuego sin llama, que arde en rescoldo, da partículas más grandes, de 0,3 a 10 micrómetros. A ese humo reacciona mejor el detector óptico.</p>
+    <p>En el detector hay unos 0,3 microgramos de americio (un microgramo es una millonésima de gramo).</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-false" hidden>
+  <h2>Tostada y ducha</h2>
+  <p>El detector no comprueba de dónde vienen las partículas. Solo cuenta lo que pasa en su cámara.</p>
+  <div class="card"><canvas id="cv-false" data-h="0.86" aria-label="Cámara del detector con partículas de humo o gotitas de agua, en ambos casos alarma"></canvas></div>
+  <button class="chip" id="tg-src" aria-pressed="false">Ver el vapor de la ducha</button>
+  <p class="sub" id="tx-false" style="margin-top:12px;min-height:3.5em"></p>
+  <p>Una tostada quemada da humo de verdad, así que el detector hace aquello para lo que fue creado. La neblina de la ducha son gotitas de agua. También dispersan la luz, así que puede tomarlas por humo.</p>
+  <p>Por eso los bomberos británicos aconsejan no instalar detectores de humo en la cocina ni en el baño. En la cocina va mejor un detector de calor (reacciona a la temperatura alta, no al humo).</p>
+  <p>Los mismos bomberos aconsejan además probar el detector cada mes, esté donde esté, por ejemplo con el botón de prueba.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-co" hidden>
+  <h2>El monóxido es otra cosa</h2>
+  <p>El monóxido de carbono (CO) es un gas tóxico sin color ni olor. Un detector de humo no está hecho para detectarlo.</p>
+  <div class="card"><canvas id="cv-co" data-h="0.8" aria-label="Detector de humo y detector de CO en una habitación con monóxido"></canvas></div>
+  <button class="chip" id="tg-co" aria-pressed="false">Soltar CO</button>
+  <p class="sub" id="tx-co" style="margin-top:12px;min-height:4.5em"></p>
+  <p>El CO se forma cuando algo se quema de forma incompleta, por ejemplo en una estufa o un calentador averiados. Son moléculas sueltas de gas mezcladas con el aire, sin partículas que dispersen la luz como el humo.</p>
+  <p>Para el CO hay un detector aparte, con sensor electroquímico. Funciona un poco como una pila pequeña: el CO reacciona dentro y produce corriente. Cuanto más CO, más corriente. También hay aparatos con los dos sensores en una misma carcasa.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona un detector de humo. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Un insecto en la cámara</h2>
+  <p>Por una rendija, un insecto pequeño se ha colado en la cámara del detector óptico y se ha parado en el rayo del led. ¿Qué puede pasar?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nada, porque el insecto no suelta humo ni calor</button>
+    <button class="opt">Alarma, porque desvía luz hacia el fotodiodo</button>
+    <button class="opt">Nada, porque tapa la luz al fotodiodo</button>
+  </div>
+  <div class="fb" hidden data-ok="El detector no sabe qué hay en el rayo. El insecto desvía la luz del led, también hacia el fotodiodo, así que puede dar la alarma sin humo." data-no="El detector no busca humo ni calor, sino luz en el fotodiodo. Un insecto en el rayo desvía luz, también hacia el fotodiodo, y puede dar la alarma."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Plástico en el detector</h2>
+  <p>Al pintar el techo, alguien envolvió bien el detector con plástico y olvidó quitarlo. ¿Qué cambia?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El humo no entra y el detector puede quedarse mudo</button>
+    <button class="opt">Nada, porque nota el humo a través del plástico fino</button>
+    <button class="opt">Avisará antes, porque el humo se junta bajo el plástico</button>
+  </div>
+  <div class="fb" hidden data-ok="Las partículas tienen que entrar por el laberinto hasta el rayo del led. El plástico les cierra el paso, así que en un incendio quizá no detecte nada." data-no="El detector solo reacciona a lo que hay en su cámara. Un plástico bien cerrado no deja entrar el humo, así que en un incendio puede quedarse mudo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Dos habitaciones</h2>
+  <p>En dos habitaciones hay detectores iónicos iguales. En la primera la corriente de la cámara es plena; en la segunda, mucho más débil. ¿Dónde hay humo?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">En la primera, porque el humo ayuda a la corriente</button>
+    <button class="opt">No se sabe, porque la corriente solo depende de la luz</button>
+    <button class="opt">En la segunda, porque las partículas atrapan iones</button>
+  </div>
+  <div class="fb" hidden data-ok="Los iones se pegan a las partículas de humo y dejan de llevar corriente. Menos corriente indica humo en la cámara." data-no="Un detector iónico no usa luz, y el humo no ayuda a la corriente. Las partículas atrapan iones, así que la corriente baja donde hay humo: en la segunda habitación."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Dormitorio en silencio</h2>
+  <p>En el dormitorio solo hay un detector de humo, y calla. En la misma habitación funciona una estufa averiada que no echa humo. ¿Qué indica el silencio?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">No hay CO, porque el detector habría pitado seguro</button>
+    <button class="opt">Nada sobre el CO, porque no lo detecta</button>
+    <button class="opt">El detector está roto, debería notar la estufa</button>
+  </div>
+  <div class="fb" hidden data-ok="Un detector de humo reacciona a partículas que dispersan la luz. El CO es un gas sin partículas, así que su silencio no dice nada. Hace falta un detector aparte." data-no="El detector de humo reacciona a partículas que dispersan la luz, y el CO es un gas sin ellas. Su silencio no significa que no haya CO ni que esté roto. Hace falta un detector de CO."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Fotodiodo enfrente</h2>
+  <p>Alguien fabrica un detector óptico y pone el fotodiodo justo enfrente del led, en pleno rayo. ¿Qué está mal?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">La luz le llega siempre, incluso sin humo</button>
+    <button class="opt">Entonces el humo no podrá entrar en la cámara</button>
+    <button class="opt">El led dejará de emitir en infrarrojo</button>
+  </div>
+  <div class="fb" hidden data-ok="El fotodiodo de lado está a oscuras hasta que el humo le desvía luz. De frente recibe luz todo el rato y cuesta distinguir el aire limpio del humo." data-no="El led y el laberinto funcionan igual. El problema es que de frente el fotodiodo recibe luz siempre, también sin humo. De lado está a oscuras hasta que el humo le desvía luz."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Según una historia muy contada, el detector iónico se descubrió por casualidad. A finales de los años 30 del siglo XX, el físico suizo Walter Jaeger intentaba construir un sensor de gas venenoso. Las pequeñas cantidades de gas no cambiaban la lectura. Desanimado, encendió un cigarrillo y vio que la corriente del aparato había bajado. Fue el humo del cigarrillo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El detector de humo ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El detector óptico tiene una cámara oscura con un led y un fotodiodo colocado de lado. El laberinto deja entrar el humo, pero no la luz de la habitación.</li>
+    <li>Las partículas de humo dispersan luz hacia el fotodiodo. Si la señal supera el umbral, el detector pita. Las gotitas de la ducha o un insecto en el rayo también desvían luz, así que pueden dispararlo.</li>
+    <li>El detector iónico mide la corriente de iones entre dos placas. El humo atrapa iones, la corriente baja y eso activa la alarma.</li>
+    <li>El monóxido es un gas sin color ni olor, sin partículas. El detector de humo no está hecho para él. Hay un detector aparte, con sensor electroquímico.</li>
+    <li>En la cocina y el baño un detector de humo puede pitar sin incendio (tostada, vapor). En la cocina es mejor uno de calor. Conviene pulsar cada mes el botón de prueba.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Dos tipos principales de detectores; óptico (infrarrojo, luz visible o UV, a menudo con led, dispersión en el humo), iónico (americio, unos 0,3 µg, los iones se pegan a las partículas, la corriente baja), tamaños de partícula 0,01–0,3 µm y 0,3–10 µm, qué tipo para qué incendio, los iónicos dan más falsas alarmas, los ópticos son menos sensibles cerca de la cocina, en la cocina mejor un detector de calor, la radiación alfa del americio la frena el aire o la carcasa, gamma débil, sin riesgo apreciable, prueba mensual con el botón (NFPA), historia de Walter Jaeger: https://en.wikipedia.org/wiki/Smoke_detector</p>
+    <p>Led infrarrojo, fotodiodo, la cámara frena la luz ambiente y deja entrar el humo: https://patents.google.com/patent/US6778091</p>
+    <p>Cámara oscura con laberinto, sensor fuera del rayo, alarma al superar el umbral: https://patents.google.com/patent/US5400014</p>
+    <p>Led y receptor colocados de modo que la luz no da directa en el receptor; el humo dispersa la luz; un insecto en la cámara también: https://patents.google.com/patent/US5642099</p>
+    <p>El humo son partículas y gases suspendidos en el aire: https://en.wikipedia.org/wiki/Smoke</p>
+    <p>El vapor de la cocina o el baño puede causar una falsa alarma en un detector óptico: https://patents.google.com/patent/US8232885</p>
+    <p>El «vapor» visible es una neblina de gotitas de agua: https://en.wikipedia.org/wiki/Steam</p>
+    <p>Bomberos británicos (Hertfordshire): no instalar detector de humo en cocina ni baño (vahos, vapor) y probarlo cada mes: https://www.hertfordshire.gov.uk/services/fire-and-rescue/home-fire-safety/</p>
+    <p>El vapor puede activar un detector de humo: https://www.northyorksfire.gov.uk/business-safety/reducing-false-alarms/common-causes/</p>
+    <p>El detector de calor reacciona a la temperatura: https://en.wikipedia.org/wiki/Heat_detector</p>
+    <p>Monóxido: gas sin color ni olor de la combustión incompleta; los detectores de CO y de humo son aparatos distintos; el sensor electroquímico funciona como una pila de combustible; detectores combinados: https://en.wikipedia.org/wiki/Carbon_monoxide_detector</p>
+    <p>Fuentes de monóxido en casa (estufas y calefactores averiados): https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const BEAM="rgba(224,122,60,.55)", SMOKE="#6E7480", DROP="#5A8BC8";
+// stały „losowy” rozkład punktów
+function rand(seed){ let s=seed; return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function circ(x,y,r){ const p=new Path2D(); p.arc(x,y,r,0,Math.PI*2); return p; }
+
+// ---------- części wspólne: komora optyczna ----------
+// G: {cx,cy,R,W} — R promień wnętrza, W grubość labiryntu
+function chamberGeo(cx,cy,R,W){ return {cx,cy,R,W, led:{x:cx-R+10,y:cy}, trap:{x:cx+R-6,y:cy}, pd:{x:cx,y:cy+R-12}}; }
+function drawMaze(ctx,G,on){ if(!on) return; const n=18;
+  ctx.strokeStyle="#9AA2AC"; ctx.lineWidth=5; ctx.lineCap="round";
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, b=a+0.2;
+    ctx.beginPath(); ctx.moveTo(G.cx+(G.R+3)*Math.cos(a),G.cy+(G.R+3)*Math.sin(a)); ctx.lineTo(G.cx+(G.R+G.W)*Math.cos(b),G.cy+(G.R+G.W)*Math.sin(b)); ctx.stroke(); } }
+function drawChamberBase(ctx,G,maze){
+  ctx.fillStyle="#E4E8EE"; ctx.fill(circ(G.cx,G.cy,G.R+G.W+6));
+  ctx.fillStyle=C.cavity; ctx.fill(circ(G.cx,G.cy,G.R));
+  drawMaze(ctx,G,maze);
+  // dioda
+  emboss(ctx,rr(G.led.x-12,G.led.y-9,18,18,5),C.darkpart,2);
+  ctx.fillStyle=C.hot; ctx.fill(rr(G.led.x+4,G.led.y-5,5,10,2));
+  // pochłaniacz promienia
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(G.trap.x-4,G.trap.y-12,8,24,3)); }
+function drawPD(ctx,G,lit){
+  emboss(ctx,rr(G.pd.x-11,G.pd.y-4,22,16,4),C.darkpart,2);
+  ctx.fillStyle=lit>0?`rgba(224,122,60,${.35+.65*clamp(lit,0,1)})`:"#3B4350"; ctx.fill(rr(G.pd.x-7,G.pd.y-6,14,5,2)); }
+function drawBeam(ctx,G){ ctx.strokeStyle=BEAM; ctx.lineWidth=7; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(G.led.x+9,G.led.y); ctx.lineTo(G.trap.x-4,G.trap.y); ctx.stroke(); }
+function status(ctx,s,alarm){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=alarm?C.bad:C.edge; ctx.fill();
+  text(ctx,s.toUpperCase(),30,14,{size:12.5,weight:700,color:alarm?C.bad:C.ink}); }
+function soundWaves(ctx,x,y,col){ ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const r of [10,18]){ ctx.beginPath(); ctx.arc(x,y,r,-0.6,0.6); ctx.stroke(); } }
+
+// ---------- haczyk (statyczny) ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  ctx.fillStyle="#E4E8EE"; ctx.fillRect(0,0,360,22);
+  // czujka na suficie
+  emboss(ctx,rr(130,20,100,22,11),C.shell,4);
+  ctx.beginPath(); ctx.arc(208,31,3.5,0,7); ctx.fillStyle=C.bad; ctx.fill();
+  for(const x of [146,156,166]){ ctx.fillStyle="rgba(94,104,118,.35)"; ctx.fillRect(x,28,5,6); }
+  // fale dźwięku
+  ctx.save(); ctx.translate(0,0); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  ctx.save(); ctx.translate(360,0); ctx.scale(-1,1); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  // blat
+  ctx.fillStyle="#D9DEE5"; ctx.fill(rr(20,222,320,12,4));
+  // toster
+  emboss(ctx,rr(118,162,124,60,20),C.shell,6);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(144,158,22,8,3)); ctx.fill(rr(194,158,22,8,3));
+  ctx.fillStyle="#5B3E28"; ctx.fill(rr(147,140,16,22,4)); ctx.fill(rr(197,140,16,22,4));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(240,184,14,8,3));
+  // dym: smugi i drobiny
+  ctx.strokeStyle="rgba(110,116,128,.45)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(const [x,dx] of [[155,-14],[205,12],[180,0]]){ ctx.beginPath(); ctx.moveTo(x,136);
+    ctx.bezierCurveTo(x+dx-14,112,x+dx+16,92,x+dx,70); ctx.bezierCurveTo(x+dx-12,58,x+dx+4,52,x+dx*0.5,46); ctx.stroke(); }
+  const r=rand(7); ctx.fillStyle="rgba(90,96,108,.55)";
+  for(let i=0;i<34;i++){ const y=50+r()*86, x=180+(r()-.5)*(30+ (136-y)*0.9); ctx.beginPath(); ctx.arc(x,y,1.4+r()*1.4,0,7); ctx.fill(); }
+  callout(ctx,"Detector",70,64,132,34);
+  callout(ctx,"Humo de tostada",300,92,214,96);
+}
+
+// ---------- komora i labirynt ----------
+const GC=chamberGeo(180,178,96,26);
+function drawChamber(cv,removed){ const ctx=setup(cv); if(!ctx) return; const G=GC;
+  status(ctx,removed?"Fotodiodo: luz ambiente":"Fotodiodo: a oscuras",removed);
+  drawChamberBase(ctx,G,!removed);
+  drawBeam(ctx,G);
+  // światło z pokoju: lampa po lewej na dole
+  const L={x:30,y:322}; ctx.fillStyle="#F3C75B"; ctx.fill(circ(L.x,L.y,9));
+  ctx.strokeStyle="#E3B23C"; ctx.lineWidth=2; for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; ctx.beginPath(); ctx.moveTo(L.x+12*Math.cos(a),L.y+12*Math.sin(a)); ctx.lineTo(L.x+16*Math.cos(a),L.y+16*Math.sin(a)); ctx.stroke(); }
+  const targets=[{x:G.pd.x-6,y:G.pd.y-6},{x:G.pd.x,y:G.pd.y-6},{x:G.pd.x+6,y:G.pd.y-6}];
+  const outer=G.R+G.W+2;
+  targets.forEach((t,i)=>{ const sx=L.x+14, sy=L.y-8-i*6;
+    let ex=t.x, ey=t.y;
+    if(!removed){ // zatrzymaj na zewnętrznej krawędzi labiryntu
+      const dx=t.x-sx, dy=t.y-sy; let lo=0,hi=1; for(let k=0;k<30;k++){ const m=(lo+hi)/2; const px=sx+dx*m, py=sy+dy*m; if(Math.hypot(px-G.cx,py-G.cy)>outer) lo=m; else hi=m; }
+      ex=sx+dx*lo; ey=sy+dy*lo; }
+    ctx.strokeStyle="rgba(227,178,60,.85)"; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.stroke(); ctx.setLineDash([]);
+    if(!removed){ ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(ex-4,ey-4); ctx.lineTo(ex+4,ey+4); ctx.moveTo(ex+4,ey-4); ctx.lineTo(ex-4,ey+4); ctx.stroke(); } });
+  drawPD(ctx,G,removed?1:0);
+  callout(ctx,"Led",62,44,G.led.x-4,G.led.y-10);
+  callout(ctx,"Rayo",250,44,G.cx+30,G.cy-4);
+  if(!removed) callout(ctx,"Laberinto",318,92,G.cx+(G.R+G.W*0.6)*Math.cos(-0.6),G.cy+(G.R+G.W*0.6)*Math.sin(-0.6));
+  callout(ctx,"Fotodiodo",300,336,G.pd.x+10,G.pd.y+8);
+  callout(ctx,"Pared oscura",306,268,G.trap.x+2,G.trap.y+12);
+  text(ctx,"Luz ambiente",48,346,{size:12,color:C.sub});
+}
+
+// ---------- rozpraszanie: chmura dymu ----------
+const GS=chamberGeo(226,170,92,22), CLOUD_R=46, CLOUD_X0=62, CLOUD_X1=GS.cx, CLOUD_Y=GS.cy;
+const PARTS=(()=>{ const r=rand(11), a=[]; while(a.length<70){ const x=(r()*2-1)*CLOUD_R, y=(r()*2-1)*CLOUD_R; if(Math.hypot(x,y)<CLOUD_R) a.push({x,y,s:1.3+r()*1.4}); } return a; })();
+function scatterState(v){ const cx=lerp(CLOUD_X0,CLOUD_X1,v/100); const G=GS; const hits=[]; let inside=0;
+  for(const p of PARTS){ const x=cx+p.x, y=CLOUD_Y+p.y;
+    const inC=Math.hypot(x-G.cx,y-G.cy)<G.R-4, inBeam=Math.abs(y-G.cy)<6 && x>G.led.x+10 && x<G.trap.x-6;
+    if(inC) inside++; if(inC&&inBeam) hits.push({x,y}); }
+  // sygnał rośnie z liczbą drobin w komorze; światło odbijają te w promieniu
+  const sig=hits.length?inside/IN_THR:0; return {cx,hits,sig,alarm:sig>=THR_S}; }
+const THR_S=1, IN_THR=PARTS.length*.45;
+function drawScatter(cv,v){ const ctx=setup(cv); if(!ctx) return; const G=GS, st=scatterState(v);
+  status(ctx,st.alarm?"Alarm!":"Silencio",st.alarm);
+  drawChamberBase(ctx,G,true);
+  drawBeam(ctx,G);
+  // chmura
+  ctx.fillStyle="rgba(110,116,128,.16)";
+  for(const [dx,dy,r] of [[0,0,CLOUD_R],[-24,-14,26],[22,-18,24],[18,20,26],[-20,22,22]]) ctx.fill(circ(st.cx+dx,CLOUD_Y+dy,r));
+  ctx.fillStyle="rgba(80,86,98,.75)";
+  for(const p of PARTS){ ctx.beginPath(); ctx.arc(st.cx+p.x,CLOUD_Y+p.y,p.s,0,7); ctx.fill(); }
+  // rozproszone światło
+  st.hits.forEach((h,i)=>{ ctx.fillStyle=C.hot; ctx.beginPath(); ctx.arc(h.x,h.y,3,0,7); ctx.fill();
+    if(i%Math.ceil(st.hits.length/6)) return;
+    arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6);
+    ctx.strokeStyle="rgba(224,122,60,.5)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(h.x,h.y-4); ctx.lineTo(h.x+(h.x<G.cx?-12:12),h.y-18); ctx.stroke(); });
+  drawPD(ctx,G,st.sig/THR_S);
+  if(st.alarm) soundWaves(ctx,96,14,C.bad);
+  // pasek sygnału
+  const bx=60,bw=240,by=318; text(ctx,"FOTODIODO",8,by+8,{size:12,weight:700,color:C.sub});
+  inset(ctx,bx+28,by,bw,16,8); const f=clamp(st.sig/(THR_S*2),0,1);
+  ctx.fillStyle=st.alarm?C.bad:C.accent; ctx.fill(rr(bx+30,by+2,Math.max(12,(bw-4)*f),12,6));
+  const tx=bx+30+(bw-4)*.5; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+20); ctx.stroke();
+  text(ctx,"umbral",tx,by+32,{size:12,align:"center",color:C.sub});
+  callout(ctx,"Nube de humo",64,64,st.cx,CLOUD_Y-CLOUD_R+4);
+  return st; }
+
+// ---------- jonizacja ----------
+const ION={L:96,R:236,T:44,B:200}, IONS=(()=>{ const r=rand(23), a=[]; for(let j=0;j<5;j++) for(let i=0;i<5;i++) a.push({x:ION.L+22+i*24+(r()-.5)*12, y:ION.T+20+j*29+(r()-.5)*12, q:(i+j)%2?1:-1}); for(let k=a.length-1;k>0;k--){ const m=Math.floor(r()*(k+1)); [a[k],a[m]]=[a[m],a[k]]; } return a; })();
+const DUST=(()=>{ const r=rand(5), a=[]; for(let i=0;i<14;i++) a.push({x:ION.L+22+r()*(ION.R-ION.L-44), y:ION.T+18+r()*(ION.B-ION.T-36)}); return a; })();
+const THR_I=.6;
+function ionCurrent(v){ return 1-.75*v/100; }
+function drawIon(cv,v){ const ctx=setup(cv); if(!ctx) return; const cur=ionCurrent(v), alarm=cur<THR_I;
+  status(ctx,alarm?"Alarm!":"Silencio",alarm);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(ION.L,ION.T,ION.R-ION.L,ION.B-ION.T,10));
+  // płytki
+  emboss(ctx,rr(ION.L-12,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  emboss(ctx,rr(ION.R+2,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  text(ctx,"+",ION.L-7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  text(ctx,"−",ION.R+7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  // ameryk
+  ctx.fillStyle="#5B6270"; ctx.fill(rr(ION.L-2,(ION.T+ION.B)/2-10,7,20,2));
+  // drobiny i jony
+  const nd=Math.round(DUST.length*v/100), dust=DUST.slice(0,nd);
+  for(const d of dust){ ctx.fillStyle="rgba(80,86,98,.8)"; ctx.beginPath(); ctx.arc(d.x,d.y,5,0,7); ctx.fill(); }
+  const caught=Math.round(IONS.length*.75*v/100);
+  IONS.forEach((o,i)=>{ let x=o.x,y=o.y, free=i>=caught;
+    if(!free&&dust.length){ const d=dust[i%dust.length], a=i*2.4; x=d.x+8*Math.cos(a); y=d.y+8*Math.sin(a); }
+    ctx.fillStyle=free?C.accent:"#9AA2AC"; ctx.beginPath(); ctx.arc(x,y,5.5,0,7); ctx.fill();
+    text(ctx,o.q>0?"+":"−",x,y,{size:12,weight:800,align:"center",color:"#fff"}); });
+  // obwód i miernik
+  const M={x:166,y:262};
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(ION.L-7,ION.B+4); ctx.lineTo(ION.L-7,M.y); ctx.lineTo(M.x-40,M.y); ctx.moveTo(M.x+40,M.y); ctx.lineTo(ION.R+7,M.y); ctx.lineTo(ION.R+7,ION.B+4); ctx.stroke();
+  inset(ctx,M.x-40,M.y-30,80,50,10);
+  const ang=c=>Math.PI*(1.2+.6*c), oy=M.y+14;
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(1)); ctx.stroke();
+  ctx.strokeStyle="rgba(214,80,80,.45)"; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(THR_I)); ctx.stroke();
+  const a=ang(cur); ctx.strokeStyle=alarm?C.bad:C.accent; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(M.x,oy); ctx.lineTo(M.x+28*Math.cos(a),oy+28*Math.sin(a)); ctx.stroke();
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(M.x,oy,3,0,7); ctx.fill();
+  if(alarm) soundWaves(ctx,96,14,C.bad);
+  callout(ctx,"Americio",36,236,ION.L+1,(ION.T+ION.B)/2+8);
+  callout(ctx,"Placa",312,64,ION.R+10,ION.T+20);
+  callout(ctx,"Amperímetro",300,304,M.x+36,M.y+14);
+  if(nd) callout(ctx,"Partículas",312,124,dust[0].x+4,dust[0].y);
+  else callout(ctx,"Iones",312,124,IONS[3].x+4,IONS[3].y);
+  return {cur,alarm}; }
+
+// ---------- tost i prysznic ----------
+const GF=chamberGeo(236,166,80,20);
+function drawFalse(cv,steam){ const ctx=setup(cv); if(!ctx) return; const G=GF;
+  status(ctx,steam?"Vapor de ducha: ¡alarma!":"Humo de tostada: ¡alarma!",true);
+  // źródło
+  if(steam){ // słuchawka prysznica
+    ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(30,70); ctx.lineTo(30,52); ctx.lineTo(70,52); ctx.stroke();
+    emboss(ctx,rr(56,52,36,14,6),C.metal,2);
+    ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.6; for(const x of [62,70,78,86]){ ctx.beginPath(); ctx.moveTo(x,70); ctx.lineTo(x-4,170); ctx.stroke(); }
+  } else {
+    emboss(ctx,rr(20,190,100,48,16),C.shell,5); ctx.fillStyle="#5B3E28"; ctx.fill(rr(42,172,14,22,4)); ctx.fill(rr(84,172,14,22,4));
+  }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G);
+  const r=rand(steam?31:17), col=steam?DROP:"rgba(80,86,98,.85)", hits=[];
+  // smuga drobin od źródła do komory
+  for(let i=0;i<46;i++){ const t=r(), x=lerp(steam?90:70,G.cx+40,t), y=lerp(steam?150:170,G.cy,t)+(r()-.5)*60*(1-t*.4);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?2.4:1.9,0,7); ctx.fill(); }
+  for(const dx of [-40,-12,16,42]){ const x=G.cx+dx, y=G.cy+(dx%3?1:-1)*2; hits.push({x,y});
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?3:2.6,0,7); ctx.fill(); }
+  for(const h of hits){ arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6); }
+  drawPD(ctx,G,1);
+  callout(ctx,steam?"Gotitas de agua":"Partículas",steam?110:80,steam?250:104,118,steam?158:150);
+  callout(ctx,"Fotodiodo",300,296,G.pd.x+10,G.pd.y+8); }
+
+// ---------- czad ----------
+function drawCO(cv,co){ const ctx=setup(cv); if(!ctx) return;
+  const G=chamberGeo(100,150,62,16);
+  text(ctx,"DETECTOR HUMO",G.cx,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,"DETECTOR CO",276,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  // cząsteczki czadu w pokoju
+  if(co){ for(const [x,y] of [[24,48],[176,48],[340,52],[202,104],[200,170],[344,150],[344,226],[24,262],[200,234]]){
+      ctx.fillStyle="rgba(94,104,118,.10)"; ctx.fill(rr(x-11,y-8,22,16,8)); text(ctx,"CO",x,y,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.55)"}); } }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G); drawPD(ctx,G,0);
+  if(co){ for(const [dx,dy] of [[-22,-26],[18,-18],[-4,24],[26,20]]) text(ctx,"CO",G.cx+dx,G.cy+dy,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.7)"}); }
+  text(ctx,"silencio",G.cx,G.cy+G.R+G.W+22,{size:13,weight:700,align:"center",color:C.sub});
+  // czujka czadu
+  emboss(ctx,rr(226,76,100,130,18),C.shell,5);
+  inset(ctx,242,92,68,34,8);
+  text(ctx,co?"ALARM":"OK",276,109,{size:14,weight:800,align:"center",mono:true,color:co?C.bad:C.ok});
+  ctx.fillStyle=co?C.accent:"#9AA2AC"; ctx.fill(rr(252,140,48,30,6));
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; for(const y of [148,155,162]){ ctx.beginPath(); ctx.moveTo(258,y); ctx.lineTo(294,y); ctx.stroke(); }
+  if(co) soundWaves(ctx,334,100,C.bad);
+  callout(ctx,"Sensor electroquímico",230,262,276,170);
+}
+
+// ---------- ekrany ----------
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+const mazeOff=K.toggle("tg-maze",["Quitar el laberinto","Poner el laberinto"],on=>{
+  document.getElementById("tx-maze").textContent = on
+    ? "Sin laberinto, la luz de la habitación entra en la cámara y da en el fotodiodo. El detector no la distinguiría del humo."
+    : "El laberinto frena la luz de la habitación. El fotodiodo está a oscuras porque el rayo del led pasa a su lado.";
+  drawChamber(document.getElementById("cv-chamber"),on); });
+K.hot("cv-chamber",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-maze").click(),hides:["tg-maze"],hint:"Toca: con o sin laberinto"}]);
+K.onShow["s-chamber"]=()=>{ const on=mazeOff(); document.getElementById("tx-maze").textContent = on
+    ? "Sin laberinto, la luz de la habitación entra en la cámara y da en el fotodiodo. El detector no la distinguiría del humo."
+    : "El laberinto frena la luz de la habitación. El fotodiodo está a oscuras porque el rayo del led pasa a su lado.";
+  drawChamber(document.getElementById("cv-chamber"),on); };
+
+let lastAlarmS=null; const slS=document.getElementById("sl-scatter");
+function guessBackSpecific(){ const gb=document.querySelector("#s-scatter .guess-back"), g=K.guess, q=document.getElementById("q-guess");
+  if(!gb||g<0||gb.dataset["no"+g]===undefined) return; gb.hidden=false; gb.textContent=gb.dataset["no"+g].replace("{typ}",q.querySelectorAll(".opt")[g].textContent.trim()); }
+function updScatter(){ const v=+slS.value, st=scatterState(v); guessBackSpecific();
+  document.getElementById("ro-scatter").textContent=`Señal: ${Math.min(250,Math.round(st.sig/THR_S*100))} % (umbral 100 %)`;
+  drawScatter(document.getElementById("cv-scatter"),v);
+  if(lastAlarmS!==null&&st.alarm!==lastAlarmS&&st.alarm) haptic("warning"); lastAlarmS=st.alarm;
+  document.getElementById("tx-scatter").textContent = v<25
+    ? "El humo aún está fuera del detector. En la cámara hay aire limpio: el rayo pasa junto al fotodiodo, que sigue a oscuras."
+    : !st.hits.length ? "El humo atraviesa el laberinto, pero ninguna partícula ha llegado aún al rayo. El fotodiodo sigue a oscuras."
+    : !st.alarm ? "Las primeras partículas han entrado en el rayo y desvían algo de luz al fotodiodo. La señal aún está bajo el umbral."
+    : "Hay muchas partículas en el rayo. El fotodiodo recibe tanta luz desviada que la señal supera el umbral y el detector pita."; }
+K.hot("cv-scatter",[{x:0,y:60,w:360,h:240,drag:{slider:"sl-scatter",axis:"x"},hides:["sl-scatter"],hint:"Lleva la nube a la cámara"}]);
+K.bind("sl-scatter",updScatter); K.onShow["s-scatter"]=updScatter;
+
+let lastAlarmI=null; const slI=document.getElementById("sl-ion");
+function updIon(){ const v=+slI.value, cur=ionCurrent(v), alarm=cur<THR_I;
+  document.getElementById("ro-ion").textContent=`Corriente: ${Math.round(cur*100)} % (umbral ${Math.round(THR_I*100)} %)`;
+  drawIon(document.getElementById("cv-ion"),v);
+  if(lastAlarmI!==null&&alarm!==lastAlarmI&&alarm) haptic("warning"); lastAlarmI=alarm;
+  document.getElementById("tx-ion").textContent = v==0
+    ? "Aire limpio: los iones viajan libres a las placas y el medidor marca corriente plena."
+    : !alarm ? "Algo de humo: parte de los iones se pega a las partículas. La corriente baja un poco, pero sigue sobre el umbral."
+    : "Mucho humo: las partículas atrapan muchos iones. La corriente cae bajo el umbral y el detector da la alarma."; }
+K.hot("cv-ion",[{x:60,y:30,w:220,h:200,drag:{slider:"sl-ion",axis:"x"},hides:["sl-ion"],hint:"Desliza el dedo por la cámara a la derecha para meter humo"}]);
+K.bind("sl-ion",updIon); K.onShow["s-ion"]=updIon;
+
+const TX_FALSE=["Humo de tostada: las partículas desvían luz al fotodiodo y el detector pita, aunque no hay fuego.",
+  "Vapor de ducha: las gotitas de agua hacen lo mismo, así que el detector también pita."];
+const srcSteam=K.toggle("tg-src",["Ver el vapor de la ducha","Ver el humo de la tostada"],on=>{
+  document.getElementById("tx-false").textContent=TX_FALSE[on?1:0];
+  drawFalse(document.getElementById("cv-false"),on); });
+K.hot("cv-false",[{x:0,y:0,w:360,h:310,tap:()=>document.getElementById("tg-src").click(),hides:["tg-src"],hint:"Toca el dibujo: tostada o ducha"}]);
+K.onShow["s-false"]=()=>{ const on=srcSteam(); document.getElementById("tx-false").textContent=TX_FALSE[on?1:0]; drawFalse(document.getElementById("cv-false"),on); };
+
+const TX_CO=["Aire limpio. Los dos detectores callan.",
+  "El monóxido llena la habitación y entra en los dos detectores. En la cámara del de humo no hay partículas, así que el fotodiodo sigue a oscuras. Solo avisa el detector de CO."];
+const coOn=K.toggle("tg-co",["Soltar CO","Ventilar la habitación"],on=>{
+  document.getElementById("tx-co").textContent=TX_CO[on?1:0]; if(on) haptic("warning");
+  drawCO(document.getElementById("cv-co"),on); });
+K.hot("cv-co",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-co").click(),hides:["tg-co"],hint:"Toca: soltar CO o ventilar"}]);
+K.onShow["s-co"]=()=>{ const on=coOn(); document.getElementById("tx-co").textContent=TX_CO[on?1:0]; drawCO(document.getElementById("cv-co"),on); };
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El termo</title>
+<script type="application/json" id="meta">{"number":5,"slug":"thermos","title":{"pl":"Termos","en":"Vacuum flask","es":"El termo"},"release_date":"2026-12-05","icon":"waterbottle.fill","category":"Casa","tell":"El termo no pierde la mayor parte del calor por las paredes, sino por el cuello y el tapón."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #005 · Casa</p>
+  <h1>¿Cómo mantiene el calor un termo sin electricidad?</h1>
+  <p>Echa agua hirviendo en una taza y en un termo. Al cabo de una hora, el té de la taza está templado y el del termo sigue muy caliente.</p>
+  <p>El termo no tiene resistencia ni pilas. Y ese mismo termo también mantiene fría la limonada durante horas.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Taza con té templado y termo con té caliente al cabo de una hora"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>El termo no calienta. Solo puede frenar la fuga del calor. ¿Qué parte de él lo hace mejor?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Una capa gruesa de espuma escondida bajo la carcasa</button>
+    <button class="opt">Un hueco sin aire entre las paredes</button>
+    <button class="opt">Una pared gruesa de acero que almacena calor</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de cómo son las paredes.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-ways" hidden>
+  <h2>Tres caminos por los que se escapa el calor</h2>
+  <p>El calor solo pasa por sí mismo de lo más caliente a lo más frío. El té caliente de la taza lo pierde de tres maneras.</p>
+  <p><b>Conducción:</b> las moléculas que vibran empujan a sus vecinas, y así el calor atraviesa un material, como la pared de la taza.</p>
+  <p><b>Convección:</b> el aire calentado y el vapor suben y se llevan el calor.</p>
+  <p><b>Radiación:</b> todo cuerpo caliente emite una radiación térmica invisible (infrarrojos).</p>
+  <div class="card"><canvas id="cv-ways" data-h="0.86" aria-label="Taza de té y tres flechas de fuga de calor"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ways">Té: 80 °C</span></div>
+  <input type="range" id="sl-ways" min="20" max="95" value="80" step="1" aria-label="Temperatura del té">
+  <div class="scale"><span>20 °C (ambiente)</span><span>95 °C</span></div>
+  <p class="sub" id="tx-ways" style="margin-top:12px;min-height:6em">Desliza el dedo por la taza hacia arriba o hacia abajo y mira las flechas.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-vacuum" hidden>
+  <h2>Entre las paredes no hay aire</h2>
+  <p>El termo tiene dos paredes, una dentro de otra. Solo se unen arriba, en el cuello. Del hueco que queda entre ellas se ha sacado el aire.</p>
+  <p>La conducción y la convección necesitan moléculas: tienen que chocar o transportar el calor. Sin moléculas, esos dos caminos se cierran.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Comprueba en el dibujo cuánto aire hay que sacar." data-no="Tu respuesta: «{typ}». La espuma aísla un poco y el acero conduce bien el calor. Funciona mejor un hueco sin aire. Comprueba en el dibujo cuánto hay que sacar."></div>
+  <div class="card"><canvas id="cv-gap" data-h="0.9" aria-label="Corte de las paredes del termo y moléculas de aire en el hueco"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gap">Presión: 1013 hPa</span></div>
+  <input type="range" id="sl-gap" min="0" max="600" value="0" step="1" aria-label="Sacar el aire del hueco">
+  <div class="scale"><span>1013 hPa</span><span>1 hPa</span><span>0,001 hPa</span></div>
+  <p class="sub" id="tx-gap" style="margin-top:12px;min-height:6em">Desliza el dedo por el hueco hacia la derecha para sacar el aire.</p>
+  <p class="note">El hPa (hectopascal) es una unidad de presión. El aire que nos rodea tiene unos 1013 hPa.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-mirror" hidden>
+  <h2>Un espejo para la radiación</h2>
+  <p>La radiación no necesita moléculas. Así llega el calor del Sol a la Tierra a través del espacio vacío. El vacío no la detiene.</p>
+  <p>Por eso las paredes brillan por el lado del hueco: en los termos de vidrio van plateadas y en los de acero, pulidas. Una superficie brillante devuelve la radiación térmica.</p>
+  <div class="card"><canvas id="cv-mirror" data-h="0.84" aria-label="Radiación térmica en el hueco, con espejo y sin él"></canvas></div>
+  <button class="chip" id="tg-mirror" aria-pressed="false"></button>
+  <p class="sub" id="tx-mirror" style="margin-top:12px;min-height:6em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-neck" hidden>
+  <h2>El punto débil: el cuello y el tapón</h2>
+  <p>Las dos paredes tienen que unirse en algún sitio. Lo hacen en el cuello. Ahí el calor pasa por el propio material, es decir, por conducción.</p>
+  <p>El cuello se cierra con un tapón a presión o de rosca. Debajo no hay vacío. Justo por eso la mayor parte del calor se escapa por el cuello y el tapón.</p>
+  <div class="card"><canvas id="cv-neck" data-h="1.0" aria-label="Corte de un termo: tapón, cuello, vacío y paredes brillantes"></canvas></div>
+  <p>Con el termo abierto, el vapor y el aire caliente salen por la boca hacia arriba. Entonces la convección actúa sin obstáculos.</p>
+  <details><summary>Más a fondo: ¿por qué enjuagarlo con agua caliente?</summary><div>
+    <p>La pared interior fría le quita primero algo de calor al té. Si antes enjuagas el termo con agua caliente, la pared ya está templada y el té aguanta caliente más tiempo.</p>
+    <p>Con una bebida fría es al revés: conviene enfriar antes el termo con agua con hielo.</p>
+  </div></details>
+  <details><summary>Más a fondo: el termo en el laboratorio</summary><div>
+    <p>En ciencia, un recipiente así, doble y con vacío, se llama vaso Dewar. En él se guarda, por ejemplo, nitrógeno líquido, que hierve a −196 °C. Funciona igual que el termo del té, solo que el calor va hacia dentro.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-time" hidden>
+  <h2>Frío y calor: el mismo truco</h2>
+  <p>El termo no sabe si lleva té o limonada. Frena el calor en los dos sentidos: de la bebida caliente a la habitación y de la habitación templada a la bebida fría.</p>
+  <p>Un fabricante lo prueba así: echa agua a 95 °C (o a 4 °C), cierra y deja el termo 6 horas en una sala a 20 °C.</p>
+  <div class="card"><canvas id="cv-time" data-h="0.86" aria-label="Gráfica de la temperatura de la bebida en la taza y en el termo durante 6 horas"></canvas></div>
+  <div class="center"><span class="readout" id="ro-time">Tiempo: 0 h 0 min</span></div>
+  <input type="range" id="sl-time" min="0" max="360" value="0" step="5" aria-label="Tiempo desde que se llenó">
+  <div class="scale"><span>0 h</span><span>3 h</span><span>6 h</span></div>
+  <button class="chip" id="tg-cold" aria-pressed="false"></button>
+  <p class="sub" id="tx-time" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Las curvas son un modelo simplificado. Taza: basada en la medición del enfriamiento de una taza de agua. Termo: basada en los datos del fabricante para un termo de 0,5 l.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona un termo. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>El termo después del golpe</h2>
+  <p>El termo se ha caído sobre cemento. Ahora, al echarle té, la carcasa se calienta enseguida. ¿Qué habrá pasado?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Se ha desprendido la capa brillante de la carcasa</button>
+    <button class="opt">El tapón ya no cierra bien</button>
+    <button class="opt">Ha entrado aire en el hueco entre las paredes</button>
+  </div>
+  <div class="fb" hidden data-ok="La carcasa estaba fresca porque el vacío cortaba la conducción y la convección. Con aire en el hueco, el calor llega a la carcasa en toda su altura." data-no="Las paredes brillantes están dentro, en el hueco, y un tapón que cierra mal solo calentaría arriba. Si toda la carcasa quema, hay aire en el hueco."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>El termo abierto</h2>
+  <p>Dejas el termo con té abierto durante una hora. ¿Por dónde se escapa más calor?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Por la boca: el vapor y el aire caliente suben</button>
+    <button class="opt">Por el vacío entre las paredes, hacia los lados</button>
+    <button class="opt">Por el fondo, porque ahí las paredes son más finas</button>
+  </div>
+  <div class="fb" hidden data-ok="Sobre la boca no hay vacío ni espejo. El vapor y el aire caliente suben y se llevan el calor: es la convección." data-no="El vacío actúa en los lados y en el fondo. Sobre la boca nada lo sustituye, así que el vapor y el aire caliente se llevan el calor hacia arriba: es la convección."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Limonada en un coche al sol</h2>
+  <p>Un termo con limonada fría se queda en un coche recalentado. ¿Qué le pasará a la limonada?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Se calentará antes que en una taza</button>
+    <button class="opt">Se calentará, pero mucho más despacio que en una taza</button>
+    <button class="opt">Seguirá fría, porque el vacío no deja pasar el calor</button>
+  </div>
+  <div class="fb" hidden data-ok="El termo frena el calor en los dos sentidos. El calor del coche entra despacio, sobre todo por el cuello y el tapón." data-no="El termo solo frena el calor, y en los dos sentidos. El calor del coche entrará de todos modos, por ejemplo por el cuello y el tapón, pero mucho más despacio que en una taza."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Una nave en el espacio</h2>
+  <p>Alrededor de una nave espacial hay vacío. ¿Cómo puede una nave caliente soltar calor?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Solo por radiación</button>
+    <button class="opt">Por convección, porque el vacío la refuerza</button>
+    <button class="opt">De ninguna forma, el vacío detiene todo el calor</button>
+  </div>
+  <div class="fb" hidden data-ok="Sin moléculas alrededor no hay conducción ni convección. Queda la radiación, que cruza el espacio vacío, como el calor del Sol hasta la Tierra." data-no="El vacío cierra el paso a la conducción y la convección porque no tiene moléculas. La radiación lo atraviesa, como el calor del Sol hasta la Tierra."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>La mitad del aire</h2>
+  <p>En la fábrica solo han sacado la mitad del aire del hueco. ¿Cómo aislará ese termo?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El doble de bien que con todo el aire</button>
+    <button class="opt">Perfectamente, porque con la mitad ya hay vacío</button>
+    <button class="opt">Casi tan mal como con todo el aire</button>
+  </div>
+  <div class="fb" hidden data-ok="La mitad de las moléculas sigue siendo una multitud enorme. Cada una vuela más lejos entre choques, así que el gas conduce casi igual. Hay que sacar casi todo el aire." data-no="Cuando hay menos moléculas, cada una vuela más lejos entre choques y el resultado casi no cambia. La conducción solo baja cuando queda muy poco aire."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El científico escocés James Dewar construyó un recipiente así en 1892 para estudiar gases licuados y no lo patentó. En 1904, dos sopladores de vidrio alemanes empezaron a venderlo con el nombre de Thermos. Más tarde, Dewar perdió contra su empresa el juicio por los derechos del invento.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El termo ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El calor se escapa por tres caminos: conducción, convección y radiación. Por sí mismo, siempre va de lo más caliente a lo más frío.</li>
+    <li>El vacío entre las paredes cierra la conducción y la convección. Hay que sacar casi todo el aire; con la mitad no basta. Si entra aire en el hueco, la carcasa se calienta.</li>
+    <li>La radiación cruza el vacío (así calienta el Sol), por eso las paredes brillan y la devuelven.</li>
+    <li>La mayor parte del calor se escapa por el cuello y el tapón. El termo frena el calor en los dos sentidos, así que también conserva el frío.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Partes del termo, paredes plateadas, el cuello como principal vía de fuga, nitrógeno líquido (77 K, o sea, −196 °C), Dewar 1892, Thermos 1904, juicio: en.wikipedia.org/wiki/Vacuum_flask</p>
+    <p>Tres vías de fuga del calor, las paredes pulidas reflejan los infrarrojos, carcasa fresca, enjuagar el termo antes de usarlo: thermos.com/blogs/news/how-vacuum-insulation-works-the-science-behind-thermos%C2%AE-products</p>
+    <p>Prueba del fabricante (95 °C o 4 °C, sala a 20 °C) y resultado a las 6 horas del termo de 0,5 l JNL-506: al menos 68 °C, como mucho 10 °C: thermos.jp/product/catalogue/2024/book/pdf/14.pdf; condiciones de la prueba: thermos.jp/product/catalogue/professional/book/pdf/32.pdf</p>
+    <p>Enfriamiento de una taza (la diferencia de temperatura se reduce a la mitad en unos 15–20 minutos): web.mae.ufl.edu/uhk/COOLING-COFFEE.pdf</p>
+    <p>Recorrido de una molécula entre choques (unos 68 nm a 1013 hPa, más largo a menor presión): en.wikipedia.org/wiki/Mean_free_path</p>
+    <p>La conducción por un gas casi no depende de la presión y solo baja en un gas muy enrarecido: en.wikipedia.org/wiki/Thermal_conductivity_and_resistivity</p>
+    <p>La radiación térmica no necesita un medio: en.wikipedia.org/wiki/Thermal_radiation</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const ROOM=20;
+// ---------- kolory temperatury ----------
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const NEUTRAL=hex("#B7BDC5"), HOT=hex("#E07A3C"), COLD=hex("#5A8BC8");
+function tempColor(T){ const a=T>=ROOM?Math.min(1,(T-ROOM)/75):Math.min(1,(ROOM-T)/16), b=T>=ROOM?HOT:COLD;
+  return `rgb(${NEUTRAL.map((v,i)=>Math.round(v+(b[i]-v)*a)).join(",")})`; }
+const pl=s=>String(s).replace(".",",");
+function dot(ctx,x,y,f){ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); }
+function status(ctx,s,col){ dot(ctx,20,14,col); text(ctx,s.toUpperCase(),30,14,{size:12.5,weight:700}); }
+// fala promieniowania (poziomo), zakończona grotem
+function wave(ctx,x1,y,x2,color,w=2){ const dir=Math.sign(x2-x1), L=Math.abs(x2-x1)-10; if(L<6) return;
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath();
+  for(let s=0;s<=L;s+=1){ const yy=y+Math.sin(s/14*Math.PI*2)*4.5; s?ctx.lineTo(x1+dir*s,yy):ctx.moveTo(x1,yy); } ctx.stroke(); ctx.restore();
+  arrow(ctx,x1+dir*L,y,x2,y,color,w); }
+// wznosząca się fala (konwekcja), zakończona grotem
+function rise(ctx,x,y1,y2,color,w=2){ const L=y1-y2-10; if(L<6) return;
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath();
+  for(let s=0;s<=L;s++){ const xx=x+Math.sin(s/26*Math.PI*2)*5; s?ctx.lineTo(xx,y1-s):ctx.moveTo(xx,y1); } ctx.stroke(); ctx.restore();
+  arrow(ctx,x,y1-L,x,y2,color,w); }
+
+// ---------- haczyk: kubek i termos po godzinie ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"1 H DESPUÉS",180,14,{size:12.5,weight:700,color:C.sub,align:"center"});
+  // kubek
+  const handle=new Path2D(); handle.arc(140,148,20,-Math.PI/2,Math.PI/2); handle.arc(140,148,11,Math.PI/2,-Math.PI/2,true); handle.closePath();
+  emboss(ctx,handle,C.shell,3);
+  emboss(ctx,rr(60,104,84,92,12),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(68,112,68,76,7));
+  ctx.fillStyle=tempColor(42); ctx.fill(rr(68,124,68,64,[0,0,7,7]));
+  // termos
+  emboss(ctx,rr(196,58,70,138,20),C.shell,6);
+  emboss(ctx,rr(210,42,42,22,6),C.metal,3);
+  emboss(ctx,rr(204,24,54,24,8),C.darkpart,3);
+  // kubeczek z gorącą herbatą
+  emboss(ctx,rr(276,150,44,46,8),C.shell,4);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(282,156,32,34,5)); ctx.fillStyle=tempColor(88); ctx.fill(rr(282,164,32,26,[0,0,5,5]));
+  // para
+  ctx.save(); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=2; ctx.lineCap="round";
+  for(let k=0;k<3;k++){ const x0=288+k*10; ctx.beginPath();
+    for(let s=0;s<=40;s++){ const y=144-s, x=x0+Math.sin(s/10+ph+k*1.7)*3.5; s?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  ctx.restore();
+  text(ctx,"Taza · templada",100,212,{size:12.5,align:"center"});
+  text(ctx,"Termo · caliente",258,212,{size:12.5,align:"center"}); }
+
+// ---------- trzy drogi: kubek ----------
+const MUG={x:120,y:112,w:104,h:132};
+function drawWays(cv,T){ const ctx=setup(cv); if(!ctx) return;
+  const a=(T-ROOM)/75, K4=t=>Math.pow(t+273.15,4), r=(K4(T)-K4(ROOM))/(K4(95)-K4(ROOM));
+  // podstawka (stół)
+  ctx.fillStyle=C.edge; ctx.fillRect(40,MUG.y+MUG.h+2,280,3);
+  const handle=new Path2D(); handle.arc(MUG.x+MUG.w,MUG.y+46,24,-Math.PI/2,Math.PI/2); handle.arc(MUG.x+MUG.w,MUG.y+46,13,Math.PI/2,-Math.PI/2,true); handle.closePath();
+  emboss(ctx,handle,C.shell,3);
+  emboss(ctx,rr(MUG.x,MUG.y,MUG.w,MUG.h,14),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(MUG.x+10,MUG.y+10,MUG.w-20,MUG.h-20,8));
+  ctx.fillStyle=tempColor(T); ctx.fill(rr(MUG.x+10,MUG.y+26,MUG.w-20,MUG.h-36,[0,0,8,8]));
+  const col=C.hot;
+  if(a>0.01){
+    // konwekcja: w górę znad herbaty
+    const L=16+44*a, w=1.2+3.3*a;
+    rise(ctx,MUG.x+36,MUG.y-6,MUG.y-6-L,col,w); rise(ctx,MUG.x+68,MUG.y-6,MUG.y-6-L*.85,col,w);
+    // przewodzenie: przez ściankę w prawo, pod uchem
+    const Lc=14+46*a; arrow(ctx,MUG.x+MUG.w-6,MUG.y+100,MUG.x+MUG.w+4+Lc,MUG.y+100,col,1.2+3.3*a); }
+  if(r>0.01){ const Lr=18+58*r, w=1.2+3.3*r;
+    wave(ctx,MUG.x-4,MUG.y+56,MUG.x-4-Lr,col,w); wave(ctx,MUG.x-4,MUG.y+96,MUG.x-4-Lr,col,w); }
+  text(ctx,"Convección",MUG.x+52,22,{align:"center"});
+  text(ctx,"Radiación",58,MUG.y+20,{align:"center"});
+  text(ctx,"Conducción",296,MUG.y+120,{align:"center"});
+  text(ctx,"Flecha más gruesa: fuga más rápida",180,296,{size:12.5,weight:600,color:C.sub,align:"center"});
+  return a; }
+
+// ---------- przekrój ścianek (próżnia i lustro) ----------
+const W={liq0:10,iw0:50,iw1:64,ow0:296,ow1:310,top:34,bot:226};
+function wallBase(ctx,{outerWarm=false,mirror=false}={}){
+  ctx.fillStyle=tempColor(90); ctx.fill(rr(W.liq0,W.top,W.iw0-W.liq0+4,W.bot-W.top,[10,0,0,10]));
+  ctx.fillStyle=C.cavity; ctx.fillRect(W.iw1,W.top,W.ow0-W.iw1,W.bot-W.top);
+  emboss(ctx,rr(W.iw0,W.top,W.iw1-W.iw0,W.bot-W.top,3),C.metal,3);
+  emboss(ctx,rr(W.ow0,W.top,W.ow1-W.ow0,W.bot-W.top,3),outerWarm?"#E3B595":C.metal,3);
+  if(mirror){ ctx.fillStyle=C.accent; ctx.fillRect(W.iw1-1,W.top,3,W.bot-W.top); ctx.fillRect(W.ow0-2,W.top,3,W.bot-W.top); }
+  text(ctx,"Té",30,244,{align:"center",size:12.5});
+  text(ctx,"Hueco entre las paredes",180,244,{align:"center",size:12.5});
+  text(ctx,"Sala",330,244,{align:"center",size:12.5}); }
+// cząsteczki: stałe pozycje (powtarzalne losowanie)
+const MOL=(()=>{ let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647, out=[];
+  for(let i=0;i<60;i++) out.push([W.iw1+10+rnd()*(W.ow0-W.iw1-20),W.top+8+rnd()*(W.bot-W.top-16)]); return out; })();
+const GAP=0.005; // szerokość szczeliny w modelu: 5 mm
+const pOf=s=>1013*Math.pow(10,-s/100);           // hPa
+const lambdaOf=p=>68e-9*1013/p;                   // m
+const gasOf=p=>1/(1+2*lambdaOf(p)/GAP);           // udział przewodzenia przez gaz
+function fmtP(p){ return p>=10?String(Math.round(p)):p>=1?pl(p.toFixed(1)):pl(String(+p.toPrecision(1))); }
+function fmtL(l){ return l<1e-6?Math.round(l*1e9)+" nm":l<1e-3?pl(String(+(l*1e6).toPrecision(2)))+" µm":l<1e-2?pl((l*1e3).toFixed(1))+" mm":pl((l*1e2).toFixed(1))+" cm"; }
+function drawGap(cv,p){ const ctx=setup(cv); if(!ctx) return; const g=gasOf(p);
+  status(ctx,"En el hueco: "+(p>=100?"aire":g>0.3?"aire escaso":"casi vacío"),p>=100?C.edge:g>0.3?C.edge:C.accent);
+  wallBase(ctx);
+  if(g>0.03){ ctx.save(); ctx.globalAlpha=.25+.75*g; for(const y of [80,130,180]) arrow(ctx,W.iw1+6,y,W.ow0-6,y,C.hot,1+4*g); ctx.restore(); }
+  const n=Math.round(MOL.length*p/1013); ctx.fillStyle=C.darkpart;
+  for(let i=0;i<n;i++){ ctx.beginPath(); ctx.arc(MOL[i][0],MOL[i][1],2.6,0,7); ctx.fill(); }
+  text(ctx,"CALOR POR EL GAS DEL HUECO",20,268,{size:12.5,weight:700,color:C.sub});
+  text(ctx,Math.round(g*100)+"%",340,268,{size:12.5,weight:700,align:"right"});
+  inset(ctx,20,280,320,18,9); if(g>0.02){ ctx.fillStyle=C.hot; ctx.fill(rr(22,282,316*g,14,7)); }
+  text(ctx,"Recorrido de una molécula entre choques: "+fmtL(lambdaOf(p)),180,316,{size:12.5,weight:600,align:"center"});
+  return g; }
+function drawMirror(cv,off){ const ctx=setup(cv); if(!ctx) return;
+  status(ctx,off?"Sin espejo: la radiación pasa":"El espejo refleja la radiación",off?C.bad:C.accent);
+  wallBase(ctx,{outerWarm:off,mirror:!off});
+  for(const y of [80,150]){
+    if(off){ wave(ctx,W.iw1+4,y,348,C.hot,3); }
+    else { wave(ctx,W.iw1+6,y,W.ow0-6,C.hot,2); ctx.save(); ctx.globalAlpha=.55; wave(ctx,W.ow0-8,y+30,W.iw1+8,C.hot,2); ctx.restore(); } }
+  text(ctx,"CALOR POR RADIACIÓN",20,268,{size:12.5,weight:700,color:C.sub});
+  text(ctx,off?"MUCHO":"POCO",340,268,{size:12.5,weight:700,align:"right",color:off?C.bad:C.ink});
+  inset(ctx,20,280,320,18,9); ctx.fillStyle=C.hot; ctx.fill(rr(22,282,off?316:34,14,7)); }
+
+// ---------- przekrój całego termosu ----------
+function drawNeck(cv){ const ctx=setup(cv); if(!ctx) return;
+  const cx=160;
+  emboss(ctx,rr(cx-64,100,128,250,28),C.shell,6);                 // ścianka zewnętrzna
+  ctx.fillStyle="#EEF0F3"; ctx.fill(rr(cx-56,108,112,234,22));      // próżnia
+  ctx.fillStyle=C.metal; ctx.fill(rr(cx-46,118,92,214,16));         // ścianka wewnętrzna
+  ctx.fillStyle=C.accent; ctx.lineWidth=2.5; ctx.strokeStyle=C.accent;
+  ctx.stroke(rr(cx-46,118,92,214,16)); ctx.stroke(rr(cx-56,108,112,234,22)); // lśniące powierzchnie od strony szczeliny
+  ctx.fillStyle=tempColor(88); ctx.fill(rr(cx-38,132,76,192,10));    // napój
+  emboss(ctx,rr(cx-46,72,92,52,6),C.shell,3);                        // szyjka: ścianki złączone
+  ctx.fillStyle=C.cavity; ctx.fillRect(cx-32,96,64,36);              // powietrze nad napojem
+  emboss(ctx,rr(cx-38,50,76,52,8),C.darkpart,3);                     // korek
+  // ciepło uciekające szyjką i korkiem
+  arrow(ctx,cx,46,cx,14,C.hot,3); arrow(ctx,cx+48,98,cx+86,88,C.hot,3); arrow(ctx,cx-48,98,cx-86,88,C.hot,3);
+  callout(ctx,"Tapón",290,40,cx+36,62);
+  callout(ctx,"Cuello",42,130,cx-44,112);
+  callout(ctx,"Vacío",300,170,cx+51,190);
+  callout(ctx,"Paredes brillantes",290,250,cx+46,262);
+  callout(ctx,"Bebida",42,250,cx-30,262); }
+
+// ---------- stygnięcie w czasie ----------
+const KMUG=0.045, KTH=Math.log(75/48)/360, KTHC=Math.log(16/10)/360; // na minutę
+function temps(t,cold){ return cold?{mug:ROOM-16*Math.exp(-KMUG*t),th:ROOM-16*Math.exp(-KTHC*t)}:{mug:ROOM+75*Math.exp(-KMUG*t),th:ROOM+75*Math.exp(-KTH*t)}; }
+const P={x0:52,x1:340,y0:24,y1:220};
+const px=t=>P.x0+(P.x1-P.x0)*t/360, py=T=>P.y1-(P.y1-P.y0)*T/100;
+function drawTime(cv,t,cold){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,P.x0-8,P.y0-12,P.x1-P.x0+16,P.y1-P.y0+24,12);
+  ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1;
+  for(let T=0;T<=100;T+=20){ ctx.beginPath(); ctx.moveTo(P.x0,py(T)); ctx.lineTo(P.x1,py(T)); ctx.stroke(); text(ctx,T+"°",P.x0-14,py(T),{size:12,color:C.sub,align:"right"}); }
+  for(let h=0;h<=6;h++) text(ctx,h+" h",px(h*60),P.y1+24,{size:12,color:C.sub,align:"center"});
+  ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle=C.sub; ctx.beginPath(); ctx.moveTo(P.x0,py(ROOM)); ctx.lineTo(P.x1,py(ROOM)); ctx.stroke(); ctx.restore();
+  text(ctx,"sala",P.x1-4,py(ROOM)-10,{size:12,color:C.sub,align:"right"});
+  const series=[["mug",C.darkpart],["th",C.accent]];
+  for(const [k,col] of series){ for(const [a,b,al,w] of [[0,360,.25,2],[0,t,1,3]]){ if(b<=a) continue;
+    ctx.save(); ctx.globalAlpha=al; ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.beginPath();
+    for(let s=a;s<=b;s+=2){ const x=px(s), y=py(temps(s,cold)[k]); s==a?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); ctx.restore(); } }
+  ctx.save(); ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(px(t),P.y0-4); ctx.lineTo(px(t),P.y1+4); ctx.stroke(); ctx.restore();
+  const v=temps(t,cold);
+  for(const [k,col] of series){ ctx.beginPath(); ctx.arc(px(t),py(v[k]),5,0,7); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1.5; ctx.stroke(); }
+  // legenda z odczytem
+  const leg=(x,col,s)=>{ ctx.fillStyle=col; ctx.fill(rr(x,268,18,6,3)); text(ctx,s,x+26,271,{size:13,weight:700}); };
+  leg(36,C.accent,`Termo: ${Math.round(v.th)} °C`); leg(200,C.darkpart,`Taza: ${Math.round(v.mug)} °C`);
+  return v; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let waysZone=-1; const slWays=document.getElementById("sl-ways");
+function updWays(){ const T=+slWays.value; document.getElementById("ro-ways").textContent=`Té: ${T} °C`;
+  drawWays(document.getElementById("cv-ways"),T);
+  const z=T<=ROOM?0:T<50?1:2; if(waysZone>=0&&z!=waysZone) haptic("selection"); waysZone=z;
+  document.getElementById("tx-ways").textContent = z==0
+    ? "El té está a la temperatura de la habitación. No hay diferencia, así que el calor no se escapa y las flechas desaparecen."
+    : z==1 ? "La diferencia de temperatura es pequeña, así que el calor se escapa despacio. Las flechas son finas."
+    : "Cuanto mayor es la diferencia de temperatura, más rápido se escapa el calor. Crecen las tres flechas. El termo tiene que bloquear los tres caminos."; }
+K.hot("cv-ways",[{x:110,y:100,w:150,h:150,drag:{slider:"sl-ways",axis:"y",invert:true},hides:["sl-ways"],hint:"Desliza el dedo por la taza"}]);
+K.bind("sl-ways",updWays); K.onShow["s-ways"]=updWays;
+
+let gapZone=-1; const slGap=document.getElementById("sl-gap");
+function updGap(){ const p=pOf(+slGap.value); document.getElementById("ro-gap").textContent=`Presión: ${fmtP(p)} hPa`;
+  const g=drawGap(document.getElementById("cv-gap"),p); if(g===undefined) return;
+  const z=p>=100?0:g>0.9?1:g>0.3?2:3; if(gapZone>=0&&z!=gapZone) haptic(z==3?"success":"selection"); gapZone=z;
+  document.getElementById("tx-gap").textContent = [
+    "Los puntos son moléculas de aire. Al haber menos, el calor pasa por el gas casi igual: hay menos moléculas, pero cada una vuela más lejos entre choques.",
+    "Casi no se ven puntos, pero en el hueco sigue habiendo una cantidad enorme de moléculas. El calor pasa por el gas casi como al principio.",
+    "Ahora una molécula recorre sin chocar una distancia parecida al ancho del hueco. Solo aquí baja claramente el calor que pasa por el gas.",
+    "Casi vacío. Quedan tan pocas moléculas que la conducción y la convección en el hueco casi desaparecen. Así es en un termo."][z]; }
+K.hot("cv-gap",[{x:0,y:0,w:360,h:324,drag:{slider:"sl-gap",axis:"x"},hides:["sl-gap"],hint:"Desliza a la derecha"}]);
+K.bind("sl-gap",updGap); K.onShow["s-vacuum"]=updGap;
+
+const mirrorOff=K.toggle("tg-mirror",["Quitar el espejo","Poner el espejo"],()=>updMirror());
+function updMirror(){ const off=mirrorOff(); drawMirror(document.getElementById("cv-mirror"),off);
+  document.getElementById("tx-mirror").textContent = off
+    ? "Sin espejo, la radiación cruza el vacío y calienta la pared exterior. Desde ahí el calor ya se escapa a la habitación."
+    : "Las superficies brillantes devuelven la radiación a la bebida. Por el hueco pasa muy poca."; }
+K.hot("cv-mirror",[{x:50,y:34,w:262,h:192,tap:()=>document.getElementById("tg-mirror").click(),hides:["tg-mirror"],hint:"Toca el espejo"}]);
+K.onShow["s-mirror"]=updMirror;
+
+K.onShow["s-neck"]=()=>drawNeck(document.getElementById("cv-neck"));
+
+let timeZone=-1; const slTime=document.getElementById("sl-time");
+const isCold=K.toggle("tg-cold",["Echa bebida fría (4 °C)","Echa bebida caliente (95 °C)"],()=>{ timeZone=-1; updTime(); });
+function updTime(){ const t=+slTime.value, cold=isCold(); document.getElementById("ro-time").textContent=`Tiempo: ${Math.floor(t/60)} h ${t%60} min`;
+  drawTime(document.getElementById("cv-time"),t,cold);
+  const z=t==0?0:t<=45?1:t<360?2:3; if(timeZone>=0&&z!=timeZone) haptic(z==3?"success":"selection"); timeZone=z;
+  document.getElementById("tx-time").textContent = (cold?[
+    "Al principio las dos bebidas están a 4 °C. Ahora el calor pasa de la habitación a la bebida.",
+    "En la taza el calor de la habitación entra deprisa y la bebida se calienta enseguida.",
+    "La taza está casi a temperatura ambiente. En el termo el calor entra despacio, sobre todo por el cuello y el tapón.",
+    "A las 6 horas, según el fabricante, la bebida de un termo de 0,5 l está como mucho a 10 °C."]:[
+    "Al principio las dos bebidas están a 95 °C.",
+    "La taza pierde calor deprisa: en unos 15–20 minutos, la diferencia entre la bebida y la habitación se reduce más o menos a la mitad.",
+    "La taza está casi a temperatura ambiente. El termo pierde calor despacio, sobre todo por el cuello y el tapón.",
+    "A las 6 horas, según el fabricante, el agua de un termo de 0,5 l sigue al menos a 68 °C. La taza se enfrió hace mucho."])[z]; }
+K.hot("cv-time",[{x:40,y:14,w:310,h:216,drag:{slider:"sl-time",axis:"x"},hides:["sl-time"],hint:"Desliza el dedo por la gráfica"}]);
+K.bind("sl-time",updTime); K.onShow["s-time"]=updTime;
+
+K.start();
+</script>
+</body></html>

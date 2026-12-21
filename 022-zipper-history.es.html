@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>La historia de la cremallera</title>
+<script type="application/json" id="meta">{"number":22,"slug":"zipper-history","title":{"pl":"Historia zamka błyskawicznego","en":"History of the zipper","es":"La historia de la cremallera"},"release_date":"2026-12-27","icon":"clock.arrow.circlepath","category":"Historia","tell":"El nombre inglés de la cremallera, «zipper», viene de unos chanclos."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #022 · Historia</p>
+  <h1>¿Por qué la cremallera tardó más de 60 años?</h1>
+  <p>La idea de un cierre deslizante se atribuye a Elias Howe, que la patentó en 1851. Un cierre que sujetara de verdad no se construyó hasta 1913, más de 60 años después.</p>
+  <p>Por el camino hubo otras versiones. Unas se atascaban y otras se abrían solas. Y en los pantalones no se generalizó hasta los años 30.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.68" aria-label="Dos cierres con cursor: el de ganchos de 1893, que se abre y se atasca, y el de dientes de 1913, que aguanta"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>En 1893 surgió un cierre con ganchos en un borde y ojales en el otro. El cursor los unía uno a uno. Según la patente, ¿en qué posición se podían separar las partes cerradas?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Cuando estaban en línea y se tiraba de ellas en sentidos opuestos</button>
+    <button class="opt" data-i="1">Cuando una parte estaba doblada unos 90° respecto a la otra</button>
+    <button class="opt" data-i="2">Cuando una parte estaba doblada unos 30° respecto a la otra</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del gancho de Judson.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-howe" hidden>
+  <h2>1851: una idea que nadie llevó puesta</h2>
+  <p>Elias Howe, inventor de la máquina de coser, obtuvo en 1851 una patente por una «mejora en los cierres para la ropa».</p>
+  <p>En los bordes de la prenda había nervios, es decir, listones estrechos. Sobre ellos corrían unas pinzas. Al tirar de un cordón subían o bajaban. Recordaba más a un fruncido con cordón que a la cremallera de hoy.</p>
+  <div class="card"><canvas id="cv-howe" data-h="0.72" aria-label="El cierre de Howe: dos nervios, parejas de pinzas con enlaces y un cordón"></canvas></div>
+  <p class="sub">Howe no intentó en serio venderlo, quizá porque ya ganaba dinero con la máquina de coser. En la práctica nadie lo llevó.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-judson" hidden>
+  <h2>1893: ganchos y cursor</h2>
+  <p>Whitcomb Judson, de Chicago, patentó en 1893 el «clasp locker»: un cierre para botas que sustituía a los cordones largos.</p>
+  <p>En un borde había ganchos y en el otro, ojales. El cursor tenía delante dos canales que se juntaban en uno. Al subirlo, metía los ganchos en los ojales uno tras otro.</p>
+  <p>Gancho y ojal forman una pareja. Según la patente, las partes aguantan cuando los bordes de la bota tiran hacia los lados, en perpendicular al cierre. Solo se separan al doblarlas unos 90°.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Tirar de los bordes hacia los lados, en perpendicular al cierre, solo aprieta el gancho contra el ojal. Compruébalo en el dibujo." data-no="Tu respuesta: «{typ}». Según la patente, las partes solo se separan al doblarlas unos 90°. Tirar de los bordes hacia los lados solo aprieta el gancho contra el ojal. Compruébalo en el dibujo."></div>
+  <div class="card"><canvas id="cv-judson" data-h="0.8" aria-label="Gancho en el ojal de lado: se dobla la parte derecha hasta que el gancho se sale"></canvas></div>
+  <div class="center"><span class="readout" id="ro-judson">Doblado: 0°</span></div>
+  <input type="range" id="sl-bend" min="0" max="90" step="1" value="0" aria-label="Ángulo de doblado entre gancho y ojal">
+  <div class="scale"><span>0°</span><span>45°</span><span>90°</span></div>
+  <p class="sub" id="tx-judson" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">La demostración en la Exposición Universal de Chicago de 1893 pasó sin pena ni gloria. El cierre se atascaba a menudo y podía abrirse solo. Los ganchos eran afilados y rasgaban la tela.</p>
+  <p class="note">Las fuentes no dicen por qué exactamente se abría. Una explicación probable: en una bota o prenda que se doblaba, una pareja podía quedar en un ángulo grande.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-sundback" hidden>
+  <h2>1913: dientes en vez de ganchos</h2>
+  <p>Judson fundó con Lewis Walker una empresa que mejoró el cierre durante años. En 1905 sacó una versión para ropa llamada C-curity (se pronuncia «sikiúriti»). Esta también podía abrirse sola.</p>
+  <p>En 1906 la empresa contrató a Gideon Sundbäck, un ingeniero sueco. En 1913 construyó un cierre sin ganchos y obtuvo su patente en 1917.</p>
+  <p>Cada diente tiene un bulto por un lado y un hueco por el otro. El bulto de un diente de una fila entra en el hueco de un diente de la otra. Así toda la fila se mantiene unida.</p>
+  <p>El bulto está metido en el hueco, así que el diente no tiene por dónde salirse, ni siquiera cuando la cremallera se dobla. Según la patente, aguanta incluso casi doblada por la mitad. El cursor con dos canales que se juntan lo dejó igual que Judson. Cambió lo que el cursor une.</p>
+  <div class="card"><canvas id="cv-run" data-h="0.6" aria-label="Comparación: cursor sobre los ganchos de Judson y sobre los dientes de Sundbäck"></canvas></div>
+  <button class="chip" id="tg-kind" aria-pressed="false">Ganchos de Judson</button>
+  <div class="center"><span class="readout" id="ro-run">Cerrado: 0 %</span></div>
+  <input type="range" id="sl-run" min="0" max="100" step="1" value="0" aria-label="Posición del cursor">
+  <div class="scale"><span>Abierto</span><span>Cerrado</span></div>
+  <p class="sub" id="tx-run" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">El dibujo está simplificado. Muestra qué podía fallar, no un ejemplar concreto.</p>
+  <details><summary>Más a fondo: ¿1913 o 1917?</summary><div>
+    <p>En 1913 Sundbäck obtuvo una patente por una solicitud presentada en 1908. Aún describía ganchos y ojales.</p>
+    <p>El cierre de dientes lo construyó en 1913. Lo presentó en la oficina en 1914 y la patente se concedió el 20 de marzo de 1917. Por eso se dice: cierre de 1913, patente de 1917.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-time" hidden>
+  <h2>El largo camino hasta el pantalón</h2>
+  <p>Un buen cierre aún no garantiza el éxito. En 1917 se compraban sobre todo para cinturones portamonedas de marineros estadounidenses, porque sus uniformes no tenían bolsillos. A la moda no llegó hasta mediados de los años 30.</p>
+  <p>Hasta el nombre le llegó tarde. La palabra inglesa «zipper» (se pronuncia «síper») la inventó en 1923 la empresa B. F. Goodrich para sus chanclos de goma con cierre. Después el nombre pasó al propio cierre.</p>
+  <div class="card"><canvas id="cv-time" data-h="0.6" aria-label="Línea del tiempo de la cremallera de 1851 a 1937"></canvas></div>
+  <div class="center"><span class="readout" id="ro-time">Año: 1851</span></div>
+  <input type="range" id="sl-year" min="1851" max="1937" step="1" value="1851" aria-label="Año en la línea del tiempo">
+  <div class="scale"><span>1851</span><span>1937</span></div>
+  <p class="sub" id="tx-time" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre la historia de la cremallera. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Una patente no basta</h2>
+  <p>¿Qué pasó con el cierre que Elias Howe patentó en 1851?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Se vendió bien, pero solo en América</button>
+    <button class="opt">Le dio más dinero que la máquina de coser</button>
+    <button class="opt">No intentó venderlo en serio y no cuajó</button>
+  </div>
+  <div class="fb" hidden data-ok="Howe no intentó en serio vender el cierre, así que en la práctica nadie lo llevó. La patente sola no bastó." data-no="Howe tenía la patente, pero no intentó en serio vender el cierre, así que nadie lo llevó. Ganaba dinero con la máquina de coser."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>La esquina de la bolsa</h2>
+  <p>Una cremallera con los dientes de Sundbäck rodea la esquina redondeada de una bolsa. ¿Por qué no se abre en esa curva?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Cada diente está en el hueco de un diente de la otra fila</button>
+    <button class="opt">Los dientes son de metal más duro que los ganchos de Judson</button>
+    <button class="opt">El cursor se queda en la esquina y aprieta los dientes todo el rato</button>
+  </div>
+  <div class="fb" hidden data-ok="El bulto de un diente entra en el hueco de un diente de la otra fila. Los dientes se sujetan entre sí y la fila entera se mantiene unida." data-no="Lo que cuenta es la forma, no el metal ni el cursor. El bulto entra en el hueco de la otra fila, así que los dientes se sujetan entre sí."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Los primeros clientes</h2>
+  <p>En 1917 los cierres de Sundbäck iban sobre todo a cinturones portamonedas de marineros estadounidenses. ¿Por qué los necesitaban?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Las cremalleras estaban de moda en la ropa de diario</button>
+    <button class="opt">Sus uniformes no tenían bolsillos para el dinero</button>
+    <button class="opt">El cinturón protegía el cierre del óxido del mar</button>
+  </div>
+  <div class="fb" hidden data-ok="Los uniformes de los marineros no tenían bolsillos y un cinturón con cierre guardaba bien el dinero. El cierre fue útil primero donde importaba la comodidad." data-no="El cierre no llegó a la moda hasta mediados de los años 30, y las fuentes hablan de la falta de bolsillos, no del agua. Los marineros compraban cinturones porque sus uniformes no tenían bolsillos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Lo que quedó de Judson</h2>
+  <p>Sundbäck cambió los ganchos por dientes. ¿Qué idea de Judson sobrevivió en su cierre?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El cordón que mueve las pinzas</button>
+    <button class="opt">Los ojales cosidos en un borde</button>
+    <button class="opt">El cursor con dos canales que se juntan en uno</button>
+  </div>
+  <div class="fb" hidden data-ok="El cursor que guía dos filas y las une una a una ya estaba en Judson. Sundbäck cambió lo que une el cursor." data-no="El cordón fue idea de Howe, y Sundbäck eliminó los ojales. De Judson quedó el cursor con dos canales que se juntan en uno."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>De dónde viene «zipper»</h2>
+  <p>Alguien dice que el nombre inglés «zipper» lo inventó el propio Sundbäck. ¿Qué dice la historia?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Cierto, así llamó al cierre en la patente de 1917</button>
+    <button class="opt">Viene de unos chanclos de B. F. Goodrich de 1923</button>
+    <button class="opt">Así llamaba ya Judson a su cierre en 1893</button>
+  </div>
+  <div class="fb" hidden data-ok="La empresa B. F. Goodrich llamó así en 1923 a sus chanclos de goma con este cierre. El nombre pasó después al propio cierre." data-no="El nombre «zipper» se lo puso en 1923 la empresa B. F. Goodrich a sus chanclos de goma con este cierre. Después pasó al propio cierre."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>La empresa de Walker, donde trabajaba Sundbäck, se llamaba Hookless Fastener Company, o sea, «empresa de cierres sin ganchos». En 1937 cambió su nombre a Talon. En inglés significa «garra», la uña curva de un ave rapaz.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya conoces todo el camino de la cremallera, de la patente al pantalón."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La idea de un cierre deslizante se atribuye a Elias Howe (patente de 1851). No intentó venderlo en serio, así que en la práctica nadie lo llevó.</li>
+    <li>El cierre de Judson (1893) aguantaba si los bordes tiraban hacia los lados y se separaba al doblarlo unos 90°.</li>
+    <li>Los dientes de Sundbäck (1913) meten su bulto en el hueco del vecino, así que aguantan también en las curvas. El cursor es el de Judson.</li>
+    <li>Los primeros cierres fueron a cinturones de marineros sin bolsillos (1917). El nombre «zipper» viene de unos chanclos de 1923.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Patente de Howe n.º 8540 de 1851, pinzas sobre nervios movidas con un cordón: https://patents.google.com/patent/US8540A/en</p>
+    <p>Howe no intentó en serio vender el cierre, quizá por el éxito de la máquina de coser: https://en.wikipedia.org/wiki/Elias_Howe</p>
+    <p>Patente de Judson n.º 504038 (29.08.1893): las partes se unen y separan solo a unos 90°, no se abren con un movimiento longitudinal, cursor con dos canales que se juntan, cierre para botas: https://patents.google.com/patent/US504038A/en</p>
+    <p>Demostración en Chicago en 1893 sin interés, atascos frecuentes, en vez de cordones en las botas: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>La empresa de Judson, fundada con Lewis Walker (y H. Earle); la C-curity de 1905 se abría sola y los fabricantes de ropa no se interesaron: https://en.wikipedia.org/wiki/Whitcomb_L._Judson</p>
+    <p>Idea del cierre deslizante atribuida a Howe; los ganchos afilados rasgaban la tela y se abrían; Sundbäck contratado en 1906; cinturones portamonedas para marineros sin bolsillos en 1917; pedido de la Marina de EE. UU. de 10 000 monos de aviador en 1918: https://daily.jstor.org/how-wwi-made-the-zipper-a-success/</p>
+    <p>Cierre de Judson con ganchos, ojales y cursor; Hookless Fastener Company (la empresa de Walker); Hookless No. 2 con dientes en 1913; nombre Talon tras la muerte de Walker en 1937 (por las garras de las aves rapaces): https://en.wikipedia.org/wiki/Talon_Zipper</p>
+    <p>Patente de Sundbäck n.º 1060378 (solicitada en 1908, concedida el 29.04.1913) con ganchos y ojales: https://patents.google.com/patent/US1060378A/en</p>
+    <p>Patente de Sundbäck n.º 1219881 (solicitada en 1914, concedida el 20.03.1917): dientes con bulto y hueco que encajan, aguantan incluso casi doblados, cursor con canales que se juntan: https://patents.google.com/patent/US1219881A/en</p>
+    <p>Sundbäck: sueco, en EE. UU. desde 1905: https://en.wikipedia.org/wiki/Gideon_Sundback</p>
+    <p>El cierre de Howe, más parecido a un fruncido con cordón; el nombre «zipper», de los chanclos de B. F. Goodrich (1923); la cremallera gana a los botones en el pantalón en 1937: https://en.wikipedia.org/wiki/Zipper</p>
+    <p>La moda adoptó la cremallera a mediados de los años 30: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>Cremallera en pantalones de trabajo Lee ya en 1926–27 (así que en los años 30 más bien se generalizó, no apareció): https://www.lee.com/lee-101.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const TAPE="#C9CED6", TAPE_EDGE="#AEB4BD";
+
+// ---------- łańcuch zamka: haczyki Judsona (kind 0) albo ząbki Sundbäcka (kind 1) ----------
+const X0=20, X1=340, SX0=52, SX1=316;
+const PJ=24, NJ=13, JX=i=>X0+12+i*PJ;          // pary haczyk–oczko
+const BEND0=96, BEND1=170;                        // tu materiał się zgina
+const JAM_I=10, JAM_X=JX(JAM_I), SX_JAM=JAM_X-24; // tu haczyk nie trafia w oczko
+const PS=12, NS=27, SXT=i=>X0+6+i*PS;             // ząbki
+const gapAt=(x,sx)=>x<=sx?0:Math.min(14,(x-sx)*.3);
+const posX=v=>lerp(SX0,SX1,v/100);
+// stan łańcucha dla położenia v (0–100)
+function chainState(kind,v){ const want=posX(v);
+  if(kind==1) return {sx:want, jam:false, popped:[]};
+  const sx=Math.min(want,SX_JAM), jam=want>SX_JAM+2, popped=[];
+  for(let i=0;i<NJ;i++){ const x=JX(i); if(x>=BEND0&&x<=BEND1&&sx>x+34) popped.push(i); }
+  return {sx, jam, popped}; }
+function tape(ctx,yc,sx,side){ // side −1 górna, +1 dolna
+  ctx.beginPath(); for(let x=X0;x<=X1;x+=4){ const y=yc+side*(12+gapAt(x,sx)); x==X0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  for(let x=X1;x>=X0;x-=4) ctx.lineTo(x,yc+side*(27+gapAt(x,sx)));
+  ctx.closePath(); ctx.fillStyle=TAPE; ctx.fill(); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(); }
+function drawChain(ctx,yc,kind,v,showBend){ const st=chainState(kind,v), sx=st.sx;
+  tape(ctx,yc,sx,-1); tape(ctx,yc,sx,1);
+  if(kind==1){
+    for(let i=0;i<NS;i++){ const xt=SXT(i), xb=xt+PS/2, gt=gapAt(xt,sx), gb=gapAt(xb,sx);
+      for(const [x,y] of [[xt,yc-14-gt],[xb,yc-3+gb]]){ if(x>X1-4) continue; const p=rr(x-3,y,6.5,17,2.5);
+        ctx.fillStyle=C.metal; ctx.fill(p); ctx.strokeStyle="#8E959F"; ctx.lineWidth=1; ctx.stroke(p); } } }
+  else {
+    if(showBend){ ctx.fillStyle="rgba(217,71,59,.08)"; ctx.fill(rr(BEND0-12,yc-34,BEND1-BEND0+24,68,10)); }
+    for(let i=0;i<NJ;i++){ const x=JX(i), pop=st.popped.includes(i), g=pop?7:gapAt(x,sx), col=pop?C.bad:C.darkpart;
+      ctx.lineCap="round"; ctx.lineJoin="round";
+      // oczko (dolny brzeg)
+      ctx.strokeStyle=pop?C.bad:"#7E8691"; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.moveTo(x+1,yc+13+g); ctx.lineTo(x+1,yc+7+g); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x+1,yc+2.5+g,4.5,0,7); ctx.stroke();
+      // haczyk (górny brzeg)
+      ctx.save(); if(i==JAM_I){ ctx.translate(x,yc-12); ctx.rotate(.55); ctx.translate(-x,-(yc-12)); }
+      ctx.strokeStyle=(i==JAM_I&&st.jam)?C.bad:col; ctx.lineWidth=2.6;
+      ctx.beginPath(); ctx.moveTo(x,yc-13-g); ctx.lineTo(x,yc+3-g); ctx.quadraticCurveTo(x+1,yc+8-g,x+5,yc+4-g); ctx.stroke(); ctx.restore(); } }
+  // suwak
+  emboss(ctx,rr(sx-40,yc-6,26,12,6),C.darkpart,3);
+  emboss(ctx,rr(sx-16,yc-21,32,42,9),st.jam?"#D9A9A4":C.metal,4);
+  ctx.fillStyle="rgba(42,51,64,.25)"; ctx.fill(rr(sx+4,yc-14,8,28,4));
+  return st; }
+
+// ---------- okładka: dwa zamki zapinane w pętli ----------
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  const v=clamp(t*1.25,0,1)*100;
+  text(ctx,"1893 · GANCHOS DE JUDSON",X0,18,{size:12.5,weight:700,color:C.sub});
+  const a=drawChain(ctx,80,0,v,false);
+  if(a.jam) text(ctx,"Se atasca",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  else if(a.popped.length) text(ctx,"Se abre",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  text(ctx,"1913 · DIENTES DE SUNDBÄCK",X0,134,{size:12.5,weight:700,color:C.sub});
+  drawChain(ctx,190,1,v,false);
+  if(v>=100) text(ctx,"Aguanta",X1,134,{size:12.5,weight:700,align:"right",color:C.ok}); }
+
+// ---------- Howe 1851 ----------
+function drawHowe(cv){ const ctx=setup(cv); if(!ctx) return;
+  const L=150, R=210, ys=[64,104,144,184];
+  for(const x of [L,R]){ ctx.fillStyle=TAPE; ctx.fill(rr(x+(x==L?-70:10),24,60,216,8)); emboss(ctx,rr(x-4,24,8,216,4),C.metal,3); }
+  // sznurek
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(180,40); ys.forEach((y,i)=>ctx.lineTo(180+(i%2?-5:5),y)); ctx.lineTo(180,226); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,30,9,10,0,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,236,9,10,0,0,7); ctx.stroke();
+  for(const y of ys){ ctx.fillStyle=C.darkpart; ctx.fill(rr(L+8,y-3,R-L-16,6,3));
+    for(const x of [L,R]) emboss(ctx,rr(x-10,y-9,20,18,6),C.shell,3);
+    ctx.beginPath(); ctx.arc(180,y,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  callout(ctx,"Nervio",60,40,L-4,48);
+  callout(ctx,"Pinza",60,124,L-10,104);
+  callout(ctx,"Cordón",304,36,186,30);
+  callout(ctx,"Enlace",304,164,196,144); }
+
+// ---------- Judson: haczyk w oczku, zginanie ----------
+const P={x:160,y:186}, REL0=55, REL1=80;
+function rot(a,x,y){ const c=Math.cos(a), s=Math.sin(a); return [P.x+x*c+y*s, P.y-x*s+y*c]; }
+function drawJudson(cv,deg){ const ctx=setup(cv); if(!ctx) return; const a=deg*Math.PI/180;
+  const slip=smooth((deg-REL0)/(REL1-REL0)), out=deg>=REL1;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=out?C.bad:C.accent; ctx.fill();
+  text(ctx,(out?"El gancho salió del ojal":slip>0?"El gancho se sale":"La pareja aguanta").toUpperCase(),30,14,{size:12.5,weight:700,color:out?C.bad:C.ink});
+  // lewa część z oczkiem
+  ctx.fillStyle=TAPE; ctx.fill(rr(24,P.y-8,P.x-34,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(24,P.y-8,P.x-34,16,5));
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(P.x-14,P.y); ctx.lineTo(P.x-11,P.y); ctx.stroke();
+  ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*1.02,Math.PI*1.98); ctx.stroke(); // tylna połowa oczka
+  // kąt
+  if(deg>0){ ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.5; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(P.x+20,P.y); ctx.lineTo(P.x+120,P.y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(P.x,P.y,64,-a,0); ctx.stroke();
+    if(deg>=20){ const [tx,ty]=[P.x+84*Math.cos(a/2),P.y-84*Math.sin(a/2)]; text(ctx,`${deg}°`,tx,ty,{size:13,weight:700,align:"center",color:C.accent}); } }
+  // prawa część z haczykiem (obrócona, przy wysuwaniu przesunięta)
+  ctx.save(); ctx.translate(P.x,P.y); ctx.rotate(-a); ctx.translate(26*slip,-22*slip);
+  const hc=out?C.bad:C.darkpart;
+  ctx.fillStyle=TAPE; ctx.fill(rr(22,-8,118,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(22,-8,118,16,5));
+  ctx.strokeStyle=hc; ctx.lineWidth=5; ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.beginPath(); ctx.moveTo(26,0); ctx.lineTo(0,0); ctx.quadraticCurveTo(-9,1,-6,11); ctx.quadraticCurveTo(-3,16,4,14); ctx.stroke();
+  ctx.restore();
+  // przednia połowa oczka (haczyk przechodzi przez nie)
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*.02,Math.PI*.98); ctx.stroke();
+  // siła w linii
+  if(deg<10){ arrow(ctx,64,P.y-34,22,P.y-34,C.accent); arrow(ctx,266,P.y-34,308,P.y-34,C.accent);
+    text(ctx,"tirón transversal",165,P.y-34,{size:12.5,align:"center",color:C.sub}); }
+  callout(ctx,"Ojal",70,P.y+64,P.x-6,P.y+11);
+  const [hx,hy]=rot(a,26*slip+120,-22*slip-8); callout(ctx,"Gancho",310,44,hx,hy); }
+
+// ---------- porównanie: suwak przez haczyki i ząbki ----------
+function drawRun(cv,kind,v){ const ctx=setup(cv); if(!ctx) return;
+  const segs=[{x:20,l:"Judson, 1893"},{x:184,l:"Sundbäck, 1913"}];
+  segs.forEach((s,i)=>{ const on=i==kind; if(on){ emboss(ctx,rr(s.x,8,156,32,16),C.accent,3); }
+    else inset(ctx,s.x,8,156,32,16);
+    text(ctx,s.l,s.x+78,24,{size:13,weight:700,align:"center",color:on?"#fff":C.sub}); });
+  const st=drawChain(ctx,118,kind,v,kind==0);
+  if(kind==0) text(ctx,"aquí se dobla la tela",(BEND0+BEND1)/2,60,{size:12,weight:600,align:"center",color:C.bad});
+  let msg="", col=C.sub;
+  if(kind==0){ if(st.jam){ msg="El cursor topa con un gancho torcido"; col=C.bad; } else if(st.popped.length){ msg="Tras el cursor los ganchos ceden"; col=C.bad; } }
+  else if(v>0){ msg=v>=100?"Todos los dientes aguantan":"Tras el cursor aguantan"; col=C.ok; }
+  if(msg) text(ctx,msg,180,178,{size:13,weight:700,align:"center",color:col});
+  return st; }
+
+// ---------- oś czasu ----------
+const EV=[
+  {y:1851,lab:"1851",t:"Patente de Elias Howe",d:"La idea del cierre deslizante se atribuye a Howe. Las pinzas corrían por los nervios, movidas con un cordón. Howe no intentó en serio venderlo."},
+  {y:1893,lab:"1893",t:"El «clasp locker» de Judson",d:"Patente de un cierre para botas: ganchos, ojales y cursor. La demostración en la Exposición de Chicago pasa sin pena ni gloria."},
+  {y:1905,lab:"1905",t:"El cierre C-curity",d:"Versión mejorada para ropa. Todavía puede abrirse sola, así que los fabricantes de ropa no se interesan."},
+  {y:1906,lab:"1906",t:"Sundbäck entra",d:"Gideon Sundbäck, ingeniero sueco, empieza a trabajar en la empresa de Judson y Walker."},
+  {y:1913,lab:"1913",t:"Dientes en vez de ganchos",d:"Sundbäck construye un cierre con dientes que encajan unos en otros. Esta vez sí aguanta."},
+  {y:1917,lab:"1917",t:"Patente y primeros pedidos",d:"Sundbäck obtiene la patente del nuevo cierre. Va a cinturones portamonedas de marineros de EE. UU., cuyos uniformes no tenían bolsillos."},
+  {y:1918,lab:"1918",t:"Monos de aviador",d:"La Marina de EE. UU. encarga cierres para 10 000 monos de aviador."},
+  {y:1923,lab:"1923",t:"Chanclos «Zipper»",d:"B. F. Goodrich cose cierres en chanclos de goma y los llama «Zipper». El nombre pasa luego al propio cierre."},
+  {y:1937,lab:"1937",t:"Gana a los botones",d:"La cremallera gana a los botones en la bragueta de los pantalones de hombre. La empresa de Walker, donde trabajó Sundbäck, adopta el nombre Talon."}];
+const TY0=1846, TY1=1942, AX0=24, AX1=336, AY=150, TX=y=>AX0+(y-TY0)/(TY1-TY0)*(AX1-AX0);
+const evAt=y=>{ let k=0; EV.forEach((e,i)=>{ if(e.y<=y) k=i; }); return k; };
+function drawTime(cv,year){ const ctx=setup(cv); if(!ctx) return; const k=evAt(year), e=EV[k];
+  text(ctx,e.lab,180,42,{size:34,weight:800,align:"center",color:C.ink});
+  text(ctx,e.t,180,84,{size:15,weight:700,align:"center",color:C.accent});
+  inset(ctx,AX0-12,AY-18,AX1-AX0+24,36,18);
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(AX1,AY); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(TX(year),AY); ctx.stroke();
+  EV.forEach((ev,i)=>{ ctx.beginPath(); ctx.arc(TX(ev.y),AY,i==k?5:3.5,0,7); ctx.fillStyle=i<=k?C.accent:C.edge; ctx.fill(); });
+  emboss(ctx,(()=>{ const p=new Path2D(); p.arc(TX(year),AY,11,0,7); return p; })(),C.shell,3);
+  ctx.beginPath(); ctx.arc(TX(year),AY,4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  for(const d of [1850,1870,1890,1910,1930]) text(ctx,String(d),TX(d),AY+34,{size:12,align:"center",color:C.sub});
+  return k; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/6000)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,1); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-howe"]=()=>drawHowe(document.getElementById("cv-howe"));
+
+let lastOut=null; const slBend=document.getElementById("sl-bend");
+function updJudson(){ const d=+slBend.value, out=d>=REL1;
+  document.getElementById("ro-judson").textContent=`Doblado: ${d}°`;
+  drawJudson(document.getElementById("cv-judson"),d);
+  if(lastOut!==null&&out!==lastOut) haptic(out?"success":"selection"); lastOut=out;
+  document.getElementById("tx-judson").textContent = d<10
+    ? "La pareja está plana. Tirar de los bordes en perpendicular al cierre solo aprieta el gancho contra el ojal, así que aguanta. Dobla la parte derecha hacia arriba con el dedo."
+    : d<REL0 ? "Doblado leve. El gancho sigue en el ojal. Así se ve el cierre en una parte plana de la bota."
+    : !out ? "Ángulo grande. El gancho empieza a salirse del ojal. En una bota que se dobla, una pareja podía quedar así."
+    : "Unos 90°. El gancho se sale del ojal y esta pareja se abre. Según la patente, las partes de Judson solo se separan a este ángulo."; }
+K.hot("cv-judson",[{x:150,y:24,w:210,h:236,drag:{slider:"sl-bend",axis:"rot",cx:P.x,cy:P.y,a0:0,a1:-90},hides:["sl-bend"],hint:"Dobla el gancho hacia arriba"}]);
+K.bind("sl-bend",updJudson); K.onShow["s-judson"]=updJudson;
+
+const slRun=document.getElementById("sl-run"); let lastRun="";
+function updRun(){ const v=+slRun.value, kind=isSund()?1:0;
+  const st=drawRun(document.getElementById("cv-run"),kind,v), eff=kind==0?Math.round((chainState(0,v).sx-SX0)/(SX1-SX0)*100):v;
+  document.getElementById("ro-run").textContent=`Cerrado: ${eff} %`;
+  const key=kind+(st?(st.jam?"j":st.popped.length?"p":"o"):"");
+  if(lastRun&&key!=lastRun&&st&&(st.jam||st.popped.length)) haptic("selection"); lastRun=key;
+  document.getElementById("tx-run").textContent = kind==1
+    ? (v<100 ? "Dientes de Sundbäck: el cursor une las filas y cada diente entra en el hueco del vecino. Doblarlos no los separa." : "Cerrado del todo. Los dientes se sujetan en toda la longitud, también donde la tela se dobla.")
+    : st&&st.jam ? "Ganchos de Judson: el cursor topa con un gancho torcido. Es una posible causa de los atascos frecuentes que describen las fuentes."
+    : st&&st.popped.length ? "Ganchos de Judson: tras el cursor, las parejas de la curva se han salido de los ojales. Así pudo ser que el cierre se abriera solo."
+    : "Ganchos de Judson: arrastra el cursor a la derecha por la curva de la tela. Luego toca «Sundbäck, 1913» y compara."; }
+const isSund=K.toggle("tg-kind",["Ganchos de Judson","Dientes de Sundbäck"],()=>updRun());
+const tgKind=document.getElementById("tg-kind");
+K.hot("cv-run",[
+  {x:20,y:4,w:156,h:40,tap:()=>{ if(isSund()) tgKind.click(); },hides:["tg-kind"],hint:"Toca Judson o Sundbäck"},
+  {x:184,y:4,w:156,h:40,tap:()=>{ if(!isSund()) tgKind.click(); }},
+  {x:0,y:48,w:360,h:168,drag:{slider:"sl-run",axis:"x"},hides:["sl-run"],hint:"Arrastra el cursor a la derecha"}]);
+K.bind("sl-run",updRun); K.onShow["s-sundback"]=updRun;
+
+const slYear=document.getElementById("sl-year"); let lastEv=-1;
+function updTime(){ const y=+slYear.value; document.getElementById("ro-time").textContent=`Año: ${y}`;
+  drawTime(document.getElementById("cv-time"),y); const k=evAt(y);
+  if(lastEv>=0&&k!=lastEv) haptic("selection"); lastEv=k;
+  document.getElementById("tx-time").textContent=EV[k].d; }
+K.hot("cv-time",[{x:0,y:100,w:360,h:116,drag:{slider:"sl-year",axis:"x"},hides:["sl-year"],hint:"Desliza por la línea del tiempo"}]);
+K.bind("sl-year",updTime); K.onShow["s-time"]=updTime;
+
+K.start();
+</script>
+</body></html>

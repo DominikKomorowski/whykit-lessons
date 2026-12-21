@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>La cremallera</title>
+<script type="application/json" id="meta">{"number":11,"slug":"zipper","title":{"pl":"Zamek błyskawiczny","en":"Zipper","es":"La cremallera"},"release_date":"2026-12-11","icon":"jacket.fill","category":"Ropa","tell":"Una cremallera aguanta si tiras hacia los lados. Solo cede cuando se dobla."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #011 · Ropa</p>
+  <h1>¿Por qué no se abre tirando de los bordes?</h1>
+  <p>Una chaqueta cerrada aguanta un buen tirón por los dos lados. Pero basta un tironcito del pequeño cursor para que los dientes se suelten uno tras otro.</p>
+  <p>El cursor no tiene muelle ni motor. Es un trozo de metal con un canal por dentro.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="El cursor recorre la cremallera y la cierra"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>Un tirón de los bordes no abre la cremallera, pero un leve movimiento del cursor sí. ¿Qué hace el cursor?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Aprieta los dientes hasta que se estrechan un momento</button>
+    <button class="opt">Dobla las filas en ángulo y los dientes se desenganchan</button>
+    <button class="opt">Calienta los dientes por fricción: se ablandan y se sueltan</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de cómo se desenganchan los dientes.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-teeth" hidden>
+  <h2>Dos filas de dientes</h2>
+  <p>Una cremallera son dos cintas de tela. En el borde de cada una va sujeta una fila de dientes.</p>
+  <p>Cada diente tiene en la punta una cabeza más ancha y, junto a la cinta, un cuello más estrecho. Así, entre los cuellos de dos dientes vecinos queda un hueco. En él encaja la cabeza de un diente del otro lado.</p>
+  <p>Para que funcione, las filas van desplazadas medio diente. Un diente de la izquierda cae justo en el hueco de la derecha, y al revés.</p>
+  <p class="sub">En los dibujos vemos la cremallera desde arriba y simplificada.</p>
+  <div class="card"><canvas id="cv-teeth" data-h="0.95" aria-label="Dientes de las dos cintas enganchados, vista desde arriba"></canvas></div>
+  <button class="chip" id="tg-pull" aria-pressed="false"></button>
+  <p class="sub" id="tx-teeth" style="margin-top:12px;min-height:5em">Tira con el dedo de la cinta hacia un lado, como si dieras un tirón a la chaqueta.</p>
+  <details><summary>Más a fondo: un diente metálico de verdad</summary><div>
+    <p>En una cremallera metálica, la cabeza es un saliente en la cara superior del diente, y el hueco está debajo. Los dientes de las dos cintas van alternados, uno junto a otro, y el saliente de cada uno entra en el hueco del vecino.</p>
+    <p>Así lo describió Gideon Sundbäck en una patente de 1917: cada diente tiene a un lado un hueco redondeado y al otro un saliente que encaja. El principio es el del dibujo: los dientes enganchados se sujetan entre sí.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-angle" hidden>
+  <h2>Solo se desenganchan en ángulo</h2>
+  <p>La cabeza es más ancha que la rendija entre dos cabezas del otro lado. Por eso tirar recto hacia los lados no sirve de nada.</p>
+  <p>Otra cosa es si la fila se dobla. Entonces los dientes se abren como un abanico y la rendija entre sus cabezas crece.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Comprueba con el dedo en el dibujo con cuánta curva sale la cabeza." data-no="Tu respuesta: «{typ}». Los dientes no cambian de forma ni se ablandan. Solo cambia su posición: la fila se dobla en ángulo. Compruébalo con el dedo en el dibujo."></div>
+  <div class="card"><canvas id="cv-angle" data-h="0.83" aria-label="Dos dientes de la fila doblada y una cabeza del otro lado, vistos de cerca"></canvas></div>
+  <div class="center"><span class="readout" id="ro-angle">Curva de la fila: 0°</span></div>
+  <input type="range" id="sl-angle" min="0" max="20" step="0.5" value="0" aria-label="Curva de la fila de dientes">
+  <div class="scale"><span>0°</span><span>10°</span><span>20°</span></div>
+  <p class="sub" id="tx-angle" style="margin-top:12px;min-height:6em">La fila está recta. Tiras del diente azul hacia la derecha, pero su cabeza no cabe por la rendija. Arrastra la cinta izquierda hacia la izquierda para doblar la fila.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-slider" hidden>
+  <h2>El cursor: un canal en forma de Y</h2>
+  <p>Dentro del cursor hay un canal en forma de Y. Por arriba entran las dos filas por separado y por abajo salen como una sola.</p>
+  <p>Las paredes del canal son curvas, así que dentro del cursor las dos filas también se doblan. Solo ahí los dientes están en ángulo y pueden engancharse o soltarse.</p>
+  <p>En la parte de arriba del canal, entre las filas, asoma una cuña: un saliente triangular.</p>
+  <div class="card"><canvas id="cv-slider" data-h="1" aria-label="Cremallera desde arriba, cursor con el canal y la cuña a la vista"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slider">Cerrada: 0%</span></div>
+  <input type="range" id="sl-slider" min="0" max="100" value="0" aria-label="Posición del cursor">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-slider" style="margin-top:12px;min-height:6em">El cursor está abajo. Las dos filas están abiertas. Súbelo con el dedo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-wear" hidden>
+  <h2>Cuando se abre detrás del cursor</h2>
+  <p>El cursor tiene que apretar las filas hasta el final. Solo entonces las cabezas quedan metidas en los huecos.</p>
+  <p>Un cursor gastado o que se ha abierto tiene la salida del canal demasiado ancha. Pasa por los dientes, pero no los une, y la cremallera se abre justo detrás.</p>
+  <div class="card"><canvas id="cv-wear" data-h="1" aria-label="Cremallera con un cursor gastado: detrás de él los dientes se separan"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wear">Desgaste del cursor: 0%</span></div>
+  <input type="range" id="sl-wear" min="0" max="100" value="0" aria-label="Desgaste del cursor">
+  <div class="scale"><span>nuevo</span><span>abierto</span></div>
+  <p class="sub" id="tx-wear" style="margin-top:12px;min-height:6em">Un cursor nuevo aprieta las filas hasta el final. Las cabezas encajan en los huecos y por debajo del cursor queda cerrada. Arrastra el cursor hacia la derecha para abrirlo.</p>
+  <details><summary>Más a fondo: arreglo con alicates</summary><div>
+    <p>El cursor tiene dos placas, una arriba y otra abajo, y el canal está entre ellas. Si las placas se separan, el cursor deja de apretar los dientes.</p>
+    <p>Las guías de arreglo aconsejan apretar las placas con cuidado con unos alicates, poco a poco y por los dos lados. Si aprietas demasiado, el cursor irá duro. Si el metal está muy gastado, es mejor cambiar el cursor.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona una cremallera. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Tirón de la chaqueta</h2>
+  <p>La chaqueta está cerrada. Alguien tira fuerte de los dos lados. ¿Qué les pasa a los dientes?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Se abren desde abajo, como con el cursor</button>
+    <button class="opt">Las cabezas topan con los dientes vecinos y aguantan</button>
+    <button class="opt">Se doblan hasta que toda la cremallera revienta de golpe</button>
+  </div>
+  <div class="fb" hidden data-ok="La fila sigue recta y la rendija entre cabezas es más estrecha que la cabeza. Tirar hacia los lados solo aprieta más las cabezas contra sus vecinas." data-no="Tirar hacia los lados no dobla la fila. La rendija entre cabezas sigue siendo más estrecha que la cabeza, así que topan con las vecinas y la cremallera aguanta."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Dientes enfrentados</h2>
+  <p>En la fábrica cosieron las cintas de modo que los dientes de los dos lados quedan justo enfrente. ¿Qué pasará al cerrar?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Las cabezas chocarán de frente y no se cerrará</button>
+    <button class="opt">Se cerrará, solo que un poco más rígida</button>
+    <button class="opt">Se cerrará, pero el cursor irá más duro</button>
+  </div>
+  <div class="fb" hidden data-ok="La cabeza tiene que caer en el hueco entre dos dientes del otro lado. Por eso las filas van desplazadas medio diente." data-no="Sin ese desplazamiento de medio diente, la cabeza no tiene hueco donde entrar. Choca de frente con la de enfrente y la cremallera no cierra."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>La cremallera se abre sola</h2>
+  <p>Subes el cursor, pero justo detrás los dientes vuelven a separarse. ¿Cuál es la causa más probable?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Las cintas están cosidas demasiado tirantes a la chaqueta</button>
+    <button class="opt">Los dientes están demasiado apretados entre sí</button>
+    <button class="opt">El cursor se ha abierto y no aprieta las filas</button>
+  </div>
+  <div class="fb" hidden data-ok="Un cursor abierto o gastado tiene la salida del canal demasiado ancha. Las filas no llegan a juntarse y las cabezas no entran en los huecos." data-no="Es una avería típica del cursor. Si el canal es demasiado ancho, las filas no llegan a juntarse y las cabezas no entran en los huecos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Cursor en una sola fila</h2>
+  <p>El cursor se ha salido de la fila derecha y solo va por la izquierda. Lo subes. ¿Qué pasa con la cremallera?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Se cerrará, solo que más despacio</button>
+    <button class="opt">No se cerrará nada, porque falta la otra fila</button>
+    <button class="opt">Se cerrará, porque la fila izquierda atraerá a la derecha</button>
+  </div>
+  <div class="fb" hidden data-ok="Solo cierra el canal que guía las dos filas a la vez y las acerca en ángulo. La fila derecha está fuera del cursor, así que nada la aprieta." data-no="Las filas no se atraen solas. Cierra el canal del cursor, que guía las dos a la vez. La derecha está fuera, así que no se cierra nada."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Cremallera sin cursor</h2>
+  <p>Tienes un trozo de cremallera cerrada, pero sin cursor. ¿Cuál es la forma más fácil de abrirla con las manos?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Tirar fuerte de los dos bordes hacia los lados</button>
+    <button class="opt">Apretar los dientes para que las cabezas encojan</button>
+    <button class="opt">Doblar las filas desde el extremo, diente a diente</button>
+  </div>
+  <div class="fb" hidden data-ok="Separar las filas doblándolas en el extremo hace lo mismo que la cuña del cursor: los dientes quedan en ángulo y las cabezas salen de los huecos una a una." data-no="Tirar hacia los lados solo aprieta las cabezas, y apretarlas no cambia su forma. Hay que hacer lo que hace la cuña: doblar las filas en ángulo, diente a diente."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El nombre inglés «zipper» no se lo puso el inventor. En 1923 lo acuñó la empresa B. F. Goodrich, que cosió una cremallera así en unos chanclos de goma nuevos. El nombre triunfó.</p>
+  <p>La cremallera ya llevaba entonces 10 años a la venta. Gideon Sundbäck había subido el número de dientes de 4 a 10 u 11 por pulgada, es decir, por cada 2,54 cm.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. La cremallera ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Una cremallera son dos filas de dientes desplazadas medio diente. La cabeza de cada diente entra en el hueco entre dos dientes del otro lado.</li>
+    <li>Las cabezas enganchadas aguantan los tirones hacia los lados. Solo se sueltan si la fila se dobla en ángulo.</li>
+    <li>El cursor tiene un canal en forma de Y. Al cerrar, las paredes acercan las filas en ángulo, y al abrir, la cuña del centro las separa.</li>
+    <li>Un cursor gastado o abierto no aprieta las filas y la cremallera se abre justo detrás de él.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Dos filas de dientes alternados, cursor con canal en Y, un cursor gastado no une los dientes, a la venta desde 1913, de 4 a 10–11 dientes por pulgada, nombre «zipper» (B. F. Goodrich, 1923): https://en.wikipedia.org/wiki/Zipper</p>
+    <p>Diente con un hueco a un lado y un saliente al otro, dientes de las dos cintas alternados, cursor con canales en Y y una hoja entre ellos (patente de G. Sundbäck, 1917): https://patents.google.com/patent/US1219881A/en</p>
+    <p>La cuña del cursor gira los dientes y los separa; es muy difícil separar dientes cerrados tirando de las cintas: https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm</p>
+    <p>El cursor curva ligeramente la cremallera para que los dientes entren en su sitio: https://blog.ubiquity.acm.org/zipper-extraordinary-ordinary-things/</p>
+    <p>Cremallera que se abre detrás del cursor, apretar las placas del cursor con alicates poco a poco: https://www.ifixit.com/Guide/Repairing+Zipper+Slider/35496</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,text,arrow,callout,setup,haptic}=K;
+// ---------- geometria ząbka (jednostki rysunku przy skali 1) ----------
+const P=16, E=22, L=27, R=4.6, NW=2.6;   // skok ząbków, brzeg taśmy od osi, ząbek do środka główki, promień główki, pół szyjki
+const TW=34, SH=32, S0=18, SMAX=48, KUP=0.55; // taśma, pół wysokości suwaka, rozchył na wejściu suwaka, maks. rozchył, nachylenie V
+const LOCK=2.7;                            // rozsunięcie, przy którym główki już nie siedzą we wgłębieniach
+const TILT=0.5; // ząbki w zakręcie pochylone łagodniej, żeby się nie nakładały na rysunku
+const ROW=["#B7BDC5","#9AA3AE"];
+const TOOTH=(()=>{ const k=Math.sqrt(R*R-NW*NW), al=Math.asin(NW/R), p=new Path2D(); // ząbek wzdłuż osi x, główka w (L,0)
+  p.moveTo(-4,NW); p.lineTo(L-k,NW); p.arc(L,0,R,Math.PI-al,-Math.PI+al,true); p.lineTo(-4,-NW); p.closePath(); return p; })();
+function tooth(ctx,bx,by,a,s,col){ const q=new Path2D(); q.addPath(TOOTH,new DOMMatrix().translate(bx,by).rotate(a*180/Math.PI).scale(s));
+  emboss(ctx,q,col,Math.min(3,1.4*s)); return {hx:bx+Math.cos(a)*L*s, hy:by+Math.sin(a)*L*s}; }
+function status(ctx,s,col,y=12){ ctx.beginPath(); ctx.arc(20,y,4.5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s.toUpperCase(),30,y,{size:12.5,weight:700}); }
+
+// ---------- zamek z góry: taśmy, ząbki, suwak z kanałem Y i klinem ----------
+function exitGap(w){ return w<0.3? w*9 : 7.6+(w-0.3)*9; } // rozchył rzędów na wyjściu suwaka
+function makeSp(ys,yB,wear){ const g0=exitGap(wear), seated=g0<LOCK, yJr=ys+SH+40+Math.max(0,wear-0.3)/0.7*140, yJ=yB-10-Math.ceil((yB-10-yJr)/(P/2))*(P/2)+2;
+  return y=>{ y=Math.min(y,yB);
+    if(y>ys+SH) return seated?0: y<yJ? g0 : Math.max(0,g0*(1-(y-yJ)/4));
+    if(y>=ys-SH){ const u=(ys+SH-y)/(2*SH); return g0+(S0-g0)*u*u; }
+    return Math.min(SMAX,S0+KUP*(ys-SH-y)); }; }
+function drawZip(ctx,{yT,yB,ys,wear=0,cx=180}){
+  const sp=makeSp(ys,yB,wear), sp0=makeSp(ys,yB,0), xl=y=>cx-E-sp(y), xr=y=>cx+E+sp(y);
+  // taśmy
+  for(const [xe,sg] of [[xl,-1],[xr,1]]){ const p=new Path2D(); p.moveTo(xe(yT),yT);
+    for(let y=yT;y<=yB+8;y+=3) p.lineTo(xe(y),y); for(let y=yB+8;y>=yT;y-=3) p.lineTo(xe(y)+sg*TW,y); p.closePath(); emboss(ctx,p,C.warm,3);
+    ctx.beginPath(); for(let y=yT;y<=yB+8;y+=3){ const x=xe(y)+sg*9; y==yT?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(); ctx.setLineDash([]); }
+  // korpus suwaka i kanał
+  emboss(ctx,rr(cx-48,ys-SH,96,2*SH,10),C.shell,5);
+  const ch=new Path2D(); ch.moveTo(xl(ys-SH)-3,ys-SH); for(let y=ys-SH;y<=ys+SH;y+=2) ch.lineTo(xl(y)-3,y);
+  for(let y=ys+SH;y>=ys-SH;y-=2) ch.lineTo(xr(y)+3,y); ch.closePath(); ctx.fillStyle=C.cavity; ctx.fill(ch);
+  // ząbki: lewy rząd i prawy przesunięty o pół ząbka
+  let loose=0;
+  for(let y0=yB-10;y0>yT+2;y0-=P) for(const [y,side] of [[y0,0],[y0-P/2,1]]){ if(y<yT+2) continue;
+    const inS=Math.abs(y-ys)<SH, bad=y>ys+SH&&sp(y)>LOCK; if(bad) loose++;
+    const col=bad?C.bad:inS?C.accent:ROW[side];
+    if(side==0){ const sl=(xl(y+1)-xl(y-1))/2; tooth(ctx,xl(y),y,Math.atan(-sl*TILT),1,col); }
+    else { const sr=(xr(y+1)-xr(y-1))/2; tooth(ctx,xr(y),y,Math.PI-Math.atan(sr*TILT),1,col); } }
+  // klin: tam, gdzie między główkami jest miejsce
+  const wl=[]; for(let y=ys-SH;y<=ys+SH;y+=1){ const hw=Math.min(sp(y),sp0(y))-5-R-1.5; if(hw<=0.3) break; wl.push([y,hw]); }
+  if(wl.length>1){ const w=new Path2D(); wl.forEach(([y,h],i)=>i?w.lineTo(cx-h,y):w.moveTo(cx-h,y)); for(let i=wl.length-1;i>=0;i--) w.lineTo(cx+wl[i][1],wl[i][0]); w.closePath(); emboss(ctx,w,C.darkpart,2); }
+  // stoper na dole
+  emboss(ctx,rr(cx-16,yB-3,32,9,3),C.metal,2);
+  return {loose, wedgeY: wl.length?wl[0][0]+4:ys-SH+4};
+}
+
+// ---------- haczyk ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const yT=8, yB=200, a=yT+SH+18, b=yB-SH-6;
+  drawZip(ctx,{yT,yB,ys:a+(b-a)*(Math.cos(ph)*.5+.5)}); }
+
+// ---------- ząbki z bliska + ciągnięcie taśm ----------
+function drawTeeth(cv,pull){ const ctx=setup(cv); if(!ctx) return; const s=2.2, cx=180, d=pull?2.7*s:0, tw=36, y0=34, yEnd=312;
+  const xl=cx-E*s-d, xr=cx+E*s+d;
+  emboss(ctx,rr(xl-tw,22,tw,yEnd-22,6),C.warm,3); emboss(ctx,rr(xr,22,tw,yEnd-22,6),C.warm,3);
+  const lefts=[], rights=[];
+  for(let i=0;i<7;i++) lefts.push(y0+i*P*s); for(let i=0;i<8;i++) rights.push(y0+P*s/2+i*P*s);
+  lefts.forEach(y=>tooth(ctx,xl,y,0,s,ROW[0])); rights.forEach(y=>tooth(ctx,xr,y,Math.PI,s,ROW[1]));
+  if(pull){ lefts.forEach(y=>{ for(const dy of [-P*s/2,P*s/2]){ if(!rights.some(r=>Math.abs(r-(y+dy))<1)) continue; const hx1=xl+L*s, hx2=xr-L*s; const mx=(hx1+hx2)/2, my=y+dy/2;
+      ctx.beginPath(); ctx.arc(mx,my,3.2,0,7); ctx.fillStyle=C.bad; ctx.fill(); } });
+    arrow(ctx,xl-tw/2,170,xl-tw/2-30,170,C.bad,2.5); arrow(ctx,xr+tw/2,170,xr+tw/2+30,170,C.bad,2.5); }
+  // pół ząbka
+  const yA=lefts[1], yB=rights[1], bx=58;
+  ctx.setLineDash([2,3]); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1; ctx.beginPath();
+  ctx.moveTo(bx,yA); ctx.lineTo(xl-tw-2,yA); ctx.moveTo(bx,yB); ctx.lineTo(xl-tw-2,yB); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(bx,yA); ctx.lineTo(bx,yB); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"medio",28,yA+4,{size:12.5,align:"center",color:C.accent}); text(ctx,"diente",28,yB+2,{size:12.5,align:"center",color:C.accent});
+  callout(ctx,"Cinta",40,150,xl-tw/2,190);
+  callout(ctx,"Cabeza",252,12,xl+L*s+4,y0-R*s+2);
+  const py=rights[6]+P*s/2; callout(ctx,"Hueco",300,330,cx+5*s+4,py+R*s-2);
+  ctx.beginPath(); ctx.arc(cx+5*s,py,R*s,0,7); ctx.setLineDash([3,3]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); ctx.setLineDash([]); }
+
+// ---------- kąt: dwa ząbki zgiętego rzędu i główka z drugiej strony ----------
+const S4=4;
+function gapAt(deg){ const h=deg*Math.PI/360; return 2*(L*Math.sin(h)+P/2*Math.cos(h))-2*R; } // szczelina między główkami (skala 1)
+let THR=0; while(gapAt(THR)<2*R+0.5) THR+=0.1;
+function drawAngle(cv,deg){ const ctx=setup(cv); if(!ctx) return; const s=S4, h=deg*Math.PI/360, M={x:46,y:162}, free=deg>=THR;
+  status(ctx,free?"La cabeza sale":"Enganchada",free?C.ok:C.bad);
+  for(const sg of [-1,1]){ ctx.save(); ctx.translate(M.x,M.y); ctx.rotate(sg*h);
+    emboss(ctx,rr(-30,sg<0?-104:0,30,104,sg<0?[6,0,0,6]:[0,6,6,0]),C.warm,3);
+    tooth(ctx,0,sg*P/2*s,0,s,ROW[0]); ctx.restore(); }
+  const po=Math.max(0,Math.min(1,(deg-THR)/4))*50, rhx=M.x+L*s-10*s+po, rbx=rhx+L*s;
+  emboss(ctx,rr(rbx,M.y-44,30,88,6),C.warm,3); tooth(ctx,rbx,M.y,Math.PI,s,C.accent);
+  arrow(ctx,rbx+38,M.y,rbx+62,M.y,C.accent,2.5);
+  // szczelina między główkami
+  const hx=M.x+L*s*Math.cos(h)-P/2*s*Math.sin(h), hy=L*s*Math.sin(h)+P/2*s*Math.cos(h), gx=hx+R*s+10, gy1=M.y-hy+R*s, gy2=M.y+hy-R*s;
+  const gc=free?C.ok:C.bad; ctx.strokeStyle=gc; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(gx,gy1); ctx.lineTo(gx,gy2); ctx.moveTo(gx-5,gy1); ctx.lineTo(gx+5,gy1); ctx.moveTo(gx-5,gy2); ctx.lineTo(gx+5,gy2); ctx.stroke();
+  text(ctx,"rendija",gx+10,M.y-hy-R*s-8,{size:12.5,color:gc});
+  return free; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1100); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,1.2); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+const pulled=K.toggle("tg-pull",["Tira de las cintas","Soltar las cintas"],()=>updTeeth());
+function updTeeth(){ drawTeeth(document.getElementById("cv-teeth"),pulled());
+  document.getElementById("tx-teeth").textContent=pulled()
+    ? "Las cintas apenas se han separado. Cada cabeza topa con dos cabezas del otro lado (puntos rojos) y de ahí no pasa."
+    : "Tira con el dedo de la cinta hacia un lado, como si dieras un tirón a la chaqueta."; }
+K.onShow["s-teeth"]=updTeeth;
+const pullTg=()=>{ if(!pulled()) document.getElementById("tg-pull").click(); }, tapTg=()=>document.getElementById("tg-pull").click();
+K.hot("cv-teeth",[{x:78,y:20,w:60,h:296,hides:["tg-pull"],hint:"Tira de la cinta",tap:tapTg,pull:{axis:"x",dist:-20,fn:pullTg}},{x:222,y:20,w:60,h:296,tap:tapTg,pull:{axis:"x",dist:20,fn:pullTg}}]);
+
+let wasFree=false; const slAngle=document.getElementById("sl-angle");
+function updAngle(){ const deg=+slAngle.value; document.getElementById("ro-angle").textContent=`Curva de la fila: ${String(deg).replace(".",",")}°`;
+  const free=drawAngle(document.getElementById("cv-angle"),deg); if(free===undefined) return;
+  if(free!==wasFree) haptic("selection"); wasFree=free;
+  document.getElementById("tx-angle").textContent = deg==0
+    ? "La fila está recta. Tiras del diente azul hacia la derecha, pero su cabeza no cabe por la rendija. Arrastra la cinta izquierda hacia la izquierda para doblar la fila."
+    : !free ? "La fila se curva un poco y la rendija crece, pero sigue más estrecha que la cabeza. El diente aún aguanta."
+    : "La fila doblada abre los dientes como un abanico. La rendija ya es más ancha que la cabeza y el diente sale sin esfuerzo."; }
+K.hot("cv-angle",[{x:0,y:40,w:72,h:252,hides:["sl-angle"],hint:"Tira de la cinta",drag:{slider:"sl-angle",axis:"x",invert:true}}]);
+K.bind("sl-angle",updAngle); K.onShow["s-angle"]=updAngle;
+
+let lastP=0; const slSlider=document.getElementById("sl-slider");
+function updSlider(){ const p=+slSlider.value, cv=document.getElementById("cv-slider"); document.getElementById("ro-slider").textContent=`Cerrada: ${p}%`;
+  const ctx=setup(cv); if(!ctx) return; const yT=14, yB=344, ys=yB-10-SH-p/100*(yB-yT-10-2*SH);
+  const r=drawZip(ctx,{yT,yB,ys});
+  callout(ctx,"Cuña",322,ys-16,181,r.wedgeY); callout(ctx,"Canal en Y",322,ys+18,180+E+4,ys+SH-8);
+  if((p==100||p==0)&&p!=lastP) haptic("success");
+  document.getElementById("tx-slider").textContent = p>=100 ? "Cerrada del todo. Por debajo del cursor, todos los dientes están en línea recta, así que aguantan."
+    : p<=0 ? "El cursor está abajo. Las dos filas están abiertas. Súbelo con el dedo."
+    : p>lastP ? "El cursor sube. Las paredes del canal guían las dos filas en ángulo y las acercan. Las cabezas encajan en los huecos y debajo del cursor la fila se endereza."
+    : p<lastP ? "El cursor baja. La cuña se mete entre las filas y las separa en ángulo. Las cabezas salen de los huecos, diente a diente."
+    : document.getElementById("tx-slider").textContent;
+  lastP=p; }
+K.hot("cv-slider",[{x:126,y:0,w:108,h:360,hides:["sl-slider"],hint:"Mueve el cursor",drag:{slider:"sl-slider",axis:"y",invert:true}}]);
+K.bind("sl-slider",updSlider); K.onShow["s-slider"]=updSlider;
+
+let wasLoose=false; const slWear=document.getElementById("sl-wear");
+function updWear(){ const w=+slWear.value/100; document.getElementById("ro-wear").textContent=`Desgaste del cursor: ${Math.round(w*100)}%`;
+  const ctx=setup(document.getElementById("cv-wear")); if(!ctx) return; const yT=34, yB=344, ys=yT+SH+4;
+  const r=drawZip(ctx,{yT,yB,ys,wear:w}), loose=r.loose>0;
+  status(ctx,loose?"Los dientes se abren":"Dientes enganchados",loose?C.bad:C.ok);
+  callout(ctx,"Salida del canal",300,ys+SH+40,180+E+exitGap(w)+4,ys+SH-3);
+  if(loose!==wasLoose) haptic("selection"); wasLoose=loose;
+  document.getElementById("tx-wear").textContent = w==0 ? "Un cursor nuevo aprieta las filas hasta el final. Las cabezas encajan en los huecos y por debajo del cursor queda cerrada. Arrastra el cursor hacia la derecha para abrirlo."
+    : !loose ? "El canal es un poco más ancho, pero las filas aún se juntan lo bastante para que las cabezas encajen. La cremallera todavía cierra."
+    : "La salida del canal es demasiado ancha. Las filas no se juntan, las cabezas no entran en los huecos y la cremallera se abre justo detrás del cursor."; }
+K.hot("cv-wear",[{x:126,y:34,w:108,h:72,hides:["sl-wear"],hint:"Abre el cursor",drag:{slider:"sl-wear",axis:"x"}}]);
+K.bind("sl-wear",updWear); K.onShow["s-wear"]=updWear;
+
+K.start();
+</script>
+</body></html>

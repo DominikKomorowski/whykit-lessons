@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Wasserkocher mit Thermostat</title>
+<script type="application/json" id="meta">{"number":9,"slug":"electric-kettle","title":{"pl":"Czajnik z termostatem","en":"Electric kettle","de":"Wasserkocher mit Thermostat"},"release_date":"2026-12-09","icon":"cup.and.heat.waves.fill","category":"Küche","tell":"Ein Wasserkocher mit offenem Deckel schaltet sich vielleicht nicht ab. Weißt du, warum?"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #009 · Küche</p>
+  <h1>Woher weiß der Wasserkocher, dass das Wasser kocht?</h1>
+  <p>Ein einfacher Wasserkocher hat weder Display noch Uhr. Klassische Modelle haben gar keine Elektronik. Und trotzdem macht er kurz nach dem Aufkochen von selbst „klack“ und hört auf zu heizen.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.86" aria-label="Wasserkocher im Querschnitt: Das Wasser kocht, dann springt der Schalter um"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Etwas im Wasserkocher meldet: „Das Wasser kocht, Heizung aus.“ Was ist das?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Ein Sensor im Wasser, der das Sieden spürt</button>
+    <button class="opt" data-i="1">Der Dampf des kochenden Wassers, der den Schalter auslöst</button>
+    <button class="opt" data-i="2">Eine Uhr, die die Heizzeit herunterzählt</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Weg des Dampfes darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Heizelement, Röhrchen und Schalter</h2>
+  <p>Unten im Wasserkocher sitzt das Heizelement. Das ist ein Metallteil, das heiß wird, wenn Strom hindurchfließt. Meist hat es 2–3 kW Leistung, so viel wie ein starkes Bügeleisen oder ein Föhn.</p>
+  <p>Der Strom fließt über einen Kontakt im Schalter zum Heizelement. Ein Kontakt besteht aus zwei Metallstücken, die sich berühren. Gehen sie auseinander, fließt kein Strom mehr und das Heizen ist vorbei.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.95" aria-label="Querschnitt des Wasserkochers: Deckel, Dampfröhrchen, Schalter, Heizelement unter dem Boden"></canvas></div>
+  <p>Von oben, über dem Wasser, führt ein schmales Röhrchen nach unten. Es endet beim Schalter am Griff. Wozu es da ist, siehst du zwei Bildschirme weiter.</p>
+  <details><summary>Mehr dazu: Spirale oder flacher Boden</summary><div>
+    <p>Ältere Wasserkocher hatten ein spiralförmiges Heizelement, das im Wasser lag. Bei neueren steckt es meist unter einem Metallboden und berührt das Wasser nicht. Es funktioniert genauso: Es macht aus Strom Wärme.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-bimetal" hidden>
+  <h2>Bimetall: Metall, das sich biegt</h2>
+  <p>Bimetall besteht aus zwei Streifen verschiedener Metalle, z. B. Messing und Stahl, die fest verbunden sind. Beim Erwärmen wird jedes Metall etwas länger, Messing aber mehr als Stahl.</p>
+  <p>Die längere Schicht kann nirgendwohin ausweichen, also biegt sich der ganze Streifen zum Bogen. Im Wasserkocher ist das Bimetall eine leicht gewölbte Scheibe. Sie biegt sich nicht gleichmäßig: Bei einer bestimmten Temperatur springt sie plötzlich auf die andere Seite.</p>
+  <p>Dieser Sprung trennt den Kontakt schnell, auch wenn die Temperatur nur langsam steigt. So wird der Strom sicher unterbrochen.</p>
+  <div class="card"><canvas id="cv-bi" data-h="0.95" aria-label="Der Bimetallstreifen biegt sich, die Scheibe springt um und öffnet den Kontakt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-bi">Temperatur des Metalls: 20 °C</span></div>
+  <input type="range" id="sl-bi" min="20" max="110" value="20" step="1" aria-label="Temperatur des Metalls">
+  <div class="scale"><span>20 °C</span><span>65 °C</span><span>110 °C</span></div>
+  <p class="sub" id="tx-bi" style="margin-top:12px;min-height:6em">Wisch auf der Zeichnung nach rechts und erhitze das Metall. Achte auf den Streifen oben und die Scheibe unten.</p>
+  <details><summary>Mehr dazu: wozu der Sprung gut ist</summary><div>
+    <p>Würde sich der Kontakt langsam öffnen, zusammen mit dem langsam wärmer werdenden Metall, stünde er eine Weile nur ganz knapp offen. Der Sprung trennt ihn schnell, egal wie langsam die Temperatur steigt. So wird der Strom sauber und sicher unterbrochen.</p>
+    <p>Die Scheibe springt auch nicht sofort zurück, wenn sie etwas abkühlt. Bei einem typischen Schalter tut sie das erst etwa 30 °C unter der Schaltschwelle. Und die Taste des Wasserkochers bleibt ohnehin aus, bis du sie drückst.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-steam" hidden>
+  <h2>Der Dampf bringt die Nachricht</h2>
+  <p>Bevor das Wasser kocht, gibt es nur sehr wenig Dampf. Beim Sieden ist es plötzlich viel. Unter dem geschlossenen Deckel kann der meiste Dampf nirgendwohin. Also strömt er durch das Röhrchen direkt auf die Bimetallscheibe.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Wisch über die Zeichnung und sieh, wie der Dampf die Heizung abschaltet." data-no="Dein Tipp: „{typ}“. Ein klassischer Wasserkocher hat weder einen Sensor im Wasser noch eine Uhr. Eine Uhr wüsste nicht, wie viel Wasser drin ist. Das Signal gibt der Dampf. Wisch über die Zeichnung."></div>
+  <div class="card"><canvas id="cv-steam" data-h="1.05" aria-label="Der Wasserkocher heizt das Wasser, der Dampf strömt durch das Röhrchen zur Scheibe"></canvas></div>
+  <div class="center"><span class="readout" id="ro-steam">Zeit 0:00 · Wasser 20 °C</span></div>
+  <input type="range" id="sl-steam" min="0" max="240" value="0" step="1" aria-label="Heizzeit">
+  <div class="scale"><span>0:00</span><span>2:00</span><span>4:00</span></div>
+  <button class="chip" id="tg-lid" aria-pressed="false">Deckel öffnen</button>
+  <p class="sub" id="tx-steam" style="margin-top:12px;min-height:6em">Wisch auf der Zeichnung nach rechts: Die Zeit vergeht, das Wasser wird heiß. Tippe auf den Deckel, um ihn zu öffnen.</p>
+  <p>Die Scheibe springt bei einer Temperatur deutlich unter 100 °C um. Vor dem Sieden reicht der Dampf nicht, um sie so weit zu erwärmen. Der heiße Dampf von kochendem Wasser schafft das schnell. Deshalb schaltet der Wasserkocher auch in den Bergen ab, wo Wasser schon früher kocht. Der Siedepunkt muss nur über der Schwelle der Scheibe liegen.</p>
+  <details><summary>Mehr dazu: wie lange es dauert</summary><div>
+    <p>Um 1 Liter Wasser um 1 °C zu erwärmen, braucht man etwa 4,2 kJ Energie. Von 20 auf 100 °C sind das etwa 335 kJ. Ein 2-kW-Heizelement liefert 2 kJ pro Sekunde, also dauert es etwa 170 Sekunden, fast 3 Minuten. In einem echten Wasserkocher etwas länger, weil Wärme entweicht.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Der zweite Wächter: Kocher ohne Wasser</h2>
+  <p>Und wenn jemand den leeren Wasserkocher einschaltet? Ohne Wasser kocht nichts, also gibt es auch keinen Dampf. Die Scheibe am Röhrchen bekommt kein Dampfsignal.</p>
+  <p>Ein Heizelement ohne Wasser überhitzt sehr schnell. Deshalb sitzt direkt daneben, unter dem Boden, ein zweites Bimetall. Wird der Boden zu heiß, springt auch dieses um und unterbricht den Strom.</p>
+  <p>Das rettet den Wasserkocher auch, wenn alles Wasser verkocht ist. Der Dampf sagt „Das Wasser kocht“, das untere Bimetall sagt „Der Boden überhitzt“.</p>
+  <details><summary>Mehr dazu: Reserve für die Reserve</summary><div>
+    <p>Manche Bauarten haben zwei Bimetalle unter dem Boden. Das zweite springt erst bei höherer Temperatur um und greift ein, falls das erste versagt.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie sich der Wasserkocher selbst abschaltet. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Offener Deckel</h2>
+  <p>Jemand hat den Deckel offen gelassen. Das Wasser kocht schon lange, aber der Wasserkocher heizt weiter. Warum?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Der offene Deckel kühlt das Wasser unter den Siedepunkt</button>
+    <button class="opt">Der Deckel hat eine eigene Taste, die die Heizung einschaltet</button>
+    <button class="opt">Der Dampf entweicht oben, zu wenig erreicht die Scheibe</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Dampf nimmt den leichtesten Weg: die Öffnung oben. Ins Röhrchen gelangt zu wenig, die Scheibe erreicht die Schwelle nicht und springt nicht um." data-no="Das Wasser kocht, aber der Dampf entweicht oben. Ins Röhrchen gelangt zu wenig, also wird die Scheibe nicht heiß genug und springt nicht um."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Berghütte</h2>
+  <p>Auf einer Hütte in etwa 2500 m Höhe kocht Wasser bei etwa 92 °C. Was macht ein normaler Wasserkocher dort?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Er schaltet ab, weil die Scheibe unter 100 °C umspringt</button>
+    <button class="opt">Er schaltet nicht ab, weil das Wasser keine 100 °C erreicht</button>
+    <button class="opt">Er schaltet ab, bevor das Wasser überhaupt kocht</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Schwelle der Scheibe liegt unter 100 °C, und der Dampf von kochendem Wasser bringt sie trotzdem so weit. Es zählt der Dampf, nicht genau 100 °C." data-no="Der Wasserkocher misst keine 100 °C im Wasser. Er wartet auf viel Dampf, und den gibt es erst beim Sieden. Die Schwelle der Scheibe liegt unter 100 °C, also reicht der Dampf auch in den Bergen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Leerer Wasserkocher</h2>
+  <p>Jemand hat den Wasserkocher ohne Wasser eingeschaltet. Es gibt gar keinen Dampf. Was schaltet die Heizung ab?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die Scheibe am Röhrchen, weil sie das Dampfsignal bekommt</button>
+    <button class="opt">Das Bimetall unter dem Boden, wenn der Boden überhitzt</button>
+    <button class="opt">Nichts, er heizt, bis du ihn ausschaltest</button>
+  </div>
+  <div class="fb" hidden data-ok="Ohne Wasser kein Dampf, also reagiert die Scheibe am Röhrchen nicht. Aufpassen muss das zweite Bimetall: beim Heizelement, unter dem Boden." data-no="Ohne Wasser gibt es keinen Dampf, also bekommt die Scheibe am Röhrchen kein Signal. Das zweite Bimetall unter dem Boden schaltet ab, wenn der Boden zu heiß wird."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Zwei Schichten Stahl</h2>
+  <p>Jemand hat zwei Streifen aus demselben Stahl verbunden und erhitzt. Was passiert?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Der Streifen biegt sich stärker als Messing mit Stahl</button>
+    <button class="opt">Der Streifen springt plötzlich auf die andere Seite</button>
+    <button class="opt">Der Streifen wird etwas länger, bleibt aber gerade</button>
+  </div>
+  <div class="fb" hidden data-ok="Beide Schichten dehnen sich gleich aus, also zieht nichts den Streifen zur Seite. Die Biegung entsteht nur durch den Unterschied zwischen den Metallen." data-no="Die Biegung entsteht durch den Unterschied: Eine Schicht dehnt sich mehr aus als die andere. Zwei Schichten aus demselben Stahl dehnen sich gleich aus, der Streifen wird nur länger."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Gerader Streifen statt Scheibe</h2>
+  <p>Jemand hat statt der Scheibe einen geraden Bimetallstreifen eingebaut, der sich gleichmäßig biegt und den Kontakt langsam öffnet. Was ist daran schlechter?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Der Kontakt öffnet sich langsam, die Abschaltung ist unsicher</button>
+    <button class="opt">Der Streifen spürt den heißen Dampf gar nicht</button>
+    <button class="opt">Der Wasserkocher schaltet sich gleich nach dem Einschalten ab</button>
+  </div>
+  <div class="fb" hidden data-ok="Auch der Streifen spürt den Dampf, aber der Kontakt ginge langsam auf und stünde eine Weile nur knapp offen. Die springende Scheibe trennt den Strom schnell und sicher." data-no="Der Streifen spürt den Dampf und reagiert auch nicht sofort. Das Problem ist das Tempo: Der Kontakt ginge nur langsam auf. Die springende Scheibe trennt den Strom schnell und sicher."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Den ersten vollautomatischen Wasserkocher, das Modell K1, brachte die britische Firma Russell Hobbs 1955 auf den Markt. Er schaltete sich nach dem Aufkochen selbst ab. Ein ähnliches Prinzip, Dampf und Bimetall, arbeitet bis heute in Wasserkochern.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Wasserkocher hat keine Geheimnisse mehr vor dir."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Bimetall sind zwei verbundene Metalle, die sich beim Erwärmen unterschiedlich ausdehnen. Darum biegen sie sich. Zwei Schichten desselben Metalls würden sich nicht biegen.</li>
+    <li>Die Bimetallscheibe biegt sich nicht gleichmäßig, sondern springt plötzlich um. So öffnet sie den Kontakt schnell und sicher und trennt den Strom.</li>
+    <li>Das Signal „Wasser kocht“ gibt der Dampf: Er strömt durch das Röhrchen zur Scheibe. Bei offenem Deckel entweicht er und der Wasserkocher schaltet vielleicht nicht ab.</li>
+    <li>Die Scheibe springt unter 100 °C um. Darum klappt es auch in den Bergen, solange das Wasser über der Schwelle der Scheibe kocht. Den leeren Wasserkocher schaltet das zweite Bimetall unter dem Boden ab.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>2–3 kW Leistung, Heizelement im Boden, Bimetall durch Dampf aus dem Röhrchen erwärmt, Schwelle deutlich unter 100 °C und Funktion in den Bergen, Russell Hobbs K1 (1955): https://en.wikipedia.org/wiki/Kettle</p>
+    <p>Bimetall: zwei Metalle mit unterschiedlicher Wärmeausdehnung, Stahl mit Kupfer oder Messing: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Dampfschalter des Wasserkochers: Öffnung für den Dampf, gewölbte Bimetallscheibe, die umspringt und die Kontakte öffnet, Rücksprung etwa 30 °C unter der Schwelle, Handtaste: https://patents.google.com/patent/US6914514</p>
+    <p>Die Bimetallscheibe springt um und öffnet die Kontakte: https://patents.google.com/patent/US6914514</p>
+    <p>Schutz vor dem Heizen ohne Wasser: Bimetalle am Heizelement, das zweite als Reserve bei höherer Temperatur: https://patents.google.com/patent/US4539468A/en</p>
+    <p>Der Deckel sollte richtig geschlossen sein (Tipp für einen Wasserkocher, der sich nicht abschaltet): https://help.dualit.com/en-US/classic-kettle-support-255899</p>
+    <p>Spezifische Wärmekapazität von Wasser etwa 4,2 kJ pro Kilogramm und Grad: https://en.wikipedia.org/wiki/Specific_heat_capacity</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const BRASS="#C9A45C", STEEL="#9AA2AC";
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// ---------- czajnik w przekroju (układ lokalny, przesuwany o oy) ----------
+const KB={top:70,bot:250,lt:100,rt:224,lb:84,rb:240,wl:128};
+const leftX=y=>KB.lt+(KB.lb-KB.lt)*(y-KB.top)/(KB.bot-KB.top);
+const rightX=y=>KB.rt+(KB.rb-KB.rt)*(y-KB.top)/(KB.bot-KB.top);
+const TUBE={x:246,y0:92,y1:222}, DISC={x:258,y:222}, HINGE={x:218,y:66};
+function waterColor(T){ const f=clamp((T-20)/80,0,1);
+  return `rgba(${Math.round(90+134*f)},${Math.round(139-17*f)},${Math.round(200-140*f)},${.35-.15*f})`; }
+// s: {tw, steam(0..1), bub(0..1), on, lidOpen, ts, ph}
+function drawKettle(ctx,oy,s){
+  ctx.save(); ctx.translate(0,oy);
+  // uchwyt z otworem
+  emboss(ctx,rr(214,80,84,166,18),C.shell,5);
+  ctx.fillStyle=C.bg; ctx.fill(rr(256,104,26,92,10));
+  // dziobek
+  const sp=new Path2D(); sp.moveTo(101,82); sp.lineTo(56,62); sp.lineTo(50,70); sp.lineTo(leftX(110),110); sp.closePath(); emboss(ctx,sp,C.shell,4);
+  // korpus
+  const body=new Path2D(); body.moveTo(KB.lt,KB.top); body.lineTo(KB.rt,KB.top); body.lineTo(KB.rb,KB.bot); body.lineTo(KB.lb,KB.bot); body.closePath();
+  emboss(ctx,body,C.shell,6);
+  const inn=new Path2D(); inn.moveTo(KB.lt+8,KB.top+6); inn.lineTo(KB.rt-8,KB.top+6); inn.lineTo(KB.rb-8,KB.bot-8); inn.lineTo(KB.lb+8,KB.bot-8); inn.closePath();
+  ctx.fillStyle=C.cavity; ctx.fill(inn);
+  // woda i bąbelki
+  ctx.save(); ctx.clip(inn); ctx.fillStyle=waterColor(s.tw); ctx.fillRect(0,KB.wl,360,KB.bot);
+  ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(0,KB.wl); ctx.lineTo(360,KB.wl); ctx.stroke();
+  const nb=Math.round(16*s.bub), range=KB.bot-14-KB.wl;
+  const hs=n=>{ const v=Math.sin(n*127.1+311.7)*43758.5453; return v-Math.floor(v); };
+  for(let i=0;i<nb;i++){ const y=KB.bot-14-((hs(i)*range+s.ph*38)%range), l=leftX(y)+16, r=rightX(y)-16;
+    const x=l+hs(i+50)*(r-l), rad=2+Math.floor(hs(i+90)*3);
+    ctx.beginPath(); ctx.arc(x,y,rad,0,7); ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=1.4; ctx.stroke(); }
+  ctx.restore();
+  // rurka na parę: od góry wnętrza przez ściankę w dół uchwytu do wyłącznika
+  const tube=new Path2D(); tube.moveTo(KB.rt-14,TUBE.y0); tube.lineTo(TUBE.x,TUBE.y0); tube.lineTo(TUBE.x,TUBE.y1); tube.lineTo(DISC.x-4,TUBE.y1);
+  ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.strokeStyle=C.edge; ctx.lineWidth=8; ctx.stroke(tube);
+  ctx.strokeStyle=s.steam>.05&&!s.lidOpen?`rgba(255,255,255,${.4+.6*s.steam})`:C.cavity; ctx.lineWidth=5; ctx.stroke(tube);
+  // wyłącznik z krążkiem i przyciskiem
+  emboss(ctx,rr(250,204,46,36,8),"#C9CFD6",3);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(254,212,30,20,5));
+  const hot=s.ts>=85||!s.on, bul=hot?-5:4;
+  ctx.beginPath(); ctx.moveTo(DISC.x,DISC.y); ctx.quadraticCurveTo(DISC.x+11,DISC.y+bul*2,DISC.x+22,DISC.y);
+  ctx.strokeStyle=hot?C.accent:STEEL; ctx.lineWidth=3; ctx.stroke();
+  emboss(ctx,rr(294,s.on?212:218,14,14,4),s.on?C.accent:C.edge,2);
+  // pokrywa
+  ctx.save(); ctx.translate(HINGE.x,HINGE.y); if(s.lidOpen) ctx.rotate(.55);
+  emboss(ctx,rr(-114,-6,118,11,5),C.shell,3); emboss(ctx,rr(-68,-14,24,10,4),"#C9CFD6",2); ctx.restore();
+  // podstawa z grzałką
+  emboss(ctx,rr(KB.lb-6,KB.bot,KB.rb-KB.lb+12,26,8),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(KB.lb+8,KB.bot+5,KB.rb-KB.lb-16,15,5));
+  ctx.fillStyle=s.on?C.hot:C.metal; ctx.fill(rr(KB.lb+16,KB.bot+9,KB.rb-KB.lb-32,7,3.5));
+  // para
+  if(s.steam>.03){ const a=clamp(s.steam,0,1);
+    for(let i=0;i<4;i++){ const x0=122+i*20, top=s.lidOpen? Math.max(KB.top-40,1+(x0-124)*.69+12) : KB.top+16;
+      ctx.beginPath(); ctx.moveTo(x0,KB.wl-4);
+      for(let y=KB.wl-4;y>=top;y-=4) ctx.lineTo(x0+4*Math.sin((y+s.ph*30+i*9)/9),y);
+      ctx.strokeStyle=`rgba(255,255,255,${.95*a})`; ctx.lineWidth=3; ctx.stroke(); }
+    if(!s.lidOpen&&a>.3) arrow(ctx,190,KB.top+20,KB.rt-16,TUBE.y0,C.accent,2);
+    if(s.lidOpen&&a>.3) arrow(ctx,112,KB.top-4,112,KB.top-34,"rgba(94,104,118,.7)",2); }
+  ctx.restore(); }
+
+// ---------- haczyk: animacja gotowania i „pstryk” ----------
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return; const c=t%7;
+  const on=c<4.2, bub=on?clamp((c-1)/2.4,0,1):clamp(1-(c-4.2)/1.5,0,1), steam=on?clamp((c-2.6)/1,0,1):clamp(1-(c-4.2)/2,0,1);
+  drawKettle(ctx,14,{tw:on?20+80*clamp(c/3.4,0,1):100,steam,bub,on,lidOpen:false,ts:on?0:90,ph:t});
+  if(!on&&c<5.6) text(ctx,"KLACK!",300,62,{size:15,weight:800,align:"center",color:C.accent}); }
+
+// ---------- części ----------
+function drawParts(cv){ const ctx=setup(cv); if(!ctx) return;
+  drawKettle(ctx,14,{tw:20,steam:0,bub:0,on:true,lidOpen:false,ts:20,ph:0});
+  text(ctx,"Wasser",160,200,{size:12.5,color:C.sub,align:"center"});
+  callout(ctx,"Deckel",64,30,124,76);
+  callout(ctx,"Dampfröhrchen",298,30,TUBE.x,140);
+  callout(ctx,"Heizung im Boden",82,326,110,276);
+  callout(ctx,"Schalter mit Scheibe",268,326,273,256); }
+
+// ---------- bimetal: pasek i krążek ----------
+const SNAP=85, BACK=55; let snapped=false;
+function drawBi(cv,T){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"STREIFEN: ZWEI METALLE",22,16,{size:12.5,weight:700,color:C.sub});
+  // pasek: łuk o krzywiźnie rosnącej z temperaturą (ugięcie powiększone)
+  const L=220, k=Math.max(1e-6,(T-20)/90*0.00207), X0=64, Y0=60, TH=7;
+  const pt=(s,o)=>{ const th=k*s; return [X0+Math.sin(th)/k - o*Math.sin(th), Y0+(1-Math.cos(th))/k + o*Math.cos(th)]; };
+  const layer=(o1,o2,col)=>{ ctx.beginPath(); for(let s=0;s<=L;s+=5){ const [x,y]=pt(s,o1); s?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    for(let s=L;s>=0;s-=5){ const [x,y]=pt(s,o2); ctx.lineTo(x,y); } ctx.closePath(); ctx.fillStyle=col; ctx.fill(); };
+  layer(-TH,0,BRASS); layer(0,TH,STEEL);
+  emboss(ctx,rr(38,44,28,34,5),C.darkpart,3);
+  ctx.fillStyle=BRASS; ctx.fill(rr(30,128,12,12,3)); text(ctx,"Messing: wächst mehr",48,134,{size:12.5});
+  ctx.fillStyle=STEEL; ctx.fill(rr(30,150,12,12,3)); text(ctx,"Stahl: wächst weniger",48,156,{size:12.5});
+  ctx.strokeStyle="rgba(94,104,118,.25)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,176); ctx.lineTo(340,176); ctx.stroke();
+  // krążek zatrzaskowy w przekroju
+  text(ctx,"SPRUNGSCHEIBE UND KONTAKT",22,192,{size:12.5,weight:700,color:C.sub});
+  const DX=200, RIM=286, HW=58, bul=snapped? -10 : 10-3*clamp((T-20)/(SNAP-20),0,1), cy=RIM+bul;
+  emboss(ctx,rr(DX-HW-8,RIM,12,18,3),"#C9CFD6",2); emboss(ctx,rr(DX+HW-4,RIM,12,18,3),"#C9CFD6",2);
+  for(const [o,col] of [[-3,snapped?C.accent:BRASS],[3,STEEL]]){ ctx.beginPath(); ctx.moveTo(DX-HW,RIM+o); ctx.quadraticCurveTo(DX,RIM+2*bul+o,DX+HW,RIM+o);
+    ctx.strokeStyle=col; ctx.lineWidth=5; ctx.lineCap="round"; ctx.stroke(); }
+  // popychacz i ramię styku (zawias po lewej)
+  const ROD=60, rodTop=cy-3-ROD, AX=60, AY=228, lift=Math.max(0,AY+2-rodTop), ang=Math.atan2(-lift,DX-AX);
+  emboss(ctx,rr(DX-4,rodTop,8,ROD,3),C.metal,2);
+  const TIP=292, tipY=AY+(TIP-AX)*Math.tan(ang);
+  ctx.beginPath(); ctx.moveTo(AX,AY); ctx.lineTo(TIP,tipY); ctx.strokeStyle=C.darkpart; ctx.lineWidth=4; ctx.lineCap="round"; ctx.stroke();
+  emboss(ctx,rr(36,AY-12,26,24,5),C.darkpart,2);
+  emboss(ctx,rr(TIP-6,AY+7,12,40,3),C.darkpart,2);
+  const closed=lift<3;
+  ctx.beginPath(); ctx.arc(TIP,tipY+4,4,0,7); ctx.fillStyle=closed?C.accent:C.metal; ctx.fill();
+  ctx.beginPath(); ctx.arc(TIP,AY+8,4,0,7); ctx.fillStyle=closed?C.accent:C.metal; ctx.fill();
+  callout(ctx,"Kontakt",330,262,TIP+5,AY+8);
+  const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+  dot(20,326,closed?C.ok:C.bad); text(ctx,(closed?"Strom: fließt":"Strom: aus").toUpperCase(),30,326,{size:12.5,weight:700});
+  text(ctx,`Z. B. Schwelle: ${SNAP} °C`.toUpperCase(),342,326,{size:12.5,weight:700,align:"right",color:C.sub});
+  return closed; }
+
+// ---------- para: symulacja czasu grzania ----------
+// 1 litr, 2 kW, bez strat: woda rośnie o ok. 0,48 °C na sekundę
+function simulate(tEnd,lidOpen){ let tw=20, ts=20, steam=0, on=true, tOff=-1; const dt=.5;
+  for(let t=0;t<tEnd;t+=dt){
+    if(on) tw=Math.min(100,tw+2000/4186*dt); else tw=Math.max(20,tw-.02*dt);
+    const boiling=on&&tw>=100, target=boiling?1:(on?clamp((tw-80)/20,0,1)*.15:0);
+    steam+=(target-steam)*Math.min(1,dt/(on?4:12));
+    const env=20+(lidOpen?45:85)*steam; ts+=(env-ts)*dt/(env>ts?4:30);
+    if(on&&ts>=SNAP){ on=false; tOff=t; } }
+  const bub=on?clamp((tw-75)/25,0,1):clamp(steam,0,1);
+  return {tw,ts,steam,on,tOff,bub}; }
+function drawSteam(cv,t,lidOpen){ const ctx=setup(cv); if(!ctx) return; const r=simulate(t,lidOpen);
+  const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+  dot(20,14,r.on?C.hot:C.edge); text(ctx,(r.on?"Heizung: an":"Heizung: aus").toUpperCase(),30,14,{size:12.5,weight:700});
+  text(ctx,("Dampf: "+(r.steam<.05?"keiner":r.steam<.4?"wenig":"viel")).toUpperCase(),342,14,{size:12.5,weight:700,align:"right"});
+  drawKettle(ctx,30,{tw:r.tw,steam:r.steam,bub:r.bub,on:r.on,lidOpen,ts:r.ts,ph:t});
+  const y0=314; inset(ctx,8,y0,344,58,16);
+  const bar=(label,v,y,mark)=>{ text(ctx,label,22,y,{size:12.5,weight:700,color:C.sub});
+    const x0=96, w=188, f=clamp((v-20)/90,0,1); ctx.fillStyle="rgba(94,104,118,.18)"; ctx.fill(rr(x0,y-4,w,8,4));
+    ctx.fillStyle=C.accent; ctx.fill(rr(x0,y-4,Math.max(8,w*f),8,4));
+    if(mark){ const mx=x0+w*(SNAP-20)/90; ctx.fillStyle=C.ink; ctx.fillRect(mx-1,y-8,2,16); }
+    text(ctx,`${Math.round(v)} °C`,342,y,{size:12.5,weight:700,align:"right",mono:true}); };
+  bar("WASSER",r.tw,y0+18,false); bar("SCHEIBE",r.ts,y0+40,true);
+  return r; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,4.5); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-parts"]=()=>drawParts(document.getElementById("cv-parts"));
+
+const slBi=document.getElementById("sl-bi");
+function updBi(){ const T=+slBi.value, was=snapped;
+  if(!snapped&&T>=SNAP) snapped=true; else if(snapped&&T<=BACK) snapped=false;
+  if(was!=snapped) haptic(snapped?"success":"selection");
+  document.getElementById("ro-bi").textContent=`Temperatur des Metalls: ${T} °C`;
+  drawBi(document.getElementById("cv-bi"),T);
+  document.getElementById("tx-bi").textContent =
+    snapped&&T>=SNAP ? "Sprung! Die Scheibe hat sich plötzlich zur anderen Seite gewölbt. Der Stößel hat den Arm angehoben und den Kontakt geöffnet: Es fließt kein Strom."
+    : snapped ? `Die Scheibe kühlt ab, springt aber noch nicht zurück. Das tut sie erst bei etwa ${BACK} °C. Der Streifen oben wird dagegen gleichmäßig wieder gerade.`
+    : T<=22 ? "Wisch auf der Zeichnung nach rechts und erhitze das Metall. Achte auf den Streifen oben und die Scheibe unten."
+    : T<60 ? "Messing dehnt sich mehr aus als Stahl, darum biegt sich der Streifen gleichmäßig (in der Zeichnung stärker als in echt). Die Scheibe bewegt sich kaum."
+    : "Die Scheibe ist kurz vor der Schwelle. Sie spannt sich und wird etwas flacher, hält aber noch ihre Form. Der Kontakt ist noch geschlossen."; }
+K.bind("sl-bi",updBi); K.onShow["s-bimetal"]=updBi;
+
+const slSteam=document.getElementById("sl-steam"); let wasOn=true;
+const lidOpen=K.toggle("tg-lid",["Deckel öffnen","Deckel schließen"],()=>{ wasOn=true; updSteam(); });
+function updSteam(){ const t=+slSteam.value, open=lidOpen(); const r=drawSteam(document.getElementById("cv-steam"),t,open); if(!r) return;
+  document.getElementById("ro-steam").textContent=`Zeit ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} · Wasser ${Math.round(r.tw)} °C`;
+  if(wasOn&&!r.on) haptic("success"); wasOn=r.on;
+  const boiling=r.on&&r.tw>=100;
+  document.getElementById("tx-steam").textContent =
+    !r.on ? `Klack! Der Dampf hat die Scheibe auf ${SNAP} °C erwärmt, sie ist umgesprungen und hat den Kontakt geöffnet. Die Heizung ist aus und der Dampf verzieht sich langsam.`
+    : boiling&&open ? "Das Wasser kocht, aber der Deckel ist offen. Der Dampf entweicht oben, ins Röhrchen gelangt zu wenig. Die Scheibe erreicht die Schwelle nicht und das Wasser kocht weiter."
+    : boiling ? "Das Wasser kocht. Es gibt viel Dampf, er sammelt sich unter dem Deckel und strömt durch das Röhrchen auf die Scheibe. Sie wird schnell heiß."
+    : r.tw>80 ? `Das Wasser hat ${Math.round(r.tw)} °C. Die ersten Bläschen erscheinen, aber noch gibt es wenig Dampf und die Scheibe wird kaum warm.`
+    : t<3 ? "Wisch auf der Zeichnung nach rechts: Die Zeit vergeht, das Wasser wird heiß. Tippe auf den Deckel, um ihn zu öffnen."
+    : `Das Wasser hat ${Math.round(r.tw)} °C. Es gibt fast keinen Dampf, also bleibt die Scheibe kühl.`; }
+K.hot("cv-steam",[{x:96,y:30,w:132,h:80,tap:()=>document.getElementById("tg-lid").click(),hides:["tg-lid"],hint:"Tippe auf den Deckel"}]);
+K.bind("sl-steam",v=>updSteam()); K.onShow["s-steam"]=()=>{ wasOn=simulate(+slSteam.value,lidOpen()).on; updSteam(); };
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Toaster</title>
+<script type="application/json" id="meta">{"number":20,"slug":"toaster","title":{"pl":"Toster","en":"Toaster","de":"Toaster"},"release_date":"2026-12-20","icon":"heater.vertical.fill","category":"Küche","tell":"Die zweite Toastrunde wird dunkler, weil die Uhr nicht weiß, dass der Toaster schon heiß ist."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #020 · Küche</p>
+  <h1>Woher weiß der Toaster, wann er die Scheibe auswerfen soll?</h1>
+  <p>Du drückst den Hebel runter, und er bleibt unten. Nach einer Weile springt die Scheibe mit einem Klack heraus. Drinnen gibt es meist weder Kamera noch Motor, und trotzdem wählt der Toaster selbst den Moment.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Toaster im Querschnitt mit zwei Scheiben und glühenden Drähten"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Der Toaster sieht die Farbe des Brots nicht. Was entscheidet in ihm, dass die Scheibe jetzt raus soll?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Er wiegt die Scheibe: Trockenes Brot ist leichter und löst ihn aus</button>
+    <button class="opt" data-i="1">Er zählt die Zeit ab und lässt dann die Raste mit der Scheibe los</button>
+    <button class="opt" data-i="2">Er wartet, bis die Drähte abkühlen und nicht mehr festhalten</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Drehregler darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Ein Draht, der glüht</h2>
+  <p>Auf beiden Seiten der Scheibe läuft ein dünner Draht, gewickelt auf Plättchen aus Glimmer. Glimmer ist ein Mineral, das keinen Strom leitet und hohe Temperaturen aushält.</p>
+  <p>Der Draht besteht aus Nichrom, einer Legierung aus Nickel und Chrom. Es hat einen hohen elektrischen Widerstand. So hat schon ein kurzer, dünner Draht den richtigen Widerstand zum Heizen: Der Strom aus der Steckdose bringt ihn zum Rotglühen. Heißes Nichrom überzieht sich mit einer schützenden Oxidschicht und übersteht deshalb viele Heizvorgänge.</p>
+  <p>Der glühende Draht sendet Infrarotstrahlung aus: Licht, das das Auge nicht sieht, die Haut aber als Wärme spürt, wie am Lagerfeuer. Es trifft direkt aufs Brot und heizt vor allem dessen Oberfläche.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.72" aria-label="Querschnitt eines Toasterschlitzes: Drähte auf Glimmerplättchen heizen die Scheibe mit Strahlung"></canvas></div>
+  <p class="sub">Ein Toaster für zwei Scheiben nimmt meist 600 bis 1200 W auf. Die Drähte stehen unter Spannung, deshalb steckt man keine Metallgegenstände in den Toaster.</p>
+  <details><summary>Mehr dazu: warum Nichrom</summary><div>
+    <p>Typisches Nichrom besteht zu 80 % aus Nickel und zu 20 % aus Chrom. Sein spezifischer Widerstand ist etwa 66-mal so groß wie der von Kupfer. So hat ein kurzer, dünner Draht den richtigen Widerstand zum Heizen.</p>
+    <p>Beim Rotglühen überzieht es sich mit einer dünnen Schicht Chromoxid. Diese Schicht schützt das Metall vor weiterer Oxidation, deshalb hält der Draht sehr viele Heizvorgänge aus.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-brown" hidden>
+  <h2>Erst Dampf, dann braun</h2>
+  <p>Brot enthält viel Wasser. Solange die Oberfläche der Scheibe feucht ist, verdunstet Wasser und lässt sie nicht über 100 °C heiß werden. Diese Phase dauert am längsten.</p>
+  <p>Ist die Oberfläche trocken, wird sie schnell heißer. Ab etwa 140 °C reagieren Zucker und Eiweiße im Brot miteinander. Es entstehen braune, duftende Stoffe. Das ist die Maillard-Reaktion (sprich „Majar“).</p>
+  <p>Bei noch höherer Temperatur beginnen die Stoffe im Brot zu zerfallen, und die Scheibe wird schwarz.</p>
+  <div class="card"><canvas id="cv-brown" data-h="0.95" aria-label="Farbe der Scheibe und Temperatur ihrer Oberfläche beim Toasten"></canvas></div>
+  <div class="center"><span class="readout" id="ro-brown">Zeit: 0 s</span></div>
+  <input type="range" id="sl-brown" min="0" max="240" step="5" value="0" aria-label="Toastzeit">
+  <div class="scale"><span>0 s</span><span>120 s</span><span>240 s</span></div>
+  <p class="sub" id="tx-brown" style="margin-top:12px;min-height:6em">Zieh den Punkt im Diagramm nach rechts: So siehst du, wie sich die Oberflächentemperatur und die Farbe der Scheibe ändern.</p>
+  <p class="note">Das Diagramm ist ein Beispiel. Die Zeiten hängen vom Toaster und vom Brot ab.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-latch" hidden>
+  <h2>Raste und Feder</h2>
+  <p>Die Scheibe steht auf dem Schlitten, einer beweglichen Ablage, die mit dem Hebel verbunden ist. Eine Feder zieht den Schlitten die ganze Zeit nach oben.</p>
+  <p>Drückst du den Hebel ganz runter, schließt du einen Kontakt, also den Stromkreis. Strom fließt zu den Drähten und zum Elektromagneten, einer Spule (aufgewickeltem Draht), die mit Strom wie ein Magnet wirkt. Er zieht ein Blech am Schlitten an und hält ihn unten.</p>
+  <p>Bei vielen Toastern reicht es, dem Elektromagneten den Strom abzudrehen: Dann schleudert die Feder den Schlitten nach oben. Unterwegs öffnet der Schlitten den Kontakt, und die Drähte hören auf zu heizen.</p>
+  <div class="card"><canvas id="cv-latch" data-h="1.04" aria-label="Querschnitt des Mechanismus: Schlitten, Feder, Elektromagnet und Hebel"></canvas></div>
+  <button class="chip" id="tg-latch" aria-pressed="false">Drück den Hebel</button>
+  <p class="sub" id="tx-latch" style="margin-top:12px;min-height:6em">Der Schlitten ist oben. Die Feder ist fast entspannt. Zieh den Hebel nach unten und tippe dann auf den Elektromagneten.</p>
+  <p class="sub">Ältere Toaster hatten statt des Elektromagneten eine mechanische Raste. Das Prinzip ist dasselbe: Etwas hält fest, und die Feder wartet.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-timer" hidden>
+  <h2>Der Drehregler stellt die Zeit ein</h2>
+  <p>Wann der Elektromagnet den Strom verliert, entscheidet eine einfache Elektronik. Ihr Herz ist ein Kondensator: ein Bauteil, das elektrische Ladung sammelt wie ein Behälter Wasser.</p>
+  <p>Der Kondensator lädt sich über einen Widerstand, ein Bauteil, das den Strom begrenzt. Ist er bis zu einem festen Wert (der Schwelle) geladen, schaltet die Elektronik den Magnetstrom ab, und die Scheibe springt heraus.</p>
+  <p>Der Drehregler ist ein Widerstand, den du von Hand verstellst. Mehr Widerstand heißt langsameres Laden, also bleibt die Scheibe länger drin.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Der Toaster schaut nicht aufs Brot, sondern misst nur die Zeit ab. Probier es mit dem Drehregler." data-no="Dein Tipp: „{typ}“. Der Toaster wiegt die Scheibe nicht und wartet auch nicht auf die Drähte. Die Raste löst nach einer Zeit, die der Kondensator abmisst. Probier es mit dem Drehregler."></div>
+  <div class="card"><canvas id="cv-timer" data-h="0.95" aria-label="Drehregler, Widerstand und Laden des Kondensators bis zur Schwelle"></canvas></div>
+  <div class="center"><span class="readout" id="ro-timer">Drehregler: 3</span></div>
+  <input type="range" id="sl-timer" min="1" max="7" step="1" value="3" aria-label="Stellung des Drehreglers">
+  <div class="scale"><span>1</span><span>4</span><span>7</span></div>
+  <p class="sub" id="tx-timer" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Die Zeiten im Diagramm sind Beispiele.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-second" hidden>
+  <h2>Die zweite Runde</h2>
+  <p>Die Uhr allein weiß nicht, dass der Toaster schon heiß ist. Die zweite Runde startet in einem warmen Inneren, erreicht schneller die Bräunung und wird bei gleicher Zeit dunkler.</p>
+  <p>Deshalb hängt die Zeit bei vielen Toastern auch von der Wärme ab. Bei manchen sitzt neben der Scheibe ein Bimetall, ein Streifen aus zwei Metallen, der sich durch Wärme biegt. Bei anderen gibt es einen Thermistor: einen Widerstand, dessen Wert sich mit der Temperatur ändert. In einem warmen Toaster beenden beide das Toasten früher.</p>
+  <div class="card"><canvas id="cv-second" data-h="0.56" aria-label="Erste und zweite Runde: mit reiner Uhr und mit Wärmefühler"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Toaster funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Brot aus dem Gefrierfach</h2>
+  <p>Du steckst eine Scheibe direkt aus dem Gefrierfach in einen Toaster mit reiner Uhr und stellst den Regler wie immer ein. Wie wird sie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Dunkler, weil Kälte das Bräunen beschleunigt</button>
+    <button class="opt">Genauso, weil die Toastzeit gleich geblieben ist</button>
+    <button class="opt">Heller, weil Auftauen und Verdunsten länger dauern</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Eis muss schmelzen und das Wasser verdunsten, bevor die Oberfläche über 100 °C kommt. Zum Bräunen bleibt weniger Zeit." data-no="Die Zeit ist gleich, aber Eis und Wasser fressen mehr davon. Solange die Oberfläche feucht ist, kommt sie nicht über 100 °C, also bleibt weniger Zeit zum Bräunen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Toaster ohne Stecker</h2>
+  <p>Ein Toaster mit Elektromagnet ist nicht eingesteckt. Du drückst den Hebel ganz runter und lässt los. Was passiert?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Der Hebel geht sofort wieder hoch</button>
+    <button class="opt">Er bleibt unten, bis du ihn anhebst</button>
+    <button class="opt">Er bleibt bis zum Ende der Zeit unten</button>
+  </div>
+  <div class="fb" hidden data-ok="Ohne Strom ist der Elektromagnet kein Magnet und hält den Schlitten nicht. Die Feder schleudert ihn sofort nach oben." data-no="Den Schlitten hält der Elektromagnet, und der wirkt nur mit Strom. Ohne Strom hält nichts, also schleudert die Feder ihn sofort nach oben."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Regler von 2 auf 6</h2>
+  <p>Du drehst den Regler von 2 auf 6. Was ändert sich im Toaster?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Der Kondensator lädt schneller, die Scheibe kommt früher</button>
+    <button class="opt">Mehr Widerstand bremst das Laden, die Scheibe bleibt länger</button>
+    <button class="opt">Die Drähte heizen stärker, die Zeit bleibt gleich</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Regler ändert den Widerstand. Mehr Widerstand heißt langsameres Laden, also erreicht die Spannung die Schwelle später." data-no="Der Regler ändert nicht die Leistung der Drähte. Er ändert den Widerstand: Je größer er ist, desto langsamer lädt der Kondensator und desto später löst die Raste."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Toast um Toast</h2>
+  <p>Ein Toaster hat nur die Uhr mit Kondensator, keinen Wärmefühler. Du machst zwei Runden direkt nacheinander mit gleicher Einstellung. Wie wird die zweite?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Heller, weil die Drähte schon müde sind</button>
+    <button class="opt">Genauso, weil die Zeit identisch ist</button>
+    <button class="opt">Dunkler, weil das Innere aufgeheizt ist</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Uhr misst dieselbe Zeit ab, aber ein warmer Toaster bringt die Scheibe schneller zum Bräunen. Ein Wärmefühler würde die Zeit verkürzen." data-no="Die Zeit ist gleich, der Toaster aber nicht. Das warme Innere bringt die Scheibe schneller zum Bräunen, also wird sie dunkler."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Weiche Mitte</h2>
+  <p>Der Toast hat eine knusprige, braune Kruste, innen ist er weich und hell. Warum ist die Mitte nicht braun geworden?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Das Wasser innen lässt sie nicht über 100 °C</button>
+    <button class="opt">Die Strahlung geht glatt durch die Mitte durch</button>
+    <button class="opt">In der Brotmitte gibt es weder Zucker noch Eiweiß</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Strahlung heizt vor allem die Oberfläche. Die Mitte bleibt feucht, und feuchtes Brot kommt nicht über etwa 100 °C. Zum Bräunen braucht es etwa 140 °C." data-no="Die Mitte hat dieselben Zutaten wie die Kruste. Sie ist aber feucht, und das Wasser lässt sie nicht über etwa 100 °C. Zum Bräunen braucht es etwa 140 °C."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Das Patent auf einen Toaster, der selbst den Strom abschaltet und die Scheiben hochschiebt, erhielt am 18. Oktober 1921 Charles Strite aus Minneapolis. Die Zeit maß ein Uhrwerk ab. Beim Runterdrücken des Hebels wurde seine Feder aufgezogen, und nach Ablauf löste die Uhr die Raste.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Toaster hat keine Geheimnisse mehr vor dir."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Der Nichromdraht hat einen hohen Widerstand. Der Strom bringt ihn zum Rotglühen, und er heizt das Brot mit Infrarotstrahlung, vor allem an der Oberfläche.</li>
+    <li>Solange die Oberfläche feucht ist, kommt sie nicht über etwa 100 °C. Das Bräunen, die Maillard-Reaktion, kommt ab etwa 140 °C schnell in Gang.</li>
+    <li>Bei vielen Toastern hält ein Elektromagnet den Schlitten unten, und die Feder wartet. Ohne Strom im Magneten springt der Schlitten hoch.</li>
+    <li>Der Regler ändert den Widerstand: Je größer, desto langsamer lädt der Kondensator und desto länger heizt der Toaster. Die Uhr allein weiß nicht, dass der Toaster heiß ist, deshalb wird die zweite Runde dunkler.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Nichromdraht, Strahlungswärme, Leistung 600–1200 W, Bimetall neben der Scheibe, Strites Patent vom 18.10.1921: https://en.wikipedia.org/wiki/Toaster</p>
+    <p>Zusammensetzung 80/20, spezifischer Widerstand etwa 66-mal größer als bei Kupfer, Chromoxidschicht: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Infrarotstrahlung vom glühenden Draht, Draht auf einem Glimmerplättchen: https://home.howstuffworks.com/toaster1.htm</p>
+    <p>Glimmer als hitzebeständiger elektrischer Isolator: https://en.wikipedia.org/wiki/Mica</p>
+    <p>Erst trocknet die Oberfläche (Wasser hält sie unter 100 °C), dann bräunt sie; das Trocknen dauert länger: https://patents.google.com/patent/US10682014B2/en</p>
+    <p>Maillard-Reaktion schnell ab etwa 140–165 °C, darüber zerfallen Stoffe: https://en.wikipedia.org/wiki/Maillard_reaction</p>
+    <p>Elektromagnet hält den Hebel, Feder hebt ihn: https://www.ifixit.com/Guide/2+-+Toasters+-+How+do+they+work-/132261; https://patents.google.com/patent/US6655262B2/en</p>
+    <p>Kondensator über einen Widerstand geladen, Drehregler als veränderbarer Widerstand: https://electronics.howstuffworks.com/toaster4.htm</p>
+    <p>Ein RC-Glied bestimmt die Zeit, ein Thermistor im Gehäuse verkürzt sie im heißen Toaster, der steigende Schlitten öffnet den Kontakt: https://patents.google.com/patent/US3431400A/en</p>
+    <p>Die zweite Runde im warmen Toaster wird dunkler: https://patents.google.com/patent/US5698123; https://patents.google.com/patent/US4296312</p>
+    <p>Strites Toaster: Uhrwerk, durch den Hebel aufgezogen, Raste und Feder: https://patents.google.com/patent/US1394450A/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const WIRE_COLD="#7D8590", WIRE_HOT="#F0703A", BREAD="#EFE2C4", CRUST="#C99A5B";
+
+// ---------- części wspólne ----------
+// płytka z miki z drutem; glow 0..1
+function heater(ctx,x,y0,y1,glow){
+  ctx.fillStyle="#EEE7D6"; ctx.fill(rr(x-3,y0,6,y1-y0,2)); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(rr(x-3,y0,6,y1-y0,2));
+  ctx.save(); if(glow>0){ ctx.shadowColor=`rgba(240,112,58,${.8*glow})`; ctx.shadowBlur=8*glow; }
+  ctx.strokeStyle=mix(WIRE_COLD,WIRE_HOT,glow); ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(let y=y0+7;y<=y1-6;y+=9){ ctx.beginPath(); ctx.moveTo(x-6,y); ctx.lineTo(x+6,y); ctx.stroke(); }
+  ctx.restore(); }
+// kromka z boku (wąska)
+function sliceSide(ctx,cx,y,h,w,color){ const p=rr(cx-w/2,y,w,h,5); ctx.fillStyle=color; ctx.fill(p); ctx.strokeStyle=CRUST; ctx.lineWidth=2; ctx.stroke(p); }
+// kromka od przodu
+function sliceFace(ctx,x,y,w,h,color){ const p=new Path2D(), r=w/2;
+  p.moveTo(x,y+h); p.lineTo(x,y+h*.32);
+  p.bezierCurveTo(x-w*.09,y,x+w*.38,y-h*.06,x+r,y+h*.1);
+  p.bezierCurveTo(x+w*.62,y-h*.06,x+w*1.09,y,x+w,y+h*.32);
+  p.lineTo(x+w,y+h); p.closePath();
+  ctx.fillStyle=color; ctx.fill(p); ctx.strokeStyle="rgba(150,105,55,.9)"; ctx.lineWidth=4; ctx.lineJoin="round"; ctx.stroke(p); }
+
+// ---------- haczyk: toster, kromki co chwilę wyskakują ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // ph: 0..1 cykl; 0–0.7 grzanie na dole, 0.7–0.9 wyskok, 0.9–1 powrót
+  let up=0, glow=0;
+  if(ph<.7){ up=0; glow=.6+.4*Math.sin(ph*40)*.5+.2; }
+  else if(ph<.9){ const t=(ph-.7)/.2; up=1-Math.pow(1-clamp(t*3,0,1),3); glow=0; }
+  else { up=1-smooth((ph-.9)/.1); glow=0; }
+  glow=clamp(glow,0,1);
+  const BODY={x:70,y:62,w:220,h:138}, TOPD=46, TOPU=14, top=lerp(TOPD,TOPU,up);
+  ctx.fillStyle="#C5CCD4"; ctx.fill(rr(92,196,30,10,4)); ctx.fill(rr(238,196,30,10,4));
+  emboss(ctx,rr(BODY.x,BODY.y,BODY.w,BODY.h,30),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(90,78,180,108,12));
+  if(glow>0){ ctx.fillStyle=`rgba(224,122,60,${.12*glow})`; ctx.fill(rr(90,78,180,108,12)); }
+  for(const x of [118,180,242]) heater(ctx,x,84,180,glow);
+  for(const x of [149,211]) sliceSide(ctx,x,top,126,22,BREAD);
+  // dźwignia na boku
+  const ly=lerp(176,96,up); ctx.fillStyle=C.darkpart; ctx.fillRect(286,ly-2,10,4); emboss(ctx,rr(294,ly-8,34,16,8),C.darkpart,3);
+}
+
+// ---------- szczelina: druty i promieniowanie ----------
+function drawHeat(cv){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(60,70,240,160,28),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(80,86,200,128,12)); ctx.fillStyle="rgba(224,122,60,.10)"; ctx.fill(rr(80,86,200,128,12));
+  const L=124, R=236; heater(ctx,L,92,208,1); heater(ctx,R,92,208,1);
+  sliceSide(ctx,180,46,160,30,BREAD);
+  for(const y of [112,144,176]){ arrow(ctx,L+10,y,161,y,C.hot,2); arrow(ctx,R-10,y,199,y,C.hot,2); }
+  callout(ctx,"Nichromdraht",90,24,L-6,97);
+  callout(ctx,"Scheibe",262,24,190,52);
+  callout(ctx,"Glimmerplatte",104,248,L,200);
+  callout(ctx,"Infrarot",262,248,218,176);
+}
+
+// ---------- brązowienie: czas → temperatura powierzchni i kolor ----------
+const TMAX=240;
+function surfT(t){ if(t<20) return 20+80*Math.sin(t/20*Math.PI/2); if(t<130) return 100;
+  const u=(t-130)/110; return 100+130*u*u*(2-u); }
+function phase(t){ return t<20?0:t<180?1:t<215?2:3; }
+function breadColor(t){ if(t<180) return BREAD; if(t<203) return mix(BREAD,"#D9A25A",(t-180)/23);
+  if(t<215) return mix("#D9A25A","#9A6434",(t-203)/12); return mix("#9A6434","#3A2A20",(t-215)/25); }
+const PHASES=["Aufheizen","Verdunsten","Bräunen","Verbrennen"];
+function drawBrown(cv,t){ const ctx=setup(cv); if(!ctx) return; const ph=phase(t);
+  sliceFace(ctx,36,46,100,112,breadColor(t));
+  // para
+  if(ph==1){ const a=.55; ctx.strokeStyle=`rgba(94,104,118,${a})`; ctx.lineWidth=2; ctx.lineCap="round";
+    for(const x of [62,86,110]){ ctx.beginPath(); ctx.moveTo(x,38); ctx.bezierCurveTo(x-8,30,x+8,22,x,10); ctx.stroke(); } }
+  if(ph==3){ ctx.strokeStyle="rgba(60,60,60,.45)"; ctx.lineWidth=2.5; ctx.lineCap="round";
+    for(const x of [70,102]){ ctx.beginPath(); ctx.moveTo(x,38); ctx.bezierCurveTo(x-8,30,x+8,22,x,10); ctx.stroke(); } }
+  PHASES.forEach((s,i)=>{ const y=48+i*32, on=i==ph;
+    ctx.beginPath(); ctx.arc(176,y,5,0,7); ctx.fillStyle=on?(i==3?C.bad:C.accent):C.edge; ctx.fill();
+    text(ctx,s,190,y,{size:14,weight:on?700:500,color:on?C.ink:C.sub}); });
+  // wykres
+  inset(ctx,8,176,344,158,16);
+  const x0=58,x1=334,yb=300,yt=196, X=s=>x0+s/TMAX*(x1-x0), Y=T=>yb-(T-20)/(240-20)*(yb-yt);
+  text(ctx,"OBERFLÄCHE DER SCHEIBE",22,190,{size:12,weight:700,color:C.sub});
+  ctx.fillStyle="rgba(224,122,60,.10)"; ctx.fillRect(x0,yt,x1-x0,Y(140)-yt);
+  ctx.setLineDash([4,4]); ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1;
+  for(const T of [100,140]){ ctx.beginPath(); ctx.moveTo(x0,Y(T)); ctx.lineTo(x1,Y(T)); ctx.stroke(); }
+  ctx.setLineDash([]);
+  text(ctx,"100 °C",x0-6,Y(100),{size:12,align:"right",color:C.sub});
+  text(ctx,"140 °C",x0-6,Y(140),{size:12,align:"right",color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.beginPath(); ctx.moveTo(x0,yt); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  text(ctx,"0 s",x0,316,{size:12,color:C.sub}); text(ctx,"120 s",X(120),316,{size:12,align:"center",color:C.sub}); text(ctx,"240 s",x1,316,{size:12,align:"right",color:C.sub});
+  const path=(a,b)=>{ ctx.beginPath(); for(let s=a;s<=b;s+=1){ const x=X(s),y=Y(surfT(s)); s==a?ctx.moveTo(x,y):ctx.lineTo(x,y); } };
+  path(0,TMAX); ctx.strokeStyle="rgba(94,104,118,.3)"; ctx.lineWidth=1.5; ctx.stroke();
+  if(t>0){ path(0,t); ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(X(t),Y(surfT(t)),5,0,7); ctx.fillStyle=ph==3?C.bad:C.accent; ctx.fill();
+  return ph; }
+
+// ---------- zaczep: sanki, sprężyna, elektromagnes ----------
+const CY_UP=150, CY_DOWN=290, ROD=250;
+function spring(ctx,x,y0,y1){ const n=10, a=9; ctx.beginPath(); ctx.moveTo(x,y0);
+  for(let i=1;i<=2*n;i++) ctx.lineTo(x+(i%2?a:-a),y0+(y1-y0)*i/(2*n+1)); ctx.lineTo(x,y1);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); }
+function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=lerp(CY_DOWN,CY_UP,up);
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=power?C.accent:C.edge; ctx.fill();
+  text(ctx,(power?"Magnet hat Strom: hält":"Magnet ohne Strom").toUpperCase(),30,14,{size:12.5,weight:700});
+  emboss(ctx,rr(20,70,272,268,24),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(34,84,178,240,12));
+  if(power){ ctx.fillStyle="rgba(224,122,60,.16)"; ctx.fill(rr(34,84,178,240,12)); }
+  ctx.fillStyle="rgba(211,215,220,.9)"; ctx.fill(rr(222,84,56,240,10));
+  // pręt prowadzący
+  ctx.strokeStyle=C.edge; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(ROD,88); ctx.lineTo(ROD,322); ctx.stroke();
+  // elektromagnes
+  const M={x:230,y:309,w:40,h:22}; emboss(ctx,rr(M.x,M.y,M.w,M.h,4),power?C.accent:"#9AA2AC",3);
+  ctx.strokeStyle=power?"rgba(255,255,255,.6)":"rgba(255,255,255,.45)"; ctx.lineWidth=1.5;
+  for(let x=M.x+6;x<M.x+M.w-3;x+=5){ ctx.beginPath(); ctx.moveTo(x,M.y+3); ctx.lineTo(x,M.y+M.h-3); ctx.stroke(); }
+  // sprężyna: od kotwicy do sanek
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(ROD-10,86,20,6,2)); spring(ctx,ROD,92,cy-14);
+  // kromka i sanki
+  sliceFace(ctx,64,cy-118,116,112,BREAD);
+  emboss(ctx,rr(52,cy-2,206,9,3),C.metal,2);
+  emboss(ctx,rr(ROD-12,cy-14,24,28,5),C.metal,3);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(ROD-10,cy+14,20,5,2));
+  // ramię dźwigni i uchwyt
+  ctx.fillStyle=C.darkpart; ctx.fillRect(ROD+12,cy-3,40,6); emboss(ctx,rr(292,cy-9,50,18,9),C.darkpart,3);
+  callout(ctx,"Feder",250,44,ROD-8,Math.min(110,(92+cy-14)/2));
+  callout(ctx,"Hebel",322,44,322,cy-10);
+  callout(ctx,"Schlitten",120,360,120,cy+8);
+  callout(ctx,"Elektromagnet",250,360,250,M.y+M.h);
+}
+
+// ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
+const tRel=n=>130+13*(n-1), THR=.8, TAX=300;
+function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
+  // pokrętło
+  const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);
+  for(let k=1;k<=7;k++){ const a=(135+(k-1)*45)*Math.PI/180;
+    text(ctx,String(k),kx+50*Math.cos(a),ky+50*Math.sin(a),{size:13,weight:k==n?800:500,align:"center",color:k==n?C.accent:C.sub}); }
+  const a=(135+(n-1)*45)*Math.PI/180; ctx.strokeStyle=C.accent; ctx.lineWidth=4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(kx+8*Math.cos(a),ky+8*Math.sin(a)); ctx.lineTo(kx+28*Math.cos(a),ky+28*Math.sin(a)); ctx.stroke();
+  text(ctx,"Regler",kx,140,{size:12.5,align:"center",color:C.sub});
+  // mierniki
+  const bar=(lab,y,f)=>{ text(ctx,lab,152,y,{size:12,weight:700,color:C.sub}); inset(ctx,152,y+12,188,16,8);
+    ctx.fillStyle=C.accent; ctx.fill(rr(154,y+14,Math.max(12,184*f),12,6)); };
+  bar("WIDERSTAND",34,(n-1)/6*.85+.15);
+  bar("ZEIT BIS ZUM AUSWURF",86,tr/TAX);
+  // wykres ładowania
+  inset(ctx,8,160,344,174,16);
+  const x0=50,x1=334,yt=198,yb=300, X=s=>x0+s/TAX*(x1-x0), Y=v=>yb-v*(yb-yt);
+  text(ctx,"SPANNUNG AM KONDENSATOR",22,176,{size:12,weight:700,color:C.sub});
+  text(ctx,`löst nach ${tr} s`,338,176,{size:12.5,weight:700,align:"right",color:C.accent});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-4); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x0,Y(THR)); ctx.lineTo(x1,Y(THR)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"Grenze",x0-6,Y(THR),{size:12,align:"right",color:C.sub});
+  // pozostałe położenia blado
+  for(let k=1;k<=7;k++){ if(k==n) continue; const tk=tRel(k), tu=tk/Math.log(1/(1-THR));
+    ctx.beginPath(); for(let s=0;s<=tk;s+=2){ const x=X(s),y=Y(1-Math.exp(-s/tu)); s==0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1.2; ctx.stroke(); }
+  ctx.beginPath(); for(let s=0;s<=tr;s+=1){ const x=X(s),y=Y(1-Math.exp(-s/tau)); s==0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(tr),Y(THR)); ctx.lineTo(X(tr),yb); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(X(tr),Y(THR),5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"0 s",x0,316,{size:12,color:C.sub}); text(ctx,"150 s",X(150),316,{size:12,align:"center",color:C.sub}); text(ctx,"300 s",x1,316,{size:12,align:"right",color:C.sub});
+}
+
+// ---------- druga partia ----------
+function drawSecond(cv){ const ctx=setup(cv); if(!ctx) return;
+  const cols=[{x:66,c:"#D9A25A",l1:"1. Runde",l2:""},{x:180,c:"#7A4C28",l1:"2. Runde,",l2:"nur Uhr"},{x:294,c:"#D29A55",l1:"2. Runde,",l2:"Wärmefühler"}];
+  cols.forEach((k,i)=>{ sliceFace(ctx,k.x-40,22,80,92,k.c);
+    text(ctx,k.l1,k.x,142,{size:12.5,weight:700,align:"center",color:i==1?C.bad:C.ink});
+    if(k.l2) text(ctx,k.l2,k.x,160,{size:12.5,weight:500,align:"center",color:C.sub}); });
+  text(ctx,"Gleiche Zeit am Regler",180,190,{size:12.5,weight:600,align:"center",color:C.sub}); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/4500)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,.3); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-heat"]=()=>drawHeat(document.getElementById("cv-heat"));
+
+const TX_BROWN=[
+  "Die Oberfläche heizt sich schnell auf. Noch ist nichts zu sehen.",
+  "Das Wasser an der Oberfläche verdunstet. Solange sie feucht ist, bleibt sie bei etwa 100 °C, und die Scheibe ändert sich nicht.",
+  "Die Oberfläche ist trocken und hat etwa 140 °C erreicht. Die Maillard-Reaktion beginnt: Die Scheibe wird braun und duftet.",
+  "Zu lange. Die Stoffe im Brot zerfallen, die Scheibe wird schwarz und bitter."];
+let lastPh=-1; const slBrown=document.getElementById("sl-brown");
+function updBrown(){ const t=+slBrown.value; document.getElementById("ro-brown").textContent=`Zeit: ${t} s`;
+  const ph=drawBrown(document.getElementById("cv-brown"),t); if(ph===undefined) return;
+  if(lastPh>=0&&ph!=lastPh) haptic("selection"); lastPh=ph;
+  document.getElementById("tx-brown").textContent = t==0 ? "Zieh den Punkt im Diagramm nach rechts: So siehst du, wie sich die Oberflächentemperatur und die Farbe der Scheibe ändern." : (ph==1&&t>=130) ? "Das Wasser ist fast verdunstet. Die Oberflächentemperatur steigt wieder, aber zum Bräunen fehlt noch ein Stück." : TX_BROWN[ph]; }
+K.hot("cv-brown",[{x:8,y:176,w:344,h:158,drag:{slider:"sl-brown",axis:"x"},hides:["sl-brown"],hint:"Zieh den Punkt nach rechts"}]);
+K.bind("sl-brown",updBrown); K.onShow["s-brown"]=updBrown;
+
+let latchUp=1, latchRaf=0;
+const latchOn=K.toggle("tg-latch",["Drück den Hebel","Magnetstrom abschalten"],on=>{
+  document.getElementById("tx-latch").textContent = on
+    ? "Der Hebel ist unten. Strom fließt zu den Drähten und zum Elektromagneten, der das Blech am Schlitten hält. Die Feder ist gespannt und wartet."
+    : "Der Elektromagnet hat den Strom verloren und das Blech losgelassen. Die gespannte Feder schleudert den Schlitten mit der Scheibe hoch.";
+  animLatch(on?0:1, on?320:200); if(!on) haptic("success"); });
+function animLatch(target,ms){ cancelAnimationFrame(latchRaf); const cv=document.getElementById("cv-latch");
+  if(K.reduced()){ latchUp=target; drawLatch(cv,latchUp,latchOn()); return; }
+  const from=latchUp, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/ms,0,1), e=target>from?1-Math.pow(1-f,3):smooth(f);
+    latchUp=lerp(from,target,e); drawLatch(cv,latchUp,latchOn()); if(f<1) latchRaf=requestAnimationFrame(step); };
+  latchRaf=requestAnimationFrame(step); }
+K.hot("cv-latch",[{x:268,y:30,w:92,h:340,pull:{axis:"y",dist:28,fn:()=>{ if(!latchOn()) document.getElementById("tg-latch").click(); }},hides:["tg-latch"],hint:"Zieh den Hebel nach unten"},
+  {x:222,y:300,w:44,h:40,tap:()=>{ if(latchOn()) document.getElementById("tg-latch").click(); },hint:"Tippe auf den Magneten: Strom aus"}]);
+K.onShow["s-latch"]=()=>{ cancelAnimationFrame(latchRaf); latchUp=latchOn()?0:1; drawLatch(document.getElementById("cv-latch"),latchUp,latchOn()); };
+K.onHide["s-latch"]=()=>{ cancelAnimationFrame(latchRaf); latchUp=latchOn()?0:1; };
+
+let lastN=-1; const slTimer=document.getElementById("sl-timer");
+function updTimer(){ const n=+slTimer.value, tr=tRel(n);
+  document.getElementById("ro-timer").textContent=`Regler: ${n} · etwa ${tr} s`;
+  drawTimer(document.getElementById("cv-timer"),n);
+  if(lastN>=0&&n!=lastN) haptic("selection"); lastN=n;
+  document.getElementById("tx-timer").textContent = n<=2
+    ? "Wenig Widerstand: Der Kondensator lädt schnell, und die Kurve erreicht die Schwelle früh. Die Scheibe wird hell."
+    : n>=6 ? "Viel Widerstand: Der Kondensator lädt langsam. Die Schwelle kommt spät, also toastet die Scheibe lange und wird dunkel."
+    : "Mittlerer Widerstand: Die Ladekurve erreicht die Schwelle auf halbem Weg. In diesem Moment schaltet die Elektronik den Magnetstrom ab."; }
+K.hot("cv-timer",[{x:22,y:20,w:100,h:104,drag:{slider:"sl-timer",axis:"rot",cx:70,cy:72,a0:135,a1:405},hides:["sl-timer"],hint:"Dreh den Regler"}]);
+K.bind("sl-timer",updTimer); K.onShow["s-timer"]=updTimer;
+
+K.onShow["s-second"]=()=>drawSecond(document.getElementById("cv-second"));
+
+K.start();
+</script>
+</body></html>

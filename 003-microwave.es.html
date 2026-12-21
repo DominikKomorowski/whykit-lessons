@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El microondas</title>
+<script type="application/json" id="meta">{"number":3,"slug":"microwave","title":{"pl":"Kuchenka mikrofalowa","en":"Microwave oven","es":"El microondas"},"release_date":"2026-12-03","icon":"microwave.fill","category":"Cocina","tell":"Las microondas solo penetran alrededor de 1 cm en la comida. Entonces, ¿por qué el centro está caliente?"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #003 · Cocina</p>
+  <h1>¿Para qué gira el plato del microondas?</h1>
+  <p>El microondas calienta una sopa en unos minutos, aunque dentro no hay llama ni resistencia. Y el plato no para de dar vueltas. No es un adorno.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Microondas con plato giratorio y un cuenco"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>Aunque el plato estuviera quieto, la sopa se calentaría igual. Entonces, ¿para qué hacerlo girar?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Para remover el aire caliente, como en un horno de convección</button>
+    <button class="opt" data-i="1">Para que el calor del borde llegue antes al centro</button>
+    <button class="opt" data-i="2">Para que la comida pase por sitios donde las ondas calientan más</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de los puntos calientes de la cavidad.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-source" hidden>
+  <h2>Las ondas salen del magnetrón</h2>
+  <p>Junto a la cavidad trabaja el magnetrón, una válvula que genera microondas. Dentro, los electrones giran en el campo de un potente imán y pasan junto a unos huecos tallados en un bloque de cobre. Los huecos empiezan así a vibrar, igual que un silbato vibra con el chorro de aire.</p>
+  <p>Un canal metálico, la guía de ondas, lleva las ondas a la cavidad. Las paredes metálicas las reflejan, así que rebotan dentro hasta que la comida las absorbe.</p>
+  <div class="card"><canvas id="cv-source" data-h="0.834" aria-label="Corte de un microondas: magnetrón, guía de ondas, cavidad y plato"></canvas></div>
+  <p>Las microondas son ondas electromagnéticas, parientes de la luz y de las ondas de radio. Llevan un campo eléctrico, es decir, algo que empuja y tira de las cargas eléctricas.</p>
+  <p>En un microondas doméstico las ondas tienen una frecuencia de unos 2,45 GHz (gigahercios, o sea, miles de millones de vibraciones por segundo): el campo cambia de sentido, ida y vuelta, 2450 millones de veces por segundo. Cada onda mide unos 12 cm.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-water" hidden>
+  <h2>El agua gira en el campo</h2>
+  <p>Una molécula de agua es un oxígeno y dos hidrógenos. El oxígeno tiene una leve carga negativa y los hidrógenos, positiva. Una molécula así, con dos extremos distintos, se llama dipolo.</p>
+  <p>El campo eléctrico hace girar el dipolo, igual que un imán mueve la aguja de una brújula. Cuando el campo cambia de sentido, las moléculas giran de vuelta. Al hacerlo empujan a sus vecinas y chocan con ellas. Ese movimiento desordenado de las moléculas es el calor.</p>
+  <div class="card"><canvas id="cv-water" data-h="0.8" aria-label="Moléculas de agua que el campo eléctrico hace girar, y un termómetro"></canvas></div>
+  <div class="center"><span class="readout" id="ro-water">Campo: 0</span></div>
+  <input type="range" id="sl-water" min="-100" max="100" value="0" aria-label="Sentido e intensidad del campo eléctrico">
+  <div class="scale"><span>izquierda</span><span>0</span><span>derecha</span></div>
+  <button class="chip" id="tg-ice" aria-pressed="false"></button>
+  <p class="sub" id="tx-water" style="margin-top:12px;min-height:6em">Arrastra con el dedo la flecha del campo a izquierda y derecha: así cambia su sentido. Fíjate en las moléculas y en el termómetro.</p>
+  <p>El hielo se calienta en el microondas mucho menos que el agua, porque sus moléculas están atrapadas en una red rígida. Por eso se descongela a baja potencia: así el calor tiene tiempo de pasar de las zonas derretidas a las congeladas.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-depth" hidden>
+  <h2>Del borde al centro</h2>
+  <p>En la mayoría de los alimentos, las microondas solo penetran alrededor de 1 cm. Ahí entregan su energía.</p>
+  <p>Las partes más profundas se calientan por conducción: el calor pasa poco a poco de las capas más calientes a las más frías, como en una sartén.</p>
+  <div class="card"><canvas id="cv-depth" data-h="0.556" aria-label="Corte de una patata: las microondas calientan la capa exterior y el calor avanza hacia el centro"></canvas></div>
+  <p>Mucha gente cree que el microondas calienta desde dentro. Es un mito. Un trozo grande de comida puede estar ardiendo por fuera y todavía frío en el centro.</p>
+  <details><summary>Más a fondo: por qué justo 2,45 GHz</summary><div>
+    <p>El agua absorbe mejor las ondas de una frecuencia varias veces más alta: unos 10 GHz en agua a punto de congelarse, y aún más en agua templada. Pero esas ondas entregarían la energía justo en la superficie: por fuera todo pasado y por dentro frío.</p>
+    <p>Las ondas de 2,45 GHz penetran más, así que la comida se calienta de forma más uniforme. Además están en la banda de 2,4–2,5 GHz, reservada para aparatos industriales, científicos y médicos.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-spots" hidden>
+  <h2>Puntos calientes y fríos</h2>
+  <p>Las ondas rebotan en las paredes y se superponen. En unos sitios se refuerzan y en otros se anulan. Se forma una onda estacionaria: un dibujo de puntos calientes y fríos que no se mueve dentro de la cavidad.</p>
+  <p>En el caso más sencillo, los puntos calientes vecinos están separados por media longitud de onda, o sea, unos 6 cm.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El giro pasea la comida por puntos calientes y fríos. Compruébalo en el dibujo." data-no="Tu respuesta: «{typ}». No es eso. El plato no remueve el aire ni transporta el calor. Las ondas calientan de forma desigual y el giro pasea la comida por puntos calientes y fríos. Compruébalo en el dibujo."></div>
+  <div class="card"><canvas id="cv-spots" data-h="1.12" aria-label="La cavidad desde arriba: manchas calientes de la onda estacionaria y plato con los puntos A, B y C"></canvas></div>
+  <div class="center"><span class="readout" id="ro-spots">Tiempo: 0%</span></div>
+  <input type="range" id="sl-spots" min="0" max="100" value="0" aria-label="Tiempo de calentado">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <button class="chip" id="tg-turn" aria-pressed="false"></button>
+  <p class="sub" id="tx-spots" style="margin-top:12px;min-height:6em">La cavidad vista desde arriba. Las manchas naranjas son los sitios donde la onda calienta más. Gira el plato con el dedo y fíjate en los puntos A, B y C.</p>
+  <details><summary>Más a fondo: la velocidad de la luz con chocolate</summary><div>
+    <p>Saca el plato giratorio, pon una tableta de chocolate en un plato llano y enciende el microondas unos quince segundos. El chocolate se derretirá a manchas, más o menos cada 6 cm.</p>
+    <p>Eso es media onda, así que la onda mide unos 12 cm. Multiplica 12 cm por 2450 millones de vibraciones por segundo: salen casi 300 000 km/s, la velocidad de la luz.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-door" hidden>
+  <h2>La rejilla de la puerta y las chispas</h2>
+  <p>En la puerta hay una rejilla metálica con agujeros de aprox. 1 mm. La onda mide unos 12 cm, más de 100 veces el agujero, así que no pasa por la rejilla.</p>
+  <p>Las ondas de la luz son unas 2000 veces más cortas que ese agujero. La luz pasa sin problema y por eso ves la comida.</p>
+  <div class="card"><canvas id="cv-door" data-h="0.556" aria-label="Una onda de 12 cm y una rejilla con agujeros de 1 mm a la misma escala"></canvas></div>
+  <p>El metal refleja las microondas, por eso las paredes de la cavidad son metálicas. El problema son las puntas y los bordes afilados, como los dientes de un tenedor o el papel de aluminio arrugado.</p>
+  <p>El campo se concentra tanto en las puntas que arranca electrones a las moléculas del aire. Entonces salta una chispa, como un rayo en miniatura.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona el microondas. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Empanadillas congeladas</h2>
+  <p>El modo descongelar calienta con poca potencia y por eso tarda. ¿Por qué no descongela directamente a máxima potencia?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El hielo refleja las microondas como el metal, así que la potencia va a las paredes</button>
+    <button class="opt">A máxima potencia el hielo echaría chispas como un tenedor</button>
+    <button class="opt">El hielo apenas se calienta y las zonas derretidas se pasarían enseguida</button>
+  </div>
+  <div class="fb" hidden data-ok="El agua de las zonas derretidas se calienta mucho más que el hielo de al lado. La potencia baja da tiempo al calor para llegar a las partes congeladas." data-no="El hielo no refleja las ondas ni echa chispas. Simplemente se calienta mucho menos que el agua. A máxima potencia, las zonas derretidas se pasarían y el resto seguiría helado."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>El plato se ha atascado</h2>
+  <p>El motor del plato se ha estropeado y el plato no gira. El microondas sigue calentando. ¿Cómo se calentará una ración de arroz extendida en el plato?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">De forma desigual: habrá zonas calientes y otras casi frías</button>
+    <button class="opt">Nada, porque sin giro las ondas no dan en la comida</button>
+    <button class="opt">De forma uniforme, solo que algo más despacio</button>
+  </div>
+  <div class="fb" hidden data-ok="La onda estacionaria tiene un dibujo fijo de manchas. Sin giro, unas partes del arroz están siempre en manchas calientes y otras siempre en frías." data-no="Las ondas llegan a la comida también sin giro, pero de forma desigual. El dibujo de manchas calientes y frías no se mueve, así que unas partes del arroz quemarán y otras estarán casi frías."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Una patata grande</h2>
+  <p>Una patata enorme ha estado poco rato en el microondas. La partes por la mitad enseguida. ¿Qué esperas encontrar?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">El centro caliente y el borde templado</button>
+    <button class="opt">El borde caliente y el centro más frío</button>
+    <button class="opt">La misma temperatura en toda la patata</button>
+  </div>
+  <div class="fb" hidden data-ok="Las microondas solo penetran alrededor de 1 cm. El centro se calienta después, por conducción, y eso lleva tiempo." data-no="El microondas no calienta desde dentro. Las ondas entregan la energía en una capa exterior de aprox. 1 cm y el centro se calienta más tarde, por conducción."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Agujeros más grandes</h2>
+  <p>Quien diseña el aparato quiere que la comida se vea mejor y propone una rejilla en la puerta con agujeros de 15 cm. ¿Qué pasaría?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nada, porque el cristal de la puerta ya frena las ondas</button>
+    <button class="opt">Por agujeros más grandes dejaría de pasar la luz</button>
+    <button class="opt">Las microondas se escaparían fuera por los agujeros</button>
+  </div>
+  <div class="fb" hidden data-ok="La rejilla frena las ondas solo porque los agujeros son mucho más pequeños que la onda (unos 12 cm). Un agujero de 15 cm es más grande que ella." data-no="La rejilla funciona porque los agujeros son mucho más pequeños que la onda (unos 12 cm). Un agujero de 15 cm es mayor que la onda, así que las microondas se escaparían. La luz pasa por agujeros pequeños y grandes."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Una bola de papel de aluminio</h2>
+  <p>Alguien ha estrujado papel de aluminio hasta hacer una bola llena de pliegues afilados y la ha dejado en el microondas. ¿Qué verá seguramente al encenderlo?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Chispas en los pliegues afilados</button>
+    <button class="opt">Nada, porque las microondas atraviesan el metal</button>
+    <button class="opt">El agua de una taza cercana se calienta antes</button>
+  </div>
+  <div class="fb" hidden data-ok="El metal refleja las microondas, y en los bordes afilados el campo se concentra tanto que el aire empieza a conducir la corriente. Saltan chispas." data-no="El metal no deja pasar las microondas, las refleja. En los pliegues afilados el campo se concentra tanto que arranca electrones al aire y saltan chispas."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El primer microondas a la venta, el Radarange que Raytheon sacó en 1947, medía casi 1,8 m de alto y pesaba unos 340 kg. No habría cabido en ninguna encimera.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El microondas ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El magnetrón genera microondas de unos 2,45 GHz y unos 12 cm de longitud. El campo de la onda hace girar las moléculas de agua y estas empujan a sus vecinas: eso es el calor. El hielo se calienta mucho menos, por eso se descongela a baja potencia.</li>
+    <li>Las ondas solo penetran alrededor de 1 cm. El centro se calienta por conducción, no «desde dentro».</li>
+    <li>La onda estacionaria crea puntos calientes y fríos, más o menos cada 6 cm. El plato pasea la comida por ellos.</li>
+    <li>Los agujeros de la rejilla de la puerta son mucho más pequeños que la onda y no la dejan pasar. Los metales con puntas pueden echar chispas.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>2,45 GHz, longitud de onda de 12,2 cm, penetración de aprox. 1 cm y mito del calentamiento desde dentro, calentado desigual y plato, rejilla de la puerta, metal afilado y papel arrugado, hielo frente a agua al descongelar, Radarange (1947, 1,8 m, 340 kg): https://en.wikipedia.org/wiki/Microwave_oven</p>
+    <p>Dipolos de agua que el campo hace girar y choques con las vecinas, elección de 2,45 GHz en lugar de unos 10 GHz: https://en.wikipedia.org/wiki/Dielectric_heating</p>
+    <p>Magnetrón: electrones en el campo de un imán, huecos en cobre, comparación con el silbato, guía de ondas: https://en.wikipedia.org/wiki/Cavity_magnetron</p>
+    <p>Agujeros de aprox. 1 mm, onda unas 120 veces mayor, luz unas 2000 veces menor que el agujero: https://hyperphysics.gsu.edu/hbase/waves/mwoven.html</p>
+    <p>Manchas calientes cada 6 cm aprox. (media onda), medida de la velocidad de la luz con chocolate: https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave</p>
+    <p>Las paredes metálicas reflejan las ondas, el campo en los bordes del metal ioniza el aire («como un rayo»), la rejilla frena ondas de 12 cm: https://engineering.mit.edu/ask-an-engineer/why-cant-we-put-metal-objects-in-a-microwave</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const TAU=Math.PI*2;
+const mix=(a,b,t)=>{ const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)); const A=p(a),B=p(b);
+  return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")})`; };
+const angDiff=(a,b)=>{ let d=(b-a)%TAU; if(d>Math.PI) d-=TAU; if(d<-Math.PI) d+=TAU; return d; };
+
+// ---------- haczyk: mikrofalówka z przodu, talerz się kręci ----------
+const HOOK={win:{x:44,y:36,w:200,h:150}, plate:{x:144,y:160,rx:72,ry:13}};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const W=HOOK.win, P=HOOK.plate;
+  emboss(ctx,rr(28,20,304,182,16),C.shell,7);
+  ctx.fillStyle=C.warm; ctx.fill(rr(W.x,W.y,W.w,W.h,10));
+  ctx.save(); ctx.clip(rr(W.x,W.y,W.w,W.h,10));
+  // talerz obrotowy
+  const plate=new Path2D(); plate.ellipse(P.x,P.y,P.rx,P.ry,0,0,TAU); ctx.fillStyle="#DCE2E8"; ctx.fill(plate); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(plate);
+  // miska krąży po talerzu: z tyłu mniejsza i wyżej
+  const bx=P.x+Math.cos(ph)*34, depth=Math.sin(ph), by=P.y+depth*6-2, s=1+depth*.06;
+  const bowl=new Path2D(); bowl.moveTo(bx-26*s,by-24*s); bowl.lineTo(bx+26*s,by-24*s); bowl.quadraticCurveTo(bx+24*s,by,bx,by); bowl.quadraticCurveTo(bx-24*s,by,bx-26*s,by-24*s); bowl.closePath();
+  emboss(ctx,bowl,"#F1F2F4",3);
+  const soup=new Path2D(); soup.ellipse(bx,by-24*s,25*s,5*s,0,0,TAU); ctx.fillStyle="#E9B98C"; ctx.fill(soup);
+  // znacznik na brzegu talerza
+  const mx=P.x+Math.cos(ph+Math.PI)*(P.rx-8), my=P.y+Math.sin(ph+Math.PI)*(P.ry-3);
+  ctx.beginPath(); ctx.arc(mx,my,3,0,TAU); ctx.fillStyle=C.accent; ctx.fill();
+  // siatka w szybie
+  ctx.fillStyle="rgba(42,51,64,.10)"; for(let x=W.x+3;x<W.x+W.w;x+=6) for(let y=W.y+3;y<W.y+W.h;y+=6){ ctx.beginPath(); ctx.arc(x,y,1.1,0,TAU); ctx.fill(); }
+  ctx.restore(); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(rr(W.x,W.y,W.w,W.h,10));
+  // panel sterowania
+  inset(ctx,260,36,58,30,8); const left=120-Math.floor(ph*1.4)%121;
+  text(ctx,`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`,289,51,{size:15,weight:700,mono:true,align:"center",color:C.accent});
+  const knob=new Path2D(); knob.arc(289,108,18,0,TAU); emboss(ctx,knob,C.shell,4);
+  ctx.beginPath(); ctx.moveTo(289,108); ctx.lineTo(289+Math.cos(-1)*13,108+Math.sin(-1)*13); ctx.strokeStyle=C.darkpart; ctx.lineWidth=2.5; ctx.lineCap="round"; ctx.stroke();
+  emboss(ctx,rr(268,146,42,22,8),C.shell,3); text(ctx,"START",289,157,{size:12,weight:700,align:"center",color:C.sub}); }
+
+// ---------- przekrój: magnetron, falowód, komora ----------
+function drawSource(cv){ const ctx=setup(cv); if(!ctx) return;
+  const CH={x:24,y:46,w:222,h:198};
+  emboss(ctx,rr(12,34,336,222,14),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(CH.x,CH.y,CH.w,CH.h,6)); ctx.strokeStyle=C.metal; ctx.lineWidth=4; ctx.stroke(rr(CH.x,CH.y,CH.w,CH.h,6));
+  inset(ctx,256,46,82,198,8);
+  // falowód: kanał od magnetronu do komory
+  emboss(ctx,rr(206,60,104,26,4),C.metal,3); ctx.fillStyle=C.cavity; ctx.fillRect(212,66,92,14);
+  // magnetron
+  emboss(ctx,rr(270,118,52,10,3),C.darkpart,2); emboss(ctx,rr(270,176,52,10,3),C.darkpart,2);
+  emboss(ctx,rr(276,128,40,48,6),"#C98F5E",3);
+  ctx.strokeStyle="rgba(42,51,64,.35)"; ctx.lineWidth=1; for(let y=136;y<172;y+=8){ ctx.beginPath(); ctx.moveTo(280,y); ctx.lineTo(312,y); ctx.stroke(); }
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(292,72,8,46,2));
+  // fale wychodzące z falowodu
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.lineCap="round";
+  for(const r of [12,24,36]){ ctx.beginPath(); ctx.arc(212,73,r,Math.PI*.62,Math.PI*1.08); ctx.globalAlpha=1-r/60; ctx.stroke(); }
+  ctx.globalAlpha=1;
+  arrow(ctx,170,92,50,150,C.accent,2); arrow(ctx,48,160,96,196,C.accent,2);
+  text(ctx,"Microondas",34,64,{color:C.accent,weight:700});
+  // talerz i miska
+  const plate=new Path2D(); plate.ellipse(132,226,82,8,0,0,TAU); emboss(ctx,plate,"#DCE2E8",2);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(126,233,12,11,2));
+  const bowl=new Path2D(); bowl.moveTo(96,190); bowl.lineTo(168,190); bowl.quadraticCurveTo(164,220,132,220); bowl.quadraticCurveTo(100,220,96,190); bowl.closePath();
+  emboss(ctx,bowl,"#F1F2F4",3); ctx.fillStyle="#E9B98C"; ctx.beginPath(); ctx.ellipse(132,190,35,5,0,0,TAU); ctx.fill();
+  callout(ctx,"Paredes metálicas",92,14,92,44); callout(ctx,"Guía",246,14,232,60);
+  callout(ctx,"Plato giratorio",108,284,108,234); callout(ctx,"Magnetron",296,284,296,188); }
+
+// ---------- cząsteczki wody w polu ----------
+const WM={box:{x:16,y:40,w:252,h:206}, cols:4, rows:3, kWater:.9, kIce:.12};
+const MOL=[]; for(let r=0;r<WM.rows;r++) for(let c=0;c<WM.cols;c++){ const i=MOL.length;
+  MOL.push({x:WM.box.x+WM.box.w/(2*WM.cols)*(2*c+1), y:WM.box.y+WM.box.h/(2*WM.rows)*(2*r+1), base:(i*2.399+.7)%TAU, a:0}); }
+let heat=0, wiggle=0, lastHeatStep=0;
+function molAngle(m,f,ice){ const target=f>=0?0:Math.PI, k=(ice?WM.kIce:WM.kWater)*Math.abs(f);
+  return m.base+angDiff(m.base,target)*k; }
+function drawMolecule(ctx,x,y,a){ const hd=17, sp=52.25*Math.PI/180;
+  for(const s of [-1,1]){ const hx=x+Math.cos(a+s*sp)*hd, hy=y+Math.sin(a+s*sp)*hd;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(hx,hy); ctx.strokeStyle=C.edge; ctx.lineWidth=3.5; ctx.stroke();
+    const h=new Path2D(); h.arc(hx,hy,8,0,TAU); emboss(ctx,h,C.accent,1.5); }
+  const o=new Path2D(); o.arc(x,y,13,0,TAU); emboss(ctx,o,C.darkpart,2); }
+function drawWater(cv,f,ice){ const ctx=setup(cv); if(!ctx) return; const B=WM.box;
+  // pasek pola
+  text(ctx,"CAMPO",16,18,{size:12.5,weight:700,color:C.sub});
+  if(Math.abs(f)<.02){ ctx.beginPath(); ctx.arc(170,18,3,0,TAU); ctx.fillStyle=C.edge; ctx.fill(); }
+  else arrow(ctx,170,18,170+f*110,18,C.accent,3);
+  inset(ctx,B.x,B.y,B.w,B.h,14);
+  if(ice){ ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(90,139,200,.55)"; ctx.lineWidth=1.5;
+    MOL.forEach((m,i)=>{ const c=i%WM.cols; if(c<WM.cols-1){ const n=MOL[i+1]; ctx.beginPath(); ctx.moveTo(m.x,m.y); ctx.lineTo(n.x,n.y); ctx.stroke(); }
+      if(i+WM.cols<MOL.length){ const n=MOL[i+WM.cols]; ctx.beginPath(); ctx.moveTo(m.x,m.y); ctx.lineTo(n.x,n.y); ctx.stroke(); } }); ctx.restore(); }
+  const jit=ice?0:heat*2.5;
+  MOL.forEach((m,i)=>drawMolecule(ctx,m.x+jit*Math.sin(wiggle*1.7+i*2.1),m.y+jit*Math.cos(wiggle*1.3+i*1.4),m.a));
+  // legenda
+  const lg=(x,col,r,s)=>{ const p=new Path2D(); p.arc(x,268,r,0,TAU); emboss(ctx,p,col,1.5); text(ctx,s,x+12,268,{size:12.5,color:C.sub}); };
+  lg(24,C.darkpart,7,"oxígeno (−)"); lg(118,C.accent,6,"hidrógeno (+)");
+  // termometr
+  inset(ctx,297,44,26,190,13); const th=Math.max(0,Math.min(1,heat))*168;
+  ctx.fillStyle=mix("#5A8BC8","#E07A3C",Math.min(1,heat)); ctx.fill(rr(303,226-th,14,th+14,7));
+  const bulb=new Path2D(); bulb.arc(310,240,15,0,TAU); emboss(ctx,bulb,mix("#5A8BC8","#E07A3C",Math.min(1,heat)),3);
+  text(ctx,"CALOR",310,274,{size:12.5,weight:700,color:C.sub,align:"center"}); }
+
+// ---------- fala stojąca: komora z góry ----------
+const SP={floor:{x:20,y:10,w:320,h:300}, cx:180, cy:160, plateR:124, foodR:110, half:60, x0:180, y0:130, turns:1,
+  pts:[{n:"A",r:100,a0:0,lab:"A · borde"},{n:"B",r:50,a0:Math.PI/2,lab:"B · mitad"},{n:"C",r:0,a0:0,lab:"C · centro"}], steps:240};
+const inten=(x,y)=>Math.sin(Math.PI*(x-SP.x0)/SP.half)**2*Math.sin(Math.PI*(y-SP.y0)/SP.half)**2;
+const ptPos=(p,ang)=>({x:SP.cx+p.r*Math.cos(p.a0-ang), y:SP.cy+p.r*Math.sin(p.a0-ang)});
+function spotHeat(p,t,turning){ let h=0; const n=Math.round(SP.steps*t);
+  for(let s=0;s<n;s++){ const q=ptPos(p,turning?TAU*SP.turns*(s+.5)/SP.steps:0); h+=inten(q.x,q.y); } return h/SP.steps; }
+const HEAT_FULL=.5; // punkt na stałe w najgorętszym miejscu, które leży pod A
+function drawSpots(cv,t,turning){ const ctx=setup(cv); if(!ctx) return; const F=SP.floor, ang=turning?TAU*SP.turns*t:0;
+  inset(ctx,F.x,F.y,F.w,F.h,14);
+  // talerz z jedzeniem
+  const plate=new Path2D(); plate.arc(SP.cx,SP.cy,SP.plateR,0,TAU); emboss(ctx,plate,"#E4E8EC",4);
+  ctx.fillStyle=C.warm; ctx.beginPath(); ctx.arc(SP.cx,SP.cy,SP.foodR,0,TAU); ctx.fill(); ctx.strokeStyle="rgba(169,174,182,.8)"; ctx.lineWidth=1; ctx.stroke();
+  // gorące plamy (stoją w komorze)
+  ctx.save(); ctx.clip(rr(F.x,F.y,F.w,F.h,14));
+  for(let x=SP.x0-SP.half*2.5;x<=F.x+F.w+SP.half;x+=SP.half) for(let y=SP.y0+SP.half/2-SP.half*2;y<=F.y+F.h+SP.half;y+=SP.half){
+    const g=ctx.createRadialGradient(x,y,0,x,y,28); g.addColorStop(0,"rgba(224,122,60,.55)"); g.addColorStop(1,"rgba(224,122,60,0)");
+    ctx.fillStyle=g; ctx.fillRect(x-30,y-30,60,60); }
+  ctx.restore();
+  // ślady obrotu
+  if(turning&&ang>0) SP.pts.forEach(p=>{ if(!p.r) return; ctx.beginPath(); ctx.arc(SP.cx,SP.cy,p.r,p.a0-ang,p.a0,false);
+    ctx.strokeStyle="rgba(90,139,200,.75)"; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]); });
+  const bars=SP.pts.map(p=>Math.min(1,spotHeat(p,t,turning)/HEAT_FULL));
+  SP.pts.forEach((p,i)=>{ const q=ptPos(p,ang), c=new Path2D(); c.arc(q.x,q.y,10,0,TAU);
+    emboss(ctx,c,mix("#A9AEB6","#E07A3C",bars[i]),2); text(ctx,p.n,q.x,q.y+.5,{size:12,weight:800,color:"#fff",align:"center"}); });
+  // paski nagrzania
+  SP.pts.forEach((p,i)=>{ const y=340+i*24; text(ctx,p.lab,20,y,{size:12.5,weight:600});
+    inset(ctx,124,y-7,216,14,7); const w=bars[i]*216; if(w>1){ ctx.fillStyle=mix("#A9AEB6","#E07A3C",bars[i]); ctx.fill(rr(124,y-7,Math.max(14,w),14,7)); } });
+  text(ctx,"CALENTADO",340,322,{size:12,weight:700,color:C.sub,align:"right"});
+  return bars; }
+
+// ---------- przekrój ziemniaka ----------
+function drawDepth(cv){ const ctx=setup(cv); if(!ctx) return; const cx=180, cy=108, R=72, ring=14; // 1 cm = 14 px
+  const outer=new Path2D(); outer.arc(cx,cy,R,0,TAU); emboss(ctx,outer,"#E8D9A8",5);
+  ctx.save(); ctx.clip(outer); ctx.lineWidth=ring; ctx.strokeStyle="rgba(224,122,60,.55)"; ctx.beginPath(); ctx.arc(cx,cy,R-ring/2,0,TAU); ctx.stroke(); ctx.restore();
+  for(let k=0;k<4;k++){ const a=Math.PI/4+k*Math.PI/2; arrow(ctx,cx+Math.cos(a)*(R-ring-4),cy+Math.sin(a)*(R-ring-4),cx+Math.cos(a)*24,cy+Math.sin(a)*24,C.hot,2); }
+  arrow(ctx,30,cy,cx-R-6,cy,C.accent,2.5); arrow(ctx,330,cy,cx+R+6,cy,C.accent,2.5);
+  text(ctx,"ondas",40,cy-14,{color:C.accent,weight:700}); text(ctx,"ondas",320,cy-14,{color:C.accent,weight:700,align:"right"});
+  callout(ctx,"Aquí calientan las ondas: ≈1 cm",180,14,180,cy-R+ring/2);
+  callout(ctx,"Centro: el calor llega del borde",180,194,180,cy+4); }
+
+// ---------- fala i siatka w jednej skali (20 px = 1 cm) ----------
+function drawDoor(cv){ const ctx=setup(cv); if(!ctx) return; const PX=20, x0=60, L=12*PX, cy=40;
+  ctx.beginPath(); for(let x=0;x<=L;x+=2){ const y=cy-22*Math.sin(TAU*x/L); x?ctx.lineTo(x0+x,y):ctx.moveTo(x0+x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,70); ctx.lineTo(x0,80); ctx.moveTo(x0,75); ctx.lineTo(x0+L,75); ctx.moveTo(x0+L,70); ctx.lineTo(x0+L,80); ctx.stroke();
+  text(ctx,"Onda: unos 12 cm",180,92,{align:"center"});
+  text(ctx,"Rejilla: agujeros de ≈1 mm (misma escala)",180,120,{align:"center"});
+  inset(ctx,20,134,320,50,10); ctx.fillStyle=C.darkpart; ctx.fill(rr(28,140,304,38,4));
+  ctx.fillStyle="#EDE7DC"; const hole=PX/10, pitch=hole*1.8;
+  for(let x=31;x<329;x+=pitch) for(let y=143;y<175;y+=pitch) ctx.fillRect(x,y,hole,hole); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,.6); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-source"]=()=>drawSource(document.getElementById("cv-source"));
+K.onShow["s-depth"]=()=>drawDepth(document.getElementById("cv-depth"));
+K.onShow["s-door"]=()=>drawDoor(document.getElementById("cv-door"));
+
+const slWater=document.getElementById("sl-water");
+const isIce=K.toggle("tg-ice",["Congelar","Derretir hielo"],()=>{ heat=0; lastHeatStep=0; MOL.forEach(m=>m.a=molAngle(m,slWater.value/100,isIce())); updWater(); });
+MOL.forEach(m=>m.a=m.base);
+function updWater(){ const f=slWater.value/100, ice=isIce(); let turn=0;
+  MOL.forEach(m=>{ const a=molAngle(m,f,ice); turn+=Math.abs(angDiff(m.a,a)); m.a=a; });
+  heat=Math.min(1,heat+turn/(MOL.length*Math.PI)*.2); wiggle+=.9;
+  const step=Math.floor(heat*4); if(step>lastHeatStep) haptic("selection"); lastHeatStep=step;
+  const pct=Math.round(Math.abs(f)*100);
+  document.getElementById("ro-water").textContent=pct==0?"Campo: 0":`Campo: ${pct}% a la ${f>0?"derecha":"izquierda"}`;
+  drawWater(document.getElementById("cv-water"),f,ice);
+  document.getElementById("tx-water").textContent = ice
+    ? "En el hielo, las moléculas están sujetas en una red rígida. El campo apenas las mueve, así que el termómetro sube muy despacio."
+    : heat>=.99 ? "El agua está caliente. En el microondas nadie mueve la flecha con el dedo: el campo cambia de sentido solo, 2450 millones de veces por segundo."
+    : heat>.25 ? "Cada giro empuja a las moléculas vecinas. Cuantos más giros, más rápido es su movimiento desordenado, o sea, más alta la temperatura."
+    : pct==0 ? "Sin campo, las moléculas están de cualquier manera. Arrastra con el dedo la flecha del campo a izquierda y derecha y mira el termómetro."
+    : "El campo hace girar las moléculas: los hidrógenos (+) apuntan hacia donde va la flecha y el oxígeno (−), al lado contrario. Cambia el sentido del campo."; }
+K.hot("cv-water",[{x:40,y:0,w:260,h:38,drag:{slider:"sl-water",axis:"x"},hides:["sl-water"],hint:"Arrastra la flecha del campo"},{x:16,y:40,w:252,h:206,tap:()=>document.getElementById("tg-ice").click(),hides:["tg-ice"],hint:"Toca el agua para congelarla o derretirla"}]);
+K.bind("sl-water",updWater); K.onShow["s-water"]=()=>drawWater(document.getElementById("cv-water"),slWater.value/100,isIce());
+
+const slSpots=document.getElementById("sl-spots"); let lastSpotStep=0;
+const stopped=K.toggle("tg-turn",["Parar el plato","Activar el giro"],()=>updSpots());
+function updSpots(){ const t=slSpots.value/100, turning=!stopped();
+  document.getElementById("ro-spots").textContent=turning?`Tiempo: ${Math.round(t*100)}% · giro ${Math.round(t*360*SP.turns)}°`:`Tiempo: ${Math.round(t*100)}% · plato quieto`;
+  const b=drawSpots(document.getElementById("cv-spots"),t,turning); if(!b) return;
+  const step=Math.floor(t*4); if(step!=lastSpotStep) haptic("selection"); lastSpotStep=step;
+  document.getElementById("tx-spots").textContent = t<.02
+    ? "La cavidad vista desde arriba. Las manchas naranjas son los sitios donde la onda calienta más. Gira el plato con el dedo y fíjate en los puntos A, B y C."
+    : !turning ? "El plato está quieto. A está en una mancha caliente y se calienta deprisa. B y C están en zonas frías y apenas se calientan."
+    : t<.5 ? "El plato gira. A y B entran y salen por turnos de las manchas calientes."
+    : "A y B han pasado por muchas manchas, así que se han calentado parecido. C, el centro del plato, no se mueve y el giro no le ayuda. Allí el calor llega desde los lados."; }
+K.hot("cv-spots",[{x:52,y:32,w:256,h:256,drag:{slider:"sl-spots",axis:"rot",cx:180,cy:160,a0:0,a1:-360},tap:()=>document.getElementById("tg-turn").click(),hides:["sl-spots","tg-turn"],hint:"Gira el plato"}]);
+K.bind("sl-spots",updSpots); K.onShow["s-spots"]=updSpots;
+
+K.start();
+</script>
+</body></html>

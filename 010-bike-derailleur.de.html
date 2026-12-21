@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Die Kettenschaltung</title>
+<script type="application/json" id="meta">{"number":10,"slug":"bike-derailleur","title":{"pl":"Przerzutka rowerowa","en":"Bike derailleur","de":"Die Kettenschaltung"},"release_date":"2026-12-10","icon":"bicycle","category":"Verkehr","tell":"Vor 1937 baute ein Fahrer der Tour de France das Hinterrad aus, um den Gang zu wechseln."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #010 · Verkehr</p>
+  <h1>Wozu hat ein Fahrrad Gänge?</h1>
+  <p>Deine Beine treten am liebsten in einem gleichmäßigen Tempo. Das Rad aber quält sich mal bergauf und saust mal über die Ebene. Wie passt das zusammen?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Antrieb des Fahrrads von der Seite: Kettenblatt bei den Pedalen, Kette, Ritzel hinten und Schaltwerk"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Du klickst am Schalthebel am Lenker und die Kette wandert hinten auf ein anderes Ritzel. Was bringt sie dorthin?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Die Ritzel verschieben sich seitlich unter der Kette</button>
+    <button class="opt" data-i="1">Das Schaltwerk (unter den Ritzeln) drückt die Kette zur Seite, die Zähne greifen sie</button>
+    <button class="opt" data-i="2">Die Kette öffnet sich und schließt sich auf einem anderen Ritzel</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Schaltwerk selbst darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-ratio" hidden>
+  <h2>Übersetzung: Zähne vorne durch Zähne hinten</h2>
+  <p>Das Kettenblatt bei den Pedalen und das Ritzel am Hinterrad sind durch die Kette verbunden. Eine Kurbelumdrehung bewegt die Kette um so viele Glieder, wie das vordere Kettenblatt Zähne hat.</p>
+  <p>Bei 40 Zähnen vorne und 20 hinten dreht sich das hintere Ritzel, und mit ihm das Rad, 2-mal. Diese Zahl ist die Übersetzung: 40 : 20 = 2.</p>
+  <p class="sub">Unser Fahrrad hat hinten 9 Ritzel mit 11 bis 34 Zähnen. Ein Rad mit 700×28C-Reifen hat etwa 2,14 m Umfang.</p>
+  <div class="card"><canvas id="cv-ratio" data-h="1.08" aria-label="Antrieb mit gewähltem Ritzel, Radumdrehungen und Strecke pro Kurbelumdrehung"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ratio">Hinten: 34 Zähne</span></div>
+  <input type="range" id="sl-ratio" min="0" max="8" value="0" step="1" aria-label="Wahl des hinteren Ritzels">
+  <div class="scale"><span>34 Zähne</span><span>20 Zähne</span><span>11 Zähne</span></div>
+  <p class="sub" id="tx-ratio" style="min-height:6em">Wisch über die hinteren Ritzel nach oben oder unten und sieh, wie sich die Strecke pro Kurbelumdrehung ändert.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-effort" hidden>
+  <h2>Leicht oder schnell, nie beides</h2>
+  <p>Um einen Hügel hochzukommen, musst du in jedem Gang gleich viel Energie in die Pedale stecken. Der Gang ändert nur, wie du sie verteilst.</p>
+  <p>Mit dem großen Ritzel hinten (34 Zähne) bringt eine Kurbelumdrehung etwa 2,5 m. Jede Umdrehung braucht wenig Kraft, aber du musst oft treten. Das ist ein leichter Gang, gut für bergauf.</p>
+  <p>Mit dem kleinen Ritzel (11 Zähne) bringt eine Umdrehung etwa 7,8 m. Jede Umdrehung braucht viel Kraft, aber das Rad fährt schnell. Das ist ein schwerer Gang, gut für die Ebene und bergab.</p>
+  <details><summary>Mehr dazu: die Entfaltung</summary><div>
+    <p>Die Strecke pro Kurbelumdrehung heißt Entfaltung. Man rechnet so: Radumfang mal Übersetzung.</p>
+    <p>Bei 40 Zähnen vorne und 11 hinten: 2,136 m × 40 : 11 ≈ 7,77 m. Bei 34 Zähnen hinten: 2,136 m × 40 : 34 ≈ 2,51 m.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-shift" hidden>
+  <h2>Das Schaltwerk schiebt den Käfig seitlich</h2>
+  <p>Unter den Ritzeln hängt das Schaltwerk. Sein Herzstück ist ein Parallelogramm: vier Seiten mit Gelenken, bei denen die gegenüberliegenden immer parallel bleiben. So wandert der Käfig mit seinen zwei Röllchen zur Seite, ohne zu kippen.</p>
+  <p>Der Zug vom Schalthebel zieht den Käfig zu den großen Ritzeln. Eine Feder zieht ihn zurück zu den kleinen.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Das Schaltwerk führt die laufende Kette zur Seite, die Zähne übernehmen sie von selbst. Probier es mit dem Regler." data-no="Dein Tipp: „{typ}“. Die Ritzel bleiben, wo sie sind, und die Kette öffnet sich nicht. Der Käfig schiebt die laufende Kette zur Seite. Probier es mit dem Regler."></div>
+  <div class="card"><canvas id="cv-shift" data-h="0.86" aria-label="Blick von hinten: Ritzel, Parallelogramm des Schaltwerks und Käfig mit Röllchen"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shift">Zugspannung: 0%</span></div>
+  <input type="range" id="sl-shift" min="0" max="800" value="0" aria-label="Spannung des Schaltzugs">
+  <div class="scale"><span>locker</span><span>50%</span><span>gespannt</span></div>
+  <p class="sub" id="tx-shift" style="min-height:6em">Schieb den Käfig mit dem Finger nach links: Der Zug zieht ihn zu den großen Ritzeln.</p>
+  <details><summary>Mehr dazu: Steighilfen an den Zähnen</summary><div>
+    <p>An den Seiten der Ritzel gibt es Einschnitte und Schrägen, sogenannte Steighilfen. Schiebt der Käfig die Kette auf ein größeres Ritzel, hebt die Steighilfe sie an. Kurz liegt die Kette dann auf beiden Ritzeln zugleich. Ohne die Steighilfen müsste sie über die Zahnspitzen klettern.</p>
+    <p>Der Schalthebel hat Rasten. Jeder Klick zieht den Zug genau so weit an oder lockert ihn so weit, dass der Käfig unter dem nächsten Ritzel steht.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-slack" hidden>
+  <h2>Der Käfig spannt die Kette</h2>
+  <p>Die Kette ist immer gleich lang. Ein großes Ritzel hinten braucht mehr Glieder als ein kleines. Die übrige Kette muss irgendwohin.</p>
+  <p>Darum kümmert sich der Käfig. Eine Feder dreht ihn nach hinten, die Kette zieht ihn nach vorne. Das untere Röllchen, die Spannrolle, hält die Kette in jedem Gang straff.</p>
+  <div class="card"><canvas id="cv-slack" data-h="0.72" aria-label="Antrieb von der Seite: Der Käfig des Schaltwerks dreht sich, wenn das Ritzel wechselt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slack">Hinten: 34 Zähne</span></div>
+  <input type="range" id="sl-slack" min="0" max="8" value="0" step="1" aria-label="Wahl des hinteren Ritzels">
+  <div class="scale"><span>34 Zähne</span><span>20 Zähne</span><span>11 Zähne</span></div>
+  <button class="chip" id="tg-spring" aria-pressed="false">Feder ausschalten</button>
+  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Dreh den Käfig unter den Ritzeln mit dem Finger und sieh, was die Kette macht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-pedal" hidden>
+  <h2>Schalte, während du trittst</h2>
+  <p>Der Käfig richtet die Kette nur seitlich aus. Den Wechsel erledigt die Bewegung: Die nächsten Glieder laufen auf das neue Ritzel auf, und die Zähne greifen sie.</p>
+  <p>Steht das Rad, bewegt sich die Kette nicht, also gibt es nichts zu versetzen. Der Käfig rückt zur Seite, aber die Kette bleibt auf dem alten Ritzel. Sie wechselt erst beim Anfahren, oft mit lautem Rattern.</p>
+  <p>Darum lohnt es sich, vor dem Anhalten, etwa an der Ampel, in einen leichteren Gang zu schalten. Dann fährst du leichter an.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie Gänge und Schaltwerk funktionieren. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Steiler Anstieg</h2>
+  <p>Vor dir liegt ein steiler Hügel, und die Beine tun schon weh. Welches Ritzel hinten wählst du?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Das kleinste, mit 11 Zähnen</button>
+    <button class="opt">Das mittlere, mit 20 Zähnen</button>
+    <button class="opt">Das größte, mit 34 Zähnen</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein großes Ritzel hinten ergibt eine kleine Übersetzung. Jede Kurbelumdrehung braucht weniger Kraft, auch wenn das Rad langsamer fährt." data-no="Den leichtesten Gang gibt das größte Ritzel hinten. Die Übersetzung ist dann klein, also braucht jede Kurbelumdrehung am wenigsten Kraft."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Zähne zählen</h2>
+  <p>Vorne ist ein Kettenblatt mit 40 Zähnen, hinten ein Ritzel mit 20. Wie oft dreht sich das Hinterrad bei einer Kurbelumdrehung?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Zweimal</button>
+    <button class="opt">Eine halbe Umdrehung</button>
+    <button class="opt">Zwanzigmal</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Übersetzung sind die Zähne vorne durch die Zähne hinten: 40 : 20 = 2. Die Kette läuft um 40 Glieder weiter, das sind zwei volle Umdrehungen des 20er-Ritzels." data-no="Die Übersetzung sind die Zähne vorne durch die Zähne hinten: 40 : 20 = 2. Das Rad dreht sich also zweimal."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Gerissener Zug</h2>
+  <p>Bei einem normalen Schaltwerk zieht die Feder den Käfig zu den kleinen Ritzeln. Plötzlich reißt der Zug. In welchem Gang landest du?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">In dem, der eingelegt war</button>
+    <button class="opt">Auf dem kleinsten Ritzel, dem schwersten Gang</button>
+    <button class="opt">Auf dem größten Ritzel, dem leichtesten Gang</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Zug hält den Käfig nicht mehr, also zieht ihn die Feder ganz bis zum kleinsten Ritzel. Das ist der schwerste Gang." data-no="Der Käfig bleibt nur an seinem Platz, weil sich Zug und Feder die Waage halten. Ohne Zug zieht ihn die Feder auf das kleinste Ritzel, also in den schwersten Gang."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Klick an der roten Ampel</h2>
+  <p>Du stehst an der Ampel und klickst am Schalthebel, ohne zu treten. Was passiert mit der Kette?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sie bleibt auf dem alten Ritzel</button>
+    <button class="opt">Sie springt sofort auf das neue</button>
+    <button class="opt">Sie fällt von den Ritzeln auf den Boden</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Käfig rückt zur Seite, aber die Kette steht. Den Wechsel macht die Bewegung der Kette, also kommt er erst beim Anfahren." data-no="Der Käfig richtet die Kette nur seitlich aus. Ohne Bewegung kommt die Kette nicht auf das neue Ritzel. Bis zum Anfahren bleibt sie auf dem alten."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Schwache Feder</h2>
+  <p>Die Feder, die den Käfig dreht, funktioniert fast nicht mehr. Was siehst du, wenn du hinten auf das kleinste Ritzel schaltest?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die Kette ist straff wie immer</button>
+    <button class="opt">Die Kette hängt unten locker durch</button>
+    <button class="opt">Die Kette ist zu kurz für das Ritzel</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein kleines Ritzel braucht wenige Glieder, also bleibt Kette übrig. Ohne Feder nimmt der Käfig sie nicht auf, und die Kette hängt durch." data-no="Ein kleines Ritzel braucht wenige Glieder, also ist zu viel Kette da, nicht zu wenig. Die Feder des Käfigs nimmt den Rest auf. Ohne sie hängt die Kette durch."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Bei der Tour de France wurden Schaltwerke erst 1937 zugelassen. Vorher musste ein Fahrer zum Gangwechsel anhalten und das Hinterrad ausbauen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt kann der nächste Berg kommen."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Die Übersetzung sind die Zähne vorne durch die Zähne hinten. Sie sagt, wie oft sich das Rad bei einer Kurbelumdrehung dreht.</li>
+    <li>Großes Ritzel hinten heißt leichter Gang: weniger Kraft, aber langsamer. Kleines Ritzel heißt schwerer Gang: mehr Kraft, aber schneller.</li>
+    <li>Der Zug zieht den Käfig zu den großen Ritzeln, die Feder zu den kleinen. Dank des Parallelogramms rückt der Käfig zur Seite.</li>
+    <li>Der Käfig spannt die Kette, die immer gleich lang ist. Die Kette wechselt nur, wenn sie läuft. Schalte also beim Treten.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Übersetzung (Zähne vorne und hinten), Entfaltung, leichter Gang bergauf: en.wikipedia.org/wiki/Bicycle_gearing</p>
+    <p>Aufbau des Schaltwerks (Parallelogramm, Zug, Feder, Röllchen im Käfig, Kettenspannung), Schalten nur beim Treten, Tour de France 1937: en.wikipedia.org/wiki/Derailleur_gears</p>
+    <p>Die Feder zieht den Käfig in die eine Richtung, der Zug in die andere: sheldonbrown.com/gloss_l.html (Stichwort „Low Normal“)</p>
+    <p>Radumfang 700×28C (2136 mm): sheldonbrown.com/cyclecomputer-calibration.html</p>
+    <p>9-fach-Kassette 11–34 (11-13-15-17-20-23-26-30-34): bike-components.de/en/Shimano/XT-CS-M770-9-speed-Cassette-p16322/</p>
+    <p>Steighilfen an den Zähnen, Kette auf zwei Ritzeln zugleich: bike.shimano.com/en-NA/technologies/details/hg-cassette.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+// ---------- dane ----------
+const COGS=[34,30,26,23,20,17,15,13,11], FRONT=40, CIRC=2.136;
+const teeth=n=>{ const d=n%10, t=n%100; return n+" "+((d>=2&&d<=4&&!(t>=12&&t<=14))?"Zähne":"Zähne"); };
+const pl=(x,k=2)=>x.toFixed(k).replace(".",",");
+
+// ---------- napęd z boku: geometria ----------
+const S=0.62, RAD=n=>n*12.7/(2*Math.PI)*S;          // promień zębatki w px (podziałka łańcucha 12,7 mm)
+const RC={x:92,y:118}, FC={x:272,y:122}, RF=RAD(FRONT), CAGE=62, RP=7, CRANK=48;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function cagePts(n,th){ const r=RAD(n), J={x:RC.x+6,y:RC.y+r+16}; return {r,J,T:{x:J.x+CAGE*Math.sin(th),y:J.y+CAGE*Math.cos(th)}}; }
+function chainLen(n,th){ const {r,J,T}=cagePts(n,th);
+  return dist({x:FC.x,y:FC.y-RF},{x:RC.x,y:RC.y-r})+Math.PI*r+dist({x:RC.x,y:RC.y+r},J)+CAGE+dist(T,{x:FC.x,y:FC.y+RF}); }
+const L0=chainLen(34,50*Math.PI/180);               // łańcuch dobrany do największej zębatki
+function solveTh(n){ let lo=-1.5,hi=1.4; for(let i=0;i<40;i++){ const m=(lo+hi)/2; if(chainLen(n,m)>L0) lo=m; else hi=m; } return (lo+hi)/2; }
+
+function gearPath(cx,cy,N,r,rot){ const p=new Path2D(), w=2*Math.PI/N;
+  for(let i=0;i<N;i++){ const a=rot+i*w; const pts=[[r-1.4,a-.5*w],[r+2.6,a-.18*w],[r+2.6,a+.18*w],[r-1.4,a+.5*w]];
+    pts.forEach(([q,b],j)=>{ const x=cx+q*Math.cos(b), y=cy+q*Math.sin(b); (i==0&&j==0)?p.moveTo(x,y):p.lineTo(x,y); }); }
+  p.closePath(); return p; }
+
+// rysuje napęd w pasie 0..255; zwraca kąt wózka i zwis
+function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
+  const n=COGS[ci], free=solveTh(n), th=spring?free:Math.max(free,0), {r,J,T}=cagePts(n,th);
+  const slack=Math.max(0,L0-chainLen(n,th));
+  // rama: tylny widelec
+  ctx.save(); ctx.strokeStyle=C.edge; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x,RC.y); ctx.lineTo(FC.x-30,FC.y-6); ctx.stroke(); ctx.restore();
+  // kaseta: wszystkie zębatki, aktywna na niebiesko
+  COGS.forEach((m,i)=>{ const p=gearPath(RC.x,RC.y,m,RAD(m),phase*FRONT/n); ctx.fillStyle=i%2?"#C4C9D0":"#B3B9C2"; ctx.fill(p);
+    ctx.strokeStyle=i==ci?C.accent:"rgba(94,104,118,.35)"; ctx.lineWidth=i==ci?2:.7; ctx.stroke(p); });
+  ctx.beginPath(); ctx.arc(RC.x,RC.y,6,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // zębatka przednia
+  const ring=gearPath(FC.x,FC.y,FRONT,RF,phase); emboss(ctx,ring,C.metal,3);
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,RF-11,0,7); ctx.fillStyle=C.bg; ctx.fill();
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,12,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // łańcuch
+  const D={x:FC.x,y:FC.y+RF}, Tb={x:T.x,y:T.y+RP};
+  const ch=new Path2D(); ch.moveTo(FC.x,FC.y-RF); ch.lineTo(RC.x,RC.y-r); ch.arc(RC.x,RC.y,r,-Math.PI/2,Math.PI/2,true);
+  ch.lineTo(J.x+RP,J.y); ch.lineTo(T.x-RP,T.y); ch.arc(T.x,T.y,RP,Math.PI,Math.PI/2,true);
+  if(slack>0.5){ const s=dist(Tb,D), sag=Math.min(24,Math.sqrt(3*s*slack/8)); ch.quadraticCurveTo((Tb.x+D.x)/2,(Tb.y+D.y)/2+2*sag,D.x,D.y); }
+  else ch.lineTo(D.x,D.y);
+  ch.arc(FC.x,FC.y,RF,Math.PI/2,-Math.PI/2,true); ch.closePath();
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=4.5; ctx.lineJoin="round"; ctx.stroke(ch);
+  ctx.setLineDash([3,3.3]); ctx.lineDashOffset=-phase*RF; ctx.strokeStyle="#9AA2AD"; ctx.lineWidth=1.6; ctx.stroke(ch); ctx.restore();
+  // przerzutka: hak i wózek
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x+16,RC.y+8); ctx.lineTo(J.x+3,J.y-4); ctx.stroke(); ctx.beginPath(); ctx.arc(RC.x+16,RC.y+8,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=17; ctx.beginPath(); ctx.moveTo(J.x,J.y); ctx.lineTo(T.x,T.y); ctx.stroke(); ctx.restore();
+  for(const P of [J,T]){ const g=gearPath(P.x,P.y,11,RP-1.5,phase*RF/RP); emboss(ctx,g,C.darkpart,1.5); ctx.beginPath(); ctx.arc(P.x,P.y,1.8,0,7); ctx.fillStyle=C.metal; ctx.fill(); }
+  // korba
+  const a=phase+Math.PI/3, px=FC.x+CRANK*Math.cos(a), py=FC.y+CRANK*Math.sin(a);
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(FC.x,FC.y); ctx.lineTo(px,py); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(px-11,py-4,22,8,3),C.ink,1.5);
+  if(labels){ callout(ctx,"Hinten: "+teeth(n),92,16,RC.x,RC.y-RAD(34)-6);
+    callout(ctx,"Vorne: "+teeth(FRONT),268,16,FC.x,FC.y-RF-5);
+    callout(ctx,"Käfig",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
+  return {th,slack}; }
+
+// ---------- ekran: przełożenie ----------
+function drawRatio(cv,ci){ const ctx=setup(cv); if(!ctx) return; const n=COGS[ci], ratio=FRONT/n, dev=ratio*CIRC;
+  drawSide(ctx,ci);
+  const y0=262; inset(ctx,8,y0,344,118,16);
+  text(ctx,`1 Kurbelumdr. = ${pl(ratio)} Radumdr.`.toUpperCase(),180,y0+20,{size:12.5,weight:700,align:"center"});
+  const bar=(label,y,frac,val)=>{ text(ctx,label,22,y,{size:12.5,weight:700,color:C.sub});
+    ctx.fillStyle=C.bg; ctx.fill(rr(86,y-7,186,14,7)); ctx.fillStyle=C.accent; ctx.fill(rr(86,y-7,Math.max(14,186*frac),14,7));
+    text(ctx,val,340,y,{size:13,weight:700,align:"right"}); };
+  bar("STRECKE",y0+56,dev/8,pl(dev)+" m");
+  const f=ratio/(FRONT/11);
+  bar("KRAFT",y0+90,f,f<.45?"klein":f<.75?"mittel":"groß");
+  return {ratio,dev}; }
+
+// ---------- ekran: przerzutka od tyłu ----------
+const AX=110, CX0=96, DX=20, cogX=i=>CX0+i*DX, cogH=i=>RAD(COGS[i])*1.5*2;
+let chainCog=8;
+function drawShift(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  const i0=Math.floor(p), i1=Math.min(8,i0+1), f=p-i0, cx=CX0+p*DX;
+  const bottom=AX+(cogH(i0)*(1-f)+cogH(i1)*f)/2, jy=bottom+21;
+  const near=Math.round(p); if(Math.abs(p-near)<.3) chainCog=near;
+  const aligned=Math.abs(cogX(chainCog)-cx)<6;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=aligned?C.ok:C.bad; ctx.fill();
+  text(ctx,(aligned?"Kette auf: "+teeth(COGS[chainCog]):"Käfig zwischen den Ritzeln").toUpperCase(),30,14,{size:12.5,weight:700});
+  // rama (hak) i oś
+  emboss(ctx,rr(290,66,24,100,8),C.shell,4);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(70,AX); ctx.lineTo(302,AX); ctx.stroke();
+  // zębatki
+  COGS.forEach((m,i)=>{ const h=cogH(i), x=cogX(i); const on=i==chainCog;
+    ctx.fillStyle=on?C.accent:(i%2?"#C4C9D0":"#B3B9C2"); ctx.fill(rr(x-4,AX-h/2,8,h,3));
+    text(ctx,String(m),x,36,{size:12,weight:on?800:600,align:"center",color:on?C.accent:C.sub}); });
+  // łańcuch: z zębatki do kółka wózka
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(cogX(chainCog),AX-cogH(chainCog)/2); ctx.lineTo(cogX(chainCog),AX+cogH(chainCog)/2); ctx.lineTo(cx,jy-11); ctx.stroke(); ctx.restore();
+  // korpus stały i równoległobok
+  emboss(ctx,rr(282,150,34,42,8),C.metal,3);
+  const mx=cx+16, links=[[160,jy-8],[182,jy+14]];
+  ctx.save(); ctx.lineCap="round";
+  links.forEach(([fy,my])=>{ ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(292,fy); ctx.lineTo(mx,my); ctx.stroke(); });
+  // sprężyna między ramionami (zygzak)
+  const sx0=mx+ (292-mx)*.3, sx1=mx+(292-mx)*.7; ctx.strokeStyle=C.sub; ctx.lineWidth=1.4; ctx.beginPath();
+  for(let k=0;k<=10;k++){ const t=k/10, x=sx0+(sx1-sx0)*t, ya=160+(jy-8-160)*((x-292)/(mx-292||1)), yb=182+(jy+14-182)*((x-292)/(mx-292||1)); const y=(k%2? ya+4: yb-4); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  if(mx<270) ctx.stroke();
+  // linka: z pancerza do wózka
+  ctx.strokeStyle=C.ink; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(346,30); ctx.quadraticCurveTo(340,150,316,166); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(316,166); ctx.lineTo(mx,jy+3); ctx.stroke();
+  ctx.restore();
+  for(const [fy,my] of links){ for(const [x,y] of [[292,fy],[mx,my]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fillStyle=C.metal; ctx.fill(); } }
+  // wózek z kółkami
+  emboss(ctx,rr(cx+4,jy-14,16,32,5),C.metal,2);
+  ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(cx-8,jy-14,16,68,7)); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.stroke(rr(cx-8,jy-14,16,68,7));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(cx-4,jy-11,8,22,3)); ctx.fill(rr(cx-4,jy+29,8,22,3));
+  ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,jy+11); ctx.lineTo(cx,jy+29); ctx.stroke();
+  // legenda
+  arrow(ctx,48,270,20,270,C.accent); text(ctx,"Zug zieht zu den großen Ritzeln",58,270,{size:12.5});
+  arrow(ctx,20,294,48,294,C.sub); text(ctx,"Feder zieht zu den kleinen",58,294,{size:12.5});
+  return {aligned}; }
+
+// ---------- haczyk ----------
+let hookRaf=0;
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph}); }
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
+  drawHook(cv,0); if(!K.reduced()) hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- przełożenie ----------
+let lastR=-1; const slR=document.getElementById("sl-ratio");
+function updRatio(){ const ci=+slR.value, n=COGS[ci]; document.getElementById("ro-ratio").textContent="Hinten: "+teeth(n);
+  const r=drawRatio(document.getElementById("cv-ratio"),ci); if(lastR>=0&&ci!=lastR) haptic("selection"); lastR=ci; if(!r) return;
+  document.getElementById("tx-ratio").textContent = ci<=2
+    ? `Leichter Gang. Pro Kurbelumdrehung dreht sich das Rad ${pl(r.ratio)}-mal und das Fahrrad fährt ${pl(r.dev)} m. Du trittst mit wenig Kraft, aber langsam.`
+    : ci>=6 ? `Schwerer Gang. Pro Kurbelumdrehung dreht sich das Rad ${pl(r.ratio)}-mal und das Fahrrad fährt ${pl(r.dev)} m. Du fährst schnell, aber jede Umdrehung braucht viel Kraft.`
+    : `Mittlerer Gang. Pro Kurbelumdrehung dreht sich das Rad ${pl(r.ratio)}-mal und das Fahrrad fährt ${pl(r.dev)} m. Je kleiner das Ritzel hinten, desto weiter, aber auch schwerer.`; }
+K.hot("cv-ratio",[{x:40,y:60,w:110,h:110,drag:{slider:"sl-ratio",axis:"y"},hides:["sl-ratio"],hint:"Wisch über die Ritzel"}]);
+K.bind("sl-ratio",updRatio); K.onShow["s-ratio"]=updRatio;
+
+// ---------- przerzutka ----------
+const slS=document.getElementById("sl-shift"); let lastCog=-1;
+function updShift(){ const v=+slS.value, p=8-v/100; document.getElementById("ro-shift").textContent=`Zugspannung: ${Math.round(v/8)}%`;
+  const r=drawShift(document.getElementById("cv-shift"),p); if(!r) return;
+  if(lastCog>=0&&chainCog!=lastCog) haptic("selection"); lastCog=chainCog;
+  document.getElementById("tx-shift").textContent = !r.aligned
+    ? "Der Käfig steht zwischen den Ritzeln. Die Kette läuft schräg, schleift und knackt. Darum hat der Hebel Rasten: Jede ist ein ganzer Schritt."
+    : v<20 ? "Zug locker: Die Feder hält den Käfig beim kleinsten Ritzel. Das ist der schwerste Gang."
+    : v>780 ? "Zug ganz gespannt: Der Käfig steht unter dem größten Ritzel. Das ist der leichteste Gang."
+    : `Der Käfig steht unter dem Ritzel mit ${COGS[chainCog]} Zähnen. Die Kette ist darauf gewandert, weil sie lief und die Zähne sie gegriffen haben.`; }
+K.hot("cv-shift",[{x:80,y:128,w:206,h:126,drag:{slider:"sl-shift",axis:"x",invert:true},hides:["sl-shift"],hint:"Käfig nach links"}]);
+K.bind("sl-shift",updShift); K.onShow["s-shift"]=updShift;
+
+// ---------- napinanie ----------
+const slK=document.getElementById("sl-slack"); let lastK=-1;
+const springOff=K.toggle("tg-spring",["Feder ausschalten","Feder einschalten"],()=>updSlack());
+function updSlack(){ const ci=+slK.value, n=COGS[ci], off=springOff(); document.getElementById("ro-slack").textContent="Hinten: "+teeth(n);
+  const ctx=setup("cv-slack"); if(lastK>=0&&ci!=lastK) haptic("selection"); lastK=ci; if(!ctx) return;
+  const r=drawSide(ctx,ci,{spring:!off});
+  const deg=Math.round(r.th*180/Math.PI);
+  document.getElementById("tx-slack").textContent = off
+    ? (r.slack>1 ? "Ohne Feder nimmt niemand die übrige Kette auf. Beim kleinen Ritzel hängt sie durch und kann abspringen." : "Beim großen Ritzel zieht die Kette selbst den Käfig nach vorne, darum ist sie noch straff. Dreh den Käfig mit dem Finger nach hinten.")
+    : deg>=0 ? "Das große Ritzel braucht viel Kette. Der Käfig dreht sich nach vorne und gibt die Reserve ab."
+    : "Das kleine Ritzel braucht wenig Kette. Die Feder dreht den Käfig nach hinten, und das untere Röllchen nimmt den Rest auf."; }
+K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Wisch über die Ritzel"},{x:30,y:132,w:140,h:112,drag:{slider:"sl-slack",axis:"rot",cx:98,cy:163,a0:40,a1:140},tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Dreh den Käfig, tippe: Feder"}]);
+K.bind("sl-slack",updSlack); K.onShow["s-slack"]=updSlack;
+
+K.start();
+</script>
+</body></html>

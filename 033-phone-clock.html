@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skąd telefon zna dokładny czas?</title>
+<script type="application/json" id="meta">{"number":33,"slug":"phone-clock","title":{"pl":"Skąd telefon zna dokładny czas?","en":"How does your phone know the exact time?"},"release_date":"2027-01-01","icon":"clock.fill","category":"Elektronika","tell":"Zegar w telefonie co jakiś czas po cichu ustawia się według zegarów atomowych."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #033 · Elektronika</p>
+  <h1>Skąd telefon zna dokładny czas?</h1>
+  <p>W sylwestra o północy telefony w całym mieście pokazują 00:00 prawie w tej samej chwili. A zegary w kuchniach często różnią się o kilka minut. Jak telefony to robią?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Trzy telefony odliczają do północy"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Odliczaj</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Skąd telefon wie, która jest dokładnie godzina?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Ma w środku zegar atomowy</button>
+    <button class="opt" data-i="1">Liczy czas sam, bez błędu</button>
+    <button class="opt" data-i="2">Pyta o czas w sieci</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy zegarach atomowych.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-quartz" hidden>
+  <h2>Własny zegar telefonu</h2>
+  <p>W telefonie, jak w zwykłym zegarku, tyka kryształ kwarcu. Drga ok. 32 tysięcy razy na sekundę, a mały układ elektroniczny liczy te drgania.</p>
+  <p>Kwarc jest dokładny, ale nie idealny. Typowy zegarek kwarcowy może się w ciągu miesiąca spieszyć albo spóźniać o kilkanaście sekund. Zegar w telefonie ma podobny kryształ. Może się mylić nawet o kilkadziesiąt sekund na miesiąc, zwłaszcza w zimnie lub upale. Telefon zdany tylko na siebie po roku mógłby się mylić o kilka minut.</p>
+  <div class="card"><canvas id="cv-quartz" data-h="0.68" aria-label="Zegar telefonu i prawdziwy czas rozjeżdżają się z dniami"></canvas></div>
+  <div class="center"><span class="readout" id="ro-quartz">Bez ustawiania: 30 dni</span></div>
+  <input type="range" id="sl-quartz" min="0" max="360" step="5" value="30" aria-label="Liczba dni bez ustawiania zegara">
+  <div class="scale"><span>0</span><span>pół roku</span><span>rok</span></div>
+  <p class="sub" id="tx-quartz" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Przyjęto 15 sekund na miesiąc. Prawdziwy błąd zależy od egzemplarza i temperatury.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-atomic" hidden>
+  <h2>Zegar atomowy</h2>
+  <p>Najdokładniejsze zegary liczą drgania atomów. W zegarze cezowym na atomy cezu świecą mikrofale, czyli rodzaj fal radiowych. Atomy pochłaniają je najmocniej, gdy fala drga w jednym, ściśle określonym tempie. To tempo jest wzorcem.</p>
+  <p>Od 1967 r. sekunda to z definicji 9&nbsp;192&nbsp;631&nbsp;770 drgań tej fali. Atomy cezu są wszędzie jednakowe, więc wzorzec jest ten sam w każdym kraju.</p>
+  <p>Takie zegary działają w laboratoriach na całym świecie. Ich wskazania uśrednia się w jeden wspólny czas świata, UTC (czas uniwersalny koordynowany). Polski czas to UTC plus godzina zimą i plus dwie latem.</p>
+  <p>Telefon dostaje z sieci czas UTC i sam dolicza godziny swojej strefy.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Telefon nie ma zegara atomowego, ale co jakiś czas pyta w sieci zegary, które są z nimi zgrane." data-no="Twój typ: „{typ}”. To nie to. Zegar atomowy jest do telefonu za drogi i zużywa za dużo prądu, a sam kwarc się rozjeżdża. Telefon co jakiś czas pyta zegary w sieci, ustawiane według zegarów atomowych."></div>
+  <div class="card"><canvas id="cv-atomic" data-h="0.84" aria-label="Łańcuch: zegary atomowe, serwery czasu, telefon"></canvas></div>
+  <button class="chip" id="tg-atomic" aria-pressed="false">Wyślij czas do telefonu</button>
+  <details><summary>Głębiej: jak dokładne są zegary atomowe</summary><div>
+    <p>Amerykański zegar cezowy NIST-F2, pokazany w 2014 r., zaprojektowano tak, żeby przez 300 milionów lat nie pomylił się nawet o sekundę.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-ntp" hidden>
+  <h2>Pytanie przez internet</h2>
+  <p>Telefon pyta serwer czasu (komputer w internecie, który podaje dokładną godzinę): która godzina? Serwer odpisuje. Tyle że odpowiedź leci przez sieć i chwilę to trwa. Gdy dotrze, jest już trochę „stara”.</p>
+  <p>Dlatego telefon mierzy, ile trwała cała podróż, tam i z powrotem. Zakłada, że droga powrotna zajęła połowę tego czasu, i tę połowę dodaje do godziny z odpowiedzi. Tak działa protokół NTP (zestaw zasad wymiany czasu w sieci).</p>
+  <div class="card"><canvas id="cv-ntp" data-h="0.78" aria-label="Telefon wysyła pytanie do serwera czasu i dostaje odpowiedź po czasie podróży"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-ntp">Podróż tam i z powrotem: 80 ms</span></div>
+  <input type="range" id="sl-ntp" min="10" max="400" step="10" value="80" aria-label="Czas podróży pytania i odpowiedzi">
+  <div class="scale"><span>10 ms</span><span>200 ms</span><span>400 ms</span></div>
+  <p class="sub" id="tx-ntp" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">ms to milisekunda, tysięczna część sekundy. Telefon dostaje czas także od sieci komórkowej.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-gps" hidden>
+  <h2>Zegary na satelitach</h2>
+  <p>Satelity GPS mają na pokładzie zegary atomowe i ciągle nadają swój czas. Niektóre telefony mogą według niego poprawić własny zegar.</p>
+  <p>Ten sam czas służy do szukania pozycji. Telefon mierzy, jak długo leciał sygnał z każdego satelity. Z tych czasów liczy, gdzie jesteś.</p>
+  <p>Sygnał leci z prędkością światła, czyli ok. 300 m w jednej mikrosekundzie (milionowej części sekundy). Gdyby zegar satelity pomylił się o mikrosekundę i nikt tego nie poprawił, odległość do niego wyszłaby błędna o ok. 300 m. Dlatego zegary satelitów są stale pilnowane z Ziemi.</p>
+  <div class="card"><canvas id="cv-gps" data-h="0.84" aria-label="Mapa osiedla i krąg, który pokazuje, o ile metrów myli się odległość do satelity"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-gps">Błąd zegara satelity: 0,1 µs</span></div>
+  <input type="range" id="sl-gps" min="0" max="100" step="5" value="10" aria-label="Błąd zegara satelity w mikrosekundach">
+  <div class="scale"><span>0</span><span>0,5 µs</span><span>1 µs</span></div>
+  <p class="sub" id="tx-gps" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">µs to mikrosekunda. Rysunek jest uproszczony: prawdziwy odbiornik liczy z co najmniej czterech satelitów i sam wylicza też błąd własnego zegara.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o czas w telefonie. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Rok w szufladzie</h2>
+  <p>Stary telefon leżał rok w szufladzie, podłączony do ładowarki, ale bez karty SIM, bez internetu i bez GPS. Co pokaże jego zegar?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Dokładny czas, bo kwarc drga zawsze tak samo szybko</button>
+    <button class="opt">Czas przesunięty nawet o kilka minut, bo nic go nie poprawiało</button>
+    <button class="opt">Godzinę 00:00, bo bez sieci zegar staje i czeka na sygnał</button>
+  </div>
+  <div class="fb" hidden data-ok="Kwarc może się mylić o sekundy, a nawet dziesiątki sekund na miesiąc. Bez sieci nikt tego nie poprawia, więc po roku mogą się zebrać minuty." data-no="Zegar bez sieci nie staje, ale kwarc nie jest idealny. Myli się o sekundy, a nawet dziesiątki sekund na miesiąc, więc po roku mogą się zebrać minuty."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Powolna sieć</h2>
+  <p>Pytanie do serwera czasu i odpowiedź leciały razem 200 ms. Serwer odpisał „12:00:00,000”. Co ustawi telefon?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Ok. 12:00:00,100, bo doliczy połowę podróży, czyli 100 ms</button>
+    <button class="opt">Dokładnie 12:00:00,000, bo serwer czasu się nie myli</button>
+    <button class="opt">Ok. 12:00:00,200, bo doliczy całą podróż tam i z powrotem</button>
+  </div>
+  <div class="fb" hidden data-ok="Odpowiedź leciała do telefonu przez ok. połowę całej podróży, czyli ok. 100 ms. Telefon dolicza te 100 ms." data-no="Liczy się tylko droga odpowiedzi do telefonu. Telefon zakłada, że to połowa całej podróży, więc dolicza 100 ms."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Dwa kraje, jeden czas</h2>
+  <p>Zegar atomowy w Polsce i zegar atomowy w Japonii odmierzają sekundy niemal identycznie. Dlaczego?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Bo co sekundę wymieniają się sygnałem przez radio</button>
+    <button class="opt">Bo oba mają w środku ten sam typ kryształu kwarcu</button>
+    <button class="opt">Bo atomy cezu są wszędzie jednakowe</button>
+  </div>
+  <div class="fb" hidden data-ok="Sekunda to 9 192 631 770 drgań fali, którą najmocniej pochłaniają atomy cezu. Każdy atom cezu jest taki sam, więc w każdym kraju ta fala i sekunda wychodzą tak samo." data-no="Kwarc każdego egzemplarza drga trochę inaczej, a sygnał nie jest tu potrzebny. Wzorcem są atomy cezu, a te są wszędzie jednakowe."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Spóźniony satelita</h2>
+  <p>Zegar na jednym satelicie GPS pomylił się o dwie mikrosekundy i nikt tego nie poprawił. O ile błędna wyjdzie odległość do niego?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">O ok. 2 metry, bo jedna mikrosekunda to jeden metr</button>
+    <button class="opt">O ok. 600 metrów, bo sygnał leci ok. 300 m w mikrosekundę</button>
+    <button class="opt">Wcale, bo odległość liczy się z siły sygnału, nie z czasu</button>
+  </div>
+  <div class="fb" hidden data-ok="Sygnał leci z prędkością światła, ok. 300 m w mikrosekundę. Dwie mikrosekundy to ok. 600 m błędu." data-no="Odległość wynika z czasu lotu sygnału. Ten leci ok. 300 m w mikrosekundę, więc dwie mikrosekundy to ok. 600 m błędu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Podróż do Londynu</h2>
+  <p>Zimą lecisz z Warszawy do Londynu, gdzie obowiązuje czas UTC. Po wylądowaniu telefon sam przestawia się o godzinę do tyłu. Skąd to wie?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Dostaje od sieci czas UTC i wie, ile trzeba dodać na miejscu</button>
+    <button class="opt">Zapisał w Polsce, ile potrwa lot, i sam cofnął godzinę</button>
+    <button class="opt">Serwer czasu w Londynie ma zegar ustawiony godzinę wstecz</button>
+  </div>
+  <div class="fb" hidden data-ok="Wspólny jest czas UTC. Strefa czasu to tylko przesunięcie: w Polsce zimą UTC plus godzina, w Londynie zimą samo UTC." data-no="Długość lotu nic tu nie mówi, a serwery czasu na całym świecie podają ten sam czas UTC. Strefa czasu to tylko przesunięcie: zimą w Polsce plus godzina, w Londynie zero."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Ziemia obraca się trochę nierówno. Żeby czas z zegarów atomowych zgadzał się z obrotem Ziemi, co jakiś czas dodaje się do niego jedną sekundę, tak zwaną sekundę przestępną. Od 1972 r. dodano ich 27, ostatnią na koniec 2016 r. W październiku 2026 r. postanowiono, że od 20 maja 2027 r. sekund przestępnych praktycznie już nie będzie.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, skąd telefon zna czas."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Telefon ma zegar kwarcowy, który myli się o sekundy lub dziesiątki sekund na miesiąc, dlatego co jakiś czas się ustawia.</li>
+    <li>Sekunda to 9 192 631 770 drgań fali, którą najmocniej pochłaniają atomy cezu. Zegary atomowe dają wspólny czas UTC, a strefy czasu to przesunięcia od niego.</li>
+    <li>Przez internet telefon dolicza do odpowiedzi serwera połowę czasu podróży tam i z powrotem (NTP).</li>
+    <li>Telefon zna strefę czasu z sieci komórkowej albo z lokalizacji i dolicza ją do UTC.</li>
+    <li>Satelity GPS nadają czas z zegarów atomowych. Błąd zegara satelity o 1 µs to ok. 300 m błędu odległości.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Zegarek kwarcowy: kryształ 32 768 Hz, dokładność rzędu ±15 s na miesiąc, zależność od temperatury: https://en.wikipedia.org/wiki/Quartz_clock; kryształy 32 kHz w elektronice, dryf ok. 20 ppm (ok. 50 s na miesiąc): https://docs.silabs.com/wiseconnect/4.1.0/wifi-siwg917-rtc-management/rtc-drift-management</p>
+    <p>Definicja sekundy z 1967 r.: 9 192 631 770 okresów promieniowania cezu-133: https://en.wikipedia.org/wiki/Second; jak działa zegar cezowy (mikrofale dostrajane do pochłaniania przez cez): https://en.wikipedia.org/wiki/Atomic_clock; strefa czasu ustawiana automatycznie z lokalizacji: https://support.apple.com/HT203483</p>
+    <p>UTC z zegarów atomowych na świecie: https://en.wikipedia.org/wiki/Coordinated_Universal_Time; czas w Polsce UTC+1 zimą i UTC+2 latem: https://en.wikipedia.org/wiki/Time_in_Poland; Londyn zimą UTC: https://en.wikipedia.org/wiki/Time_in_the_United_Kingdom</p>
+    <p>NIST-F2: sekunda w 300 milionów lat: https://en.wikipedia.org/wiki/NIST-F2; miniaturowe zegary atomowe, ich cena i pobór prądu: https://en.wikipedia.org/wiki/Chip-scale_atomic_clock; https://physicsworld.com/a/atomic-clock-is-smallest-on-the-market/</p>
+    <p>NTP: pomiar czasu podróży tam i z powrotem, połowa jako opóźnienie: https://en.wikipedia.org/wiki/Network_Time_Protocol; czas i strefa czasu z sieci komórkowej (NITZ): https://en.wikipedia.org/wiki/NITZ; skąd telefon bierze czas (internet, sieć komórkowa, satelity): https://source.android.com/docs/core/connect/time-source; https://source.android.com/docs/core/connect/time/gnss-time-detection</p>
+    <p>GPS: satelity z zegarami atomowymi, pozycja z czasu lotu sygnałów: https://en.wikipedia.org/wiki/Global_Positioning_System; prędkość światła 299 792 458 m/s: https://en.wikipedia.org/wiki/Speed_of_light</p>
+    <p>Sekundy przestępne: 27 od 1972 r., ostatnia 31 grudnia 2016 r., decyzja z października 2026 r. (od 20 maja 2027 r. czas bez sekund przestępnych): https://en.wikipedia.org/wiki/Leap_second; https://www.euronews.com/next/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const SCR="#1F2633", GLOW="#9CC0FF";
+function phone(ctx,x,y,w,h,label,col){ emboss(ctx,rr(x,y,w,h,14),"#3A414C",4); ctx.fillStyle=SCR; ctx.fill(rr(x+5,y+8,w-10,h-16,10));
+  ctx.fillStyle="#3A414C"; ctx.fill(rr(x+w/2-10,y+3,20,4,2));
+  text(ctx,label,x+w/2,y+h/2,{size:w>80?20:15,weight:800,align:"center",mono:true,color:col||"#FFFFFF"}); }
+const pad=n=>String(n).padStart(2,"0");
+const hms=s=>{ s=((s%86400)+86400)%86400; return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(Math.floor(s%60)); };
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const t=86398+Math.floor(p*2.999);
+  [[24,40],[136,26],[248,40]].forEach(([x,y],i)=>{ const s=t+(i==1?0:0); phone(ctx,x,y,88,150,hms(s).slice(0,5),s>=86400?"#F5C02A":"#FFFFFF");
+    text(ctx,":"+pad((s%86400+86400)%86400%60),x+44,y+108,{size:13,align:"center",mono:true,color:"#8A93A3"}); });
+  if(p>=1){ ctx.fillStyle="#F5C02A"; [[60,24],[180,14],[300,24]].forEach(([x,y])=>{ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); });
+    text(ctx,"Szczęśliwego Nowego Roku!",180,212,{size:13,weight:800,align:"center",color:C.accent}); } }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const t0=performance.now(); let last=-1;
+  const step=now=>{ const f=clamp((now-t0)/2400,0,1); hookP=f; const sec=Math.floor(f*2.999); if(sec!=last){ last=sec; haptic(sec==2?"success":"light"); } drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Odliczaj","Od początku"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Stuknij, żeby odliczyć do północy"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- kwarc ----------
+const DRIFT=15/30; // s na dzień
+function dial(ctx,cx,cy,r,sec,col,label){ const d=new Path2D(); d.arc(cx,cy,r,0,7); emboss(ctx,d,C.shell,4);
+  ctx.beginPath(); ctx.arc(cx,cy,r-8,0,7); ctx.fillStyle="#F4F3EF"; ctx.fill();
+  for(let k=0;k<12;k++){ const a=k/12*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx+(r-12)*Math.sin(a),cy-(r-12)*Math.cos(a)); ctx.lineTo(cx+(r-18)*Math.sin(a),cy-(r-18)*Math.cos(a)); ctx.strokeStyle=C.sub; ctx.lineWidth=2; ctx.stroke(); }
+  const am=(sec/3600)%1*Math.PI*2, as=(sec%60)/60*Math.PI*2;
+  ctx.lineCap="round"; ctx.strokeStyle=C.ink; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-26)*Math.sin(am),cy-(r-26)*Math.cos(am)); ctx.stroke();
+  ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-14)*Math.sin(as),cy-(r-14)*Math.cos(as)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,4,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,label,cx,cy+r+20,{size:12.5,weight:700,align:"center",color:col}); }
+function drawQuartz(cv,d){ const ctx=setup(cv); if(!ctx) return; const err=d*DRIFT, base=12*3600;
+  dial(ctx,96,108,74,base,C.ok,"Prawdziwy czas");
+  dial(ctx,264,108,74,base+err,d==0?C.ok:C.bad,"Telefon bez sieci");
+  const e=err<60?Math.round(err)+" s":(err/60).toFixed(1).replace(".",",")+" min";
+  text(ctx,d==0?"zgodne":"różnica: "+e,180,232,{size:13.5,weight:800,align:"center",color:d==0?C.ok:C.bad});
+}
+function updQuartz(){ const d=+$("sl-quartz").value, err=d*DRIFT;
+  $("ro-quartz").textContent="Bez ustawiania: "+d+" dni";
+  $("tx-quartz").textContent=d==0?"Właśnie ustawiony: zegar telefonu zgadza się z prawdziwym czasem.":err<60?`Po ${d} dniach różnica to ok. ${Math.round(err)} s. Mało, ale rośnie z każdym dniem.`:`Po ${d} dniach zbiera się ok. ${(err/60).toFixed(1).replace(".",",")} min. Dlatego telefon co jakiś czas się ustawia.`;
+  drawQuartz($("cv-quartz"),d); }
+K.hot("cv-quartz",[{x:0,y:0,w:360,h:245,drag:{slider:"sl-quartz",axis:"x"},hint:"Przesuń palcem w prawo: mijają dni"}]);
+K.bind("sl-quartz",updQuartz); K.onShow["s-quartz"]=updQuartz;
+
+// ---------- łańcuch czasu ----------
+let atP=0, atRaf=0;
+function node(ctx,x,y,w,h,t1,t2,on){ emboss(ctx,rr(x,y,w,h,14),on?"#DCE7F5":C.shell,4); text(ctx,t1,x+w/2,y+h/2-8,{size:13,weight:800,align:"center"}); text(ctx,t2,x+w/2,y+h/2+10,{size:12,align:"center",color:C.sub}); }
+function drawAtomic(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  node(ctx,14,20,150,64,"Zegary atomowe","laboratoria",p>0);
+  node(ctx,196,20,150,64,"Czas UTC","wspólny wzorzec",p>.25);
+  node(ctx,14,160,150,64,"Serwery czasu","w internecie",p>.5);
+  node(ctx,196,160,150,64,"Sieć komórkowa","nadajniki",p>.5);
+  phone(ctx,150,232,60,40,"",null);
+  const ar=(x1,y1,x2,y2,t)=>{ const f=clamp(t,0,1); if(f<=0) return; arrow(ctx,x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),C.accent,2.5); };
+  ar(166,52,192,52,p/.25); ar(250,88,110,154,(p-.25)/.25); ar(270,88,270,154,(p-.25)/.25);
+  ar(110,228,146,248,(p-.5)/.3); ar(250,228,214,248,(p-.5)/.3);
+  if(p>=1){ ctx.fillStyle=SCR; ctx.fill(rr(155,240,50,24,6)); text(ctx,"12:00",180,252,{size:12,weight:800,align:"center",mono:true,color:GLOW}); }
+  text(ctx,p>=1?"telefon ustawiony":"",180,288,{size:13,weight:700,align:"center",color:C.accent}); }
+function animAt(on){ cancelAnimationFrame(atRaf); const cv=$("cv-atomic");
+  if(!on||K.reduced()||$("s-atomic").hidden){ atP=on?1:0; drawAtomic(cv,atP); return; }
+  const t0=performance.now();
+  const step=now=>{ atP=clamp((now-t0)/1800,0,1); drawAtomic(cv,atP); if(atP<1) atRaf=requestAnimationFrame(step); else haptic("success"); };
+  atRaf=requestAnimationFrame(step); }
+const atOn=K.toggle("tg-atomic",["Wyślij czas do telefonu","Od początku"],on=>animAt(on));
+K.hot("cv-atomic",[{x:0,y:0,w:360,h:302,tap:()=>$("tg-atomic").click(),hides:["tg-atomic"],hint:"Stuknij, żeby wysłać czas"}]);
+K.onShow["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; drawAtomic($("cv-atomic"),atP); };
+K.onHide["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; };
+
+// ---------- NTP ----------
+function drawNtp(cv,rt){ const ctx=setup(cv); if(!ctx) return; const half=rt/2;
+  // osie czasu
+  const xP=84, xS=300, y0=50, y1=230, Y=ms=>lerp(y0,y1,ms/440);
+  text(ctx,"Telefon",xP,24,{size:13,weight:800,align:"center"}); text(ctx,"Serwer czasu",xS,24,{size:13,weight:800,align:"center"});
+  for(const x of [xP,xS]){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1+12); ctx.stroke(); }
+  arrow(ctx,xP+4,Y(0),xS-4,Y(half),C.sub,2.2); text(ctx,"Która godzina?",(xP+xS)/2,Y(0)-12,{size:12,align:"center",color:C.sub});
+  arrow(ctx,xS-4,Y(half),xP+4,Y(rt),C.accent,2.5);
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(xS-64,Y(half)-10,58,20,6)); text(ctx,"12:00:00",xS-35,Y(half),{size:12,weight:700,align:"center",mono:true,color:C.ink});
+  // klamra podróży
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(xP-18,Y(0)); ctx.lineTo(xP-24,Y(0)); ctx.lineTo(xP-24,Y(rt)); ctx.lineTo(xP-18,Y(rt)); ctx.stroke();
+  text(ctx,rt+" ms",xP-28,(Y(0)+Y(rt))/2,{size:12,weight:700,align:"right",color:C.accent});
+  ctx.fillStyle=C.accent; ctx.fill(rr(xP+12,Y(rt)+10,168,26,8));
+  text(ctx,"12:00:00,"+String(half).padStart(3,"0"),xP+96,Y(rt)+23,{size:12.5,weight:800,align:"center",mono:true,color:"#FFFFFF"});
+}
+function updNtp(){ const rt=+$("sl-ntp").value;
+  $("ro-ntp").textContent="Podróż tam i z powrotem: "+rt+" ms";
+  $("tx-ntp").textContent=`Odpowiedź serwera w drodze powrotnej leciała ok. ${rt/2} ms. Telefon dodaje te ${rt/2} ms i dopiero wtedy ustawia zegar.`+(rt>=250?" Przy wolnej sieci poprawka jest większa i trochę mniej pewna.":"");
+  drawNtp($("cv-ntp"),rt); }
+K.hot("cv-ntp",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-ntp",axis:"y"},hint:"Przesuń palcem w dół: wolniejsza sieć"}]);
+K.bind("sl-ntp",updNtp); K.onShow["s-ntp"]=updNtp;
+
+// ---------- GPS ----------
+function drawGps(cv,e){ const ctx=setup(cv); if(!ctx) return; const us=e/100, m=us*300;
+  ctx.save(); ctx.clip(rr(8,8,344,286,18)); ctx.fillStyle="#E4E9DF"; ctx.fillRect(8,8,344,286);
+  // ulice i bloki
+  ctx.fillStyle="#FFFFFF"; [[8,96,344,18],[8,200,344,18],[110,8,18,286],[236,8,18,286]].forEach(([x,y,w,h])=>ctx.fillRect(x,y,w,h));
+  ctx.fillStyle="#CBD2C4"; [[20,20,76,64],[140,20,84,64],[266,20,74,64],[20,126,76,62],[140,126,84,62],[266,126,74,62],[20,230,76,56],[140,230,84,56],[266,230,74,56]].forEach(([x,y,w,h])=>ctx.fill(rr(x,y,w,h,6)));
+  // skala: 100 m = 40 px
+  const cx=182, cy=158, R=m/100*40;
+  ctx.beginPath(); ctx.arc(cx,cy,Math.max(6,R),0,7); ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,7,0,7); ctx.fillStyle=C.accent; ctx.fill(); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(16,262,112,24,8)); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(24,276); ctx.lineTo(64,276); ctx.stroke();
+  text(ctx,"100 m",96,274,{size:12,weight:700,align:"center"});
+}
+function updGps(){ const e=+$("sl-gps").value, us=e/100, m=Math.round(us*300);
+  $("ro-gps").textContent="Błąd zegara satelity: "+(e?us.toFixed(2).replace(/0$/,"").replace(".",","):"0")+" µs";
+  $("tx-gps").textContent=e==0?"Zegar satelity bez błędu: ta pomyłka znika. Zostają inne, zwykle kilka metrów.":m<100?`Odległość do satelity wychodzi błędna o ok. ${m} m. O podobną odległość może się przesunąć Twoja pozycja na mapie.`:`Odległość do satelity wychodzi błędna o ok. ${m} m. Na mapie to już inna ulica, choć zegar pomylił się najwyżej o milionową część sekundy.`;
+  drawGps($("cv-gps"),e); }
+K.hot("cv-gps",[{x:0,y:0,w:360,h:302,drag:{slider:"sl-gps",axis:"x"},hint:"Przesuń palcem w prawo: większy błąd zegara"}]);
+K.bind("sl-gps",updGps); K.onShow["s-gps"]=updGps;
+
+K.start();
+</script>
+</body></html>

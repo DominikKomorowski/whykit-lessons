@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Por qué resbala el hielo?</title>
+<script type="application/json" id="meta">{"number":30,"slug":"ice-skates","title":{"pl":"Dlaczego lód jest śliski?","en":"Why is ice slippery?","es":"¿Por qué resbala el hielo?"},"release_date":"2026-12-28","icon":"figure.skating","category":"Mundo","tell":"Lo que se cuenta en el colegio sobre el hielo no explica cómo se patina con mucho frío."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #030 · Mundo</p>
+  <h1>¿Por qué resbala el hielo?</h1>
+  <p>El cristal y el hielo son lisos y duros. La cuchilla de un patín (la lámina de metal bajo la bota) se desliza con facilidad por el hielo. Sobre un cristal le costaría mucho más.</p>
+  <p>La explicación del colegio dice que el peso del patinador derrite el hielo bajo la cuchilla. Pero los patines se deslizan también a −25 °C, donde la presión no puede derretirlo.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Un patín sobre el hielo"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Arrancar</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Qué ayuda a la cuchilla a deslizarse por el hielo, incluso con mucho frío?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Su presión derrite el hielo aun helando y el agua lubrica la cuchilla</button>
+    <button class="opt" data-i="1">Las moléculas de la superficie se sujetan poco y se mueven fácil</button>
+    <button class="opt" data-i="2">El hielo es más liso que cualquier cristal y nada la frena</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la superficie.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>La vieja teoría: la presión</h2>
+  <p>Con mucha presión, el hielo se derrite a una temperatura algo inferior a 0 °C. De ahí la vieja teoría: la cuchilla aprieta, el hielo de debajo se derrite y el agua hace de lubricante.</p>
+  <p>El problema es que la presión del patinador sobre la fina cuchilla (unos cientos de atmósferas; según un cálculo de 1886, unas 466) solo baja el punto de fusión unos 3,5 °C. Y se patina también con un frío mucho mayor.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.78" aria-label="Termómetro del hielo y la zona en la que la presión sola podría derretirlo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-press">Hielo: −10 °C</span></div>
+  <input type="range" id="sl-press" min="-30" max="0" step="1" value="-10" aria-label="Temperatura del hielo">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-press" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">La anchura de la zona en el dibujo es orientativa.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-layer" hidden>
+  <h2>La superficie suelta del hielo</h2>
+  <p>El hielo es agua ordenada en una red regular. Cada molécula de agua está unida en ella a cuatro vecinas.</p>
+  <p>En la superficie hay menos vecinas. Las moléculas están allí menos sujetas y vibran más.</p>
+  <p>Según estudios de 2018, algunas ruedan por la superficie como bolitas diminutas. Esas bolitas pueden ayudar a que la cuchilla resbale.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Una razón importante es la superficie suelta del hielo. Mira cómo cambia con la temperatura." data-no="Tu respuesta: «{typ}». No es eso. La presión solo derrite el hielo con poco frío, y la lisura no basta: el cristal también es liso. Una razón importante es la superficie suelta del hielo."></div>
+  <div class="card"><canvas id="cv-layer" data-h="0.86" aria-label="Corte del hielo: red de moléculas y, arriba, moléculas sueltas y móviles"></canvas></div>
+  <div class="center"><span class="readout" id="ro-layer">Hielo: −10 °C</span></div>
+  <input type="range" id="sl-layer" min="-30" max="0" step="1" value="-10" aria-label="Temperatura del hielo">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-layer" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: de dónde sale esa «piel»</summary><div>
+    <p>El fenómeno se llama fusión superficial. La superficie de muchos sólidos empieza a «aflojarse» por debajo de su punto de fusión. El hielo lo hace de forma clara.</p>
+    <p>Hoy esta capa se estudia, entre otras cosas, con luz reflejada en el hielo y con simulaciones por ordenador.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>El movimiento también calienta</h2>
+  <p>Cuando la cuchilla se desliza, el rozamiento convierte parte del movimiento en calor. Frótate las manos y notarás lo mismo.</p>
+  <p>Ese calor puede derretir una capa muy fina de hielo justo bajo la cuchilla. Cuanto más rápido vas, más calor por segundo.</p>
+  <p>Los científicos aún discuten qué pesa más: la superficie suelta del hielo o el calor del rozamiento. Lo más probable es que actúen juntos.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.66" aria-label="Cuchilla deslizándose por el hielo con calor de rozamiento debajo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-heat">Velocidad: 10 km/h</span></div>
+  <input type="range" id="sl-heat" min="0" max="40" step="1" value="10" aria-label="Velocidad del patinador">
+  <div class="scale"><span>parado</span><span>20 km/h</span><span>40 km/h</span></div>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">El dibujo es orientativo: la capa es en realidad muchísimo más fina.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-best" hidden>
+  <h2>La mejor temperatura</h2>
+  <p>Investigadores de Países Bajos y Alemania midieron el rozamiento sobre el hielo a distintas temperaturas. El menor salió a unos −7 °C. Más o menos así se mantiene el hielo de las pistas de patinaje de velocidad.</p>
+  <p>Con mucho frío, las moléculas de la superficie se mueven menos y el hielo resbala menos. Cerca de 0 °C, junto al punto de fusión, se ablanda y la cuchilla se clava más.</p>
+  <div class="card"><canvas id="cv-best" data-h="0.82" aria-label="Gráfico: rozamiento sobre el hielo según la temperatura, mínimo hacia menos 7 grados"></canvas></div>
+  <div class="center"><span class="readout" id="ro-best">Hielo: −7 °C</span></div>
+  <input type="range" id="sl-best" min="-30" max="0" step="1" value="-7" aria-label="Temperatura del hielo">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-best" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">La forma de la curva está simplificada. Solo muestra dónde el rozamiento es menor.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre por qué resbala el hielo. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Frío que pela</h2>
+  <p>En el lago helado hace −25 °C y aun así la gente patina. ¿Qué dice eso de la vieja teoría de la presión?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nada, porque con frío la presión del patín es simplemente mayor</button>
+    <button class="opt">Que funciona, porque toda presión derrite el hielo con cualquier frío</button>
+    <button class="opt">Que no basta, porque la presión solo lo derrite con poco frío</button>
+  </div>
+  <div class="fb" hidden data-ok="La presión solo baja el punto de fusión unos grados. A −25 °C no derrite el hielo por sí sola y, aun así, la cuchilla resbala." data-no="La presión del patinador no depende del frío y solo baja el punto de fusión unos grados. A −25 °C no derrite el hielo por sí sola, así que la teoría no basta."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Cristal contra hielo</h2>
+  <p>Un cristal pulido es tan liso como una pista de hielo. ¿Por qué el patín se desliza en el hielo y sobre el cristal le cuesta mucho más?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El hielo tiene arriba moléculas sueltas y móviles; el cristal, no</button>
+    <button class="opt">El cristal siempre está más caliente y frena más el metal</button>
+    <button class="opt">El hielo tiene surcos diminutos donde encaja la cuchilla</button>
+  </div>
+  <div class="fb" hidden data-ok="No cuenta la lisura, sino la superficie. En el hielo, las moléculas de agua de arriba están poco sujetas y se mueven con facilidad." data-no="Las dos superficies son lisas. La diferencia está arriba: en el hielo, las moléculas de agua están poco sujetas y se mueven con facilidad."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>A toda velocidad</h2>
+  <p>Un patinador acelera de 10 a 30 km/h. ¿Qué pasa con el calor del rozamiento bajo la cuchilla?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Desaparece, porque a gran velocidad no da tiempo a calentar</button>
+    <button class="opt">Aumenta, porque cada segundo la cuchilla recorre un tramo mayor</button>
+    <button class="opt">Sigue igual, porque solo depende de la masa del patinador</button>
+  </div>
+  <div class="fb" hidden data-ok="Cuanto más rápido va la cuchilla, más calor de rozamiento se produce cada segundo. Ese calor puede derretir una capa fina de hielo bajo ella." data-no="El calor del rozamiento crece con la velocidad: cada segundo la cuchilla roza un tramo más largo de hielo. Ese calor puede derretir una fina capa de hielo bajo ella."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Dos pistas</h2>
+  <p>En una pista el hielo está a −7 °C y en otra a −30 °C. ¿Dónde se patina más suave?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">A −30 °C, porque el hielo más frío es más duro y liso</button>
+    <button class="opt">A −7 °C, porque con mucho frío la superficie se mueve menos</button>
+    <button class="opt">Igual, porque la temperatura del hielo no cambia el rozamiento</button>
+  </div>
+  <div class="fb" hidden data-ok="Las mediciones dan el menor rozamiento a unos −7 °C. Con mucho frío, las moléculas de arriba se mueven menos y el hielo resbala menos." data-no="La temperatura importa. Con mucho frío, las moléculas de arriba se mueven menos y el hielo resbala menos. El menor rozamiento se midió a unos −7 °C."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Casi cero grados</h2>
+  <p>En una pista al aire libre el hielo está casi a 0 °C. Los patinadores dicen que cuesta avanzar. ¿Por qué?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El hielo está blando y la cuchilla se clava más</button>
+    <button class="opt">A 0 °C la superficie pierde todas sus moléculas sueltas</button>
+    <button class="opt">El agua se hiela en la cuchilla y le pone una capa gruesa</button>
+  </div>
+  <div class="fb" hidden data-ok="Cerca de 0 °C el hielo se ablanda. La cuchilla se clava más y tiene que apartarlo, y eso frena." data-no="Las mediciones de 2018 muestran que cerca de 0 °C el hielo se ablanda, y la cuchilla se clava más y tiene que apartarlo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En 1860, Michael Faraday acercó dos trozos de hielo fundente en agua a 0 °C. Se pegaban con el roce más leve, sin apretar. Dedujo que sobre el hielo hay una capa fina parecida al agua, que se congela en el punto de contacto. La misma idea vuelve hoy en los estudios sobre lo resbaladizo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ahora ya sabes por qué resbala el hielo."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La presión del patín solo baja unos grados el punto de fusión del hielo, así que no explica cómo se patina con mucho frío.</li>
+    <li>En la superficie del hielo, las moléculas de agua están menos sujetas y se mueven. El cristal no tiene una superficie así.</li>
+    <li>En movimiento, el rozamiento calienta el hielo y puede derretir una capa fina bajo la cuchilla. Cuanto más rápido, más calor. Aún se investiga qué pesa más.</li>
+    <li>El menor rozamiento se midió a unos −7 °C. Con mucho frío la superficie se mueve menos y cerca de 0 °C la cuchilla se clava en el hielo blando.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>La teoría de la presión y su punto débil, el papel del calor de rozamiento y de la capa superficial, el debate sobre el mecanismo principal: https://en.wikipedia.org/wiki/Ice#Friction_properties</p>
+    <p>Repaso de las explicaciones: 466 atm bajan el punto de fusión unos 3,5 °C, teoría de la presión desde 1886, calor de rozamiento, capa superficial, casi cien años de teoría de la presión, experimento de Faraday de 1860: trozos de hielo en agua a 0 °C se pegan con un leve contacto: R. Rosenberg, «Why is ice slippery?», Physics Today 58(12), 2005: https://aip.brightspotcdn.com/PTO.v58.i12.50_1.online.pdf</p>
+    <p>Rozamiento mínimo a unos −7 °C, como en las pistas de velocidad; moléculas que ruedan por la superficie; la cuchilla se clava en el hielo blando cerca de 0 °C (equipo de Ámsterdam y Maguncia): https://iop.uva.nl/content/news/2018/05/the-slipperiness-of-ice-explained.html; B. Weber y otros, J. Phys. Chem. Lett. 9, 2838 (2018): https://ir.amolf.nl/pub/10003/16396OA.pdf</p>
+    <p>Fusión superficial por debajo del punto de fusión: https://en.wikipedia.org/wiki/Premelting</p>
+    <p>Cada molécula de agua del hielo está unida a cuatro vecinas: https://en.wikipedia.org/wiki/Ice_Ih</p>
+    <p>Rozamiento del acero sobre hielo: unos 0,03; del vidrio sobre metal: unos 0,5–0,7 (tabla de coeficientes de rozamiento): https://www.engineeringtoolbox.com/friction-coefficients-d_778.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const ICE="#D7E8F5", ICE2="#BFD7EA", ICEL="#EEF6FC", BLADE="#8C939E", BOOT="#4A515C";
+const deg=v=>(v<0?"−":"")+Math.abs(v)+" °C";
+
+function iceSlab(ctx,x,y,w,h){ ctx.fillStyle=ICE; ctx.fill(rr(x,y,w,h,10)); ctx.fillStyle=ICEL; ctx.fill(rr(x,y,w,8,4));
+  ctx.strokeStyle="rgba(255,255,255,.7)"; ctx.lineWidth=1.5; for(let k=0;k<5;k++){ const sx=x+30+k*70; ctx.beginPath(); ctx.moveTo(sx,y+20); ctx.lineTo(sx+26,y+h-12); ctx.stroke(); } }
+// łyżwa: but + płoza, dół płozy w (x,y)
+function skate(ctx,x,y,s=1){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.fillStyle=BLADE; ctx.fill(rr(-70,-8,150,8,4));
+  ctx.fillStyle="#6E7580"; ctx.fillRect(-50,-26,8,18); ctx.fillRect(46,-26,8,18);
+  const b=new Path2D(); b.moveTo(-60,-26); b.lineTo(66,-26); b.quadraticCurveTo(72,-48,40,-54); b.lineTo(-10,-62); b.lineTo(-18,-112); b.lineTo(-58,-112); b.lineTo(-62,-40); b.closePath();
+  emboss(ctx,b,BOOT,4); ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=2;
+  for(let k=0;k<4;k++){ ctx.beginPath(); ctx.moveTo(-50,-96+k*12); ctx.lineTo(-24,-90+k*12); ctx.stroke(); }
+  ctx.restore(); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const y=160;
+  iceSlab(ctx,8,y,344,54);
+  const x=lerp(96,248,smooth(p));
+  if(p>0.02){ ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,y+3); ctx.lineTo(x-60,y+3); ctx.stroke();
+    for(let k=0;k<3;k++){ const yy=y-40-k*20; ctx.beginPath(); ctx.moveTo(x-100-k*10,yy); ctx.lineTo(x-80-k*10,yy); ctx.strokeStyle=`rgba(94,104,118,${.5-k*.12})`; ctx.stroke(); } }
+  skate(ctx,x,y);
+  text(ctx,p>0.5?"Se desliza fácil":"Cuchilla en el hielo",180,30,{size:13,weight:700,align:"center",color:p>0.5?C.accent:C.sub}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const p0=hookP, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1200,0,1); hookP=lerp(p0,target,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Arrancar","Desde el principio"],on=>{ if(on&&!$("s-hook").hidden) haptic("light"); animHook(on?1:0); });
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Toca el patín para que arranque"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- termometr: nacisk ----------
+const PZ=-4; // poglądowa granica strefy nacisku
+const TY=(v,t0,t1)=>lerp(t1,t0,(v+30)/30);
+function drawPress(cv,t){ const ctx=setup(cv); if(!ctx) return; const top=34, bot=246, X=70;
+  // skala
+  const Y=v=>TY(v,top,bot);
+  ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fillRect(X-26,Y(0),52,Y(PZ)-Y(0));
+  inset(ctx,X-9,top-8,18,bot-top+16,9);
+  ctx.beginPath(); ctx.arc(X,bot+20,14,0,7); ctx.fillStyle="#4B86C8"; ctx.fill();
+  ctx.fillStyle="#4B86C8"; ctx.fill(rr(X-5,Y(t),10,bot-Y(t)+14,5));
+  for(const v of [0,-10,-20,-30]){ ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+12,Y(v)); ctx.lineTo(X+20,Y(v)); ctx.stroke(); text(ctx,deg(v),X+26,Y(v),{size:12,color:C.sub}); }
+  text(ctx,"↑ aquí la presión",X+26,Y(PZ)+14,{size:12,weight:700,color:C.accent}); text(ctx,"podría derretir",X+38,Y(PZ)+28,{size:12,weight:700,color:C.accent});
+  // płoza i lód po prawej
+  const ok=t>=PZ, bx=252, by=196;
+  ctx.fillStyle=ICE; ctx.fill(rr(186,by,150,46,10)); ctx.fillStyle=ICEL; ctx.fill(rr(186,by,150,6,3));
+  if(ok){ ctx.fillStyle="rgba(75,134,200,.55)"; ctx.fill(rr(206,by-3,100,6,3)); }
+  skate(ctx,256,by-1,.66);
+  for(const dx of [-20,0,20]) arrow(ctx,bx+dx-14,by-150,bx+dx-14,by-122,C.darkpart,2);
+  text(ctx,"presión",bx-14,by-162,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,ok?"agua bajo la cuchilla":"el hielo no se derrite",261,by+70,{size:13,weight:800,align:"center",color:ok?C.accent:C.bad});
+}
+let lastP=-1;
+function updPress(){ const t=+$("sl-press").value, ok=t>=PZ?1:0;
+  $("ro-press").textContent="Hielo: "+deg(t);
+  $("tx-press").textContent=ok?"Solo aquí, justo bajo 0 °C, la presión del patinador podría derretir un poco de hielo. Con más frío, ya no.":"Demasiado frío. La presión sola no derrite el hielo y aun así se patina. Tiene que actuar algo más.";
+  if(lastP>=0&&ok!=lastP) haptic("selection"); lastP=ok; drawPress($("cv-press"),t); }
+K.hot("cv-press",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-press",axis:"y",invert:true},hint:"Desliza hacia arriba: más calor"}]);
+K.bind("sl-press",updPress); K.onShow["s-press"]=updPress;
+
+// ---------- siatka cząsteczek ----------
+let layRaf=0;
+function mob(t){ return clamp((t+30)/30,0,1); } // 0 przy −30, 1 przy 0
+function drawLayer(cv,t,ph){ const ctx=setup(cv); if(!ctx) return; const m=mob(t);
+  ctx.fillStyle=ICE; ctx.fill(rr(8,92,344,206,14));
+  text(ctx,"aire",22,30,{size:12,color:C.sub}); text(ctx,"hielo",22,286,{size:12,color:C.sub});
+  const cols=11, dx=30, x0=30;
+  for(let r=0;r<6;r++){ const y=270-r*32; const top=r>=4;
+    for(let c=0;c<cols;c++){ const x=x0+c*dx+(r%2?15:0); if(x>340) continue;
+      let jx=0,jy=0; if(top){ const a=(r==5?1:.45)*(2+m*7); jx=a*Math.sin(ph*1.7+c*2.1+r); jy=a*Math.cos(ph*1.3+c*1.7); }
+      // wiązania do sąsiadów niżej
+      if(r>0&&!(r==5&&m>.55&&c%3==0)){ ctx.strokeStyle=r==5?"rgba(75,134,200,"+(0.6-.4*m)+")":"rgba(75,134,200,.5)"; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?0:-15),y+32); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?30:15),y+32); ctx.stroke(); }
+      let rx=x+jx, ry=y+jy; if(r==5&&m>.55&&c%3==0){ rx+=Math.sin(ph*.6+c)*10*m; ry-=16*m; }
+      ctx.beginPath(); ctx.arc(rx,ry,8,0,7); ctx.fillStyle=top?(r==5?C.accent:"#7FA6D6"):"#5E7FA8"; ctx.fill();
+      ctx.beginPath(); ctx.arc(rx-2.5,ry-2.5,2.5,0,7); ctx.fillStyle="rgba(255,255,255,.55)"; ctx.fill(); } }
+  callout(ctx,"Superficie suelta",250,40,282,104);
+  callout(ctx,"Red rígida",276,302,252,240);
+}
+function updLayer(){ const t=+$("sl-layer").value, m=mob(t);
+  $("ro-layer").textContent="Hielo: "+deg(t);
+  $("tx-layer").textContent=m<.35?"Con mucho frío, las moléculas de arriba rara vez cambian de sitio.":m<.85?"Las moléculas de arriba vibran y algunas ruedan por la superficie. Pueden ayudar a la cuchilla a deslizarse.":"Cerca de 0 °C la capa suelta es la más gruesa. Pero el hielo también se ablanda; lo vemos luego.";
+  drawLayer($("cv-layer"),t,performance.now()/400); }
+function loopLayer(){ cancelAnimationFrame(layRaf); if(K.reduced()){ updLayer(); return; }
+  const step=()=>{ if($("s-layer").hidden) return; drawLayer($("cv-layer"),+$("sl-layer").value,performance.now()/400); layRaf=requestAnimationFrame(step); }; layRaf=requestAnimationFrame(step); }
+K.hot("cv-layer",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-layer",axis:"x"},hint:"Desliza a un lado: más calor o más frío"}]);
+K.bind("sl-layer",updLayer); K.onShow["s-layer"]=()=>{ updLayer(); loopLayer(); }; K.onHide["s-layer"]=()=>cancelAnimationFrame(layRaf);
+
+// ---------- ciepło z tarcia ----------
+let heatRaf=0, heatX=0;
+function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f=v/40;
+  iceSlab(ctx,8,y,344,60);
+  // smugi ruchu na lodzie
+  if(v>0){ ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=2; for(let k=0;k<6;k++){ const x=((k*64-ph*v*1.4)%384+384)%384-12; ctx.beginPath(); ctx.moveTo(x,y+24+(k%3)*10); ctx.lineTo(x+18,y+24+(k%3)*10); ctx.stroke(); } }
+  // warstewka
+  if(v>0){ ctx.fillStyle=`rgba(75,134,200,${.25+.6*f})`; ctx.fill(rr(110,y-2,150,3+7*f,3)); }
+  // ciepło
+  if(v>0){ ctx.save(); ctx.globalAlpha=.35+.65*f; for(let k=0;k<4;k++){ const x=130+k*36; ctx.strokeStyle="#E07A3C"; ctx.lineWidth=2.2; ctx.beginPath();
+      for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
+  skate(ctx,186,y-2,.95);
+  text(ctx,v==0?"parado: sin calor de roce":"calor de roce",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
+  if(v>0) callout(ctx,"fina capa de agua",300,y+76,236,y+2);
+}
+function updHeat(){ const v=+$("sl-heat").value;
+  $("ro-heat").textContent=v==0?"Parado":"Velocidad: "+v+" km/h";
+  $("tx-heat").textContent=v==0?"Sin movimiento no hay calor de rozamiento. Solo queda la superficie suelta del hielo.":v<15?"Despacio: el roce da algo de calor y la capa es muy fina.":"Rápido: cada segundo se genera más calor, así que la capa puede ser más gruesa.";
+  drawHeat($("cv-heat"),v,performance.now()/1000); }
+function loopHeat(){ cancelAnimationFrame(heatRaf); if(K.reduced()){ updHeat(); return; }
+  const step=()=>{ if($("s-heat").hidden) return; drawHeat($("cv-heat"),+$("sl-heat").value,performance.now()/1000); heatRaf=requestAnimationFrame(step); }; heatRaf=requestAnimationFrame(step); }
+K.hot("cv-heat",[{x:0,y:0,w:360,h:238,drag:{slider:"sl-heat",axis:"x"},hint:"Desliza a la derecha: más rápido"}]);
+K.bind("sl-heat",updHeat); K.onShow["s-heat"]=()=>{ updHeat(); loopHeat(); }; K.onHide["s-heat"]=()=>cancelAnimationFrame(heatRaf);
+
+// ---------- wykres: tarcie a temperatura ----------
+const GX0=46, GX1=338, GY0=232, GY1=52;
+const fr=t=>{ const a=t+7; return a<0?0.25+0.25*Math.pow(-a/23,1.3):0.25+0.65*Math.pow(a/7,1.6); };
+const GX=t=>lerp(GX0,GX1,(t+30)/30), GY=f=>lerp(GY0,GY1,clamp(f,0,1));
+function drawBest(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,280,16);
+  text(ctx,"ROZAMIENTO EN EL HIELO",22,32,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(GX0,GY1-6); ctx.lineTo(GX0,GY0); ctx.lineTo(GX1,GY0); ctx.stroke();
+  text(ctx,"más",GX0+6,GY1-2,{size:12,color:C.sub});
+  for(const v of [-30,-20,-10,0]) text(ctx,deg(v),GX(v),GY0+18,{size:12,align:"center",color:C.sub});
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.lineTo(GX1,GY0); ctx.lineTo(GX0,GY0); ctx.closePath(); ctx.fillStyle="rgba(90,139,200,.18)"; ctx.fill();
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.beginPath(); ctx.moveTo(GX(-7),GY0); ctx.lineTo(GX(-7),GY(fr(-7))); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"mínimo: unos −7 °C",GX(-7)-8,GY(fr(-7))+26,{size:12,weight:700,align:"right",color:C.ink});
+  text(ctx,"hielo poco móvil",GX(-22),GY(.86),{size:12,align:"center",color:C.sub});
+  text(ctx,"la cuchilla se clava",GX(-2.5)-8,GY(.97)+2,{size:12,align:"right",color:C.sub});
+  const x=GX(t), y=GY(fr(t)); ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
+}
+let lastB=-1;
+function bestZone(t){ return t<=-14?0:t<=-3?1:2; }
+function updBest(){ const t=+$("sl-best").value, z=bestZone(t);
+  $("ro-best").textContent="Hielo: "+deg(t);
+  $("tx-best").textContent=["Mucho frío: las moléculas de arriba apenas se mueven. El rozamiento crece.","Hacia −7 °C: aquí el rozamiento es el menor. Se patina más suave.","Cerca de 0 °C: el hielo se ablanda, la cuchilla se clava más y tiene que apartarlo."][z];
+  if(lastB>=0&&z!=lastB) haptic("selection"); lastB=z; drawBest($("cv-best"),t); }
+K.hot("cv-best",[{x:GX0-10,y:GY1-20,w:GX1-GX0+20,h:GY0-GY1+30,drag:{slider:"sl-best",axis:"x"},hint:"Arrastra el punto a un lado"}]);
+K.bind("sl-best",updBest); K.onShow["s-best"]=updBest;
+
+K.start();
+</script>
+</body></html>

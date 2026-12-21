@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Co robi pokrętło na kaloryferze?</title>
+<script type="application/json" id="meta">{"number":35,"slug":"radiator-valve","title":{"pl":"Co robi pokrętło na kaloryferze?","en":"What does the radiator knob do?"},"release_date":"2027-01-04","icon":"heater.vertical.fill","category":"Dom","tell":"W zimnym pokoju kaloryfer ustawiony na 3 grzeje na początku tak samo mocno jak na 5."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #035 · Dom</p>
+  <h1>Co robi pokrętło na kaloryferze?</h1>
+  <p>Wracasz do zimnego mieszkania i kręcisz pokrętło kaloryfera na 5, żeby szybciej się nagrzało. Brzmi rozsądnie. A jednak w zimnym pokoju kaloryfer na 3 grzeje na początku tak samo mocno. Do czego więc służą cyfry?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Kaloryfer z pokrętłem: na 3 i na 5 grzeje tak samo mocno, gdy w pokoju jest zimno"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Przekręć na 5</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Co tak naprawdę ustawiasz, kręcąc pokrętło kaloryfera?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Jaką temperaturę ma woda w kaloryferze</button>
+    <button class="opt" data-i="1">Jak ciepło ma być w pokoju</button>
+    <button class="opt" data-i="2">Jak szybko kaloryfer ma się nagrzewać</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy czujniku w głowicy.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-sensor" hidden>
+  <h2>Czujnik w głowicy</h2>
+  <p>Pokrętło to głowica termostatyczna. W środku jest mały pojemnik z woskiem albo cieczą. To wypełnienie rozszerza się, gdy robi się cieplej, i kurczy, gdy jest zimniej.</p>
+  <p>Załóżmy, że pokrętło stoi na 3, czyli ok. 20 °C. Gdy w pokoju robi się ciepło, wypełnienie się rozszerza i wciska trzpień w zawór. Zawór się przymyka i do kaloryfera wpływa mniej gorącej wody. Gdy pokój stygnie, trzpień się cofa i zawór się otwiera.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Pokrętło ustawia temperaturę pokoju, a głowica sama pilnuje, ile wody wpuścić." data-no="Twój typ: „{typ}”. To nie to. Woda w instalacji ma swoją temperaturę, a pokrętło jej nie zmienia. Nie zmienia też tempa grzania. Ustawiasz temperaturę pokoju, a głowica sama pilnuje, ile wody wpuścić."></div>
+  <div class="card"><canvas id="cv-sensor" data-h="0.86" aria-label="Przekrój głowicy i zaworu: przy cieplejszym pokoju trzpień przymyka zawór"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sensor">Pokój: 16 °C</span></div>
+  <input type="range" id="sl-sensor" min="12" max="26" step="0.5" value="16" aria-label="Temperatura powietrza w pokoju">
+  <div class="scale"><span>12 °C</span><span>19 °C</span><span>26 °C</span></div>
+  <p class="sub" id="tx-sensor" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Pokrętło ustawione na 3, czyli ok. 20 °C. Rysunek jest uproszczony.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-numbers" hidden>
+  <h2>Co znaczą cyfry</h2>
+  <p>Kręcąc pokrętło, przesuwasz punkt, w którym głowica zacznie zamykać zawór. Na wyższej cyfrze głowica musi się bardziej nagrzać, zanim zamknie zawór. Każda cyfra to więc inna temperatura pokoju.</p>
+  <p>U wielu producentów 3 to ok. 20 °C, a każdy krok to ok. 3–4 °C. Gwiazdka to ochrona przed mrozem: kaloryfer włączy się dopiero, gdy pokój spadnie do kilku stopni.</p>
+  <div class="card"><canvas id="cv-numbers" data-h="0.7" aria-label="Pokrętło z cyframi i termometr z temperaturą, którą utrzyma"></canvas></div>
+  <div class="center"><span class="readout" id="ro-numbers">Pokrętło: 3</span></div>
+  <input type="range" id="sl-numbers" min="0" max="5" step="1" value="3" aria-label="Pozycja pokrętła od gwiazdki do 5">
+  <div class="scale"><span>✱</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  <p class="sub" id="tx-numbers" style="margin-top:12px;min-height:4em"></p>
+  <p class="note">Wartości przybliżone. Dokładne podaje instrukcja danej głowicy.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-fast" hidden>
+  <h2>Na 5 nie będzie szybciej</h2>
+  <p>W zimnym pokoju zawór jest otwarty do końca i na 3, i na 5. Kaloryfer grzeje wtedy tak mocno, jak pozwala gorąca woda w instalacji. Szybciej się nie da.</p>
+  <p>Różnica przychodzi później. Na 3 zawór przymyka się tuż przed 20 °C. Na 5 grzeje dalej, nawet do ok. 28 °C. Pokój może się mocno przegrzać, a rachunek rośnie.</p>
+  <div class="card"><canvas id="cv-fast" data-h="0.82" aria-label="Wykres temperatury pokoju w czasie przy pokrętle na 3 i na 5"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fast">Po 30 min</span></div>
+  <input type="range" id="sl-fast" min="0" max="180" step="5" value="30" aria-label="Czas od włączenia grzania w minutach">
+  <div class="scale"><span>0</span><span>1,5 h</span><span>3 h</span></div>
+  <p class="sub" id="tx-fast" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Wykres poglądowy. Tempo nagrzewania zależy od kaloryfera, pokoju i instalacji.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-curtain" hidden>
+  <h2>Zasłona oszukuje czujnik</h2>
+  <p>Głowica mierzy temperaturę powietrza tuż przy sobie. Gdy zasłonisz kaloryfer grubą zasłoną albo meblem, ciepłe powietrze zostaje za zasłoną albo meblem.</p>
+  <p>Czujnik czuje ciepło i przymyka zawór, choć w reszcie pokoju dalej jest chłodno. Pomaga odsłonięcie głowicy albo osobny czujnik na ścianie, połączony z zaworem cienką rurką.</p>
+  <div class="card"><canvas id="cv-curtain" data-h="0.78" aria-label="Kaloryfer zasłonięty zasłoną: pod nią ciepło, w pokoju chłodno"></canvas></div>
+  <button class="chip" id="tg-curtain" aria-pressed="false">Zasłoń kaloryfer</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o pokrętło kaloryfera. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Zimny kaloryfer</h2>
+  <p>Pokrętło stoi na 3, a kaloryfer jest letni. Termometr w pokoju pokazuje 21 °C. Czy coś jest zepsute?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nie, w pokoju jest już ciepło, więc zawór się przymknął</button>
+    <button class="opt">Tak, przy 3 kaloryfer powinien być zawsze gorący</button>
+    <button class="opt">Tak, w kaloryferze musi być powietrze</button>
+  </div>
+  <div class="fb" hidden data-ok="Na 3 głowica pilnuje ok. 20 °C. Przy 21 °C przymyka zawór, więc kaloryfer stygnie. Tak ma być." data-no="Pokrętło ustawia temperaturę pokoju, nie gorący kaloryfer. Przy 21 °C głowica na 3 przymyka zawór, więc kaloryfer stygnie. Tak ma być."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Pośpiech</h2>
+  <p>Pokój ma 15 °C. Chcesz go szybko ogrzać do ok. 20 °C i nie przegrzać. Co dać na pokrętle?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">5, bo kaloryfer będzie grzał mocniej</button>
+    <button class="opt">5 na chwilę, a potem przekręcić z powrotem na 1</button>
+    <button class="opt">3, bo przy 15 °C zawór i tak jest otwarty do końca</button>
+  </div>
+  <div class="fb" hidden data-ok="W zimnym pokoju zawór jest otwarty do końca na 3 i na 5. Na 3 kaloryfer grzeje więc tak samo mocno, a pokój się nie przegrzeje." data-no="Na 5 nie grzeje mocniej. Przy 15 °C zawór jest otwarty do końca także na 3, a na 5 pokój tylko się przegrzeje."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Kanapa przed kaloryferem</h2>
+  <p>Ktoś postawił kanapę tuż przed kaloryferem. Pokój jest chłodny, a pokrętło stoi na 3. Co się dzieje?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Kaloryfer grzeje mocniej, bo kanapa zatrzymuje ciepło</button>
+    <button class="opt">Za kanapą jest ciepło, więc głowica za wcześnie przymyka zawór</button>
+    <button class="opt">Nic, bo głowica mierzy temperaturę wody, nie powietrza</button>
+  </div>
+  <div class="fb" hidden data-ok="Głowica czuje ciepłe powietrze uwięzione za kanapą. Myśli, że pokój jest nagrzany, i przymyka zawór." data-no="Głowica mierzy powietrze przy sobie. Za kanapą jest ciepło, więc myśli, że pokój jest nagrzany, i przymyka zawór."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Wyjazd zimą</h2>
+  <p>Wyjeżdżasz na tydzień w styczniu. Ogrzewanie w domu działa. Chcesz oszczędzić, ale nie chcesz, żeby kaloryfer zamarzł. Gdzie ustawić pokrętło?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Na gwiazdkę, czyli ochronę przed mrozem</button>
+    <button class="opt">Na 3, żeby po powrocie od razu było ciepło</button>
+    <button class="opt">Na 5, żeby mieszkanie nie wychłodziło się do końca</button>
+  </div>
+  <div class="fb" hidden data-ok="Na gwiazdce kaloryfer włączy się dopiero przy kilku stopniach. Grzeje mało, a w pokoju nie będzie mrozu." data-no="Na 3 i na 5 kaloryfer grzeje pusty pokój cały tydzień. Gwiazdka włącza kaloryfer dopiero przy kilku stopniach."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Słońce w oknie</h2>
+  <p>W słoneczne zimowe popołudnie słońce mocno nagrzewa pokój. Pokrętło stoi na 3. Co robi kaloryfer?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Grzeje tak samo, bo nie wie o słońcu</button>
+    <button class="opt">Grzeje mocniej, żeby wyrównać chłód przy oknie</button>
+    <button class="opt">Przymyka zawór, bo powietrze wokół głowicy się ogrzało</button>
+  </div>
+  <div class="fb" hidden data-ok="Głowica czuje, że powietrze w pokoju zrobiło się cieplejsze, i sama przymyka zawór. Słońce grzeje za darmo." data-no="Głowica nie wie, skąd ciepło, ale je czuje. Gdy słońce ogrzeje pokój, przymyka zawór."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Każdy stopień mniej robi różnicę. Międzynarodowa Agencja Energetyczna podaje, że obniżenie ogrzewania o 1 °C zmniejsza zużycie energii na grzanie średnio o ok. 7%. Przejście z 4 na 3 na pokrętle to często właśnie kilka stopni.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz wiesz, co robi pokrętło."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Pokrętło na kaloryferze ustawia temperaturę pokoju, nie moc grzania.</li>
+    <li>Wypełnienie czujnika w głowicy rozszerza się w cieple i wciska trzpień, który przymyka zawór.</li>
+    <li>Na 5 pokój nie nagrzeje się szybciej, tylko bardziej. W zimnym pokoju zawór i tak jest otwarty do końca.</li>
+    <li>Zasłona albo mebel przed głowicą oszukują czujnik. Gwiazdka chroni przed mrozem.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Głowica termostatyczna: czujnik z woskiem, trzpień zamyka zawór; skala pokrętła (✱ ok. 7 °C, 3 ok. 20 °C); zasłony zakłócają pomiar: https://en.wikipedia.org/wiki/Thermostatic_radiator_valve; głowice z cieczą i z czujnikiem na cienkiej rurce: https://onninen.pl/lib/documents/4397665.pdf</p>
+    <p>Ustawienie na 5 nie przyspiesza nagrzewania: https://www.strath.ac.uk/whystrathclyde/sustainablestrathclyde/climatetrainingengagement/strathclydeswitchoff/heatingcontrolguidance/; cyfry i temperatury: https://www.energuide.be/en/heating-and-cooling/thermostats-and-regulation/to-which-temperature-do-the-digits-or-scales-on-a-thermostatic-radiator-valve-correspond</p>
+    <p>Rozszerzalność cieplna wosku i cieczy: https://en.wikipedia.org/wiki/Thermal_expansion</p>
+    <p>Obniżenie ogrzewania o 1 °C to ok. 7% mniej energii na grzanie (IEA, „Playing my part”, 2022): https://www.iea.org/reports/playing-my-part</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const HOT="#E0603C", COLD="#4B86C8";
+const SET=[7,12,16,20,24,28], LBL=["✱","1","2","3","4","5"];
+const fmt=v=>String(Math.round(v*10)/10).replace(".",",")+" °C";
+// otwarcie zaworu: pełne poniżej celu−2, zero przy celu
+const openAt=(room,target)=>clamp((target-room)/2,0,1);
+function radiator(ctx,x,y,w,h,heat){ const n=Math.floor(w/22);
+  for(let i=0;i<n;i++){ const p=rr(x+i*22,y,18,h,8); emboss(ctx,p,"#EEF0F2",3); if(heat>0){ ctx.fillStyle=`rgba(224,96,60,${.55*heat})`; ctx.fill(p); } }
+  ctx.fillStyle="#C9CED6"; ctx.fillRect(x-4,y+10,n*22+4,6); ctx.fillRect(x-4,y+h-16,n*22+4,6); }
+function knob(ctx,cx,cy,r,pos){ const d=new Path2D(); d.arc(cx,cy,r,0,7); emboss(ctx,d,"#F4F5F7",4);
+  const a=-Math.PI*.75+pos/5*Math.PI*1.5;
+  for(let i=0;i<6;i++){ const b=-Math.PI*.75+i/5*Math.PI*1.5; text(ctx,LBL[i],cx+(r+14)*Math.sin(b),cy-(r+14)*Math.cos(b),{size:12,weight:700,align:"center",color:i==pos?C.accent:C.sub}); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cx+(r-18)*Math.sin(a),cy-(r-18)*Math.cos(a)); ctx.lineTo(cx+(r-6)*Math.sin(a),cy-(r-6)*Math.cos(a)); ctx.stroke(); }
+function waves(ctx,x,y,heat,t){ if(heat<=0) return; ctx.strokeStyle=`rgba(224,96,60,${.25+.5*heat})`; ctx.lineWidth=2;
+  for(let k=0;k<3;k++){ ctx.beginPath(); for(let j=0;j<=20;j++){ const yy=y-j*3, xx=x+k*40+5*Math.sin(j*.6+t); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const pos=p<.5?3:5;
+  radiator(ctx,24,90,220,110,1); waves(ctx,60,86,1,0);
+  knob(ctx,296,120,34,pos);
+  text(ctx,pos==3?"na 3":"na 5",296,186,{size:13,weight:800,align:"center"});
+  text(ctx,"Pokój 15 °C",134,16,{size:13,weight:700,align:"center",color:COLD});
+  text(ctx,p<.5?"zawór otwarty do końca":"zawór dalej otwarty do końca: grzeje tak samo",180,214,{size:12.5,weight:800,align:"center",color:C.accent}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const p0=hookP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/600,0,1); hookP=lerp(p0,target,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Przekręć na 5","Wróć na 3"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Stuknij, żeby przekręcić pokrętło"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- czujnik ----------
+function drawSensor(cv,room){ const ctx=setup(cv); if(!ctx) return; const op=openAt(room,20), exp=clamp((room-12)/10,0,1);
+  // głowica
+  emboss(ctx,rr(110,16,140,112,26),"#F4F5F7",4);
+  inset(ctx,132,32,96,58,14);
+  ctx.fillStyle="#F1C75B"; ctx.fill(rr(138,38+(1-exp)*16,84,46-(1-exp)*16,10));
+  text(ctx,"czujnik",180,64,{size:12,weight:700,align:"center",color:"#7A5B12"});
+  // trzpień
+  // zawór i rura
+  ctx.fillStyle="#C9CED6"; ctx.fillRect(16,170,328,40);
+  emboss(ctx,rr(140,132,80,96,14),"#DADDE2",3);
+  ctx.fillStyle="#B4BBC5"; ctx.fillRect(140,178,80,24);
+  // woda
+  ctx.fillStyle=`rgba(224,96,60,${.25+.6*op})`; ctx.fillRect(16,178,124,24); if(op>0) ctx.fillRect(220,178,124,24);
+  if(op>0){ ctx.fillRect(140,178,80,24); arrow(ctx,40,190,120,190,HOT,2.5); arrow(ctx,240,190,320,190,HOT,2.5); }
+  // trzpień z grzybkiem: przy 0% przegradza cały kanał
+  const plugY=lerp(177,146,op); ctx.fillStyle="#6B7583"; ctx.fill(rr(174,90,12,plugY-86,4)); ctx.fillStyle="#4A5361"; ctx.fill(rr(158,plugY,44,26,4));
+  text(ctx,"gorąca woda",80,226,{size:12,align:"center",color:C.sub}); text(ctx,"do kaloryfera",282,226,{size:12,align:"center",color:C.sub});
+  callout(ctx,"trzpień",292,108,188,112);
+  const bar=lerp(0,120,op); inset(ctx,120,256,120,14,7); ctx.fillStyle=C.accent; ctx.fill(rr(120,256,Math.max(14,bar),14,7));
+  text(ctx,"zawór otwarty: "+Math.round(op*100)+"%",180,288,{size:12.5,weight:800,align:"center"});
+}
+let lastS=-1;
+function updSensor(){ const r=+$("sl-sensor").value, op=openAt(r,20), z=op>=1?0:op>0?1:2;
+  $("ro-sensor").textContent="Pokój: "+fmt(r);
+  $("tx-sensor").textContent=["Pokój jest wyraźnie chłodniejszy niż 20 °C. Czujnik jest skurczony, trzpień cofnięty, zawór otwarty do końca.","Pokój dochodzi do 20 °C. Wypełnienie czujnika rozszerza się i trzpień zaczyna przymykać zawór. Wody wpływa mniej.","Pokój ma 20 °C albo więcej. Trzpień zamknął zawór. Kaloryfer stygnie, aż pokój znowu się ochłodzi."][z];
+  if(lastS>=0&&z!=lastS) haptic("selection"); lastS=z; drawSensor($("cv-sensor"),r); }
+K.hot("cv-sensor",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-sensor",axis:"x"},hint:"Przesuń palcem w prawo: pokój się nagrzewa"}]);
+K.bind("sl-sensor",updSensor); K.onShow["s-sensor"]=updSensor;
+
+// ---------- cyfry ----------
+function drawNumbers(cv,pos){ const ctx=setup(cv); if(!ctx) return; const t=SET[pos];
+  knob(ctx,110,126,58,pos);
+  const X=268, y0=214, y1=40, Y=v=>lerp(y0,y1,v/30);
+  inset(ctx,X-9,y1-6,18,y0-y1+12,9); ctx.beginPath(); ctx.arc(X,y0+18,14,0,7); const col=t<14?COLD:HOT; ctx.fillStyle=col; ctx.fill(); ctx.fill(rr(X-5,Y(t),10,y0-Y(t)+14,5));
+  for(const v of [0,10,20,30]){ ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+14,Y(v)); ctx.lineTo(X+22,Y(v)); ctx.stroke(); text(ctx,v+"°",X+26,Y(v),{size:12,color:C.sub}); }
+  text(ctx,"ok. "+t+" °C",X-20,Y(t),{size:13,weight:800,align:"right",color:col});
+}
+function updNumbers(){ const p=+$("sl-numbers").value;
+  $("ro-numbers").textContent="Pokrętło: "+LBL[p];
+  $("tx-numbers").textContent=["Gwiazdka: kaloryfer czeka, aż pokój spadnie do kilku stopni. Chroni go przed zamarznięciem.","Ok. 12 °C: dobre na nieużywany pokój.","Ok. 16 °C: chłodno, dobre do sypialni dla wielu osób.","Ok. 20 °C: zwykła temperatura pokojowa.","Ok. 24 °C: ciepło, rachunek rośnie.","Ok. 28 °C: upał w pokoju i najwyższy rachunek."][p];
+  drawNumbers($("cv-numbers"),p); }
+K.hot("cv-numbers",[{x:0,y:0,w:360,h:252,drag:{slider:"sl-numbers",axis:"x"},hint:"Przesuń palcem w bok: obróć pokrętło"}]);
+K.bind("sl-numbers",updNumbers); K.onShow["s-numbers"]=updNumbers;
+
+// ---------- wykres: 3 kontra 5 ----------
+const FX0=46, FX1=338, FY0=236, FY1=40, FX=m=>lerp(FX0,FX1,m/180), FY=t=>lerp(FY0,FY1,(t-12)/20);
+// model: zawór przymyka się stopniowo tuż przed celem (krok 1 min)
+function roomAt(m,target){ let T=15; for(let i=0;i<m;i++) T+=(10+21*openAt(T,target+.8)-T)/90; return T; }
+function drawFast(cv,m){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,282,16);
+  text(ctx,"TEMPERATURA POKOJU",22,28,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(FX0,FY1); ctx.lineTo(FX0,FY0); ctx.lineTo(FX1,FY0); ctx.stroke();
+  for(const t of [15,20,25,30]) text(ctx,t+"°",FX0-6,FY(t),{size:12,align:"right",color:C.sub});
+  for(const [mm,l] of [[0,"0"],[90,"1,5 h"],[180,"3 h"]]) text(ctx,l,FX(mm),FY0+16,{size:12,align:"center",color:C.sub});
+  const line=(target,col,w)=>{ ctx.beginPath(); for(let k=0;k<=180;k+=2){ const x=FX(k), y=FY(roomAt(k,target)); k?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle=col; ctx.lineWidth=w; ctx.stroke(); };
+  line(28,HOT,3); ctx.setLineDash([6,5]); line(20,C.accent,3); ctx.setLineDash([]);
+  text(ctx,"na 5",FX(160),FY(28)-12,{size:12.5,weight:800,align:"center",color:HOT}); text(ctx,"na 3",FX(160),FY(20)+14,{size:12.5,weight:800,align:"center",color:C.accent});
+  ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(FX(m),FY1); ctx.lineTo(FX(m),FY0); ctx.stroke();
+  for(const [tg,col] of [[28,HOT],[20,C.accent]]){ ctx.beginPath(); ctx.arc(FX(m),FY(roomAt(m,tg)),7,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=col; ctx.stroke(); }
+}
+function updFast(){ const m=+$("sl-fast").value, a=roomAt(m,20), b=roomAt(m,28);
+  $("ro-fast").textContent="Po "+(m<60?m+" min":(m/60).toFixed(1).replace(".",",").replace(",0","")+" h");
+  $("tx-fast").textContent=a<18.5?`Na 3 i na 5 pokój ma teraz ok. ${fmt(a)}. W obu przypadkach zawór jest szeroko otwarty, więc grzeje tak samo szybko.`:m<60?`Na 3 pokój ma ok. ${fmt(a)} i zawór już się przymyka. Na 5 pokój ma ok. ${fmt(b)}, a zawór dalej jest otwarty do końca, bo do celu (ok. 28 °C) jeszcze daleko.`:`Na 3 pokój trzyma ok. 20 °C. Na 5 grzeje dalej: już ok. ${fmt(b)}. Szybciej nie było, jest tylko goręcej.`;
+  drawFast($("cv-fast"),m); }
+K.hot("cv-fast",[{x:FX0-10,y:FY1-10,w:FX1-FX0+20,h:FY0-FY1+20,drag:{slider:"sl-fast",axis:"x"},hint:"Przeciągnij linię w bok: mija czas"}]);
+K.bind("sl-fast",updFast); K.onShow["s-fast"]=updFast;
+
+// ---------- zasłona ----------
+let cuP=0, cuRaf=0;
+function drawCurtain(cv,p){ const ctx=setup(cv); if(!ctx) return; const c=smooth(p);
+  ctx.fillStyle="#EDE6DA"; ctx.fill(rr(8,8,344,264,18));
+  ctx.fillStyle="#D9E6F2"; ctx.fill(rr(60,24,170,90,6)); if(c<.5) text(ctx,"okno",145,70,{size:12,align:"center",color:C.sub});
+  radiator(ctx,66,150,154,70,1-.6*c); knob(ctx,252,186,18,3);
+  if(c>0){ ctx.fillStyle=`rgba(150,110,160,${.4*c})`; for(let i=0;i<8;i++){ ctx.fill(rr(40+i*28,18,26,lerp(0,226,c),10)); }
+    ctx.fillStyle=`rgba(224,96,60,${.22*c})`; ctx.fill(rr(50,130,230,110,12)); knob(ctx,252,186,18,3); }
+  const behind=c>0?lerp(20,24,c):20, room=c>0?lerp(20,16,c):20;
+  emboss(ctx,rr(276,30,68,52,12),"#FFFFFF",3); text(ctx,"pokój",310,46,{size:12,align:"center",color:C.sub}); text(ctx,Math.round(room)+" °C",310,66,{size:15,weight:800,align:"center",color:room<19?COLD:C.ink});
+  emboss(ctx,rr(276,206,68,52,12),"#FFFFFF",3); text(ctx,"głowica",310,222,{size:12,align:"center",color:C.sub}); text(ctx,Math.round(behind)+" °C",310,242,{size:15,weight:800,align:"center",color:behind>21?HOT:C.ink});
+  text(ctx,c<.5?"głowica i pokój czują to samo":"głowica: „ciepło!”, a pokój stygnie",160,262,{size:12.5,weight:800,align:"center",color:c<.5?C.ok:C.bad}); }
+function animCurtain(on){ cancelAnimationFrame(cuRaf); const cv=$("cv-curtain");
+  if(K.reduced()||$("s-curtain").hidden){ cuP=on?1:0; drawCurtain(cv,cuP); return; }
+  const p0=cuP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/1200,0,1); cuP=lerp(p0,on?1:0,f); drawCurtain(cv,cuP); if(f<1) cuRaf=requestAnimationFrame(step); };
+  cuRaf=requestAnimationFrame(step); }
+const cuOn=K.toggle("tg-curtain",["Zasłoń kaloryfer","Odsłoń kaloryfer"],on=>animCurtain(on));
+K.hot("cv-curtain",[{x:0,y:0,w:360,h:281,tap:()=>$("tg-curtain").click(),hides:["tg-curtain"],hint:"Stuknij, żeby zasłonić kaloryfer"}]);
+K.onShow["s-curtain"]=()=>{ cancelAnimationFrame(cuRaf); cuP=cuOn()?1:0; drawCurtain($("cv-curtain"),cuP); };
+K.onHide["s-curtain"]=()=>{ cancelAnimationFrame(cuRaf); cuP=cuOn()?1:0; };
+
+K.start();
+</script>
+</body></html>

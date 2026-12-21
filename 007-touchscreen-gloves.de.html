@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Touchscreen-Handschuhe</title>
+<script type="application/json" id="meta">{"number":7,"slug":"touchscreen-gloves","title":{"pl":"Rękawiczki do ekranu","en":"Touchscreen gloves","de":"Touchscreen-Handschuhe"},"release_date":"2026-12-07","icon":"hand.raised.fill","category":"Kleidung","tell":"Mit einem Würstchen in der Hand kannst du dein Handy bedienen, mit einem Stück Plastik nicht."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #007 · Kleidung</p>
+  <h1>Warum spürt das Display den Finger im Handschuh nicht?</h1>
+  <p>Bei Frost tippst du mit einem Wollhandschuh aufs Display, und nichts passiert. Das Handy tut so, als wärst du gar nicht da.</p>
+  <p>Mit einem „Touch-Handschuh“ reagiert das Display sofort. Dabei sehen beide von außen fast gleich aus.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.66" aria-label="Zwei Handys: Berührung mit normalem und mit Touch-Handschuh"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Ein Touch-Handschuh ist auch gestrickt. Warum spürt das Display ihn, einen normalen aber nicht?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Er hat dünnere Kuppen, der Finger ist also näher am Glas</button>
+    <button class="opt" data-i="1">In den Kuppen stecken Fäden, die Strom leiten</button>
+    <button class="opt" data-i="2">Seine Kuppen sind rau und reiben stärker am Glas</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Fäden in den Kuppen darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-field" hidden>
+  <h2>Das Display sucht einen Leiter</h2>
+  <p>Kurz zur Erinnerung aus der Lektion über den Touchscreen. Unter dem Glas liegt ein Gitter aus durchsichtigen Elektroden, also Streifen, die Strom leiten. Der Controller (ein kleiner Chip) misst ständig das elektrische Feld zwischen ihnen.</p>
+  <p>Der Körper leitet Strom. Ein Finger am Glas nimmt einen Teil des Feldes auf, und der Controller sieht diesen Rückgang. Druck misst das Display nicht.</p>
+  <p>Deshalb funktioniert auch ein Würstchen in der Hand. Es ist feucht und salzig, leitet also ähnlich wie ein Finger. Ein Plastikstift leitet keinen Strom und verändert das Feld fast nicht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-layer" hidden>
+  <h2>Wolle isoliert und hält Abstand</h2>
+  <p>Wolle und Polyester leiten keinen Strom. Sie sind Isolatoren. Zwischen ihren Fasern sitzt außerdem Luft, die auch nicht leitet.</p>
+  <p>Der Handschuh hält den Finger also vom Glas fern, und nichts verbindet ihn damit. Je weiter der Finger weg ist, desto weniger verändert er das Feld. Der Controller meldet erst eine Berührung, wenn die Änderung über der Schwelle liegt.</p>
+  <div class="card"><canvas id="cv-layer" data-h="0.96" aria-label="Schnitt: Finger im Handschuh über dem Glas und Signalstärke"></canvas></div>
+  <div class="center"><span class="readout" id="ro-layer">Dicke: 0 mm</span></div>
+  <input type="range" id="sl-layer" min="0" max="40" value="0" step="1" aria-label="Dicke des Handschuhs">
+  <div class="scale"><span>0 mm</span><span>2 mm</span><span>4 mm</span></div>
+  <button class="chip" id="tg-thread" aria-pressed="false"></button>
+  <p class="sub" id="tx-layer" style="margin-top:12px;min-height:6em">Zieh den Finger in der Zeichnung nach oben, um ihm einen immer dickeren Handschuh anzuziehen.</p>
+  <p class="note">Die Zahlen in der Zeichnung dienen nur der Anschauung.</p>
+  <details><summary>Mehr dazu: warum Abstand so schadet</summary><div>
+    <p>Die Elektrode unter dem Glas und der Finger wirken wie die zwei Platten eines Kondensators. Die Kapazität so eines Paars sinkt, wenn die Platten auseinanderrücken. Im einfachen Modell zweier flacher Platten ergibt der doppelte Abstand die halbe Kapazität.</p>
+    <p>Die Dicke des Handschuhs kommt also zur Dicke des Glases dazu. Der Finger ist weiter weg, sein Einfluss auf das Feld schrumpft, und die Änderung erreicht vielleicht die Schwelle nicht.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-threads" hidden>
+  <h2>Fäden, die leiten</h2>
+  <p>In die Kuppen eines Touch-Handschuhs werden leitende Fäden eingearbeitet. Oft ist es Nylon mit einer dünnen Silberschicht. Es gibt auch Garn mit Kupfer oder mit Kohlefasern.</p>
+  <p>So ein Faden berührt innen die Haut und außen das Glas. Er bildet eine leitende Brücke. Für das Display wird die Kuppe zur Verlängerung des Fingers.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Schau am Regler, was diese Fäden bewirken." data-no="Dein Tipp: „{typ}“. Das Display misst weder Druck noch Reibung, und dünnere Wolle isoliert immer noch. Es zählt die leitende Brücke vom Finger zum Glas. Sieh es dir am Regler an."></div>
+  <div class="card"><canvas id="cv-threads" data-h="0.82" aria-label="Vergrößerte Handschuhkuppe: normale und leitende Fäden"></canvas></div>
+  <div class="center"><span class="readout" id="ro-threads">Leitende Fäden: 0%</span></div>
+  <input type="range" id="sl-threads" min="0" max="100" value="0" step="5" aria-label="Anteil leitender Fäden in der Kuppe">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-threads" style="margin-top:12px;min-height:6em">Wisch auf der Kuppe nach rechts und webe immer mehr leitende Fäden ein.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-practice" hidden>
+  <h2>Der Touch-Handschuh in der Praxis</h2>
+  <p>Oft stecken die leitenden Fäden nur in Daumen und Zeigefinger, weil man das Handy meist mit diesen bedient.</p>
+  <p>Wichtig ist, dass das leitende Material ganz durchgeht: von der Fingerseite bis zur Displayseite. Ein Flicken nur außen, über einem dicken Futter, hat keine Verbindung zur Haut. Er funktioniert also womöglich schlecht.</p>
+  <p>Manche Handys haben eine Einstellung für höhere Touch-Empfindlichkeit, etwa für Handschuhe. Der Controller senkt dann die Schwelle und erfasst auch schwächere Signale. Bei dünnen Handschuhen hilft das, aber das Display reagiert öfter auf zufällige Berührungen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie Touchscreen-Handschuhe funktionieren. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Dünn oder dick</h2>
+  <p>Du hast einen dünnen und einen dicken Wollhandschuh. Keiner hat leitende Fäden. Bei welchem bekommt das Display ein stärkeres Signal?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Beim dicken, weil er fester am Glas anliegt</button>
+    <button class="opt">Bei beiden gleich, es ist ja dieselbe Wolle</button>
+    <button class="opt">Beim dünnen, weil der Finger näher am Glas ist</button>
+  </div>
+  <div class="fb" hidden data-ok="Wolle leitet nicht, also zählt der Abstand des Fingers zum Glas. Eine dünnere Schicht hält ihn weniger fern, das Signal wird weniger geschwächt. Ob es über die Schwelle kommt, ist eine andere Frage." data-no="Wolle leitet keinen Strom, deshalb entscheidet der Abstand des Fingers zum Glas. Eine dünnere Schicht heißt: Finger näher am Glas und stärkeres Signal."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Statt eines Stifts</h2>
+  <p>Du hast keinen Eingabestift, und deine Finger stecken in normalen Handschuhen. Welches dieser Dinge in der Hand erkennt das Display wie einen Finger?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Ein Würstchen direkt aus dem Kühlschrank</button>
+    <button class="opt">Einen Plastiklöffel</button>
+    <button class="opt">Einen Radiergummi</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Würstchen ist feucht und salzig, also leitet es. Es zapft das Feld an wie ein Finger. Plastik und Gummi sind Isolatoren." data-no="Plastik und Gummi sind Isolatoren und verändern das Feld fast nicht. Das Würstchen ist feucht und salzig und leitet wie ein Finger."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Abgewetzte Kuppen</h2>
+  <p>Nach zwei Wintern sind die leitenden Fäden in der Kuppe durchgescheuert. Nur wenige sind übrig. Was passiert?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Das Display reagiert besser, weil die Kuppe dünner ist</button>
+    <button class="opt">Das Signal wird schwächer, das Display reagiert vielleicht nicht mehr</button>
+    <button class="opt">Nichts ändert sich, wenn du fester drückst</button>
+  </div>
+  <div class="fb" hidden data-ok="Weniger Fäden bedeuten weniger leitende Brücken vom Finger zum Glas. Das Signal wird schwächer und kann unter die Schwelle fallen." data-no="Das Display misst keinen Druck. Weniger leitende Fäden bedeuten eine schwächere Brücke vom Finger zum Glas, also kann das Signal unter die Schwelle fallen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Höhere Empfindlichkeit</h2>
+  <p>In den Einstellungen des Handys schaltest du eine höhere Touch-Empfindlichkeit ein. Was ändert sich?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Das Display fängt an, den Druck zu messen</button>
+    <button class="opt">Wolle fängt an, Strom zu leiten</button>
+    <button class="opt">Ein schwächeres Signal reicht für eine Berührung</button>
+  </div>
+  <div class="fb" hidden data-ok="Höhere Empfindlichkeit heißt niedrigere Schwelle. Ein schwaches Signal durch einen dünnen Handschuh kann sie überschreiten. Der Preis sind häufigere versehentliche Berührungen." data-no="Der Handschuh ändert sich nicht, und Druck zählt weiterhin nicht. Es ändert sich die Schwelle: Der Controller wertet ein schwächeres Signal als sonst als Berührung."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Flicken außen drauf</h2>
+  <p>Jemand hat einen leitenden Flicken außen auf einen dicken Handschuh mit warmem Futter geklebt. Wie gut funktioniert das?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Womöglich schlecht: Nichts Leitendes verbindet Flicken und Finger</button>
+    <button class="opt">Wie ein bloßer Finger, denn der Flicken leitet ja</button>
+    <button class="opt">Besser als ein bloßer Finger, weil der Flicken breiter ist</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Flicken leitet, aber zwischen ihm und dem Finger liegt ein dickes Futter, also ein Isolator. Die leitende Brücke muss von der Haut bis zum Glas reichen." data-no="Der Flicken allein reicht nicht. Zwischen ihm und dem Finger liegt ein dickes Futter, also ein Isolator. Die leitende Brücke muss von der Haut bis zum Glas reichen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Im Winter 2010 stieg in Südkorea der Verkauf von tiefgekühlten Würstchen der Firma CJ stark an. Medien berichteten, dass Leute sie als Eingabestift fürs iPhone benutzten, um bei Frost die Handschuhe nicht ausziehen zu müssen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Winter kann kommen."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Der Touchscreen im Handy reagiert auf einen Leiter, der mit dem Körper verbunden ist: Finger, Stift mit leitender Spitze, sogar ein Würstchen in der Hand. Plastik und Gummi funktionieren nicht, und Druck bringt nichts.</li>
+    <li>Wolle und Polyester sind Isolatoren. Sie halten den Finger vom Glas fern, also wird das Signal schwächer. Je dicker die Schicht, desto schwächer das Signal.</li>
+    <li>Ein Touch-Handschuh hat leitende Fäden in den Kuppen, etwa versilbertes Nylon. Sie müssen Haut und Glas verbinden. Scheuern sie ab, wird das Signal schwächer.</li>
+    <li>Höhere Empfindlichkeit heißt niedrigere Schwelle. Sie hilft bei dünnen Handschuhen, aber das Display reagiert öfter versehentlich.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Kapazitive Displays reagieren auf Leiter, der Körper leitet, normale Handschuhe funktionieren nicht, leitende Stifte und Handschuhe, höhere Empfindlichkeit und Fehlberührungen: en.wikipedia.org/wiki/Touchscreen</p>
+    <p>Die Kapazität sinkt mit dem Plattenabstand (C = εA/d): en.wikipedia.org/wiki/Capacitor</p>
+    <p>Versilbertes Nylon, Fäden in Daumen und Zeigefinger, Leitung von der Fingerseite nach außen, Nachteile aufgeklebter Flicken: Patent US8528117B2 (patents.google.com/patent/US8528117B2)</p>
+    <p>Garn mit Kupfer in den Kuppen: gearpatrol.com/outdoors/smartphone-compatible-gloves-explained</p>
+    <p>Kohlefasern in den Kuppen, normale Handschuhe aus isolierendem Material: franz-mensch.de/en/faq/touchscreen-gloves</p>
+    <p>CJ-Würstchen als Eingabestift in Südkorea, 2010: engadget.com/2010/03/05/sausage-stylus-comes-to-the-us</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const GLASS="rgba(191,214,238,.95)", FABRIC="#D9D0C4", FIBER="rgba(140,124,104,.45)", THR=40;
+const fmt=v=>v.toFixed(1).replace(".",",");
+
+// ---------- wspólne: status, panel sygnału, szkło z elektrodami ----------
+function status(ctx,on,txt){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.ok:C.edge; ctx.fill();
+  text(ctx,txt.toUpperCase(),30,14,{size:12.5,weight:700}); }
+function panel(ctx,y0,s){ inset(ctx,8,y0,344,64,16);
+  text(ctx,"SIGNAL AM MESSPUNKT",22,y0+16,{size:12.5,weight:700,color:C.sub});
+  text(ctx,`${Math.round(s)}%`,338,y0+16,{size:13,weight:700,align:"right",mono:true,color:s>=THR?C.accent:C.sub});
+  const bx=22, bw=316, by=y0+28; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
+  if(s>0.5){ ctx.fillStyle=s>=THR?C.accent:C.edge; ctx.fill(rr(bx,by,Math.max(12,bw*s/100),12,6)); }
+  const tx=bx+bw*THR/100; ctx.beginPath(); ctx.moveTo(tx,by-3); ctx.lineTo(tx,by+15); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"Schwelle",tx,y0+54,{size:12,weight:600,align:"center",color:C.sub}); }
+// szkło od gy do gy+gh, pod nim komora z elektrodami; zwraca y elektrod
+const ELX=[60,120,180,240,300];
+function screenBase(ctx,gy,gh,lit){ const by=gy+gh;
+  emboss(ctx,rr(14,by,332,30,8),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(22,by+4,316,20,5));
+  ctx.fillStyle=GLASS; const g=rr(14,gy,332,gh,3); ctx.fill(g); ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=1; ctx.stroke(g);
+  const ey=by+11; ELX.forEach(x=>{ const a=lit(x); ctx.fillStyle=a>0?`rgba(90,139,200,${.35+.65*a})`:"#8E96A1"; ctx.fill(rr(x-18,ey,36,6,2)); });
+  return ey; }
+// tekstura dzianiny w ścieżce
+function knit(ctx,path){ ctx.save(); ctx.fillStyle=FABRIC; ctx.fill(path); ctx.clip(path); ctx.strokeStyle=FIBER; ctx.lineWidth=1.2;
+  for(let y=0;y<400;y+=7) for(let x=(y/7%2)*5;x<360;x+=10){ ctx.beginPath(); ctx.arc(x,y,3.2,Math.PI*.15,Math.PI*.85); ctx.stroke(); }
+  ctx.restore(); }
+
+// ---------- haczyk: dwa telefony, dwie rękawiczki ----------
+const PH=[{cx:95,label:"Normaler Handschuh",works:false},{cx:265,label:"Touch-Handschuh",works:true}];
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  const touchY=132, k=(Math.sin(ph)*.5+.5), tip=touchY-34*(1-Math.min(1,k*1.25)), touching=tip>=touchY-0.5;
+  PH.forEach(p=>{ const x=p.cx-58;
+    emboss(ctx,rr(x,26,116,172,20),C.shell,6); ctx.fillStyle=C.darkpart; ctx.fill(rr(x+8,36,100,152,12));
+    const lit=p.works&&touching;
+    ctx.fillStyle=lit?"#3D5F8C":"#4A525D"; ctx.fill(rr(x+12,40,92,144,9));
+    for(let i=0;i<3;i++){ ctx.fillStyle="rgba(255,255,255,.18)"; ctx.fill(rr(x+22,56+i*22,72-i*18,8,4)); }
+    if(lit){ for(let r=10;r<=34;r+=12){ ctx.beginPath(); ctx.arc(p.cx,touchY,r,0,7); ctx.strokeStyle=`rgba(191,214,238,${.9-r/45})`; ctx.lineWidth=2; ctx.stroke(); } }
+    // palec w rękawiczce z góry
+    const f=rr(p.cx-20,-30,40,tip+30,[0,0,20,20]); knit(ctx,f); ctx.strokeStyle="rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(f);
+    text(ctx,p.label,p.cx,222,{size:12.5,weight:700,align:"center",color:lit?C.accent:C.ink}); });
+  return touching; }
+
+// ---------- warstwa: palec w rękawiczce nad szkłem ----------
+const GY=226, GH=14, S=14, FX=120, FW=120, FTOP=60;
+function signalLayer(th,thread){ if(thread&&th>0) return 95-th*1.5; return 100/(1+th/0.8); }
+function drawLayer(cv,th,thread){ const ctx=setup(cv); if(!ctx) return null;
+  const s=signalLayer(th,thread), on=s>=THR, t=th*S, fb=GY-t;
+  status(ctx,on,on?"Berührung erkannt":"Zu schwach: keine Berührung");
+  const lit=x=>x==180?(s/100):0;
+  const ey=screenBase(ctx,GY,GH,lit);
+  // rękawiczka (otacza palec, grubość t)
+  if(t>0.5){ const g=rr(FX-t,FTOP,FW+2*t,GY-FTOP,[0,0,55+t,55+t]); knit(ctx,g);
+    ctx.strokeStyle="rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(g);
+    if(thread){ ctx.save(); ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.lineCap="round";
+      for(let x=FX+28;x<=FX+FW-28;x+=16){ ctx.beginPath(); for(let y=fb;y<=GY;y+=1){ const xx=x+2.2*Math.sin((y-fb)/3); y==fb?ctx.moveTo(xx,y):ctx.lineTo(xx,y); } ctx.stroke(); }
+      ctx.restore(); } }
+  // palec
+  emboss(ctx,rr(FX,FTOP,FW,fb-FTOP,[0,0,55,55]),C.warm,5);
+  // pole: od elektrody pomiarowej w górę
+  const reach=thread&&t>0.5?GY:fb;
+  ctx.save(); ctx.setLineDash([4,4]); ctx.lineWidth=2; ctx.strokeStyle=`rgba(90,139,200,${.15+.85*s/100})`;
+  [-30,0,30].forEach(dx=>{ ctx.beginPath(); ctx.moveTo(180+dx*.4,ey-2); ctx.lineTo(180+dx,reach); ctx.stroke(); });
+  ctx.restore();
+  // etykiety
+  callout(ctx,"Finger",180,40,180,FTOP+30);
+  if(t>0.5) callout(ctx,"Handschuh",62,40,FX-t/2,FTOP+40);
+  if(thread&&t>4) callout(ctx,"Leitende Fäden",290,40,FX+FW-28,GY-t/2);
+  callout(ctx,"Glas",322,190,306,GY+5);
+  callout(ctx,"Elektroden",44,196,60,ey+3);
+  panel(ctx,278,s);
+  return {s,on}; }
+
+// ---------- opuszka w powiększeniu: udział nitek przewodzących ----------
+const NC=20, X0=36, DX=16, ROWS=[106,122,138,154], SKIN=[36,92], TG=170, TGH=16, BASE=100/(1+2/0.8);
+function condCols(k){ const set=new Set(); for(let j=0;j<k;j++) set.add(Math.round((j+.5)*NC/k-.5)); return set; }
+function signalThreads(k){ return BASE+(95-BASE)*(1-Math.exp(-k/3)); }
+function drawThreads(cv,p){ const ctx=setup(cv); if(!ctx) return null;
+  const k=Math.round(p/100*NC), cols=condCols(k), s=signalThreads(k), on=s>=THR;
+  status(ctx,on,on?"Berührung erkannt":"Zu schwach: keine Berührung");
+  // skóra
+  emboss(ctx,rr(14,SKIN[0],332,SKIN[1]-SKIN[0],[4,4,10,10]),C.warm,4);
+  text(ctx,"FINGERHAUT",28,SKIN[0]+16,{size:12.5,weight:700,color:C.sub});
+  // tkanina: tło i przekroje nitek
+  ctx.fillStyle="rgba(217,208,196,.55)"; ctx.fill(rr(14,SKIN[1]+4,332,TG-SKIN[1]-8,6));
+  const lit=x=>{ let n=0; cols.forEach(c=>{ const cx=X0+c*DX; if(Math.abs(cx-x)<30) n++; }); return n?Math.min(1,.4+.2*n):0; };
+  for(let c=0;c<NC;c++){ const x=X0+c*DX, cond=cols.has(c);
+    if(cond){ ctx.beginPath(); ctx.moveTo(x,SKIN[1]-2); ctx.lineTo(x,TG+1); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(); }
+    ROWS.forEach(y=>{ ctx.beginPath(); ctx.arc(x,y,6.5,0,7); ctx.fillStyle=cond?C.accent:"#C9BCAB"; ctx.fill();
+      ctx.strokeStyle=cond?"#3F6FA8":"rgba(140,124,104,.6)"; ctx.lineWidth=1; ctx.stroke(); }); }
+  const ey=screenBase(ctx,TG,TGH,lit);
+  text(ctx,"GLAS",28,TG+TGH/2,{size:12,weight:700,color:"#3F6FA8"});
+  panel(ctx,228,s);
+  return {s,on,k}; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/600); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,Math.PI/2); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastLayerOn=null; const slLayer=document.getElementById("sl-layer");
+const hasThread=K.toggle("tg-thread",["Leitende Fäden einweben","Leitende Fäden entfernen"],()=>updLayer());
+function updLayer(){ const th=slLayer.value/10, thread=hasThread();
+  const r=drawLayer(document.getElementById("cv-layer"),th,thread); if(!r) return;
+  document.getElementById("ro-layer").textContent=`Dicke: ${th==0?"0":fmt(th)} mm`;
+  if(lastLayerOn!==null&&r.on!==lastLayerOn) haptic("selection"); lastLayerOn=r.on;
+  document.getElementById("tx-layer").textContent = th==0
+    ? "Bloße Finger: Der Finger berührt das Glas, das Signal ist am stärksten. Zieh den Finger in der Zeichnung nach oben, um den Handschuh anzuziehen."
+    : thread ? "Leitende Fäden führen durch den Stoff vom Finger zum Glas. Die Dicke spielt kaum noch eine Rolle: Das Signal ist fast wie beim bloßen Finger."
+    : r.on ? "Eine dünne Schicht schwächt das Signal, es liegt aber noch über der Schwelle. Deshalb funktionieren sehr dünne Handschuhe manchmal."
+    : "Die Schicht ist zu dick. Der Finger ist weit vom Glas, und nichts verbindet ihn damit. Das Signal erreicht die Schwelle nicht, das Display sieht nichts."; }
+K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},tap:()=>{ if(+slLayer.value>0||hasThread()) document.getElementById("tg-thread").click(); },hides:["sl-layer","tg-thread"],hint:"Zieh den Finger nach oben"},{x:0,y:0,w:0,h:0,hint:"Handschuh antippen: Fäden"}]);
+K.bind("sl-layer",updLayer); K.onShow["s-layer"]=updLayer;
+
+let lastThrOn=null; const slThr=document.getElementById("sl-threads");
+function updThreads(){ const p=+slThr.value; const r=drawThreads(document.getElementById("cv-threads"),p); if(!r) return;
+  document.getElementById("ro-threads").textContent=`Leitende Fäden: ${p}%`;
+  if(lastThrOn!==null&&r.on!==lastThrOn) haptic("selection"); lastThrOn=r.on;
+  document.getElementById("tx-threads").textContent = r.k==0
+    ? "Ohne leitende Fäden ist die Kuppe ein reiner Isolator. Der Finger ist zu weit vom Glas, das Signal erreicht die Schwelle nicht."
+    : r.k<=3 ? "Schon ein paar Fäden bilden eine Brücke von der Haut zum Glas. Das Signal liegt über der Schwelle, ist aber noch schwach."
+    : "Je mehr leitende Fäden das Glas berühren, desto größer die leitende Fläche. Das Signal wächst und nähert sich dem des bloßen Fingers."; }
+K.hot("cv-threads",[{x:14,y:SKIN[0],w:332,h:TG+TGH-SKIN[0],drag:{slider:"sl-threads",axis:"x"},hides:["sl-threads"],hint:"Wisch nach rechts"}]);
+K.bind("sl-threads",updThreads); K.onShow["s-threads"]=updThreads;
+
+K.start();
+</script>
+</body></html>

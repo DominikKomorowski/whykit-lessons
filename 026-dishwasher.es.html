@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El lavavajillas</title>
+<script type="application/json" id="meta">{"number":26,"slug":"dishwasher","title":{"pl":"Zmywarka","en":"Dishwasher","es":"El lavavajillas"},"release_date":"2026-12-23","icon":"dishwasher.fill","category":"Cocina","tell":"El lavavajillas friega los platos con la misma agua, que da vueltas sin parar."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #026 · Cocina</p>
+  <h1>¿Cómo friega un lavavajillas sin estropajo?</h1>
+  <p>En el lavavajillas no hay estropajo ni cepillo. En el fondo hay un poco de agua y bajo las cestas gira un brazo de plástico con agujeros. Aun así, los platos salen limpios.</p>
+  <p>Al lavavajillas también se le echa sal, pero la sal no lava nada. Sin ella, en los vasos puede quedar una capa blanca.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.84" aria-label="Lavavajillas: puerta cerrada o corte con las cestas, la vajilla y el brazo aspersor"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Mira dentro</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>El brazo que hay bajo la cesta gira durante todo el programa. ¿Qué lo mueve?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">El vapor del fondo caliente, que sube y lo empuja</button>
+    <button class="opt" data-i="1">Un motor pequeño bajo el brazo que hace girar su eje</button>
+    <button class="opt" data-i="2">El agua que sale inclinada por los agujeros del brazo</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del brazo.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-loop" hidden>
+  <h2>El agua da vueltas</h2>
+  <p>En el fondo del lavavajillas se acumula agua. Una resistencia, una pieza que se calienta con la corriente, la calienta, y el detergente se disuelve en ella.</p>
+  <p>Una bomba aspira el agua del fondo y la impulsa por tubos hasta los brazos. Por sus agujeros, las boquillas, salen chorros que golpean la vajilla y arrancan la suciedad.</p>
+  <p>El agua vuelve al fondo pasando por el filtro, un colador fino que retiene los restos de comida. Y la bomba vuelve a aspirarla.</p>
+  <p>La misma agua, ya caliente, da muchas vueltas, y la resistencia solo la recalienta un poco. Así se ahorran agua y electricidad.</p>
+  <p>Al final, el agua sucia se va por el desagüe y para el aclarado entra agua limpia.</p>
+  <div class="card"><canvas id="cv-loop" data-h="0.88" aria-label="Corte de un lavavajillas: bomba, tubos, brazos con boquillas, filtro y resistencia"></canvas></div>
+  <button class="chip" id="tg-loop" aria-pressed="false">Encender la bomba</button>
+  <p class="sub" id="tx-loop" style="margin-top:12px;min-height:4.5em"></p>
+  <p class="sub">Como el agua circula, basta con muy poca. En un estudio de 2003, los lavavajillas eficientes gastaban entre 15 y 22 litros para una carga completa. Fregar a mano la misma vajilla gastaba desde 20 hasta nada menos que 300 litros.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-arm" hidden>
+  <h2>El retroceso mueve el brazo</h2>
+  <p>La bomba manda agua al brazo y esta sale por las boquillas de sus extremos. El brazo no necesita para eso un motor propio.</p>
+  <p>Si la boquilla está inclinada, el agua sale en diagonal hacia un lado y la boquilla recibe un empujón hacia el contrario. Es el retroceso, como en un globo que se desinfla.</p>
+  <p>Una boquilla lanza el agua en diagonal hacia un lado y la otra hacia el otro. Por eso los dos empujones hacen girar el brazo en el mismo sentido.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El brazo lo mueve el agua que sale inclinada por las boquillas. Compruébalo con el dedo." data-no="Tu respuesta: «{typ}». El brazo no necesita motor y el vapor no tiene tanta fuerza. Lo mueve el agua que sale inclinada por las boquillas. Compruébalo con el dedo."></div>
+  <div class="card"><canvas id="cv-arm" data-h="0.86" aria-label="El brazo del lavavajillas visto desde arriba y de lado: chorros de las boquillas y retroceso"></canvas></div>
+  <div class="center"><span class="readout" id="ro-arm">Inclinación de las boquillas: 30°</span></div>
+  <input type="range" id="sl-arm" min="-60" max="60" step="5" value="30" aria-label="Inclinación de las boquillas">
+  <div class="scale"><span>60° izq.</span><span>recto</span><span>60° dcha.</span></div>
+  <p class="sub" id="tx-arm" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">El dibujo está simplificado: solo muestra dos boquillas.</p>
+  <details><summary>Más a fondo: por qué las boquillas van en los extremos</summary><div>
+    <p>Un empujón lejos del eje hace girar el brazo con más facilidad. Igual que una puerta se abre mejor empujando junto al pomo que junto a las bisagras.</p>
+    <p>Las dos boquillas empujan en sentidos opuestos con la misma fuerza. Si hubiera solo una, el brazo también sería empujado de lado. Dos empujones a la vez dan solo giro.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-clean" hidden>
+  <h2>Enzimas en vez de frotar</h2>
+  <p>El detergente de lavavajillas es muy alcalino, es decir, lo contrario de un ácido. Un ácido es, por ejemplo, el vinagre. Estos productos disuelven bien la grasa.</p>
+  <p>También lleva enzimas: moléculas que aceleran la descomposición de otras. La proteasa corta las proteínas, como las del huevo. La amilasa corta el almidón, como el de la pasta. El agua arrastra fácilmente los trocitos.</p>
+  <p>A las enzimas les gusta el calor, pero sin pasarse. Al subir la temperatura, primero trabajan más deprisa; en agua demasiado caliente se estropean. Con detergentes con enzimas, el agua suele estar a unos 50–55 °C.</p>
+  <div class="card"><canvas id="cv-clean" data-h="0.98" aria-label="Plato con restos de huevo y pasta y gráfico del trabajo de las enzimas según la temperatura"></canvas></div>
+  <div class="center"><span class="readout" id="ro-clean">Agua: 30 °C</span></div>
+  <input type="range" id="sl-clean" min="25" max="75" step="5" value="30" aria-label="Temperatura del agua">
+  <div class="scale"><span>25 °C</span><span>50 °C</span><span>75 °C</span></div>
+  <p class="sub" id="tx-clean" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">El gráfico es esquemático. Cada enzima tiene su temperatura ideal.</p>
+  <details><summary>Más a fondo: por qué el calor estropea las enzimas</summary><div>
+    <p>Una enzima es una proteína con una forma muy precisa. La suciedad encaja en ella como una llave en su cerradura.</p>
+    <p>Con calor, las moléculas se mueven más rápido y la enzima se topa más a menudo con la suciedad. Pero demasiado calor deshace su forma. Y entonces deja de funcionar.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-hard" hidden>
+  <h2>Para qué se ablanda el agua</h2>
+  <p>En muchos sitios el agua del grifo es dura, es decir, lleva mucho calcio y magnesio disueltos.</p>
+  <p>Al calentarse, parte de ellos se deposita como cal: una capa blanca y dura. Se nota sobre todo en el cristal.</p>
+  <p>Por eso el lavavajillas tiene un descalcificador. Dentro hay bolitas de plástico, una resina de intercambio iónico (los iones son partículas con carga, p. ej. de calcio o sodio). Las bolitas llevan sodio enganchado.</p>
+  <p>Cuando pasa agua dura por ellas, las bolitas sueltan sodio y atrapan el calcio y el magnesio.</p>
+  <p>El calcio y el magnesio se quedan en las bolitas y no llegan al cristal. A la vajilla va agua blanda.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-soft" hidden>
+  <h2>Una sal que no se come</h2>
+  <p>Al cabo de un tiempo, las bolitas están llenas de calcio y dejan de atraparlo.</p>
+  <p>Entonces el lavavajillas las enjuaga con salmuera, es decir, agua con sal del depósito.</p>
+  <p>La sal de lavavajillas es cloruro sódico en grano grueso. Así que la salmuera lleva mucho sodio.</p>
+  <p>Ese sodio expulsa el calcio de las bolitas y el agua lo arrastra al desagüe. Las bolitas vuelven a poder atrapar calcio.</p>
+  <p>El lavavajillas se ajusta según la dureza del agua de cada lugar. Según ese ajuste enjuaga la resina con salmuera.</p>
+  <p>Con agua muy blanda se puede ajustar para que no gaste nada de sal.</p>
+  <div class="card"><canvas id="cv-soft" data-h="0.92" aria-label="Descalcificador: agua del grifo, bolitas de resina, depósito de sal y un vaso"></canvas></div>
+  <div class="center"><span class="readout" id="ro-soft">Agua: dura</span></div>
+  <input type="range" id="sl-soft" min="0" max="3" step="1" value="2" aria-label="Dureza del agua">
+  <div class="scale"><span>blanda</span><span>muy dura</span></div>
+  <button class="chip" id="tg-soft" aria-pressed="false">Echar sal</button>
+  <p class="sub" id="tx-soft" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Secar sin secador</h2>
+  <p>El último aclarado es caliente. La vajilla sale de él caliente y mojada.</p>
+  <p>Cuanto más caliente es ese aclarado, más calor guarda la vajilla.</p>
+  <p>Las paredes de acero se enfrían antes que los platos. El vapor de la vajilla caliente se posa en forma de gotas en la pared fría y resbala hasta el fondo.</p>
+  <p>Es el secado por condensación (condensación es cuando el vapor se vuelve líquido). Aquí la resistencia no funciona: basta el calor que queda del aclarado.</p>
+  <p>Un plato conserva el calor mucho rato, así que el agua que tiene se evapora. El plástico guarda poco calor y se enfría enseguida, antes de que las gotas se sequen.</p>
+  <div class="card"><canvas id="cv-dry" data-h="0.95" aria-label="El interior del lavavajillas tras el aclarado: plato, fiambrera de plástico, paredes y su calor"></canvas></div>
+  <div class="center"><span class="readout" id="ro-dry">Transcurrido: 0% del secado</span></div>
+  <input type="range" id="sl-dry" min="0" max="100" step="5" value="0" aria-label="Avance del secado">
+  <div class="scale"><span>inicio</span><span>mitad</span><span>final</span></div>
+  <p class="sub" id="tx-dry" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: para qué sirve el abrillantador</summary><div>
+    <p>El abrillantador es un líquido que se añade en el último aclarado. Reduce la tensión superficial del agua, que es lo que la recoge en gotas redondas.</p>
+    <p>Así el agua resbala en una capa fina en vez de quedarse en gotas. En el cristal quedan menos manchas y el plástico se seca mejor.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona el lavavajillas. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>La boquilla al revés</h2>
+  <p>Alguien ha girado una boquilla. Ahora las dos boquillas de los extremos lanzan el agua inclinada hacia el mismo lado de la cocina, p. ej. hacia la puerta. ¿Qué hará el brazo?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Girará el doble de rápido, porque las dos boquillas empujan</button>
+    <button class="opt">Se parará, porque cada boquilla lo gira en un sentido opuesto</button>
+    <button class="opt">Girará como siempre, porque solo cuenta la inclinación</button>
+  </div>
+  <div class="fb" hidden data-ok="Las dos boquillas empujan el brazo hacia el mismo lado de la cocina. Así, una lo hace girar como las agujas del reloj y la otra al revés, y el brazo no se mueve." data-no="Las dos boquillas empujan el brazo hacia el mismo lado de la cocina. Así, una lo hace girar como las agujas del reloj y la otra al revés. Los giros se anulan y el brazo se queda quieto."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>La resistencia rota</h2>
+  <p>La resistencia ha dejado de funcionar y todo el programa va con agua fría del grifo. ¿Qué pasa con los restos de huevo revuelto de los platos?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Saldrán peor, porque las enzimas van lentas en frío</button>
+    <button class="opt">Saldrán mejor, porque las enzimas no se estropean en frío</button>
+    <button class="opt">Saldrán igual, porque solo lava la fuerza del chorro</button>
+  </div>
+  <div class="fb" hidden data-ok="El huevo es proteína y la corta la proteasa. En agua fría las enzimas trabajan despacio, así que la suciedad sale peor." data-no="El chorro no lo es todo: la proteína del huevo la corta la proteasa. En agua fría las enzimas trabajan despacio, así que la suciedad sale peor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Casa nueva</h2>
+  <p>Alguien se ha mudado con su lavavajillas de una ciudad de agua blanda a otra de agua dura. No ha cambiado el ajuste de dureza.</p>
+  <p>Hay sal en el depósito y, aun así, en los vasos aparece una capa blanca. ¿Por qué?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">La salmuera no se aclara y se seca sobre el cristal</button>
+    <button class="opt">Las bolitas de resina se disuelven en el agua dura</button>
+    <button class="opt">El lavavajillas enjuaga la resina muy poco para esta agua</button>
+  </div>
+  <div class="fb" hidden data-ok="El ajuste le dice al lavavajillas que el agua es blanda, así que rara vez enjuaga las bolitas con salmuera. Se llenan pronto y la cal acaba en el cristal." data-no="La salmuera se va por el desagüe y las bolitas se quedan en el descalcificador. La resina se enjuaga según la dureza ajustada. Si está en agua blanda, se hace muy poco: las bolitas se llenan y la cal se queda en el cristal."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Sin circulación</h2>
+  <p>Imagina un lavavajillas que no devuelve a la bomba el agua del fondo. Para los chorros usa todo el rato agua nueva del grifo y tira enseguida la usada. ¿Qué cambia?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Gastará mucha más agua y electricidad para calentarla</button>
+    <button class="opt">Gastará la misma agua, porque los chorros son iguales</button>
+    <button class="opt">Gastará menos agua, porque no le hará falta filtro</button>
+  </div>
+  <div class="fb" hidden data-ok="Normalmente la misma agua, ya caliente, da muchas vueltas. Sin circulación habría que coger cada tanda del grifo y calentarla desde cero." data-no="Los chorros serían iguales, pero el agua no circularía. Habría que coger cada tanda del grifo y calentarla desde cero, así que el gasto de agua y luz subiría."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Aclarado templado</h2>
+  <p>En un lavavajillas con secado por condensación, el último aclarado fue solo templado, no caliente. ¿Cómo se secará la vajilla?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Mejor, porque el vapor se posará antes en las paredes</button>
+    <button class="opt">Peor, porque tiene menos calor para evaporar el agua</button>
+    <button class="opt">Igual, porque de todos modos la seca la resistencia</button>
+  </div>
+  <div class="fb" hidden data-ok="El agua se evapora gracias al calor que la vajilla guarda del aclarado caliente. Tras un aclarado templado hay poco calor." data-no="En el secado por condensación la resistencia no calienta. El agua se evapora con el calor que la vajilla guarda del aclarado caliente, y tras uno templado hay poco."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El 28 de diciembre de 1886, la estadounidense Josephine Cochrane obtuvo la patente de una máquina para lavar platos. Quería que su porcelana dejara de desportillarse al fregarla a mano.</p>
+  <p>La vajilla iba en compartimentos de alambre sobre una rueda, y agua caliente con jabón salía a presión contra ella. Lavaba el agua, no unos cepillos.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El lavavajillas ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La misma agua da vueltas por los brazos y el filtro, por eso el gasto es pequeño. El brazo gira por el retroceso de las boquillas inclinadas.</li>
+    <li>Las enzimas cortan proteínas y almidón. En agua caliente van más rápido, en fría despacio y en demasiado caliente se estropean.</li>
+    <li>La resina atrapa el calcio y el magnesio, y la sal la limpia. El lavavajillas se ajusta a la dureza del agua: cuanto más dura, más sal.</li>
+    <li>La vajilla se seca gracias al calor del aclarado caliente. El plástico guarda poco calor y se enfría pronto, por eso sale mojado.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Agua con detergente bombeada a brazos giratorios y reutilizada, lo que ahorra agua y energía; temperatura de 45–75 °C, unos 50–55 °C con enzimas; estudio de 2003 (15–22 l en lavavajillas, 20–300 l a mano); el intercambiador de iones cambia calcio y magnesio por sodio: https://en.wikipedia.org/wiki/Dishwasher</p>
+    <p>La resistencia recalienta el agua que circula, los filtros retienen los restos, el agua circula, la sucia se va al desagüe y para el aclarado entra limpia: https://edisontechcenter.org/dishwashers/</p>
+    <p>La bomba impulsa agua al brazo; lo hacen girar boquillas a reacción en ambos extremos, inclinadas en sentidos opuestos: https://patents.google.com/patent/US4175575</p>
+    <p>El detergente muy alcalino disuelve la grasa, las enzimas descomponen proteínas; abrillantador: el agua resbala en capa, menos manchas: https://en.wikipedia.org/wiki/Dishwasher_detergent</p>
+    <p>La amilasa de los detergentes para lavavajillas disuelve el almidón: https://en.wikipedia.org/wiki/Amylase</p>
+    <p>La proteasa corta las proteínas en trozos más pequeños: https://en.wikipedia.org/wiki/Protease</p>
+    <p>La actividad de la enzima sube con la temperatura hasta un límite; la temperatura alta deshace su forma: https://en.wikipedia.org/wiki/Enzyme</p>
+    <p>Agua dura: calcio y magnesio, cal al calentarse, intercambio de iones por sodio: https://en.wikipedia.org/wiki/Hard_water</p>
+    <p>La resina de intercambio iónico son bolitas de plástico: https://en.wikipedia.org/wiki/Ion-exchange_resin</p>
+    <p>La sal (cloruro sódico grueso) regenera la resina y le quita calcio y magnesio; sin sal, cal en el cristal; con agua blanda se puede desactivar la salmuera: https://en.wikipedia.org/wiki/Dishwasher_salt</p>
+    <p>Secado por condensación: calor residual del lavado en vez de resistencia, un último aclarado más caliente deja la vajilla más caliente, las paredes de acero se enfrían antes, el vapor se condensa en ellas, el plástico guarda poco calor, el abrillantador reduce la tensión superficial: https://www.reviewed.com/dishwashers/features/how-dishwashers-dry-dishes</p>
+    <p>Josephine Cochrane: patente del 28.12.1886, compartimentos sobre una rueda, agua que salpica la vajilla, porcelana desportillada: https://en.wikipedia.org/wiki/Josephine_Cochrane</p>
+    <p>Patente US 355,139 del 28.12.1886: https://patents.google.com/patent/US355139A/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const DISH="#F4F5F7", ARM="#9AA2AC", WIRE="#7D8590";
+const circ=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,7); return p; };
+
+// ---------- przekrój zmywarki (hook i obieg) ----------
+const BODY={x:72,y:10,w:216,h:280}, CAV={x:86,y:24,w:188,h:212}, FLOOR=CAV.y+CAV.h;
+const PUMP={x:180,y:270,r:13}, TUBE_X=262, UP_ARM_Y=112, LO_ARM_Y=222, SUMP={x:146,w:68,h:24};
+const CUPS=[120,160,200,240], PLATES=[128,176,224], LO_NOZ=[116,146,214,244], UP_NOZ=[140,220];
+function machine(ctx,flow,t){
+  emboss(ctx,rr(BODY.x,BODY.y,BODY.w,BODY.h,20),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(CAV.x,CAV.y,CAV.w,CAV.h,10));
+  // komora pod dnem
+  ctx.fillStyle="#C7CCD2"; ctx.fill(rr(SUMP.x,FLOOR-4,SUMP.w,SUMP.h+4,6));
+  const lvl=flow?FLOOR+10:FLOOR+2; ctx.fillStyle=C.water; ctx.fill(rr(SUMP.x+2,lvl,SUMP.w-4,FLOOR+SUMP.h-lvl-2,4));
+  // rura do górnego ramienia
+  ctx.strokeStyle=ARM; ctx.lineWidth=6; ctx.lineJoin="round"; ctx.beginPath();
+  ctx.moveTo(PUMP.x+PUMP.r,PUMP.y); ctx.lineTo(TUBE_X,PUMP.y); ctx.lineTo(TUBE_X,UP_ARM_Y); ctx.lineTo(228,UP_ARM_Y); ctx.stroke();
+  // strumienie (pod naczyniami)
+  if(flow){ ctx.save(); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.lineCap="round"; ctx.setLineDash([5,5]); ctx.lineDashOffset=-t*40;
+    LO_NOZ.forEach((x,i)=>{ ctx.beginPath(); ctx.moveTo(x,LO_ARM_Y-4); ctx.lineTo(x+(i%2?7:-7),LO_ARM_Y-44); ctx.stroke(); });
+    UP_NOZ.forEach((x,i)=>{ ctx.beginPath(); ctx.moveTo(x,UP_ARM_Y-4); ctx.lineTo(x+(i?6:-6),UP_ARM_Y-34); ctx.stroke(); });
+    ctx.restore(); }
+  // kosze
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2;
+  for(const y of [96,204]){ ctx.beginPath(); ctx.moveTo(CAV.x+8,y); ctx.lineTo(CAV.x+CAV.w-8,y); ctx.stroke();
+    for(let x=CAV.x+14;x<CAV.x+CAV.w-8;x+=14){ ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-6); ctx.stroke(); } }
+  CUPS.forEach(x=>{ const p=rr(x-13,72,26,22,[3,3,8,8]); ctx.fillStyle=DISH; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(p); });
+  PLATES.forEach(x=>{ ctx.fillStyle=DISH; ctx.fill(circ(x,176,26)); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(circ(x,176,26)); ctx.stroke(circ(x,176,16)); });
+  // ramiona
+  emboss(ctx,rr(132,UP_ARM_Y-4,96,8,4),ARM,2);
+  emboss(ctx,rr(108,LO_ARM_Y-4,144,8,4),ARM,2);
+  ctx.fillStyle=C.darkpart; ctx.fill(circ(180,UP_ARM_Y,5)); ctx.fill(circ(180,LO_ARM_Y,6));
+  // rura środkowa, filtr, grzałka, pompa
+  ctx.fillStyle=ARM; ctx.fillRect(176,LO_ARM_Y+4,8,PUMP.y-PUMP.r-LO_ARM_Y-4);
+  ctx.fillStyle="#C2C8CF"; ctx.fill(rr(SUMP.x,FLOOR-3,SUMP.w,6,3));
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1; for(let x=SUMP.x+4;x<SUMP.x+SUMP.w-2;x+=5){ ctx.beginPath(); ctx.moveTo(x,FLOOR-2); ctx.lineTo(x,FLOOR+2); ctx.stroke(); }
+  ctx.strokeStyle=flow?C.hot:WIRE; ctx.lineWidth=4; ctx.lineCap="round";
+  for(const [a,b] of [[96,138],[222,258]]){ ctx.beginPath(); ctx.moveTo(a,FLOOR-6); ctx.lineTo(b,FLOOR-6); ctx.stroke(); }
+  emboss(ctx,circ(PUMP.x,PUMP.y,PUMP.r),flow?C.accent:C.darkpart,3);
+  ctx.save(); ctx.translate(PUMP.x,PUMP.y); ctx.rotate(flow?t*6:0); ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=2;
+  for(let k=0;k<3;k++){ ctx.rotate(2*Math.PI/3); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(9,0); ctx.stroke(); } ctx.restore();
+  if(flow){ // spadające krople i kierunek przepływu
+    ctx.fillStyle=C.accent; for(const [x,k] of [[104,0],[152,1],[200,2],[252,3],[176,4]]){ const y=150+((t*70+k*29)%74); ctx.fill(circ(x,y,2.2)); }
+    arrow(ctx,TUBE_X,236,TUBE_X,196,C.accent,2.5);
+    arrow(ctx,SUMP.x+10,FLOOR-24,SUMP.x+10,FLOOR-8,C.accent,2); }
+}
+function door(ctx,a){ if(a<=0) return; ctx.save(); ctx.globalAlpha=a;
+  emboss(ctx,rr(BODY.x,BODY.y,BODY.w,BODY.h,20),C.shell,7);
+  inset(ctx,BODY.x+14,BODY.y+12,BODY.w-28,24,10);
+  for(const x of [118,142,166]){ ctx.fillStyle=C.edge; ctx.fill(circ(x,BODY.y+24,4)); }
+  ctx.fillStyle=C.accent; ctx.fill(rr(220,BODY.y+19,40,10,5));
+  emboss(ctx,rr(120,BODY.y+52,120,10,5),C.metal,3);
+  ctx.restore(); }
+
+// ---------- haczyk: drzwi albo przekrój (bez pętli) ----------
+let hookA=1, hookRaf=0;
+function drawHook(a){ const ctx=setup("cv-hook"); if(!ctx) return; machine(ctx,false,0); door(ctx,a); }
+const hookOpen=K.toggle("tg-hook",["Mira dentro","Cerrar la puerta"],on=>animHook(on?0:1));
+function animHook(target){ cancelAnimationFrame(hookRaf);
+  if(K.reduced()||$("s-hook").hidden){ hookA=target; drawHook(hookA); return; }
+  const from=hookA, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/500,0,1); hookA=lerp(from,target,smooth(f)); drawHook(hookA); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:302,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Toca el lavavajillas para mirar dentro"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookA=hookOpen()?0:1; drawHook(hookA); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- obieg wody ----------
+let loopRaf=0;
+function drawLoop(t){ const ctx=setup("cv-loop"); if(!ctx) return; machine(ctx,loopOn(),t);
+  callout(ctx,"Aspersor",38,206,108,LO_ARM_Y); callout(ctx,"Resistencia",38,252,100,FLOOR-6);
+  callout(ctx,"Filtro",322,214,SUMP.x+SUMP.w-4,FLOOR); callout(ctx,"Bomba",322,250,PUMP.x+PUMP.r,PUMP.y-4);
+  ctx.beginPath(); ctx.arc(20,305,4.5,0,7); ctx.fillStyle=loopOn()?C.accent:C.edge; ctx.fill();
+  text(ctx,loopOn()?"BOMBA EN MARCHA":"BOMBA PARADA",30,305,{size:12.5,weight:700}); }
+function runLoop(){ cancelAnimationFrame(loopRaf);
+  if(!loopOn()||K.reduced()){ drawLoop(.4); return; }
+  const t0=performance.now(); const step=now=>{ drawLoop((now-t0)/1000); loopRaf=requestAnimationFrame(step); }; loopRaf=requestAnimationFrame(step); }
+const loopOn=K.toggle("tg-loop",["Encender la bomba","Apagar la bomba"],on=>{
+  $("tx-loop").textContent = on
+    ? "La bomba manda agua a los brazos. Los chorros lavan la vajilla, el agua baja por el filtro al fondo y vuelve a la bomba."
+    : "La bomba está parada. El agua con detergente está en el fondo, bajo el filtro. Toca la bomba.";
+  if(!$("s-loop").hidden) runLoop(); });
+K.hot("cv-loop",[{x:0,y:0,w:360,h:317,tap:()=>$("tg-loop").click(),hides:["tg-loop"],hint:"Toca la bomba para encenderla o apagarla"}]);
+K.onShow["s-loop"]=()=>{ if(!$("tx-loop").textContent) $("tx-loop").textContent="La bomba está parada. El agua con detergente está en el fondo, bajo el filtro. Toca la bomba."; runLoop(); };
+K.onHide["s-loop"]=()=>cancelAnimationFrame(loopRaf);
+
+// ---------- ramię i odrzut ----------
+const AC={x:180,y:206,rx:112,ry:36}, JET=80;
+let armTh=.5, armRaf=0, armLast=0;
+function armPt(f){ return [AC.x+AC.rx*Math.cos(f), AC.y+AC.ry*Math.sin(f)]; }
+function armTan(f){ const x=-AC.rx*Math.sin(f), y=AC.ry*Math.cos(f), n=Math.hypot(x,y); return [x/n,y/n]; }
+function drawArm(){ const ctx=setup("cv-arm"); if(!ctx) return; const deg=+$("sl-arm").value, a=deg*Math.PI/180, s=Math.sin(a);
+  // status
+  const spin=Math.abs(deg)<1?0:Math.abs(deg)<=20?1:2;
+  ctx.beginPath(); ctx.arc(20,16,4.5,0,7); ctx.fillStyle=spin?C.accent:C.edge; ctx.fill();
+  text(ctx,["BRAZO PARADO","EL BRAZO GIRA LENTO","EL BRAZO GIRA RÁPIDO"][spin],30,16,{size:12.5,weight:700});
+  // orbita i rura
+  ctx.save(); ctx.setLineDash([4,5]); ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.ellipse(AC.x,AC.y,AC.rx,AC.ry,0,0,7); ctx.stroke(); ctx.restore();
+  ctx.fillStyle=ARM; ctx.fillRect(AC.x-8,AC.y,16,104);
+  arrow(ctx,AC.x,AC.y+96,AC.x,AC.y+60,C.accent,2.5); text(ctx,"Agua de la bomba",AC.x-16,AC.y+88,{size:12.5,align:"right",color:C.sub});
+  // strzałka obrotu na przedzie orbity
+  if(spin){ const dir=Math.sign(s), a0=Math.PI/2-dir*.5, a1=Math.PI/2+dir*.5; ctx.strokeStyle="rgba(90,139,200,.55)"; ctx.lineWidth=3; ctx.lineCap="round";
+    ctx.beginPath(); ctx.ellipse(AC.x,AC.y,AC.rx+14,AC.ry+12,0,Math.min(a0,a1),Math.max(a0,a1)); ctx.stroke();
+    const ex=AC.x+(AC.rx+14)*Math.cos(a1), ey=AC.y+(AC.ry+12)*Math.sin(a1); arrow(ctx,ex+dir*10,ey-2,ex-dir*2,ey+1,"rgba(90,139,200,.8)",3); }
+  // końce: najpierw dalszy (mniejsze y)
+  const ends=[armTh,armTh+Math.PI].map(f=>({f,p:armPt(f),t:armTan(f)})).sort((u,v)=>u.p[1]-v.p[1]);
+  const jet=e=>{ const jx=-e.t[0]*s*JET, jy=-Math.cos(a)*JET-e.t[1]*s*JET; ctx.save(); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.lineCap="round"; ctx.setLineDash([7,5]);
+    ctx.beginPath(); ctx.moveTo(e.p[0],e.p[1]-4); ctx.lineTo(e.p[0]+jx,e.p[1]-4+jy); ctx.stroke(); ctx.restore();
+    arrow(ctx,e.p[0]+jx*.8,e.p[1]-4+jy*.8,e.p[0]+jx,e.p[1]-4+jy,C.accent,2.5); };
+  jet(ends[0]);
+  ctx.strokeStyle=ARM; ctx.lineWidth=14; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(ends[0].p[0],ends[0].p[1]); ctx.lineTo(ends[1].p[0],ends[1].p[1]); ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.45)"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(ends[0].p[0],ends[0].p[1]-3); ctx.lineTo(ends[1].p[0],ends[1].p[1]-3); ctx.stroke();
+  emboss(ctx,circ(AC.x,AC.y,11),C.darkpart,2);
+  for(const e of ends){ ctx.fillStyle=C.darkpart; ctx.fill(circ(e.p[0],e.p[1],5)); }
+  jet(ends[1]);
+  // odrzut na bliższej dyszy
+  if(spin){ const e=ends[1], L=18+22*Math.abs(s), ox=e.t[0]*Math.sign(s)*L, oy=e.t[1]*Math.sign(s)*L;
+    arrow(ctx,e.p[0],e.p[1]+10,e.p[0]+ox,e.p[1]+10+oy,C.hot,3);
+    const lx=clamp(e.p[0]+ox+Math.sign(ox||1)*26,36,324), ly=clamp(e.p[1]+10+oy+8,40,272); text(ctx,"retroceso",lx,ly,{size:12.5,weight:700,align:"center",color:C.hot}); }
+  else text(ctx,"el retroceso solo empuja abajo",AC.x,52,{size:12.5,weight:600,align:"center",color:C.sub});
+  return spin; }
+function armLoop(now){ const deg=+$("sl-arm").value, w=2.6*Math.sin(deg*Math.PI/180);
+  if(armLast) armTh+=w*Math.min(.05,(now-armLast)/1000); armLast=now; drawArm(); armRaf=requestAnimationFrame(armLoop); }
+let lastSpin=-1;
+function updArm(){ const deg=+$("sl-arm").value, m=Math.abs(deg);
+  $("ro-arm").textContent=`Inclinación de las boquillas: ${m}°`+(m?(deg>0?" a la derecha":" a la izquierda"):"");
+  const spin=m<1?0:m<=20?1:2; if(lastSpin>=0&&spin!=lastSpin) haptic("selection"); lastSpin=spin;
+  const dirTx=deg>0?"como las agujas del reloj (visto desde arriba)":"al revés que las agujas del reloj (visto desde arriba)";
+  $("tx-arm").textContent = spin==0 ? "Las boquillas apuntan hacia arriba. El agua solo las empuja hacia abajo, no de lado, así que el brazo no gira."
+    : spin==1 ? `Poca inclinación: el agua sale un poco de lado y el retroceso empuja flojo las boquillas en sentido contrario. El brazo gira despacio, ${dirTx}.`
+    : `Mucha inclinación: más chorro sale de lado, así que el retroceso empuja más fuerte. El brazo gira rápido, ${dirTx}.`;
+  if(K.reduced()||$("s-arm").hidden) drawArm(); }
+K.hot("cv-arm",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-arm",axis:"x"},hides:["sl-arm"],hint:"Desliza a un lado para inclinar las boquillas"}]);
+K.bind("sl-arm",updArm);
+const GB_NO=["El vapor no tiene tanta fuerza.","El brazo no necesita motor."];
+K.onShow["s-arm"]=()=>{ const gb=document.querySelector("#s-arm .guess-back");
+  if(K.guess>=0&&K.guess!=2){ const t=document.querySelectorAll("#q-guess .opt")[K.guess].textContent.trim(); gb.textContent=`Tu respuesta: «${t}». ${GB_NO[K.guess]} Lo mueve el agua que sale inclinada por las boquillas. Compruébalo con el dedo.`; }
+  updArm(); cancelAnimationFrame(armRaf); armLast=0; if(K.reduced()) drawArm(); else armRaf=requestAnimationFrame(armLoop); };
+K.onHide["s-arm"]=()=>cancelAnimationFrame(armRaf);
+
+// ---------- enzymy i temperatura ----------
+const act=T=>T<52?Math.exp(-Math.pow((T-52)/16,2)):Math.exp(-Math.pow((T-52)/9,2));
+const EGG="#E8B83A", STARCH="#D9C29A";
+function drawClean(T){ const ctx=setup("cv-clean"); if(!ctx) return; const e=act(T), dirt=1-.92*e;
+  // talerz
+  emboss(ctx,circ(86,90,66),DISH,5); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(circ(86,90,44));
+  ctx.save(); ctx.globalAlpha=dirt;
+  for(const [x,y,r] of [[66,72,15],[102,110,11],[58,104,7]]){ ctx.fillStyle=EGG; ctx.fill(circ(x,y,r)); }
+  ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.lineCap="round";
+  for(const [x,y,a] of [[104,66,.4],[114,82,-.3],[82,122,.9],[50,86,1.4]]){ ctx.beginPath(); ctx.moveTo(x-10*Math.cos(a),y-10*Math.sin(a)); ctx.lineTo(x+10*Math.cos(a),y+10*Math.sin(a)); ctx.stroke(); }
+  ctx.restore();
+  text(ctx,"El plato tras el lavado",86,170,{size:12.5,align:"center",color:C.sub});
+  // legenda
+  ctx.fillStyle=EGG; ctx.fill(circ(184,48,6)); text(ctx,"Proteína (p. ej. huevo)",196,48,{size:12.5,weight:700});
+  text(ctx,"la corta la proteasa",196,66,{size:12.5,color:C.sub});
+  ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(178,104); ctx.lineTo(190,100); ctx.stroke();
+  text(ctx,"Almidón (p. ej. pasta)",196,102,{size:12.5,weight:700}); text(ctx,"lo corta la amilasa",196,120,{size:12.5,color:C.sub});
+  // wykres
+  inset(ctx,8,188,344,158,16);
+  const x0=34,x1=334,yt=226,yb=312, X=t=>x0+(t-25)/50*(x1-x0), Y=v=>yb-v*(yb-yt);
+  text(ctx,"TRABAJO DE ENZIMAS",22,204,{size:12,weight:700,color:C.sub});
+  const st=e>.6?["RÁPIDO",C.accent]:T>52?["SE ESTROPEAN",C.bad]:["LENTO",C.sub];
+  text(ctx,st[0],338,204,{size:12.5,weight:700,align:"right",color:st[1]});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-6); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  ctx.beginPath(); for(let t=25;t<=75;t+=.5){ const x=X(t),y=Y(act(t)); t==25?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.lineJoin="round"; ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(T),Y(e)); ctx.lineTo(X(T),yb); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(X(T),Y(e),6,0,7); ctx.fillStyle=st[1]==C.sub?C.accent:st[1]; ctx.fill();
+  text(ctx,"25 °C",x0,328,{size:12,color:C.sub}); text(ctx,"50 °C",X(50),328,{size:12,align:"center",color:C.sub}); text(ctx,"75 °C",x1,328,{size:12,align:"right",color:C.sub}); }
+let lastCl=-1;
+function updClean(){ const T=+$("sl-clean").value, e=act(T); $("ro-clean").textContent=`Agua: ${T} °C`; drawClean(T);
+  const k=e>.6?1:T>52?2:0; if(lastCl>=0&&k!=lastCl) haptic("selection"); lastCl=k;
+  $("tx-clean").textContent=[
+    "Demasiado fría. Las enzimas trabajan despacio, así que los restos de huevo y pasta salen mal.",
+    "Calor en su punto. Las enzimas cortan deprisa proteínas y almidón en trocitos que el agua arrastra.",
+    "Muy caliente. Las enzimas se estropean antes y dejan de actuar, así que ayudan menos."][k]; }
+K.hot("cv-clean",[{x:0,y:0,w:360,h:353,drag:{slider:"sl-clean",axis:"x"},hides:["sl-clean"],hint:"Desliza a un lado: temperatura del agua"}]);
+K.bind("sl-clean",updClean); K.onShow["s-clean"]=updClean;
+
+// ---------- zmiękczacz ----------
+const HARD=["blanda","semidura","dura","muy dura"];
+const COL={x:140,y:50,w:84,h:180}, BOX={x:250,y:62,w:88,h:56};
+const NA="#8FB3DE";
+function caDot(ctx,x,y,r=3.6){ ctx.fillStyle="#FFFFFF"; ctx.fill(circ(x,y,r)); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.3; ctx.stroke(circ(x,y,r)); }
+function glass(ctx,spots){ const p=new Path2D(); p.moveTo(270,214); p.lineTo(322,214); p.lineTo(316,296); p.lineTo(276,296); p.closePath();
+  ctx.fillStyle="rgba(214,226,238,.75)"; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.stroke(p);
+  const S=[[284,234],[302,246],[290,262],[308,274],[282,282],[298,226],[312,232],[286,250],[300,288],[292,274],[310,258],[280,268]];
+  for(let i=0;i<spots;i++){ const [x,y]=S[i]; ctx.fillStyle="rgba(255,255,255,.95)"; ctx.fill(circ(x,y,3.4)); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1; ctx.stroke(circ(x,y,3.4)); } }
+function drawSoft(){ const ctx=setup("cv-soft"); if(!ctx) return; const v=+$("sl-soft").value, salt=saltOn();
+  const full=salt?.25:(v==0?.4:1), cols=5, rows=12, nFull=Math.round(full*cols*rows);
+  // rura wlotowa
+  text(ctx,"Agua del grifo",66,40,{size:12.5,align:"center"});
+  ctx.strokeStyle="#C3C9D0"; ctx.lineWidth=12; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(22,64); ctx.lineTo(COL.x+4,64); ctx.stroke();
+  for(let i=0;i<v*3;i++) caDot(ctx,32+i*11.5,64);
+  // rura wylotowa do naczyń
+  ctx.beginPath(); ctx.moveTo(COL.x+COL.w/2,COL.y+COL.h-4); ctx.lineTo(COL.x+COL.w/2,262); ctx.lineTo(262,262); ctx.stroke();
+  text(ctx,"A la vajilla",222,282,{size:12.5,align:"center",color:C.sub});
+  if(!salt) for(let i=0;i<v*3;i++) caDot(ctx,198+i*7,262,3);
+  // kolumna z żywicą
+  emboss(ctx,rr(COL.x,COL.y,COL.w,COL.h,16),C.shell,5); ctx.fillStyle=C.cavity; ctx.fill(rr(COL.x+8,COL.y+8,COL.w-16,COL.h-16,10));
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const k=r*cols+c, x=COL.x+16+c*13, y=COL.y+18+r*13;
+    if(k<nFull) caDot(ctx,x,y,5); else { ctx.fillStyle=NA; ctx.fill(circ(x,y,5)); } }
+  text(ctx,"Resina",COL.x+COL.w/2,COL.y-12,{size:12.5,weight:700,align:"center"});
+  // pojemnik na sól
+  text(ctx,"Depósito de sal",BOX.x+BOX.w/2,BOX.y-14,{size:12.5,align:"center"});
+  emboss(ctx,rr(BOX.x,BOX.y,BOX.w,BOX.h,10),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(BOX.x+8,BOX.y+10,BOX.w-16,BOX.h-18,6));
+  if(salt){ ctx.fillStyle="#FFFFFF"; ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1;
+    for(let i=0;i<14;i++){ const x=BOX.x+14+(i%7)*9.5, y=BOX.y+26+Math.floor(i/7)*10+(i%2)*2; ctx.fillRect(x,y,7,7); ctx.strokeRect(x,y,7,7); }
+    arrow(ctx,BOX.x-2,BOX.y+BOX.h/2,COL.x+COL.w+4,BOX.y+BOX.h/2,C.accent,2.5);
+    text(ctx,"salmuera",BOX.x+BOX.w/2,BOX.y+BOX.h+16,{size:12.5,weight:700,align:"center",color:C.accent});
+    // wapń wypłukany do odpływu
+    arrow(ctx,COL.x+4,COL.y+COL.h-24,COL.x-52,COL.y+COL.h+6,C.sub,2);
+    caDot(ctx,COL.x-24,COL.y+COL.h-10,3); caDot(ctx,COL.x-38,COL.y+COL.h-3,3);
+    text(ctx,"al desagüe",64,COL.y+COL.h+22,{size:12.5,align:"center",color:C.sub}); }
+  else text(ctx,"vacío",BOX.x+BOX.w/2,BOX.y+BOX.h/2+4,{size:12.5,weight:600,align:"center",color:C.sub});
+  glass(ctx,salt?0:v*4);
+  // legenda
+  ctx.fillStyle=NA; ctx.fill(circ(26,318,5)); text(ctx,"bolita con sodio",38,318,{size:12.5,color:C.sub});
+  caDot(ctx,150,318,5); text(ctx,"calcio y magnesio",162,318,{size:12.5,color:C.sub}); }
+function txSoft(){ const v=+$("sl-soft").value, salt=saltOn(); $("ro-soft").textContent=`Agua: ${HARD[v]}`;
+  $("tx-soft").textContent = v==0 ? "El agua blanda tiene poco calcio y magnesio. Las bolitas se llenan muy despacio y casi no hace falta sal."
+    : salt ? "La salmuera quita de vez en cuando el calcio de las bolitas. La resina atrapa calcio y magnesio, a la vajilla va agua blanda y el vaso queda limpio."
+    : "No hay sal, así que las bolitas ya están llenas de calcio. El agua dura pasa tal cual y deja en el vaso rastros blancos de cal."; }
+let lastV=-1;
+const saltOn=K.toggle("tg-soft",["Echar sal","Quitar la sal"],on=>{ txSoft(); drawSoft(); if(on) haptic("success"); });
+K.bind("sl-soft",v=>{ if(lastV>=0&&v!=lastV) haptic("selection"); lastV=v; txSoft(); drawSoft(); });
+K.hot("cv-soft",[{x:BOX.x-8,y:BOX.y-26,w:BOX.w+18,h:BOX.h+50,tap:()=>$("tg-soft").click(),hides:["tg-soft"],hint:"Toca el depósito para echar o quitar sal"},
+  {x:0,y:0,w:360,h:331,drag:{slider:"sl-soft",axis:"x"},hides:["sl-soft"],hint:"Desliza a un lado: dureza del agua"}]);
+K.onShow["s-soft"]=()=>{ txSoft(); drawSoft(); };
+
+// ---------- suszenie ----------
+const tWall=f=>1-.75*smooth(f*2.2), tPlate=f=>1-.3*f, tPlast=f=>1-.65*smooth(f*1.6);
+const PLASTIC="#CFE0D2";
+function drop(ctx,x,y,s=1){ const p=new Path2D(); p.moveTo(x,y-5*s); p.bezierCurveTo(x+4*s,y,x+4*s,y+4*s,x,y+4*s); p.bezierCurveTo(x-4*s,y+4*s,x-4*s,y,x,y-5*s);
+  ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fill(p); }
+function drawDry(v){ const ctx=setup("cv-dry"); if(!ctx) return; const f=v/100;
+  ctx.fillStyle=C.cavity; ctx.fill(rr(30,16,300,210,8));
+  // ścianki i dno
+  for(const x of [16,330]) emboss(ctx,rr(x,16,14,214,6),C.metal,3);
+  emboss(ctx,rr(16,222,328,12,5),C.metal,3);
+  ctx.fillStyle=C.water; const pw=40+180*f; ctx.fill(rr(180-pw/2,216,pw,6,3));
+  // talerz
+  emboss(ctx,circ(118,116,62),DISH,5); ctx.strokeStyle=C.edge; ctx.lineWidth=1.5; ctx.stroke(circ(118,116,40));
+  const PD=[[96,90],[132,84],[150,112],[110,128],[86,116],[140,146],[104,154],[124,104],[76,140],[158,136]];
+  const nP=Math.round(PD.length*Math.pow(1-f,1.3)); for(let i=0;i<nP;i++) drop(ctx,PD[i][0],PD[i][1]);
+  // plastikowe pudełko
+  const B={x:220,y:92,w:84,h:66}; emboss(ctx,rr(B.x,B.y,B.w,B.h,10),PLASTIC,4); ctx.fillStyle="rgba(255,255,255,.35)"; ctx.fill(rr(B.x,B.y,B.w,12,[10,10,0,0]));
+  const BD=[[234,118],[256,128],[278,116],[292,138],[244,144],[268,146],[288,104]];
+  const nB=BD.length-Math.round(2*f); for(let i=0;i<nB;i++) drop(ctx,BD[i][0],BD[i][1]);
+  text(ctx,"Plato",118,196,{size:12.5,align:"center",color:C.sub}); text(ctx,"Plástico",262,176,{size:12.5,align:"center",color:C.sub});
+  // para i krople na ściankach
+  if(f>.05&&f<.9){ ctx.save(); ctx.setLineDash([4,5]); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1.6; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(84,60); ctx.bezierCurveTo(66,44,52,52,38,40); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(150,58); ctx.bezierCurveTo(200,30,270,46,322,34); ctx.stroke(); ctx.restore();
+    text(ctx,"vapor",196,30,{size:12.5,weight:600,align:"center",color:C.sub}); }
+  const nW=Math.round(f*7);
+  for(let i=0;i<nW;i++){ const y=42+i*24+(f*30)%10; drop(ctx,36,Math.min(y,206),.9); drop(ctx,324,Math.min(y+10,206),.9); }
+  // ciepło
+  inset(ctx,8,248,344,88,16);
+  text(ctx,"CALOR (ESQUEMA)",22,264,{size:12,weight:700,color:C.sub});
+  [["Pared",tWall(f)],["Plato",tPlate(f)],["Plástico",tPlast(f)]].forEach(([l,h],i)=>{ const y=284+i*18;
+    text(ctx,l,22,y,{size:12.5,color:C.ink}); ctx.fillStyle="rgba(94,104,118,.15)"; ctx.fill(rr(96,y-5,240,10,5));
+    ctx.fillStyle=C.hot; ctx.fill(rr(96,y-5,Math.max(10,240*h),10,5)); }); }
+let lastDr=-1;
+function updDry(){ const v=+$("sl-dry").value; $("ro-dry").textContent=`Transcurrido: ${v}% del secado`; drawDry(v);
+  const k=v<15?0:v<70?1:2; if(lastDr>=0&&k!=lastDr) haptic("selection"); lastDr=k;
+  $("tx-dry").textContent=[
+    "Justo tras el aclarado caliente. La vajilla ha cogido calor del agua, está mojada y el aire está lleno de vapor.",
+    "Las paredes de acero ya se enfrían y el plato sigue caliente. El vapor del plato se condensa en la pared fría y resbala al fondo.",
+    "El plato ha conservado el calor y está seco. El plástico guardó poco y se enfrió antes de que las gotas se secaran."][k]; }
+K.hot("cv-dry",[{x:0,y:0,w:360,h:342,drag:{slider:"sl-dry",axis:"x"},hides:["sl-dry"],hint:"Desliza a un lado: pasa el tiempo de secado"}]);
+K.bind("sl-dry",updDry); K.onShow["s-dry"]=updDry;
+
+K.start();
+</script>
+</body></html>

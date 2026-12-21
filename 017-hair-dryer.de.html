@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Föhn</title>
+<script type="application/json" id="meta">{"number":17,"slug":"hair-dryer","title":{"pl":"Suszarka do włosów","en":"Hair dryer","de":"Föhn"},"release_date":"2026-12-17","icon":"wind","category":"Zuhause","tell":"Den ersten Föhn beheizte ein Gasofen."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #017 · Zuhause</p>
+  <h1>Warum hört der Föhn von selbst auf zu heizen?</h1>
+  <p>Wenn das Gitter hinten am Föhn verdeckt oder voller Staub ist, kommt nach einer Weile statt heißer nur noch kühle Luft. Manchmal verstummt der Föhn ganz. Dabei hat niemand einen Knopf gedrückt.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Föhn im Querschnitt, aus dem warme Luft strömt"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Das Gitter hinten am Föhn ist verdeckt. Nach einer Weile schaltet sich die Heizung ab. Was schaltet sie ab?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Der Motor wird ohne Luft langsamer und kappt der Heizung den Strom</button>
+    <button class="opt" data-i="1">Das Heizelement überhitzt, und ein Temperaturfühler schaltet es ab</button>
+    <button class="opt" data-i="2">Ein Sensor im Gitter spürt das Hindernis und unterbricht den Strom</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim verdeckten Lufteinlass darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Innen: Gebläse und Heizelement</h2>
+  <p>Hinten sitzt das Einlassgitter. Dahinter dreht ein kleiner Motor ein Gebläse, also ein Flügelrad. Es saugt Luft aus dem Zimmer an und drückt sie nach vorne durch das Rohr des Föhns.</p>
+  <p>Im Rohr sitzt das Heizelement: ein gewendelter Widerstandsdraht, meist aus Nichrom (einer Legierung aus Nickel und Chrom). Der Strom heizt ihn kräftig auf. Der Draht ist auf Plättchen aus Glimmer gewickelt. Dieses Mineral leitet keinen Strom und hält große Hitze aus.</p>
+  <p>Die Luft strömt um den heißen Draht, nimmt seine Wärme mit und entweicht durch die Düse. Ein Föhn für zu Hause hat meist etwa 1600–2000 W.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.67" aria-label="Querschnitt eines Föhns: Gitter, Gebläse, Motor, Heizelement, Bimetall, Sicherung und Düse"></canvas></div>
+  <p class="sub">Hinter dem Heizelement sitzen noch zwei Temperaturwächter: ein Bimetall und eine Thermosicherung. Auf sie kommen wir gleich zurück.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Warum warme Luft trocknet</h2>
+  <p>Nasse Haare trocknen, weil Wasser verdunstet: Wassermoleküle lösen sich von der Oberfläche und entweichen in die Luft. Je wärmer das Wasser, desto schneller geht das.</p>
+  <p>Genauso wichtig ist, dass sich die Luft bewegt. Direkt an den nassen Haaren wird sie schnell feucht, und in feuchter Luft verdunstet Wasser langsamer.</p>
+  <p>Der Luftstrom schiebt diese feuchte Schicht weg und bringt trockene Luft aus dem Zimmer heran. Deshalb trocknen die Haare auch mit kalter Luft, nur langsamer.</p>
+  <details><summary>Mehr dazu: Verdunsten entzieht Wärme</summary><div>
+    <p>Damit Wasser verdunstet, braucht es Wärme. Für 1 g Wasser sind es über 2 kJ. Das ist mehr, als man braucht, um dieses Gramm von eiskalt bis zum Sieden zu erhitzen.</p>
+    <p>Ohne Wärmenachschub kühlt das verdunstende Wasser ab und verdunstet immer langsamer. Die warme Luft aus dem Föhn liefert diese Wärme ständig nach.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Wie heiß die Luft aus der Düse ist</h2>
+  <p>Das Heizelement gibt jede Sekunde gleich viel Wärme ab. Diese Wärme verteilt sich auf die ganze Luft, die in dieser Sekunde vorbeiströmt.</p>
+  <p>Viel Luft: Jeder Liter wird nur ein bisschen wärmer. Wenig Luft: Dieselbe Wärme geht in eine kleinere Menge, also wird jeder Liter heißer.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.95" aria-label="Föhn im Querschnitt mit Anzeige von Luftstrom und Lufttemperatur"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fan">Luftstrom: 25 l/s</span></div>
+  <input type="range" id="sl-fan" min="12" max="25" value="25" step="1" aria-label="Gebläsestärke, Luftstrom">
+  <div class="scale"><span>12 l/s</span><span>25 l/s</span></div>
+  <button class="chip" id="tg-power" aria-pressed="false"></button>
+  <button class="chip" id="tg-cool" aria-pressed="false"></button>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Wisch mit dem Finger seitlich über das Gebläse: So änderst du seine Stärke. Tippe auf den blauen Knopf am Griff: kalte Luft. Tippe auf das Heizelement: So änderst du die Heizleistung.</p>
+  <p class="sub">Die Zahlen sind ein Beispiel aus einer einfachen Rechnung, nicht die Daten eines bestimmten Föhns.</p>
+  <details><summary>Mehr dazu: die Rechnung</summary><div>
+    <p>Ein Liter Luft wiegt etwa 1,2 g. Um 1 g Luft um 1 °C zu erwärmen, braucht man etwa 1 J. 2000 W bedeuten 2000 J pro Sekunde.</p>
+    <p>Bei 25 Litern pro Sekunde erwärmen wir etwa 30 g Luft. Jedes Gramm wird also um etwa 2000 ÷ 30 wärmer, das sind fast 70 °C. Die Zimmerluft (20 °C) kommt so mit etwa 85–90 °C heraus. Bei halbem Luftstrom ist der Anstieg doppelt so groß.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-block" hidden>
+  <h2>Verdeckter Lufteinlass</h2>
+  <p>Wenn etwas das Einlassgitter verdeckt, schiebt das Gebläse weniger Luft durch. Das Heizelement gibt aber weiter gleich viel Wärme ab. Die Luft in seiner Nähe wird deshalb immer heißer.</p>
+  <p>Beim Heizelement sitzt ein Bimetall: ein Streifen aus zwei verbundenen Metallen, die sich bei Wärme unterschiedlich stark ausdehnen. Wird der Streifen heiß, biegt er sich und trennt die Kontakte. Zum Heizelement fließt kein Strom mehr.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Sieh es dir in der Zeichnung an." data-no="Dein Tipp: „{typ}“. Weder Motor noch Gitter messen hier etwas. Die Heizung schaltet ein Temperaturfühler am Heizelement ab. Sieh es dir in der Zeichnung an."></div>
+  <div class="card"><canvas id="cv-block" data-h="0.95" aria-label="Föhn mit verdecktem Einlass, Bimetall und Lufttemperatur"></canvas></div>
+  <div class="center"><span class="readout" id="ro-block">Einlass verdeckt: 0 %</span></div>
+  <input type="range" id="sl-block" min="0" max="100" value="0" step="1" aria-label="Wie stark der Lufteinlass verdeckt ist">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-block" style="margin-top:12px;min-height:6em">Zieh die Hand mit dem Finger am Gitter nach unten: Sie verdeckt es dann.</p>
+  <p>Nach dem Abkühlen nimmt das Bimetall wieder seine alte Form an, die Kontakte schließen sich und die Heizung läuft an. Je nach Modell bläst der Föhn in dieser Zeit kalte Luft oder schaltet sich ganz aus.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guard" hidden>
+  <h2>Der zweite Wächter und die Kaltluft</h2>
+  <p>Das Bimetall kann kaputtgehen. Für diesen Fall gibt es die Thermosicherung: einen Einsatz, der bei zu hoher Temperatur durchschmilzt und den Heizkreis dauerhaft unterbricht.</p>
+  <p>Dieser Schutz wirkt nur ein einziges Mal. Er repariert sich nicht selbst: Das Heizelement bekommt keinen Strom mehr, bis jemand die Sicherung austauscht.</p>
+  <p>Die Kaltlufttaste (oft mit „Cool Shot“ beschriftet) nimmt nur dem Heizelement den Strom. Das Gebläse bläst weiter Zimmerluft.</p>
+  <details><summary>Mehr dazu: warum die Sicherung hinter dem Heizelement sitzt</summary><div>
+    <p>Die Luft strömt durch das ganze Heizelement und ist erst dahinter am heißesten. Ein Fühler an dieser Stelle „spürt“ eine Überhitzung, egal wo im Heizelement sie entsteht.</p>
+    <p>Säße er davor oder in der Mitte, könnte ihm eine heiße Stelle weiter hinten entgehen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Föhn funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Wenig Luft, viel Hitze</h2>
+  <p>Du stellst das Gebläse auf die schwächste Stufe und lässt die Heizung auf Maximum. Wie ist die Luft aus der Düse?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Kühler, weil sie langsamer am Heizelement vorbeiströmt</button>
+    <button class="opt">Gleich warm, weil sich die Heizleistung nicht ändert</button>
+    <button class="opt">Heißer, weil dieselbe Wärme auf weniger Luft trifft</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Heizelement gibt jede Sekunde gleich viel Wärme ab, aber es strömt weniger Luft vorbei. Jeder Liter bekommt also mehr Wärme." data-no="Die Heizleistung bleibt gleich, verteilt sich aber auf weniger Luft. Deshalb kommt jeder Liter heißer heraus."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Staub im Gitter</h2>
+  <p>Das Einlassgitter ist voller Staub und Haare. Der Föhn hört immer wieder auf zu heizen und heizt nach ein paar Minuten wieder. Was passiert da?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Das Bimetall wird heiß, trennt das Heizelement und schaltet es nach dem Abkühlen wieder ein</button>
+    <button class="opt">Die Thermosicherung schmilzt und repariert sich dann selbst</button>
+    <button class="opt">Der Staub bremst das Gebläse, und der Motor bleibt immer wieder stehen</button>
+  </div>
+  <div class="fb" hidden data-ok="Es kommt wenig Luft, also wird es beim Heizelement zu heiß. Das Bimetall öffnet die Kontakte, kühlt ab und schließt sie wieder. Meist hilft es, das Gitter zu reinigen." data-no="Eine Thermosicherung wirkt nur einmal. Es ist das Bimetall, das bei Überhitzung abschaltet und nach dem Abkühlen wieder einschaltet. Die Überhitzung kommt vom schwachen Luftstrom."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Er bläst, aber heizt nicht</h2>
+  <p>Der Föhn bläst, heizt aber seit gestern gar nicht mehr. Dabei hatte er lange Zeit zum Abkühlen, und das Gitter ist sauber. Welche Erklärung passt am besten?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Das Bimetall ist noch zu warm, man muss länger warten</button>
+    <button class="opt">Die Einmal-Thermosicherung hat ausgelöst</button>
+    <button class="opt">Die kalte Zimmerluft kühlt das Heizelement zu stark</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein Bimetall stellt sich nach dem Abkühlen von selbst zurück. Kommt die Wärme nicht wieder, hat wohl die Thermosicherung ausgelöst. Sie wirkt nur einmal und muss ersetzt werden." data-no="Nach so langem Abkühlen hätte sich das Bimetall längst zurückgestellt, und Zimmerluft strömt immer durch. Es passt die Thermosicherung: Sie wirkt nur einmal und muss ersetzt werden."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Kalte Luft</h2>
+  <p>Du drückst die Kaltlufttaste. Was passiert im Inneren?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Das Gebläse dreht sich jetzt andersherum</button>
+    <button class="opt">Die Heizung wird schwächer und das Gebläse schneller</button>
+    <button class="opt">Das Heizelement verliert den Strom, das Gebläse bläst weiter</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Taste schaltet nur das Heizelement ab. Das Gebläse schiebt weiter Luft durch, also kommt Luft mit Zimmertemperatur aus der Düse." data-no="Das Gebläse läuft wie immer. Die Taste nimmt dem Heizelement den Strom. Die Luft wird nicht erwärmt und kommt mit Zimmertemperatur heraus."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Ohne Heizen</h2>
+  <p>Jemand trocknet die Haare nur mit kalter Luft. Werden sie überhaupt trocken?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Ja, weil die bewegte Luft die feuchte Schicht wegschiebt</button>
+    <button class="opt">Nein, weil Wasser nur in heißer Luft verdunstet</button>
+    <button class="opt">Ja, weil das Gebläse allein die Luft stark erwärmt</button>
+  </div>
+  <div class="fb" hidden data-ok="Wasser verdunstet auch bei Zimmertemperatur. Der Luftstrom schiebt feuchte Luft weg und bringt trockene heran. Die Haare trocknen also, nur langsamer als mit Wärme." data-no="Wasser verdunstet auch bei Zimmertemperatur, nur langsamer. Der Luftstrom schiebt feuchte Luft weg und bringt trockene heran. Das Gebläse selbst erwärmt sie kaum."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Den ersten Föhn baute 1888 der französische Friseur Alexandre Godefroy. In der Hand halten konnte man ihn nicht: Man saß unter einer großen Haube, und die Wärme kam durch ein Rohr von einem Gasofen.</p>
+  <p>Handföhne aus den 1920er-Jahren hatten etwa 100 W. Heutige haben bis zu 2000 W, also ungefähr zwanzigmal so viel.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Föhn hat keine Geheimnisse mehr vor dir."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Das Gebläse saugt Luft durch das hintere Gitter an, und ein Heizelement aus Widerstandsdraht (Nichrom auf Glimmerplättchen) erwärmt sie.</li>
+    <li>Wasser verdunstet in der Wärme schneller, und bewegte Luft schiebt die feuchte Schicht weg. Deshalb trocknet auch kalte Luft, nur langsamer.</li>
+    <li>Gleiche Leistung und weniger Luft ergeben heißere Luft. Ein verdeckter oder verstaubter Einlass überhitzt den Bereich am Heizelement.</li>
+    <li>Das Bimetall schaltet das Heizelement bei Überhitzung aus und nach dem Abkühlen wieder ein. Die Thermosicherung wirkt nur einmal. Die Kaltlufttaste schaltet nur das Heizelement ab.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Gebläse mit Motor, Nichromdraht auf Glimmer-Isolatoren, Kaltlufttaste, Leistung heute bis etwa 2000 W und in den 1920ern etwa 100 W, Godefroy 1888: https://en.wikipedia.org/wiki/Hair_dryer</p>
+    <p>Beispiel für einen Haushaltsföhn mit 1600 W: https://www.philips.pl/c-p/BHD308_10/3000-series-suszarka-do-wlosow</p>
+    <p>Nichrom: Nickel-Chrom-Legierung für Heizdrähte: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Glimmer: elektrischer Isolator, hitzebeständig, trägt den Draht in Heizelementen: https://en.wikipedia.org/wiki/Mica</p>
+    <p>Verdunstung: schneller bei Wärme und Luftbewegung, langsamer bei feuchter Luft: https://en.wikipedia.org/wiki/Evaporation</p>
+    <p>Verdampfungswärme von Wasser etwa 2,26 kJ pro Gramm: https://en.wikipedia.org/wiki/Latent_heat</p>
+    <p>Spezifische Wärme von Luft etwa 1 J pro Gramm und Grad: https://en.wikipedia.org/wiki/Table_of_specific_heat_capacities</p>
+    <p>Dichte der Luft etwa 1,2 g pro Liter: https://en.wikipedia.org/wiki/Density_of_air</p>
+    <p>Bimetall: zwei Metalle mit unterschiedlicher Wärmeausdehnung, biegt sich bei Wärme: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Der Thermoschalter schaltet nach dem Abkühlen wieder ein, die Thermosicherung wirkt nur einmal und steckt auch in Föhnen: https://en.wikipedia.org/wiki/Thermal_cutoff</p>
+    <p>Ein verstopfter Einlass erhöht die Temperatur, die Sicherung hinter dem Heizelement ist die Reserve für das Bimetall: https://patents.google.com/patent/US9986810</p>
+    <p>Nach Überhitzung schaltet der Föhn auf Kaltluft, die Einlässe müssen gereinigt werden: https://help.na.panasonic.com/answers/why-does-my-hair-dryer-stop-emitting-hot-air-and-switch-to-cool-air</p>
+    <p>Nach Überhitzung schaltet sich der Föhn ganz aus, die Gitter sind zu prüfen (Anleitung Philips BHD321): https://www.documents.philips.com/assets/20240703/80496ce9272e4d1bb3cab1a200889d12.pdf</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+
+// ---------- model: ile stopni zyskuje powietrze ----------
+const ROOM=20, TRIP=200, QMAX=25, PMAX=2000, JPL=1.2*1.005; // J na litr i stopień
+const rise=(P,q)=>q>0?P/(JPL*q):Infinity;
+const fmtQ=q=>String(Math.round(q*10)/10).replace(".",",");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mix(a,b,t){ const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)), pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  return `rgb(${pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(",")})`; }
+
+// ---------- geometria suszarki ----------
+const G={cy:96, top:56, bot:136, b1:48, b2:276, gr1:38, gr2:50, fanX:80, coil1:138, coil2:220, lanes:[80,96,112]};
+const handBottom=b=>60+b*72;
+
+// s: {t, q, P, T, block, tripped, cool, labels, panel, status}
+function drawDryer(cv,s){
+  const ctx=setup(cv); if(!ctx) return;
+  if(s.shift) ctx.translate(0,s.shift);
+  const heatOn=s.P>0, dTa=heatOn&&s.q>0?s.T-ROOM:0;
+  // statusy
+  if(s.status){ const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+    dot(16,14,heatOn?C.hot:C.edge); text(ctx,heatOn?"HEIZUNG: AN":"HEIZUNG: AUS",26,14,{weight:700});
+    const lab=s.tripped?"KONTAKTE: OFFEN":"KONTAKTE: ZU"; text(ctx,lab,344,14,{weight:700,align:"right"});
+    const tw=ctx.measureText(lab).width; dot(344-tw-10,14,s.tripped?C.bad:C.ok); }
+  // rękojeść, dysza, korpus
+  const handle=new Path2D(); handle.moveTo(152,128); handle.lineTo(204,128); handle.lineTo(184,224); handle.quadraticCurveTo(164,232,146,224); handle.closePath();
+  emboss(ctx,handle,C.shell,5);
+  emboss(ctx,rr(178,142,14,9,4.5),s.cool?C.accent:"#C5CCD4",2);
+  emboss(ctx,rr(266,68,42,56,9),C.shell,5);
+  emboss(ctx,rr(G.b1,G.top,G.b2-G.b1,G.bot-G.top,16),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(56,64,212,64,12)); ctx.fill(rr(260,76,42,40,6));
+  // kratka wlotu
+  emboss(ctx,rr(G.gr1,60,G.gr2-G.gr1,72,4),C.metal,2);
+  ctx.fillStyle="#8E96A1"; for(let y=66;y<128;y+=8) ctx.fill(rr(G.gr1+3,y,G.gr2-G.gr1-6,3,1.5));
+  // powietrze: kropki płynące od wlotu do dyszy
+  const hb=handBottom(s.block||0);
+  if(s.q>0){ const sp=22, off=(s.t*s.q*5)%sp, hotT=clamp(dTa/120,0,1);
+    for(const ly of G.lanes) for(let x=10+off;x<354;x+=sp){
+      if(x<G.gr2 && s.block>0 && ly<hb+2) continue;
+      let a=.85; if(x>G.coil2&&hotT>0) a=.45+.5*hotT; if(x>306) a*=clamp(1-(x-306)/48,0,1); if(x<G.gr1) a*=.6;
+      ctx.beginPath(); ctx.arc(x,ly,2.4,0,7); ctx.globalAlpha=a;
+      ctx.fillStyle=x>G.coil2&&hotT>0?C.hot:C.cold; ctx.fill(); ctx.globalAlpha=1; } }
+  // silniczek i wentylator
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(96,G.cy); ctx.stroke();
+  emboss(ctx,rr(96,84,26,24,5),C.darkpart,2);
+  const rot=s.t*s.q*.6;
+  for(let i=0;i<3;i++){ const a=rot+i*2.094, y=G.cy+24*Math.sin(a), d=Math.cos(a);
+    ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(G.fanX+4*d,y); ctx.strokeStyle=d>0?"#9AA2AC":C.edge; ctx.lineWidth=6; ctx.lineCap="round"; ctx.stroke(); }
+  const hub=new Path2D(); hub.arc(G.fanX,G.cy,6.5,0,7); emboss(ctx,hub,C.metal,2);
+  // grzałka: płytka z miki i zwinięty drut
+  ctx.fillStyle=C.warm; ctx.fill(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2)); ctx.strokeStyle=C.edge; ctx.lineWidth=.8; ctx.stroke(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2));
+  const glow=heatOn?clamp(.35+dTa/220,.35,1):0, n=12, st=(G.coil2-G.coil1)/n;
+  ctx.beginPath(); for(let i=0;i<=n;i++){ const x=G.coil1+i*st, y=i%2?118:74; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=mix("#8E96A1",C.hot,glow); ctx.lineWidth=2.4; ctx.lineJoin="round"; ctx.stroke();
+  // bimetal: kotwica, pasek z dwóch metali, styki
+  emboss(ctx,rr(226,66,7,12,2),C.darkpart,1.5);
+  const ey=s.tripped?68:76;
+  for(const [col,dy] of [["#C98A4B",-1.3],["#8E96A1",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
+    ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.lineCap="butt"; ctx.stroke(); }
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(257,81,2.6,0,7); ctx.fill();
+  ctx.fillStyle=s.tripped?C.bad:C.darkpart; ctx.beginPath(); ctx.arc(256,ey+.5,2.6,0,7); ctx.fill();
+  // bezpiecznik termiczny za grzałką
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(230,120); ctx.lineTo(260,120); ctx.stroke();
+  emboss(ctx,rr(237,116,16,8,4),C.metal,1.5);
+  // dłoń zasłaniająca wlot
+  if(s.block>0){ emboss(ctx,rr(8,56,30,hb-56+2,10),"#E3CDBF",4);
+    ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; for(let y=70;y<hb-6;y+=14){ ctx.beginPath(); ctx.moveTo(14,y); ctx.lineTo(32,y); ctx.stroke(); } }
+  // podpisy
+  if(s.labels){
+    callout(ctx,"Gebläse",80,34,G.fanX,72); callout(ctx,"Heizung",180,34,180,74);
+    callout(ctx,"Bimetal",256,34,244,70); callout(ctx,"Düse",322,34,300,72);
+    if(s.block>0) callout(ctx,"Hand",23,34,23,60);
+    callout(ctx,"Einlassgitter",44,162,44,134); callout(ctx,"Motor",104,186,109,108);
+    callout(ctx,"Thermosicherung",277,162,245,124); }
+  // panel z odczytami
+  if(s.panel){ const y0=240; inset(ctx,8,y0,344,96,16);
+    const cols=[[66,"LUFTSTROM",`${fmtQ(s.q)} l/s`,C.ink],[180,"DAHINTER",s.q>0?`${Math.round(s.T)} °C`:"steht still",heatOn?C.hot:C.ink],
+      [294,"HEIZUNG",heatOn?`${s.P} W`:"aus",heatOn?C.ink:(s.tripped?C.bad:C.sub)]];
+    for(const [x,cap,val,col] of cols){ text(ctx,cap,x,y0+18,{size:12,weight:700,color:C.sub,align:"center"}); text(ctx,val,x,y0+40,{size:16,weight:700,color:col,align:"center"}); }
+    const bx=22, bw=316, by=y0+60, TMAX=250;
+    ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,8,4));
+    const tt=s.q>0?clamp((s.T)/TMAX,0,1):0; if(tt>0){ ctx.fillStyle=heatOn?C.hot:C.cold; ctx.fill(rr(bx,by,Math.max(8,bw*tt),8,4)); }
+    const tx=bx+bw*TRIP/TMAX; ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+12); ctx.stroke();
+    text(ctx,"0 °C",bx,y0+82,{size:12,color:C.sub});
+    text(ctx,`Bimetall-Grenze ${TRIP} °C (Beispiel)`,tx+40,y0+82,{size:12,color:C.sub,align:"right"}); }
+}
+
+// ---------- animacja wspólna ----------
+let raf=0, state=null, curCv=null;
+function stopAnim(){ cancelAnimationFrame(raf); raf=0; }
+function runAnim(cv,getState){ stopAnim(); curCv=cv; state=getState;
+  if(K.reduced()){ drawDryer(cv,{...getState(),t:0}); return; }
+  const t0=performance.now(); const loop=now=>{ drawDryer(cv,{...getState(),t:(now-t0)/1000}); raf=requestAnimationFrame(loop); }; raf=requestAnimationFrame(loop); }
+function redrawStill(){ if(K.reduced()&&curCv&&state) drawDryer(curCv,{...state(),t:0}); }
+
+// ---------- ekrany ----------
+const normal=()=>({q:QMAX,P:PMAX,T:ROOM+rise(PMAX,QMAX),block:0,tripped:false,cool:false});
+K.onShow["s-hook"]=()=>runAnim(document.getElementById("cv-hook"),()=>({...normal(),shift:-34}));
+K.onShow["s-parts"]=()=>runAnim(document.getElementById("cv-parts"),()=>({...normal(),labels:true}));
+for(const id of ["s-hook","s-parts","s-heat","s-block"]) K.onHide[id]=stopAnim;
+
+// suwak 1: wentylator, moc, zimny nadmuch
+const slFan=document.getElementById("sl-fan");
+const lowPower=K.toggle("tg-power",["Heizung: 2000 W","Heizung: 1000 W"],()=>updHeat());
+const coolOn=K.toggle("tg-cool",["Kaltluft: aus","Kaltluft: an"],()=>updHeat());
+function heatState(){ const q=+slFan.value, cool=coolOn(), P=cool?0:(lowPower()?1000:2000);
+  return {q,P,T:ROOM+rise(P,q),block:0,tripped:false,cool,labels:true,panel:true,status:true}; }
+function updHeat(){ const s=heatState(); document.getElementById("ro-fan").textContent=`Luftstrom: ${s.q} l/s`;
+  const r=Math.round(s.T-ROOM);
+  document.getElementById("tx-heat").textContent = s.cool
+    ? "Kaltluft: Das Heizelement bekommt keinen Strom, das Gebläse bläst weiter. Aus der Düse kommt Luft mit Zimmertemperatur, etwa 20 °C."
+    : `${s.P} W verteilen sich auf ${s.q} l Luft pro Sekunde. Jeder Liter wird um etwa ${r} °C wärmer.` +
+      (s.q<=15?" Wenig Luft, also kommt sie sehr heiß heraus.":s.q>=23?" Viel Luft, also bekommt jeder Liter weniger Wärme.":"");
+  redrawStill(); }
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Tippe auf den blauen Knopf"},
+  {x:40,y:56,w:92,h:80,drag:{slider:"sl-fan",axis:"x"},hides:["sl-fan"],hint:"Wisch seitlich über das Gebläse"},
+  {x:136,y:68,w:88,h:56,tap:()=>document.getElementById("tg-power").click(),hides:["tg-power"],hint:"Tippe aufs Heizelement: Leistung"}]);
+K.bind("sl-fan",updHeat);
+K.onShow["s-heat"]=()=>{ updHeat(); runAnim(document.getElementById("cv-heat"),heatState); };
+
+// suwak 2: zasłanianie wlotu
+const slBlock=document.getElementById("sl-block"); let wasTripped=false;
+function blockState(){ const b=+slBlock.value/100, q=QMAX*(1-b), Tc=ROOM+rise(PMAX,q), tripped=Tc>=TRIP;
+  return {q,P:tripped?0:PMAX,T:tripped?ROOM:Tc,block:b,tripped,cool:false,labels:true,panel:true,status:true}; }
+function updBlock(){ const s=blockState(), pct=Math.round(s.block*100);
+  document.getElementById("ro-block").textContent=`Einlass verdeckt: ${pct} %`;
+  if(s.tripped!==wasTripped) haptic("selection"); wasTripped=s.tripped;
+  const qs=fmtQ(s.q);
+  document.getElementById("tx-block").textContent =
+      s.q<=0 ? "Einlass ganz verdeckt: Es strömt keine Luft, und nichts nimmt dem Draht die Wärme ab. Das Bimetall wird schnell heiß und schaltet das Heizelement ab."
+    : s.tripped ? `Bei ${qs} l/s läge die Luft hinter dem Heizelement über der Grenze. Das Bimetall hat sich gebogen und die Kontakte getrennt, das Heizelement bekommt keinen Strom. Das Gebläse bläst weiter, jetzt mit kalter Luft.`
+    : pct==0 ? `Der Einlass ist frei. Das Gebläse schiebt ${qs} l/s durch, und die Luft hinter dem Heizelement hat etwa ${Math.round(s.T)} °C.`
+    : `Durch das Heizelement strömen nur noch ${qs} l/s. Dieselbe Wärme geht in weniger Luft, deshalb sind es dahinter etwa ${Math.round(s.T)} °C.`;
+  redrawStill(); }
+K.hot("cv-block",[{x:0,y:46,w:60,h:100,drag:dragY("sl-block",60,132),hides:["sl-block"],hint:"Zieh die Hand nach unten"}]);
+K.bind("sl-block",updBlock);
+K.onShow["s-block"]=()=>{ wasTripped=blockState().tripped; updBlock(); runAnim(document.getElementById("cv-block"),blockState); };
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Cómo sabe tu móvil la hora exacta?</title>
+<script type="application/json" id="meta">{"number":33,"slug":"phone-clock","title":{"pl":"Skąd telefon zna dokładny czas?","en":"How does your phone know the exact time?","es":"¿Cómo sabe tu móvil la hora exacta?"},"release_date":"2027-01-01","icon":"clock.fill","category":"Electrónica","tell":"Cada cierto tiempo, el reloj de tu móvil se pone en hora sin avisar, según los relojes atómicos."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #033 · Electrónica</p>
+  <h1>¿Cómo sabe tu móvil la hora exacta?</h1>
+  <p>En Nochevieja, a medianoche, los móviles de toda la ciudad marcan las 00:00 casi en el mismo instante. En cambio, los relojes de cocina suelen diferir en unos minutos. ¿Cómo lo hacen los móviles?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Tres móviles hacen la cuenta atrás hasta medianoche"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Cuenta atrás</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Cómo sabe tu móvil qué hora es exactamente?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Lleva dentro un reloj atómico</button>
+    <button class="opt" data-i="1">Cuenta el tiempo solo, sin ningún error</button>
+    <button class="opt" data-i="2">Pregunta la hora en la red</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella con los relojes atómicos.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-quartz" hidden>
+  <h2>El reloj propio del móvil</h2>
+  <p>En el móvil, como en un reloj de pulsera normal, hay un cristal de cuarzo que hace tic-tac. Vibra unas 32 mil veces por segundo y un pequeño circuito cuenta esas vibraciones.</p>
+  <p>El cuarzo es preciso, pero no perfecto. Un reloj de cuarzo típico puede adelantar o atrasar unos quince segundos al mes. El reloj del móvil tiene un cristal parecido. Puede desviarse incluso varias decenas de segundos al mes, sobre todo con frío o calor. Un móvil que dependiera solo de sí mismo podría fallar en varios minutos al cabo de un año.</p>
+  <div class="card"><canvas id="cv-quartz" data-h="0.68" aria-label="El reloj del móvil y la hora real se separan con el paso de los días"></canvas></div>
+  <div class="center"><span class="readout" id="ro-quartz">Sin ajuste: 30 días</span></div>
+  <input type="range" id="sl-quartz" min="0" max="360" step="5" value="30" aria-label="Número de días sin poner el reloj en hora">
+  <div class="scale"><span>0</span><span>medio año</span><span>un año</span></div>
+  <p class="sub" id="tx-quartz" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Se han supuesto 15 segundos al mes. El error real depende de cada aparato y de la temperatura.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-atomic" hidden>
+  <h2>El reloj atómico</h2>
+  <p>Los relojes más precisos cuentan las vibraciones de los átomos. En un reloj de cesio se lanzan microondas, un tipo de ondas de radio, contra átomos de cesio. Los átomos las absorben con más fuerza cuando la onda oscila a un ritmo muy concreto. Ese ritmo es el patrón.</p>
+  <p>Desde 1967, un segundo se define como 9&nbsp;192&nbsp;631&nbsp;770 oscilaciones de esa onda. Los átomos de cesio son iguales en todas partes, así que el patrón es el mismo en cualquier país.</p>
+  <p>Hay relojes así en laboratorios de todo el mundo. Sus lecturas se promedian en una hora mundial común, el UTC (tiempo universal coordinado). La hora peninsular española es UTC más una hora en invierno y más dos en verano.</p>
+  <p>El móvil recibe de la red la hora UTC y él mismo suma las horas de su zona horaria.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El móvil no tiene reloj atómico, pero cada cierto tiempo pregunta en la red a relojes que están sincronizados con ellos." data-no="Tu respuesta: «{typ}». No es eso. Un reloj atómico es demasiado caro y gasta demasiada energía para un móvil, y el cuarzo por sí solo se desajusta. Cada cierto tiempo, el móvil pregunta a relojes de la red que se ajustan con relojes atómicos."></div>
+  <div class="card"><canvas id="cv-atomic" data-h="0.84" aria-label="La cadena: relojes atómicos, servidores de hora, móvil"></canvas></div>
+  <button class="chip" id="tg-atomic" aria-pressed="false">Enviar hora al móvil</button>
+  <details><summary>Más a fondo: la precisión de los relojes atómicos</summary><div>
+    <p>El reloj de cesio estadounidense NIST-F2, presentado en 2014, se diseñó para no fallar ni un segundo en 300 millones de años.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-ntp" hidden>
+  <h2>Preguntar por internet</h2>
+  <p>El móvil pregunta a un servidor de hora (un ordenador de internet que da la hora exacta): ¿qué hora es? El servidor contesta. Pero la respuesta viaja por la red y tarda un poco. Cuando llega, ya está algo «pasada».</p>
+  <p>Por eso el móvil mide cuánto ha durado todo el viaje, de ida y vuelta. Supone que la vuelta ha sido la mitad y suma esa mitad a la hora de la respuesta. Así funciona el protocolo NTP (unas normas para compartir la hora en la red).</p>
+  <div class="card"><canvas id="cv-ntp" data-h="0.78" aria-label="El móvil envía una pregunta a un servidor de hora y recibe la respuesta tras el tiempo de viaje"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-ntp">Ida y vuelta: 80 ms</span></div>
+  <input type="range" id="sl-ntp" min="10" max="400" step="10" value="80" aria-label="Tiempo de viaje de la pregunta y la respuesta">
+  <div class="scale"><span>10 ms</span><span>200 ms</span><span>400 ms</span></div>
+  <p class="sub" id="tx-ntp" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">ms significa milisegundo, la milésima parte de un segundo. El móvil también recibe la hora de la red móvil.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-gps" hidden>
+  <h2>Relojes en los satélites</h2>
+  <p>Los satélites GPS llevan relojes atómicos y emiten su hora sin parar. Algunos móviles pueden usarla para corregir su propio reloj.</p>
+  <p>Esa misma hora sirve para calcular tu posición. El móvil mide cuánto ha tardado la señal de cada satélite. Con esos tiempos calcula dónde estás.</p>
+  <p>La señal viaja a la velocidad de la luz: unos 300 m en un microsegundo (la millonésima parte de un segundo). Si el reloj de un satélite fallara en un microsegundo y nadie lo corrigiera, la distancia hasta él saldría mal en unos 300 m. Por eso los relojes de los satélites se vigilan constantemente desde la Tierra.</p>
+  <div class="card"><canvas id="cv-gps" data-h="0.84" aria-label="Mapa de un barrio y un círculo que muestra en cuántos metros falla la distancia al satélite"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-gps">Error del reloj del satélite: 0,1 µs</span></div>
+  <input type="range" id="sl-gps" min="0" max="100" step="5" value="10" aria-label="Error del reloj del satélite en microsegundos">
+  <div class="scale"><span>0</span><span>0,5 µs</span><span>1 µs</span></div>
+  <p class="sub" id="tx-gps" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">µs significa microsegundo. El dibujo está simplificado: un receptor real usa al menos cuatro satélites y calcula también el error de su propio reloj.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre la hora en el móvil. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Un año en un cajón</h2>
+  <p>Un móvil viejo ha pasado un año en un cajón, enchufado al cargador, pero sin tarjeta SIM, sin internet y sin GPS. ¿Qué marcará su reloj?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La hora exacta, porque el cuarzo siempre vibra igual de rápido</button>
+    <button class="opt">Una hora desviada incluso varios minutos, porque nada la ha corregido</button>
+    <button class="opt">Las 00:00, porque sin red el reloj se para y espera una señal</button>
+  </div>
+  <div class="fb" hidden data-ok="El cuarzo puede desviarse segundos, o hasta decenas de segundos, al mes. Sin red nadie lo corrige, así que en un año pueden juntarse minutos." data-no="Sin red el reloj no se para, pero el cuarzo no es perfecto. Se desvía segundos, o hasta decenas de segundos, al mes, así que en un año pueden juntarse minutos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Red lenta</h2>
+  <p>La pregunta al servidor de hora y la respuesta tardaron 200 ms en total. El servidor contestó «12:00:00,000». ¿Qué hora pondrá el móvil?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sobre las 12:00:00,100, porque suma la mitad del viaje, es decir, 100 ms</button>
+    <button class="opt">Las 12:00:00,000 exactas, porque un servidor de hora no se equivoca</button>
+    <button class="opt">Sobre las 12:00:00,200, porque suma todo el viaje de ida y vuelta</button>
+  </div>
+  <div class="fb" hidden data-ok="La respuesta tardó en llegar al móvil más o menos la mitad del viaje, unos 100 ms. El móvil suma esos 100 ms." data-no="Solo cuenta el camino de la respuesta hasta el móvil. El móvil supone que es la mitad del viaje y suma 100 ms."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Dos países, un mismo tiempo</h2>
+  <p>Un reloj atómico en España y otro en Japón miden segundos casi idénticos. ¿Por qué?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Porque intercambian una señal de radio cada segundo</button>
+    <button class="opt">Porque los dos llevan el mismo tipo de cristal de cuarzo</button>
+    <button class="opt">Porque los átomos de cesio son iguales en todas partes</button>
+  </div>
+  <div class="fb" hidden data-ok="Un segundo son 9 192 631 770 oscilaciones de la onda que los átomos de cesio absorben con más fuerza. Todos los átomos de cesio son iguales, así que la onda y el segundo salen igual en cualquier país." data-no="Cada cuarzo vibra de forma un poco distinta, y aquí no hace falta ninguna señal. El patrón son los átomos de cesio, iguales en todas partes."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Un satélite retrasado</h2>
+  <p>El reloj de un satélite GPS falla en dos microsegundos y nadie lo ha corregido. ¿Cuánto fallará la distancia hasta él?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Unos 2 metros, porque un microsegundo es un metro</button>
+    <button class="opt">Unos 600 metros, porque la señal recorre unos 300 m por microsegundo</button>
+    <button class="opt">Nada, porque la distancia se calcula por la fuerza de la señal, no por el tiempo</button>
+  </div>
+  <div class="fb" hidden data-ok="La señal viaja a la velocidad de la luz, unos 300 m por microsegundo. Dos microsegundos son unos 600 m de error." data-no="La distancia sale del tiempo que tarda la señal. Recorre unos 300 m por microsegundo, así que dos microsegundos son unos 600 m de error."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Un viaje a Londres</h2>
+  <p>En invierno vuelas de Madrid a Londres, donde rige la hora UTC. Al aterrizar, el móvil se atrasa una hora por sí mismo. ¿Cómo lo sabe?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Recibe de la red la hora UTC y sabe cuánto hay que sumar allí</button>
+    <button class="opt">Apuntó en España cuánto duraría el vuelo y se atrasó una hora</button>
+    <button class="opt">El servidor de hora de Londres tiene el reloj atrasado una hora</button>
+  </div>
+  <div class="fb" hidden data-ok="Lo común es la hora UTC. Una zona horaria es solo un desfase: en la España peninsular en invierno, UTC más una hora; en Londres en invierno, UTC sin más." data-no="La duración del vuelo no dice nada aquí, y los servidores de hora de todo el mundo dan la misma hora UTC. Una zona horaria es solo un desfase: en invierno, una hora más en la España peninsular y cero en Londres."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>La Tierra gira de forma un poco irregular. Para que la hora de los relojes atómicos coincida con el giro de la Tierra, de vez en cuando se le añade un segundo, el llamado segundo intercalar. Desde 1972 se han añadido 27, el último a finales de 2016. En octubre de 2026 se decidió que a partir del 20 de mayo de 2027 prácticamente ya no habrá segundos intercalares.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya sabes cómo conoce la hora tu móvil."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El móvil tiene un reloj de cuarzo que se desvía segundos o decenas de segundos al mes, por eso se pone en hora cada cierto tiempo.</li>
+    <li>Un segundo son 9 192 631 770 oscilaciones de la onda que los átomos de cesio absorben con más fuerza. Los relojes atómicos dan una hora común, el UTC, y las zonas horarias son desfases respecto a ella.</li>
+    <li>Por internet, el móvil suma a la respuesta del servidor la mitad del tiempo de ida y vuelta (NTP).</li>
+    <li>El móvil conoce su zona horaria por la red móvil o por la ubicación y la aplica a la hora UTC.</li>
+    <li>Los satélites GPS emiten la hora de relojes atómicos. Un error de 1 µs en el reloj del satélite son unos 300 m de error en la distancia.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Reloj de cuarzo: cristal de 32 768 Hz, precisión del orden de ±15 s al mes, influencia de la temperatura: https://en.wikipedia.org/wiki/Quartz_clock; cristales de 32 kHz en electrónica, deriva de unas 20 ppm (unos 50 s al mes): https://docs.silabs.com/wiseconnect/4.1.0/wifi-siwg917-rtc-management/rtc-drift-management</p>
+    <p>Definición del segundo de 1967: 9 192 631 770 periodos de la radiación del cesio-133: https://en.wikipedia.org/wiki/Second; cómo funciona un reloj de cesio (microondas ajustadas a la absorción del cesio): https://en.wikipedia.org/wiki/Atomic_clock; zona horaria automática según la ubicación: https://support.apple.com/HT203483</p>
+    <p>UTC a partir de relojes atómicos de todo el mundo: https://en.wikipedia.org/wiki/Coordinated_Universal_Time; UTC+1 en invierno y UTC+2 en verano (ejemplo de Polonia, con el mismo horario que la España peninsular): https://en.wikipedia.org/wiki/Time_in_Poland; Londres en invierno, UTC: https://en.wikipedia.org/wiki/Time_in_the_United_Kingdom</p>
+    <p>NIST-F2: un segundo en 300 millones de años: https://en.wikipedia.org/wiki/NIST-F2; relojes atómicos en miniatura, su precio y consumo: https://en.wikipedia.org/wiki/Chip-scale_atomic_clock; https://physicsworld.com/a/atomic-clock-is-smallest-on-the-market/</p>
+    <p>NTP: medición del tiempo de ida y vuelta, la mitad como retardo: https://en.wikipedia.org/wiki/Network_Time_Protocol; hora y zona horaria desde la red móvil (NITZ): https://en.wikipedia.org/wiki/NITZ; de dónde saca la hora el móvil (internet, red móvil, satélites): https://source.android.com/docs/core/connect/time-source; https://source.android.com/docs/core/connect/time/gnss-time-detection</p>
+    <p>GPS: satélites con relojes atómicos, posición a partir del tiempo de viaje de las señales: https://en.wikipedia.org/wiki/Global_Positioning_System; velocidad de la luz 299 792 458 m/s: https://en.wikipedia.org/wiki/Speed_of_light</p>
+    <p>Segundos intercalares: 27 desde 1972, el último el 31 de diciembre de 2016, decisión de octubre de 2026 (desde el 20 de mayo de 2027, hora sin segundos intercalares): https://en.wikipedia.org/wiki/Leap_second; https://www.euronews.com/next/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const SCR="#1F2633", GLOW="#9CC0FF";
+function phone(ctx,x,y,w,h,label,col){ emboss(ctx,rr(x,y,w,h,14),"#3A414C",4); ctx.fillStyle=SCR; ctx.fill(rr(x+5,y+8,w-10,h-16,10));
+  ctx.fillStyle="#3A414C"; ctx.fill(rr(x+w/2-10,y+3,20,4,2));
+  text(ctx,label,x+w/2,y+h/2,{size:w>80?20:15,weight:800,align:"center",mono:true,color:col||"#FFFFFF"}); }
+const pad=n=>String(n).padStart(2,"0");
+const hms=s=>{ s=((s%86400)+86400)%86400; return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(Math.floor(s%60)); };
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const t=86398+Math.floor(p*2.999);
+  [[24,40],[136,26],[248,40]].forEach(([x,y],i)=>{ const s=t+(i==1?0:0); phone(ctx,x,y,88,150,hms(s).slice(0,5),s>=86400?"#F5C02A":"#FFFFFF");
+    text(ctx,":"+pad((s%86400+86400)%86400%60),x+44,y+108,{size:13,align:"center",mono:true,color:"#8A93A3"}); });
+  if(p>=1){ ctx.fillStyle="#F5C02A"; [[60,24],[180,14],[300,24]].forEach(([x,y])=>{ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); });
+    text(ctx,"¡Feliz Año Nuevo!",180,212,{size:13,weight:800,align:"center",color:C.accent}); } }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const t0=performance.now(); let last=-1;
+  const step=now=>{ const f=clamp((now-t0)/2400,0,1); hookP=f; const sec=Math.floor(f*2.999); if(sec!=last){ last=sec; haptic(sec==2?"success":"light"); } drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Cuenta atrás","Desde el principio"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Toca para la cuenta atrás"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- kwarc ----------
+const DRIFT=15/30; // s na dzień
+function dial(ctx,cx,cy,r,sec,col,label){ const d=new Path2D(); d.arc(cx,cy,r,0,7); emboss(ctx,d,C.shell,4);
+  ctx.beginPath(); ctx.arc(cx,cy,r-8,0,7); ctx.fillStyle="#F4F3EF"; ctx.fill();
+  for(let k=0;k<12;k++){ const a=k/12*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx+(r-12)*Math.sin(a),cy-(r-12)*Math.cos(a)); ctx.lineTo(cx+(r-18)*Math.sin(a),cy-(r-18)*Math.cos(a)); ctx.strokeStyle=C.sub; ctx.lineWidth=2; ctx.stroke(); }
+  const am=(sec/3600)%1*Math.PI*2, as=(sec%60)/60*Math.PI*2;
+  ctx.lineCap="round"; ctx.strokeStyle=C.ink; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-26)*Math.sin(am),cy-(r-26)*Math.cos(am)); ctx.stroke();
+  ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-14)*Math.sin(as),cy-(r-14)*Math.cos(as)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,4,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,label,cx,cy+r+20,{size:12.5,weight:700,align:"center",color:col}); }
+function drawQuartz(cv,d){ const ctx=setup(cv); if(!ctx) return; const err=d*DRIFT, base=12*3600;
+  dial(ctx,96,108,74,base,C.ok,"Hora real");
+  dial(ctx,264,108,74,base+err,d==0?C.ok:C.bad,"Móvil sin red");
+  const e=err<60?Math.round(err)+" s":(err/60).toFixed(1).replace(".",",")+" min";
+  text(ctx,d==0?"coinciden":"desfase: "+e,180,232,{size:13.5,weight:800,align:"center",color:d==0?C.ok:C.bad});
+}
+function updQuartz(){ const d=+$("sl-quartz").value, err=d*DRIFT;
+  $("ro-quartz").textContent="Sin ajuste: "+d+" días";
+  $("tx-quartz").textContent=d==0?"Recién puesto en hora: el reloj del móvil coincide con la hora real.":err<60?`Tras ${d} días, la diferencia es de unos ${Math.round(err)} s. Poco, pero crece cada día.`:`Tras ${d} días se juntan unos ${(err/60).toFixed(1).replace(".",",")} min. Por eso el móvil se pone en hora cada cierto tiempo.`;
+  drawQuartz($("cv-quartz"),d); }
+K.hot("cv-quartz",[{x:0,y:0,w:360,h:245,drag:{slider:"sl-quartz",axis:"x"},hint:"Desliza a la derecha: pasan los días"}]);
+K.bind("sl-quartz",updQuartz); K.onShow["s-quartz"]=updQuartz;
+
+// ---------- łańcuch czasu ----------
+let atP=0, atRaf=0;
+function node(ctx,x,y,w,h,t1,t2,on){ emboss(ctx,rr(x,y,w,h,14),on?"#DCE7F5":C.shell,4); text(ctx,t1,x+w/2,y+h/2-8,{size:13,weight:800,align:"center"}); text(ctx,t2,x+w/2,y+h/2+10,{size:12,align:"center",color:C.sub}); }
+function drawAtomic(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  node(ctx,14,20,150,64,"Relojes atómicos","laboratorios",p>0);
+  node(ctx,196,20,150,64,"Hora UTC","patrón común",p>.25);
+  node(ctx,14,160,150,64,"Servidores","de hora",p>.5);
+  node(ctx,196,160,150,64,"Red móvil","antenas",p>.5);
+  phone(ctx,150,232,60,40,"",null);
+  const ar=(x1,y1,x2,y2,t)=>{ const f=clamp(t,0,1); if(f<=0) return; arrow(ctx,x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),C.accent,2.5); };
+  ar(166,52,192,52,p/.25); ar(250,88,110,154,(p-.25)/.25); ar(270,88,270,154,(p-.25)/.25);
+  ar(110,228,146,248,(p-.5)/.3); ar(250,228,214,248,(p-.5)/.3);
+  if(p>=1){ ctx.fillStyle=SCR; ctx.fill(rr(155,240,50,24,6)); text(ctx,"12:00",180,252,{size:12,weight:800,align:"center",mono:true,color:GLOW}); }
+  text(ctx,p>=1?"móvil en hora":"",180,288,{size:13,weight:700,align:"center",color:C.accent}); }
+function animAt(on){ cancelAnimationFrame(atRaf); const cv=$("cv-atomic");
+  if(!on||K.reduced()||$("s-atomic").hidden){ atP=on?1:0; drawAtomic(cv,atP); return; }
+  const t0=performance.now();
+  const step=now=>{ atP=clamp((now-t0)/1800,0,1); drawAtomic(cv,atP); if(atP<1) atRaf=requestAnimationFrame(step); else haptic("success"); };
+  atRaf=requestAnimationFrame(step); }
+const atOn=K.toggle("tg-atomic",["Enviar hora al móvil","Desde el principio"],on=>animAt(on));
+K.hot("cv-atomic",[{x:0,y:0,w:360,h:302,tap:()=>$("tg-atomic").click(),hides:["tg-atomic"],hint:"Toca para enviar la hora"}]);
+K.onShow["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; drawAtomic($("cv-atomic"),atP); };
+K.onHide["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; };
+
+// ---------- NTP ----------
+function drawNtp(cv,rt){ const ctx=setup(cv); if(!ctx) return; const half=rt/2;
+  // osie czasu
+  const xP=84, xS=300, y0=50, y1=230, Y=ms=>lerp(y0,y1,ms/440);
+  text(ctx,"Móvil",xP,24,{size:13,weight:800,align:"center"}); text(ctx,"Servidor",xS,24,{size:13,weight:800,align:"center"});
+  for(const x of [xP,xS]){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1+12); ctx.stroke(); }
+  arrow(ctx,xP+4,Y(0),xS-4,Y(half),C.sub,2.2); text(ctx,"¿Qué hora es?",(xP+xS)/2,Y(0)-12,{size:12,align:"center",color:C.sub});
+  arrow(ctx,xS-4,Y(half),xP+4,Y(rt),C.accent,2.5);
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(xS-64,Y(half)-10,58,20,6)); text(ctx,"12:00:00",xS-35,Y(half),{size:12,weight:700,align:"center",mono:true,color:C.ink});
+  // klamra podróży
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(xP-18,Y(0)); ctx.lineTo(xP-24,Y(0)); ctx.lineTo(xP-24,Y(rt)); ctx.lineTo(xP-18,Y(rt)); ctx.stroke();
+  text(ctx,rt+" ms",xP-28,(Y(0)+Y(rt))/2,{size:12,weight:700,align:"right",color:C.accent});
+  ctx.fillStyle=C.accent; ctx.fill(rr(xP+12,Y(rt)+10,168,26,8));
+  text(ctx,"12:00:00,"+String(half).padStart(3,"0"),xP+96,Y(rt)+23,{size:12.5,weight:800,align:"center",mono:true,color:"#FFFFFF"});
+}
+function updNtp(){ const rt=+$("sl-ntp").value;
+  $("ro-ntp").textContent="Ida y vuelta: "+rt+" ms";
+  $("tx-ntp").textContent=`La respuesta del servidor tardó unos ${rt/2} ms en el camino de vuelta. El móvil suma esos ${rt/2} ms y solo entonces pone el reloj en hora.`+(rt>=250?" Con una red lenta, la corrección es mayor y algo menos fiable.":"");
+  drawNtp($("cv-ntp"),rt); }
+K.hot("cv-ntp",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-ntp",axis:"y"},hint:"Desliza hacia abajo: red más lenta"}]);
+K.bind("sl-ntp",updNtp); K.onShow["s-ntp"]=updNtp;
+
+// ---------- GPS ----------
+function drawGps(cv,e){ const ctx=setup(cv); if(!ctx) return; const us=e/100, m=us*300;
+  ctx.save(); ctx.clip(rr(8,8,344,286,18)); ctx.fillStyle="#E4E9DF"; ctx.fillRect(8,8,344,286);
+  // ulice i bloki
+  ctx.fillStyle="#FFFFFF"; [[8,96,344,18],[8,200,344,18],[110,8,18,286],[236,8,18,286]].forEach(([x,y,w,h])=>ctx.fillRect(x,y,w,h));
+  ctx.fillStyle="#CBD2C4"; [[20,20,76,64],[140,20,84,64],[266,20,74,64],[20,126,76,62],[140,126,84,62],[266,126,74,62],[20,230,76,56],[140,230,84,56],[266,230,74,56]].forEach(([x,y,w,h])=>ctx.fill(rr(x,y,w,h,6)));
+  // skala: 100 m = 40 px
+  const cx=182, cy=158, R=m/100*40;
+  ctx.beginPath(); ctx.arc(cx,cy,Math.max(6,R),0,7); ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,7,0,7); ctx.fillStyle=C.accent; ctx.fill(); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(16,262,112,24,8)); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(24,276); ctx.lineTo(64,276); ctx.stroke();
+  text(ctx,"100 m",96,274,{size:12,weight:700,align:"center"});
+}
+function updGps(){ const e=+$("sl-gps").value, us=e/100, m=Math.round(us*300);
+  $("ro-gps").textContent="Error del reloj del satélite: "+(e?us.toFixed(2).replace(/0$/,"").replace(".",","):"0")+" µs";
+  $("tx-gps").textContent=e==0?"Reloj del satélite sin error: este fallo desaparece. Quedan otros, normalmente de unos metros.":m<100?`La distancia al satélite sale mal en unos ${m} m. Tu posición en el mapa puede moverse más o menos lo mismo.`:`La distancia al satélite sale mal en unos ${m} m. En el mapa ya es otra calle, aunque el reloj falló como mucho en una millonésima de segundo.`;
+  drawGps($("cv-gps"),e); }
+K.hot("cv-gps",[{x:0,y:0,w:360,h:302,drag:{slider:"sl-gps",axis:"x"},hint:"Desliza a la derecha: más error del reloj"}]);
+K.bind("sl-gps",updGps); K.onShow["s-gps"]=updGps;
+
+K.start();
+</script>
+</body></html>

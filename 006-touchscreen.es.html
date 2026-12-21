@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>La pantalla táctil</title>
+<script type="application/json" id="meta">{"number":6,"slug":"touchscreen","title":{"pl":"Ekran dotykowy","en":"Touchscreen","es":"La pantalla táctil"},"release_date":"2026-12-06","icon":"hand.tap.fill","category":"Electrónica","tell":"Lo más probable es que la pantalla táctil de tu móvil no sepa con cuánta fuerza la pulsas."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #006 · Electrónica</p>
+  <h1>¿Cómo sabe el móvil dónde está tu dedo?</h1>
+  <p>Bajo el cristal de la pantalla no hay ningún botón. Aun así, el móvil acierta una letra pequeña del teclado, aunque la yema del dedo es más ancha que ella.</p>
+  <p>En cambio, el capuchón de plástico de un boli no consigue nada, por mucho que aprietes.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Móvil con un dedo tocando la pantalla"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>Una pantalla de móvil normal responde al dedo, pero no al plástico. ¿Qué es lo que detecta en realidad?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Cuánto se dobla el cristal bajo el dedo</button>
+    <button class="opt" data-i="1">Cómo cambia el dedo el campo eléctrico bajo el cristal</button>
+    <button class="opt" data-i="2">La sombra del dedo, con pequeños sensores de luz</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la medición bajo el cristal.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-grid" hidden>
+  <h2>Bajo el cristal hay una malla invisible</h2>
+  <p>Debajo del cristal hay tiras finas que conducen la corriente. Son electrodos. Suelen ser de óxido de indio y estaño (ITO). Este material conduce la corriente y además es transparente, así que no tapa la imagen.</p>
+  <p>Unas tiras van en horizontal (filas) y otras en vertical (columnas). Donde se cruzan hay un punto de medida.</p>
+  <div class="card"><canvas id="cv-grid" data-h="0.8" aria-label="Malla de filas y columnas bajo el cristal, revisada fila a fila"></canvas></div>
+  <p>Un pequeño chip, el controlador, revisa los puntos fila por fila muchas veces por segundo. El iPhone X, por ejemplo, lo hace 120 veces por segundo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-field" hidden>
+  <h2>El dedo roba parte del campo</h2>
+  <p>El controlador envía a una fila rápidos pulsos de voltaje. El campo eléctrico traslada una parte a la columna. Cuánto llega depende de la capacidad: de lo mucho que esos dos electrodos «se notan» a través del campo.</p>
+  <p>El cuerpo tiene mucha agua y conduce la corriente. Un dedo cerca del cristal se queda con parte del campo, así que a la columna llega menos. La capacidad en ese punto baja. Esa bajada es la que detecta el controlador.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Mueve el dedo en el dibujo y mira cómo roba campo." data-no="Tu respuesta: «{typ}». La pantalla no mide la presión ni mira el dedo. Mide cómo cambia el dedo el campo eléctrico entre los electrodos. Míralo en el dibujo."></div>
+  <div class="card"><canvas id="cv-field" data-h="1.0" aria-label="Corte de la pantalla: campo entre una fila y una columna, y un dedo sobre el cristal"></canvas></div>
+  <div class="center"><span class="readout" id="ro-field">Dedo a 6 mm del cristal</span></div>
+  <input type="range" id="sl-field" min="0" max="10" step="0.5" value="6" aria-label="Distancia del dedo al cristal">
+  <div class="scale"><span>en el cristal</span><span>5 mm</span><span>10 mm</span></div>
+  <button class="chip" id="tg-stylus" aria-pressed="false">Cambiar el dedo por plástico</button>
+  <p class="sub" id="tx-field" style="margin-top:12px;min-height:6em">Arrastra el dedo del dibujo hacia abajo, hasta el cristal.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-map" hidden>
+  <h2>El mapa de señales</h2>
+  <p>Tras cada pasada por la malla, el controlador tiene un mapa: un número para cada punto. El dedo cambia la señal sobre todo en el punto que tiene debajo, y menos en los vecinos.</p>
+  <p>El controlador calcula el lugar del toque a partir de varios puntos vecinos, un poco como un centro de gravedad. Por eso el resultado es más preciso que la separación de la malla, que suele ser de unos milímetros.</p>
+  <div class="card"><canvas id="cv-map" data-h="0.86" aria-label="Mapa de señales en los puntos de la malla y punto de toque calculado"></canvas></div>
+  <div class="center"><span class="readout" id="ro-map">Dedo: a 8 mm de la izq.</span></div>
+  <input type="range" id="sl-map" min="1" max="24" step="0.5" value="8" aria-label="Posición del dedo sobre la malla">
+  <div class="scale"><span>1 mm</span><span>12 mm</span><span>24 mm</span></div>
+  <button class="chip" id="tg-two" aria-pressed="false">Añadir otro dedo</button>
+  <p class="sub" id="tx-map" style="margin-top:12px;min-height:6em">Arrastra de lado el círculo del dedo y fíjate en los números.</p>
+  <details><summary>Más a fondo: por qué la malla no es más densa</summary><div>
+    <p>La separación entre electrodos se elige según el tamaño de la yema. Al diseñar se suele tomar la mitad de su anchura, es decir, unos 5–7 mm.</p>
+    <p>Una malla más densa ayudaría poco, porque la posición ya se calcula con varios puntos. Y exigiría más conexiones y más mediciones.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-trouble" hidden>
+  <h2>El plástico y la pantalla mojada</h2>
+  <p>El plástico no conduce la corriente. El campo lo atraviesa casi como si no estuviera, así que el controlador no ve cambios. Los lápices para estas pantallas tienen el cuerpo conductor y una punta blanda que también conduce. Funcionan como una prolongación del dedo.</p>
+  <p>El agua también conduce la corriente. Las gotas de lluvia o el sudor pueden abrir un camino extra entre los electrodos. El controlador ve entonces un cambio parecido al de un dedo. La pantalla «pulsa» sola o no detecta el toque real.</p>
+  <details><summary>Más a fondo: dos formas de medir</summary><div>
+    <p>La medición de esta lección revisa cada cruce de fila y columna. Detecta bien varios dedos a la vez, pero confunde fácilmente las gotas con toques.</p>
+    <p>La otra forma mide cada electrodo por separado: cuánto campo se le escapa hacia cosas conectadas con el entorno, como tu cuerpo. Una gota sobre el cristal no está conectada a nada, así que esta medición casi no la ve. En cambio, se apaña mal con varios dedos. Por eso los móviles combinan las dos.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona una pantalla táctil. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>El capuchón del boli</h2>
+  <p>Tocas la pantalla con el capuchón de plástico de un boli y aprietas fuerte. ¿Qué hará el móvil?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nada: el plástico no roba campo</button>
+    <button class="opt">Responderá, porque aprietas fuerte</button>
+    <button class="opt">Responderá, pero en otro sitio</button>
+  </div>
+  <div class="fb" hidden data-ok="La pantalla no mide la presión. El plástico no conduce la corriente, así que el campo entre los electrodos casi no cambia." data-no="La pantalla no mide la presión, sino el cambio del campo. El plástico no conduce la corriente ni roba campo, así que el controlador no ve nada."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Lluvia en la pantalla</h2>
+  <p>Han caído unas gotas de lluvia en la pantalla. La página se desplaza sola. ¿Qué está pasando?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">El agua fría deforma el cristal</button>
+    <button class="opt">Las gotas conducen y alteran el campo</button>
+    <button class="opt">El agua tapa la imagen de la pantalla</button>
+  </div>
+  <div class="fb" hidden data-ok="El agua conduce la corriente, así que las gotas alteran el campo entre los electrodos de forma parecida a un dedo. El controlador puede tomarlas por toques." data-no="La pantalla no mira la imagen ni nota la forma del cristal. El agua conduce la corriente y altera el campo entre los electrodos como lo haría un dedo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Entre los puntos</h2>
+  <p>El dedo toca el cristal justo en el centro de cuatro cruces de la malla. ¿Qué hará el controlador?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Elegirá el cruce más cercano</button>
+    <button class="opt">No notará el toque, porque ahí no mide</button>
+    <button class="opt">Calculará el centro con las señales vecinas</button>
+  </div>
+  <div class="fb" hidden data-ok="Los cuatro puntos vecinos reciben una señal parecida. Al compararlas sale el centro entre ellos, o sea, el sitio real del dedo." data-no="El dedo cambia la señal en varios puntos vecinos a la vez. El controlador los compara y calcula la posición con más precisión que la separación de la malla."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Dos dedos</h2>
+  <p>Separas dos dedos para ampliar una foto. ¿Cómo sabe el móvil dónde está cada uno?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">En el mapa hay dos montículos de señal</button>
+    <button class="opt">Calcula un solo punto en medio de los dos</button>
+    <button class="opt">El segundo dedo lo detecta otro sensor</button>
+  </div>
+  <div class="fb" hidden data-ok="El controlador mide cada cruce por separado. Dos dedos cambian la señal en dos sitios, y el centro de cada montículo se calcula aparte." data-no="No hay otro sensor ni un único punto. Cada cruce se mide por separado, así que dos dedos dan dos montículos en el mapa."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>El dedo casi en el cristal</h2>
+  <p>Mantienes el dedo a unos milímetros de la pantalla sin tocarla. ¿Qué ve el controlador?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nada hasta que el dedo toque el cristal</button>
+    <button class="opt">Un toque completo, porque el dedo está cerca</button>
+    <button class="opt">Un cambio débil, por debajo del umbral de toque</button>
+  </div>
+  <div class="fb" hidden data-ok="El campo sobresale un poco del cristal, así que un dedo cercano ya lo altera. Pero el cambio es pequeño y no supera el umbral de toque." data-no="El campo sobresale un poco del cristal, así que el dedo lo altera antes de tocar. Cuanto más cerca, mayor el cambio, y solo cuenta como toque por encima del umbral."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>La primera pantalla táctil que se manejaba con el dedo la describió en 1965 Eric Johnson, del Royal Radar Establishment británico. Funcionaba con el mismo principio que la de tu móvil: medía la capacidad.</p>
+  <p>Unos años después, ingenieros del CERN construyeron una pantalla táctil transparente. Empezó a usarse en 1973.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. La pantalla táctil ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Bajo el cristal hay una malla transparente de electrodos (por ejemplo, de ITO): filas y columnas. El controlador mide cada cruce muchas veces por segundo.</li>
+    <li>El dedo conduce la corriente y se queda con parte del campo, así que la capacidad en los puntos cercanos baja. La pantalla no mide la presión, y el plástico no roba campo.</li>
+    <li>El campo sobresale un poco del cristal. Un dedo casi en la pantalla da un cambio débil, y solo cuenta como toque por encima del umbral.</li>
+    <li>El lugar del toque se calcula con varios puntos vecinos, con más precisión que la separación de la malla. Dos dedos son dos montículos en el mapa.</li>
+    <li>El agua también conduce la corriente, por eso las gotas pueden hacerse pasar por toques.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Partes de la pantalla capacitiva, ITO, malla de filas y columnas, el dedo cambia campo y capacidad, multitáctil, detección del dedo sobre el cristal, lápices conductores, Johnson 1965 y CERN 1973: en.wikipedia.org/wiki/Touchscreen</p>
+    <p>ITO como conductor transparente: en.wikipedia.org/wiki/Indium_tin_oxide</p>
+    <p>120 lecturas táctiles por segundo en el iPhone X: macworld.com/article/3235709/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html</p>
+    <p>Posición calculada con varios puntos vecinos, más precisa que la separación de electrodos: patente US20100097329A1 (patents.google.com/patent/US20100097329A1)</p>
+    <p>Separación de electrodos de unos 5–7 mm, media anchura de la yema: patente US9116582B2 (patents.google.com/patent/US9116582B2); Texas Instruments, CapTIvate trackpad electrode design (e2e.ti.com)</p>
+    <p>El agua y la pantalla táctil, dos formas de medir: popsci.com/why-does-drop-water-confuse-my-touchscreen; aip.org/inside-science/why-does-water-confuse-my-touch-screen</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const FINGER="#E9C9AE", NAIL="#F6E9DD";
+const fmt=v=>(Math.round(v*10)/10).toString().replace(".",",");
+
+// ---------- haczyk: telefon i stuknięcia ----------
+const TAPS=[[152,62],[206,98],[162,146],[212,168]];
+function drawFinger(ctx,x,y,ang,len=150){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  emboss(ctx,rr(-16,-4,32,len,16),FINGER,4); ctx.fillStyle=NAIL; ctx.fill(rr(-10,8,20,22,8)); ctx.restore(); }
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(110,8,140,200,24),C.shell,7); ctx.fillStyle="#3A4350"; ctx.fill(rr(119,20,122,176,14));
+  for(let r=0;r<4;r++) for(let c=0;c<3;c++){ ctx.fillStyle="rgba(255,255,255,.18)"; ctx.fill(rr(132+c*34,34+r*36,24,24,6)); }
+  const per=1400, k=Math.floor(t/per)%TAPS.length, p=(t%per)/per, [x,y]=TAPS[k];
+  if(p<.7){ const q=p/.7; ctx.beginPath(); ctx.arc(x,y,5+q*20,0,7); ctx.strokeStyle=`rgba(90,139,200,${1-q})`; ctx.lineWidth=3; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x,y,5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  drawFinger(ctx,x+10,y+14,-0.5); }
+
+// ---------- siatka: rząd po rzędzie ----------
+const GRID={x:30,y:34,w:180,h:216,cols:6,rows:8};
+function drawGrid(cv,active){ const ctx=setup(cv); if(!ctx) return; const g=GRID, cw=g.w/g.cols, rh=g.h/g.rows;
+  text(ctx,"Columnas: tiras verticales",g.x+g.w/2,14,{align:"center",color:C.sub});
+  inset(ctx,g.x-8,g.y-8,g.w+16,g.h+16,12);
+  for(let j=0;j<g.rows;j++){ const y=g.y+(j+.5)*rh; ctx.fillStyle=j==active?C.accent:"rgba(169,174,182,.55)"; ctx.fill(rr(g.x,y-3,g.w,6,3)); }
+  for(let i=0;i<g.cols;i++){ const x=g.x+(i+.5)*cw; ctx.fillStyle="rgba(120,130,145,.35)"; ctx.fill(rr(x-3,g.y,6,g.h,3)); }
+  const ay=g.y+(active+.5)*rh;
+  for(let i=0;i<g.cols;i++){ const x=g.x+(i+.5)*cw; ctx.beginPath(); ctx.arc(x,ay,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke(); }
+  arrow(ctx,g.x+g.w+34,ay,g.x+g.w+10,ay,C.accent);
+  text(ctx,"la fila emite",g.x+g.w+40,ay,{color:C.ink});
+  text(ctx,"Círculos: puntos de esta fila",180,276,{align:"center",color:C.sub}); }
+
+// ---------- przekrój: pole między rzędem a kolumną ----------
+const F={GT:196,GB:212,EY:222,DY:236,TX:120,RX:240,MM:10,ARCS:[14,28,44,62,82,104],TH:.9};
+const fieldSignal=(d,stylus)=>stylus?0:Math.max(0,1-d/8)**2;
+function drawField(cv,d,stylus){ const ctx=setup(cv); if(!ctx) return; const s=fieldSignal(d,stylus), touch=s>=F.TH, FB=F.GT-d*F.MM;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=touch?C.ok:C.edge; ctx.fill();
+  text(ctx,(touch?"Toque":"Sin toque").toUpperCase(),30,14,{weight:700});
+  text(ctx,"MODELO ILUSTRATIVO",342,14,{weight:700,align:"right",color:C.sub});
+  // wyświetlacz i elektrody
+  ctx.fillStyle="#3A4350"; ctx.fill(rr(16,F.DY,328,18,4)); text(ctx,"Pantalla",28,F.DY+9,{size:12,color:"#C9D0D9"});
+  emboss(ctx,rr(F.TX-22,F.EY-4,44,8,3),touch?C.accent:"#8FA6C2",2); emboss(ctx,rr(F.RX-22,F.EY-4,44,8,3),"#8FA6C2",2);
+  const holder=!stylus;
+  if(stylus){ ctx.save(); ctx.beginPath(); ctx.rect(0,28,360,F.GT); ctx.clip(); ctx.globalAlpha=.9; emboss(ctx,rr(166,FB-220,28,220,12),"#C3C9D1",3); ctx.restore(); }
+  // linie pola
+  F.ARCS.forEach(h=>{ const top=F.EY-h, taken=holder&&top<FB; ctx.beginPath(); ctx.ellipse(180,F.EY,60,h,0,Math.PI,2*Math.PI);
+    ctx.strokeStyle=taken?"rgba(94,104,118,.45)":C.accent; ctx.lineWidth=taken?1.5:2; ctx.setLineDash(taken?[4,4]:[]); ctx.stroke(); ctx.setLineDash([]); });
+  // szkło
+  ctx.fillStyle="rgba(191,214,238,.45)"; ctx.fill(rr(16,F.GT,328,F.GB-F.GT,3)); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(rr(16,F.GT,328,F.GB-F.GT,3));
+  text(ctx,"Cristal",28,(F.GT+F.GB)/2,{size:12,color:C.sub});
+  // palec
+  if(holder){ ctx.save(); ctx.beginPath(); ctx.rect(0,28,360,F.GT); ctx.clip();
+    const fp=new Path2D(); fp.roundRect(110,FB-240,140,240,[0,0,50,50]); emboss(ctx,fp,FINGER,5); ctx.restore(); }
+  // odległość
+  if(d>=2){ arrow(ctx,290,FB+2,290,F.GT-2,C.sub,1.5); arrow(ctx,290,F.GT-2,290,FB+2,C.sub,1.5); text(ctx,fmt(d)+" mm",298,(FB+F.GT)/2,{color:C.sub}); }
+  callout(ctx,"Fila: emite",F.TX,276,F.TX,F.EY+5); callout(ctx,"Columna: recibe",F.RX,276,F.RX,F.EY+5);
+  // panel sygnału
+  const y0=292; inset(ctx,8,y0,344,60,14);
+  text(ctx,`CAMBIO DE SEÑAL: ${Math.round(s*100)}%`,22,y0+16,{weight:700,color:C.sub});
+  text(ctx,"umbral de toque",338,y0+16,{align:"right",color:C.sub,size:12});
+  const bx=22,bw=316,by=y0+32; ctx.fillStyle="rgba(169,174,182,.45)"; ctx.fill(rr(bx,by,bw,14,7));
+  if(s>0.005){ ctx.fillStyle=touch?C.ok:C.accent; ctx.fill(rr(bx,by,Math.max(14,bw*s),14,7)); }
+  const tx=bx+bw*F.TH; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+18); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  return {s,touch}; }
+
+// ---------- mapa sygnałów ----------
+const M={x0:72,y0:46,P:44,cols:6,rows:5,mm:5,sig:3,y1:6.5,f2:[21,17]};
+const mx=x=>M.x0+x/M.mm*M.P, my=y=>M.y0+y/M.mm*M.P;
+function mapValues(fingers){ const v=[]; for(let j=0;j<M.rows;j++){ v.push([]); for(let i=0;i<M.cols;i++){ let s=0;
+  for(const [fx,fy] of fingers){ const dx=i*M.mm-fx, dy=j*M.mm-fy; s+=Math.exp(-(dx*dx+dy*dy)/(2*M.sig*M.sig)); } v[j].push(Math.min(1,s)); } } return v; }
+function peaks(v){ const out=[];
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const c=v[j][i]; if(c<.3) continue; let best=true;
+    for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ if(!a&&!b) continue; const jj=j+b, ii=i+a; if(jj<0||ii<0||jj>=M.rows||ii>=M.cols) continue;
+      const n=v[jj][ii]; if(n>c||(n==c&&(b<0||(b==0&&a<0)))) best=false; }
+    if(!best) continue; let sw=0,sx=0,sy=0;
+    for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ const jj=j+b, ii=i+a; if(jj<0||ii<0||jj>=M.rows||ii>=M.cols) continue; const w=v[jj][ii]; sw+=w; sx+=w*ii*M.mm; sy+=w*jj*M.mm; }
+    out.push([sx/sw,sy/sw]); }
+  return out; }
+function drawMap(cv,x,two){ const ctx=setup(cv); if(!ctx) return; const fingers=[[x,M.y1]]; if(two) fingers.push(M.f2);
+  const v=mapValues(fingers), pk=peaks(v), W=(M.cols-1)*M.P, H=(M.rows-1)*M.P;
+  inset(ctx,M.x0-30,M.y0-30,W+60,H+60,14);
+  for(let i=0;i<M.cols;i++){ text(ctx,"C"+(i+1),mx(i*M.mm),M.y0-38,{size:12,align:"center",color:C.sub}); ctx.fillStyle="rgba(120,130,145,.3)"; ctx.fillRect(mx(i*M.mm)-2,M.y0-22,4,H+44); }
+  for(let j=0;j<M.rows;j++){ text(ctx,"R"+(j+1),M.x0-44,my(j*M.mm),{size:12,align:"center",color:C.sub}); ctx.fillStyle="rgba(169,174,182,.45)"; ctx.fillRect(M.x0-22,my(j*M.mm)-2,W+44,4); }
+  for(const [fx,fy] of fingers){ ctx.beginPath(); ctx.arc(mx(fx),my(fy),26,0,7); ctx.fillStyle="rgba(233,201,174,.55)"; ctx.fill(); ctx.setLineDash([5,4]); ctx.strokeStyle="#B8763F"; ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]); }
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const s=v[j][i], cx=mx(i*M.mm), cy=my(j*M.mm), p=rr(cx-16,cy-16,32,32,8);
+    ctx.fillStyle="#fff"; ctx.fill(p); ctx.fillStyle=`rgba(90,139,200,${s})`; ctx.fill(p); }
+  for(const [px,py] of pk){ const X=mx(px), Y=my(py); ctx.beginPath(); ctx.arc(X,Y,13,0,7); ctx.strokeStyle="#fff"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.stroke(); }
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const s=v[j][i];
+    text(ctx,String(Math.round(s*99)),mx(i*M.mm),my(j*M.mm)+1,{size:12,weight:700,mono:true,align:"center",color:s>.55?"#fff":C.ink}); }
+  // legenda i wynik
+  const ly=M.y0+H+48; ctx.beginPath(); ctx.arc(28,ly,7,0,7); ctx.fillStyle="rgba(233,201,174,.55)"; ctx.fill(); ctx.setLineDash([3,3]); ctx.strokeStyle="#B8763F"; ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"dedo",42,ly,{color:C.sub}); ctx.beginPath(); ctx.arc(110,ly,6,0,7); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"punto calculado",122,ly,{color:C.sub}); text(ctx,"malla cada 5 mm",342,ly,{align:"right",color:C.sub});
+  const first=pk.reduce((b,p)=>!b||Math.hypot(p[0]-x,p[1]-M.y1)<Math.hypot(b[0]-x,b[1]-M.y1)?p:b,null);
+  text(ctx,`Dedo: ${fmt(x)} mm · calculado: ${first?fmt(first[0]):"?"} mm`,180,ly+26,{align:"center",weight:700});
+  return {n:pk.length}; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  if(K.reduced()){ drawHook(cv,400); return; }
+  const loop=now=>{ drawHook(cv,now-t0); hookRaf=requestAnimationFrame(loop); }; hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let gridTimer=0, gridRow=0;
+K.onShow["s-grid"]=()=>{ const cv=document.getElementById("cv-grid"); clearInterval(gridTimer);
+  if(K.reduced()){ drawGrid(cv,2); return; }
+  drawGrid(cv,gridRow); gridTimer=setInterval(()=>{ gridRow=(gridRow+1)%GRID.rows; drawGrid(cv,gridRow); },450); };
+K.onHide["s-grid"]=()=>clearInterval(gridTimer);
+
+const slField=document.getElementById("sl-field"); let lastTouch=false;
+const isStylus=K.toggle("tg-stylus",["Cambiar el dedo por plástico","Volver al dedo"],()=>updField());
+function updField(){ const d=+slField.value, st=isStylus(), who=st?"Lápiz":"Dedo";
+  document.getElementById("ro-field").textContent=d==0?`${who} en el cristal`:`${who} a ${fmt(d)} mm del cristal`;
+  const r=drawField(document.getElementById("cv-field"),d,st); if(!r) return;
+  if(r.touch&&!lastTouch) haptic("success"); lastTouch=r.touch;
+  document.getElementById("tx-field").textContent = st
+    ? "El plástico no conduce la corriente. El campo atraviesa el lápiz casi como si no estuviera, así que a la columna llega lo de siempre. El controlador no ve nada."
+    : r.touch ? "El dedo en el cristal se queda con mucho campo. El cambio supera el umbral, así que el controlador decide: aquí hay un toque."
+    : r.s>0.02 ? "El dedo está cerca. El controlador ya ve un cambio débil, pero es demasiado pequeño para contarlo como toque."
+    : "El dedo está lejos. Casi todo el campo de la fila llega a la columna, así que la señal no cambia."; }
+K.hot("cv-field",[{x:100,y:28,w:160,h:F.GT-28,drag:{slider:"sl-field",axis:"y",invert:true},tap:()=>document.getElementById("tg-stylus").click(),hides:["sl-field","tg-stylus"],hint:"Baja el dedo"},{x:0,y:0,w:0,h:0,hint:"Toca el dedo para usar el lápiz"}]);
+K.bind("sl-field",updField); K.onShow["s-field"]=updField;
+
+const slMap=document.getElementById("sl-map"); let lastCol=-1;
+const isTwo=K.toggle("tg-two",["Añadir otro dedo","Quitar el otro dedo"],()=>updMap());
+function updMap(){ const x=+slMap.value, two=isTwo();
+  document.getElementById("ro-map").textContent=`Dedo: a ${fmt(x)} mm de la izq.`;
+  const r=drawMap(document.getElementById("cv-map"),x,two); if(!r) return;
+  const col=Math.round(x/M.mm); if(lastCol>=0&&col!=lastCol) haptic("selection"); lastCol=col;
+  const near=Math.abs(x-col*M.mm)<=0.5, a=Math.floor(x/M.mm)+1;
+  document.getElementById("tx-map").textContent = two
+    ? `Dos dedos dan dos montículos separados en el mapa. El controlador calcula el centro de cada uno por separado. Así funciona el multitáctil: ve ${r.n==2?"los dos dedos":"los dedos"} a la vez.`
+    : near ? `El dedo está casi sobre la columna C${col+1}. El punto de debajo tiene la señal más fuerte, y los vecinos de los lados, una más débil y parecida.`
+    : `El dedo está entre las columnas C${a} y C${a+1}. Ningún punto queda justo debajo. El controlador compara las señales vecinas y calcula dónde está de verdad.`; }
+K.hot("cv-map",[{x:50,y:72,w:262,h:64,drag:{slider:"sl-map",axis:"x"},hides:["sl-map","tg-two"],hint:"Mueve el dedo"},{x:40,y:150,w:280,h:100,tap:()=>document.getElementById("tg-two").click(),hint:"Toca la malla: otro dedo"}]);
+K.bind("sl-map",updMap); K.onShow["s-map"]=updMap;
+
+K.start();
+</script>
+</body></html>

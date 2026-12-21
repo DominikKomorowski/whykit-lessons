@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Olla a presión</title>
+<script type="application/json" id="meta">{"number":18,"slug":"pressure-cooker","title":{"pl":"Szybkowar","en":"Pressure cooker","es":"Olla a presión"},"release_date":"2026-12-18","icon":"gauge.with.needle.fill","category":"Cocina","tell":"En la olla a presión el agua no hierve hasta unos 120 °C. ¿Adivinas por qué?"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #018 · Cocina</p>
+  <h1>¿Cómo acorta la olla a presión la cocción si el fogón calienta igual?</h1>
+  <p>Sube al máximo el gas bajo una olla normal. El agua hervirá con más fuerza, pero el termómetro seguirá marcando unos 100 °C.</p>
+  <p>En cambio, en la olla a presión, sobre el mismo fogón, las patatas se ablandan varias veces más rápido.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Olla abierta con agua hirviendo y un termómetro que marca 100 grados"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>La olla a presión tiene una tapa hermética. ¿Por qué la comida se hace antes en ella?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">El vapor bajo la tapa está más caliente que el agua y cocina la comida desde arriba</button>
+    <button class="opt" data-i="1">Al subir la presión, el agua no hierve hasta una temperatura más alta</button>
+    <button class="opt" data-i="2">La presión mete agua caliente hasta el fondo de la comida y la ablanda por dentro</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la tapa hermética.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-stuck" hidden>
+  <h2>Por qué el agua se queda en 100 °C</h2>
+  <p>Al calentarse el agua, parte de sus moléculas escapan en forma de vapor. Cuanto más caliente, más empuja el vapor.</p>
+  <p>La ebullición empieza cuando las burbujas de vapor del interior logran apartar el agua y el aire que las aprietan desde arriba. A nivel del mar ocurre a unos 100 °C.</p>
+  <p>A partir de ahí, todo el calor extra se gasta en convertir agua en vapor, no en calentarla. Más fuego da más vapor, pero no más temperatura.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-curve" hidden>
+  <h2>La temperatura de ebullición depende de la presión</h2>
+  <p>La presión es la fuerza con la que un gas aprieta cada trozo de superficie. Se mide en bares. A nivel del mar, el aire aprieta con 1 bar más o menos.</p>
+  <p>Menos empuje desde arriba: las burbujas se forman con más facilidad y el agua hierve antes. Más empuje: el agua tiene que estar más caliente para hervir.</p>
+  <div class="card"><canvas id="cv-curve" data-h="0.8" aria-label="Gráfico: temperatura de ebullición del agua según la presión"></canvas></div>
+  <div class="center"><span class="readout" id="ro-curve">1,01 bar · 100 °C</span></div>
+  <input type="range" id="sl-curve" min="50" max="210" value="101" aria-label="Presión sobre el agua">
+  <div class="scale"><span>0,5 bar</span><span>1,3 bar</span><span>2,1 bar</span></div>
+  <p class="sub" id="tx-curve" style="min-height:6em">Arrastra el punto azul de lado por la curva y mira a qué temperatura empieza a hervir el agua.</p>
+  <details><summary>Más a fondo: de dónde salen las cifras</summary><div>
+    <p>La curva del gráfico sale de tablas: para cada temperatura dan la presión del vapor de agua. El agua hierve cuando esa presión iguala a la que hay sobre ella.</p>
+    <p>Justo a nivel del mar, la presión media es de 1,013 bar. Las ollas a presión suelen trabajar a 0,8–1 bar más que fuera, es decir, unos 1,8–2 bares en total.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-lid" hidden>
+  <h2>La tapa hermética retiene el vapor</h2>
+  <p>La tapa de la olla cierra sobre una junta de goma o silicona. El vapor no tiene por dónde salir y se acumula sobre el agua. Cuanto más vapor en el mismo espacio, más presión.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Mira en el dibujo cómo ocurre." data-no="Tu respuesta: «{typ}». No es eso: el vapor y el agua hirviendo están a la misma temperatura, y la comida se ablanda con el calor, no con la presión. La clave es que más presión sube la temperatura de ebullición. Míralo en el dibujo."></div>
+  <div class="card"><canvas id="cv-lid" data-h="1.06" aria-label="Sección de una olla a presión: agua, vapor, válvulas, junta y cierre"></canvas></div>
+  <div class="center"><span class="readout" id="ro-lid">Tiempo al fuego: 0 %</span></div>
+  <input type="range" id="sl-lid" min="0" max="100" value="0" aria-label="Tiempo al fuego">
+  <div class="scale"><span>Inicio</span><span>Hierve</span><span>Presión máxima</span></div>
+  <p class="sub" id="tx-lid" style="min-height:6em">Mueve el control: el fogón calienta la olla cerrada.</p>
+  <p>La presión sube hasta aprox. 1 bar más que fuera. El agua no hierve entonces hasta unos 120 °C. Un agua tan caliente cocina mucho más rápido: el tiempo suele quedarse en un tercio más o menos.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-valves" hidden>
+  <h2>Las válvulas vigilan la presión</h2>
+  <p>La válvula de trabajo es un agujerito de la tapa cubierto por una pesa o cerrado con un muelle. El vapor no levanta la pesa hasta que su presión puede con el peso. Entonces el vapor que sobra sale silbando y la presión se mantiene estable.</p>
+  <p>Una pesa más pesada o un muelle más fuerte significa más presión en la olla y, por tanto, más temperatura.</p>
+  <p>La válvula de seguridad es la reserva: se abre a una presión algo mayor, por ejemplo si un trozo de comida atasca la válvula de trabajo.</p>
+  <p>El bloqueo de la tapa impide quitarla mientras haya presión dentro. Se abre cuando la presión ha bajado, tal como indican las instrucciones de cada olla.</p>
+  <details><summary>Más a fondo: cómo bajar la presión</summary><div>
+    <p>Al terminar puedes apartar la olla y esperar a que se enfríe sola. El vapor se condensa de nuevo en agua y la presión baja poco a poco.</p>
+    <p>También se puede soltar el vapor por la válvula o enfriar la tapa, si las instrucciones lo permiten. Según el método, la comida sigue cocinándose más o menos tiempo.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-mountain" hidden>
+  <h2>En la montaña el agua hierve antes</h2>
+  <p>Cuanto más alto, menos aire tienes encima y menos aprieta. Por eso en una olla abierta el agua hierve a menos temperatura, y la pasta o las patatas tardan más.</p>
+  <p>La válvula de trabajo mantiene la presión un valor fijo por encima de la de fuera. En la montaña la olla a presión también está algo más fría que en la costa, pero sigue mucho más caliente que una olla abierta.</p>
+  <div class="card"><canvas id="cv-alt" data-h="0.92" aria-label="Altitud en la montaña y temperatura de ebullición en la olla normal y en la de presión"></canvas></div>
+  <div class="center"><span class="readout" id="ro-alt">Altitud: 0 m</span></div>
+  <input type="range" id="sl-alt" min="0" max="5000" value="0" step="100" aria-label="Altitud sobre el nivel del mar">
+  <div class="scale"><span>0 m</span><span>2500 m</span><span>5000 m</span></div>
+  <p class="sub" id="tx-alt" style="min-height:6em">Arrastra el punto ladera arriba y sube más.</p>
+  <p class="sub">En la cima del Everest (8848 m), el agua de una olla abierta ya hierve a unos 71 °C.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona una olla a presión. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Más gas</h2>
+  <p>El agua de una olla abierta a nivel del mar ya está hirviendo. Subes el gas al máximo. ¿Qué cambia?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El agua llega a unos 110 °C</button>
+    <button class="opt">El agua deja de hervir y empieza a enfriarse</button>
+    <button class="opt">Se vuelve vapor antes, pero sigue a unos 100 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="El agua hirviendo gasta el calor extra en convertirse en vapor. Sin más presión no se calienta más." data-no="El agua hirviendo gasta el calor extra en convertirse en vapor. Se queda en unos 100 °C porque la presión no ha cambiado."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Junta rota</h2>
+  <p>La junta de la tapa se ha roto y el vapor sale por la rendija. ¿Cómo cocinará?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Como una olla normal, a unos 100 °C</button>
+    <button class="opt">Más rápido, porque el vapor circula por toda la olla</button>
+    <button class="opt">Como una olla a presión, porque la tapa está puesta</button>
+  </div>
+  <div class="fb" hidden data-ok="El vapor se escapa, así que la presión no sube. Sin más presión el agua hierve a unos 100 °C, como en una olla normal." data-no="La tapa sola no basta. El vapor sale por la rendija, la presión no sube y el agua hierve a unos 100 °C, como en una olla normal."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Una pesa más pesada</h2>
+  <p>Pones en la válvula de trabajo una pesa más pesada (válida para ese modelo). ¿Qué pasa en la olla?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nada, la pesa no influye en la presión</button>
+    <button class="opt">Suben la presión y la temperatura</button>
+    <button class="opt">El vapor empieza a salir antes</button>
+  </div>
+  <div class="fb" hidden data-ok="El vapor tiene que vencer un peso mayor antes de escapar. La presión sube más, así que el agua hierve a más temperatura." data-no="El vapor no levanta la pesa hasta que puede con su peso. Una pesa más pesada significa más presión y, por tanto, una temperatura de ebullición más alta."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Refugio a 3000 m</h2>
+  <p>Cueces pasta en una olla abierta en un refugio a 3000 m de altitud. ¿Qué cabe esperar?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Hierve a 100 °C, como en todas partes</button>
+    <button class="opt">Hierve a más temperatura, porque hace más frío</button>
+    <button class="opt">Hierve a unos 90 °C y tarda más en cocerse</button>
+  </div>
+  <div class="fb" hidden data-ok="Allí el aire aprieta menos, así que el agua hierve a unos 90 °C. El agua más fría cuece más despacio." data-no="Lo que cuenta es la presión, no la temperatura del aire. A 3000 m el aire aprieta menos, el agua hierve a unos 90 °C y la pasta tarda más."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Olla a presión a 5000 m</h2>
+  <p>Te llevas la misma olla a presión a 5000 m. ¿A qué temperatura hervirá el agua dentro?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">A unos 112 °C: menos que a nivel del mar</button>
+    <button class="opt">A unos 120 °C: igual que a nivel del mar</button>
+    <button class="opt">A unos 83 °C: como en una olla abierta</button>
+  </div>
+  <div class="fb" hidden data-ok="La válvula suma un valor fijo a la presión de fuera. Fuera hay menos, así que dentro también algo menos, pero mucho más que en una olla abierta." data-no="La válvula mantiene la presión un valor fijo por encima de la de fuera. En la montaña la de fuera es menor, así que en la olla el agua hierve a unos 112 °C."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El antepasado de la olla a presión lo construyó el físico francés Denis Papin. En 1679 presentó en Londres, ante la Royal Society, su «digestor de vapor» (en inglés, steam digester): una caldera hermética con válvula de seguridad pensada para acortar la cocción.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. La olla a presión ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La temperatura de ebullición depende de la presión. En una olla abierta a nivel del mar, el agua no pasa de unos 100 °C ni a fuego fuerte.</li>
+    <li>La tapa hermética con junta retiene el vapor. La presión sube aprox. 1 bar por encima de la de fuera y el agua hierve a unos 120 °C.</li>
+    <li>La válvula de trabajo suelta el vapor sobrante y mantiene la presión. Una pesa mayor da más presión. La válvula de seguridad es la reserva y el bloqueo sujeta la tapa mientras haya presión.</li>
+    <li>En la montaña el agua hierve antes (a 3000 m, unos 90 °C). La olla a presión también está allí algo más fría, pero sigue mucho más caliente que una olla normal.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Presión de trabajo de 0,8–1 bar sobre la ambiental (unos 1,8–2 bares en total), el agua hierve a unos 120–121 °C, cocción en aprox. 1/3 del tiempo, junta, válvula de trabajo con pesa o muelle, válvulas de seguridad, bloqueo de la tapa, formas de bajar la presión, cocción más larga en la montaña, Papin 1679: https://en.wikipedia.org/wiki/Pressure_cooking</p>
+    <p>Ebullición a 100 °C al nivel del mar, temperatura de ebullición según la altitud (2000 m: 93,4 °C; 3000 m: 90,0 °C; 5000 m: 82,8 °C), Everest 8848 m y unos 71 °C: https://en.wikipedia.org/wiki/Boiling_point</p>
+    <p>Presión del vapor de agua a 60–100 °C (curva del gráfico): https://en.wikipedia.org/wiki/Vapour_pressure_of_water</p>
+    <p>Temperatura de ebullición del agua por encima de 1,013 bar (curva del gráfico): https://www.engineeringtoolbox.com/boiling-point-water-d_926.html</p>
+    <p>Presión del aire a 0–5000 m de altitud (atmósfera estándar): https://www.engineeringtoolbox.com/standard-atmosphere-d_604.html</p>
+    <p>Presión media al nivel del mar, 1013,25 hPa: https://en.wikipedia.org/wiki/Atmospheric_pressure</p>
+    <p>Denis Papin, digestor de vapor con válvula de seguridad, Royal Society 1679: https://en.wikipedia.org/wiki/Denis_Papin</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const fmt=(v,d)=>v.toFixed(d).replace(".",",");
+
+// ---------- fizyka: krzywa wrzenia i ciśnienie w górach (dane ze źródeł) ----------
+// [°C, kPa]: 60–100 °C ciśnienie pary wodnej (Wikipedia), 107–129 °C tablica Engineering ToolBox
+const BOIL=[[60,19.95],[70,31.20],[80,47.41],[90,70.18],[100,101.42],[107,131.0],[112,151.7],[117,179.3],[121,206.8],[125,234.4],[129,262.0]];
+function boilT(kPa){ const P=BOIL; if(kPa<=P[0][1]) return P[0][0]; if(kPa>=P[P.length-1][1]) return P[P.length-1][0];
+  for(let i=0;i<P.length-1;i++){ const [t1,p1]=P[i],[t2,p2]=P[i+1]; if(kPa<=p2){ const f=(Math.log(kPa)-Math.log(p1))/(Math.log(p2)-Math.log(p1)); return t1+f*(t2-t1); } } }
+// [m, kPa]: atmosfera standardowa
+const ALT=[[0,101.3],[1000,89.88],[2000,79.50],[3000,70.12],[4000,61.66],[5000,54.05]];
+function altP(h){ for(let i=0;i<ALT.length-1;i++){ const [h1,p1]=ALT[i],[h2,p2]=ALT[i+1]; if(h<=h2){ const f=(h-h1)/(h2-h1); return Math.exp(Math.log(p1)+f*(Math.log(p2)-Math.log(p1))); } } return ALT[ALT.length-1][1]; }
+const GAUGE=100; // kPa: zawór roboczy trzyma ok. 1 bar ponad otoczenie
+const SEA=101.3;
+
+// ---------- wspólne: płomienie ----------
+function flames(ctx,x0,x1,y,ph,power){ const n=Math.round((x1-x0)/20);
+  for(let i=0;i<=n;i++){ const x=x0+i*(x1-x0)/n, h=(10+6*power)*(0.8+0.2*Math.sin(ph*3+i*1.7));
+    ctx.beginPath(); ctx.moveTo(x-5,y); ctx.quadraticCurveTo(x-4,y-h*0.6,x,y-h); ctx.quadraticCurveTo(x+4,y-h*0.6,x+5,y); ctx.closePath();
+    ctx.fillStyle="rgba(90,139,200,.75)"; ctx.fill(); } }
+
+// ---------- haczyk: otwarty garnek, termometr ----------
+const HP={x0:80,x1:240,top:70,bot:176,water:96};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // palnik
+  emboss(ctx,rr(60,196,200,12,5),C.darkpart,3);
+  flames(ctx,HP.x0+16,HP.x1-16,194,ph,1);
+  // garnek w przekroju
+  const body=new Path2D(); body.moveTo(HP.x0-6,HP.top); body.lineTo(HP.x0-6,HP.bot+4); body.quadraticCurveTo(HP.x0-6,HP.bot+10,HP.x0,HP.bot+10);
+  body.lineTo(HP.x1,HP.bot+10); body.quadraticCurveTo(HP.x1+6,HP.bot+10,HP.x1+6,HP.bot+4); body.lineTo(HP.x1+6,HP.top); body.closePath();
+  emboss(ctx,body,C.metal,4); ctx.fillStyle=C.cavity; ctx.fillRect(HP.x0,HP.top,HP.x1-HP.x0,HP.bot-HP.top+4);
+  emboss(ctx,rr(HP.x0-26,HP.top+12,22,9,4),C.darkpart,2); emboss(ctx,rr(HP.x1+4,HP.top+12,22,9,4),C.darkpart,2);
+  // woda i bąble
+  ctx.fillStyle=C.water; ctx.fillRect(HP.x0,HP.water,HP.x1-HP.x0,HP.bot-HP.water+4);
+  for(let i=0;i<14;i++){ const s=(ph*0.35+i*0.137)%1, x=HP.x0+14+((i*53)%(HP.x1-HP.x0-28)), y=HP.bot-4-s*(HP.bot-HP.water-8);
+    ctx.beginPath(); ctx.arc(x+Math.sin(ph*2+i)*2,y,2+s*3,0,7); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.4; ctx.stroke(); }
+  // para
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(let i=0;i<4;i++){ const x=HP.x0+30+i*34, s=(ph*0.25+i*0.3)%1, y=HP.top-6-s*40; ctx.globalAlpha=1-s;
+    ctx.beginPath(); ctx.moveTo(x,y+14); ctx.bezierCurveTo(x-8,y+8,x+8,y+4,x,y-4); ctx.stroke(); }
+  ctx.globalAlpha=1;
+  // termometr z sondą
+  inset(ctx,264,22,84,40,12); text(ctx,"100 °C",306,42,{size:16,weight:700,align:"center",mono:true,color:C.hot});
+  ctx.beginPath(); ctx.moveTo(276,62); ctx.quadraticCurveTo(250,70,226,100); ctx.lineTo(214,150); ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; ctx.stroke();
+  callout(ctx,"Gas al máximo",300,150,240,186);
+}
+
+// ---------- wykres: temperatura wrzenia od ciśnienia ----------
+const G={x0:58,x1:340,y0:24,y1:232,p0:.4,p1:2.2,t0:75,t1:130};
+const gx=p=>G.x0+(p-G.p0)/(G.p1-G.p0)*(G.x1-G.x0), gy=t=>G.y1-(t-G.t0)/(G.t1-G.t0)*(G.y1-G.y0);
+function drawCurve(cv,p){ const ctx=setup(cv); if(!ctx) return; const T=boilT(p*100);
+  ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1;
+  for(let t=80;t<=130;t+=10){ ctx.beginPath(); ctx.moveTo(G.x0,gy(t)); ctx.lineTo(G.x1,gy(t)); ctx.stroke(); text(ctx,String(t),G.x0-8,gy(t),{size:12,align:"right",color:C.sub}); }
+  for(const v of [.5,1,1.5,2]){ ctx.beginPath(); ctx.moveTo(gx(v),G.y0); ctx.lineTo(gx(v),G.y1); ctx.stroke(); text(ctx,fmt(v,1),gx(v),G.y1+14,{size:12,align:"center",color:C.sub}); }
+  text(ctx,"°C",G.x0-8,10,{size:12,align:"right",color:C.sub,weight:700});
+  text(ctx,"Presión sobre el agua (bar)",(G.x0+G.x1)/2,G.y1+34,{size:12.5,align:"center",color:C.sub});
+  // krzywa
+  ctx.beginPath(); for(let i=0;i<=120;i++){ const pp=G.p0+(G.p1-G.p0)*i/120, x=gx(pp), y=gy(boilT(pp*100)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.ink; ctx.lineWidth=2.2; ctx.stroke();
+  // punkty odniesienia
+  const mark=(pp,lab,lx,ly,al)=>{ const x=gx(pp), y=gy(boilT(pp*100)); ctx.beginPath(); ctx.arc(x,y,3.5,0,7); ctx.fillStyle=C.sub; ctx.fill(); text(ctx,lab,lx,ly,{size:12,color:C.sub,align:al}); };
+  mark(altP(5000)/100,"5000 m",gx(altP(5000)/100)+8,gy(83)+16,"left");
+  mark(SEA/100,"Nivel del mar",gx(SEA/100)-8,gy(100)-16,"right");
+  mark((SEA+GAUGE)/100,"Olla a presión",gx((SEA+GAUGE)/100)-6,gy(120)-18,"right");
+  // bieżący punkt
+  const x=gx(p), y=gy(T); ctx.setLineDash([4,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(x,G.y1); ctx.lineTo(x,y); ctx.lineTo(G.x0,y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(x,y,7,0,7); ctx.fillStyle="rgba(90,139,200,.25)"; ctx.fill(); ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  return T; }
+
+// ---------- przekrój szybkowaru ----------
+const PC={x0:74,x1:246,rim:150,bot:292,water:226,vx:140,sx:192};
+function lidState(s){ // s: 0..1 czasu grzania
+  const boilAt=.3, full=.75; let g=0, T;
+  if(s<boilAt){ T=20+80*s/boilAt; } else { g=Math.min(1,(s-boilAt)/(full-boilAt))*GAUGE; T=boilT(SEA+g); }
+  return {g,T,p:(SEA+g)/100,venting:s>=full,boiling:s>=boilAt}; }
+function drawLid(cv,s,ph){ const ctx=setup(cv); if(!ctx) return; const st=lidState(s), k=st.g/GAUGE;
+  // palnik i płomienie
+  emboss(ctx,rr(54,312,212,12,5),C.darkpart,3); flames(ctx,PC.x0+14,PC.x1-14,310,ph,1);
+  // korpus
+  const body=new Path2D(); body.moveTo(PC.x0-7,PC.rim); body.lineTo(PC.x0-7,PC.bot+4); body.quadraticCurveTo(PC.x0-7,PC.bot+11,PC.x0,PC.bot+11);
+  body.lineTo(PC.x1,PC.bot+11); body.quadraticCurveTo(PC.x1+7,PC.bot+11,PC.x1+7,PC.bot+4); body.lineTo(PC.x1+7,PC.rim); body.closePath();
+  emboss(ctx,body,C.metal,4); ctx.fillStyle=C.cavity; ctx.fillRect(PC.x0,PC.rim-12,PC.x1-PC.x0,PC.bot-PC.rim+16);
+  // uchwyty
+  emboss(ctx,rr(PC.x0-40,PC.rim+6,34,11,5),C.darkpart,2); emboss(ctx,rr(PC.x1+6,PC.rim+6,58,11,5),C.darkpart,2);
+  // para w środku (gęstość = ciśnienie)
+  const dots=Math.round(10+60*k); for(let i=0;i<dots;i++){ const hs=n=>{ const v=Math.sin(n)*43758.5453; return v-Math.floor(v); }, fx=hs(i*12.99+1), fy=hs(i*78.23+7);
+    const x=PC.x0+6+fx*(PC.x1-PC.x0-12)+Math.sin(ph*2+i)*2, y=PC.rim-8+fy*(PC.water-PC.rim+2);
+    ctx.beginPath(); ctx.arc(x,y,1.8,0,7); ctx.fillStyle=`rgba(90,139,200,${.35+.45*k})`; ctx.fill(); }
+  // woda, ziemniaki, bąble
+  ctx.fillStyle=C.water; ctx.fillRect(PC.x0,PC.water,PC.x1-PC.x0,PC.bot-PC.water+4);
+  for(const [x,y,rx,ry] of [[120,268,22,14],[168,272,20,13],[208,264,19,14]]){ const e=new Path2D(); e.ellipse(x,y,rx,ry,0,0,7); emboss(ctx,e,C.warm,2); }
+  if(st.boiling) for(let i=0;i<9;i++){ const s2=(ph*0.35+i*0.21)%1, x=PC.x0+12+((i*41)%(PC.x1-PC.x0-24)), y=PC.bot-2-s2*(PC.bot-PC.water-6);
+    ctx.beginPath(); ctx.arc(x,y,1.5+s2*2.5,0,7); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.3; ctx.stroke(); }
+  // pokrywa (kopuła) + uszczelka
+  const lid=new Path2D(); lid.moveTo(PC.x0-10,PC.rim-8); lid.quadraticCurveTo((PC.x0+PC.x1)/2,PC.rim-56,PC.x1+10,PC.rim-8); lid.lineTo(PC.x1+10,PC.rim-2); lid.lineTo(PC.x0-10,PC.rim-2); lid.closePath();
+  emboss(ctx,lid,C.shell,4);
+  emboss(ctx,rr(PC.x1+6,PC.rim-12,58,9,4),C.darkpart,2); // uchwyt pokrywy
+  ctx.fillStyle=C.darkpart; ctx.fillRect(PC.x0-8,PC.rim-3,9,6); ctx.fillRect(PC.x1-1,PC.rim-3,9,6);
+  const lidY=x=>{ const t=(x-(PC.x0-10))/(PC.x1-PC.x0+20); return (1-t)*(1-t)*(PC.rim-8)+2*t*(1-t)*(PC.rim-56)+t*t*(PC.rim-8); };
+  // zawór roboczy: rurka + ciężarek, unosi się przy pełnym ciśnieniu
+  const vy=lidY(PC.vx), lift=st.venting?3+1.5*Math.sin(ph*12):0;
+  emboss(ctx,rr(PC.vx-3,vy-14,6,14,2),C.metal,1);
+  emboss(ctx,rr(PC.vx-11,vy-30-lift,22,18,6),st.venting?C.accent:C.darkpart,2);
+  if(st.venting){ ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=3; ctx.lineCap="round";
+    for(let i=0;i<3;i++){ const s3=(ph*0.6+i/3)%1, y=vy-36-s3*38, x=PC.vx+(i-1)*7; ctx.globalAlpha=1-s3;
+      ctx.beginPath(); ctx.moveTo(x,y+10); ctx.bezierCurveTo(x-6,y+5,x+6,y+2,x,y-6); ctx.stroke(); } ctx.globalAlpha=1; }
+  // zawór bezpieczeństwa
+  const sy=lidY(PC.sx); emboss(ctx,rr(PC.sx-7,sy-11,14,11,4),C.red,2);
+  // blokada pokrywy na uchwycie
+  const locked=st.g>3; emboss(ctx,rr(PC.x1+30,PC.rim-22,10,10,3),locked?C.accent:C.edge,2);
+  // opisy
+  callout(ctx,"Válv. de trabajo",70,22,PC.vx-8,vy-26);
+  callout(ctx,"Válv. de seguridad",262,52,PC.sx+4,sy-8);
+  callout(ctx,locked?"Bloqueo: cerrado":"Bloqueo: abierto",262,90,PC.x1+35,PC.rim-22);
+  callout(ctx,"Junta",40,196,PC.x0-4,PC.rim);
+  text(ctx,"Vapor",(PC.x0+PC.x1)/2,PC.rim+30,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Agua",PC.x0+22,PC.water+14,{size:12.5,color:C.sub});
+  // panel: ciśnienie i temperatura
+  const y0=334; inset(ctx,8,y0,344,46,14);
+  text(ctx,"PRESIÓN",22,y0+15,{size:12,weight:700,color:C.sub}); text(ctx,"AGUA",250,y0+15,{size:12,weight:700,color:C.sub});
+  const bx=22, bw=200; ctx.fillStyle="rgba(94,104,118,.18)"; ctx.fill(rr(bx,y0+26,bw,9,4.5));
+  ctx.fillStyle=C.accent; ctx.fill(rr(bx,y0+26,Math.max(9,bw*(st.p-1)/1.1+bw*0.08),9,4.5));
+  text(ctx,`${fmt(st.p,2)} bar`,bx+bw,y0+15,{size:12.5,weight:700,align:"right",mono:true});
+  text(ctx,`${Math.round(st.T)} °C`,338,y0+30,{size:16,weight:700,align:"right",mono:true,color:C.hot});
+  return st; }
+
+// ---------- góry: garnek vs szybkowar ----------
+const M={base:300,top:50,hMax:5000};
+const my=h=>M.base-h/M.hMax*(M.base-M.top);
+const TH={y0:60,y1:270,t0:70,t1:130,xa:228,xb:312};
+const ty=t=>TH.y1-(t-TH.t0)/(TH.t1-TH.t0)*(TH.y1-TH.y0);
+function thermo(ctx,x,T,name){ inset(ctx,x-10,TH.y0-6,20,TH.y1-TH.y0+20,10);
+  const b=new Path2D(); b.arc(x,TH.y1+22,15,0,7); emboss(ctx,b,C.hot,2);
+  ctx.fillStyle=C.hot; ctx.fill(rr(x-5,ty(T),10,TH.y1+14-ty(T),5));
+  text(ctx,`${Math.round(T)} °C`,x,TH.y0-24,{size:15,weight:700,align:"center",mono:true,color:C.hot});
+  text(ctx,name,x,TH.y1+50,{size:12.5,weight:600,align:"center"}); }
+function drawAlt(cv,h){ const ctx=setup(cv); if(!ctx) return; const p=altP(h), To=boilT(p), Tc=boilT(p+GAUGE);
+  // góra
+  const peak={x:100,y:M.top-6}; const mtn=new Path2D(); mtn.moveTo(8,M.base); mtn.lineTo(60,M.base-120); mtn.lineTo(76,M.base-140); mtn.lineTo(peak.x,peak.y); mtn.lineTo(130,M.base-170); mtn.lineTo(178,M.base); mtn.closePath();
+  emboss(ctx,mtn,C.shell,4);
+  const snow=new Path2D(); snow.moveTo(peak.x,peak.y); snow.lineTo(112,peak.y+40); snow.lineTo(100,peak.y+34); snow.lineTo(90,peak.y+44); snow.lineTo(84,peak.y+30); snow.closePath(); ctx.fillStyle="#fff"; ctx.fill(snow);
+  // linia wysokości
+  const y=my(h); ctx.setLineDash([4,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(8,y); ctx.lineTo(186,y); ctx.stroke(); ctx.setLineDash([]);
+  // punkt na lewym zboczu
+  const slope=[[8,M.base],[60,M.base-120],[76,M.base-140],[peak.x,peak.y]]; let px=8;
+  for(let i=0;i<slope.length-1;i++){ const [x1,y1]=slope[i],[x2,y2]=slope[i+1]; if(y<=y1&&y>=y2){ px=x1+(y1-y)/(y1-y2)*(x2-x1); break; } }
+  ctx.beginPath(); ctx.arc(px,y,6,0,7); ctx.fillStyle=C.accent; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,`${fmt(p/100,2)} bar`,186,y-11,{size:12,align:"right",color:C.sub,weight:700});
+  text(ctx,"nivel del mar",12,M.base+14,{size:12,color:C.sub});
+  // termometry i podziałka
+  for(const t of [80,100,120]){ ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(TH.xa+12,ty(t)); ctx.lineTo(TH.xa+24,ty(t)); ctx.moveTo(TH.xb-24,ty(t)); ctx.lineTo(TH.xb-12,ty(t)); ctx.stroke();
+    text(ctx,String(t),(TH.xa+TH.xb)/2,ty(t),{size:12,align:"center",color:C.sub}); }
+  thermo(ctx,TH.xa,To,"Olla"); thermo(ctx,TH.xb,Tc,"Olla a presión");
+  return {p,To,Tc}; }
+
+// ---------- ekrany ----------
+let raf=0; const stop=()=>cancelAnimationFrame(raf);
+function animate(fn){ stop(); if(K.reduced()){ fn(0); return; } fn(0); const t0=performance.now(); const loop=now=>{ if(fn((now-t0)/700)===false) return; raf=requestAnimationFrame(loop); }; raf=requestAnimationFrame(loop); }
+
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); animate(ph=>{ drawHook(cv,ph); }); };
+K.onHide["s-hook"]=stop;
+
+let lastZone=-1; const slCurve=document.getElementById("sl-curve");
+function updCurve(){ const p=slCurve.value/100, T=drawCurve(document.getElementById("cv-curve"),p);
+  document.getElementById("ro-curve").textContent=`${fmt(p,2)} bar · ${Math.round(T)} °C`;
+  const zone=p<.95?0:p<=1.07?1:p<1.9?2:3; if(lastZone>=0&&zone!=lastZone) haptic("selection"); lastZone=zone;
+  document.getElementById("tx-curve").textContent=[
+    `Menos empuje desde arriba, como en plena montaña: el agua ya hierve a unos ${Math.round(T)} °C.`,
+    "Eso aprieta el aire a nivel del mar: el agua hierve a unos 100 °C. Así pasa en una olla abierta.",
+    `Más presión: a las burbujas les cuesta más abrirse paso, así que el agua no hierve hasta unos ${Math.round(T)} °C.`,
+    `Unos 2 bares, como en la olla a presión: el agua no hierve hasta unos ${Math.round(T)} °C.`][zone]; }
+K.hot("cv-curve",[{x:40,y:16,w:312,h:228,drag:{slider:"sl-curve",axis:"x"},hides:["sl-curve"],hint:"Arrastra el punto azul"}]);
+K.bind("sl-curve",updCurve); K.onShow["s-curve"]=updCurve;
+
+const slLid=document.getElementById("sl-lid"); let lidPhase=-1;
+function lidText(st,s){ document.getElementById("ro-lid").textContent=`Tiempo al fuego: ${Math.round(s*100)} %`;
+  const phase=!st.boiling?0:!st.venting?1:2; if(lidPhase>=0&&phase!=lidPhase) haptic("selection"); lidPhase=phase;
+  document.getElementById("tx-lid").textContent=[
+    "El agua se calienta. Todavía no hierve, así que hay poco vapor y la presión dentro es igual que fuera.",
+    `El agua hierve, pero el vapor no puede salir. Se acumula bajo la tapa y sube la presión. Para hervir, el agua tiene que estar cada vez más caliente: ahora unos ${Math.round(st.T)} °C. El bloqueo sujeta la tapa.`,
+    `La presión ha llegado a aprox. 1 bar más que fuera. El vapor levanta la pesa de la válvula de trabajo y el sobrante sale silbando. La presión y la temperatura (unos ${Math.round(st.T)} °C) ya no suben.`][phase]; }
+function updLid(){ const s=slLid.value/100, cv=document.getElementById("cv-lid"); stop();
+  const st=lidState(s); lidText(st,s); animate(ph=>{ drawLid(cv,s,ph); }); }
+K.bind("sl-lid",updLid); K.onShow["s-lid"]=updLid; K.onHide["s-lid"]=stop;
+
+const slAlt=document.getElementById("sl-alt"); let lastK=-1;
+function updAlt(){ const h=+slAlt.value, r=drawAlt(document.getElementById("cv-alt"),h); if(!r) return;
+  document.getElementById("ro-alt").textContent=`Altitud: ${h} m`;
+  const k=Math.floor(h/1000); if(lastK>=0&&k!=lastK) haptic("selection"); lastK=k;
+  const o=Math.round(r.To), c=Math.round(r.Tc);
+  document.getElementById("tx-alt").textContent = h<300
+    ? `A nivel del mar: olla abierta, unos ${o} °C; a presión, unos ${c} °C.`
+    : `A ${h} m: olla abierta, solo unos ${o} °C; a presión, unos ${c} °C. Son ${c-o} °C de diferencia, así que en la montaña es especialmente útil.`; }
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-alt",[{x:0,y:36,w:194,h:276,drag:dragY("sl-alt",M.base,M.top),hides:["sl-alt"],hint:"Arrastra el punto arriba"}]);
+K.bind("sl-alt",updAlt); K.onShow["s-mountain"]=updAlt;
+
+K.start();
+</script>
+</body></html>

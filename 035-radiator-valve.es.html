@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Qué hace la rueda del radiador?</title>
+<script type="application/json" id="meta">{"number":35,"slug":"radiator-valve","title":{"pl":"Co robi pokrętło na kaloryferze?","en":"What does the radiator knob do?","es":"¿Qué hace la rueda del radiador?"},"release_date":"2027-01-04","icon":"heater.vertical.fill","category":"Casa","tell":"En una habitación fría, un radiador en el 3 calienta al principio igual que en el 5."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #035 · Casa</p>
+  <h1>¿Qué hace la rueda del radiador?</h1>
+  <p>Llegas a casa, el piso está frío y giras la rueda del radiador hasta el 5 para que se caliente antes. Parece lógico. Pero en una habitación fría, en el 3 calienta al principio con la misma fuerza. ¿Para qué sirven entonces los números?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Radiador con rueda: en el 3 y en el 5 calienta igual cuando la habitación está fría"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Gira al 5</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Qué ajustas en realidad al girar la rueda del radiador?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">La temperatura del agua del radiador</button>
+    <button class="opt" data-i="1">El calor que quieres en la habitación</button>
+    <button class="opt" data-i="2">La rapidez con la que se calienta el radiador</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella con el sensor del cabezal.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-sensor" hidden>
+  <h2>El sensor del cabezal</h2>
+  <p>La rueda es un cabezal termostático. Dentro hay un pequeño depósito con cera o líquido. Ese relleno se dilata cuando sube la temperatura y se contrae cuando baja.</p>
+  <p>Supongamos que la rueda está en el 3, unos 20 °C. Cuando la habitación se calienta, el relleno se dilata y empuja un vástago hacia la válvula. La válvula se cierra un poco y entra menos agua caliente en el radiador. Cuando la habitación se enfría, el vástago retrocede y la válvula se abre.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. La rueda fija la temperatura de la habitación y el cabezal decide por sí mismo cuánta agua deja pasar." data-no="Tu respuesta: «{typ}». No es eso. El agua de la instalación tiene su temperatura y la rueda no la cambia. Tampoco cambia la rapidez. Tú fijas la temperatura de la habitación y el cabezal decide cuánta agua deja pasar."></div>
+  <div class="card"><canvas id="cv-sensor" data-h="0.86" aria-label="Corte del cabezal y la válvula: al calentarse la habitación, el vástago cierra la válvula"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sensor">Cuarto: 16 °C</span></div>
+  <input type="range" id="sl-sensor" min="12" max="26" step="0.5" value="16" aria-label="Temperatura del aire de la habitación">
+  <div class="scale"><span>12 °C</span><span>19 °C</span><span>26 °C</span></div>
+  <p class="sub" id="tx-sensor" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rueda en el 3, unos 20 °C. El dibujo está simplificado.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-numbers" hidden>
+  <h2>Qué significan los números</h2>
+  <p>Al girar la rueda mueves el punto en el que el cabezal empieza a cerrar la válvula. Con un número más alto, el cabezal tiene que calentarse más antes de cerrarla. Así que cada número es una temperatura distinta de la habitación.</p>
+  <p>En muchas marcas, el 3 son unos 20 °C y cada paso, unos 3–4 °C. El asterisco es la protección antiheladas: el radiador solo se enciende cuando la habitación baja a unos pocos grados.</p>
+  <div class="card"><canvas id="cv-numbers" data-h="0.7" aria-label="Rueda con números y un termómetro con la temperatura que mantendrá"></canvas></div>
+  <div class="center"><span class="readout" id="ro-numbers">Rueda: 3</span></div>
+  <input type="range" id="sl-numbers" min="0" max="5" step="1" value="3" aria-label="Posición de la rueda, del asterisco al 5">
+  <div class="scale"><span>✱</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  <p class="sub" id="tx-numbers" style="margin-top:12px;min-height:4em"></p>
+  <p class="note">Valores aproximados. Los exactos están en las instrucciones de cada cabezal.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-fast" hidden>
+  <h2>En el 5 no va más rápido</h2>
+  <p>En una habitación fría, la válvula está abierta del todo tanto en el 3 como en el 5. El radiador calienta entonces todo lo que permite el agua caliente de la instalación. Más rápido no puede.</p>
+  <p>La diferencia llega después. En el 3, la válvula empieza a cerrarse justo antes de los 20 °C. En el 5 sigue calentando, incluso hasta unos 28 °C. La habitación puede recalentarse mucho y la factura sube.</p>
+  <div class="card"><canvas id="cv-fast" data-h="0.82" aria-label="Gráfico de la temperatura de la habitación con la rueda en el 3 y en el 5"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fast">A los 30 min</span></div>
+  <input type="range" id="sl-fast" min="0" max="180" step="5" value="30" aria-label="Minutos desde que se enciende la calefacción">
+  <div class="scale"><span>0</span><span>1,5 h</span><span>3 h</span></div>
+  <p class="sub" id="tx-fast" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Gráfico orientativo. La rapidez depende del radiador, la habitación y la instalación.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-curtain" hidden>
+  <h2>La cortina engaña al sensor</h2>
+  <p>El cabezal mide la temperatura del aire que tiene justo al lado. Si tapas el radiador con una cortina gruesa o un mueble, el aire caliente se queda detrás.</p>
+  <p>El sensor nota el calor y cierra la válvula, aunque en el resto del cuarto siga haciendo fresco. Ayuda destapar el cabezal o poner un sensor aparte en la pared, unido a la válvula por un tubo fino.</p>
+  <div class="card"><canvas id="cv-curtain" data-h="0.78" aria-label="Radiador tapado por una cortina: detrás hace calor y en la habitación, fresco"></canvas></div>
+  <button class="chip" id="tg-curtain" aria-pressed="false">Tapa el radiador</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre la rueda del radiador. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Radiador frío</h2>
+  <p>La rueda está en el 3 y el radiador está tibio. El termómetro de la habitación marca 21 °C. ¿Hay algo roto?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">No, ya hace calor, así que la válvula se ha cerrado</button>
+    <button class="opt">Sí, en el 3 el radiador debería estar siempre caliente</button>
+    <button class="opt">Sí, seguro que hay aire en el radiador</button>
+  </div>
+  <div class="fb" hidden data-ok="En el 3, el cabezal mantiene unos 20 °C. A 21 °C cierra la válvula y el radiador se enfría. Así debe ser." data-no="La rueda fija la temperatura de la habitación, no un radiador caliente. A 21 °C, en el 3 se cierra la válvula y el radiador se enfría. Así debe ser."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Con prisas</h2>
+  <p>Una habitación está a 15 °C. Quieres calentarla rápido a unos 20 °C sin pasarte. ¿Dónde pones la rueda?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">En el 5, porque el radiador calentará más fuerte</button>
+    <button class="opt">En el 5 un rato y luego de vuelta al 1</button>
+    <button class="opt">En el 3, porque a 15 °C la válvula ya está abierta del todo</button>
+  </div>
+  <div class="fb" hidden data-ok="En una habitación fría la válvula está abierta del todo en el 3 y en el 5. En el 3 el radiador calienta igual de fuerte y la habitación no se calienta de más." data-no="En el 5 no calienta más fuerte. A 15 °C la válvula está abierta del todo también en el 3, y en el 5 la habitación solo acaba calentándose de más."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Sofá delante del radiador</h2>
+  <p>Alguien ha puesto un sofá justo delante del radiador. La habitación está fresca y la rueda, en el 3. ¿Qué pasa?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">El radiador calienta más, porque el sofá retiene el calor</button>
+    <button class="opt">Detrás del sofá hace calor, así que el cabezal cierra la válvula antes de tiempo</button>
+    <button class="opt">Nada, porque el cabezal mide la temperatura del agua, no la del aire</button>
+  </div>
+  <div class="fb" hidden data-ok="El cabezal nota el aire caliente atrapado tras el sofá. Cree que la habitación está caliente y cierra la válvula." data-no="El cabezal mide el aire que tiene al lado. Detrás del sofá hace calor, así que cree que la habitación está caliente y cierra la válvula."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>De viaje en invierno</h2>
+  <p>Te vas una semana en enero. La calefacción funciona. Quieres ahorrar, pero no que el radiador se congele. ¿Dónde pones la rueda?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">En el asterisco, la protección antiheladas</button>
+    <button class="opt">En el 3, para que esté caliente nada más volver</button>
+    <button class="opt">En el 5, para que el piso no se enfríe del todo</button>
+  </div>
+  <div class="fb" hidden data-ok="En el asterisco, el radiador solo se enciende a unos pocos grados. Gasta poco y la habitación no se hiela." data-no="En el 3 y en el 5, el radiador calienta una habitación vacía toda la semana. El asterisco solo lo enciende a unos pocos grados."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Sol en la ventana</h2>
+  <p>Una tarde soleada de invierno, el sol calienta mucho la habitación. La rueda está en el 3. ¿Qué hace el radiador?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Calienta igual, porque no sabe nada del sol</button>
+    <button class="opt">Calienta más para compensar el frío de la ventana</button>
+    <button class="opt">Cierra la válvula, porque el aire alrededor del cabezal se ha calentado</button>
+  </div>
+  <div class="fb" hidden data-ok="El cabezal nota que el aire de la habitación está más caliente y cierra la válvula por sí mismo. El sol calienta gratis." data-no="El cabezal no sabe de dónde viene el calor, pero lo nota. Cuando el sol calienta la habitación, cierra la válvula."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Cada grado menos se nota. La Agencia Internacional de la Energía indica que bajar la calefacción 1 °C reduce de media alrededor de un 7 % la energía usada para calentar. Pasar del 4 al 3 en la rueda suele ser varios grados.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya sabes qué hace la rueda."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La rueda del radiador fija la temperatura de la habitación, no la potencia.</li>
+    <li>El relleno del sensor del cabezal se dilata con el calor y empuja un vástago que cierra la válvula.</li>
+    <li>En el 5 la habitación no se calienta antes, solo más. Si está fría, la válvula ya está abierta del todo.</li>
+    <li>Una cortina o un mueble delante del cabezal engañan al sensor. El asterisco protege de las heladas.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Cabezal termostático: sensor de cera, un vástago cierra la válvula; escala de la rueda (✱ unos 7 °C, 3 unos 20 °C); las cortinas alteran la medición: https://en.wikipedia.org/wiki/Thermostatic_radiator_valve; cabezales de líquido y con sensor en un tubo fino: https://onninen.pl/lib/documents/4397665.pdf</p>
+    <p>Poner el 5 no acelera el calentamiento: https://www.strath.ac.uk/whystrathclyde/sustainablestrathclyde/climatetrainingengagement/strathclydeswitchoff/heatingcontrolguidance/; números y temperaturas: https://www.energuide.be/en/heating-and-cooling/thermostats-and-regulation/to-which-temperature-do-the-digits-or-scales-on-a-thermostatic-radiator-valve-correspond</p>
+    <p>Dilatación térmica de la cera y los líquidos: https://en.wikipedia.org/wiki/Thermal_expansion</p>
+    <p>Bajar la calefacción 1 °C ahorra cerca de un 7 % de energía de calefacción (IEA, «Playing my part», 2022): https://www.iea.org/reports/playing-my-part</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const HOT="#E0603C", COLD="#4B86C8";
+const SET=[7,12,16,20,24,28], LBL=["✱","1","2","3","4","5"];
+const fmt=v=>String(Math.round(v*10)/10).replace(".",",")+" °C";
+// otwarcie zaworu: pełne poniżej celu−2, zero przy celu
+const openAt=(room,target)=>clamp((target-room)/2,0,1);
+function radiator(ctx,x,y,w,h,heat){ const n=Math.floor(w/22);
+  for(let i=0;i<n;i++){ const p=rr(x+i*22,y,18,h,8); emboss(ctx,p,"#EEF0F2",3); if(heat>0){ ctx.fillStyle=`rgba(224,96,60,${.55*heat})`; ctx.fill(p); } }
+  ctx.fillStyle="#C9CED6"; ctx.fillRect(x-4,y+10,n*22+4,6); ctx.fillRect(x-4,y+h-16,n*22+4,6); }
+function knob(ctx,cx,cy,r,pos){ const d=new Path2D(); d.arc(cx,cy,r,0,7); emboss(ctx,d,"#F4F5F7",4);
+  const a=-Math.PI*.75+pos/5*Math.PI*1.5;
+  for(let i=0;i<6;i++){ const b=-Math.PI*.75+i/5*Math.PI*1.5; text(ctx,LBL[i],cx+(r+14)*Math.sin(b),cy-(r+14)*Math.cos(b),{size:12,weight:700,align:"center",color:i==pos?C.accent:C.sub}); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cx+(r-18)*Math.sin(a),cy-(r-18)*Math.cos(a)); ctx.lineTo(cx+(r-6)*Math.sin(a),cy-(r-6)*Math.cos(a)); ctx.stroke(); }
+function waves(ctx,x,y,heat,t){ if(heat<=0) return; ctx.strokeStyle=`rgba(224,96,60,${.25+.5*heat})`; ctx.lineWidth=2;
+  for(let k=0;k<3;k++){ ctx.beginPath(); for(let j=0;j<=20;j++){ const yy=y-j*3, xx=x+k*40+5*Math.sin(j*.6+t); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const pos=p<.5?3:5;
+  radiator(ctx,24,90,220,110,1); waves(ctx,60,86,1,0);
+  knob(ctx,296,120,34,pos);
+  text(ctx,pos==3?"en el 3":"en el 5",296,186,{size:13,weight:800,align:"center"});
+  text(ctx,"Cuarto 15 °C",134,16,{size:13,weight:700,align:"center",color:COLD});
+  text(ctx,p<.5?"válvula abierta del todo":"sigue abierta a tope: calienta igual",180,214,{size:12.5,weight:800,align:"center",color:C.accent}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const p0=hookP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/600,0,1); hookP=lerp(p0,target,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Gira al 5","Vuelve al 3"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Toca para girar la rueda"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- czujnik ----------
+function drawSensor(cv,room){ const ctx=setup(cv); if(!ctx) return; const op=openAt(room,20), exp=clamp((room-12)/10,0,1);
+  // głowica
+  emboss(ctx,rr(110,16,140,112,26),"#F4F5F7",4);
+  inset(ctx,132,32,96,58,14);
+  ctx.fillStyle="#F1C75B"; ctx.fill(rr(138,38+(1-exp)*16,84,46-(1-exp)*16,10));
+  text(ctx,"sensor",180,64,{size:12,weight:700,align:"center",color:"#7A5B12"});
+  // trzpień
+  // zawór i rura
+  ctx.fillStyle="#C9CED6"; ctx.fillRect(16,170,328,40);
+  emboss(ctx,rr(140,132,80,96,14),"#DADDE2",3);
+  ctx.fillStyle="#B4BBC5"; ctx.fillRect(140,178,80,24);
+  // woda
+  ctx.fillStyle=`rgba(224,96,60,${.25+.6*op})`; ctx.fillRect(16,178,124,24); if(op>0) ctx.fillRect(220,178,124,24);
+  if(op>0){ ctx.fillRect(140,178,80,24); arrow(ctx,40,190,120,190,HOT,2.5); arrow(ctx,240,190,320,190,HOT,2.5); }
+  // trzpień z grzybkiem: przy 0% przegradza cały kanał
+  const plugY=lerp(177,146,op); ctx.fillStyle="#6B7583"; ctx.fill(rr(174,90,12,plugY-86,4)); ctx.fillStyle="#4A5361"; ctx.fill(rr(158,plugY,44,26,4));
+  text(ctx,"agua caliente",80,226,{size:12,align:"center",color:C.sub}); text(ctx,"al radiador",282,226,{size:12,align:"center",color:C.sub});
+  callout(ctx,"vástago",292,108,188,112);
+  const bar=lerp(0,120,op); inset(ctx,120,256,120,14,7); ctx.fillStyle=C.accent; ctx.fill(rr(120,256,Math.max(14,bar),14,7));
+  text(ctx,"válvula abierta: "+Math.round(op*100)+"%",180,288,{size:12.5,weight:800,align:"center"});
+}
+let lastS=-1;
+function updSensor(){ const r=+$("sl-sensor").value, op=openAt(r,20), z=op>=1?0:op>0?1:2;
+  $("ro-sensor").textContent="Cuarto: "+fmt(r);
+  $("tx-sensor").textContent=["La habitación está bastante por debajo de 20 °C. El sensor está contraído, el vástago atrás y la válvula abierta del todo.","La habitación se acerca a 20 °C. El relleno del sensor se dilata y el vástago empieza a cerrar la válvula. Entra menos agua.","La habitación está a 20 °C o más. El vástago ha cerrado la válvula. El radiador se enfría hasta que vuelva a refrescar."][z];
+  if(lastS>=0&&z!=lastS) haptic("selection"); lastS=z; drawSensor($("cv-sensor"),r); }
+K.hot("cv-sensor",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-sensor",axis:"x"},hint:"Desliza a la derecha: sube el calor"}]);
+K.bind("sl-sensor",updSensor); K.onShow["s-sensor"]=updSensor;
+
+// ---------- cyfry ----------
+function drawNumbers(cv,pos){ const ctx=setup(cv); if(!ctx) return; const t=SET[pos];
+  knob(ctx,110,126,58,pos);
+  const X=268, y0=214, y1=40, Y=v=>lerp(y0,y1,v/30);
+  inset(ctx,X-9,y1-6,18,y0-y1+12,9); ctx.beginPath(); ctx.arc(X,y0+18,14,0,7); const col=t<14?COLD:HOT; ctx.fillStyle=col; ctx.fill(); ctx.fill(rr(X-5,Y(t),10,y0-Y(t)+14,5));
+  for(const v of [0,10,20,30]){ ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+14,Y(v)); ctx.lineTo(X+22,Y(v)); ctx.stroke(); text(ctx,v+"°",X+26,Y(v),{size:12,color:C.sub}); }
+  text(ctx,"≈ "+t+" °C",X-20,Y(t),{size:13,weight:800,align:"right",color:col});
+}
+function updNumbers(){ const p=+$("sl-numbers").value;
+  $("ro-numbers").textContent="Rueda: "+LBL[p];
+  $("tx-numbers").textContent=["Asterisco: el radiador espera a que la habitación baje a unos pocos grados. Así no se congela.","Unos 12 °C: para un cuarto sin usar.","Unos 16 °C: fresco, a muchos les va bien para dormir.","Unos 20 °C: temperatura ambiente normal.","Unos 24 °C: calorcito, la factura sube.","Unos 28 °C: mucho calor y la factura más alta."][p];
+  drawNumbers($("cv-numbers"),p); }
+K.hot("cv-numbers",[{x:0,y:0,w:360,h:252,drag:{slider:"sl-numbers",axis:"x"},hint:"Desliza de lado: gira la rueda"}]);
+K.bind("sl-numbers",updNumbers); K.onShow["s-numbers"]=updNumbers;
+
+// ---------- wykres: 3 kontra 5 ----------
+const FX0=46, FX1=338, FY0=236, FY1=40, FX=m=>lerp(FX0,FX1,m/180), FY=t=>lerp(FY0,FY1,(t-12)/20);
+// model: zawór przymyka się stopniowo tuż przed celem (krok 1 min)
+function roomAt(m,target){ let T=15; for(let i=0;i<m;i++) T+=(10+21*openAt(T,target+.8)-T)/90; return T; }
+function drawFast(cv,m){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,282,16);
+  text(ctx,"TEMPERATURA",22,28,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(FX0,FY1); ctx.lineTo(FX0,FY0); ctx.lineTo(FX1,FY0); ctx.stroke();
+  for(const t of [15,20,25,30]) text(ctx,t+"°",FX0-6,FY(t),{size:12,align:"right",color:C.sub});
+  for(const [mm,l] of [[0,"0"],[90,"1,5 h"],[180,"3 h"]]) text(ctx,l,FX(mm),FY0+16,{size:12,align:"center",color:C.sub});
+  const line=(target,col,w)=>{ ctx.beginPath(); for(let k=0;k<=180;k+=2){ const x=FX(k), y=FY(roomAt(k,target)); k?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle=col; ctx.lineWidth=w; ctx.stroke(); };
+  line(28,HOT,3); ctx.setLineDash([6,5]); line(20,C.accent,3); ctx.setLineDash([]);
+  text(ctx,"en el 5",FX(160),FY(28)-12,{size:12.5,weight:800,align:"center",color:HOT}); text(ctx,"en el 3",FX(160),FY(20)+14,{size:12.5,weight:800,align:"center",color:C.accent});
+  ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(FX(m),FY1); ctx.lineTo(FX(m),FY0); ctx.stroke();
+  for(const [tg,col] of [[28,HOT],[20,C.accent]]){ ctx.beginPath(); ctx.arc(FX(m),FY(roomAt(m,tg)),7,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=col; ctx.stroke(); }
+}
+function updFast(){ const m=+$("sl-fast").value, a=roomAt(m,20), b=roomAt(m,28);
+  $("ro-fast").textContent="A los "+(m<60?m+" min":(m/60).toFixed(1).replace(".",",").replace(",0","")+" h");
+  $("tx-fast").textContent=a<18.5?`En el 3 y en el 5 la habitación está ahora a unos ${fmt(a)}. En ambos casos la válvula está muy abierta y calienta igual de rápido.`:m<60?`En el 3 hay unos ${fmt(a)} y la válvula ya se va cerrando. En el 5 hay unos ${fmt(b)} y sigue abierta del todo, porque el objetivo (unos 28 °C) aún está lejos.`:`En el 3 la habitación se mantiene a unos 20 °C. En el 5 sigue calentando: ya unos ${fmt(b)}. No ha ido más rápido, solo hace más calor.`;
+  drawFast($("cv-fast"),m); }
+K.hot("cv-fast",[{x:FX0-10,y:FY1-10,w:FX1-FX0+20,h:FY0-FY1+20,drag:{slider:"sl-fast",axis:"x"},hint:"Arrastra la línea: pasa el tiempo"}]);
+K.bind("sl-fast",updFast); K.onShow["s-fast"]=updFast;
+
+// ---------- zasłona ----------
+let cuP=0, cuRaf=0;
+function drawCurtain(cv,p){ const ctx=setup(cv); if(!ctx) return; const c=smooth(p);
+  ctx.fillStyle="#EDE6DA"; ctx.fill(rr(8,8,344,264,18));
+  ctx.fillStyle="#D9E6F2"; ctx.fill(rr(60,24,170,90,6)); if(c<.5) text(ctx,"ventana",145,70,{size:12,align:"center",color:C.sub});
+  radiator(ctx,66,150,154,70,1-.6*c); knob(ctx,252,186,18,3);
+  if(c>0){ ctx.fillStyle=`rgba(150,110,160,${.4*c})`; for(let i=0;i<8;i++){ ctx.fill(rr(40+i*28,18,26,lerp(0,226,c),10)); }
+    ctx.fillStyle=`rgba(224,96,60,${.22*c})`; ctx.fill(rr(50,130,230,110,12)); knob(ctx,252,186,18,3); }
+  const behind=c>0?lerp(20,24,c):20, room=c>0?lerp(20,16,c):20;
+  emboss(ctx,rr(276,30,68,52,12),"#FFFFFF",3); text(ctx,"cuarto",310,46,{size:12,align:"center",color:C.sub}); text(ctx,Math.round(room)+" °C",310,66,{size:15,weight:800,align:"center",color:room<19?COLD:C.ink});
+  emboss(ctx,rr(276,206,68,52,12),"#FFFFFF",3); text(ctx,"cabezal",310,222,{size:12,align:"center",color:C.sub}); text(ctx,Math.round(behind)+" °C",310,242,{size:15,weight:800,align:"center",color:behind>21?HOT:C.ink});
+  text(ctx,c<.5?"cabezal y cuarto: igual":"cabezal: «¡calor!», pero hace fresco",160,262,{size:12.5,weight:800,align:"center",color:c<.5?C.ok:C.bad}); }
+function animCurtain(on){ cancelAnimationFrame(cuRaf); const cv=$("cv-curtain");
+  if(K.reduced()||$("s-curtain").hidden){ cuP=on?1:0; drawCurtain(cv,cuP); return; }
+  const p0=cuP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/1200,0,1); cuP=lerp(p0,on?1:0,f); drawCurtain(cv,cuP); if(f<1) cuRaf=requestAnimationFrame(step); };
+  cuRaf=requestAnimationFrame(step); }
+const cuOn=K.toggle("tg-curtain",["Tapa el radiador","Destapa el radiador"],on=>animCurtain(on));
+K.hot("cv-curtain",[{x:0,y:0,w:360,h:281,tap:()=>$("tg-curtain").click(),hides:["tg-curtain"],hint:"Toca para tapar el radiador"}]);
+K.onShow["s-curtain"]=()=>{ cancelAnimationFrame(cuRaf); cuP=cuOn()?1:0; drawCurtain($("cv-curtain"),cuP); };
+K.onHide["s-curtain"]=()=>{ cancelAnimationFrame(cuRaf); cuP=cuOn()?1:0; };
+
+K.start();
+</script>
+</body></html>

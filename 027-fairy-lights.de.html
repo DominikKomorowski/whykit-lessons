@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Die Lichterkette</title>
+<script type="application/json" id="meta">{"number":27,"slug":"fairy-lights","title":{"pl":"Lampki choinkowe","en":"Fairy lights","de":"Die Lichterkette"},"release_date":"2026-12-24","icon":"sparkles","category":"Zuhause","tell":"Bei Lichterketten in Reihenschaltung machen die dunklen Lämpchen die leuchtenden kaputt."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #027 · Zuhause</p>
+  <h1>Wie funktioniert eine Lichterkette?</h1>
+  <p>Früher brachte ein einziges durchgebranntes Lämpchen die ganze Lichterkette zum Erlöschen. Heute stört ein dunkles Lämpchen die anderen oft nicht. Die übrigen leuchten dann sogar etwas heller. Warum?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Alte Lichterkette mit Stecker und sieben Lämpchen"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Lämpchen durchbrennen lassen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>In jedem Lämpchen leuchtet ein Glühfaden: ein dünner Draht, den der Strom weiß glühen lässt. Warum macht in der alten Kette ein einziger gerissener Faden alle Lämpchen dunkel?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Das kaputte Lämpchen macht Kurzschluss, der Strom im Haus fällt aus</button>
+    <button class="opt" data-i="1">Der Strom fließt nacheinander durch alle Lämpchen, auf einem einzigen Weg</button>
+    <button class="opt" data-i="2">Die anderen Lämpchen bekommen zu viel Strom und brennen mit durch</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim ersten Stromkreis darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-series" hidden>
+  <h2>Ein einziger Weg für den Strom</h2>
+  <p>Strom fließt nur in einem Stromkreis, also auf einem geschlossenen Weg aus der Steckdose und wieder zurück.</p>
+  <p>In alten Lichterketten waren die Lämpchen in Reihe geschaltet: eins hinter dem anderen, auf einem gemeinsamen Weg. Derselbe Strom fließt nacheinander durch alle.</p>
+  <p>Die Steckdose schiebt den Strom mit einem gewissen „Druck“ an, der Spannung. Man misst sie in Volt (V), in Deutschland sind es 230 V. Bei einer Reihenschaltung teilt sich die Spannung auf die Lämpchen auf.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Der Strom hat nur einen Weg durch alle Lämpchen. Tippe auf ein Lämpchen und sieh, was eine Unterbrechung bewirkt." data-no="Dein Tipp: „{typ}“. Leider nicht. Der Strom hat nur einen Weg und fließt nacheinander durch alle Lämpchen. Ein gerissener Faden unterbricht ihn für die ganze Kette. Tippe auf ein Lämpchen und prüf es."></div>
+  <div class="card"><canvas id="cv-series" data-h="0.82" aria-label="Reihenschaltung: Steckdose und Lämpchen auf einem Weg, ein Balken zeigt die Aufteilung der Spannung"></canvas></div>
+  <div class="center"><span class="readout" id="ro-n">10 Lämpchen · je ca. 23 V</span></div>
+  <input type="range" id="sl-n" min="2" max="20" step="1" value="10" aria-label="Anzahl der Lämpchen in der Kette">
+  <div class="scale"><span>2</span><span>11</span><span>20</span></div>
+  <button class="chip" id="tg-cut" aria-pressed="false">Lämpchen durchbrennen lassen</button>
+  <p class="sub" id="tx-series" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Der Einfachheit halber zeigt die Zeichnung wenige Lämpchen. In echten Ketten sind es viel mehr. Ein Beispiel aus den USA, wo die Steckdose 120 V liefert: 50 Minilämpchen mit je etwa 2,5 V. Bei unseren 230 V braucht man noch mehr davon in einer Kette.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-parallel" hidden>
+  <h2>Jedes Lämpchen für sich</h2>
+  <p>Man kann Lämpchen auch parallel schalten. Dann hat jedes seinen eigenen Weg von einem Draht zum anderen und bekommt die volle Spannung der Steckdose. Ein durchgebranntes unterbricht den Weg der anderen nicht.</p>
+  <p>Warum hat man Ketten dann in Reihe gebaut? Parallel müsste jedes Lämpchen die ganzen 230 V aushalten. In Reihe kann man viele winzige Lämpchen für niedrige Spannung direkt an die Steckdose hängen.</p>
+  <p>Längere Ketten verbinden oft beides: mehrere Gruppen in Reihe geschalteter Lämpchen, und die Gruppen untereinander parallel. Ein Ausfall in einer Gruppe lässt die anderen meist leuchten.</p>
+  <div class="card"><canvas id="cv-par" data-h="0.8" aria-label="Fünf Lämpchen in Reihe oder parallel, oder zwei Gruppen mit je drei Lämpchen"></canvas></div>
+  <input type="range" id="sl-mode" min="0" max="2" step="1" value="0" aria-label="Schaltung: Reihe, parallel, Gruppen">
+  <div class="scale"><span>Reihe</span><span>Parallel</span><span>Gruppen</span></div>
+  <p class="sub" id="tx-par" style="margin-top:12px;min-height:6em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-shunt" hidden>
+  <h2>Eine Brücke rettet den Rest</h2>
+  <p>In neueren Minilämpchen steckt eine Überbrückung. Das ist ein Draht unter dem Glühfaden. Seine Enden berühren dieselben zwei Beinchen, zwischen denen der Faden gespannt ist. Eine dünne Schicht auf dem Draht leitet keinen Strom, deshalb fließt er normalerweise durch den Faden.</p>
+  <p>Reißt der Faden, fließt kein Strom mehr über die Lücke. Genau dort liegt dann die ganze Netzspannung an, wie Wasser, das sich vor einem Damm staut.</p>
+  <p>Das hält die Schicht auf der Brücke nicht aus, und der Draht verbindet die Beinchen. Der Weg für den Strom ist wieder geschlossen.</p>
+  <p>Die Sache hat einen Haken. Ein durchgebranntes Lämpchen nimmt sich keinen Teil der Spannung mehr, also bekommt jedes leuchtende etwas mehr davon. Je mehr Lämpchen dunkel sind, desto stärker sind die übrigen belastet: Sie leuchten heller und verschleißen schneller.</p>
+  <div class="card"><canvas id="cv-shunt" data-h="1.04" aria-label="Querschnitt eines Lämpchens mit Überbrückung und eine Kette aus 50 Lämpchen mit durchgebrannten"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shunt">Durchgebrannt: 0 von 50</span></div>
+  <input type="range" id="sl-shunt" min="0" max="10" step="1" value="0" aria-label="Anzahl der durchgebrannten Lämpchen">
+  <div class="scale"><span>0</span><span>5</span><span>10</span></div>
+  <p class="sub" id="tx-shunt" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Es sind Näherungswerte: Wir nehmen an, dass die Brücke fast so gut leitet wie ein normaler Draht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-led" hidden>
+  <h2>Dioden und Steuergerät</h2>
+  <p>Immer mehr Lichterketten haben Dioden. Eine Diode lässt Strom nur in eine Richtung durch. In Lichterketten sind es LEDs, also Leuchtdioden: Sie leuchten, wenn der Strom in die richtige Richtung fließt. In die andere fließt nichts, und die Diode bleibt dunkel.</p>
+  <p>Dioden machen aus derselben Energie mehr Licht als Glühlämpchen und werden weniger warm.</p>
+  <p>Fürs Blinken sorgt das Steuergerät, ein Kästchen mit Elektronik am Kabel. In manchen Ketten ist die eine Hälfte der Dioden in eine Richtung eingebaut und die andere Hälfte umgekehrt, immer abwechselnd.</p>
+  <p>Das Steuergerät dreht die Stromrichtung um, dann leuchten mal die einen, mal die anderen. Mit wechselndem Takt entstehen verschiedene Effekte.</p>
+  <div class="card"><canvas id="cv-led" data-h="0.68" aria-label="Steuergerät und Dioden, abwechselnd zwischen zwei Drähte geschaltet"></canvas></div>
+  <button class="chip" id="tg-dir" aria-pressed="false">Stromrichtung umkehren</button>
+  <p class="sub" id="tx-led" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Mehr dazu: So blinkten alte Ketten</summary><div>
+    <p>In alten Ketten gab es ein „Blinklämpchen“. Darin saß ein Bimetall, ein Streifen aus zwei Metallen, der sich bei Wärme biegt.</p>
+    <p>Wurde das Lämpchen heiß, bog sich der Streifen weg und unterbrach den Stromkreis. Weil die Kette in Reihe geschaltet war, gingen alle Lämpchen auf einmal aus. Der Streifen kühlte ab, bog sich zurück, und die Lichter gingen wieder an.</p>
+  </div></details>
+  <details><summary>Mehr dazu: Wenn eine Diode kaputtgeht</summary><div>
+    <p>LED-Ketten haben meist keine Überbrückungen. Eine defekte Diode macht oft Kurzschluss, das heißt, sie lässt Strom durch wie ein normaler Draht. Sie ersetzt also selbst die Brücke, und der Rest leuchtet weiter.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-safe" hidden>
+  <h2>Kleinspannung aus dem Netzteil</h2>
+  <p>Eine alte Glühlämpchenkette kommt direkt in die Steckdose, in ihren Drähten liegen also 230 V an. Ein beschädigtes Kabel kann dann einen gefährlichen Stromschlag geben.</p>
+  <p>Viele neue Lichterketten haben ein Netzteil: ein Kästchen am Stecker, das aus 230 V eine sehr niedrige Spannung macht, z. B. 5, 12 oder 24 V.</p>
+  <p>Nach den Normen gelten bis zu 50 V als Kleinspannung (bei Wechselstrom wie in der Steckdose). Je niedriger die Spannung, desto schwächer der Strom, der bei Berührung durch den Körper fließt. Deshalb birgt so eine Spannung nur ein geringes Risiko für einen gefährlichen Stromschlag.</p>
+  <div class="card"><canvas id="cv-safe" data-h="0.6" aria-label="Vergleich: alte Kette direkt an der Steckdose und Lichterkette mit Netzteil"></canvas></div>
+  <button class="chip" id="tg-psu" aria-pressed="false">Kette mit Netzteil zeigen</button>
+  <p class="sub" id="tx-safe" style="margin-top:12px;min-height:5em"></p>
+  <p class="sub">Ein Rat aus Australien (Behörde Energy Safe Victoria): Am sichersten sind LED-Ketten und Ketten mit Kleinspannung. Das Netzteil mancher Gartensets muss drinnen stehen, geschützt vor Regen und Schnee.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie Lichterketten funktionieren. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Eine längere Kette</h2>
+  <p>Eine Reihenkette hat 10 gleiche Lämpchen. Jemand schaltet eine zweite, gleiche in Reihe dahinter, zusammen sind es 20. Was sieht man an der Steckdose?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Sie leuchten gleich, weil die Steckdose überall 230 V liefert</button>
+    <button class="opt">Sie leuchten heller, weil mehr Strom durch die Kette fließt</button>
+    <button class="opt">Sie leuchten schwächer, weil jedes die halbe Spannung bekommt</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Netzspannung teilt sich jetzt auf 20 statt 10 Lämpchen auf. Jedes bekommt halb so viel wie vorher und leuchtet schwächer." data-no="Bei einer Reihenschaltung teilt sich die Netzspannung auf alle Lämpchen auf. Bei 20 statt 10 bekommt jedes halb so viel wie vorher und leuchtet deshalb schwächer."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Zwei Gruppen</h2>
+  <p>Eine Kette besteht aus zwei Gruppen mit je 10 Lämpchen ohne Überbrückung. In der Gruppe sind sie in Reihe, die Gruppen sind parallel geschaltet. In einer Gruppe reißt ein Faden. Was sieht man?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nur diese Gruppe geht aus, die andere leuchtet weiter</button>
+    <button class="opt">Beide Gruppen gehen aus, weil es nur eine Kette ist</button>
+    <button class="opt">Nur dieses Lämpchen geht aus, der Rest leuchtet</button>
+  </div>
+  <div class="fb" hidden data-ok="In der Gruppe gibt es nur einen Weg, eine Unterbrechung macht die ganze Gruppe dunkel. Die zweite Gruppe hat ihren eigenen Weg zur Steckdose und leuchtet weiter." data-no="Innerhalb der Gruppe sind die Lämpchen in Reihe, eine Unterbrechung macht also die ganze Gruppe dunkel. Die Gruppen sind aber parallel: Die zweite hat ihren eigenen Weg und leuchtet weiter."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Dunkle Lämpchen in der Kette</h2>
+  <p>In einer Kette mit Überbrückungen sind ein paar Lämpchen dunkel, der Rest leuchtet. Lohnt es sich, sie zu tauschen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nein, die Brücke ersetzt das Lämpchen, und nichts ändert sich</button>
+    <button class="opt">Ja, jedes dunkle erhöht die Spannung an den leuchtenden</button>
+    <button class="opt">Nein, die leuchtenden bekommen weniger Spannung und halten länger</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Spannung teilt sich auf weniger Lämpchen auf. Je mehr dunkel sind, desto stärker sind die leuchtenden belastet und desto schneller verschleißen sie." data-no="Die Brücke schließt den Stromweg, aber die Spannung teilt sich nun auf weniger Lämpchen auf. Die leuchtenden bekommen mehr davon, nicht weniger. Je mehr dunkel sind, desto schneller verschleißen sie."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Das Steuergerät hängt</h2>
+  <p>In einer Kette sind die Dioden abwechselnd in die eine und die andere Richtung eingebaut. Das Steuergerät hängt und schickt den Strom ständig in eine Richtung. Was sieht man?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Alle Dioden leuchten, aber schwächer als sonst</button>
+    <button class="opt">Keine Diode leuchtet, weil sich der Strom nicht ändert</button>
+    <button class="opt">Jede zweite Diode leuchtet dauerhaft, ganz ohne Blinken</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine Diode lässt Strom nur in eine Richtung durch. Es leuchten die, die passend zum Strom sitzen, und ohne Umkehren ändert sich nichts." data-no="Eine Diode leuchtet, wenn der Strom in der richtigen Richtung durch sie fließt. Es leuchten also die passend eingebauten, jede zweite, und sie blinken nicht."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Das durchgescheuerte Kabel</h2>
+  <p>Bei zwei Lichterketten ist die Kabelhülle durchgescheuert. Welche ist bei Berührung gefährlicher?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die mit 24-V-Netzteil, weil Dioden mehr Strom ziehen</button>
+    <button class="opt">Die alte Kette, direkt an der 230-V-Steckdose</button>
+    <button class="opt">Beide gleich, weil beide an derselben Steckdose hängen</button>
+  </div>
+  <div class="fb" hidden data-ok="In der alten Kette liegen 230 V am Kabel. Das Netzteil senkt auf Kleinspannung, bei der das Risiko eines gefährlichen Stromschlags gering ist." data-no="Hinter dem Netzteil liegen im Kabel nur 24 V an, also Kleinspannung. In der alten Kette sind es die vollen 230 V aus der Steckdose, sie ist gefährlicher."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Den ersten bekannten Weihnachtsbaum mit elektrischen Lichtern zeigte im Dezember 1882 in New York Edward H. Johnson, ein Mitarbeiter von Thomas Edison. Er trug 80 rote, weiße und blaue Glühbirnen in Walnussgröße, von Hand verdrahtet. Der Baum stand auf einem drehbaren Sockel, und die Lichter gingen abwechselnd an und aus.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Frohe und helle Weihnachten!"></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>In Reihe hat der Strom einen Weg durch alle Lämpchen. Die Netzspannung teilt sich auf: je mehr Lämpchen, desto weniger Spannung an jedem. Ein gerissener Faden macht die ganze Kette dunkel.</li>
+    <li>Parallel hat jedes Lämpchen seinen eigenen Weg und die volle Spannung. Bei Reihengruppen, die parallel geschaltet sind, macht eine Unterbrechung nur die eigene Gruppe dunkel.</li>
+    <li>Die Brücke verbindet die Beinchen eines durchgebrannten Lämpchens und schließt den Stromweg. Je mehr dunkel sind, desto mehr Spannung liegt an den leuchtenden und desto schneller verschleißen sie. Dunkle also besser tauschen.</li>
+    <li>Eine LED lässt Strom nur in eine Richtung durch. Das Steuergerät dreht den Strom um und lässt so abwechselnd verschiedene Dioden leuchten. Ein Netzteil liefert Kleinspannung, z. B. 24 V, die bei Schäden sicherer ist.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Glühfaden: ein Draht, den der Strom so erhitzt, dass er leuchtet: https://en.wikipedia.org/wiki/Incandescent_light_bulb</p>
+    <p>Der Strom durch den Körper steigt mit der Spannung: https://en.wikipedia.org/wiki/Electrical_injury</p>
+    <p>Reihenschaltung (ein Weg, gleicher Strom, Spannung teilt sich) und Parallelschaltung (volle Spannung an jedem Bauteil): https://en.wikipedia.org/wiki/Series_and_parallel_circuits</p>
+    <p>Netzspannung in Deutschland 230 V: https://en.wikipedia.org/wiki/Mains_electricity_by_country</p>
+    <p>Reihenketten der 1950er und 1960er Jahre erloschen, wenn ein Lämpchen durchbrannte; Minilämpchen mit Überbrückung: https://en.wikipedia.org/wiki/Christmas_lights</p>
+    <p>Parallel geschaltete Reihengruppen; Überbrückung aus Drähtchen unter dem Faden, mit einer Schicht, die nachgibt, wenn der Faden durchbrennt; LEDs fallen meist durch Kurzschluss aus und ersetzen selbst die Brücke: https://www.energy.gov/node/997476</p>
+    <p>Bei durchgebranntem Faden liegt die ganze Netzspannung an diesem Lämpchen, und die Brücke schließt es kurz; bei vielen Ausfällen kann auch die Brücke durchbrennen: https://en.wikipedia.org/wiki/Shunt_(electrical)</p>
+    <p>Nach dem Riss des Fadens erhitzt die höhere Spannung an den Beinchen die Schicht der Brücke und schlägt sie durch: https://patents.google.com/patent/US5453664</p>
+    <p>Minilämpchen mit etwa 2,5 V, 50 Stück in einer 120-V-Kette; ein Ausfall macht die Kette dunkel; nach dem Kurzschließen verkürzt die höhere Spannung die Lebensdauer der übrigen: https://patents.google.com/patent/US6084357</p>
+    <p>Eine LED leuchtet bei Strom in eine Richtung und sperrt in die andere; mehr Licht pro Watt als eine Glühbirne, weniger Wärme: https://en.wikipedia.org/wiki/Light-emitting_diode</p>
+    <p>Dioden antiparallel geschaltet; Strom in eine Richtung lässt die einen leuchten, in die andere die anderen: https://patents.google.com/patent/US20170135168A1/en</p>
+    <p>Ein Blinklämpchen mit Bimetall schaltet die ganze Reihenkette aus und ein: https://patents.google.com/patent/US4725760</p>
+    <p>Bimetall: ein Streifen aus zwei Metallen, der sich bei Wärme biegt: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Kleinspannung: bis 50 V Wechselspannung, geringes Risiko eines gefährlichen Stromschlags: https://en.wikipedia.org/wiki/Extra-low_voltage</p>
+    <p>Energy Safe Victoria: Ketten mit 5, 12 oder 24 V und LEDs am sichersten; Netzteil (Stecker) mancher Außensets drinnen, geschützt vor Regen und Schnee: https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/christmas-light-safety</p>
+    <p>Johnsons Weihnachtsbaum von 1882: 80 Glühbirnen, Farben, drehbarer Sockel: https://en.wikipedia.org/wiki/Edward_Hibberd_Johnson</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const MAINS=230, WIRE="#5C6470", LIT="#F7D46A", LIT_HI="#FFF3C4", FIL="#C9821E";
+const $=id=>document.getElementById(id);
+const fmt=v=>v>=20?String(Math.round(v)):v.toFixed(1).replace(".",",");
+const bulbsWord=n=>n==1?"Lämpchen":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"Lämpchen":"Lämpchen";
+
+// ---------- części wspólne ----------
+// żarówka w schemacie: st 0 zgaszona, 1 świeci (b = jasność, 1 = normalna), 2 przepalona; shunt = bocznik przewodzi
+function lamp(ctx,x,y,r,st,{b=1,vert=false,shunt=false}={}){
+  ctx.save(); ctx.translate(x,y); if(vert) ctx.rotate(Math.PI/2);
+  ctx.beginPath(); ctx.arc(0,0,r,0,7);
+  if(st==1){ ctx.save(); ctx.shadowColor=`rgba(245,180,40,${clamp(.6+.3*(b-1),0,1)})`; ctx.shadowBlur=r*(1+1.6*(b-1));
+    ctx.fillStyle=mix(LIT,LIT_HI,(b-1)/.7); ctx.fill(); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#DDE0E4":"#F1F2F4"; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(); }
+  const a=r*.55, amp=r*.24, pts=[];
+  for(let i=0;i<=6;i++) pts.push([-a+2*a*i/6, i==0||i==6?0:(i%2?-amp:amp)]);
+  ctx.strokeStyle=st==1?FIL:C.darkpart; ctx.lineWidth=1.4; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(-r,0); ctx.lineTo(-a,0); ctx.moveTo(a,0); ctx.lineTo(r,0); ctx.stroke();
+  const seg=(i0,i1)=>{ ctx.beginPath(); ctx.moveTo(...pts[i0]); for(let i=i0+1;i<=i1;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(st==2){ seg(0,2); seg(4,6); } else seg(0,6);
+  if(st==2&&shunt){ ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-a,r*.45); ctx.lineTo(a,r*.45); ctx.stroke(); }
+  ctx.restore(); }
+// miniaturowa żarówka zwisająca z przewodu (góra oprawki w x,y)
+function mini(ctx,x,y,st,{s=1,led=false}={}){
+  emboss(ctx,rr(x-5*s,y,10*s,11*s,2*s),C.darkpart,2);
+  const p=new Path2D(); p.moveTo(x-7*s,y+11*s);
+  p.bezierCurveTo(x-10*s,y+22*s,x-4*s,y+32*s,x,y+38*s); p.bezierCurveTo(x+4*s,y+32*s,x+10*s,y+22*s,x+7*s,y+11*s); p.closePath();
+  if(st==1){ ctx.save(); ctx.shadowColor=led?"rgba(255,226,150,.95)":"rgba(245,180,40,.9)"; ctx.shadowBlur=14*s;
+    ctx.fillStyle=led?"#FFF4D2":LIT; ctx.fill(p); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#D9DCE0":"#EEF0F2"; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=1.1; ctx.stroke(p);
+    if(st==2){ ctx.beginPath(); ctx.arc(x,y+21*s,3*s,0,7); ctx.fillStyle="rgba(60,60,60,.35)"; ctx.fill(); } } }
+function socket(ctx,x,y,w,h,holes){ emboss(ctx,rr(x,y,w,h,10),C.shell,5);
+  for(const hy of holes){ ctx.beginPath(); ctx.arc(x+w/2,hy,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); } }
+function poly(ctx,pts,color,w=3){ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+
+// ---------- haczyk: stary łańcuch (bez animacji, stuknięcie przepala żarówkę) ----------
+const HOOK={x0:40,x1:352,sag:56,y:42,n:7,burn:3};
+const hookY=x=>HOOK.y+HOOK.sag*Math.sin(Math.PI*(x-HOOK.x0)/(HOOK.x1-HOOK.x0));
+const hookX=i=>70+i*44;
+function drawHook(cv,burnt){ const ctx=setup(cv); if(!ctx) return;
+  // wtyczka
+  ctx.fillStyle=C.darkpart; ctx.fillRect(2,35,8,3); ctx.fillRect(2,46,8,3);
+  emboss(ctx,rr(9,28,32,28,7),C.shell,4);
+  ctx.beginPath(); for(let x=HOOK.x0;x<=HOOK.x1;x+=2){ const y=hookY(x); x==HOOK.x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=WIRE; ctx.lineWidth=2.5; ctx.stroke();
+  for(let i=0;i<HOOK.n;i++){ const x=hookX(i); mini(ctx,x,hookY(x)-2,burnt?(i==HOOK.burn?2:0):1,{s:1.2}); }
+  if(burnt){ const x=hookX(HOOK.burn); callout(ctx,"Durchgebrannt",x,196,x,hookY(x)+44); }
+  else text(ctx,"Alle leuchten",180,196,{size:12.5,align:"center",color:C.sub});
+}
+const hookOn=K.toggle("tg-hook",["Lämpchen durchbrennen lassen","Lämpchen tauschen"],()=>drawHook($("cv-hook"),hookOn()));
+K.hot("cv-hook",[{x:50,y:40,w:300,h:130,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tippe auf ein Lämpchen: kaputt oder wieder neu"}]);
+K.onShow["s-hook"]=()=>drawHook($("cv-hook"),hookOn());
+
+// ---------- szeregowo: jedna droga, napięcie się dzieli ----------
+const SER={LX:70,RX:336,TY:62,BY:186,top:124,bot:150};
+function serBulbs(n){ const nt=Math.ceil(n/2), nb=n-nt, a=SER.LX+24, b=SER.RX-24;
+  const xs=k=>k==1?[(a+b)/2]:Array.from({length:k},(_,i)=>a+(b-a)*i/(k-1));
+  return {top:xs(nt), bot:xs(nb), burn:Math.floor((nt-1)/2)}; }
+function drawSeries(cv,n,cut){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,100,42,74,[SER.top,SER.bot]);
+  text(ctx,"230 V",33,190,{size:13,weight:700,align:"center"});
+  const col=cut?C.edge:C.accent;
+  poly(ctx,[[54,SER.top],[SER.LX,SER.top],[SER.LX,SER.TY],[SER.RX,SER.TY],[SER.RX,SER.BY],[SER.LX,SER.BY],[SER.LX,SER.bot],[54,SER.bot]],col);
+  const B=serBulbs(n), r=n>14?9:11;
+  B.top.forEach((x,i)=>lamp(ctx,x,SER.TY,r,cut?(i==B.burn?2:0):1));
+  B.bot.forEach(x=>lamp(ctx,x,SER.BY,r,cut?0:1));
+  if(!cut){ arrow(ctx,SER.RX,104,SER.RX,142,C.accent,2.5); text(ctx,"Strom",SER.RX-10,123,{size:12.5,align:"right",color:C.accent}); }
+  else { const x=B.top[B.burn]; callout(ctx,"Lücke",x,28,x,SER.TY-r-2); }
+  // pasek: podział napięcia
+  text(ctx,"NETZSPANNUNG",16,214,{size:12,weight:700,color:C.sub});
+  inset(ctx,14,226,332,36,10);
+  if(cut){ ctx.fillStyle="rgba(217,71,59,.18)"; ctx.fill(rr(18,230,324,28,7));
+    text(ctx,"ganze 230 V an der Lücke",180,244,{size:13,weight:700,align:"center",color:C.bad}); }
+  else { const w=324/n; for(let i=0;i<n;i++){ ctx.fillStyle=i%2?"#EFC24E":LIT; ctx.fill(rr(18+i*w+1,230,w-2,28,Math.min(6,w/3))); }
+    if(n<=6) for(let i=0;i<n;i++) text(ctx,fmt(MAINS/n)+" V",18+(i+.5)*w,244,{size:12,weight:700,align:"center"}); }
+  text(ctx,cut?"Kein Strom, also leuchtet keines":"Jedes Stück des Balkens ist ein Lämpchen",180,282,{size:12.5,align:"center",color:C.sub});
+}
+const slN=$("sl-n");
+const cutOn=K.toggle("tg-cut",["Lämpchen durchbrennen lassen","Lämpchen tauschen"],()=>updSeries());
+function updSeries(){ const n=+slN.value, cut=cutOn();
+  $("ro-n").textContent=cut?`${n} ${bulbsWord(n)} · Stromkreis unterbrochen`:`${n} ${bulbsWord(n)} · je ca. ${fmt(MAINS/n)} V`;
+  drawSeries($("cv-series"),n,cut);
+  $("tx-series").textContent = cut
+    ? "Ein Faden ist gerissen. Der Weg ist an einer Stelle unterbrochen, also fließt nirgends Strom, und alle gehen aus. Tippe noch einmal, um das Lämpchen zu tauschen."
+    : n<=5 ? "Wenige Lämpchen: Auf jedes entfällt viel Spannung. So ein Lämpchen muss für höhere Spannung gebaut sein."
+    : n>=15 ? "Viele Lämpchen: Auf jedes entfallen nur gut zehn Volt. Sehr kleine Lämpchen für wenig Volt reichen."
+    : "Die Spannung teilt sich gleichmäßig auf. Deshalb passen die Lämpchen zu ihrer Zahl in der Kette: Jedes ist für seinen Anteil gebaut."; }
+K.hot("cv-series",[{x:60,y:20,w:290,h:184,tap:()=>$("tg-cut").click(),hides:["tg-cut"],hint:"Tippe auf ein Lämpchen: Es brennt durch"},
+  {x:0,y:204,w:360,h:90,drag:{slider:"sl-n",axis:"x"},hides:["sl-n"],hint:"Wisch am Balken: Zahl der Lämpchen"}]);
+K.bind("sl-n",updSeries); K.onShow["s-series"]=updSeries;
+
+// ---------- szeregowo, równolegle, grupy ----------
+const PXS=[110,160,210,260,310], PY=160, PT=90, PB=230, MODES=["Reihe","Parallel","Gruppen"], PILL={x:18,w:108,y:12,h:30};
+function drawPar(cv,m){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,14,8,332,38,19);
+  emboss(ctx,rr(PILL.x+m*PILL.w,PILL.y,PILL.w,PILL.h,15),C.accent,3);
+  MODES.forEach((s,i)=>text(ctx,s,PILL.x+(i+.5)*PILL.w,27,{size:13,weight:700,align:"center",color:i==m?"#fff":C.sub}));
+  socket(ctx,12,122,42,72,[140,175]); text(ctx,"230 V",33,210,{size:13,weight:700,align:"center"});
+  const flow=C.accent, dead=C.edge;
+  if(m==0){
+    poly(ctx,[[54,140],[92,140],[92,PY],[334,PY],[334,PB],[78,PB],[78,175],[54,175]],flow);
+    PXS.forEach(x=>{ lamp(ctx,x,PY,14,1); text(ctx,fmt(MAINS/PXS.length)+" V",x,194,{size:12,weight:700,align:"center",color:C.sub}); });
+    text(ctx,"Ein Weg durch alle",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else if(m==1){
+    poly(ctx,[[54,140],[66,140],[66,PT],[PXS[4],PT]],flow); poly(ctx,[[54,175],[78,175],[78,PB],[PXS[4],PB]],flow);
+    PXS.forEach(x=>{ poly(ctx,[[x,PT],[x,PB]],flow); lamp(ctx,x,PY,14,1,{vert:true}); text(ctx,"230 V",x+5,200,{size:12,weight:700,color:C.sub}); });
+    text(ctx,"Jedes Lämpchen hat seinen Weg",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else {
+    const GX=[150,213,276], A=104, B=176, LB=96, RB=330, RET=236;
+    poly(ctx,[[54,140],[LB,140]],flow); poly(ctx,[[LB,A],[LB,B]],flow);
+    poly(ctx,[[RB,A],[RB,RET],[78,RET],[78,175],[54,175]],flow);
+    poly(ctx,[[LB,A],[RB,A]],dead); poly(ctx,[[LB,B],[RB,B]],flow); poly(ctx,[[RB,A],[RB,B]],flow);
+    GX.forEach((x,i)=>{ lamp(ctx,x,A,13,i==1?2:0); lamp(ctx,x,B,13,1); });
+    text(ctx,"Gruppe 1: Lücke, alles aus",213,130,{size:12.5,weight:700,align:"center",color:C.bad});
+    text(ctx,"Gruppe 2: leuchtet weiter",213,202,{size:12.5,weight:700,align:"center",color:C.sub});
+    text(ctx,"Reihengruppen, parallel geschaltet",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+}
+const slMode=$("sl-mode");
+const TX_PAR=["Reihe: Fünf Lämpchen teilen sich 230 V, jedes bekommt ca. 46 V. Alle liegen auf einem Weg.",
+  "Parallel: Jedes Lämpchen verbindet beide Drähte für sich und bekommt volle 230 V. Ein durchgebranntes unterbricht nur seinen Weg.",
+  "Gruppen: In jeder Gruppe sind die Lämpchen in Reihe, die Gruppen sind parallel. In Gruppe 1 ist ein Faden gerissen, und nur sie ist aus."];
+function updPar(){ const m=+slMode.value; drawPar($("cv-par"),m); $("tx-par").textContent=TX_PAR[m]; }
+const setMode=m=>{ if(+slMode.value!==m){ slMode.value=m; slMode.dispatchEvent(new Event("input")); } };
+K.hot("cv-par",[0,1,2].map(m=>({x:PILL.x+m*PILL.w,y:4,w:PILL.w,h:46,tap:()=>setMode(m),hides:m==0?["sl-mode"]:[],hint:m==0?"Tippe oben auf eine Schaltung":undefined})));
+K.bind("sl-mode",updPar); K.onShow["s-parallel"]=updPar;
+
+// ---------- bocznik ----------
+const SH={cx:96,n:50,r:7}, shX=i=>32+(i%10)*33, shY=i=>222+Math.floor(i/10)*22;
+function drawShunt(cv,n){ const ctx=setup(cv); if(!ctx) return; const on=n>0, cx=SH.cx;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Brücke leitet":"Brücke wartet").toUpperCase(),30,14,{size:12.5,weight:700});
+  // bańka
+  ctx.save(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7);
+  if(!on){ ctx.shadowColor="rgba(245,180,40,.7)"; ctx.shadowBlur=18; ctx.fillStyle="#FBE8A8"; }
+  else ctx.fillStyle="#ECEEF1";
+  ctx.fill(); ctx.restore(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke();
+  emboss(ctx,rr(cx-30,156,60,40,8),C.darkpart,3);
+  // nóżki
+  ctx.strokeStyle="#8A8F96"; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const dx of [-14,14]){ ctx.beginPath(); ctx.moveTo(cx+dx,194); ctx.lineTo(cx+dx,78); ctx.stroke(); }
+  // żarnik
+  const pts=[]; for(let i=0;i<=8;i++) pts.push([cx-14+28*i/8, i==0||i==8?78:(i%2?70:76)]);
+  ctx.save(); if(!on){ ctx.shadowColor="rgba(240,150,30,.9)"; ctx.shadowBlur=8; }
+  ctx.strokeStyle=on?C.darkpart:FIL; ctx.lineWidth=1.8; ctx.lineJoin="round";
+  const seg=(a,b)=>{ ctx.beginPath(); ctx.moveTo(...pts[a]); for(let i=a+1;i<=b;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(on){ seg(0,3); seg(5,8); } else seg(0,8); ctx.restore();
+  // bocznik: drucik pod żarnikiem łączący obie nóżki (gruba jasna warstwa, gdy jeszcze izoluje)
+  const SY=126;
+  if(!on){ ctx.strokeStyle="#D8CBA6"; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke(); }
+  ctx.strokeStyle=on?C.accent:"#8A7A55"; ctx.lineWidth=on?3:2; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke();
+  // prąd
+  const top=on?SY+6:92; arrow(ctx,cx-22,152,cx-22,top,C.accent,2); arrow(ctx,cx+22,top,cx+22,152,C.accent,2);
+  callout(ctx,"Glühfaden",256,44,cx+8,72);
+  callout(ctx,"Brücke",256,118,cx+10,SY);
+  text(ctx,on?"Schicht durchbrochen":"unter einer Isolierschicht",256,140,{size:12,align:"center",color:on?C.accent:C.sub});
+  callout(ctx,"Beinchen",256,178,cx+14,170);
+  // łańcuch 50 żarówek
+  const k=SH.n/(SH.n-n);
+  for(let r=0;r<5;r++){ const y=shY(r*10); poly(ctx,[[14,y],[346,y]],C.accent,1.5); }
+  for(let i=0;i<SH.n;i++) lamp(ctx,shX(i),shY(i),SH.r,i<n?2:1,{b:1+(k-1)*2,shunt:true});
+  text(ctx,n?`An jedem leuchtenden: ${Math.round((k-1)*100)}% mehr Spannung`:"Jedes leuchtende: genau richtige Spannung",180,338,{size:13.5,weight:700,align:"center",color:n>=5?C.bad:C.ink});
+  text(ctx,"Kette: 50 Lämpchen in Reihe",180,362,{size:12.5,align:"center",color:C.sub});
+}
+const slShunt=$("sl-shunt");
+function updShunt(){ const n=+slShunt.value;
+  $("ro-shunt").textContent=`Durchgebrannt: ${n} von 50`;
+  drawShunt($("cv-shunt"),n);
+  $("tx-shunt").textContent = n==0 ? "Alle Fäden sind heil. In jedem Lämpchen wartet die Brücke unter ihrer Isolierschicht, der Strom fließt durch die Fäden. Wisch über die Kette."
+    : n<=2 ? (n==1?"Ein Faden ist gerissen, und die Brücke hat den Weg geschlossen.":"Fäden sind gerissen, und die Brücken haben den Weg geschlossen.")+" Die Kette leuchtet weiter. Jedes leuchtende Lämpchen bekommt eine Spur mehr Spannung."
+    : n<=6 ? "Die Spannung teilt sich auf immer weniger Lämpchen auf. Die leuchtenden werden stärker belastet: Sie leuchten heller, werden heißer und verschleißen schneller."
+    : "Der Rest ist jetzt deutlich überlastet. Weitere brennen leichter durch, und versagt auch die Brücke, geht die ganze Kette aus."; }
+K.hot("cv-shunt",[{x:0,y:206,w:360,h:168,drag:{slider:"sl-shunt",axis:"x"},hides:["sl-shunt"],hint:"Wisch über die Kette: Mehr brennen durch"}]);
+K.bind("sl-shunt",updShunt); K.onShow["s-shunt"]=updShunt;
+
+// ---------- diody i sterownik ----------
+const LXS=Array.from({length:8},(_,i)=>118+i*31), LT=86, LB=134;
+function diode(ctx,x,down,color){ ctx.fillStyle=color; ctx.strokeStyle=color; ctx.lineWidth=2;
+  ctx.beginPath(); if(down){ ctx.moveTo(x-7,103); ctx.lineTo(x+7,103); ctx.lineTo(x,116); } else { ctx.moveTo(x-7,117); ctx.lineTo(x+7,117); ctx.lineTo(x,104); }
+  ctx.closePath(); ctx.fill(); ctx.beginPath(); const yb=down?117:103; ctx.moveTo(x-7,yb); ctx.lineTo(x+7,yb); ctx.stroke(); }
+function drawLed(cv,rev){ const ctx=setup(cv); if(!ctx) return;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=rev?C.ok:C.red; ctx.fill();
+  text(ctx,(rev?"Strom fließt nach oben: Grün leuchtet":"Strom fließt nach unten: Rot leuchtet").toUpperCase(),30,14,{size:12.5,weight:700});
+  poly(ctx,[[86,LT],[LXS[7],LT]],WIRE,2.5); poly(ctx,[[86,LB],[LXS[7],LB]],WIRE,2.5);
+  emboss(ctx,rr(12,62,76,96,14),C.shell,5);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(28,96,30,28,4));
+  for(let k=0;k<4;k++){ ctx.fillRect(24,100+k*6,4,2); ctx.fillRect(58,100+k*6,4,2); }
+  text(ctx,rev?"−":"+",76,LT,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,rev?"+":"−",76,LB,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,"Steuerung",50,174,{size:12.5,align:"center",color:C.sub});
+  LXS.forEach((x,i)=>{ const down=i%2==0, on=down!=rev, col=down?C.red:C.ok;
+    poly(ctx,[[x,LT],[x,LB]],WIRE,2);
+    if(on){ ctx.save(); ctx.shadowColor=col; ctx.shadowBlur=14; ctx.beginPath(); ctx.arc(x,110,12,0,7);
+      ctx.fillStyle=down?"rgba(229,72,61,.28)":"rgba(46,158,91,.28)"; ctx.fill(); ctx.restore(); }
+    else { ctx.beginPath(); ctx.arc(x,110,12,0,7); ctx.fillStyle="#EEF0F2"; ctx.fill(); }
+    diode(ctx,x,down,on?col:C.edge); });
+  if(rev){ arrow(ctx,110,LT,92,LT,C.accent,2.5); arrow(ctx,92,LB,110,LB,C.accent,2.5); } else { arrow(ctx,92,LT,110,LT,C.accent,2.5); arrow(ctx,110,LB,92,LB,C.accent,2.5); }
+  // legenda
+  const leg=(x,col,s)=>{ ctx.beginPath(); ctx.arc(x,200,5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s,x+11,200,{size:12.5,color:C.ink}); };
+  leg(40,C.red,"lässt nach unten durch"); leg(200,C.ok,"lässt nach oben durch");
+  text(ctx,"Das Dreieck zeigt die Durchlassrichtung der Diode",180,226,{size:12,align:"center",color:C.sub});
+}
+const dirOn=K.toggle("tg-dir",["Stromrichtung umkehren","Wieder zurückdrehen"],()=>updLed());
+function updLed(){ const rev=dirOn(); drawLed($("cv-led"),rev);
+  $("tx-led").textContent = rev
+    ? "Das Steuergerät hat den Strom umgedreht. Jetzt lassen ihn die umgekehrt eingebauten Dioden durch: Die grünen leuchten, die roten sind aus."
+    : "Der Strom fließt vom oberen zum unteren Draht. Nur die so eingebauten Dioden lassen ihn durch, also leuchten die roten."; }
+K.hot("cv-led",[{x:8,y:54,w:86,h:130,tap:()=>$("tg-dir").click(),hides:["tg-dir"],hint:"Tippe aufs Steuergerät: Strom umkehren"}]);
+K.onShow["s-led"]=updLed;
+
+// ---------- zasilacz ----------
+const SAFE_X1=350, safeXs=[150,195,240,285,330];
+function drawSafe(cv,psu){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,62,40,64,[82,106]);
+  const x0=psu?116:74, wy=x=>94+34*Math.sin(Math.PI*(x-x0)/(SAFE_X1-x0));
+  if(psu){ emboss(ctx,rr(56,70,60,48,9),C.shell,4); text(ctx,"Netzteil",86,94,{size:12,weight:700,align:"center"}); }
+  else { ctx.fillStyle=C.darkpart; ctx.fillRect(50,88,8,3); ctx.fillRect(50,98,8,3); emboss(ctx,rr(56,82,20,24,5),C.darkpart,3); }
+  ctx.beginPath(); for(let x=x0;x<=SAFE_X1;x+=2){ const y=wy(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=psu?C.ok:C.bad; ctx.lineWidth=2.5; ctx.stroke();
+  for(const x of safeXs) mini(ctx,x,wy(x)-2,1,{led:psu});
+  text(ctx,psu?"24 V im Kabel":"230 V im Kabel",232,36,{size:15,weight:800,align:"center",color:psu?C.ok:C.bad});
+  text(ctx,psu?"LED-Kette mit Netzteil":"Alte Kette direkt an der Steckdose",180,198,{size:12.5,align:"center",color:C.sub});
+}
+const psuOn=K.toggle("tg-psu",["Kette mit Netzteil zeigen","Alte Kette zeigen"],()=>updSafe());
+function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
+  $("tx-safe").textContent = p
+    ? "Das Netzteil senkt die Spannung. Im Kabel und an den Dioden sind es nur 24 V, also Kleinspannung."
+    : "Alte Kette: Im Kabel und in den Fassungen liegt die volle Netzspannung an, 230 V."; }
+K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Tippe: alte Kette oder Netzteil"}]);
+K.onShow["s-safe"]=updSafe;
+
+K.start();
+</script>
+</body></html>

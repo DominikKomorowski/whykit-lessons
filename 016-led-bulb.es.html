@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>La bombilla led</title>
+<script type="application/json" id="meta">{"number":16,"slug":"led-bulb","title":{"pl":"Żarówka LED","en":"LED bulb","es":"La bombilla led"},"release_date":"2026-12-16","icon":"lightbulb.led.fill","category":"Electrónica","tell":"Una bombilla incandescente es una estufa que, de paso, alumbra un poco."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #016 · Electrónica</p>
+  <h1>¿Cómo alumbran 8 W igual que 60 W?</h1>
+  <p>Una bombilla led toma del enchufe unos 8 vatios. Alumbra tanto como una incandescente de 60 W. Es más de 7 veces menos electricidad para la misma cantidad de luz.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Una bombilla incandescente de 60 W y una led de 8 W una junto a otra"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿En qué malgasta la incandescente la electricidad que la led no necesita? ¿Qué hace la led de otra manera?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Lleva dentro un espejo que concentra la luz</button>
+    <button class="opt" data-i="1">Produce luz sin ponerse al rojo blanco</button>
+    <button class="opt" data-i="2">Devuelve parte de la electricidad a la red</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del diodo.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-hot" hidden>
+  <h2>La incandescente es una resistencia que de paso alumbra</h2>
+  <p>En una bombilla incandescente, la corriente pasa por un hilo finísimo de wolframio (un metal muy difícil de fundir). El hilo se calienta a unos 1700–3000 °C (según la bombilla) y empieza a brillar como un atizador al rojo.</p>
+  <p>El problema es que un hilo caliente emite sobre todo infrarrojos, es decir, calor invisible. Menos del 5 % de la electricidad se convierte en luz que vemos.</p>
+  <div class="card"><canvas id="cv-hot" data-h="0.42" aria-label="En qué gasta la electricidad una incandescente: menos del 5 % en luz, el resto calor"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-diode" hidden>
+  <h2>El diodo: un electrón cae y suelta luz</h2>
+  <p>Un led es un diodo emisor de luz: un trocito de semiconductor (un material que conduce la corriente solo en ciertas condiciones). Tiene dos capas. En una hay electrones libres; en la otra, «huecos», es decir, sitios libres para electrones.</p>
+  <p>Los electrones están en un nivel de energía más alto que los huecos. Cuando un electrón pasa a un hueco, cae más abajo y suelta la diferencia de energía en forma de una porción de luz. Nada tiene que ponerse al rojo.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El diodo saca la luz directamente de la electricidad, sin calentar antes. Compruébalo en la gráfica." data-no="Tu respuesta: «{typ}». No es eso. La diferencia está en cómo se produce la luz: el diodo no tiene que calentar nada. Compruébalo en la gráfica."></div>
+  <div class="card"><canvas id="cv-diode" data-h="1.0" aria-label="Diodo: electrones, huecos y gráfica del brillo según el voltaje"></canvas></div>
+  <div class="center"><span class="readout" id="ro-diode">Voltaje: 0,0 V</span></div>
+  <input type="range" id="sl-diode" min="0" max="36" value="0" step="1" aria-label="Voltaje en el diodo">
+  <div class="scale"><span>0 V</span><span>1,8 V</span><span>3,6 V</span></div>
+  <p class="sub" id="tx-diode" style="min-height:6em">Arrastra el punto de la gráfica hacia la derecha para subir el voltaje del diodo azul.</p>
+  <details><summary>Más a fondo: de dónde sale el color</summary><div>
+    <p>El color de la luz depende de lo hondo que caiga el electrón. Y eso depende del material del diodo. Una caída grande da luz azul; una menor, verde; una aún menor, roja.</p>
+    <p>Por eso un diodo rojo empieza a brillar con menos voltaje que uno azul. Un diodo brilla en un solo color, no en blanco.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-white" hidden>
+  <h2>Luz blanca de un diodo azul</h2>
+  <p>El diodo de la bombilla brilla en azul. Se cubre con una capa de fósforo, un polvo que absorbe parte de la luz azul y la devuelve como amarilla.</p>
+  <p>Nuestro ojo ve la mezcla de luz azul y amarilla como blanca. Cuánto azul pasa y cuánto se vuelve amarillo depende del fósforo.</p>
+  <div class="card"><canvas id="cv-white" data-h="0.95" aria-label="Diodo azul bajo una capa de fósforo y el espectro de luz"></canvas></div>
+  <div class="center"><span class="readout" id="ro-white">Fósforo: 0%</span></div>
+  <input type="range" id="sl-white" min="0" max="100" value="0" aria-label="Grosor de la capa de fósforo">
+  <div class="scale"><span>nada</span><span>fina</span><span>gruesa</span></div>
+  <p class="sub" id="tx-white" style="min-height:6em">Desliza el dedo hacia arriba sobre el diodo para añadir fósforo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-inside" hidden>
+  <h2>Qué más hay dentro</h2>
+  <p>En el enchufe hay corriente alterna de 230 V: va en un sentido y en el otro, muchas veces por segundo. El diodo necesita unos pocos voltios y corriente en un solo sentido. Por eso en el casquillo hay una fuente de alimentación.</p>
+  <p>La fuente convierte la corriente alterna en continua y vigila que por los diodos pase una corriente constante. Bajo los diodos hay un disipador (una pieza de metal que se lleva el calor), porque el diodo también se calienta, aunque mucho menos que el hilo. Y un diodo caliente alumbra menos y se gasta antes.</p>
+  <div class="card"><canvas id="cv-inside" data-h="1.05" aria-label="Corte de una bombilla led: globo, diodos, disipador, fuente, rosca"></canvas></div>
+  <details><summary>Más a fondo: por qué al diodo no le gusta el calor</summary><div>
+    <p>Cuanto más caliente está el diodo, menos alumbra y menos vive. Así que hay que llevar el calor de los diodos al disipador y de ahí al aire.</p>
+    <p>Por eso una led metida en una lámpara pequeña y cerrada puede estropearse antes. La incandescente se calienta mucho más, pero al hilo no le molesta: tiene que estar caliente.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-compare" hidden>
+  <h2>Cuánta electricidad para el mismo brillo</h2>
+  <p>La cantidad de luz se mide en lúmenes (lm). Una incandescente da unos 13 lúmenes por cada vatio. Una buena led, unos 100.</p>
+  <div class="card"><canvas id="cv-compare" data-h="0.78" aria-label="Potencia de la incandescente y de la led con el mismo brillo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-compare">Brillo: 800 lm</span></div>
+  <input type="range" id="sl-compare" min="100" max="1600" value="800" step="50" aria-label="Brillo necesario en lúmenes">
+  <div class="scale"><span>100 lm</span><span>850 lm</span><span>1600 lm</span></div>
+  <p class="sub" id="tx-compare" style="min-height:6em">800 lm es el brillo de una incandescente de 60 W.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona una bombilla led. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Una sola pila</h2>
+  <p>Alguien conecta un diodo azul a una sola pila AA de 1,5 V. ¿Qué pasará?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Se encenderá, pero más flojo que en la bombilla</button>
+    <button class="opt">Se encenderá en rojo en vez de azul</button>
+    <button class="opt">No se encenderá, porque el voltaje es demasiado bajo</button>
+  </div>
+  <div class="fb" hidden data-ok="El diodo azul tiene un umbral de unos 2,5 V. Por debajo, los electrones no pasan a los huecos, así que no hay luz." data-no="Por debajo del umbral, unos 2,5 V en el diodo azul, los electrones no pasan a los huecos. No hay ni luz floja ni de otro color. El color depende del material, no del voltaje."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Menos polvo</h2>
+  <p>En una bombilla más barata la capa de fósforo es más fina. ¿Cómo será su luz?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Más azulada</button>
+    <button class="opt">Más amarillenta</button>
+    <button class="opt">Del mismo tono, solo más oscura</button>
+  </div>
+  <div class="fb" hidden data-ok="Una capa más fina convierte menos azul en amarillo. Sale más azul, así que la luz se vuelve más fría." data-no="El fósforo convierte el azul en amarillo. Si hay menos, pasa más azul sin cambiar, así que la luz es más azulada."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Lámpara cerrada</h2>
+  <p>Se ha enroscado una led en una lámpara pequeña y bien cerrada. El aire de dentro casi no se renueva. ¿Qué riesgo hay?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ninguno, porque la led no se calienta nada</button>
+    <button class="opt">Los diodos se sobrecalentarán y envejecerán antes</button>
+    <button class="opt">La bombilla empezará a alumbrar más de lo normal</button>
+  </div>
+  <div class="fb" hidden data-ok="El disipador no tiene dónde soltar el calor, así que los diodos se calientan cada vez más. Un diodo caliente alumbra menos y vive menos." data-no="La led se calienta menos que la incandescente, pero siempre genera algo de calor. En una lámpara cerrada el disipador no tiene dónde soltarlo, y un diodo caliente alumbra menos y vive menos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Calor en la mano</h2>
+  <p>Pones la mano unos centímetros bajo una incandescente de 60 W y luego bajo una led del mismo brillo. La incandescente calienta mucho más. ¿Por qué?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Convierte casi toda la electricidad en calor, no en luz</button>
+    <button class="opt">Da mucha más luz que la led</button>
+    <button class="opt">Su globo de vidrio retiene el calor dentro</button>
+  </div>
+  <div class="fb" hidden data-ok="En una incandescente, menos del 5 % de la electricidad se vuelve luz visible. El resto es sobre todo infrarrojo, que notas en la mano como calor." data-no="Las dos dan la misma luz. La diferencia es que la incandescente convierte en luz menos del 5 % de la electricidad y el resto sobre todo en infrarrojo, o sea, calor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>El doble de luz</h2>
+  <p>Necesitas 1600 lm, la luz que dan dos incandescentes de 60 W. Una led da unos 100 lm por vatio. ¿Cuántos vatios consumirá?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Unos 60 W</button>
+    <button class="opt">Unos 120 W</button>
+    <button class="opt">Unos 16 W</button>
+  </div>
+  <div class="fb" hidden data-ok="1600 lm divididos entre 100 lm por vatio son 16 W. Dos incandescentes gastarían juntas unos 120 W." data-no="Cuentan los lúmenes por vatio: 1600 lm entre 100 lm por vatio son unos 16 W. Los 120 W los gastarían dos incandescentes."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Los diodos rojos ya brillaban en 1962. Para uno azul brillante hubo que esperar hasta principios de los 90. Sin él no habría bombillas led blancas.</p>
+  <p>Por inventarlo, Isamu Akasaki, Hiroshi Amano y Shuji Nakamura recibieron en 2014 el Premio Nobel de Física.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. La bombilla led ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La incandescente alumbra con un hilo al rojo. Menos del 5 % de la electricidad se vuelve luz visible; el resto es sobre todo calor.</li>
+    <li>En el diodo, un electrón cae a un nivel de energía más bajo y suelta una porción de luz. Por debajo del voltaje umbral (unos 2,5 V en el azul) no brilla.</li>
+    <li>La luz blanca es un diodo azul bajo un fósforo amarillo. Menos fósforo da una luz más azulada.</li>
+    <li>La fuente da a los diodos una corriente constante y el disipador se lleva el calor. Un diodo sobrecalentado alumbra menos y vive menos.</li>
+    <li>Una incandescente da unos 13 lm por vatio; una led, unos 100 lm. Por eso 800 lm son 60 W o unos 8 W.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Temperatura del hilo (2000–3300 K, unos 1700–3000 °C), menos del 5 % de la potencia como luz visible, el resto sobre todo infrarrojo: en.wikipedia.org/wiki/Incandescent_light_bulb</p>
+    <p>Una incandescente de 60 W da unos 800 lm: energystar.gov/products/light_bulbs/learn-about-brightness</p>
+    <p>Bombilla led 8 W, 806 lm, equivalente a 60 W, 100 lm/W: ficha técnica Philips CorePro LEDbulb 8W 827 E27 (929002306262), signify.com; similar LEDVANCE LED STAR CLASSIC A 60 8,5 W, 806 lm: ledvance.com</p>
+    <p>Electrones y huecos, color según el material, voltaje umbral de los diodos azules (unos 2,5–3,7 V), led blanco = azul + fósforo amarillo, efecto del calor y disipador: en.wikipedia.org/wiki/Light-emitting_diode</p>
+    <p>Primer diodo rojo (1962), diodo azul brillante (1993) y Premio Nobel 2014 por el diodo azul: en.wikipedia.org/wiki/Light-emitting_diode; nobelprize.org/prizes/physics/2014/summary</p>
+    <p>Primer diodo emisor de luz roja (Nick Holonyak, General Electric, 1962): https://en.wikipedia.org/wiki/Nick_Holonyak</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const YEL="#F2C94C", GLASS="rgba(255,255,255,.6)";
+const pl=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- żarówka (zwykła albo LED) ----------
+function bulb(ctx,cx,cy,led){
+  const R=48;
+  // poświata
+  const g=ctx.createRadialGradient(cx,cy,10,cx,cy,R+22);
+  g.addColorStop(0,led?"rgba(255,248,225,.9)":"rgba(255,214,130,.85)"); g.addColorStop(1,"rgba(255,230,170,0)");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R+22,0,7); ctx.fill();
+  // klosz
+  const glass=new Path2D(); glass.arc(cx,cy,R,Math.PI*0.72,Math.PI*2.28);
+  glass.lineTo(cx+22,cy+66); glass.lineTo(cx-22,cy+66); glass.closePath();
+  ctx.fillStyle=led?"rgba(255,255,255,.85)":GLASS; ctx.fill(glass); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(glass);
+  if(led){ // radiator zamiast szklanej szyjki
+    const hs=new Path2D(); hs.moveTo(cx-32,cy+36); hs.lineTo(cx+32,cy+36); hs.lineTo(cx+22,cy+66); hs.lineTo(cx-22,cy+66); hs.closePath();
+    emboss(ctx,hs,C.metal,3);
+    ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; for(let y=cy+44;y<cy+64;y+=6){ ctx.beginPath(); ctx.moveTo(cx-26+(y-cy-36)*.3,y); ctx.lineTo(cx+26-(y-cy-36)*.3,y); ctx.stroke(); }
+    emboss(ctx,rr(cx-26,cy+28,52,6,2),"#C5CCD4",2);
+    for(let i=0;i<3;i++){ ctx.fillStyle=YEL; ctx.fill(rr(cx-17+i*13,cy+22,8,6,1.5)); }
+  } else {
+    ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(cx-6,cy+60); ctx.lineTo(cx-18,cy-2); ctx.moveTo(cx+6,cy+60); ctx.lineTo(cx+18,cy-2); ctx.stroke();
+    ctx.beginPath(); for(let i=0;i<=36;i++){ const x=cx-18+i, y=cy-2+Math.sin(i*1.4)*3.5; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.hot; ctx.lineWidth=2.4; ctx.stroke();
+  }
+  // trzonek z gwintem
+  emboss(ctx,rr(cx-20,cy+66,40,28,4),C.metal,3);
+  ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.2; for(let y=cy+72;y<cy+92;y+=6){ ctx.beginPath(); ctx.moveTo(cx-20,y); ctx.lineTo(cx+20,y+3); ctx.stroke(); }
+  emboss(ctx,rr(cx-8,cy+94,16,6,2),C.darkpart,2);
+}
+function heatWave(ctx,x,y0,y1){ ctx.beginPath(); for(let y=y0;y>=y1;y-=2){ const x2=x+Math.sin((y0-y)/6)*4; y==y0?ctx.moveTo(x2,y):ctx.lineTo(x2,y); }
+  ctx.strokeStyle="rgba(224,122,60,.75)"; ctx.lineWidth=2; ctx.lineCap="round"; ctx.stroke(); }
+
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"La misma luz",180,12,{size:13,weight:700,align:"center",color:C.sub});
+  const A=90, B=270, cy=82;
+  bulb(ctx,A,cy,false); bulb(ctx,B,cy,true);
+  for(const dx of [-64,64]) heatWave(ctx,A+dx,cy+20,cy-34);
+  text(ctx,"Incand.: 60 W",A,200,{size:14,weight:700,align:"center"});
+  text(ctx,"LED: 8 W",B,200,{size:14,weight:700,align:"center",color:C.accent});
+}
+
+// ---------- na co idzie prąd w zwykłej żarówce ----------
+function drawHot(cv){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"60 W: ADÓNDE VA LA ELECTRICIDAD",180,12,{size:12.5,weight:700,align:"center",color:C.sub});
+  const x=20,y=34,w=320,h=36, lw=Math.round(w*0.05);
+  inset(ctx,x-4,y-4,w+8,h+8,12);
+  ctx.fillStyle=YEL; ctx.fill(rr(x,y,lw,h,[8,0,0,8]));
+  ctx.fillStyle=C.hot; ctx.fill(rr(x+lw,y,w-lw,h,[0,8,8,0]));
+  callout(ctx,"Luz: menos del 5%",86,100,x+lw/2,y+h-4);
+  callout(ctx,"Resto: sobre todo calor",246,100,230,y+h-4);
+  text(ctx,"Hilo: unos 1700–3000 °C",180,136,{size:13,weight:600,align:"center",color:C.sub});
+}
+
+// ---------- dioda: próg napięcia ----------
+const VT=2.5, VMAX=3.6;
+const bright=v=> v<VT?0:Math.min(1,(Math.exp((v-VT)/0.4)-1)/(Math.exp((VMAX-VT)/0.4)-1));
+function drawDiode(cv,v){ const ctx=setup(cv); if(!ctx) return; const b=bright(v), on=b>0;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"El diodo brilla":"Poco voltaje: apagado").toUpperCase(),30,14,{size:12.5,weight:700});
+  // kostka półprzewodnika
+  const X0=24,X1=336,Y0=36,Y1=176,MID=180;
+  emboss(ctx,rr(X0,Y0,X1-X0,Y1-Y0,14),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(X0+8,Y0+8,MID-X0-10,Y1-Y0-16,10)); ctx.fill(rr(MID+2,Y0+8,X1-MID-10,Y1-Y0-16,10));
+  if(on){ ctx.fillStyle=`rgba(90,139,200,${.08+.32*b})`; ctx.fill(rr(X0+8,Y0+8,X1-X0-16,Y1-Y0-16,10)); }
+  // poziomy energii
+  const UP=86, LO=146;
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(44,UP); ctx.lineTo(200,UP); ctx.moveTo(160,LO); ctx.lineTo(316,LO); ctx.stroke();
+  // elektrony (pełne) i dziury (puste)
+  for(let i=0;i<6;i++){ ctx.beginPath(); ctx.arc(56+i*22,UP-8,6,0,7); ctx.fillStyle=C.accent; ctx.fill(); }
+  for(let i=0;i<6;i++){ ctx.beginPath(); ctx.arc(194+i*22,LO-8,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.5; ctx.stroke(); }
+  if(on){
+    arrow(ctx,180,UP+4,180,LO-18,C.ink,2);
+    // porcja światła: falka
+    ctx.save(); ctx.globalAlpha=.35+.65*b; ctx.beginPath();
+    const sx=192,sy=116,ex=262,ey=64, L=Math.hypot(ex-sx,ey-sy), ux=(ex-sx)/L, uy=(ey-sy)/L;
+    for(let s=0;s<=L-8;s+=1.5){ const o=Math.sin(s/4)*4; const x=sx+ux*s-uy*o, y=sy+uy*s+ux*o; s?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+    arrow(ctx,ex-ux*10,ey-uy*10,ex,ey,C.accent,2);
+    text(ctx,"luz",270,60,{size:12.5,weight:700,color:C.accent});
+  } else {
+    text(ctx,"los electrones no pasan",180,116,{size:12.5,weight:600,align:"center",color:C.sub});
+  }
+  text(ctx,"Capa con electrones",102,192,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Capa con huecos",258,192,{size:12.5,align:"center",color:C.sub});
+  // wykres jasności od napięcia
+  const PY0=208, PH=146; inset(ctx,8,PY0,344,PH,16);
+  const gx0=46,gx1=330,gy0=PY0+30,gy1=PY0+PH-30, vx=u=>gx0+u/VMAX*(gx1-gx0), by=q=>gy1-q*(gy1-gy0);
+  text(ctx,"BRILLO",22,PY0+16,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,gy0); ctx.lineTo(gx0,gy1); ctx.lineTo(gx1,gy1); ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(vx(VT),gy0); ctx.lineTo(vx(VT),gy1); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"umbral aprox. 2,5 V",vx(VT)-6,PY0+16,{size:12.5,weight:600,align:"right",color:C.sub});
+  ctx.beginPath(); for(let u=0;u<=VMAX+1e-9;u+=0.02){ const x=vx(u),y=by(bright(u)); u?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(vx(v),by(b),6,0,7); ctx.fillStyle=on?C.accent:C.darkpart; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"0 V",gx0,gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"3,6 V",gx1,gy1+16,{size:12.5,align:"right",color:C.sub});
+  text(ctx,"voltaje",188,gy1+16,{size:12.5,align:"center",color:C.sub});
+  return b;
+}
+
+// ---------- luminofor: barwa światła ----------
+const conv=t=>1-Math.exp(-2.2*t);
+function mixColor(f){ const B=[60,110,255], Y=[255,205,70]; const c=B.map((x,i)=>x*(1-f)+Y[i]*f*1.15); const m=Math.max(...c);
+  return c.map(x=>Math.round(x/m*255)); }
+function colorName(f){ return f<0.25?"azul":f<0.45?"blanco frío":f<0.7?"blanco":"blanco cálido"; }
+function drawWhite(cv,t){ const ctx=setup(cv); if(!ctx) return; const f=conv(t), th=Math.round(t*44), col=mixColor(f);
+  // obudowa i dioda
+  const CX=150, CHIP_Y=148;
+  emboss(ctx,rr(CX-80,CHIP_Y+16,160,20,5),C.darkpart,3);
+  ctx.fillStyle=C.accent; ctx.fill(rr(CX-22,CHIP_Y,44,16,3));
+  if(th>0){ ctx.fillStyle="rgba(242,201,76,.85)"; ctx.fill(rr(CX-52,CHIP_Y-th,104,th+16,[8,8,0,0])); ctx.fillStyle=C.accent; ctx.fill(rr(CX-22,CHIP_Y,44,16,3)); }
+  // promienie: niebieskie przechodzą, część zamienia się na żółte
+  const top=CHIP_Y-th-6, N=5;
+  for(let i=0;i<N;i++){ const a=-Math.PI/2+(i-2)*0.32, x1=CX+(i-2)*14, y1=top, len=Math.min(70,top-30);
+    const ord=[2,0,4,1,3].indexOf(i); const isY=th>0 && (ord+0.5)/N<f;
+    arrow(ctx,x1,y1,x1+Math.cos(a)*len,y1+Math.sin(a)*len,isY?"#D9A520":C.accent,2.5); }
+  callout(ctx,"Diodo azul",62,192,CX-14,CHIP_Y+8);
+  if(th>0) callout(ctx,"Fósforo",48,96,CX-46,CHIP_Y-th/2);
+  // barwa wyjściowa
+  ctx.beginPath(); ctx.arc(300,92,34,0,7); ctx.fillStyle=`rgb(${col})`; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke();
+  text(ctx,"Tono:",300,142,{size:12.5,align:"center",color:C.sub});
+  text(ctx,colorName(f),300,160,{size:12.5,weight:700,align:"center"});
+  // widmo
+  const PY0=210, PH=128; inset(ctx,8,PY0,344,PH,16);
+  text(ctx,"LO QUE SALE",22,PY0+16,{size:12.5,weight:700,color:C.sub});
+  const gx0=30,gx1=330,gy1=PY0+PH-30,gh=62, wx=l=>gx0+(l-400)/300*(gx1-gx0);
+  const blue=l=>(1-f)*Math.exp(-(((l-450)/12)**2)), yel=l=>f*0.75*Math.exp(-(((l-565)/55)**2));
+  for(const [fn,c] of [[yel,"rgba(242,201,76,.9)"],[blue,"rgba(90,139,200,.9)"]]){ ctx.beginPath(); ctx.moveTo(wx(400),gy1);
+    for(let l=400;l<=700;l+=2) ctx.lineTo(wx(l),gy1-fn(l)*gh); ctx.lineTo(wx(700),gy1); ctx.closePath(); ctx.fillStyle=c; ctx.fill(); }
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,gy1); ctx.lineTo(gx1,gy1); ctx.stroke();
+  text(ctx,"azul",wx(450),gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"amarillo",wx(575),gy1+16,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"rojo",wx(660),gy1+16,{size:12.5,align:"center",color:C.sub});
+  return f;
+}
+
+// ---------- przekrój żarówki LED ----------
+function drawInside(cv){ const ctx=setup(cv); if(!ctx) return; const cx=180;
+  const dome=new Path2D(); dome.arc(cx,112,82,Math.PI*0.86,Math.PI*2.14); dome.closePath();
+  ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill(dome); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(dome);
+  // płytka z diodami
+  emboss(ctx,rr(cx-70,158,140,10,3),"#C5CCD4",2);
+  for(let i=0;i<5;i++){ ctx.fillStyle=YEL; ctx.fill(rr(cx-58+i*26,150,12,8,2)); }
+  // radiator
+  const hs=new Path2D(); hs.moveTo(cx-78,170); hs.lineTo(cx+78,170); hs.lineTo(cx+50,252); hs.lineTo(cx-50,252); hs.closePath();
+  emboss(ctx,hs,C.metal,4);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(cx-38,178,76,70,8));
+  // zasilacz
+  emboss(ctx,rr(cx-30,186,60,56,4),"#7FA88A",2);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(cx-22,194,14,10,2)); ctx.fill(rr(cx+4,194,18,18,3));
+  ctx.beginPath(); ctx.arc(cx-12,224,8,0,7); ctx.fillStyle="#3E4650"; ctx.fill();
+  ctx.fillStyle=C.shell; ctx.fill(rr(cx+6,220,12,16,2));
+  // gwint
+  emboss(ctx,rr(cx-34,254,68,50,5),C.metal,3);
+  ctx.strokeStyle="rgba(94,104,118,.4)"; ctx.lineWidth=1.4; for(let y=262;y<300;y+=8){ ctx.beginPath(); ctx.moveTo(cx-34,y); ctx.lineTo(cx+34,y+4); ctx.stroke(); }
+  emboss(ctx,rr(cx-12,306,24,8,2),C.darkpart,2);
+  // ciepło z radiatora
+  for(const y of [196,222]) arrow(ctx,cx+70,y,cx+98,y+6,C.hot,2);
+  callout(ctx,"Globo",48,52,cx-62,72);
+  callout(ctx,"Diodos led",52,134,cx-52,152);
+  callout(ctx,"Fuente",48,214,cx-30,210);
+  callout(ctx,"Rosca",56,282,cx-34,280);
+  callout(ctx,"Disipador",306,160,cx+66,178);
+  text(ctx,"calor",cx+104,246,{size:12.5,weight:600,color:C.hot});
+  text(ctx,"Corriente: rosca → fuente → diodos",180,340,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Calor: diodos → disipador → aire",180,360,{size:12.5,align:"center",color:C.sub});
+}
+
+// ---------- porównanie mocy ----------
+const EFF_INC=800/60, EFF_LED=100, PMAX=1600/EFF_INC;
+const fmtW=p=>p<10&&Math.abs(p-Math.round(p))>0.05?pl(p):String(Math.round(p));
+function drawCompare(cv,lm){ const ctx=setup(cv); if(!ctx) return; const pi=lm/EFF_INC, pd=lm/EFF_LED;
+  const x=16,w=328;
+  const row=(y,label,p,col,lcol)=>{ text(ctx,label,x+4,y,{size:13,weight:700,color:lcol});
+    text(ctx,`${fmtW(p)} W`,x+w-4,y,{size:13,weight:700,align:"right",color:lcol});
+    inset(ctx,x,y+14,w,30,10); const bw=Math.max(6,(w-8)*p/PMAX); ctx.fillStyle=col; ctx.fill(rr(x+4,y+18,bw,22,7)); };
+  row(14,"Incandescente",pi,C.hot,C.ink);
+  row(80,"Bombilla led",pd,C.accent,C.accent);
+  const PY0=148,PH=124; inset(ctx,8,PY0,344,PH,16);
+  text(ctx,"TRAS 1000 HORAS DE LUZ",22,PY0+18,{size:12.5,weight:700,color:C.sub});
+  text(ctx,`${fmtW(pi)} kWh`,95,PY0+58,{size:24,weight:800,align:"center",color:C.hot});
+  text(ctx,"incand.",95,PY0+88,{size:12.5,align:"center",color:C.sub});
+  text(ctx,`${fmtW(pd)} kWh`,265,PY0+58,{size:24,weight:800,align:"center",color:C.accent});
+  text(ctx,"LED",265,PY0+88,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"kWh: lo que marca el contador",180,PY0+110,{size:12.5,align:"center",color:C.sub});
+}
+
+// ---------- ekrany ----------
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+K.onShow["s-hot"]=()=>drawHot(document.getElementById("cv-hot"));
+
+const slDiode=document.getElementById("sl-diode"); let wasOn=false;
+function updDiode(){ const v=slDiode.value/10; document.getElementById("ro-diode").textContent=`Voltaje: ${pl(v)} V`;
+  const b=drawDiode(document.getElementById("cv-diode"),v); if(b===undefined) return; const on=b>0;
+  if(on!==wasOn) haptic("selection"); wasOn=on;
+  document.getElementById("tx-diode").textContent = !on
+    ? (v<0.05 ? "Arrastra el punto de la gráfica hacia la derecha para subir el voltaje del diodo azul." : "Poco voltaje. Los electrones no tienen suficiente energía para pasar a la otra capa, así que el diodo está apagado. No brilla ni un poco.")
+    : b<0.3 ? "Umbral superado. Los electrones pasan a los huecos y en cada caída nace una porción de luz azul."
+    : v<3.35 ? "Un poco más arriba y la corriente crece muy rápido, y con ella el brillo. Un pequeño cambio de voltaje da un gran cambio de corriente."
+    : "Con aún más voltaje, la corriente se dispararía tanto que el diodo se sobrecalentaría. Por eso en la bombilla algo tiene que controlar la corriente."; }
+K.hot("cv-diode",[{x:8,y:208,w:344,h:146,drag:{slider:"sl-diode",axis:"x"},hides:["sl-diode"],hint:"Arrastra el punto"}]);
+K.bind("sl-diode",updDiode); K.onShow["s-diode"]=updDiode;
+
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-white",[{x:84,y:84,w:132,h:104,drag:dragY("sl-white",148,104),hides:["sl-white"],hint:"Desliza hacia arriba"}]);
+const slWhite=document.getElementById("sl-white"); let lastName="";
+function updWhite(){ const t=slWhite.value/100; document.getElementById("ro-white").textContent=`Fósforo: ${slWhite.value}%`;
+  const f=drawWhite(document.getElementById("cv-white"),t); if(f===undefined) return; const n=colorName(f);
+  if(lastName&&n!==lastName) haptic("selection"); lastName=n;
+  document.getElementById("tx-white").textContent = t<0.02
+    ? "Sin fósforo sale solo luz azul. En el espectro hay un pico estrecho."
+    : f<0.45 ? "El fósforo convierte parte del azul en amarillo. Aún queda mucho azul, así que la luz parece fría."
+    : f<0.7 ? "El azul y el amarillo se mezclan en la proporción justa y el ojo ve blanco. Así es la luz de una bombilla led blanca típica."
+    : "Una capa gruesa convierte casi todo el azul en amarillo. La luz se vuelve amarillenta."; }
+K.bind("sl-white",updWhite); K.onShow["s-white"]=updWhite;
+
+K.onShow["s-inside"]=()=>drawInside(document.getElementById("cv-inside"));
+
+const slCmp=document.getElementById("sl-compare");
+function updCompare(){ const lm=+slCmp.value; document.getElementById("ro-compare").textContent=`Brillo: ${lm} lm`;
+  drawCompare(document.getElementById("cv-compare"),lm);
+  const pi=lm/EFF_INC, pd=lm/EFF_LED;
+  document.getElementById("tx-compare").textContent = lm==800
+    ? "800 lm es el brillo de una incandescente de 60 W. Una led da lo mismo con unos 8 W. Arrastra las barras de lado para cambiar el brillo."
+    : `Para ${lm} lm, una incandescente necesita unos ${fmtW(pi)} W y una led unos ${fmtW(pd)} W. Con cualquier brillo, la led consume más de 7 veces menos.`; }
+K.hot("cv-compare",[{x:8,y:6,w:344,h:132,drag:{slider:"sl-compare",axis:"x"},hides:["sl-compare"],hint:"Arrastra las barras"}]);
+K.bind("sl-compare",updCompare); K.onShow["s-compare"]=updCompare;
+
+K.start();
+</script>
+</body></html>

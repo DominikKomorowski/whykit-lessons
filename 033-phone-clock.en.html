@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>How does your phone know the exact time?</title>
+<script type="application/json" id="meta">{"number":33,"slug":"phone-clock","title":{"pl":"Skąd telefon zna dokładny czas?","en":"How does your phone know the exact time?"},"release_date":"2027-01-01","icon":"clock.fill","category":"Electronics","tell":"Every so often your phone's clock quietly sets itself by atomic clocks."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #033 · Electronics</p>
+  <h1>How does your phone know the exact time?</h1>
+  <p>At midnight on New Year's Eve, phones all over town show 00:00 at almost the same moment. Kitchen clocks, though, are often a few minutes apart. How do phones manage it?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Three phones counting down to midnight"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Count down</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>How does your phone know exactly what time it is?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">It has an atomic clock inside</button>
+    <button class="opt" data-i="1">It keeps time on its own, without any error</button>
+    <button class="opt" data-i="2">It asks for the time over the network</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with atomic clocks.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-quartz" hidden>
+  <h2>The phone's own clock</h2>
+  <p>Inside your phone, just like in an ordinary watch, a quartz crystal is ticking. It vibrates about 32 thousand times a second, and a tiny electronic circuit counts the vibrations.</p>
+  <p>Quartz is accurate, but not perfect. A typical quartz watch can gain or lose ten to twenty seconds in a month. A phone's clock has a similar crystal. It can drift by as much as several tens of seconds a month, especially in cold or heat. A phone relying only on itself could be a few minutes out after a year.</p>
+  <div class="card"><canvas id="cv-quartz" data-h="0.68" aria-label="The phone's clock and the true time drift apart as the days go by"></canvas></div>
+  <div class="center"><span class="readout" id="ro-quartz">Not reset for: 30 days</span></div>
+  <input type="range" id="sl-quartz" min="0" max="360" step="5" value="30" aria-label="Number of days without setting the clock">
+  <div class="scale"><span>0</span><span>6 months</span><span>1 year</span></div>
+  <p class="sub" id="tx-quartz" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">This assumes 15 seconds a month. The real error depends on the individual device and on temperature.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-atomic" hidden>
+  <h2>The atomic clock</h2>
+  <p>The most accurate clocks count the vibrations of atoms. In a caesium clock, microwaves, a kind of radio wave, are shone on caesium atoms. The atoms absorb them most strongly when the wave oscillates at one precise rate. That rate is the standard.</p>
+  <p>Since 1967, a second has been defined as 9,192,631,770 oscillations of this wave. All caesium atoms are identical, so the standard is the same in every country.</p>
+  <p>Clocks like these run in laboratories around the world. Their readings are averaged into a single world time, UTC (Coordinated Universal Time). Polish time is UTC plus one hour in winter and plus two in summer.</p>
+  <p>Your phone gets UTC from the network and adds the hours for its time zone itself.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. Your phone has no atomic clock, but every so often it gets the time over the network from clocks kept in step with atomic ones." data-no="Your guess: “{typ}”. Not quite. An atomic clock is too expensive and power-hungry for a phone, and quartz on its own drifts. Every so often your phone asks clocks on the network, which are set by atomic clocks."></div>
+  <div class="card"><canvas id="cv-atomic" data-h="0.84" aria-label="The chain: atomic clocks, time servers, phone"></canvas></div>
+  <button class="chip" id="tg-atomic" aria-pressed="false">Send the time to the phone</button>
+  <details><summary>Deeper: how accurate are atomic clocks?</summary><div>
+    <p>The American caesium clock NIST-F2, unveiled in 2014, was designed not to gain or lose even a second in 300 million years.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-ntp" hidden>
+  <h2>Asking over the internet</h2>
+  <p>Your phone asks a time server (a computer on the internet that gives out the exact time): what time is it? The server replies. The catch is that the reply has to travel across the network, which takes a moment. By the time it arrives, it's already a bit “stale”.</p>
+  <p>So your phone measures how long the whole round trip took. It assumes the journey back took half of that, and adds that half to the time in the reply. This is how NTP (Network Time Protocol, a set of rules for sharing time over a network) works.</p>
+  <div class="card"><canvas id="cv-ntp" data-h="0.78" aria-label="The phone sends a question to a time server and gets the answer after the travel time"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-ntp">Round trip: 80 ms</span></div>
+  <input type="range" id="sl-ntp" min="10" max="400" step="10" value="80" aria-label="Travel time of the question and the answer">
+  <div class="scale"><span>10 ms</span><span>200 ms</span><span>400 ms</span></div>
+  <p class="sub" id="tx-ntp" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">ms stands for millisecond, a thousandth of a second. Your phone also gets the time from the mobile network.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-gps" hidden>
+  <h2>Clocks on satellites</h2>
+  <p>GPS satellites carry atomic clocks and constantly broadcast their time. Some phones can use it to correct their own clock.</p>
+  <p>The same time is used to work out your position. The phone measures how long the signal from each satellite took to arrive. From those times it calculates where you are.</p>
+  <p>The signal travels at the speed of light, about 300 m in one microsecond (a millionth of a second). If a satellite's clock were out by a microsecond and nobody corrected it, the distance to it would be wrong by about 300 m. That's why satellite clocks are constantly checked from Earth.</p>
+  <div class="card"><canvas id="cv-gps" data-h="0.84" aria-label="A map of a neighbourhood and a circle showing how many metres out the distance to the satellite is"></canvas></div>
+  <div class="center"><span class="readout" style="text-transform:none" id="ro-gps">Satellite clock error: 0.1 µs</span></div>
+  <input type="range" id="sl-gps" min="0" max="100" step="5" value="10" aria-label="Satellite clock error in microseconds">
+  <div class="scale"><span>0</span><span>0.5 µs</span><span>1 µs</span></div>
+  <p class="sub" id="tx-gps" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">µs means microsecond. The drawing is simplified: a real receiver uses at least four satellites and also works out its own clock's error.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 short questions about how phones tell the time. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A year in a drawer</h2>
+  <p>An old phone has spent a year in a drawer, plugged into its charger, but with no SIM card, no internet and no GPS. What will its clock show?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The exact time, because quartz always vibrates at the same rate</button>
+    <button class="opt">A time that may be a few minutes out, because nothing has corrected it</button>
+    <button class="opt">00:00, because without a network the clock stops and waits for a signal</button>
+  </div>
+  <div class="fb" hidden data-ok="Quartz can drift by seconds, even tens of seconds, a month. With no network nobody corrects it, so after a year it can add up to minutes." data-no="A clock without a network doesn't stop, but quartz isn't perfect. It drifts by seconds, even tens of seconds, a month, so after a year it can add up to minutes."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A slow network</h2>
+  <p>The question to a time server and its answer took 200 ms in total. The server replied “12:00:00.000”. What time will the phone set?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">About 12:00:00.100, because it adds half the round trip, or 100 ms</button>
+    <button class="opt">Exactly 12:00:00.000, because a time server is never wrong</button>
+    <button class="opt">About 12:00:00.200, because it adds the whole round trip</button>
+  </div>
+  <div class="fb" hidden data-ok="The answer took about half the round trip to reach the phone, so about 100 ms. The phone adds those 100 ms." data-no="Only the answer's journey to the phone matters. The phone assumes it's half the round trip, so it adds 100 ms."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>Two countries, one time</h2>
+  <p>An atomic clock in Poland and one in Japan measure out almost identical seconds. Why?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Because they exchange a radio signal every second</button>
+    <button class="opt">Because both have the same type of quartz crystal inside</button>
+    <button class="opt">Because all caesium atoms are identical</button>
+  </div>
+  <div class="fb" hidden data-ok="A second is 9,192,631,770 oscillations of the wave that caesium atoms absorb most strongly. Every caesium atom is the same, so the wave and the second come out the same in every country." data-no="Every quartz crystal vibrates a little differently, and no signal is needed here. The standard is the caesium atom, and those are identical everywhere."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A late satellite</h2>
+  <p>The clock on one GPS satellite is out by two microseconds and nobody has corrected it. How far out will the distance to it be?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">About 2 metres, because one microsecond is one metre</button>
+    <button class="opt">About 600 metres, because the signal travels about 300 m in a microsecond</button>
+    <button class="opt">Not at all, because distance comes from signal strength, not time</button>
+  </div>
+  <div class="fb" hidden data-ok="The signal travels at the speed of light, about 300 m in a microsecond. Two microseconds means an error of about 600 m." data-no="The distance comes from the signal's flight time. It travels about 300 m in a microsecond, so two microseconds means an error of about 600 m."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A trip to London</h2>
+  <p>In winter you fly from Warsaw to London, which is on UTC. After landing, your phone moves itself back by an hour. How does it know?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">It gets UTC from the network and knows how much to add locally</button>
+    <button class="opt">Back in Poland it noted how long the flight would take and turned itself back an hour</button>
+    <button class="opt">The time server in London has its clock set an hour behind</button>
+  </div>
+  <div class="fb" hidden data-ok="What's shared is UTC. A time zone is just an offset: in Poland in winter it's UTC plus one hour, in London in winter it's plain UTC." data-no="The length of the flight tells the phone nothing here, and time servers all over the world give the same UTC. A time zone is just an offset: in winter it's plus one hour in Poland and zero in London."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The Earth spins a little unevenly. To keep atomic clock time in step with the Earth's rotation, one second is added now and then, known as a leap second. Since 1972, 27 have been added, the last at the end of 2016. In October 2026 it was decided that from 20 May 2027 there will be practically no more leap seconds.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know how your phone knows the time."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Your phone has a quartz clock that drifts by seconds or tens of seconds a month, so every so often it sets itself.</li>
+    <li>A second is 9,192,631,770 oscillations of the wave that caesium atoms absorb most strongly. Atomic clocks give a shared time, UTC, and time zones are offsets from it.</li>
+    <li>Over the internet, your phone adds half the round-trip time to the server's answer (NTP).</li>
+    <li>Your phone learns its time zone from the mobile network or from its location and applies it to UTC.</li>
+    <li>GPS satellites broadcast time from atomic clocks. A satellite clock error of 1 µs means a distance error of about 300 m.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Quartz watch: 32,768 Hz crystal, accuracy around ±15 s a month, temperature dependence: https://en.wikipedia.org/wiki/Quartz_clock; 32 kHz crystals in electronics, drift about 20 ppm (about 50 s a month): https://docs.silabs.com/wiseconnect/4.1.0/wifi-siwg917-rtc-management/rtc-drift-management</p>
+    <p>1967 definition of the second: 9,192,631,770 periods of caesium-133 radiation: https://en.wikipedia.org/wiki/Second; how a caesium clock works (microwaves tuned to absorption by caesium): https://en.wikipedia.org/wiki/Atomic_clock; time zone set automatically from location: https://support.apple.com/HT203483</p>
+    <p>UTC from atomic clocks around the world: https://en.wikipedia.org/wiki/Coordinated_Universal_Time; time in Poland UTC+1 in winter and UTC+2 in summer: https://en.wikipedia.org/wiki/Time_in_Poland; London on UTC in winter: https://en.wikipedia.org/wiki/Time_in_the_United_Kingdom</p>
+    <p>NIST-F2: one second in 300 million years: https://en.wikipedia.org/wiki/NIST-F2; miniature atomic clocks, their price and power consumption: https://en.wikipedia.org/wiki/Chip-scale_atomic_clock; https://physicsworld.com/a/atomic-clock-is-smallest-on-the-market/</p>
+    <p>NTP: measuring the round-trip time, half taken as the delay: https://en.wikipedia.org/wiki/Network_Time_Protocol; time and time zone from the mobile network (NITZ): https://en.wikipedia.org/wiki/NITZ; where a phone gets the time (internet, mobile network, satellites): https://source.android.com/docs/core/connect/time-source; https://source.android.com/docs/core/connect/time/gnss-time-detection</p>
+    <p>GPS: satellites with atomic clocks, position from signal flight times: https://en.wikipedia.org/wiki/Global_Positioning_System; speed of light 299,792,458 m/s: https://en.wikipedia.org/wiki/Speed_of_light</p>
+    <p>Leap seconds: 27 since 1972, the last on 31 December 2016, decision of October 2026 (from 20 May 2027 time without leap seconds): https://en.wikipedia.org/wiki/Leap_second; https://www.euronews.com/next/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const SCR="#1F2633", GLOW="#9CC0FF";
+function phone(ctx,x,y,w,h,label,col){ emboss(ctx,rr(x,y,w,h,14),"#3A414C",4); ctx.fillStyle=SCR; ctx.fill(rr(x+5,y+8,w-10,h-16,10));
+  ctx.fillStyle="#3A414C"; ctx.fill(rr(x+w/2-10,y+3,20,4,2));
+  text(ctx,label,x+w/2,y+h/2,{size:w>80?20:15,weight:800,align:"center",mono:true,color:col||"#FFFFFF"}); }
+const pad=n=>String(n).padStart(2,"0");
+const hms=s=>{ s=((s%86400)+86400)%86400; return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(Math.floor(s%60)); };
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const t=86398+Math.floor(p*2.999);
+  [[24,40],[136,26],[248,40]].forEach(([x,y],i)=>{ const s=t+(i==1?0:0); phone(ctx,x,y,88,150,hms(s).slice(0,5),s>=86400?"#F5C02A":"#FFFFFF");
+    text(ctx,":"+pad((s%86400+86400)%86400%60),x+44,y+108,{size:13,align:"center",mono:true,color:"#8A93A3"}); });
+  if(p>=1){ ctx.fillStyle="#F5C02A"; [[60,24],[180,14],[300,24]].forEach(([x,y])=>{ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); });
+    text(ctx,"Happy New Year!",180,212,{size:13,weight:800,align:"center",color:C.accent}); } }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const t0=performance.now(); let last=-1;
+  const step=now=>{ const f=clamp((now-t0)/2400,0,1); hookP=f; const sec=Math.floor(f*2.999); if(sec!=last){ last=sec; haptic(sec==2?"success":"light"); } drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Count down","Start over"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tap to count down to midnight"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- kwarc ----------
+const DRIFT=15/30; // s na dzień
+function dial(ctx,cx,cy,r,sec,col,label){ const d=new Path2D(); d.arc(cx,cy,r,0,7); emboss(ctx,d,C.shell,4);
+  ctx.beginPath(); ctx.arc(cx,cy,r-8,0,7); ctx.fillStyle="#F4F3EF"; ctx.fill();
+  for(let k=0;k<12;k++){ const a=k/12*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx+(r-12)*Math.sin(a),cy-(r-12)*Math.cos(a)); ctx.lineTo(cx+(r-18)*Math.sin(a),cy-(r-18)*Math.cos(a)); ctx.strokeStyle=C.sub; ctx.lineWidth=2; ctx.stroke(); }
+  const am=(sec/3600)%1*Math.PI*2, as=(sec%60)/60*Math.PI*2;
+  ctx.lineCap="round"; ctx.strokeStyle=C.ink; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-26)*Math.sin(am),cy-(r-26)*Math.cos(am)); ctx.stroke();
+  ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+(r-14)*Math.sin(as),cy-(r-14)*Math.cos(as)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,4,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,label,cx,cy+r+20,{size:12.5,weight:700,align:"center",color:col}); }
+function drawQuartz(cv,d){ const ctx=setup(cv); if(!ctx) return; const err=d*DRIFT, base=12*3600;
+  dial(ctx,96,108,74,base,C.ok,"True time");
+  dial(ctx,264,108,74,base+err,d==0?C.ok:C.bad,"Phone offline");
+  const e=err<60?Math.round(err)+" s":(err/60).toFixed(1)+" min";
+  text(ctx,d==0?"in sync":"gap: "+e,180,232,{size:13.5,weight:800,align:"center",color:d==0?C.ok:C.bad});
+}
+function updQuartz(){ const d=+$("sl-quartz").value, err=d*DRIFT;
+  $("ro-quartz").textContent="Not reset for: "+d+" days";
+  $("tx-quartz").textContent=d==0?"Just set: the phone's clock matches the true time.":err<60?`After ${d} days the gap is about ${Math.round(err)} s. Small, but it grows every day.`:`After ${d} days it adds up to about ${(err/60).toFixed(1)} min. That's why your phone sets itself every so often.`;
+  drawQuartz($("cv-quartz"),d); }
+K.hot("cv-quartz",[{x:0,y:0,w:360,h:245,drag:{slider:"sl-quartz",axis:"x"},hint:"Swipe right: the days go by"}]);
+K.bind("sl-quartz",updQuartz); K.onShow["s-quartz"]=updQuartz;
+
+// ---------- łańcuch czasu ----------
+let atP=0, atRaf=0;
+function node(ctx,x,y,w,h,t1,t2,on){ emboss(ctx,rr(x,y,w,h,14),on?"#DCE7F5":C.shell,4); text(ctx,t1,x+w/2,y+h/2-8,{size:13,weight:800,align:"center"}); text(ctx,t2,x+w/2,y+h/2+10,{size:12,align:"center",color:C.sub}); }
+function drawAtomic(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  node(ctx,14,20,150,64,"Atomic clocks","laboratories",p>0);
+  node(ctx,196,20,150,64,"UTC","shared standard",p>.25);
+  node(ctx,14,160,150,64,"Time servers","on the internet",p>.5);
+  node(ctx,196,160,150,64,"Mobile network","masts",p>.5);
+  phone(ctx,150,232,60,40,"",null);
+  const ar=(x1,y1,x2,y2,t)=>{ const f=clamp(t,0,1); if(f<=0) return; arrow(ctx,x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),C.accent,2.5); };
+  ar(166,52,192,52,p/.25); ar(250,88,110,154,(p-.25)/.25); ar(270,88,270,154,(p-.25)/.25);
+  ar(110,228,146,248,(p-.5)/.3); ar(250,228,214,248,(p-.5)/.3);
+  if(p>=1){ ctx.fillStyle=SCR; ctx.fill(rr(155,240,50,24,6)); text(ctx,"12:00",180,252,{size:12,weight:800,align:"center",mono:true,color:GLOW}); }
+  text(ctx,p>=1?"phone is set":"",180,288,{size:13,weight:700,align:"center",color:C.accent}); }
+function animAt(on){ cancelAnimationFrame(atRaf); const cv=$("cv-atomic");
+  if(!on||K.reduced()||$("s-atomic").hidden){ atP=on?1:0; drawAtomic(cv,atP); return; }
+  const t0=performance.now();
+  const step=now=>{ atP=clamp((now-t0)/1800,0,1); drawAtomic(cv,atP); if(atP<1) atRaf=requestAnimationFrame(step); else haptic("success"); };
+  atRaf=requestAnimationFrame(step); }
+const atOn=K.toggle("tg-atomic",["Send time to phone","Start over"],on=>animAt(on));
+K.hot("cv-atomic",[{x:0,y:0,w:360,h:302,tap:()=>$("tg-atomic").click(),hides:["tg-atomic"],hint:"Tap to send the time"}]);
+K.onShow["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; drawAtomic($("cv-atomic"),atP); };
+K.onHide["s-atomic"]=()=>{ cancelAnimationFrame(atRaf); atP=atOn()?1:0; };
+
+// ---------- NTP ----------
+function drawNtp(cv,rt){ const ctx=setup(cv); if(!ctx) return; const half=rt/2;
+  // osie czasu
+  const xP=84, xS=300, y0=50, y1=230, Y=ms=>lerp(y0,y1,ms/440);
+  text(ctx,"Phone",xP,24,{size:13,weight:800,align:"center"}); text(ctx,"Time server",xS,24,{size:13,weight:800,align:"center"});
+  for(const x of [xP,xS]){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1+12); ctx.stroke(); }
+  arrow(ctx,xP+4,Y(0),xS-4,Y(half),C.sub,2.2); text(ctx,"What time is it?",(xP+xS)/2,Y(0)-12,{size:12,align:"center",color:C.sub});
+  arrow(ctx,xS-4,Y(half),xP+4,Y(rt),C.accent,2.5);
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(xS-64,Y(half)-10,58,20,6)); text(ctx,"12:00:00",xS-35,Y(half),{size:12,weight:700,align:"center",mono:true,color:C.ink});
+  // klamra podróży
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(xP-18,Y(0)); ctx.lineTo(xP-24,Y(0)); ctx.lineTo(xP-24,Y(rt)); ctx.lineTo(xP-18,Y(rt)); ctx.stroke();
+  text(ctx,rt+" ms",xP-28,(Y(0)+Y(rt))/2,{size:12,weight:700,align:"right",color:C.accent});
+  ctx.fillStyle=C.accent; ctx.fill(rr(xP+12,Y(rt)+10,168,26,8));
+  text(ctx,"12:00:00,"+String(half).padStart(3,"0"),xP+96,Y(rt)+23,{size:12.5,weight:800,align:"center",mono:true,color:"#FFFFFF"});
+}
+function updNtp(){ const rt=+$("sl-ntp").value;
+  $("ro-ntp").textContent="Round trip: "+rt+" ms";
+  $("tx-ntp").textContent=`The server's answer took about ${rt/2} ms on the way back. The phone adds those ${rt/2} ms and only then sets its clock.`+(rt>=250?" On a slow network the correction is bigger and a bit less certain.":"");
+  drawNtp($("cv-ntp"),rt); }
+K.hot("cv-ntp",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-ntp",axis:"y"},hint:"Swipe down: slower network"}]);
+K.bind("sl-ntp",updNtp); K.onShow["s-ntp"]=updNtp;
+
+// ---------- GPS ----------
+function drawGps(cv,e){ const ctx=setup(cv); if(!ctx) return; const us=e/100, m=us*300;
+  ctx.save(); ctx.clip(rr(8,8,344,286,18)); ctx.fillStyle="#E4E9DF"; ctx.fillRect(8,8,344,286);
+  // ulice i bloki
+  ctx.fillStyle="#FFFFFF"; [[8,96,344,18],[8,200,344,18],[110,8,18,286],[236,8,18,286]].forEach(([x,y,w,h])=>ctx.fillRect(x,y,w,h));
+  ctx.fillStyle="#CBD2C4"; [[20,20,76,64],[140,20,84,64],[266,20,74,64],[20,126,76,62],[140,126,84,62],[266,126,74,62],[20,230,76,56],[140,230,84,56],[266,230,74,56]].forEach(([x,y,w,h])=>ctx.fill(rr(x,y,w,h,6)));
+  // skala: 100 m = 40 px
+  const cx=182, cy=158, R=m/100*40;
+  ctx.beginPath(); ctx.arc(cx,cy,Math.max(6,R),0,7); ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,7,0,7); ctx.fillStyle=C.accent; ctx.fill(); ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle="#FFFFFF"; ctx.fill(rr(16,262,112,24,8)); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(24,276); ctx.lineTo(64,276); ctx.stroke();
+  text(ctx,"100 m",96,274,{size:12,weight:700,align:"center"});
+}
+function updGps(){ const e=+$("sl-gps").value, us=e/100, m=Math.round(us*300);
+  $("ro-gps").textContent="Satellite clock error: "+(e?us.toFixed(2).replace(/0$/,""):"0")+" µs";
+  $("tx-gps").textContent=e==0?"Satellite clock spot on: this error disappears. Others remain, usually a few metres.":m<100?`The distance to the satellite comes out wrong by about ${m} m. Your position on the map may shift by a similar amount.`:`The distance to the satellite comes out wrong by about ${m} m. On a map that's another street, though the clock was out by a millionth of a second at most.`;
+  drawGps($("cv-gps"),e); }
+K.hot("cv-gps",[{x:0,y:0,w:360,h:302,drag:{slider:"sl-gps",axis:"x"},hint:"Swipe right: bigger clock error"}]);
+K.bind("sl-gps",updGps); K.onShow["s-gps"]=updGps;
+
+K.start();
+</script>
+</body></html>

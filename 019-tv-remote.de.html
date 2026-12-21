@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Die Fernbedienung</title>
+<script type="application/json" id="meta">{"number":19,"slug":"tv-remote","title":{"pl":"Pilot do telewizora","en":"TV remote","de":"Die Fernbedienung"},"release_date":"2026-12-19","icon":"av.remote.fill","category":"Elektronik","tell":"Viele Handykameras sehen das Licht der Fernbedienung. Du nicht."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #019 · Elektronik</p>
+  <h1>Wie sagt die Fernbedienung dem Fernseher, was du gedrückt hast?</h1>
+  <p>Du drückst „Lauter“, und der Fernseher wird sofort lauter. Kein Kabel, kein Ton, und an der Fernbedienung siehst du nicht einmal ein Aufblitzen.</p>
+  <p>Dabei scheinen im Zimmer Sonne und Lampen. Trotzdem verwechselt der Fernseher sie nicht mit der Fernbedienung.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.55" aria-label="Die Fernbedienung sendet ein unsichtbares Signal an den Fernseher"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Die Fernbedienung leuchtet mit unsichtbarem Licht. Sonne und Lampen geben auch solches Licht ab. Woran erkennt der Empfänger im Fernseher, dass es die Fernbedienung ist?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Die Fernbedienung leuchtet ihn viel stärker an als die Sonne</button>
+    <button class="opt" data-i="1">Ihr Licht blinkt sehr schnell in einem festen Takt</button>
+    <button class="opt" data-i="2">Sie leuchtet in einer Farbe, die es im Sonnenlicht nicht gibt</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Blinken der LED darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-ir" hidden>
+  <h2>Licht, das du nicht siehst</h2>
+  <p>Vorne an der Fernbedienung sitzt eine LED, aber keine gewöhnliche. Sie leuchtet im Infrarot: Licht mit einer Wellenlänge von etwa 940 nm (Nanometern, also millionstel Millimetern).</p>
+  <p>Das Auge sieht Wellen von etwa 380 bis 750 nm. Infrarot liegt jenseits von Rot und ist für das Auge unsichtbar.</p>
+  <div class="card"><canvas id="cv-ir" data-h="0.4" aria-label="Bereich des sichtbaren Lichts und die 940-nm-Welle der Fernbedienung"></canvas></div>
+  <p>Der Sensor einer Handykamera fängt einen breiteren Bereich ein als das Auge. Deshalb sieht man durch die Kamera oft, wie die LED blinkt, meist violett.</p>
+  <p class="sub">Nicht jede Kamera zeigt das: Manche haben einen Filter, der Infrarot abhält. Versuch es dann mit der anderen Kamera des Handys, zum Beispiel der vorderen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-carrier" hidden>
+  <h2>38.000-mal Blinken pro Sekunde</h2>
+  <p>Infrarot kommt auch von der Sonne und von Glühbirnen. Würde der Empfänger auf jedes solche Licht reagieren, würde der Fernseher von selbst umschalten.</p>
+  <p>Deshalb leuchtet die LED nicht gleichmäßig, sondern blinkt sehr schnell. Meist 38.000-mal pro Sekunde, also mit einer Frequenz von 38 kHz (Kilohertz). Der Empfänger hat einen Filter, der nur dieses Blinken durchlässt.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Der Empfänger schaut nicht auf die Helligkeit, sondern auf den Takt. Prüf an der Kurve, wie eng er „zuhört“." data-no="Dein Tipp: „{typ}“. Die Sonne ist viel heller als die Fernbedienung und hat auch Infrarot. Es kommt auf etwas anderes an: schnelles Blinken in festem Takt. Prüf es an der Kurve."></div>
+  <div class="card"><canvas id="cv-carrier" data-h="0.86" aria-label="Blinken der LED und Empfindlichkeit eines auf 38 kHz abgestimmten Empfängers"></canvas></div>
+  <div class="center"><span class="readout" id="ro-carrier">LED-Blinken: 38 kHz</span></div>
+  <input type="range" id="sl-carrier" min="20" max="60" step="0.5" value="38" aria-label="Blinkfrequenz der LED">
+  <div class="scale"><span>20 kHz</span><span>40 kHz</span><span>60 kHz</span></div>
+  <p class="sub" id="tx-carrier" style="min-height:6em">Bei 38 kHz hört der Empfänger die Fernbedienung am besten. Zieh den Punkt auf der Kurve zur Seite und sieh, wie sich die Empfindlichkeit ändert.</p>
+  <details><summary>Mehr dazu: andere Frequenzen</summary><div>
+    <p>38 kHz ist die Frequenz des verbreiteten NEC-Codes. Andere Hersteller nutzen andere: So blinken die Codes RC-5 und RC-6 von Philips mit 36 kHz. Üblich sind Werte von etwa 33 bis 40 kHz oder von 50 bis 60 kHz.</p>
+    <p>Ein auf 38 kHz abgestimmter Empfänger nimmt auch leicht abweichendes Blinken an, aber schwächer. Schon bei etwa 2 kHz Abweichung sinkt seine Empfindlichkeit um rund 30 %. Die Kurve in der Zeichnung ist vereinfacht.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-code" hidden>
+  <h2>Ein Code aus kurzen und langen Pausen</h2>
+  <p>Das Blinken allein sagt nur: „Hier ist die Fernbedienung.“ Sie muss noch mitteilen, welche Taste du gedrückt hast. Dafür sendet sie Blinkpakete (Blitze) mit Pausen dazwischen.</p>
+  <p>Beim verbreiteten NEC-Code dauert jeder Blitz etwa 0,56 ms (Tausendstelsekunden). Entscheidend ist die Pause danach: kurz (0,56 ms) ist Bit 0, lang (1,69 ms) ist Bit 1. Ein Bit ist eine Ziffer: 0 oder 1.</p>
+  <p>Zuerst kommen ein langer Startblitz (9 ms) und eine Pause von 4,5 ms. Dann 32 Bits: die Adresse, also die Nummer des Geräts, der Befehl, also die Nummer der Taste, und umgekehrte Kopien von beiden (dieselben Bits, aber Nullen und Einsen vertauscht).</p>
+  <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="Folge aus Blitzen und Pausen für eine Taste und die ausgelesenen Bits"></canvas></div>
+  <div class="center"><span class="readout" id="ro-code">Zeit: 0,0 ms</span></div>
+  <input type="range" id="sl-code" min="0" max="690" value="0" aria-label="Zeit seit dem Tastendruck">
+  <div class="scale"><span>0 ms</span><span>34 ms</span><span>69 ms</span></div>
+  <button class="chip" id="tg-btn" aria-pressed="false"></button>
+  <p class="sub" id="tx-code" style="margin-top:12px;min-height:6em">Zieh den Strich auf der oberen Leiste nach rechts: So siehst du, was die Fernbedienung nach dem Tastendruck sendet.</p>
+  <details><summary>Mehr dazu: wozu die umgekehrten Kopien</summary><div>
+    <p>Eine umgekehrte Kopie sind dieselben Bits andersherum: Wo eine 0 war, steht eine 1, und umgekehrt. Der Empfänger vergleicht Original und Kopie. Passen sie nicht, weil etwas das Signal gestört hat, verwirft er das Paket.</p>
+    <p>Nebenbei dauert so jedes Paket gleich lang, etwa 68 ms, denn Nullen und Einsen halten sich immer die Waage. Hältst du die Taste gedrückt, wiederholt die Fernbedienung nicht das ganze Paket. Sie sendet nur alle 110 ms ein kurzes „Ich halte noch“.</p>
+    <p>In jedem Blitz von 0,56 ms blinkt die LED bei 38 kHz etwa 21-mal.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-receiver" hidden>
+  <h2>Der Empfänger im Fernseher</h2>
+  <p>Hinter einem kleinen Fenster im Rahmen des Fernsehers sitzt ein kleiner Empfänger. Sein Gehäuse ist aus dunklem Kunststoff, der wie ein Filter wirkt: Er lässt Infrarot durch und hält viel vom normalen Licht zurück.</p>
+  <p>Innen macht eine Fotodiode (ein Lichtsensor) aus Licht Strom. Ein Verstärker hebt diesen schwachen Strom an, und ein 38-kHz-Filter lässt nur schnelles Blinken durch. Der Demodulator, der den Code zurückgewinnt, macht aus den Blinkpaketen einfache Impulse: Blitz oder kein Blitz.</p>
+  <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="Das Signal an drei Stellen des Empfängers: vor dem Filter, nach dem Filter und nach dem Demodulator"></canvas></div>
+  <p>Der Prozessor des Fernsehers misst die Pausen, setzt daraus die Bits zusammen und prüft die Kopien. Erst dann macht er lauter.</p>
+  <details><summary>Mehr dazu: Der Empfänger regelt sich selbst</summary><div>
+    <p>Gibt es viele Störungen, etwa durch Lampen, senkt der Empfänger selbst seine Empfindlichkeit, damit er keine falschen Signale einfängt. Deshalb reicht die Fernbedienung in einem sehr hellen Raum manchmal weniger weit.</p>
+    <p>Im Dunkeln ist die Reichweite groß: Ein Hersteller nennt für seinen Empfänger mit einer Testdiode typisch 30 m.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-wall" hidden>
+  <h2>Über die Spiegelung ja, durch die Wand nein</h2>
+  <p>Infrarot verhält sich wie normales Licht und wird reflektiert, zum Beispiel von einem Spiegel. Etwas davon trifft den Fernseher. Der Empfänger ist so empfindlich, dass das oft reicht.</p>
+  <div class="card"><canvas id="cv-wall" data-h="0.72" aria-label="Blick von oben: Von der Wand reflektiertes Licht erreicht den Fernseher, die Wand zwischen den Zimmern hält es auf"></canvas></div>
+  <p>Durch eine Wand kommt das Licht nicht, so wie du durch sie keine Lampe siehst. Deshalb schaltet eine Fernbedienung aus der Küche den Fernseher im Wohnzimmer nicht um.</p>
+  <p>Neuere Fernbedienungen, etwa für manche Smart-TVs, nutzen auch Funk, zum Beispiel Bluetooth. Damit muss man nicht zielen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie eine Fernbedienung funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Der Kameratest</h2>
+  <p>Der Fernseher reagiert nicht auf die Fernbedienung. Du schaust durch die Handykamera auf die LED, drückst eine Taste und siehst ein blinkendes Licht. Was folgt daraus?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Die Batterien der Fernbedienung sind ganz leer</button>
+    <button class="opt">Die Fernbedienung sendet, such den Fehler beim Fernseher</button>
+    <button class="opt">Die LED leuchtet mit normalem, sichtbarem Licht</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Kamera hat die Infrarotblitze gezeigt, also sendet die Fernbedienung einen Code. Prüf, ob etwas das Empfängerfenster am Fernseher verdeckt." data-no="Sieht die Kamera Blitze, hat die Fernbedienung Strom und sendet Infrarot, das das Auge nicht sieht. Der Fehler liegt eher beim Fernseher, etwa ein verdecktes Empfängerfenster."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Fremde Fernbedienung</h2>
+  <p>Die Fernbedienung eines anderen Geräts blinkt mit 56 kHz. Der Empfänger im Fernseher ist auf 38 kHz abgestimmt. Was passiert?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er reagiert schneller, weil das Blinken schneller ist</button>
+    <button class="opt">Er nimmt den Code an, weil es auch Infrarot ist</button>
+    <button class="opt">Er reagiert nicht, weil der Filter das Blinken verwirft</button>
+  </div>
+  <div class="fb" hidden data-ok="56 kHz sind weit weg von 38 kHz. Der Filter im Empfänger lässt nur Blinken nahe seiner Frequenz durch, also kommt dieses Signal kaum an." data-no="Der Empfänger reagiert nicht auf jedes Infrarot. Sein Filter lässt nur Blinken nahe 38 kHz durch, und davon sind 56 kHz weit entfernt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Sonne im Fenster</h2>
+  <p>Die Sonne scheint direkt ins Empfängerfenster, und sie enthält viel Infrarot. Warum schaltet der Fernseher nicht von selbst um?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die Sonne scheint gleichmäßig, der Filter sucht 38 kHz</button>
+    <button class="opt">Die Sonne gibt nur sichtbares Licht ab, kein Infrarot</button>
+    <button class="opt">Das Empfängerfenster hält das ganze Sonneninfrarot ab</button>
+  </div>
+  <div class="fb" hidden data-ok="Helligkeit allein genügt dem Empfänger nicht. Er braucht Blinken im 38-kHz-Takt, und die Sonne scheint gleichmäßig. Sehr starke Sonne kann höchstens die Reichweite verringern." data-no="Die Sonne gibt viel Infrarot ab, und das Fenster lässt es durch. Zum Glück gibt es den Filter: Er reagiert nur auf Blinken mit 38 kHz, und die Sonne scheint gleichmäßig."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Zur Decke gezielt</h2>
+  <p>Du sitzt seitlich zum Fernseher und richtest die Fernbedienung an die helle Decke. Trotzdem wird er lauter. Wie kam das Signal zu ihm?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Der Empfänger fängt sie von überall ein, wie ein Radio</button>
+    <button class="opt">Die Fernbedienung hat ein zweites Paket direkt geschickt</button>
+    <button class="opt">Die Decke streute das Licht, ein Teil traf den Empfänger</button>
+  </div>
+  <div class="fb" hidden data-ok="Infrarot wird wie normales Licht reflektiert. Die helle Decke streut es nach allen Seiten, und der empfindliche Empfänger fängt sogar den kleinen Teil ein, der bei ihm ankommt." data-no="Eine Infrarot-Fernbedienung funktioniert nicht wie ein Radio und zielt nicht selbst. Die helle Decke hat ihr Licht gestreut, und der empfindliche Empfänger hat einen Teil eingefangen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Gestörtes Paket</h2>
+  <p>Eine Lampe hat das Signal gestört. Der Empfänger hat Befehl und Kopie bekommen, aber die Kopie ist nicht die Umkehrung des Befehls. Was macht der Fernseher?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Er führt den Befehl aus dem ersten Teil aus</button>
+    <button class="opt">Er verwirft das Paket und wartet auf das nächste</button>
+    <button class="opt">Er nimmt von beiden den mit mehr Einsen</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Kopie muss die exakte Umkehrung sein. Passt sie nicht, weiß man nicht, welcher Teil falsch ist, also landet das Paket im Müll. Drück einfach noch einmal." data-no="Der Empfänger rät nicht. Ist die Kopie keine Umkehrung, weiß man nicht, welcher Teil falsch ist, und das ganze Paket wird verworfen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Vor dem Infrarot „sprachen“ Fernbedienungen mit Ultraschall, also mit Tönen, die zu hoch für das Ohr sind. Bei einer Zenith-Fernbedienung aus den 1950ern schlug die Taste mit einem Hämmerchen auf einen Aluminiumstab, der wie eine Stimmgabel klang. Der Fernseher erkannte die Tonhöhe.</p>
+  <p>Diese Fernbedienung brauchte keine Batterien. Ultraschall-Fernbedienungen gab es etwa 25 Jahre lang, bis das Infrarot sie ablöste.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Die Fernbedienung hat keine Geheimnisse mehr vor dir."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Die Fernbedienung leuchtet mit Infrarot bei etwa 940 nm. Das Auge sieht es nicht, viele Handykameras aber schon.</li>
+    <li>Die LED blinkt meist mit 38 kHz. Der Filter im Empfänger lässt nur dieses Blinken durch. Weder die gleichmäßige Sonne noch Lampen mit anderem Takt täuschen ihn.</li>
+    <li>Der Code besteht aus Blitzen und Pausen. Beim NEC-Code ist eine kurze Pause 0, eine lange 1. Adresse und Befehl kommen mit umgekehrten Kopien, und ein Paket mit falscher Kopie verwirft der Empfänger.</li>
+    <li>Infrarot wird von hellen Wänden und Decken reflektiert, kommt aber nicht durch eine Wand. Mit Funkfernbedienungen, etwa über Bluetooth, muss man nicht zielen.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>940-nm-LED, Infrarot in der Kamera sichtbar, Reflexion wie normales Licht, Funkfernbedienungen (Bluetooth, RF4CE), Zenith-Fernbedienung 1956 mit Ultraschall: en.wikipedia.org/wiki/Remote_control</p>
+    <p>Trägerfrequenzen (33–40 kHz, 50–60 kHz), NEC 38 kHz, RC-5 und RC-6 36 kHz, Daten in der Pausenlänge: en.wikipedia.org/wiki/Consumer_IR</p>
+    <p>NEC-Code: Blitz 0,56 ms (etwa 21-mal Blinken), Bit 0 = 1,125 ms, Bit 1 = 2,25 ms, Start 9 ms + 4,5 ms, umgekehrte Kopien, Wiederholung alle 110 ms, feste Paketdauer: sbprojects.net/knowledge/ir/nec.php</p>
+    <p>Empfänger: Infrarotfilter im Gehäuse, Fotodiode, Verstärker, Bandpass, Demodulator, automatische Empfindlichkeit, Störfestigkeit gegen Lampen, Bandbreite f0/10, Reichweite 30 m: vishay.com/docs/82491/tsop382.pdf</p>
+    <p>Fernbedienung mit der Handykamera prüfen, Infrarotfilter in manchen Kameras: sony.co.in/electronics/support/televisions-projectors-lcd-tvs/kd-65x7002e/articles/00025283</p>
+    <p>Bereich des sichtbaren Lichts etwa 380–750 nm: en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Zenith-Fernbedienung: mit Hämmerchen angeschlagene Stäbe, ohne Batterien, Ultraschall etwa 25 Jahre lang: en.wikipedia.org/wiki/Robert_Adler</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const IR="rgba(90,139,200,.55)";
+const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- pilot (mały, z góry) ----------
+function drawRemote(ctx,x,y,ang,len=46){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  emboss(ctx,rr(-len/2,-8,len,16,7),C.shell,3); ctx.beginPath(); ctx.arc(len/2-3,0,3,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.fillStyle=C.edge; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(-len/2+9+k*8,0,2,0,7); ctx.fill(); } ctx.restore(); }
+
+// ---------- haczyk ----------
+const LED={x:142,y:135}, RCV={x:326,y:114};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // telewizor
+  emboss(ctx,rr(196,16,150,106,10),C.shell,6);
+  ctx.fillStyle="#39424E"; ctx.fill(rr(204,24,134,80,5));
+  const vol=Math.floor(ph/1.6)%8+1;
+  text(ctx,"LAUTSTÄRKE",218,46,{size:12,weight:700,color:"#C9D3DF"});
+  for(let k=0;k<8;k++){ ctx.fillStyle=k<vol?C.accent:"rgba(201,211,223,.25)"; ctx.fill(rr(218+k*14,60,10,28,2)); }
+  ctx.fillStyle="#5A3A44"; ctx.fill(rr(RCV.x-8,RCV.y-4,16,8,3));
+  emboss(ctx,rr(256,122,30,10,3),C.metal,2); emboss(ctx,rr(236,132,70,8,4),C.metal,2);
+  // pilot
+  emboss(ctx,rr(16,118,120,34,16),C.shell,5);
+  ctx.fillStyle=C.edge; for(let k=0;k<4;k++){ ctx.beginPath(); ctx.arc(36+k*18,135,4,0,7); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(110,135,6,0,7); ctx.fillStyle=C.red; ctx.fill();
+  emboss(ctx,rr(134,128,10,14,5),C.darkpart,2);
+  // promień: niewidzialny, więc przerywany
+  ctx.save(); ctx.setLineDash([3,5]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(LED.x+4,LED.y); ctx.lineTo(RCV.x,RCV.y); ctx.stroke(); ctx.restore();
+  const p=(ph%1.6)/1.2; // paczka leci przez 1,2 s, potem przerwa
+  if(p<=1){ const dx=RCV.x-LED.x, dy=RCV.y-LED.y, L=Math.hypot(dx,dy), pat=[0,4,6,8,10,13,15,18,20,22];
+    ctx.strokeStyle=IR; ctx.lineWidth=4; ctx.lineCap="round";
+    pat.forEach((o,k)=>{ const s=p*L-o*4, e=s-(k==0?14:4); const a=Math.max(0,Math.min(L,e)), b=Math.max(0,Math.min(L,s)); if(b<=a) return;
+      ctx.beginPath(); ctx.moveTo(LED.x+dx*a/L,LED.y+dy*a/L); ctx.lineTo(LED.x+dx*b/L,LED.y+dy*b/L); ctx.stroke(); }); }
+  callout(ctx,"LED",150,180,140,143); callout(ctx,"Empfänger",296,166,RCV.x,RCV.y+5);
+  text(ctx,"unsichtbar fürs Auge",88,104,{size:12,color:C.sub}); }
+
+// ---------- widmo ----------
+function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-350)/700*320;
+  ctx.fillStyle=C.warm; ctx.fill(rr(X(380),40,X(750)-X(380),56,6));
+  text(ctx,"Das Auge sieht",(X(380)+X(750))/2,62,{size:13,weight:700,align:"center"});
+  text(ctx,"Violett",X(380)+8,84,{size:12,color:C.sub}); text(ctx,"Rot",X(750)-8,84,{size:12,color:C.sub,align:"right"});
+  text(ctx,"Infrarot",(X(750)+X(940))/2+2,84,{size:12,color:C.sub,align:"center"});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,100); ctx.lineTo(340,100); ctx.stroke();
+  [400,600,800,1000].forEach(n=>{ ctx.beginPath(); ctx.moveTo(X(n),100); ctx.lineTo(X(n),105); ctx.stroke(); text(ctx,n==1000?"1000 nm":String(n),X(n),116,{size:12,color:C.sub,align:"center"}); });
+  const x=X(940); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,40); ctx.lineTo(x,100); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,40,5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"Fernbed.: 940 nm",x,24,{size:13,weight:700,align:"center",color:C.accent});
+  text(ctx,"Wellenlänge",180,136,{size:12,color:C.sub,align:"center"}); }
+
+// ---------- nośna i czułość ----------
+const F0=38, Q=10;
+const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
+const status=h=>h>=0.7?0:h>=0.25?1:2;
+const ST=["EMPFÄNGER: HÖRT VON WEITEM","EMPFÄNGER: NUR VON NAHEM","EMPFÄNGER: HÖRT NICHTS"];
+function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
+  text(ctx,"LED DER FERNBED. (AUSSCHNITT 0,2 MS)",16,12,{size:12.5,weight:700,color:C.sub});
+  inset(ctx,8,24,344,60,14);
+  const n=f*0.2, per=320/n, base=72, top=36;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,base); ctx.lineTo(340,base); ctx.stroke();
+  ctx.fillStyle=C.accent; for(let x=20;x<340-0.1;x+=per){ const w=Math.min(per/3,340-x); ctx.fillRect(x,top,w,base-top); }
+  // krzywa
+  const PX=f=>40+(f-20)/40*300, PT=122, PB=236, PY=v=>PB-v*(PB-PT);
+  text(ctx,"EMPFINDLICHKEIT BEI 38 KHZ",16,100,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(40,PT-4); ctx.lineTo(40,PB); ctx.lineTo(340,PB); ctx.stroke();
+  [20,30,40,50,60].forEach(v=>{ ctx.beginPath(); ctx.moveTo(PX(v),PB); ctx.lineTo(PX(v),PB+5); ctx.stroke();
+    text(ctx,v==60?"60 kHz":String(v),v==60?352:PX(v),PB+16,{size:12,color:C.sub,align:v==60?"right":"center"}); });
+  const curve=new Path2D(); for(let x=40;x<=340;x++){ const fv=20+(x-40)/300*40; x==40?curve.moveTo(x,PY(resp(fv))):curve.lineTo(x,PY(resp(fv))); }
+  const area=new Path2D(curve); area.lineTo(340,PB); area.lineTo(40,PB); area.closePath(); ctx.fillStyle=C.water; ctx.fill(area);
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(curve);
+  const mx=PX(f), my=PY(h);
+  ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(mx,PB); ctx.lineTo(mx,my); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(mx,my,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  const lab=`Empfindl. ${Math.round(h*100)} %`, right=mx<200, ly=Math.max(116,Math.min(PB-14,my-14));
+  text(ctx,lab,right?mx+12:mx-12,ly,{size:12.5,weight:700,align:right?"left":"right"});
+  // stan
+  const col=[C.ok,C.hot,C.bad][s]; ctx.beginPath(); ctx.arc(20,284,5,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,ST[s],32,284,{size:13,weight:700});
+  return s; }
+
+// ---------- kod NEC ----------
+const ADDR=0x20, CMDS=[0x02,0x03], NAMES=["Lauter","Leiser"];
+const ROWS=["Adresse","Adresse umg.","Befehl","Befehl umg."];
+function nec(addr,cmd){ const bytes=[addr,~addr&255,cmd,~cmd&255], bursts=[], bits=[]; let t=0;
+  bursts.push([0,9]); t=13.5;
+  bytes.forEach((b,r)=>{ for(let i=0;i<8;i++){ const v=(b>>i)&1; bursts.push([t,t+0.5625]); t+=0.5625; const e=t+(v?1.6875:0.5625); bits.push({v,r,s:t,e}); t=e; } });
+  bursts.push([t,t+0.5625]); t+=0.5625; return {bursts,bits,T:t}; }
+function part(F,t){ if(t<=0) return -1; if(t<9) return 0; if(t<13.5) return 1;
+  for(let r=0;r<4;r++){ if(t<F.bits[r*8+7].e) return 2+r; } return t<F.T?6:7; }
+const PARTS=["START: LANGER BLITZ","PAUSE NACH DEM START","ADRESSE","ADRESSE UMGEKEHRT","BEFEHL","BEFEHL UMGEKEHRT","LETZTER BLITZ","PAKET KOMPLETT"];
+function drawCode(cv,t,btn){ const ctx=setup(cv); if(!ctx) return; const F=nec(ADDR,CMDS[btn]), p=part(F,t);
+  text(ctx,p<0?"PILOT CZEKA NA PRZYCISK":PARTS[p],16,12,{size:12.5,weight:700,color:p<0?C.sub:C.ink});
+  // cały ciąg
+  inset(ctx,8,24,344,42,12); const OX=20, OW=320, OS=OW/69, ox=ms=>OX+ms*OS;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(OX,56); ctx.lineTo(OX+OW,56); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ ctx.fillStyle=a<t?C.accent:"rgba(94,104,118,.22)"; const e=Math.min(b,Math.max(a,t));
+    ctx.fillRect(ox(a),34,Math.max(1.2,(b-a)*OS),22); if(a<t&&e<b){ ctx.fillStyle="rgba(94,104,118,.22)"; ctx.fillRect(ox(e),34,(b-e)*OS,22); } });
+  ctx.fillStyle=C.ink; ctx.fillRect(ox(Math.min(t,69))-1,28,2,34);
+  // powiększenie
+  const ZW=12, left=t-9, zx=ms=>20+(ms-left)/ZW*320, ZT=100, ZB=142;
+  inset(ctx,8,76,344,98,14);
+  text(ctx,"NAHAUFNAHME: LETZTE 9 MS",20,90,{size:12,weight:700,color:C.sub});
+  ctx.save(); ctx.beginPath(); ctx.rect(20,76,320,98); ctx.clip();
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,ZB); ctx.lineTo(zx(t),ZB); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ if(a>=t||b<left) return; const e=Math.min(b,t); emboss(ctx,rr(zx(a),ZT,Math.max(2,zx(e)-zx(a)),ZB-ZT,2),C.accent,2); });
+  if(t>1.5&&left<8){ const a=Math.max(left,0), b=Math.min(t,9); if(zx(b)-zx(a)>44) text(ctx,"start",(zx(a)+zx(b))/2,ZT+21,{size:12.5,weight:700,color:"#fff",align:"center"}); }
+  F.bits.forEach(b=>{ if(b.e>t||b.e<left) return; const cx=(zx(b.s)+zx(b.e))/2; if(cx<28) return; text(ctx,String(b.v),cx,ZB+16,{size:14,weight:700,mono:true,align:"center",color:b.v?C.accent:C.ink}); });
+  ctx.restore();
+  ctx.fillStyle=C.ink; ctx.fillRect(zx(t)-1,96,2,62);
+  // tabela bitów
+  const got=F.bits.filter(b=>b.e<=t).length;
+  ROWS.forEach((name,r)=>{ const y=192+r*28, active=got>=r*8&&got<r*8+8&&p>=2;
+    text(ctx,name,16,y,{size:12.5,weight:active?700:600,color:active?C.ink:C.sub});
+    for(let i=0;i<8;i++){ const k=r*8+i, x=124+i*25, has=k<got, cell=rr(x,y-11,21,22,5);
+      if(has){ ctx.fillStyle="#fff"; ctx.fill(cell); text(ctx,String(F.bits[k].v),x+10.5,y+1,{size:13,weight:700,mono:true,align:"center",color:F.bits[k].v?C.accent:C.ink}); }
+      else { ctx.strokeStyle="rgba(94,104,118,.3)"; ctx.lineWidth=1; ctx.stroke(cell); } }
+    if((r==1||r==3)&&got>=r*8+8) text(ctx,"✓",336,y+1,{size:15,weight:800,color:C.ok,align:"center"}); });
+  const done=t>=F.T;
+  text(ctx,done?`FERNSEHER: ${NAMES[btn].toUpperCase()}`:"FERNSEHER WARTET AUF DAS GANZE PAKET",16,310,{size:13,weight:700,color:done?C.accent:C.sub});
+  return {got,done,p}; }
+
+// ---------- odbiornik: sygnał w trzech miejscach ----------
+const BURSTS=[[24,92],[108,122],[144,158],[196,210],[232,246],[286,300]];
+const inB=x=>BURSTS.some(([a,b])=>x>=a&&x<=b);
+function drawRx(cv){ const ctx=setup(cv); if(!ctx) return;
+  const rows=[["AN DER FOTODIODE: FB + SONNE + LAMPEN",0],["NACH DEM 38-KHZ-FILTER",1],["NACH DEM DEMODULATOR",2]];
+  rows.forEach(([lab,k],r)=>{ const y0=r*72; inset(ctx,8,y0,344,64,14); text(ctx,lab,20,y0+14,{size:12,weight:700,color:C.sub});
+    const mid=y0+42; ctx.beginPath();
+    for(let x=20;x<=340;x+=1){ let y;
+      if(k==0){ const nz=Math.sin(x*12.9898)*43758.5453; y=mid+6-4*Math.sin(x/9)-4*(nz-Math.floor(nz)) - (inB(x)?(x%3<1.5?14:2):0); }
+      else if(k==1){ y=mid-(inB(x)?(x%3<1.5?10:-10):0); }
+      else { y=mid+8-(inB(x)?18:0); }
+      x==20?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle=k==2?C.accent:k==1?C.accent:C.darkpart; ctx.lineWidth=k==2?2:1.2; ctx.lineJoin="round"; ctx.stroke(); }); }
+
+// ---------- ściana ----------
+function drawWall(cv){ const ctx=setup(cv); if(!ctx) return; const T=14,B=238,L=14,R=346,W=252;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=8; ctx.lineJoin="round"; ctx.strokeRect(L,T,R-L,B-T); ctx.beginPath(); ctx.moveTo(W,T); ctx.lineTo(W,B); ctx.stroke();
+  // telewizor przy dolnej ścianie
+  emboss(ctx,rr(80,222,100,10,3),C.darkpart,2); ctx.fillStyle="#5A3A44"; ctx.fill(rr(158,218,12,5,2));
+  text(ctx,"Fernseher",130,250,{size:12.5,weight:700,align:"center"});
+  // odbicie od górnej ściany
+  const H={x:200,y:22}, P={x:62,y:118};
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(P.x+20,P.y-14); ctx.lineTo(H.x,H.y); ctx.stroke();
+  [[100,214],[132,214],[196,214],[228,200]].forEach(([x,y])=>{ ctx.strokeStyle="rgba(90,139,200,.25)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(H.x,H.y); ctx.lineTo(x,y); ctx.stroke(); });
+  arrow(ctx,H.x,H.y,164,214,C.accent,2);
+  drawRemote(ctx,P.x,P.y,Math.atan2(H.y-P.y,H.x-P.x));
+  text(ctx,"Wand streut",24,42,{size:12.5,weight:700});
+  text(ctx,"Licht",24,58,{size:12.5,weight:700});
+  // drugi pokój
+  drawRemote(ctx,312,130,Math.PI);
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(288,130); ctx.lineTo(264,130); ctx.stroke();
+  ctx.strokeStyle=C.bad; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(260,124); ctx.lineTo(268,136); ctx.moveTo(268,124); ctx.lineTo(260,136); ctx.stroke();
+  text(ctx,"Hinter die Wand",299,44,{size:12.5,weight:700,align:"center"}); text(ctx,"kommt nichts",299,60,{size:12.5,weight:700,align:"center"}); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0.6); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
+
+let lastSt=-1; const slCar=document.getElementById("sl-carrier");
+const CAR_TX=["Der Empfänger hört dieses Blinken gut. Der Filter lässt es fast ohne Verlust durch, also wirkt die Fernbedienung sogar vom anderen Ende des Zimmers.",
+  "Das Blinken ist etwas zu schnell oder zu langsam. Der Filter lässt nur einen Teil durch, also wirkt die Fernbedienung höchstens aus der Nähe.",
+  "Zu weit weg von 38 kHz. Der Filter verwirft dieses Blinken wie Rauschen. Genauso verwirft er das gleichmäßige Sonnenlicht, das gar nicht blinkt."];
+function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`LED-Blinken: ${f%1?fmt(f):f} kHz`;
+  const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
+  if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }
+K.hot("cv-carrier",[{x:28,y:108,w:324,h:146,drag:{slider:"sl-carrier",axis:"x"},hides:["sl-carrier"],hint:"Zieh den Punkt zur Seite"}]);
+K.bind("sl-carrier",updCarrier); K.onShow["s-carrier"]=updCarrier;
+
+let lastGot=0, lastDone=false; const slCode=document.getElementById("sl-code");
+const btnB=K.toggle("tg-btn",["Taste wechseln zu: Leiser","Taste wechseln zu: Lauter"],()=>{ lastGot=0; lastDone=false; updCode(); });
+const CODE_TX=["Start: ein langer Blitz von 9 ms. Er weckt den Empfänger und sagt: Gleich kommt ein Code.",
+  "Nach dem Start 4,5 ms Pause. Gleich beginnen die Bits.",
+  "Adresse: die Nummer des Geräts. So steuert die Fernseh-Fernbedienung nicht etwa die Stereoanlage. Kurze Pause nach dem Blitz ist 0, lange ist 1.",
+  "Umgekehrte Kopie der Adresse: Jede 0 wird zur 1 und umgekehrt. Der Empfänger vergleicht sie mit dem Original.",
+  "Befehl: die Nummer der Taste. Schalte die Taste unter der Zeichnung um: Bei „Lauter“ und „Leiser“ unterscheidet sich nur das erste Bit.",
+  "Umgekehrte Kopie des Befehls. Stört sie etwas und passt sie nicht, verwirft der Empfänger das Paket.",
+  "Ein letzter kurzer Blitz schließt das Paket ab: Erst danach weiß man, wie lang die letzte Pause war.",
+  "Das ganze Paket hat etwa 68 ms gedauert. Beide Kopien passen, also führt der Fernseher den Befehl aus."];
+function updCode(){ const t=slCode.value/10, b=btnB()?1:0;
+  document.getElementById("ro-code").textContent=`${NAMES[b]} · ${fmt(t)} ms`;
+  const r=drawCode(document.getElementById("cv-code"),t,b); if(!r) return;
+  if(r.done&&!lastDone) haptic("success"); else if(r.got!=lastGot) haptic("selection"); lastGot=r.got; lastDone=r.done;
+  document.getElementById("tx-code").textContent=r.p<0?"Zieh den Strich auf der oberen Leiste nach rechts: So siehst du, was die Fernbedienung nach dem Tastendruck sendet.":CODE_TX[r.p]; }
+K.hot("cv-code",[{x:8,y:20,w:344,h:50,drag:{slider:"sl-code",axis:"x"},hides:["sl-code"],hint:"Zieh den Strich nach rechts"}]);
+K.bind("sl-code",updCode); K.onShow["s-code"]=updCode;
+
+K.onShow["s-receiver"]=()=>drawRx(document.getElementById("cv-rx"));
+K.onShow["s-wall"]=()=>drawWall(document.getElementById("cv-wall"));
+
+K.start();
+</script>
+</body></html>

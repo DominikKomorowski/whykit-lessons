@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tostadora</title>
+<script type="application/json" id="meta">{"number":20,"slug":"toaster","title":{"pl":"Toster","en":"Toaster","es":"Tostadora"},"release_date":"2026-12-20","icon":"heater.vertical.fill","category":"Cocina","tell":"La segunda tanda de tostadas sale más oscura porque el reloj no sabe que la tostadora ya está caliente."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #020 · Cocina</p>
+  <h1>¿Cómo sabe la tostadora cuándo soltar la rebanada?</h1>
+  <p>Bajas la palanca y se queda abajo. Al rato la rebanada salta con un chasquido. Dentro no suele haber cámara ni motor, y aun así la tostadora elige sola el momento.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Sección de una tostadora con dos rebanadas y alambres al rojo"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>La tostadora no ve el color del pan. ¿Qué decide en ella que la rebanada ya tiene que saltar?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Pesa la rebanada: seca pesa menos y eso la suelta</button>
+    <button class="opt" data-i="1">Cuenta un tiempo y luego suelta el enganche con la rebanada</button>
+    <button class="opt" data-i="2">Espera a que los alambres se enfríen y dejen de sujetar</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la rueda.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Un alambre que brilla</h2>
+  <p>A ambos lados de la rebanada hay un alambre fino enrollado sobre plaquitas de mica. La mica es un mineral que no conduce la corriente y aguanta altas temperaturas.</p>
+  <p>El alambre es de nicrom, una aleación de níquel y cromo. Tiene mucha resistencia eléctrica, así que un alambre corto y fino ofrece la resistencia justa para calentar: la corriente del enchufe lo pone al rojo. El nicrom caliente se cubre de una capa de óxido protectora y por eso aguanta muchos calentamientos.</p>
+  <p>El alambre incandescente emite radiación infrarroja: una luz que el ojo no ve pero la piel nota como calor, como junto a una hoguera. Va directa al pan y calienta sobre todo su superficie.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.72" aria-label="Sección de la ranura de la tostadora: alambres sobre plaquitas de mica calientan la rebanada con radiación"></canvas></div>
+  <p class="sub">Una tostadora de dos rebanadas suele consumir de 600 a 1200 W. Los alambres están bajo tensión, así que no se meten objetos metálicos en la tostadora.</p>
+  <details><summary>Más a fondo: por qué nicrom</summary><div>
+    <p>El nicrom típico es un 80 % de níquel y un 20 % de cromo. Su resistividad es unas 66 veces mayor que la del cobre, así que un alambre corto y fino tiene la resistencia adecuada para calentar.</p>
+    <p>Al ponerse al rojo se cubre de una fina capa de óxido de cromo. Esa capa protege el metal de seguir oxidándose, por eso el alambre aguanta muchísimos calentamientos.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-brown" hidden>
+  <h2>Primero vapor, luego dorado</h2>
+  <p>El pan lleva mucha agua. Mientras la superficie de la rebanada está húmeda, el agua se evapora y no la deja pasar de 100 °C. Esta fase es la más larga.</p>
+  <p>Cuando la superficie se seca, se calienta enseguida. A partir de unos 140 °C, los azúcares y las proteínas del pan reaccionan entre sí. Se forman compuestos dorados y aromáticos. Es la reacción de Maillard (se pronuncia «mayar»).</p>
+  <p>A una temperatura todavía mayor, los compuestos del pan empiezan a descomponerse y la rebanada se pone negra.</p>
+  <div class="card"><canvas id="cv-brown" data-h="0.95" aria-label="Color de la rebanada y temperatura de su superficie durante el tostado"></canvas></div>
+  <div class="center"><span class="readout" id="ro-brown">Tiempo: 0 s</span></div>
+  <input type="range" id="sl-brown" min="0" max="240" step="5" value="0" aria-label="Tiempo de tostado">
+  <div class="scale"><span>0 s</span><span>120 s</span><span>240 s</span></div>
+  <p class="sub" id="tx-brown" style="margin-top:12px;min-height:6em">Arrastra el punto del gráfico a la derecha y verás cómo cambian la temperatura de la superficie y el color de la rebanada.</p>
+  <p class="note">El gráfico es un ejemplo. Los tiempos dependen de la tostadora y del pan.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-latch" hidden>
+  <h2>Enganche y muelle</h2>
+  <p>La rebanada descansa en el carro, una bandeja móvil unida a la palanca. Un muelle tira todo el rato del carro hacia arriba.</p>
+  <p>Al bajar la palanca hasta el fondo cierras un contacto, o sea, el circuito. La corriente llega a los alambres y al electroimán, una bobina (alambre enrollado) que con corriente actúa como un imán. Atrae una chapa del carro y lo retiene abajo.</p>
+  <p>En muchas tostadoras basta con cortar la corriente al electroimán para que el muelle lance el carro hacia arriba. Por el camino el carro abre el contacto y los alambres dejan de calentar.</p>
+  <div class="card"><canvas id="cv-latch" data-h="1.04" aria-label="Sección del mecanismo: carro, muelle, electroimán y palanca"></canvas></div>
+  <button class="chip" id="tg-latch" aria-pressed="false">Baja la palanca</button>
+  <p class="sub" id="tx-latch" style="margin-top:12px;min-height:6em">El carro está arriba. El muelle está casi suelto. Tira de la palanca hacia abajo y luego toca el electroimán.</p>
+  <p class="sub">Las tostadoras antiguas tenían un enganche mecánico en vez de electroimán. La idea es la misma: algo sujeta y el muelle espera.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-timer" hidden>
+  <h2>La rueda ajusta el tiempo</h2>
+  <p>Un circuito electrónico sencillo decide cuándo quitar la corriente al electroimán. Su corazón es un condensador: una pieza que almacena carga eléctrica como un depósito almacena agua.</p>
+  <p>El condensador se carga a través de una resistencia, una pieza que limita la corriente. Cuando alcanza cierto nivel (el umbral), el circuito corta la corriente del electroimán y la rebanada salta.</p>
+  <p>La rueda es una resistencia que ajustas a mano. Más resistencia significa carga más lenta, así que la rebanada se queda más tiempo.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. La tostadora no mira el pan, solo cuenta el tiempo. Compruébalo con la rueda." data-no="Tu respuesta: «{typ}». La tostadora no pesa la rebanada ni espera a los alambres. El enganche se suelta al acabar el tiempo que mide el condensador. Compruébalo con la rueda."></div>
+  <div class="card"><canvas id="cv-timer" data-h="0.95" aria-label="Rueda, resistencia y carga del condensador hasta el umbral"></canvas></div>
+  <div class="center"><span class="readout" id="ro-timer">Rueda: 3</span></div>
+  <input type="range" id="sl-timer" min="1" max="7" step="1" value="3" aria-label="Posición de la rueda">
+  <div class="scale"><span>1</span><span>4</span><span>7</span></div>
+  <p class="sub" id="tx-timer" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Los tiempos del gráfico son de ejemplo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-second" hidden>
+  <h2>La segunda tanda</h2>
+  <p>El reloj por sí solo no sabe que la tostadora ya está caliente. La segunda tanda empieza en un interior caliente, se dora antes y, con el mismo tiempo, sale más oscura.</p>
+  <p>Por eso en muchas tostadoras el tiempo depende también del calor. En algunas hay junto a la rebanada un bimetal, una lámina de dos metales que se curva con el calor. En otras hay un termistor: una resistencia que cambia con la temperatura. En una tostadora caliente, ambos terminan antes el tostado.</p>
+  <div class="card"><canvas id="cv-second" data-h="0.56" aria-label="Primera y segunda tanda: solo con reloj y con sensor de calor"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona una tostadora. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Pan del congelador</h2>
+  <p>Metes una rebanada recién sacada del congelador en una tostadora con solo reloj y pones la rueda como siempre. ¿Cómo saldrá?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Más oscura, porque el frío acelera el dorado</button>
+    <button class="opt">Igual, porque el tiempo de tostado no ha cambiado</button>
+    <button class="opt">Más clara, porque descongelar y evaporar lleva más</button>
+  </div>
+  <div class="fb" hidden data-ok="El hielo tiene que derretirse y el agua evaporarse antes de que la superficie pase de 100 °C. Queda menos tiempo para dorarse." data-no="El tiempo es el mismo, pero el hielo y el agua se comen más. Mientras la superficie está húmeda no pasa de 100 °C, así que queda menos tiempo para dorarse."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Tostadora sin enchufar</h2>
+  <p>Una tostadora con electroimán no está enchufada. Bajas la palanca hasta el fondo y la sueltas. ¿Qué pasa?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">La palanca vuelve a subir al momento</button>
+    <button class="opt">Se queda abajo hasta que la subas</button>
+    <button class="opt">Se queda abajo hasta que acaba el tiempo</button>
+  </div>
+  <div class="fb" hidden data-ok="Sin corriente, el electroimán no es un imán y no sujeta el carro. El muelle lo lanza arriba al momento." data-no="El carro lo sujeta el electroimán, que solo actúa con corriente. Sin ella nada lo retiene, así que el muelle lo lanza arriba al momento."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>La rueda del 2 al 6</h2>
+  <p>Giras la rueda del 2 al 6. ¿Qué cambia dentro de la tostadora?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">El condensador se carga más rápido y la rebanada salta antes</button>
+    <button class="opt">Más resistencia frena la carga y la rebanada tarda más</button>
+    <button class="opt">Los alambres calientan más y el tiempo no cambia</button>
+  </div>
+  <div class="fb" hidden data-ok="La rueda cambia la resistencia. Más resistencia significa carga más lenta, así que el voltaje llega más tarde al umbral." data-no="La rueda no cambia la potencia de los alambres. Cambia la resistencia: cuanto mayor, más despacio se carga el condensador y más tarde se suelta el enganche."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Tostada tras tostada</h2>
+  <p>Una tostadora solo tiene reloj con condensador, sin sensor de calor. Haces dos tandas seguidas con el mismo ajuste. ¿Cómo saldrá la segunda?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Más clara, porque los alambres ya están cansados</button>
+    <button class="opt">Igual, porque el tiempo es idéntico</button>
+    <button class="opt">Más oscura, porque el interior está caliente</button>
+  </div>
+  <div class="fb" hidden data-ok="El reloj cuenta el mismo tiempo, pero una tostadora caliente dora antes la rebanada. Un sensor de calor acortaría ese tiempo." data-no="El tiempo es el mismo, pero la tostadora no. El interior caliente dora antes la rebanada, así que sale más oscura."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>El centro blando</h2>
+  <p>La tostada tiene una corteza crujiente y dorada, pero el centro está blando y claro. ¿Por qué no se ha dorado?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El agua de dentro no le deja pasar de 100 °C</button>
+    <button class="opt">La radiación atraviesa el centro de lado a lado</button>
+    <button class="opt">En el centro del pan no hay azúcares ni proteínas</button>
+  </div>
+  <div class="fb" hidden data-ok="La radiación calienta sobre todo la superficie. El centro sigue húmedo, y el pan húmedo no pasa de unos 100 °C. Para dorarse hacen falta unos 140 °C." data-no="El centro tiene los mismos ingredientes que la corteza. Pero está húmedo, y el agua no le deja pasar de unos 100 °C. Para dorarse hacen falta unos 140 °C."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>La patente de una tostadora que corta sola la corriente y sube las rebanadas la obtuvo el 18 de octubre de 1921 Charles Strite, de Minneapolis. En ella el tiempo lo medía un mecanismo de reloj. Al bajar la palanca se daba cuerda a su muelle y, al acabar el tiempo, el reloj soltaba el enganche.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. La tostadora ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El alambre de nicrom tiene mucha resistencia. La corriente lo pone al rojo y calienta el pan con radiación infrarroja, sobre todo la superficie.</li>
+    <li>Mientras la superficie está húmeda no pasa de unos 100 °C. El dorado, la reacción de Maillard, arranca deprisa a partir de unos 140 °C.</li>
+    <li>En muchas tostadoras un electroimán retiene el carro abajo mientras el muelle espera. Sin corriente en el electroimán, el carro salta.</li>
+    <li>La rueda cambia la resistencia: cuanto mayor, más despacio se carga el condensador y más tiempo calienta la tostadora. El reloj solo no sabe que está caliente, así que la segunda tanda sale más oscura.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Alambre de nicrom, calor por radiación, potencia 600–1200 W, bimetal junto a la rebanada, patente de Strite del 18.10.1921: https://en.wikipedia.org/wiki/Toaster</p>
+    <p>Composición 80/20, resistividad unas 66 veces mayor que la del cobre, capa de óxido de cromo: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Radiación infrarroja del alambre incandescente, alambre sobre una placa de mica: https://home.howstuffworks.com/toaster1.htm</p>
+    <p>La mica como aislante eléctrico resistente a altas temperaturas: https://en.wikipedia.org/wiki/Mica</p>
+    <p>Primero se seca la superficie (el agua la mantiene por debajo de 100 °C) y luego se dora; el secado dura más: https://patents.google.com/patent/US10682014B2/en</p>
+    <p>Reacción de Maillard rápida desde unos 140–165 °C; más arriba los compuestos se descomponen: https://en.wikipedia.org/wiki/Maillard_reaction</p>
+    <p>El electroimán retiene la palanca y el muelle la sube: https://www.ifixit.com/Guide/2+-+Toasters+-+How+do+they+work-/132261; https://patents.google.com/patent/US6655262B2/en</p>
+    <p>Condensador cargado a través de una resistencia, rueda como resistencia variable: https://electronics.howstuffworks.com/toaster4.htm</p>
+    <p>Un circuito RC fija el tiempo, un termistor en la cámara lo acorta en una tostadora caliente, el carro al subir abre el contacto: https://patents.google.com/patent/US3431400A/en</p>
+    <p>La segunda tanda en una tostadora caliente sale más oscura: https://patents.google.com/patent/US5698123; https://patents.google.com/patent/US4296312</p>
+    <p>La tostadora de Strite: mecanismo de reloj al que la palanca da cuerda, enganche y muelle: https://patents.google.com/patent/US1394450A/en</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const WIRE_COLD="#7D8590", WIRE_HOT="#F0703A", BREAD="#EFE2C4", CRUST="#C99A5B";
+
+// ---------- części wspólne ----------
+// płytka z miki z drutem; glow 0..1
+function heater(ctx,x,y0,y1,glow){
+  ctx.fillStyle="#EEE7D6"; ctx.fill(rr(x-3,y0,6,y1-y0,2)); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(rr(x-3,y0,6,y1-y0,2));
+  ctx.save(); if(glow>0){ ctx.shadowColor=`rgba(240,112,58,${.8*glow})`; ctx.shadowBlur=8*glow; }
+  ctx.strokeStyle=mix(WIRE_COLD,WIRE_HOT,glow); ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(let y=y0+7;y<=y1-6;y+=9){ ctx.beginPath(); ctx.moveTo(x-6,y); ctx.lineTo(x+6,y); ctx.stroke(); }
+  ctx.restore(); }
+// kromka z boku (wąska)
+function sliceSide(ctx,cx,y,h,w,color){ const p=rr(cx-w/2,y,w,h,5); ctx.fillStyle=color; ctx.fill(p); ctx.strokeStyle=CRUST; ctx.lineWidth=2; ctx.stroke(p); }
+// kromka od przodu
+function sliceFace(ctx,x,y,w,h,color){ const p=new Path2D(), r=w/2;
+  p.moveTo(x,y+h); p.lineTo(x,y+h*.32);
+  p.bezierCurveTo(x-w*.09,y,x+w*.38,y-h*.06,x+r,y+h*.1);
+  p.bezierCurveTo(x+w*.62,y-h*.06,x+w*1.09,y,x+w,y+h*.32);
+  p.lineTo(x+w,y+h); p.closePath();
+  ctx.fillStyle=color; ctx.fill(p); ctx.strokeStyle="rgba(150,105,55,.9)"; ctx.lineWidth=4; ctx.lineJoin="round"; ctx.stroke(p); }
+
+// ---------- haczyk: toster, kromki co chwilę wyskakują ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // ph: 0..1 cykl; 0–0.7 grzanie na dole, 0.7–0.9 wyskok, 0.9–1 powrót
+  let up=0, glow=0;
+  if(ph<.7){ up=0; glow=.6+.4*Math.sin(ph*40)*.5+.2; }
+  else if(ph<.9){ const t=(ph-.7)/.2; up=1-Math.pow(1-clamp(t*3,0,1),3); glow=0; }
+  else { up=1-smooth((ph-.9)/.1); glow=0; }
+  glow=clamp(glow,0,1);
+  const BODY={x:70,y:62,w:220,h:138}, TOPD=46, TOPU=14, top=lerp(TOPD,TOPU,up);
+  ctx.fillStyle="#C5CCD4"; ctx.fill(rr(92,196,30,10,4)); ctx.fill(rr(238,196,30,10,4));
+  emboss(ctx,rr(BODY.x,BODY.y,BODY.w,BODY.h,30),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(90,78,180,108,12));
+  if(glow>0){ ctx.fillStyle=`rgba(224,122,60,${.12*glow})`; ctx.fill(rr(90,78,180,108,12)); }
+  for(const x of [118,180,242]) heater(ctx,x,84,180,glow);
+  for(const x of [149,211]) sliceSide(ctx,x,top,126,22,BREAD);
+  // dźwignia na boku
+  const ly=lerp(176,96,up); ctx.fillStyle=C.darkpart; ctx.fillRect(286,ly-2,10,4); emboss(ctx,rr(294,ly-8,34,16,8),C.darkpart,3);
+}
+
+// ---------- szczelina: druty i promieniowanie ----------
+function drawHeat(cv){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(60,70,240,160,28),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(80,86,200,128,12)); ctx.fillStyle="rgba(224,122,60,.10)"; ctx.fill(rr(80,86,200,128,12));
+  const L=124, R=236; heater(ctx,L,92,208,1); heater(ctx,R,92,208,1);
+  sliceSide(ctx,180,46,160,30,BREAD);
+  for(const y of [112,144,176]){ arrow(ctx,L+10,y,161,y,C.hot,2); arrow(ctx,R-10,y,199,y,C.hot,2); }
+  callout(ctx,"Alambre de nicrom",90,24,L-6,97);
+  callout(ctx,"Rebanada",262,24,190,52);
+  callout(ctx,"Placa de mica",104,248,L,200);
+  callout(ctx,"Infrarrojos",262,248,218,176);
+}
+
+// ---------- brązowienie: czas → temperatura powierzchni i kolor ----------
+const TMAX=240;
+function surfT(t){ if(t<20) return 20+80*Math.sin(t/20*Math.PI/2); if(t<130) return 100;
+  const u=(t-130)/110; return 100+130*u*u*(2-u); }
+function phase(t){ return t<20?0:t<180?1:t<215?2:3; }
+function breadColor(t){ if(t<180) return BREAD; if(t<203) return mix(BREAD,"#D9A25A",(t-180)/23);
+  if(t<215) return mix("#D9A25A","#9A6434",(t-203)/12); return mix("#9A6434","#3A2A20",(t-215)/25); }
+const PHASES=["Calentando","Evaporando","Dorado","Quemado"];
+function drawBrown(cv,t){ const ctx=setup(cv); if(!ctx) return; const ph=phase(t);
+  sliceFace(ctx,36,46,100,112,breadColor(t));
+  // para
+  if(ph==1){ const a=.55; ctx.strokeStyle=`rgba(94,104,118,${a})`; ctx.lineWidth=2; ctx.lineCap="round";
+    for(const x of [62,86,110]){ ctx.beginPath(); ctx.moveTo(x,38); ctx.bezierCurveTo(x-8,30,x+8,22,x,10); ctx.stroke(); } }
+  if(ph==3){ ctx.strokeStyle="rgba(60,60,60,.45)"; ctx.lineWidth=2.5; ctx.lineCap="round";
+    for(const x of [70,102]){ ctx.beginPath(); ctx.moveTo(x,38); ctx.bezierCurveTo(x-8,30,x+8,22,x,10); ctx.stroke(); } }
+  PHASES.forEach((s,i)=>{ const y=48+i*32, on=i==ph;
+    ctx.beginPath(); ctx.arc(176,y,5,0,7); ctx.fillStyle=on?(i==3?C.bad:C.accent):C.edge; ctx.fill();
+    text(ctx,s,190,y,{size:14,weight:on?700:500,color:on?C.ink:C.sub}); });
+  // wykres
+  inset(ctx,8,176,344,158,16);
+  const x0=58,x1=334,yb=300,yt=196, X=s=>x0+s/TMAX*(x1-x0), Y=T=>yb-(T-20)/(240-20)*(yb-yt);
+  text(ctx,"SUPERFICIE DE LA REBANADA",22,190,{size:12,weight:700,color:C.sub});
+  ctx.fillStyle="rgba(224,122,60,.10)"; ctx.fillRect(x0,yt,x1-x0,Y(140)-yt);
+  ctx.setLineDash([4,4]); ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1;
+  for(const T of [100,140]){ ctx.beginPath(); ctx.moveTo(x0,Y(T)); ctx.lineTo(x1,Y(T)); ctx.stroke(); }
+  ctx.setLineDash([]);
+  text(ctx,"100 °C",x0-6,Y(100),{size:12,align:"right",color:C.sub});
+  text(ctx,"140 °C",x0-6,Y(140),{size:12,align:"right",color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.beginPath(); ctx.moveTo(x0,yt); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  text(ctx,"0 s",x0,316,{size:12,color:C.sub}); text(ctx,"120 s",X(120),316,{size:12,align:"center",color:C.sub}); text(ctx,"240 s",x1,316,{size:12,align:"right",color:C.sub});
+  const path=(a,b)=>{ ctx.beginPath(); for(let s=a;s<=b;s+=1){ const x=X(s),y=Y(surfT(s)); s==a?ctx.moveTo(x,y):ctx.lineTo(x,y); } };
+  path(0,TMAX); ctx.strokeStyle="rgba(94,104,118,.3)"; ctx.lineWidth=1.5; ctx.stroke();
+  if(t>0){ path(0,t); ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(X(t),Y(surfT(t)),5,0,7); ctx.fillStyle=ph==3?C.bad:C.accent; ctx.fill();
+  return ph; }
+
+// ---------- zaczep: sanki, sprężyna, elektromagnes ----------
+const CY_UP=150, CY_DOWN=290, ROD=250;
+function spring(ctx,x,y0,y1){ const n=10, a=9; ctx.beginPath(); ctx.moveTo(x,y0);
+  for(let i=1;i<=2*n;i++) ctx.lineTo(x+(i%2?a:-a),y0+(y1-y0)*i/(2*n+1)); ctx.lineTo(x,y1);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); }
+function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=lerp(CY_DOWN,CY_UP,up);
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=power?C.accent:C.edge; ctx.fill();
+  text(ctx,(power?"Imán con corriente: sujeta":"Imán sin corriente").toUpperCase(),30,14,{size:12.5,weight:700});
+  emboss(ctx,rr(20,70,272,268,24),C.shell,7);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(34,84,178,240,12));
+  if(power){ ctx.fillStyle="rgba(224,122,60,.16)"; ctx.fill(rr(34,84,178,240,12)); }
+  ctx.fillStyle="rgba(211,215,220,.9)"; ctx.fill(rr(222,84,56,240,10));
+  // pręt prowadzący
+  ctx.strokeStyle=C.edge; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(ROD,88); ctx.lineTo(ROD,322); ctx.stroke();
+  // elektromagnes
+  const M={x:230,y:309,w:40,h:22}; emboss(ctx,rr(M.x,M.y,M.w,M.h,4),power?C.accent:"#9AA2AC",3);
+  ctx.strokeStyle=power?"rgba(255,255,255,.6)":"rgba(255,255,255,.45)"; ctx.lineWidth=1.5;
+  for(let x=M.x+6;x<M.x+M.w-3;x+=5){ ctx.beginPath(); ctx.moveTo(x,M.y+3); ctx.lineTo(x,M.y+M.h-3); ctx.stroke(); }
+  // sprężyna: od kotwicy do sanek
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(ROD-10,86,20,6,2)); spring(ctx,ROD,92,cy-14);
+  // kromka i sanki
+  sliceFace(ctx,64,cy-118,116,112,BREAD);
+  emboss(ctx,rr(52,cy-2,206,9,3),C.metal,2);
+  emboss(ctx,rr(ROD-12,cy-14,24,28,5),C.metal,3);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(ROD-10,cy+14,20,5,2));
+  // ramię dźwigni i uchwyt
+  ctx.fillStyle=C.darkpart; ctx.fillRect(ROD+12,cy-3,40,6); emboss(ctx,rr(292,cy-9,50,18,9),C.darkpart,3);
+  callout(ctx,"Muelle",250,44,ROD-8,Math.min(110,(92+cy-14)/2));
+  callout(ctx,"Palanca",322,44,322,cy-10);
+  callout(ctx,"Carro",120,360,120,cy+8);
+  callout(ctx,"Electroimán",250,360,250,M.y+M.h);
+}
+
+// ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
+const tRel=n=>130+13*(n-1), THR=.8, TAX=300;
+function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
+  // pokrętło
+  const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);
+  for(let k=1;k<=7;k++){ const a=(135+(k-1)*45)*Math.PI/180;
+    text(ctx,String(k),kx+50*Math.cos(a),ky+50*Math.sin(a),{size:13,weight:k==n?800:500,align:"center",color:k==n?C.accent:C.sub}); }
+  const a=(135+(n-1)*45)*Math.PI/180; ctx.strokeStyle=C.accent; ctx.lineWidth=4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(kx+8*Math.cos(a),ky+8*Math.sin(a)); ctx.lineTo(kx+28*Math.cos(a),ky+28*Math.sin(a)); ctx.stroke();
+  text(ctx,"Rueda",kx,140,{size:12.5,align:"center",color:C.sub});
+  // mierniki
+  const bar=(lab,y,f)=>{ text(ctx,lab,152,y,{size:12,weight:700,color:C.sub}); inset(ctx,152,y+12,188,16,8);
+    ctx.fillStyle=C.accent; ctx.fill(rr(154,y+14,Math.max(12,184*f),12,6)); };
+  bar("RESISTENCIA",34,(n-1)/6*.85+.15);
+  bar("TIEMPO HASTA SOLTAR",86,tr/TAX);
+  // wykres ładowania
+  inset(ctx,8,160,344,174,16);
+  const x0=50,x1=334,yt=198,yb=300, X=s=>x0+s/TAX*(x1-x0), Y=v=>yb-v*(yb-yt);
+  text(ctx,"VOLTAJE EN EL CONDENSADOR",22,176,{size:12,weight:700,color:C.sub});
+  text(ctx,`suelta a los ${tr} s`,338,176,{size:12.5,weight:700,align:"right",color:C.accent});
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-4); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x0,Y(THR)); ctx.lineTo(x1,Y(THR)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"umbral",x0-6,Y(THR),{size:12,align:"right",color:C.sub});
+  // pozostałe położenia blado
+  for(let k=1;k<=7;k++){ if(k==n) continue; const tk=tRel(k), tu=tk/Math.log(1/(1-THR));
+    ctx.beginPath(); for(let s=0;s<=tk;s+=2){ const x=X(s),y=Y(1-Math.exp(-s/tu)); s==0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1.2; ctx.stroke(); }
+  ctx.beginPath(); for(let s=0;s<=tr;s+=1){ const x=X(s),y=Y(1-Math.exp(-s/tau)); s==0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(tr),Y(THR)); ctx.lineTo(X(tr),yb); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(X(tr),Y(THR),5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"0 s",x0,316,{size:12,color:C.sub}); text(ctx,"150 s",X(150),316,{size:12,align:"center",color:C.sub}); text(ctx,"300 s",x1,316,{size:12,align:"right",color:C.sub});
+}
+
+// ---------- druga partia ----------
+function drawSecond(cv){ const ctx=setup(cv); if(!ctx) return;
+  const cols=[{x:66,c:"#D9A25A",l1:"1.ª tanda",l2:""},{x:180,c:"#7A4C28",l1:"2.ª tanda,",l2:"solo reloj"},{x:294,c:"#D29A55",l1:"2.ª tanda,",l2:"sensor calor"}];
+  cols.forEach((k,i)=>{ sliceFace(ctx,k.x-40,22,80,92,k.c);
+    text(ctx,k.l1,k.x,142,{size:12.5,weight:700,align:"center",color:i==1?C.bad:C.ink});
+    if(k.l2) text(ctx,k.l2,k.x,160,{size:12.5,weight:500,align:"center",color:C.sub}); });
+  text(ctx,"Misma posición de la rueda",180,190,{size:12.5,weight:600,align:"center",color:C.sub}); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/4500)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,.3); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-heat"]=()=>drawHeat(document.getElementById("cv-heat"));
+
+const TX_BROWN=[
+  "La superficie se calienta rápido. Todavía no se ve nada.",
+  "El agua de la superficie se evapora. Mientras está húmeda, se queda en unos 100 °C y la rebanada no cambia.",
+  "La superficie se ha secado y ha llegado a unos 140 °C. Empieza la reacción de Maillard: la rebanada se dora y huele bien.",
+  "Demasiado. Los compuestos del pan se descomponen y la rebanada se pone negra y amarga."];
+let lastPh=-1; const slBrown=document.getElementById("sl-brown");
+function updBrown(){ const t=+slBrown.value; document.getElementById("ro-brown").textContent=`Tiempo: ${t} s`;
+  const ph=drawBrown(document.getElementById("cv-brown"),t); if(ph===undefined) return;
+  if(lastPh>=0&&ph!=lastPh) haptic("selection"); lastPh=ph;
+  document.getElementById("tx-brown").textContent = t==0 ? "Arrastra el punto del gráfico a la derecha y verás cómo cambian la temperatura de la superficie y el color de la rebanada." : (ph==1&&t>=130) ? "El agua casi se ha evaporado. La superficie vuelve a calentarse, pero aún falta un poco para que se dore." : TX_BROWN[ph]; }
+K.hot("cv-brown",[{x:8,y:176,w:344,h:158,drag:{slider:"sl-brown",axis:"x"},hides:["sl-brown"],hint:"Arrastra el punto a la derecha"}]);
+K.bind("sl-brown",updBrown); K.onShow["s-brown"]=updBrown;
+
+let latchUp=1, latchRaf=0;
+const latchOn=K.toggle("tg-latch",["Baja la palanca","Corta la corriente del imán"],on=>{
+  document.getElementById("tx-latch").textContent = on
+    ? "La palanca está abajo. La corriente llega a los alambres y al electroimán, que sujeta la chapa del carro. El muelle está estirado y espera."
+    : "El electroimán se ha quedado sin corriente y ha soltado la chapa. El muelle estirado lanza el carro con la rebanada hacia arriba.";
+  animLatch(on?0:1, on?320:200); if(!on) haptic("success"); });
+function animLatch(target,ms){ cancelAnimationFrame(latchRaf); const cv=document.getElementById("cv-latch");
+  if(K.reduced()){ latchUp=target; drawLatch(cv,latchUp,latchOn()); return; }
+  const from=latchUp, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/ms,0,1), e=target>from?1-Math.pow(1-f,3):smooth(f);
+    latchUp=lerp(from,target,e); drawLatch(cv,latchUp,latchOn()); if(f<1) latchRaf=requestAnimationFrame(step); };
+  latchRaf=requestAnimationFrame(step); }
+K.hot("cv-latch",[{x:268,y:30,w:92,h:340,pull:{axis:"y",dist:28,fn:()=>{ if(!latchOn()) document.getElementById("tg-latch").click(); }},hides:["tg-latch"],hint:"Tira de la palanca hacia abajo"},
+  {x:222,y:300,w:44,h:40,tap:()=>{ if(latchOn()) document.getElementById("tg-latch").click(); },hint:"Toca el imán: corta la corriente"}]);
+K.onShow["s-latch"]=()=>{ cancelAnimationFrame(latchRaf); latchUp=latchOn()?0:1; drawLatch(document.getElementById("cv-latch"),latchUp,latchOn()); };
+K.onHide["s-latch"]=()=>{ cancelAnimationFrame(latchRaf); latchUp=latchOn()?0:1; };
+
+let lastN=-1; const slTimer=document.getElementById("sl-timer");
+function updTimer(){ const n=+slTimer.value, tr=tRel(n);
+  document.getElementById("ro-timer").textContent=`Rueda: ${n} · unos ${tr} s`;
+  drawTimer(document.getElementById("cv-timer"),n);
+  if(lastN>=0&&n!=lastN) haptic("selection"); lastN=n;
+  document.getElementById("tx-timer").textContent = n<=2
+    ? "Poca resistencia: el condensador se carga rápido y la curva llega pronto al umbral. La rebanada saldrá clara."
+    : n>=6 ? "Mucha resistencia: el condensador se carga despacio. El umbral llega tarde, así que la rebanada se tuesta mucho y sale oscura."
+    : "Resistencia media: la curva de carga llega al umbral a medio camino. En ese momento el circuito corta la corriente del electroimán."; }
+K.hot("cv-timer",[{x:22,y:20,w:100,h:104,drag:{slider:"sl-timer",axis:"rot",cx:70,cy:72,a0:135,a1:405},hides:["sl-timer"],hint:"Gira la rueda"}]);
+K.bind("sl-timer",updTimer); K.onShow["s-timer"]=updTimer;
+
+K.onShow["s-second"]=()=>drawSecond(document.getElementById("cv-second"));
+
+K.start();
+</script>
+</body></html>

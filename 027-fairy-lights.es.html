@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Las luces de Navidad</title>
+<script type="application/json" id="meta">{"number":27,"slug":"fairy-lights","title":{"pl":"Lampki choinkowe","en":"Fairy lights","es":"Las luces de Navidad"},"release_date":"2026-12-24","icon":"sparkles","category":"Casa","tell":"En las luces conectadas en serie, las bombillas apagadas acaban con las que siguen encendidas."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #027 · Casa</p>
+  <h1>¿Cómo funcionan las luces de Navidad?</h1>
+  <p>Antes, una sola bombilla fundida apagaba toda la tira de luces. Hoy una bombilla apagada muchas veces no molesta a las demás. Y las otras brillan entonces un poco más. ¿Por qué?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Tira antigua de luces de Navidad con clavija y siete bombillas"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Fundir una bombilla</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>En cada bombilla brilla un filamento: un hilo fino que la corriente pone al rojo blanco. ¿Por qué en una tira antigua un solo filamento roto apaga todas las bombillas?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">La bombilla fundida provoca un cortocircuito y corta la luz de casa</button>
+    <button class="opt" data-i="1">La corriente pasa por todas las bombillas, una tras otra, por un solo camino</button>
+    <button class="opt" data-i="2">Las demás reciben demasiada corriente y también se funden</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella con el primer circuito.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-series" hidden>
+  <h2>Un solo camino para la corriente</h2>
+  <p>La corriente solo circula por un circuito, es decir, un camino cerrado que sale del enchufe y vuelve a él.</p>
+  <p>En las luces antiguas las bombillas iban en serie: una detrás de otra, en un mismo camino. La misma corriente pasa por todas, una tras otra.</p>
+  <p>El enchufe empuja la corriente con cierta «presión», que es el voltaje. Se mide en voltios (V); en España son 230 V. En una conexión en serie, el voltaje se reparte entre las bombillas.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. La corriente solo tiene un camino a través de todas las bombillas. Toca una y mira lo que hace un solo corte." data-no="Tu respuesta: «{typ}». No es eso. La corriente solo tiene un camino y pasa por todas las bombillas, una tras otra. Un filamento roto lo corta para toda la tira. Toca una bombilla y compruébalo."></div>
+  <div class="card"><canvas id="cv-series" data-h="0.82" aria-label="Circuito en serie: enchufe y bombillas en un solo camino, una barra muestra el reparto del voltaje"></canvas></div>
+  <div class="center"><span class="readout" id="ro-n">10 bombillas · unos 23 V cada una</span></div>
+  <input type="range" id="sl-n" min="2" max="20" step="1" value="10" aria-label="Número de bombillas de la tira">
+  <div class="scale"><span>2</span><span>11</span><span>20</span></div>
+  <button class="chip" id="tg-cut" aria-pressed="false">Fundir una bombilla</button>
+  <p class="sub" id="tx-series" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Para simplificar, el dibujo tiene pocas bombillas. Las tiras reales tienen muchas más. Un ejemplo de EE. UU., donde el enchufe da 120 V: 50 minibombillas de unos 2,5 V. Con nuestros 230 V, la tira necesita todavía más bombillas así.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-parallel" hidden>
+  <h2>Cada bombilla por su cuenta</h2>
+  <p>Las bombillas también se pueden conectar en paralelo. Entonces cada una tiene su propio camino de un cable al otro y recibe todo el voltaje del enchufe. Si una se funde, no corta el camino de las demás.</p>
+  <p>¿Por qué entonces se hacían las tiras en serie? En paralelo, cada bombilla tendría que aguantar los 230 V enteros. En serie se pueden alimentar directamente del enchufe muchas bombillitas de bajo voltaje.</p>
+  <p>Las tiras largas suelen combinar las dos cosas: varios grupos de bombillas en serie, y los grupos entre sí en paralelo. Una avería en un grupo normalmente no apaga los demás.</p>
+  <div class="card"><canvas id="cv-par" data-h="0.8" aria-label="Cinco bombillas en serie o en paralelo, o dos grupos de tres bombillas"></canvas></div>
+  <input type="range" id="sl-mode" min="0" max="2" step="1" value="0" aria-label="Tipo de conexión: serie, paralelo, grupos">
+  <div class="scale"><span>Serie</span><span>Paralelo</span><span>Grupos</span></div>
+  <p class="sub" id="tx-par" style="margin-top:12px;min-height:6em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-shunt" hidden>
+  <h2>Un puente salva al resto</h2>
+  <p>Las minibombillas más nuevas llevan un puente de derivación. Es un hilo bajo el filamento. Sus extremos tocan las mismas dos patillas entre las que va tendido el filamento. Una capa fina sobre el hilo no conduce, así que normalmente la corriente va por el filamento.</p>
+  <p>Cuando el filamento se rompe, la corriente no pasa por el hueco. Justo ahí aparece entonces todo el voltaje del enchufe, como el agua embalsada ante una presa.</p>
+  <p>La capa del puente no lo aguanta y el hilo une las patillas. El camino de la corriente vuelve a estar cerrado.</p>
+  <p>Pero hay una pega. La bombilla fundida ya no se lleva su parte del voltaje, así que cada encendida recibe un poco más. Cuantas más bombillas apagadas, más cargadas van las demás: brillan más y se gastan antes.</p>
+  <div class="card"><canvas id="cv-shunt" data-h="1.04" aria-label="Corte de una bombilla con puente y una tira de 50 bombillas con algunas fundidas"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shunt">Fundidas: 0 de 50</span></div>
+  <input type="range" id="sl-shunt" min="0" max="10" step="1" value="0" aria-label="Número de bombillas fundidas">
+  <div class="scale"><span>0</span><span>5</span><span>10</span></div>
+  <p class="sub" id="tx-shunt" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Los valores son aproximados: suponemos que el puente conduce casi tan bien como un cable normal.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-led" hidden>
+  <h2>Diodos y controlador</h2>
+  <p>Cada vez más luces llevan diodos. Un diodo deja pasar la corriente en un solo sentido. En las luces son ledes, o sea, diodos que emiten luz: brillan cuando la corriente va en el sentido correcto. En el otro no pasa corriente y el diodo está apagado.</p>
+  <p>Los diodos dan más luz con la misma energía que las bombillas y se calientan menos.</p>
+  <p>Del parpadeo se encarga el controlador: una cajita con electrónica en el cable. En algunas tiras, la mitad de los diodos está puesta en un sentido y la otra mitad al revés, alternados.</p>
+  <p>El controlador invierte el sentido de la corriente y se encienden unos u otros. Cambiando el ritmo consigue distintos efectos.</p>
+  <div class="card"><canvas id="cv-led" data-h="0.68" aria-label="Controlador y diodos colocados alternados entre dos cables"></canvas></div>
+  <button class="chip" id="tg-dir" aria-pressed="false">Invertir la corriente</button>
+  <p class="sub" id="tx-led" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: cómo parpadeaban antes</summary><div>
+    <p>En las tiras antiguas había una bombilla «intermitente». Dentro tenía un bimetal, una lámina de dos metales que se curva con el calor.</p>
+    <p>Cuando la bombilla se calentaba, la lámina se apartaba y cortaba el circuito. Como la tira iba en serie, se apagaban todas las bombillas a la vez. La lámina se enfriaba, volvía a su sitio y las luces se encendían de nuevo.</p>
+  </div></details>
+  <details><summary>Más a fondo: ¿y si falla un diodo?</summary><div>
+    <p>Las tiras led no suelen llevar puentes. Un diodo averiado muchas veces hace cortocircuito, es decir, deja pasar la corriente como un cable normal. Así él mismo sustituye al puente y el resto sigue encendido.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-safe" hidden>
+  <h2>Bajo voltaje con adaptador</h2>
+  <p>Una tira antigua de bombillas va directa al enchufe, así que en sus cables hay 230 V. Un cable dañado puede dar entonces una descarga peligrosa.</p>
+  <p>Muchas luces nuevas llevan adaptador: una cajita junto a la clavija que convierte los 230 V en un voltaje muy bajo, p. ej. 5, 12 o 24 V.</p>
+  <p>Las normas consideran muy bajo voltaje hasta 50 V (en corriente alterna, como la del enchufe). Cuanto menor el voltaje, menos corriente pasa por el cuerpo si alguien toca el cable. Por eso ese voltaje supone poco riesgo de una descarga peligrosa.</p>
+  <div class="card"><canvas id="cv-safe" data-h="0.6" aria-label="Comparación: tira antigua directa al enchufe y luces con adaptador"></canvas></div>
+  <button class="chip" id="tg-psu" aria-pressed="false">Ver luces con adaptador</button>
+  <p class="sub" id="tx-safe" style="margin-top:12px;min-height:5em"></p>
+  <p class="sub">Un consejo de Australia (el organismo Energy Safe Victoria): lo más seguro son las luces led y las de muy bajo voltaje, y el adaptador de algunos juegos de jardín debe quedar dentro de casa, lejos de la lluvia y la nieve.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funcionan las luces de Navidad. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Una tira más larga</h2>
+  <p>Una tira en serie tiene 10 bombillas iguales. Alguien le conecta en serie otra idéntica, así que son 20 bombillas. ¿Qué se ve al enchufarla?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Brillan igual, porque el enchufe da 230 V en todas partes</button>
+    <button class="opt">Brillan más, porque pasa más corriente por la tira</button>
+    <button class="opt">Brillan menos, porque cada una recibe la mitad del voltaje</button>
+  </div>
+  <div class="fb" hidden data-ok="El voltaje del enchufe se reparte ahora entre 20 bombillas en vez de 10. Cada una recibe la mitad que antes y brilla menos." data-no="En una conexión en serie, el voltaje del enchufe se reparte entre todas las bombillas. Con 20 en vez de 10, cada una recibe la mitad que antes y por eso brilla menos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Dos grupos</h2>
+  <p>Una tira tiene dos grupos de 10 bombillas sin puente. Dentro de cada grupo van en serie, y los grupos, en paralelo. En un grupo se rompe un filamento. ¿Qué se ve?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Solo se apaga ese grupo; el otro sigue encendido</button>
+    <button class="opt">Se apagan los dos grupos, porque la tira es una sola</button>
+    <button class="opt">Solo se apaga esa bombilla; el resto sigue encendido</button>
+  </div>
+  <div class="fb" hidden data-ok="En el grupo hay un solo camino, así que el corte apaga el grupo entero. El otro grupo tiene su propio camino al enchufe y sigue encendido." data-no="Dentro del grupo las bombillas van en serie, así que el corte lo apaga entero. Pero los grupos están en paralelo: el segundo tiene su camino y sigue encendido."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Bombillas apagadas en la tira</h2>
+  <p>En una tira con puentes hay varias bombillas apagadas, pero el resto brilla. ¿Vale la pena cambiarlas?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">No, porque el puente sustituye a la bombilla y nada cambia</button>
+    <button class="opt">Sí, porque cada apagada sube el voltaje de las encendidas</button>
+    <button class="opt">No, porque las encendidas reciben menos voltaje y duran más</button>
+  </div>
+  <div class="fb" hidden data-ok="El voltaje se reparte entre menos bombillas. Cuantas más apagadas, más cargadas van las encendidas y antes se gastan." data-no="El puente cierra el camino, pero el voltaje se reparte ahora entre menos bombillas. Las encendidas reciben más, no menos: cuantas más apagadas, antes se gastan."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>El controlador atascado</h2>
+  <p>En una tira, los diodos están puestos alternados, en un sentido y en el otro. El controlador se atasca y manda la corriente siempre en el mismo sentido. ¿Qué se ve?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Todos los diodos brillan, pero menos de lo normal</button>
+    <button class="opt">No brilla ningún diodo, porque la corriente no cambia</button>
+    <button class="opt">Brilla fijo un diodo de cada dos, sin ningún parpadeo</button>
+  </div>
+  <div class="fb" hidden data-ok="El diodo deja pasar la corriente en un solo sentido. Brillan los colocados a favor de la corriente y, sin inversión, nada cambia." data-no="Un diodo brilla cuando la corriente lo atraviesa en el sentido correcto. Brillan, pues, los colocados a favor, uno de cada dos, y no parpadean."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>El cable pelado</h2>
+  <p>En dos tiras de luces se ha rozado la funda del cable. ¿Cuál es más peligrosa al tocarla?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La del adaptador de 24 V, porque los diodos gastan más</button>
+    <button class="opt">La tira antigua, conectada directamente al enchufe de 230 V</button>
+    <button class="opt">Las dos igual, porque se alimentan del mismo enchufe</button>
+  </div>
+  <div class="fb" hidden data-ok="En la tira antigua hay 230 V en el cable. El adaptador baja a un voltaje muy bajo, con poco riesgo de una descarga peligrosa." data-no="Después del adaptador, en el cable solo hay 24 V, un voltaje muy bajo. En la tira antigua están los 230 V enteros del enchufe, y es la más peligrosa."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El primer árbol de Navidad conocido con luces eléctricas lo mostró en Nueva York, en diciembre de 1882, Edward H. Johnson, colaborador de Thomas Edison. Tenía 80 bombillas rojas, blancas y azules del tamaño de una nuez, cableadas a mano. El árbol giraba sobre una base y las luces se encendían y apagaban alternadamente.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. ¡Felices y luminosas fiestas!"></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>En serie, la corriente tiene un solo camino por todas las bombillas. El voltaje del enchufe se reparte: cuantas más bombillas, menos voltaje en cada una. Un filamento roto apaga toda la tira.</li>
+    <li>En paralelo, cada bombilla tiene su camino y todo el voltaje. En una tira de grupos en serie unidos en paralelo, un corte apaga solo su grupo.</li>
+    <li>El puente une las patillas de la bombilla fundida y cierra el camino. Cuantas más apagadas, más voltaje en las encendidas y antes se gastan, así que conviene cambiarlas.</li>
+    <li>Un led deja pasar la corriente en un sentido. El controlador, al invertirla, enciende por turnos distintos diodos. El adaptador da un voltaje muy bajo, p. ej. 24 V, más seguro si algo se daña.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Filamento: un hilo que la corriente calienta hasta que brilla: https://en.wikipedia.org/wiki/Incandescent_light_bulb</p>
+    <p>La corriente que atraviesa el cuerpo aumenta con el voltaje: https://en.wikipedia.org/wiki/Electrical_injury</p>
+    <p>Conexión en serie (un camino, la misma corriente, el voltaje se reparte) y en paralelo (voltaje completo en cada elemento): https://en.wikipedia.org/wiki/Series_and_parallel_circuits</p>
+    <p>Voltaje de la red en España, 230 V: https://en.wikipedia.org/wiki/Mains_electricity_by_country</p>
+    <p>Las tiras en serie de los años 50 y 60 se apagaban al fundirse una bombilla; minibombillas con puente: https://en.wikipedia.org/wiki/Christmas_lights</p>
+    <p>Grupos en serie conectados en paralelo; puente de hilitos bajo el filamento, con una capa que cede cuando este se funde; los ledes suelen fallar por cortocircuito y sustituyen ellos mismos al puente: https://www.energy.gov/node/997476</p>
+    <p>Con el filamento fundido, todo el voltaje de la red cae en esa bombilla y el puente la cortocircuita; con muchas fundidas, el puente también puede quemarse: https://en.wikipedia.org/wiki/Shunt_(electrical)</p>
+    <p>Al romperse el filamento, el mayor voltaje en las patillas calienta y perfora la capa del puente: https://patents.google.com/patent/US5453664</p>
+    <p>Minibombillas de unos 2,5 V, 50 en una tira de 120 V; una avería apaga la tira; tras cerrarse el puente, el mayor voltaje acorta la vida de las demás: https://patents.google.com/patent/US6084357</p>
+    <p>Un led brilla con la corriente en un sentido y no conduce en el otro; más luz por vatio que una bombilla y menos calor: https://en.wikipedia.org/wiki/Light-emitting_diode</p>
+    <p>Diodos en paralelo en sentidos opuestos; la corriente en un sentido enciende unos y en el otro, los demás: https://patents.google.com/patent/US20170135168A1/en</p>
+    <p>La bombilla intermitente con bimetal apaga y enciende toda la tira en serie: https://patents.google.com/patent/US4725760</p>
+    <p>Bimetal: lámina de dos metales que se curva con el calor: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Muy bajo voltaje: hasta 50 V en alterna, poco riesgo de descarga peligrosa: https://en.wikipedia.org/wiki/Extra-low_voltage</p>
+    <p>Energy Safe Victoria: luces de 5, 12 o 24 V y led, las más seguras; el adaptador (clavija) de algunos juegos de exterior, dentro de casa, lejos de la lluvia y la nieve: https://www.energysafe.vic.gov.au/community-safety/energy-safety-guides/home-safety/christmas-light-safety</p>
+    <p>El árbol de Johnson de 1882: 80 bombillas, colores, base giratoria: https://en.wikipedia.org/wiki/Edward_Hibberd_Johnson</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const MAINS=230, WIRE="#5C6470", LIT="#F7D46A", LIT_HI="#FFF3C4", FIL="#C9821E";
+const $=id=>document.getElementById(id);
+const fmt=v=>v>=20?String(Math.round(v)):v.toFixed(1).replace(".",",");
+const bulbsWord=n=>n==1?"bombilla":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"bombillas":"bombillas";
+
+// ---------- części wspólne ----------
+// żarówka w schemacie: st 0 zgaszona, 1 świeci (b = jasność, 1 = normalna), 2 przepalona; shunt = bocznik przewodzi
+function lamp(ctx,x,y,r,st,{b=1,vert=false,shunt=false}={}){
+  ctx.save(); ctx.translate(x,y); if(vert) ctx.rotate(Math.PI/2);
+  ctx.beginPath(); ctx.arc(0,0,r,0,7);
+  if(st==1){ ctx.save(); ctx.shadowColor=`rgba(245,180,40,${clamp(.6+.3*(b-1),0,1)})`; ctx.shadowBlur=r*(1+1.6*(b-1));
+    ctx.fillStyle=mix(LIT,LIT_HI,(b-1)/.7); ctx.fill(); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#DDE0E4":"#F1F2F4"; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke(); }
+  const a=r*.55, amp=r*.24, pts=[];
+  for(let i=0;i<=6;i++) pts.push([-a+2*a*i/6, i==0||i==6?0:(i%2?-amp:amp)]);
+  ctx.strokeStyle=st==1?FIL:C.darkpart; ctx.lineWidth=1.4; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(-r,0); ctx.lineTo(-a,0); ctx.moveTo(a,0); ctx.lineTo(r,0); ctx.stroke();
+  const seg=(i0,i1)=>{ ctx.beginPath(); ctx.moveTo(...pts[i0]); for(let i=i0+1;i<=i1;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(st==2){ seg(0,2); seg(4,6); } else seg(0,6);
+  if(st==2&&shunt){ ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-a,r*.45); ctx.lineTo(a,r*.45); ctx.stroke(); }
+  ctx.restore(); }
+// miniaturowa żarówka zwisająca z przewodu (góra oprawki w x,y)
+function mini(ctx,x,y,st,{s=1,led=false}={}){
+  emboss(ctx,rr(x-5*s,y,10*s,11*s,2*s),C.darkpart,2);
+  const p=new Path2D(); p.moveTo(x-7*s,y+11*s);
+  p.bezierCurveTo(x-10*s,y+22*s,x-4*s,y+32*s,x,y+38*s); p.bezierCurveTo(x+4*s,y+32*s,x+10*s,y+22*s,x+7*s,y+11*s); p.closePath();
+  if(st==1){ ctx.save(); ctx.shadowColor=led?"rgba(255,226,150,.95)":"rgba(245,180,40,.9)"; ctx.shadowBlur=14*s;
+    ctx.fillStyle=led?"#FFF4D2":LIT; ctx.fill(p); ctx.restore(); }
+  else { ctx.fillStyle=st==2?"#D9DCE0":"#EEF0F2"; ctx.fill(p); ctx.strokeStyle=C.edge; ctx.lineWidth=1.1; ctx.stroke(p);
+    if(st==2){ ctx.beginPath(); ctx.arc(x,y+21*s,3*s,0,7); ctx.fillStyle="rgba(60,60,60,.35)"; ctx.fill(); } } }
+function socket(ctx,x,y,w,h,holes){ emboss(ctx,rr(x,y,w,h,10),C.shell,5);
+  for(const hy of holes){ ctx.beginPath(); ctx.arc(x+w/2,hy,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); } }
+function poly(ctx,pts,color,w=3){ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+
+// ---------- haczyk: stary łańcuch (bez animacji, stuknięcie przepala żarówkę) ----------
+const HOOK={x0:40,x1:352,sag:56,y:42,n:7,burn:3};
+const hookY=x=>HOOK.y+HOOK.sag*Math.sin(Math.PI*(x-HOOK.x0)/(HOOK.x1-HOOK.x0));
+const hookX=i=>70+i*44;
+function drawHook(cv,burnt){ const ctx=setup(cv); if(!ctx) return;
+  // wtyczka
+  ctx.fillStyle=C.darkpart; ctx.fillRect(2,35,8,3); ctx.fillRect(2,46,8,3);
+  emboss(ctx,rr(9,28,32,28,7),C.shell,4);
+  ctx.beginPath(); for(let x=HOOK.x0;x<=HOOK.x1;x+=2){ const y=hookY(x); x==HOOK.x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=WIRE; ctx.lineWidth=2.5; ctx.stroke();
+  for(let i=0;i<HOOK.n;i++){ const x=hookX(i); mini(ctx,x,hookY(x)-2,burnt?(i==HOOK.burn?2:0):1,{s:1.2}); }
+  if(burnt){ const x=hookX(HOOK.burn); callout(ctx,"Fundida",x,196,x,hookY(x)+44); }
+  else text(ctx,"Todas brillan",180,196,{size:12.5,align:"center",color:C.sub});
+}
+const hookOn=K.toggle("tg-hook",["Fundir una bombilla","Cambiar la bombilla"],()=>drawHook($("cv-hook"),hookOn()));
+K.hot("cv-hook",[{x:50,y:40,w:300,h:130,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Toca una bombilla para fundirla o cambiarla"}]);
+K.onShow["s-hook"]=()=>drawHook($("cv-hook"),hookOn());
+
+// ---------- szeregowo: jedna droga, napięcie się dzieli ----------
+const SER={LX:70,RX:336,TY:62,BY:186,top:124,bot:150};
+function serBulbs(n){ const nt=Math.ceil(n/2), nb=n-nt, a=SER.LX+24, b=SER.RX-24;
+  const xs=k=>k==1?[(a+b)/2]:Array.from({length:k},(_,i)=>a+(b-a)*i/(k-1));
+  return {top:xs(nt), bot:xs(nb), burn:Math.floor((nt-1)/2)}; }
+function drawSeries(cv,n,cut){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,100,42,74,[SER.top,SER.bot]);
+  text(ctx,"230 V",33,190,{size:13,weight:700,align:"center"});
+  const col=cut?C.edge:C.accent;
+  poly(ctx,[[54,SER.top],[SER.LX,SER.top],[SER.LX,SER.TY],[SER.RX,SER.TY],[SER.RX,SER.BY],[SER.LX,SER.BY],[SER.LX,SER.bot],[54,SER.bot]],col);
+  const B=serBulbs(n), r=n>14?9:11;
+  B.top.forEach((x,i)=>lamp(ctx,x,SER.TY,r,cut?(i==B.burn?2:0):1));
+  B.bot.forEach(x=>lamp(ctx,x,SER.BY,r,cut?0:1));
+  if(!cut){ arrow(ctx,SER.RX,104,SER.RX,142,C.accent,2.5); text(ctx,"corriente",SER.RX-10,123,{size:12.5,align:"right",color:C.accent}); }
+  else { const x=B.top[B.burn]; callout(ctx,"Corte",x,28,x,SER.TY-r-2); }
+  // pasek: podział napięcia
+  text(ctx,"VOLTAJE DEL ENCHUFE",16,214,{size:12,weight:700,color:C.sub});
+  inset(ctx,14,226,332,36,10);
+  if(cut){ ctx.fillStyle="rgba(217,71,59,.18)"; ctx.fill(rr(18,230,324,28,7));
+    text(ctx,"los 230 V en el corte",180,244,{size:13,weight:700,align:"center",color:C.bad}); }
+  else { const w=324/n; for(let i=0;i<n;i++){ ctx.fillStyle=i%2?"#EFC24E":LIT; ctx.fill(rr(18+i*w+1,230,w-2,28,Math.min(6,w/3))); }
+    if(n<=6) for(let i=0;i<n;i++) text(ctx,fmt(MAINS/n)+" V",18+(i+.5)*w,244,{size:12,weight:700,align:"center"}); }
+  text(ctx,cut?"No pasa corriente, no brilla ninguna":"Cada tramo de la barra es una bombilla",180,282,{size:12.5,align:"center",color:C.sub});
+}
+const slN=$("sl-n");
+const cutOn=K.toggle("tg-cut",["Fundir una bombilla","Cambiar la bombilla"],()=>updSeries());
+function updSeries(){ const n=+slN.value, cut=cutOn();
+  $("ro-n").textContent=cut?`${n} ${bulbsWord(n)} · circuito cortado`:`${n} ${bulbsWord(n)} · unos ${fmt(MAINS/n)} V`;
+  drawSeries($("cv-series"),n,cut);
+  $("tx-series").textContent = cut
+    ? "Se ha roto un filamento. El camino está cortado en un punto, así que no pasa corriente por ningún sitio y se apagan todas. Toca otra vez para cambiar la bombilla."
+    : n<=5 ? "Pocas bombillas: a cada una le toca mucho voltaje. Tiene que estar hecha para un voltaje mayor."
+    : n>=15 ? "Muchas bombillas: a cada una le tocan poco más de diez voltios. Bastan bombillas muy pequeñas de bajo voltaje."
+    : "El voltaje se reparte a partes iguales. Por eso las bombillas se eligen según cuántas hay en la tira: cada una está hecha para su parte."; }
+K.hot("cv-series",[{x:60,y:20,w:290,h:184,tap:()=>$("tg-cut").click(),hides:["tg-cut"],hint:"Toca una bombilla para fundirla"},
+  {x:0,y:204,w:360,h:90,drag:{slider:"sl-n",axis:"x"},hides:["sl-n"],hint:"Desliza por la barra: número de bombillas"}]);
+K.bind("sl-n",updSeries); K.onShow["s-series"]=updSeries;
+
+// ---------- szeregowo, równolegle, grupy ----------
+const PXS=[110,160,210,260,310], PY=160, PT=90, PB=230, MODES=["Serie","Paralelo","Grupos"], PILL={x:18,w:108,y:12,h:30};
+function drawPar(cv,m){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,14,8,332,38,19);
+  emboss(ctx,rr(PILL.x+m*PILL.w,PILL.y,PILL.w,PILL.h,15),C.accent,3);
+  MODES.forEach((s,i)=>text(ctx,s,PILL.x+(i+.5)*PILL.w,27,{size:13,weight:700,align:"center",color:i==m?"#fff":C.sub}));
+  socket(ctx,12,122,42,72,[140,175]); text(ctx,"230 V",33,210,{size:13,weight:700,align:"center"});
+  const flow=C.accent, dead=C.edge;
+  if(m==0){
+    poly(ctx,[[54,140],[92,140],[92,PY],[334,PY],[334,PB],[78,PB],[78,175],[54,175]],flow);
+    PXS.forEach(x=>{ lamp(ctx,x,PY,14,1); text(ctx,fmt(MAINS/PXS.length)+" V",x,194,{size:12,weight:700,align:"center",color:C.sub}); });
+    text(ctx,"Un camino por todas",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else if(m==1){
+    poly(ctx,[[54,140],[66,140],[66,PT],[PXS[4],PT]],flow); poly(ctx,[[54,175],[78,175],[78,PB],[PXS[4],PB]],flow);
+    PXS.forEach(x=>{ poly(ctx,[[x,PT],[x,PB]],flow); lamp(ctx,x,PY,14,1,{vert:true}); text(ctx,"230 V",x+5,200,{size:12,weight:700,color:C.sub}); });
+    text(ctx,"Cada bombilla tiene su camino",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+  else {
+    const GX=[150,213,276], A=104, B=176, LB=96, RB=330, RET=236;
+    poly(ctx,[[54,140],[LB,140]],flow); poly(ctx,[[LB,A],[LB,B]],flow);
+    poly(ctx,[[RB,A],[RB,RET],[78,RET],[78,175],[54,175]],flow);
+    poly(ctx,[[LB,A],[RB,A]],dead); poly(ctx,[[LB,B],[RB,B]],flow); poly(ctx,[[RB,A],[RB,B]],flow);
+    GX.forEach((x,i)=>{ lamp(ctx,x,A,13,i==1?2:0); lamp(ctx,x,B,13,1); });
+    text(ctx,"Grupo 1: corte, se apaga entero",213,130,{size:12.5,weight:700,align:"center",color:C.bad});
+    text(ctx,"Grupo 2: sigue encendido",213,202,{size:12.5,weight:700,align:"center",color:C.sub});
+    text(ctx,"Grupos en serie unidos en paralelo",180,264,{size:13,weight:600,align:"center",color:C.sub}); }
+}
+const slMode=$("sl-mode");
+const TX_PAR=["Serie: cinco bombillas se reparten 230 V, unos 46 V cada una. Todas están en un solo camino.",
+  "Paralelo: cada bombilla une los dos cables por su cuenta y recibe los 230 V. La fundida corta solo su camino.",
+  "Grupos: en cada grupo las bombillas van en serie, y los grupos, en paralelo. En el grupo 1 se rompió un filamento y solo él se apagó."];
+function updPar(){ const m=+slMode.value; drawPar($("cv-par"),m); $("tx-par").textContent=TX_PAR[m]; }
+const setMode=m=>{ if(+slMode.value!==m){ slMode.value=m; slMode.dispatchEvent(new Event("input")); } };
+K.hot("cv-par",[0,1,2].map(m=>({x:PILL.x+m*PILL.w,y:4,w:PILL.w,h:46,tap:()=>setMode(m),hides:m==0?["sl-mode"]:[],hint:m==0?"Toca arriba un tipo de conexión":undefined})));
+K.bind("sl-mode",updPar); K.onShow["s-parallel"]=updPar;
+
+// ---------- bocznik ----------
+const SH={cx:96,n:50,r:7}, shX=i=>32+(i%10)*33, shY=i=>222+Math.floor(i/10)*22;
+function drawShunt(cv,n){ const ctx=setup(cv); if(!ctx) return; const on=n>0, cx=SH.cx;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"El puente conduce":"El puente espera").toUpperCase(),30,14,{size:12.5,weight:700});
+  // bańka
+  ctx.save(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7);
+  if(!on){ ctx.shadowColor="rgba(245,180,40,.7)"; ctx.shadowBlur=18; ctx.fillStyle="#FBE8A8"; }
+  else ctx.fillStyle="#ECEEF1";
+  ctx.fill(); ctx.restore(); ctx.beginPath(); ctx.ellipse(cx,102,46,60,0,0,7); ctx.strokeStyle=C.edge; ctx.lineWidth=1.2; ctx.stroke();
+  emboss(ctx,rr(cx-30,156,60,40,8),C.darkpart,3);
+  // nóżki
+  ctx.strokeStyle="#8A8F96"; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const dx of [-14,14]){ ctx.beginPath(); ctx.moveTo(cx+dx,194); ctx.lineTo(cx+dx,78); ctx.stroke(); }
+  // żarnik
+  const pts=[]; for(let i=0;i<=8;i++) pts.push([cx-14+28*i/8, i==0||i==8?78:(i%2?70:76)]);
+  ctx.save(); if(!on){ ctx.shadowColor="rgba(240,150,30,.9)"; ctx.shadowBlur=8; }
+  ctx.strokeStyle=on?C.darkpart:FIL; ctx.lineWidth=1.8; ctx.lineJoin="round";
+  const seg=(a,b)=>{ ctx.beginPath(); ctx.moveTo(...pts[a]); for(let i=a+1;i<=b;i++) ctx.lineTo(...pts[i]); ctx.stroke(); };
+  if(on){ seg(0,3); seg(5,8); } else seg(0,8); ctx.restore();
+  // bocznik: drucik pod żarnikiem łączący obie nóżki (gruba jasna warstwa, gdy jeszcze izoluje)
+  const SY=126;
+  if(!on){ ctx.strokeStyle="#D8CBA6"; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke(); }
+  ctx.strokeStyle=on?C.accent:"#8A7A55"; ctx.lineWidth=on?3:2; ctx.beginPath(); ctx.moveTo(cx-14,SY); ctx.lineTo(cx+14,SY); ctx.stroke();
+  // prąd
+  const top=on?SY+6:92; arrow(ctx,cx-22,152,cx-22,top,C.accent,2); arrow(ctx,cx+22,top,cx+22,152,C.accent,2);
+  callout(ctx,"Filamento",256,44,cx+8,72);
+  callout(ctx,"Puente",256,118,cx+10,SY);
+  text(ctx,on?"la capa cedió":"bajo una capa aislante",256,140,{size:12,align:"center",color:on?C.accent:C.sub});
+  callout(ctx,"Patillas",256,178,cx+14,170);
+  // łańcuch 50 żarówek
+  const k=SH.n/(SH.n-n);
+  for(let r=0;r<5;r++){ const y=shY(r*10); poly(ctx,[[14,y],[346,y]],C.accent,1.5); }
+  for(let i=0;i<SH.n;i++) lamp(ctx,shX(i),shY(i),SH.r,i<n?2:1,{b:1+(k-1)*2,shunt:true});
+  text(ctx,n?`En cada encendida: ${Math.round((k-1)*100)}% más de voltaje`:"Cada encendida: el voltaje justo",180,338,{size:13.5,weight:700,align:"center",color:n>=5?C.bad:C.ink});
+  text(ctx,"Tira: 50 bombillas en serie",180,362,{size:12.5,align:"center",color:C.sub});
+}
+const slShunt=$("sl-shunt");
+function updShunt(){ const n=+slShunt.value;
+  $("ro-shunt").textContent=`Fundidas: ${n} de 50`;
+  drawShunt($("cv-shunt"),n);
+  $("tx-shunt").textContent = n==0 ? "Todos los filamentos están enteros. En cada bombilla el puente espera bajo su capa aislante y la corriente va por los filamentos. Desliza por la tira."
+    : n<=2 ? (n==1?"Se ha roto un filamento y el puente ha cerrado el camino.":"Se han roto filamentos y los puentes han cerrado el camino.")+" La tira sigue encendida. Cada bombilla encendida recibe una pizca más de voltaje."
+    : n<=6 ? "El voltaje se reparte entre cada vez menos bombillas. Las encendidas van más cargadas: brillan más, se calientan más y se gastan antes."
+    : "El resto ya va muy sobrecargado. Es fácil que se fundan más y, si falla también el puente, se apaga toda la tira."; }
+K.hot("cv-shunt",[{x:0,y:206,w:360,h:168,drag:{slider:"sl-shunt",axis:"x"},hides:["sl-shunt"],hint:"Desliza por la tira: funde más"}]);
+K.bind("sl-shunt",updShunt); K.onShow["s-shunt"]=updShunt;
+
+// ---------- diody i sterownik ----------
+const LXS=Array.from({length:8},(_,i)=>118+i*31), LT=86, LB=134;
+function diode(ctx,x,down,color){ ctx.fillStyle=color; ctx.strokeStyle=color; ctx.lineWidth=2;
+  ctx.beginPath(); if(down){ ctx.moveTo(x-7,103); ctx.lineTo(x+7,103); ctx.lineTo(x,116); } else { ctx.moveTo(x-7,117); ctx.lineTo(x+7,117); ctx.lineTo(x,104); }
+  ctx.closePath(); ctx.fill(); ctx.beginPath(); const yb=down?117:103; ctx.moveTo(x-7,yb); ctx.lineTo(x+7,yb); ctx.stroke(); }
+function drawLed(cv,rev){ const ctx=setup(cv); if(!ctx) return;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=rev?C.ok:C.red; ctx.fill();
+  text(ctx,(rev?"Corriente hacia arriba: brillan los verdes":"Corriente hacia abajo: brillan los rojos").toUpperCase(),30,14,{size:12.5,weight:700});
+  poly(ctx,[[86,LT],[LXS[7],LT]],WIRE,2.5); poly(ctx,[[86,LB],[LXS[7],LB]],WIRE,2.5);
+  emboss(ctx,rr(12,62,76,96,14),C.shell,5);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(28,96,30,28,4));
+  for(let k=0;k<4;k++){ ctx.fillRect(24,100+k*6,4,2); ctx.fillRect(58,100+k*6,4,2); }
+  text(ctx,rev?"−":"+",76,LT,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,rev?"+":"−",76,LB,{size:16,weight:800,align:"center",color:C.accent});
+  text(ctx,"Controlador",50,174,{size:12.5,align:"center",color:C.sub});
+  LXS.forEach((x,i)=>{ const down=i%2==0, on=down!=rev, col=down?C.red:C.ok;
+    poly(ctx,[[x,LT],[x,LB]],WIRE,2);
+    if(on){ ctx.save(); ctx.shadowColor=col; ctx.shadowBlur=14; ctx.beginPath(); ctx.arc(x,110,12,0,7);
+      ctx.fillStyle=down?"rgba(229,72,61,.28)":"rgba(46,158,91,.28)"; ctx.fill(); ctx.restore(); }
+    else { ctx.beginPath(); ctx.arc(x,110,12,0,7); ctx.fillStyle="#EEF0F2"; ctx.fill(); }
+    diode(ctx,x,down,on?col:C.edge); });
+  if(rev){ arrow(ctx,110,LT,92,LT,C.accent,2.5); arrow(ctx,92,LB,110,LB,C.accent,2.5); } else { arrow(ctx,92,LT,110,LT,C.accent,2.5); arrow(ctx,110,LB,92,LB,C.accent,2.5); }
+  // legenda
+  const leg=(x,col,s)=>{ ctx.beginPath(); ctx.arc(x,200,5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s,x+11,200,{size:12.5,color:C.ink}); };
+  leg(40,C.red,"deja pasar hacia abajo"); leg(200,C.ok,"deja pasar hacia arriba");
+  text(ctx,"El triángulo señala hacia dónde conduce el diodo",180,226,{size:12,align:"center",color:C.sub});
+}
+const dirOn=K.toggle("tg-dir",["Invertir la corriente","Volver a invertir"],()=>updLed());
+function updLed(){ const rev=dirOn(); drawLed($("cv-led"),rev);
+  $("tx-led").textContent = rev
+    ? "El controlador ha invertido la corriente. Ahora la dejan pasar los diodos puestos al revés: brillan los verdes y los rojos se apagan."
+    : "La corriente va del cable de arriba al de abajo. Solo la dejan pasar los diodos puestos así, por eso brillan los rojos."; }
+K.hot("cv-led",[{x:8,y:54,w:86,h:130,tap:()=>$("tg-dir").click(),hides:["tg-dir"],hint:"Toca el controlador para invertir"}]);
+K.onShow["s-led"]=updLed;
+
+// ---------- zasilacz ----------
+const SAFE_X1=350, safeXs=[150,195,240,285,330];
+function drawSafe(cv,psu){ const ctx=setup(cv); if(!ctx) return;
+  socket(ctx,12,62,40,64,[82,106]);
+  const x0=psu?116:74, wy=x=>94+34*Math.sin(Math.PI*(x-x0)/(SAFE_X1-x0));
+  if(psu){ emboss(ctx,rr(56,70,60,48,9),C.shell,4); text(ctx,"Adaptador",86,94,{size:12,weight:700,align:"center"}); }
+  else { ctx.fillStyle=C.darkpart; ctx.fillRect(50,88,8,3); ctx.fillRect(50,98,8,3); emboss(ctx,rr(56,82,20,24,5),C.darkpart,3); }
+  ctx.beginPath(); for(let x=x0;x<=SAFE_X1;x+=2){ const y=wy(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.strokeStyle=psu?C.ok:C.bad; ctx.lineWidth=2.5; ctx.stroke();
+  for(const x of safeXs) mini(ctx,x,wy(x)-2,1,{led:psu});
+  text(ctx,psu?"24 V en el cable":"230 V en el cable",232,36,{size:15,weight:800,align:"center",color:psu?C.ok:C.bad});
+  text(ctx,psu?"Luces led con adaptador":"Tira antigua directa al enchufe",180,198,{size:12.5,align:"center",color:C.sub});
+}
+const psuOn=K.toggle("tg-psu",["Ver luces con adaptador","Ver la tira antigua"],()=>updSafe());
+function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
+  $("tx-safe").textContent = p
+    ? "El adaptador baja el voltaje. En el cable y en los diodos solo hay 24 V, un voltaje muy bajo."
+    : "Tira antigua: en el cable y en los portalámparas está todo el voltaje del enchufe, 230 V."; }
+K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Toca: tira antigua o adaptador"}]);
+K.onShow["s-safe"]=updSafe;
+
+K.start();
+</script>
+</body></html>

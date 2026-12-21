@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El hervidor con termostato</title>
+<script type="application/json" id="meta">{"number":9,"slug":"electric-kettle","title":{"pl":"Czajnik z termostatem","en":"Electric kettle","es":"El hervidor con termostato"},"release_date":"2026-12-09","icon":"cup.and.heat.waves.fill","category":"Cocina","tell":"Un hervidor con la tapa abierta puede no apagarse. ¿Sabes por qué?"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #009 · Cocina</p>
+  <h1>¿Cómo sabe el hervidor que el agua ya hierve?</h1>
+  <p>Un hervidor sencillo no tiene pantalla ni reloj. Los modelos clásicos ni siquiera tienen electrónica. Y aun así, poco después de que el agua hierva, hace «clic» él solo y deja de calentar.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.86" aria-label="Hervidor visto por dentro: el agua hierve y después salta el interruptor"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>Algo dentro del hervidor avisa: «el agua hierve, apaga». ¿Qué es?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Un sensor en el agua que detecta la ebullición</button>
+    <button class="opt" data-i="1">El vapor del agua hirviendo, que acciona el interruptor</button>
+    <button class="opt" data-i="2">Un reloj que cuenta el tiempo de calentamiento</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del camino del vapor.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Resistencia, tubito e interruptor</h2>
+  <p>En la base del hervidor está la resistencia. Es una pieza de metal que se calienta cuando pasa corriente por ella. Suele tener 2–3 kW de potencia, como una plancha potente o un secador de pelo.</p>
+  <p>La corriente llega a la resistencia a través de un contacto del interruptor. Un contacto son dos piezas de metal que se tocan. Cuando se separan, la corriente se corta y deja de calentar.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.95" aria-label="Corte del hervidor: tapa, tubito del vapor, interruptor y resistencia bajo el fondo"></canvas></div>
+  <p>Desde la parte de arriba, por encima del agua, baja un tubito estrecho. Llega hasta el interruptor, junto al asa. Para qué sirve, lo verás dentro de dos pantallas.</p>
+  <details><summary>Más a fondo: espiral o fondo plano</summary><div>
+    <p>Los hervidores antiguos tenían la resistencia en forma de espiral, metida en el agua. En los nuevos suele ir bajo un fondo de metal y no toca el agua. Funciona igual: convierte la electricidad en calor.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-bimetal" hidden>
+  <h2>Bimetal: un metal que se dobla</h2>
+  <p>Un bimetal son dos láminas de metales distintos, por ejemplo latón y acero, unidas para siempre. Al calentarse, los dos metales se alargan un poco, pero el latón más que el acero.</p>
+  <p>La capa más larga no tiene por dónde escapar, así que toda la tira se curva en arco. En el hervidor, el bimetal es un disco ligeramente abombado. El disco no se dobla poco a poco: a cierta temperatura salta de golpe hacia el otro lado.</p>
+  <p>Ese salto separa el contacto rápido, aunque la temperatura suba despacio. Así la corriente se corta con seguridad.</p>
+  <div class="card"><canvas id="cv-bi" data-h="0.95" aria-label="La tira de bimetal se dobla, el disco salta y abre el contacto"></canvas></div>
+  <div class="center"><span class="readout" id="ro-bi">Temperatura del metal: 20 °C</span></div>
+  <input type="range" id="sl-bi" min="20" max="110" value="20" step="1" aria-label="Temperatura del metal">
+  <div class="scale"><span>20 °C</span><span>65 °C</span><span>110 °C</span></div>
+  <p class="sub" id="tx-bi" style="margin-top:12px;min-height:6em">Desliza a la derecha sobre el dibujo y calienta el metal. Fíjate en la tira de arriba y en el disco de abajo.</p>
+  <details><summary>Más a fondo: para qué sirve el salto</summary><div>
+    <p>Si el contacto se abriera despacio, al ritmo del metal que se calienta poco a poco, habría un momento en que estaría apenas entreabierto. El salto lo separa rápido, por muy despacio que suba la temperatura. Así el corte es limpio y seguro.</p>
+    <p>El disco tampoco vuelve enseguida cuando se enfría un poco. En un interruptor típico solo vuelve unos 30 °C por debajo del umbral. Y, de todos modos, el botón del hervidor se queda apagado hasta que lo pulses.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-steam" hidden>
+  <h2>El vapor lleva el mensaje</h2>
+  <p>Antes de hervir, el agua suelta muy poco vapor. Al hervir, de repente hay mucho. Con la tapa cerrada, casi todo el vapor no tiene salida, así que baja por el tubito directo al disco de bimetal.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Desliza sobre el dibujo y mira cómo el vapor apaga la resistencia." data-no="Tu respuesta: «{typ}». Un hervidor clásico no tiene sensor en el agua ni reloj. Un reloj no sabría cuánta agua has echado. El aviso lo da el vapor. Desliza sobre el dibujo."></div>
+  <div class="card"><canvas id="cv-steam" data-h="1.05" aria-label="El hervidor calienta el agua y el vapor baja por el tubito hasta el disco"></canvas></div>
+  <div class="center"><span class="readout" id="ro-steam">Tiempo 0:00 · agua 20 °C</span></div>
+  <input type="range" id="sl-steam" min="0" max="240" value="0" step="1" aria-label="Tiempo de calentamiento">
+  <div class="scale"><span>0:00</span><span>2:00</span><span>4:00</span></div>
+  <button class="chip" id="tg-lid" aria-pressed="false">Abrir la tapa</button>
+  <p class="sub" id="tx-steam" style="margin-top:12px;min-height:6em">Desliza a la derecha sobre el dibujo: pasa el tiempo y el agua se calienta. Toca la tapa para abrirla.</p>
+  <p>El disco salta a una temperatura claramente inferior a 100 °C. Antes de hervir no hay vapor suficiente para calentarlo tanto, pero el vapor del agua hirviendo lo consigue enseguida. Por eso el hervidor se apaga también en la montaña, donde el agua hierve a menos temperatura, siempre que siga por encima del umbral del disco.</p>
+  <details><summary>Más a fondo: cuánto tarda</summary><div>
+    <p>Para calentar 1 litro de agua 1 °C hacen falta unos 4,2 kJ de energía. De 20 a 100 °C son unos 335 kJ. Una resistencia de 2 kW da 2 kJ por segundo, así que necesita unos 170 segundos, casi 3 minutos. En un hervidor real algo más, porque parte del calor se escapa.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>El segundo guardián: hervidor sin agua</h2>
+  <p>¿Y si alguien enciende el hervidor vacío? El agua no hierve porque no la hay, así que tampoco hay vapor. El disco del tubito no recibe el aviso.</p>
+  <p>Una resistencia sin agua se sobrecalienta muy rápido. Por eso justo a su lado, bajo el fondo, hay un segundo bimetal. Cuando el fondo se calienta demasiado, también salta y corta la corriente.</p>
+  <p>Esto mismo salva el hervidor cuando el agua se evapora del todo. El vapor dice «el agua hierve» y el bimetal de abajo, «el fondo se sobrecalienta».</p>
+  <details><summary>Más a fondo: una reserva para la reserva</summary><div>
+    <p>En algunos diseños hay dos bimetales bajo el fondo. El segundo salta a una temperatura más alta y actúa si falla el primero.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo se apaga solo el hervidor. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Tapa abierta</h2>
+  <p>Alguien ha dejado la tapa abierta. El agua lleva un buen rato hirviendo y el hervidor sigue calentando. ¿Por qué?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">La tapa abierta enfría el agua y ya no llega a hervir</button>
+    <button class="opt">La tapa tiene su propio botón que enciende la resistencia</button>
+    <button class="opt">El vapor escapa por arriba y al disco le llega muy poco</button>
+  </div>
+  <div class="fb" hidden data-ok="El vapor toma el camino más fácil: la abertura de arriba. Al tubito llega muy poco, el disco no alcanza el umbral y no salta." data-no="El agua hierve, pero el vapor escapa por arriba. Al tubito llega muy poco, así que el disco no se calienta hasta el umbral y no salta."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Refugio de montaña</h2>
+  <p>En un refugio a unos 2500 m, el agua hierve a unos 92 °C. ¿Qué hará allí un hervidor normal?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Se apagará, porque el disco salta por debajo de 100 °C</button>
+    <button class="opt">No se apagará, porque el agua no llegará a 100 °C</button>
+    <button class="opt">Se apagará antes de que el agua empiece a hervir</button>
+  </div>
+  <div class="fb" hidden data-ok="El umbral del disco está por debajo de 100 °C, y el vapor del agua hirviendo lo calienta hasta ahí igualmente. Lo que cuenta es el vapor, no los 100 °C exactos." data-no="El hervidor no mide 100 °C en el agua. Espera a que haya mucho vapor, y eso solo pasa al hervir. El umbral del disco es inferior a 100 °C, así que el vapor lo alcanza también en la montaña."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Hervidor vacío</h2>
+  <p>Alguien ha encendido el hervidor sin agua. No hay nada de vapor. ¿Qué apagará la resistencia?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">El disco del tubito, porque recibirá el aviso del vapor</button>
+    <button class="opt">El bimetal bajo el fondo, cuando este se sobrecaliente</button>
+    <button class="opt">Nada: calentará hasta que lo apagues</button>
+  </div>
+  <div class="fb" hidden data-ok="Sin agua no hay vapor, así que el disco del tubito no actuará. Vigila el segundo bimetal: junto a la resistencia, bajo el fondo." data-no="Sin agua no hay vapor, así que el disco del tubito no recibe el aviso. El segundo bimetal, bajo el fondo, corta la resistencia cuando el fondo se calienta demasiado."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Dos capas de acero</h2>
+  <p>Alguien ha unido dos tiras del mismo acero y las ha calentado. ¿Qué verá?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">La tira se curvará más que la de latón y acero</button>
+    <button class="opt">La tira saltará de golpe hacia el otro lado</button>
+    <button class="opt">La tira se alargará un poco, pero seguirá recta</button>
+  </div>
+  <div class="fb" hidden data-ok="Las dos capas crecen igual, así que nada empuja la tira hacia un lado. La curva nace solo de la diferencia entre los metales." data-no="La curva nace de la diferencia: una capa crece más que la otra. Dos capas del mismo acero crecen igual, así que la tira solo se alarga."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Una tira recta en vez del disco</h2>
+  <p>En vez del disco, alguien ha puesto una tira recta de bimetal que se dobla poco a poco y separa el contacto despacio. ¿Qué es peor?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El contacto se abre despacio y el corte no es seguro</button>
+    <button class="opt">La tira no notará el vapor caliente</button>
+    <button class="opt">El hervidor se apagará nada más encenderlo</button>
+  </div>
+  <div class="fb" hidden data-ok="La tira también notará el vapor, pero el contacto se abriría despacio y estaría un rato apenas entreabierto. El salto del disco corta la corriente rápido y con seguridad." data-no="La tira notará el vapor y no actuará al instante. El problema es el ritmo: el contacto se abriría despacio. El salto del disco corta la corriente rápido y con seguridad."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El primer hervidor totalmente automático, el modelo K1, lo lanzó la empresa británica Russell Hobbs en 1955. Se apagaba solo cuando el agua hervía. Un principio parecido, vapor y bimetal, sigue funcionando en los hervidores de hoy.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El hervidor ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Un bimetal son dos metales unidos que crecen de forma distinta al calentarse. Por eso se curvan. Dos capas del mismo metal no se curvarían.</li>
+    <li>El disco de bimetal no se dobla poco a poco, sino que salta de golpe. Así abre el contacto rápido y con seguridad y corta la corriente.</li>
+    <li>El aviso de «el agua hierve» lo da el vapor: baja por el tubito hasta el disco. Con la tapa abierta se escapa y el hervidor puede no apagarse.</li>
+    <li>El disco salta por debajo de 100 °C, así que el hervidor funciona también en la montaña mientras el agua hierva por encima del umbral del disco. El hervidor vacío lo apaga el segundo bimetal, bajo el fondo.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Potencia de 2–3 kW, resistencia bajo el fondo, bimetal calentado por el vapor del tubito, umbral claramente inferior a 100 °C y funcionamiento en la montaña, Russell Hobbs K1 (1955): https://en.wikipedia.org/wiki/Kettle</p>
+    <p>Bimetal: dos metales con distinta dilatación, acero con cobre o latón: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>Interruptor de vapor del hervidor: abertura de entrada del vapor, disco de bimetal abombado que salta y abre los contactos, retorno unos 30 °C bajo el umbral, botón manual: https://patents.google.com/patent/US6914514</p>
+    <p>El disco de bimetal salta y abre los contactos: https://patents.google.com/patent/US6914514</p>
+    <p>Protección contra el calentamiento sin agua: bimetales junto a la resistencia, el segundo de reserva a mayor temperatura: https://patents.google.com/patent/US4539468A/en</p>
+    <p>La tapa debe estar bien cerrada (consejo para un hervidor que no se apaga): https://help.dualit.com/en-US/classic-kettle-support-255899</p>
+    <p>Calor específico del agua: unos 4,2 kJ por kilogramo y grado: https://en.wikipedia.org/wiki/Specific_heat_capacity</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const BRASS="#C9A45C", STEEL="#9AA2AC";
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// ---------- czajnik w przekroju (układ lokalny, przesuwany o oy) ----------
+const KB={top:70,bot:250,lt:100,rt:224,lb:84,rb:240,wl:128};
+const leftX=y=>KB.lt+(KB.lb-KB.lt)*(y-KB.top)/(KB.bot-KB.top);
+const rightX=y=>KB.rt+(KB.rb-KB.rt)*(y-KB.top)/(KB.bot-KB.top);
+const TUBE={x:246,y0:92,y1:222}, DISC={x:258,y:222}, HINGE={x:218,y:66};
+function waterColor(T){ const f=clamp((T-20)/80,0,1);
+  return `rgba(${Math.round(90+134*f)},${Math.round(139-17*f)},${Math.round(200-140*f)},${.35-.15*f})`; }
+// s: {tw, steam(0..1), bub(0..1), on, lidOpen, ts, ph}
+function drawKettle(ctx,oy,s){
+  ctx.save(); ctx.translate(0,oy);
+  // uchwyt z otworem
+  emboss(ctx,rr(214,80,84,166,18),C.shell,5);
+  ctx.fillStyle=C.bg; ctx.fill(rr(256,104,26,92,10));
+  // dziobek
+  const sp=new Path2D(); sp.moveTo(101,82); sp.lineTo(56,62); sp.lineTo(50,70); sp.lineTo(leftX(110),110); sp.closePath(); emboss(ctx,sp,C.shell,4);
+  // korpus
+  const body=new Path2D(); body.moveTo(KB.lt,KB.top); body.lineTo(KB.rt,KB.top); body.lineTo(KB.rb,KB.bot); body.lineTo(KB.lb,KB.bot); body.closePath();
+  emboss(ctx,body,C.shell,6);
+  const inn=new Path2D(); inn.moveTo(KB.lt+8,KB.top+6); inn.lineTo(KB.rt-8,KB.top+6); inn.lineTo(KB.rb-8,KB.bot-8); inn.lineTo(KB.lb+8,KB.bot-8); inn.closePath();
+  ctx.fillStyle=C.cavity; ctx.fill(inn);
+  // woda i bąbelki
+  ctx.save(); ctx.clip(inn); ctx.fillStyle=waterColor(s.tw); ctx.fillRect(0,KB.wl,360,KB.bot);
+  ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(0,KB.wl); ctx.lineTo(360,KB.wl); ctx.stroke();
+  const nb=Math.round(16*s.bub), range=KB.bot-14-KB.wl;
+  const hs=n=>{ const v=Math.sin(n*127.1+311.7)*43758.5453; return v-Math.floor(v); };
+  for(let i=0;i<nb;i++){ const y=KB.bot-14-((hs(i)*range+s.ph*38)%range), l=leftX(y)+16, r=rightX(y)-16;
+    const x=l+hs(i+50)*(r-l), rad=2+Math.floor(hs(i+90)*3);
+    ctx.beginPath(); ctx.arc(x,y,rad,0,7); ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=1.4; ctx.stroke(); }
+  ctx.restore();
+  // rurka na parę: od góry wnętrza przez ściankę w dół uchwytu do wyłącznika
+  const tube=new Path2D(); tube.moveTo(KB.rt-14,TUBE.y0); tube.lineTo(TUBE.x,TUBE.y0); tube.lineTo(TUBE.x,TUBE.y1); tube.lineTo(DISC.x-4,TUBE.y1);
+  ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.strokeStyle=C.edge; ctx.lineWidth=8; ctx.stroke(tube);
+  ctx.strokeStyle=s.steam>.05&&!s.lidOpen?`rgba(255,255,255,${.4+.6*s.steam})`:C.cavity; ctx.lineWidth=5; ctx.stroke(tube);
+  // wyłącznik z krążkiem i przyciskiem
+  emboss(ctx,rr(250,204,46,36,8),"#C9CFD6",3);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(254,212,30,20,5));
+  const hot=s.ts>=85||!s.on, bul=hot?-5:4;
+  ctx.beginPath(); ctx.moveTo(DISC.x,DISC.y); ctx.quadraticCurveTo(DISC.x+11,DISC.y+bul*2,DISC.x+22,DISC.y);
+  ctx.strokeStyle=hot?C.accent:STEEL; ctx.lineWidth=3; ctx.stroke();
+  emboss(ctx,rr(294,s.on?212:218,14,14,4),s.on?C.accent:C.edge,2);
+  // pokrywa
+  ctx.save(); ctx.translate(HINGE.x,HINGE.y); if(s.lidOpen) ctx.rotate(.55);
+  emboss(ctx,rr(-114,-6,118,11,5),C.shell,3); emboss(ctx,rr(-68,-14,24,10,4),"#C9CFD6",2); ctx.restore();
+  // podstawa z grzałką
+  emboss(ctx,rr(KB.lb-6,KB.bot,KB.rb-KB.lb+12,26,8),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(KB.lb+8,KB.bot+5,KB.rb-KB.lb-16,15,5));
+  ctx.fillStyle=s.on?C.hot:C.metal; ctx.fill(rr(KB.lb+16,KB.bot+9,KB.rb-KB.lb-32,7,3.5));
+  // para
+  if(s.steam>.03){ const a=clamp(s.steam,0,1);
+    for(let i=0;i<4;i++){ const x0=122+i*20, top=s.lidOpen? Math.max(KB.top-40,1+(x0-124)*.69+12) : KB.top+16;
+      ctx.beginPath(); ctx.moveTo(x0,KB.wl-4);
+      for(let y=KB.wl-4;y>=top;y-=4) ctx.lineTo(x0+4*Math.sin((y+s.ph*30+i*9)/9),y);
+      ctx.strokeStyle=`rgba(255,255,255,${.95*a})`; ctx.lineWidth=3; ctx.stroke(); }
+    if(!s.lidOpen&&a>.3) arrow(ctx,190,KB.top+20,KB.rt-16,TUBE.y0,C.accent,2);
+    if(s.lidOpen&&a>.3) arrow(ctx,112,KB.top-4,112,KB.top-34,"rgba(94,104,118,.7)",2); }
+  ctx.restore(); }
+
+// ---------- haczyk: animacja gotowania i „pstryk” ----------
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return; const c=t%7;
+  const on=c<4.2, bub=on?clamp((c-1)/2.4,0,1):clamp(1-(c-4.2)/1.5,0,1), steam=on?clamp((c-2.6)/1,0,1):clamp(1-(c-4.2)/2,0,1);
+  drawKettle(ctx,14,{tw:on?20+80*clamp(c/3.4,0,1):100,steam,bub,on,lidOpen:false,ts:on?0:90,ph:t});
+  if(!on&&c<5.6) text(ctx,"¡CLIC!",300,62,{size:15,weight:800,align:"center",color:C.accent}); }
+
+// ---------- części ----------
+function drawParts(cv){ const ctx=setup(cv); if(!ctx) return;
+  drawKettle(ctx,14,{tw:20,steam:0,bub:0,on:true,lidOpen:false,ts:20,ph:0});
+  text(ctx,"agua",160,200,{size:12.5,color:C.sub,align:"center"});
+  callout(ctx,"Tapa",64,30,124,76);
+  callout(ctx,"Tubito del vapor",298,30,TUBE.x,140);
+  callout(ctx,"Resistencia abajo",82,326,110,276);
+  callout(ctx,"Interruptor y disco",268,326,273,256); }
+
+// ---------- bimetal: pasek i krążek ----------
+const SNAP=85, BACK=55; let snapped=false;
+function drawBi(cv,T){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"TIRA DE DOS METALES",22,16,{size:12.5,weight:700,color:C.sub});
+  // pasek: łuk o krzywiźnie rosnącej z temperaturą (ugięcie powiększone)
+  const L=220, k=Math.max(1e-6,(T-20)/90*0.00207), X0=64, Y0=60, TH=7;
+  const pt=(s,o)=>{ const th=k*s; return [X0+Math.sin(th)/k - o*Math.sin(th), Y0+(1-Math.cos(th))/k + o*Math.cos(th)]; };
+  const layer=(o1,o2,col)=>{ ctx.beginPath(); for(let s=0;s<=L;s+=5){ const [x,y]=pt(s,o1); s?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    for(let s=L;s>=0;s-=5){ const [x,y]=pt(s,o2); ctx.lineTo(x,y); } ctx.closePath(); ctx.fillStyle=col; ctx.fill(); };
+  layer(-TH,0,BRASS); layer(0,TH,STEEL);
+  emboss(ctx,rr(38,44,28,34,5),C.darkpart,3);
+  ctx.fillStyle=BRASS; ctx.fill(rr(30,128,12,12,3)); text(ctx,"latón: crece más",48,134,{size:12.5});
+  ctx.fillStyle=STEEL; ctx.fill(rr(30,150,12,12,3)); text(ctx,"acero: crece menos",48,156,{size:12.5});
+  ctx.strokeStyle="rgba(94,104,118,.25)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,176); ctx.lineTo(340,176); ctx.stroke();
+  // krążek zatrzaskowy w przekroju
+  text(ctx,"DISCO DE SALTO Y CONTACTO",22,192,{size:12.5,weight:700,color:C.sub});
+  const DX=200, RIM=286, HW=58, bul=snapped? -10 : 10-3*clamp((T-20)/(SNAP-20),0,1), cy=RIM+bul;
+  emboss(ctx,rr(DX-HW-8,RIM,12,18,3),"#C9CFD6",2); emboss(ctx,rr(DX+HW-4,RIM,12,18,3),"#C9CFD6",2);
+  for(const [o,col] of [[-3,snapped?C.accent:BRASS],[3,STEEL]]){ ctx.beginPath(); ctx.moveTo(DX-HW,RIM+o); ctx.quadraticCurveTo(DX,RIM+2*bul+o,DX+HW,RIM+o);
+    ctx.strokeStyle=col; ctx.lineWidth=5; ctx.lineCap="round"; ctx.stroke(); }
+  // popychacz i ramię styku (zawias po lewej)
+  const ROD=60, rodTop=cy-3-ROD, AX=60, AY=228, lift=Math.max(0,AY+2-rodTop), ang=Math.atan2(-lift,DX-AX);
+  emboss(ctx,rr(DX-4,rodTop,8,ROD,3),C.metal,2);
+  const TIP=292, tipY=AY+(TIP-AX)*Math.tan(ang);
+  ctx.beginPath(); ctx.moveTo(AX,AY); ctx.lineTo(TIP,tipY); ctx.strokeStyle=C.darkpart; ctx.lineWidth=4; ctx.lineCap="round"; ctx.stroke();
+  emboss(ctx,rr(36,AY-12,26,24,5),C.darkpart,2);
+  emboss(ctx,rr(TIP-6,AY+7,12,40,3),C.darkpart,2);
+  const closed=lift<3;
+  ctx.beginPath(); ctx.arc(TIP,tipY+4,4,0,7); ctx.fillStyle=closed?C.accent:C.metal; ctx.fill();
+  ctx.beginPath(); ctx.arc(TIP,AY+8,4,0,7); ctx.fillStyle=closed?C.accent:C.metal; ctx.fill();
+  callout(ctx,"Contacto",330,262,TIP+5,AY+8);
+  const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+  dot(20,326,closed?C.ok:C.bad); text(ctx,(closed?"Corriente: pasa":"Corriente: no").toUpperCase(),30,326,{size:12.5,weight:700});
+  text(ctx,`P. ej., umbral: ${SNAP} °C`.toUpperCase(),342,326,{size:12.5,weight:700,align:"right",color:C.sub});
+  return closed; }
+
+// ---------- para: symulacja czasu grzania ----------
+// 1 litr, 2 kW, bez strat: woda rośnie o ok. 0,48 °C na sekundę
+function simulate(tEnd,lidOpen){ let tw=20, ts=20, steam=0, on=true, tOff=-1; const dt=.5;
+  for(let t=0;t<tEnd;t+=dt){
+    if(on) tw=Math.min(100,tw+2000/4186*dt); else tw=Math.max(20,tw-.02*dt);
+    const boiling=on&&tw>=100, target=boiling?1:(on?clamp((tw-80)/20,0,1)*.15:0);
+    steam+=(target-steam)*Math.min(1,dt/(on?4:12));
+    const env=20+(lidOpen?45:85)*steam; ts+=(env-ts)*dt/(env>ts?4:30);
+    if(on&&ts>=SNAP){ on=false; tOff=t; } }
+  const bub=on?clamp((tw-75)/25,0,1):clamp(steam,0,1);
+  return {tw,ts,steam,on,tOff,bub}; }
+function drawSteam(cv,t,lidOpen){ const ctx=setup(cv); if(!ctx) return; const r=simulate(t,lidOpen);
+  const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+  dot(20,14,r.on?C.hot:C.edge); text(ctx,(r.on?"Resistencia: on":"Resistencia: off").toUpperCase(),30,14,{size:12.5,weight:700});
+  text(ctx,("Vapor: "+(r.steam<.05?"nada":r.steam<.4?"poco":"mucho")).toUpperCase(),342,14,{size:12.5,weight:700,align:"right"});
+  drawKettle(ctx,30,{tw:r.tw,steam:r.steam,bub:r.bub,on:r.on,lidOpen,ts:r.ts,ph:t});
+  const y0=314; inset(ctx,8,y0,344,58,16);
+  const bar=(label,v,y,mark)=>{ text(ctx,label,22,y,{size:12.5,weight:700,color:C.sub});
+    const x0=96, w=188, f=clamp((v-20)/90,0,1); ctx.fillStyle="rgba(94,104,118,.18)"; ctx.fill(rr(x0,y-4,w,8,4));
+    ctx.fillStyle=C.accent; ctx.fill(rr(x0,y-4,Math.max(8,w*f),8,4));
+    if(mark){ const mx=x0+w*(SNAP-20)/90; ctx.fillStyle=C.ink; ctx.fillRect(mx-1,y-8,2,16); }
+    text(ctx,`${Math.round(v)} °C`,342,y,{size:12.5,weight:700,align:"right",mono:true}); };
+  bar("AGUA",r.tw,y0+18,false); bar("DISCO",r.ts,y0+40,true);
+  return r; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,4.5); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-parts"]=()=>drawParts(document.getElementById("cv-parts"));
+
+const slBi=document.getElementById("sl-bi");
+function updBi(){ const T=+slBi.value, was=snapped;
+  if(!snapped&&T>=SNAP) snapped=true; else if(snapped&&T<=BACK) snapped=false;
+  if(was!=snapped) haptic(snapped?"success":"selection");
+  document.getElementById("ro-bi").textContent=`Temperatura del metal: ${T} °C`;
+  drawBi(document.getElementById("cv-bi"),T);
+  document.getElementById("tx-bi").textContent =
+    snapped&&T>=SNAP ? "¡Salto! El disco se ha abombado de golpe hacia el otro lado. El empujador ha levantado el brazo y el contacto se ha abierto: no pasa corriente."
+    : snapped ? `El disco se enfría, pero aún no vuelve. Saltará de vuelta solo a unos ${BACK} °C. La tira de arriba, en cambio, se endereza poco a poco.`
+    : T<=22 ? "Desliza a la derecha sobre el dibujo y calienta el metal. Fíjate en la tira de arriba y en el disco de abajo."
+    : T<60 ? "El latón crece más que el acero, así que la tira se curva poco a poco (en el dibujo, más que en la realidad). El disco casi no se mueve."
+    : "El disco está cerca del umbral. Se tensa y se aplana un poco, pero aún mantiene su forma. El contacto sigue cerrado."; }
+K.bind("sl-bi",updBi); K.onShow["s-bimetal"]=updBi;
+
+const slSteam=document.getElementById("sl-steam"); let wasOn=true;
+const lidOpen=K.toggle("tg-lid",["Abrir la tapa","Cerrar la tapa"],()=>{ wasOn=true; updSteam(); });
+function updSteam(){ const t=+slSteam.value, open=lidOpen(); const r=drawSteam(document.getElementById("cv-steam"),t,open); if(!r) return;
+  document.getElementById("ro-steam").textContent=`Tiempo ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} · agua ${Math.round(r.tw)} °C`;
+  if(wasOn&&!r.on) haptic("success"); wasOn=r.on;
+  const boiling=r.on&&r.tw>=100;
+  document.getElementById("tx-steam").textContent =
+    !r.on ? `¡Clic! El vapor ha calentado el disco hasta ${SNAP} °C, el disco ha saltado y ha abierto el contacto. La resistencia ya no calienta y el vapor va desapareciendo.`
+    : boiling&&open ? "El agua hierve, pero la tapa está abierta. El vapor escapa por arriba y al tubito llega muy poco. El disco no alcanza el umbral y el agua sigue hirviendo."
+    : boiling ? "El agua hierve. Hay mucho vapor, se acumula bajo la tapa y baja por el tubito hasta el disco. El disco se calienta rápido."
+    : r.tw>80 ? `El agua está a ${Math.round(r.tw)} °C. Aparecen las primeras burbujas, pero aún hay poco vapor y el disco apenas se calienta.`
+    : t<3 ? "Desliza a la derecha sobre el dibujo: pasa el tiempo y el agua se calienta. Toca la tapa para abrirla."
+    : `El agua está a ${Math.round(r.tw)} °C. Casi no hay vapor, así que el disco sigue frío.`; }
+K.hot("cv-steam",[{x:96,y:30,w:132,h:80,tap:()=>document.getElementById("tg-lid").click(),hides:["tg-lid"],hint:"Toca la tapa"}]);
+K.bind("sl-steam",v=>updSteam()); K.onShow["s-steam"]=()=>{ wasOn=simulate(+slSteam.value,lidOpen()).on; updSteam(); };
+
+K.start();
+</script>
+</body></html>

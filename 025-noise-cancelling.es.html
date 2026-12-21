@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Cómo eliminan el ruido los auriculares?</title>
+<script type="application/json" id="meta">{"number":25,"slug":"noise-cancelling","title":{"pl":"Jak słuchawki wycinają hałas?","en":"How do headphones cancel noise?","es":"¿Cómo eliminan el ruido los auriculares?"},"release_date":"2026-12-22","icon":"headphones","category":"Electrónica","tell":"Los auriculares con cancelación apagan el ruido reproduciendo otro sonido más."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #025 · Electrónica</p>
+  <h1>¿Cómo eliminan el ruido los auriculares?</h1>
+  <p>En el avión activas la cancelación de ruido de tus auriculares. De repente, el zumbido de los motores baja muchísimo. Y eso que los auriculares siguen puestos igual que hace un momento.</p>
+  <p>En cambio, a la persona del asiento de al lado todavía la oyes. ¿Qué está pasando?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Corte de un auricular en la oreja: fuera una gran onda de ruido, junto al oído silencio"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>Al activar la cancelación, los auriculares no aprietan más. Entonces, ¿qué hace la electrónica de dentro?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Endurece las copas para que las vibraciones no lleguen al oído</button>
+    <button class="opt" data-i="1">Emite un segundo sonido que, junto con el ruido, da silencio</button>
+    <button class="opt" data-i="2">Baja el altavoz cuando el micrófono detecta ruido</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella enseguida.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-wave" hidden>
+  <h2>El sonido es una onda</h2>
+  <p>El sonido son cambios diminutos y muy rápidos de la presión del aire. En el dibujo, la onda sube donde la presión es un poco mayor. El punto más alto se llama cresta y el más bajo, valle.</p>
+  <p>La frecuencia indica cuántas crestas pasan por el oído en un segundo. Se mide en hercios (Hz). Un zumbido grave tiene una frecuencia baja; un pitido agudo, una alta.</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.72" aria-label="Onda de sonido en un tramo de dos metros; la longitud de onda depende de la frecuencia"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">100 Hz</span></div>
+  <input type="range" id="sl-wave" min="0" max="8" step="1" value="1" aria-label="Frecuencia del sonido">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-cancel" hidden>
+  <h2>Cresta más valle da cero</h2>
+  <p>Cuando dos ondas se encuentran en el mismo punto, sus alturas se suman. En física se llama interferencia.</p>
+  <p>Cresta con cresta da una cresta más alta, es decir, suena más fuerte. Cresta con valle se anulan: la presión vuelve a ser la normal y hay silencio. Una onda así, el reflejo en espejo del ruido, se llama onda en contrafase.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Los auriculares añaden un sonido que se anula con el ruido. Compruébalo en el dibujo." data-no="Tu respuesta: «{typ}». La electrónica no cambia las copas ni baja el altavoz. El altavoz emite un sonido extra que se anula con el ruido. Compruébalo en el dibujo."></div>
+  <div class="card"><canvas id="cv-cancel" data-h="0.95" aria-label="Onda del ruido, onda del altavoz y su suma"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cancel">Desfase 0% · suma 200% del ruido</span></div>
+  <input type="range" id="sl-cancel" min="0" max="100" step="5" value="0" aria-label="Desplazamiento de la onda del altavoz">
+  <div class="scale"><span>0%</span><span>media onda</span><span>onda entera</span></div>
+  <p class="sub" id="tx-cancel" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-mic" hidden>
+  <h2>Micrófono, chip y altavoz</h2>
+  <p>Por fuera de la copa hay un micrófono pequeño. Oye el ruido antes de que llegue a tu oído.</p>
+  <p>Un chip del auricular le da la vuelta a ese sonido: donde el ruido tiene una cresta, él crea un valle. El altavoz emite esa onda invertida junto con la música. Junto al oído, el ruido y la onda del altavoz se anulan en gran parte.</p>
+  <p>Muchos auriculares tienen además un segundo micrófono dentro de la copa. Oye lo que queda del ruido, y el chip lo va corrigiendo sobre la marcha.</p>
+  <div class="card"><canvas id="cv-mic" data-h="0.98" aria-label="Corte de un auricular: micrófono exterior, chip, altavoz, micrófono interior y las ondas junto al oído"></canvas></div>
+  <button class="chip" id="tg-mic" aria-pressed="false">Activar cancelación</button>
+  <p class="sub" id="tx-mic" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-delay" hidden>
+  <h2>Por qué se cuelan las voces</h2>
+  <p>El micrófono, el chip y el altavoz necesitan un instante. Mientras tanto, el ruido sigue avanzando. Así, la onda invertida llega a un momento un poco posterior del ruido. Va con un retraso mínimo.</p>
+  <p>En un zumbido grave la onda es larga y ese retraso es solo una fracción diminuta. En un tono agudo la onda es corta, y el mismo retraso es una buena parte de ella. El valle ya no coincide con la cresta y parte del ruido se queda.</p>
+  <p>También importa que el ruido sea constante. El zumbido de un motor o el rumor de la carretera duran mucho y casi no cambian. Ese ruido grave y constante es el que mejor elimina la cancelación.</p>
+  <p>Hay otro problema. Un sonido agudo cambia cada pocos centímetros. El altavoz está algo separado del tímpano, así que su onda y el ruido no coinciden del todo dentro del oído.</p>
+  <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="Ruido, onda retrasada del altavoz y su suma para la frecuencia elegida"></canvas></div>
+  <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
+  <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Frecuencia del ruido">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-delay" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">El dibujo muestra siempre el mismo trozo: dos crestas. En un tono más agudo, cada cresta dura menos, así que el mismo retraso ocupa una parte mayor. El retraso es fijo y solo un ejemplo; en unos auriculares reales depende de su diseño.</p>
+  <details><summary>Más a fondo: ¿y la voz?</summary><div>
+    <p>Una voz no es un único tono constante. Cambia a cada instante y tiene muchos tonos agudos. La parte del habla que importa para entenderla llega hasta unos 3400 Hz, muy por encima de 1000 Hz. El teléfono solo transmite unos 300–3400 Hz, y con eso basta para entender lo que se dice.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-passive" hidden>
+  <h2>Las almohadillas hacen el resto</h2>
+  <p>Los sonidos agudos se frenan con un obstáculo normal y corriente: unas almohadillas que ajusten bien y una copa dura. Es el aislamiento pasivo: atenúa sin corriente y sin electrónica.</p>
+  <p>Por eso los buenos auriculares combinan las dos cosas. La electrónica elimina sobre todo el zumbido grave, y las almohadillas, sobre todo los sonidos agudos.</p>
+  <p>La voz queda en medio: la electrónica ya pierde fuerza y las almohadillas aún no bastan. Por eso las conversaciones son lo que mejor se oye.</p>
+  <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Esquema: la electrónica atenúa los graves; las almohadillas, los agudos"></canvas></div>
+  <p class="note">Esquema sin escala. Los valores exactos dependen del modelo y de cómo ajusten los auriculares.</p>
+  <h3>El modo transparencia</h3>
+  <p>A veces quieres oír lo que te rodea sin quitarte los auriculares. El modo transparencia hace lo contrario que la cancelación de ruido. Los mismos micrófonos exteriores recogen los sonidos del entorno y el altavoz los reproduce. Así oyes la calle o una conversación, aunque los auriculares sigan tapando las orejas.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo eliminan el ruido los auriculares. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>En la oficina</h2>
+  <p>En la oficina zumba bajito la ventilación y en la mesa de al lado alguien habla por teléfono. ¿Qué eliminará mejor la cancelación?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La conversación, porque la voz suena más fuerte que el aire</button>
+    <button class="opt">El zumbido del aire, porque es grave y casi no cambia</button>
+    <button class="opt">Las dos igual, porque el micrófono oye todos los sonidos</button>
+  </div>
+  <div class="fb" hidden data-ok="Un zumbido grave y constante tiene una onda larga. Un pequeño retraso de la onda del altavoz casi no estropea la anulación. La voz cambia deprisa y tiene muchos tonos agudos." data-no="El micrófono oye los dos sonidos, pero la anulación funciona mejor con un zumbido grave y constante. En los tonos agudos de la voz, el retraso de la onda del altavoz la estropea."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Un fallo en el chip</h2>
+  <p>Por un fallo, el chip deja de invertir el sonido. El altavoz emite una copia exacta del ruido, sin darle la vuelta. ¿Qué se oye?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Silencio, porque cualquier sonido extra tapa el ruido</button>
+    <button class="opt">Lo mismo que sin auriculares, porque las copias no cuentan</button>
+    <button class="opt">Un ruido más fuerte, porque las crestas se suman</button>
+  </div>
+  <div class="fb" hidden data-ok="Las ondas se suman. Cresta con cresta da una cresta más alta, así que el ruido suena más fuerte. Solo hay silencio cuando una cresta coincide con un valle." data-no="Las ondas se suman. La copia tiene las crestas donde las tiene el ruido, así que se le añade y suena más fuerte. Solo hay silencio cuando una cresta coincide con un valle."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Sin batería</h2>
+  <p>En el tren, tus auriculares se quedan sin batería, pero no te los quitas. ¿Qué cambia en lo que oyes?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Vuelve el retumbar grave, pero los agudos siguen atenuados</button>
+    <button class="opt">Vuelven los sonidos agudos, pero el retumbar grave sigue sin oírse</button>
+    <button class="opt">No cambia nada, porque el ruido lo frenan sobre todo las almohadillas</button>
+  </div>
+  <div class="fb" hidden data-ok="Sin corriente no funciona la electrónica que elimina los graves. Las almohadillas y la copa no necesitan corriente y siguen atenuando los agudos." data-no="Sin corriente se pierde el trabajo de la electrónica, que eliminaba sobre todo los graves. Las almohadillas funcionan sin corriente y siguen atenuando los agudos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Un chip más rápido</h2>
+  <p>Los ingenieros han conseguido acortar el tiempo que necesitan el micrófono, el chip y el altavoz. ¿Qué se gana?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Silencio también con las voces, porque el chip seguirá cualquier sonido</button>
+    <button class="opt">Se anula mejor sobre todo el zumbido más grave y constante</button>
+    <button class="opt">La anulación llegará a sonidos algo más agudos que hasta ahora</button>
+  </div>
+  <div class="fb" hidden data-ok="Un retraso menor es una parte menor de la onda corta. El valle coincide mejor con la cresta, así que la anulación llega a tonos más altos." data-no="El zumbido grave ya se anula bien, y con las voces queda el otro problema: el altavoz está algo separado del tímpano. Un retraso menor ayuda a las ondas cortas: el valle coincide mejor con la cresta y la anulación llega a tonos más altos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>El paso de peatones</h2>
+  <p>Vas por la calle con auriculares que ajustan mucho y quieres oír los coches sin quitártelos. ¿Qué ayuda y por qué?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La cancelación de ruido, porque oye los coches y no los elimina</button>
+    <button class="opt">El modo transparencia, porque el altavoz reproduce los micrófonos</button>
+    <button class="opt">El modo transparencia, porque separa un poco las almohadillas</button>
+  </div>
+  <div class="fb" hidden data-ok="Los micrófonos exteriores recogen los sonidos de la calle y el altavoz los reproduce. Las copas siguen tapando las orejas, pero oyes lo que te rodea." data-no="La cancelación no distingue los coches: también elimina su zumbido grave y constante. Las almohadillas no cambian y siguen atenuando. En el modo transparencia, el altavoz reproduce lo que recogen los micrófonos exteriores."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>La idea de apagar un sonido con otro tiene ya 90 años. Paul Lueg obtuvo la patente de un sistema así en 1936. Pero los primeros auriculares con cancelación activa de ruido no llegaron a las tiendas hasta finales de los años 80, pensados para pilotos.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Todo correcto."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Las ondas de sonido se suman. Cresta con cresta suena más fuerte; cresta con valle se anulan.</li>
+    <li>El micrófono oye el ruido, el chip lo invierte y el altavoz emite una onda en contrafase. Junto al oído, gran parte del ruido desaparece.</li>
+    <li>La electrónica va con un poquito de retraso. A las ondas largas y graves casi no les afecta; a las cortas y agudas, sí. Por eso el zumbido desaparece mejor que las voces.</li>
+    <li>Los agudos los atenúan las almohadillas y la copa, sin corriente. El modo transparencia hace lo contrario: el altavoz reproduce lo que oyen los micrófonos exteriores.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>El micrófono capta el ruido, el altavoz emite una onda en contrafase y las ondas se anulan (interferencia); funciona mejor con frecuencias bajas; por encima de unos 1000 Hz la anulación se vuelve impredecible; patente de Lueg en 1936; primeros equipos a la venta a finales de los años 80: https://en.wikipedia.org/wiki/Active_noise_control</p>
+    <p>Funciona mejor con ruido constante y zumbante (p. ej., el de la carretera), peor con voces; el micrófono dentro de la copa (sistema con realimentación) oye lo que queda; las ondas cortas exigirían el altavoz más cerca del tímpano de lo posible; los agudos los atenúa el aislamiento pasivo; primeros auriculares para pilotos; modo transparencia: https://en.wikipedia.org/wiki/Noise-cancelling_headphones</p>
+    <p>Un retardo constante supone un mayor desfase en frecuencias más altas: https://vbn.aau.dk/ws/files/548713620/EUSIPCO_2023_camera_ready.pdf</p>
+    <p>Modo transparencia: los micrófonos recogen los sonidos del entorno y los altavoces los reproducen: https://blog-en.beyerdynamic.com/transparency-mode-in-headphones-simply-explained/</p>
+    <p>Velocidad del sonido en el aire: unos 343 m/s (20 °C): https://en.wikipedia.org/wiki/Speed_of_sound</p>
+    <p>Banda telefónica de la voz: unos 300–3400 Hz; la parte importante del habla llega hasta unos 3400 Hz: https://en.wikipedia.org/wiki/Voice_frequency</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TAU=Math.PI*2, FREQS=[50,100,200,300,500,700,1000,1500,2000], V=343;
+const NOISE="#8A929D", PAD="#9AA2AC";
+// hałas „jak buczenie”: ton podstawowy + wyższa składowa
+const hum=p=>Math.sin(p)+.45*Math.sin(2.7*p+.8);
+function wave(ctx,x0,x1,yc,amp,fn,color,lw=2,dash){ ctx.save(); ctx.beginPath();
+  for(let x=x0;x<=x1;x+=1){ const y=yc-amp*fn(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  if(dash) ctx.setLineDash(dash); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineJoin="round"; ctx.stroke(); ctx.restore(); }
+function zero(ctx,x0,x1,y){ ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke(); ctx.restore(); }
+const fmtM=m=>m>=1?m.toFixed(1).replace(".",",")+" m":Math.round(m*100)+" cm";
+
+// ---------- przekrój słuchawki na uchu (ucho po prawej) ----------
+const CUP={x:150,w:90,h:160};
+function cup(ctx,cy,on){
+  emboss(ctx,rr(270,cy-105,140,210,56),"#D9DCE0",6);           // głowa
+  ctx.fillStyle=C.cavity; ctx.fill(rr(266,cy-9,36,18,9));          // przewód słuchowy
+  emboss(ctx,rr(CUP.x,cy-CUP.h/2,CUP.w,CUP.h,36),C.shell,6);      // muszla
+  ctx.fillStyle=C.cavity; ctx.fill(rr(166,cy-62,74,124,22));
+  emboss(ctx,rr(232,cy-80,36,46,16),PAD,3); emboss(ctx,rr(232,cy+34,36,46,16),PAD,3); // poduszki
+  ctx.fillStyle=on?C.accent:C.metal; ctx.beginPath(); ctx.moveTo(206,cy-30); ctx.lineTo(220,cy-44); ctx.lineTo(220,cy+44); ctx.lineTo(206,cy+30); ctx.closePath(); ctx.fill();
+  emboss(ctx,rr(196,cy-34,10,68,3),C.darkpart,2);                  // głośnik
+  for(const [x,y,r] of [[153,cy-46,4.5],[228,cy+24,3.5]]){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=on?C.accent:C.darkpart; ctx.fill(); }
+}
+
+// ---------- haczyk: statyczny ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return; const cy=140;
+  zero(ctx,14,140,cy); wave(ctx,14,140,cy,22,x=>hum((x-14)/20),NOISE,2.5);
+  cup(ctx,cy,false);
+  ctx.save(); ctx.lineWidth=2; ctx.strokeStyle=C.accent; ctx.beginPath(); ctx.moveTo(244,cy); ctx.lineTo(266,cy); ctx.stroke(); ctx.restore();
+  callout(ctx,"Ruido exterior",78,22,78,cy-34);
+  callout(ctx,"Silencio al oído",298,22,282,cy);
+}
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+// ---------- fala i jej długość ----------
+const slWave=document.getElementById("sl-wave");
+function drawWave(cv,f){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,196,16);
+  const x0=30,x1=330, PXM=(x1-x0)/2, lam=V/f, lp=lam*PXM, yc=110, A=52;
+  text(ctx,"PRESIÓN",22,24,{size:12,weight:700,color:C.sub});
+  text(ctx,"mayor",x1,24,{size:12,align:"right",color:C.sub}); text(ctx,"menor",x1,190,{size:12,align:"right",color:C.sub});
+  zero(ctx,x0,x1,yc); wave(ctx,x0,x1,yc,A,x=>Math.cos((x-x0)/lp*TAU),C.accent,2.5);
+  if(lp<=x1-x0){ const y=yc-A-12; ctx.strokeStyle=C.ink; ctx.lineWidth=1.2; ctx.beginPath();
+    ctx.moveTo(x0,y+5); ctx.lineTo(x0,y); ctx.lineTo(x0+lp,y); ctx.lineTo(x0+lp,y+5); ctx.stroke();
+    if(lp>=60) text(ctx,"1 onda",x0+lp/2,y-9,{size:12,weight:700,align:"center"}); }
+  // linijka 0–2 m
+  const ry=226; ctx.strokeStyle=C.sub; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(x0,ry); ctx.lineTo(x1,ry); ctx.stroke();
+  [0,1,2].forEach(m=>{ const x=x0+m*PXM; ctx.beginPath(); ctx.moveTo(x,ry-5); ctx.lineTo(x,ry+5); ctx.stroke();
+    text(ctx,m+" m",x,ry+16,{size:12,align:m==0?"left":m==2?"right":"center",color:C.sub}); });
+}
+function updWave(){ const i=+slWave.value, f=FREQS[i], lam=V/f;
+  document.getElementById("ro-wave").textContent=`${f} Hz · onda aprox. ${fmtM(lam)}`;
+  drawWave(document.getElementById("cv-wave"),f);
+  document.getElementById("tx-wave").textContent =
+    `El sonido recorre unos 343 m por segundo. A ${f} Hz, en ese tiempo pasan ${f} crestas. La distancia entre ellas, o sea, la longitud de onda, es de unos ${fmtM(lam)}. `
+    + (f<=200 ? "Es un tono grave, como un zumbido." : f<1000 ? "Es un tono medio." : "Es un tono agudo: cuanto más agudo, más corta la onda."); }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:259,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Desliza a un lado para cambiar el tono"}]);
+K.bind("sl-wave",updWave); K.onShow["s-wave"]=updWave;
+
+// ---------- interferencja: przesuwanie fali z głośnika ----------
+const slCancel=document.getElementById("sl-cancel"), LC=156, XC0=24, XC1=336, AC=20;
+const STRIPS=[{y:8,h:88,l:"RUIDO"},{y:104,h:88,l:"ONDA DEL ALTAVOZ"},{y:200,h:136,l:"SUMA: LO QUE LLEGA AL OÍDO"}];
+function drawCancel(cv,p){ const ctx=setup(cv); if(!ctx) return; const sh=p/100*LC, res=2*Math.abs(Math.cos(Math.PI*p/100));
+  STRIPS.forEach((s,i)=>{ inset(ctx,8,s.y,344,s.h,14); text(ctx,s.l,22,s.y+14,{size:12,weight:700,color:C.sub}); zero(ctx,XC0,XC1,s.y+s.h/2+6); });
+  const c=STRIPS.map(s=>s.y+s.h/2+6), n=x=>Math.sin((x-XC0)/LC*TAU), a=x=>Math.sin((x-XC0-sh)/LC*TAU);
+  wave(ctx,XC0,XC1,c[0],AC,n,NOISE,2.5);
+  wave(ctx,XC0,XC1,c[1],AC,a,C.accent,2.5);
+  wave(ctx,XC0,XC1,c[2],AC,n,"rgba(138,146,157,.45)",1.5,[4,4]);
+  wave(ctx,XC0,XC1,c[2],AC,x=>n(x)+a(x),res<.15?C.ok:C.ink,3);
+  return res; }
+let lastZero=null;
+function updCancel(){ const p=+slCancel.value, res=drawCancel(document.getElementById("cv-cancel"),p);
+  const r=Math.round(2*Math.abs(Math.cos(Math.PI*p/100))*100);
+  document.getElementById("ro-cancel").textContent=`${p==50?"Media onda":`Desfase ${p}%`} · suma ${r}% del ruido`;
+  const z=p==50; if(lastZero!==null&&z&&!lastZero) haptic("success"); lastZero=z;
+  document.getElementById("tx-cancel").textContent = z
+    ? "Desfase de media onda: cada cresta del ruido coincide con un valle de la onda del altavoz. La suma es plana, o sea, silencio."
+    : r>100 ? "Las crestas caen sobre las crestas o muy cerca. Las ondas se suman y el total supera al ruido solo: suena más fuerte. Mueve la onda azul."
+    : r>=40 ? "Las ondas solo se anulan en parte. La suma es menor que el ruido, pero todavía se oye."
+    : "Casi. Las crestas caen casi sobre los valles y la suma ya es pequeña."; }
+K.hot("cv-cancel",[{x:8,y:96,w:344,h:104,drag:{slider:"sl-cancel",axis:"x"},hides:["sl-cancel"],hint:"Mueve la onda azul con el dedo"}]);
+K.bind("sl-cancel",updCancel); K.onShow["s-cancel"]=updCancel;
+
+// ---------- mikrofon, układ, głośnik ----------
+function drawMic(cv,on){ const ctx=setup(cv); if(!ctx) return; const cy=160;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Cancelación activada":"Cancelación desactivada").toUpperCase(),30,14,{size:12.5,weight:700});
+  zero(ctx,14,130,cy); wave(ctx,14,130,cy,20,x=>hum((x-14)/16),NOISE,2.5);
+  cup(ctx,cy,on);
+  // przewody i układ
+  ctx.save(); ctx.strokeStyle=on?C.accent:C.edge; ctx.lineWidth=2; ctx.beginPath();
+  ctx.moveTo(149,cy-46); ctx.lineTo(138,cy-46); ctx.lineTo(138,47); ctx.lineTo(150,47);
+  ctx.moveTo(201,60); ctx.lineTo(201,cy-34); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(150,34,80,26,8),on?C.accent:C.darkpart,3); text(ctx,"Chip",190,47,{size:12.5,weight:700,align:"center",color:"#fff"});
+  text(ctx,"Oído",322,cy,{size:12.5,align:"center",color:C.sub});
+  callout(ctx,"Micrófono exterior",72,82,153,cy-46);
+  callout(ctx,"Altavoz",166,252,201,cy+28);
+  callout(ctx,"Micrófono interior",290,252,228,cy+24);
+  // przy uchu
+  inset(ctx,8,266,344,80,14); text(ctx,"EN EL OÍDO",22,280,{size:12,weight:700,color:C.sub});
+  const yc=314, x0=112, x1=340, f=x=>hum((x-x0)/14);
+  [["ruido",NOISE],["del altavoz",on?C.accent:C.edge],["suma",C.ink]].forEach(([l,c],i)=>{ const y=298+i*16;
+    ctx.fillStyle=c; ctx.fillRect(22,y-1.5,14,3); text(ctx,l,42,y,{size:12,color:C.sub}); });
+  zero(ctx,x0,x1,yc);
+  wave(ctx,x0,x1,yc,12,f,NOISE,1.5);
+  if(on){ wave(ctx,x0,x1,yc,12,x=>-.9*f(x),C.accent,1.5); wave(ctx,x0,x1,yc,12,x=>.1*f(x),C.ink,3); }
+  else wave(ctx,x0,x1,yc,12,f,C.ink,3);
+}
+const micOn=K.toggle("tg-mic",["Activar cancelación","Quitar cancelación"],on=>{ updMic(); if(on) haptic("success"); });
+function updMic(){ drawMic(document.getElementById("cv-mic"),micOn());
+  document.getElementById("tx-mic").textContent = micOn()
+    ? "El micrófono oye el ruido, el chip lo invierte y el altavoz emite una onda en contrafase. Junto al oído la suma es casi plana."
+    : "Cancelación desactivada. Al oído llega el ruido que ha atravesado la copa. Toca el auricular en el dibujo."; }
+K.hot("cv-mic",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-mic").click(),hides:["tg-mic"],hint:"Toca el auricular"}]);
+K.onShow["s-mic"]=updMic;
+
+// ---------- spóźnienie a częstotliwość ----------
+const slDelay=document.getElementById("sl-delay"), DLY=80e-6, LD=156, XD0=24, XD1=336;
+const resid=f=>2*Math.sin(Math.PI*f*DLY);
+function drawDelay(cv,f){ const ctx=setup(cv); if(!ctx) return; const s=f*DLY*LD, r=resid(f), yc=108, A=40;
+  inset(ctx,8,8,344,196,16);
+  const n=x=>Math.sin((x-XD0)/LD*TAU), a=x=>-Math.sin((x-XD0-s)/LD*TAU);
+  zero(ctx,XD0,XD1,yc);
+  wave(ctx,XD0,XD1,yc,A,n,NOISE,2); wave(ctx,XD0,XD1,yc,A,a,C.accent,2); wave(ctx,XD0,XD1,yc,A,x=>n(x)+a(x),C.ink,3);
+  // klamra „spóźnienie” przy dolinie hałasu
+  const xt=XD0+.75*LD, y=yc+A+16; ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath();
+  ctx.moveTo(xt,y-5); ctx.lineTo(xt,y); ctx.lineTo(xt+s,y); ctx.lineTo(xt+s,y-5); ctx.stroke();
+  text(ctx,"retraso",xt+Math.max(s,0)/2,y+12,{size:12,align:"center",color:C.accent});
+  [["ruido",NOISE],["del altavoz",C.accent],["suma",C.ink]].forEach(([l,c],i)=>{ const x=22+i*110;
+    ctx.fillStyle=c; ctx.fillRect(x,22-1.5,14,3); text(ctx,l,x+20,22,{size:12,color:C.sub}); });
+  text(ctx,"QUEDA DEL RUIDO",22,230,{size:12,weight:700,color:C.sub});
+  text(ctx,`aprox. ${Math.round(r*100)}%`,338,230,{size:12.5,weight:700,align:"right",color:r>.4?C.bad:C.accent});
+  inset(ctx,8,244,344,20,10); ctx.fillStyle=r>.4?C.bad:C.accent; ctx.fill(rr(10,246,Math.max(14,340*clamp(r,0,1)),16,8));
+}
+let lastBand=-1;
+function updDelay(){ const f=FREQS[+slDelay.value], r=Math.round(resid(f)*100);
+  document.getElementById("ro-delay").textContent=`${f} Hz · queda aprox. ${r}%`;
+  drawDelay(document.getElementById("cv-delay"),f);
+  const band=f<=200?0:f<1000?1:2; if(lastBand>=0&&band!=lastBand) haptic("selection"); lastBand=band;
+  document.getElementById("tx-delay").textContent=[
+    "Zumbido grave: la onda es larga y el retraso es una fracción diminuta. El valle cae casi sobre la cresta y la suma es casi plana.",
+    "Tono medio: el mismo retraso ya es una parte mayor de la onda. La anulación pierde fuerza.",
+    "Tono agudo: la onda es corta y el retraso es un buen trozo de ella. El valle falla la cresta y queda mucho ruido."][band]; }
+K.hot("cv-delay",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-delay",axis:"x"},hides:["sl-delay"],hint:"Desliza a un lado para cambiar el tono del ruido"}]);
+K.bind("sl-delay",updDelay); K.onShow["s-delay"]=updDelay;
+
+// ---------- izolacja pasywna: schemat ----------
+function drawPassive(cv){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,164,16);
+  const x0=30,x1=330,yb=150,H=104, X=u=>x0+u*(x1-x0), Y=v=>yb-v*H;
+  const anc=u=>1/(1+Math.exp((u-.42)/.07)), pas=u=>.08+.86/(1+Math.exp(-(u-.5)/.11));
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  for(const [fn,c] of [[pas,C.darkpart],[anc,C.accent]]){ ctx.beginPath();
+    for(let i=0;i<=100;i++){ const u=i/100, x=X(u), y=Y(fn(u)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=c; ctx.lineWidth=3; ctx.stroke(); }
+  text(ctx,"electrónica",X(.05),Y(1)-14,{size:12.5,weight:700,color:C.accent});
+  text(ctx,"almohadillas y copa",X(.98),Y(.94)-14,{size:12.5,weight:700,align:"right",color:C.darkpart});
+  text(ctx,"cuánto atenúa",X(0),Y(.5),{size:12,color:C.sub});
+  [["zumbido",.1],["voz",.5],["tintineo",.9]].forEach(([l,u])=>{ ctx.beginPath(); ctx.arc(X(u),yb,3,0,7); ctx.fillStyle=C.ink; ctx.fill();
+    text(ctx,l,X(u),190,{size:12.5,align:"center"}); });
+  text(ctx,"sonidos graves",x0,210,{size:12,color:C.sub}); text(ctx,"sonidos agudos",x1,210,{size:12,align:"right",color:C.sub}); }
+K.onShow["s-passive"]=()=>drawPassive(document.getElementById("cv-passive"));
+
+K.start();
+</script>
+</body></html>

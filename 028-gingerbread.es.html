@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pan de jengibre sin levadura</title>
+<script type="application/json" id="meta">{"number":28,"slug":"gingerbread","title":{"pl":"Piernik bez drożdży","en":"Gingerbread without yeast","es":"Pan de jengibre sin levadura"},"release_date":"2026-12-25","icon":"birthday.cake.fill","category":"Cocina","tell":"En alemán, el amoníaco de repostería se llama «sal de cuerno de ciervo». Y no es casualidad."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #028 · Cocina</p>
+  <h1>¿Por qué sube el pan de jengibre sin levadura?</h1>
+  <p>La masa del pan de jengibre muchas veces no lleva ni un gramo de levadura de panadería. Y aun así sube en el horno, y al cortarlo se ven dentro muchísimos agujeritos.</p>
+  <p>Antiguamente se le añadía una sal hecha de cuerno de ciervo. ¿Qué tiene que ver una cornamenta con una masa esponjosa?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Muñeco de jengibre y un pan de jengibre cortado con agujeritos"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿De dónde salen los agujeros del pan de jengibre horneado, si la masa no llevaba levadura?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">El azúcar de la miel se derrite y deja huecos</button>
+    <button class="opt" data-i="1">La harina se hincha con el calor y se agujerea sola</button>
+    <button class="opt" data-i="2">Un polvo blanco de la masa reacciona y suelta gas</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del bol de masa.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-soda" hidden>
+  <h2>El bicarbonato busca un ácido</h2>
+  <p>Aquí un ácido es un ingrediente de sabor ácido, como el zumo de limón. El bicarbonato (bicarbonato sódico) es un polvo blanco que, él solo, en masa fría no hace nada.</p>
+  <p>Cuando el bicarbonato se encuentra con un ácido en la masa húmeda, suelta dióxido de carbono (CO₂), el mismo gas del agua con gas.</p>
+  <p>En el pan de jengibre el ácido lo ponen, por ejemplo, la miel, el suero de mantequilla y el cacao natural de siempre (es un poco ácido). El cacao «holandés», o alcalinizado, está desacidificado, así que el bicarbonato reacciona menos con él.</p>
+  <div class="well guess-back" hidden data-ok="Correcto. El gas se forma cuando el bicarbonato reacciona con un ácido. Compruébalo en el bol." data-no="Esta vez no. Los agujeros los hace el gas que se forma cuando el bicarbonato reacciona con un ácido. Compruébalo en el bol."></div>
+  <div class="card"><canvas id="cv-soda" data-h="0.95" aria-label="Un tarro de bicarbonato, un tarro de miel y un bol de masa en la que aparecen burbujas"></canvas></div>
+  <button class="chip" id="tg-soda" aria-pressed="false"></button>
+  <button class="chip" id="tg-acid" aria-pressed="false"></button>
+  <p class="sub" id="tx-soda" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">En el horno, el gas de las burbujas se expande y esponja aún más la masa.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-alone" hidden>
+  <h2>¿Por qué no solo bicarbonato?</h2>
+  <p>Sin ácido, el bicarbonato también acaba soltando gas, pero solo en la masa caliente, por encima de unos 80&nbsp;°C. Y solo la mitad del que podría dar.</p>
+  <p>El resto se convierte en carbonato de sodio. Por eso la masa queda amarga, con sabor a jabón y amarillenta.</p>
+  <p>Con un ácido va mejor. Si hay bastante, el bicarbonato suelta todo el gas ya en la masa húmeda y no queda sabor a jabón.</p>
+  <div class="card"><canvas id="cv-alone" data-h="0.66" aria-label="Comparación: pan de jengibre con bicarbonato y ácido, y solo con bicarbonato"></canvas></div>
+  <p class="note">El dibujo es orientativo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-powder" hidden>
+  <h2>Levadura química: los dos en un sobre</h2>
+  <p>Pese a su nombre, la levadura química no es levadura: es bicarbonato y un ácido en polvo, mezclados con almidón. El almidón es un polvo blanco muy fino que absorbe la humedad, para que no reaccionen ya en el sobre.</p>
+  <p>Cuando el polvo se moja, el bicarbonato y el ácido empiezan a reaccionar. Por eso el sobre se guarda en un lugar seco.</p>
+  <p>Algunas levaduras químicas son de doble acción, es decir, llevan dos ácidos. Uno reacciona enseguida en la masa húmeda y el otro solo con el calor del horno. Así la masa sube por segunda vez.</p>
+  <div class="card"><canvas id="cv-powder" data-h="0.74" aria-label="Granitos de levadura química: bicarbonato, dos ácidos y almidón, en el sobre, en la masa y en el horno"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pow">En el sobre</span></div>
+  <input type="range" id="sl-pow" min="0" max="2" step="1" value="0" aria-label="Dónde está el polvo">
+  <div class="scale"><span>Sobre</span><span>Masa húmeda</span><span>Horno</span></div>
+  <p class="sub" id="tx-pow" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: antes de la levadura química</summary><div>
+    <p>En el siglo XIX las masas se esponjaban, entre otras cosas, con leche agria y bicarbonato. Era fácil que quedara un sabor raro. Por eso surgieron polvos ya preparados, de efecto previsible.</p>
+    <p>En 1843, el químico inglés Alfred Bird unió bicarbonato y ácido tartárico en un solo polvo. Según se cuenta, lo hizo por su mujer, a la que le sentaba mal la levadura.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-amm" hidden>
+  <h2>Amoníaco de repostería: para galletas finas</h2>
+  <p>El amoníaco de repostería no es el líquido de limpiar, sino un polvo blanco para hornear (bicarbonato de amonio). No necesita ácido: con el calor, claramente desde unos 60&nbsp;°C, se descompone en amoníaco gas de olor fuerte, dióxido de carbono y vapor de agua.</p>
+  <div class="card"><canvas id="cv-amm" data-h="0.9" aria-label="Corte de una galleta en la bandeja: el amoníaco de repostería se descompone en gases con el calor"></canvas></div>
+  <div class="center"><span class="readout" id="ro-amm">Masa: 20&nbsp;°C</span></div>
+  <input type="range" id="sl-amm" min="20" max="180" step="5" value="20" aria-label="Temperatura de la masa">
+  <div class="scale"><span>20&nbsp;°C</span><span>100&nbsp;°C</span><span>180&nbsp;°C</span></div>
+  <button class="chip" id="tg-amm" aria-pressed="false"></button>
+  <p class="sub" id="tx-amm" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Las temperaturas del dibujo son un ejemplo. El olor a amoníaco al hornear es normal y desaparece pronto de las galletas finas.</p>
+  <p class="sub">¿Y el cuerno de ciervo del principio? Se aclara en la curiosidad del final.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre por qué sube el pan de jengibre. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Sin bicarbonato</h2>
+  <p>La masa lleva miel, cacao normal y suero de mantequilla, pero te olvidas del bicarbonato. Tampoco lleva levadura, ni química ni de panadería. ¿Qué pasa en el horno?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sube, porque la miel y el suero dan gas por sí solos</button>
+    <button class="opt">Apenas sube, porque el ácido solo no da gas</button>
+    <button class="opt">Sube, pero sabrá a jabón</button>
+  </div>
+  <div class="fb" hidden data-ok="Los ácidos de la miel, el cacao y el suero esperan al bicarbonato. Sin él no hay reacción y no se forma dióxido de carbono." data-no="El gas solo aparece cuando el bicarbonato se encuentra con un ácido. El ácido solo no suelta nada, y el sabor a jabón lo deja el bicarbonato, que aquí falta."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>El sobre húmedo</h2>
+  <p>Un sobre abierto de levadura química ha pasado mucho tiempo en un sitio húmedo y se ha apelmazado. La masa hecha con ella apenas sube. ¿Por qué?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">La humedad inició la reacción y el gas se escapó antes de tiempo</button>
+    <button class="opt">La humedad se llevó el ácido y el bicarbonato está solo</button>
+    <button class="opt">El almidón se ha empapado y ahora bloquea el bicarbonato</button>
+  </div>
+  <div class="fb" hidden data-ok="El bicarbonato y el ácido reaccionan al mojarse. Con la humedad, parte reaccionó ya en el sobre, y ese gas se fue antes de llegar a la masa." data-no="La reacción empieza cuando el polvo se moja. Con la humedad, parte reaccionó ya en el sobre, y el gas se fue antes de que el polvo llegara a la masa."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Un pan de jengibre grueso</h2>
+  <p>Horneas un pan de jengibre alto en molde y pones amoníaco de repostería en vez de bicarbonato. ¿Qué puede salir mal?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">No sube, porque el amoníaco necesita el ácido de la miel</button>
+    <button class="opt">Sube solo por los bordes, porque el centro queda frío</button>
+    <button class="opt">Dentro puede quedar un fuerte olor a amoníaco</button>
+  </div>
+  <div class="fb" hidden data-ok="Gas habrá de sobra, pero de una masa gruesa el amoníaco no llega a escapar a tiempo. Por eso este polvo se usa en galletas finas." data-no="El amoníaco de repostería no necesita ácido, y en el horno se calienta toda la masa. El problema es otro: de una masa gruesa el amoníaco no escapa a tiempo y se queda dentro."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Sin ácido</h2>
+  <p>Una masa lleva harina, azúcar, mantequilla, agua y bicarbonato. No tiene nada ácido. ¿Cómo saldrá del horno?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">No sube nada, porque sin ácido el bicarbonato no hace nada</button>
+    <button class="opt">Sube un poco, pero queda algo amarga y amarillenta</button>
+    <button class="opt">Sube, porque la harina y el azúcar también dan gas con él</button>
+  </div>
+  <div class="fb" hidden data-ok="Por encima de unos 80&nbsp;°C, el bicarbonato solo suelta la mitad del gas. El resto queda como carbonato de sodio, que amarga y da un color amarillento." data-no="En la masa caliente, el bicarbonato solo suelta la mitad del gas. El resto queda como carbonato de sodio: sabor amargo a jabón y color amarillento."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>La masa espera</h2>
+  <p>Echas a la masa levadura química de doble acción. Suena el teléfono y la masa espera 20 minutos antes de ir al horno. ¿Subirá todavía?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sí, porque el segundo ácido solo reacciona con calor</button>
+    <button class="opt">No, porque todo el gas se ha escapado ya en el bol</button>
+    <button class="opt">No, porque en 20 minutos el bicarbonato se ha gastado</button>
+  </div>
+  <div class="fb" hidden data-ok="El primer ácido actuó en el bol, pero el segundo espera el calor. En el horno se forma gas nuevo y la masa sube otra vez." data-no="El bicarbonato no se gastó entero en el bol. El segundo ácido de la levadura química de doble acción solo reacciona con el calor del horno."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En alemán, el amoníaco de repostería se llama Hirschhornsalz, o sea, «sal de cuerno de ciervo». En inglés antes se decía hartshorn.</p>
+  <p>El nombre no es casual. Antiguamente, un polvo parecido se obtenía de cuerno de ciervo molido. Hoy se produce en fábricas y ya no hace falta ningún ciervo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Tu pan de jengibre puede subir en paz."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El bicarbonato con un ácido (miel, cacao, suero) da dióxido de carbono en la masa húmeda. El ácido solo no da gas.</li>
+    <li>Sin ácido, el bicarbonato da la mitad del gas, solo por encima de unos 80&nbsp;°C, y deja sabor a jabón.</li>
+    <li>La levadura química es bicarbonato, ácido y almidón. Actúa al mojarse; la de doble acción, otra vez con el calor.</li>
+    <li>El amoníaco de repostería se vuelve gas con el calor. El amoníaco escapa de las galletas finas; de las gruesas no le da tiempo.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>El bicarbonato con un ácido da CO₂; solo, por encima de 80&nbsp;°C suelta la mitad del CO₂, y el carbonato de sodio da sabor amargo a jabón y color amarillo: https://en.wikipedia.org/wiki/Sodium_bicarbonate</p>
+    <p>El ácido láctico del suero de mantequilla reacciona con el bicarbonato y da CO₂: https://en.wikipedia.org/wiki/Buttermilk</p>
+    <p>La miel es ácida (pH medio 3,9): https://en.wikipedia.org/wiki/Honey</p>
+    <p>El cacao natural es ácido y el «holandés» está desacidificado, así que el bicarbonato reacciona menos con él: https://en.wikipedia.org/wiki/Dutch_process_chocolate; https://www.kingarthurbaking.com/blog/2020/07/15/dutch-process-vs-natural-cocoa</p>
+    <p>El CO₂ produce las burbujas del agua con gas: https://en.wikipedia.org/wiki/Carbonated_water</p>
+    <p>Levadura química: bicarbonato, ácido y almidón; reacciona al mojarse; la de doble acción reacciona otra vez con el calor; el gas de las burbujas se expande; Alfred Bird, 1843, ácido tartárico: https://en.wikipedia.org/wiki/Baking_powder</p>
+    <p>Leche agria y bicarbonato en el siglo XIX; polvos preparados para evitar el mal sabor: https://en.wikipedia.org/wiki/Leavening_agent</p>
+    <p>El amoníaco de repostería es bicarbonato de amonio; desde unos 60&nbsp;°C se descompone en amoníaco, agua y CO₂: https://pl.wikipedia.org/wiki/Wodorowęglan_amonu; actúa por encima de 60&nbsp;°C: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>Para masas planas, no deja regusto; en masas gruesas queda amoníaco: https://en.wikipedia.org/wiki/Ammonium_bicarbonate; https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>Antes, de cuerno de ciervo molido (hartshorn), solo para masas finas y secas: https://en.wikipedia.org/wiki/Ammonium_carbonate; hoy se fabrica químicamente: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const DOUGH="#C9935F", BAKED="#9A6136", CRUMB="#B57A47", HOLE="#E9D3B6", ICING="#FBF7F0", HONEY="#E0A63A", SODA="#FFFFFF";
+// stałe „losowe” pozycje (bez Math.random, żeby rysunek był zawsze ten sam)
+function seeded(n,seed){ let s=seed; const r=()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; return Array.from({length:n},()=>[r(),r(),r()]); }
+const circle=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,7); return p; };
+
+// ---------- haczyk: ludzik piernikowy i przekrój piernika (bez animacji) ----------
+function gingerMan(cx,cy,s){ const p=new Path2D();
+  p.arc(cx,cy-46*s,18*s,0,7);
+  p.roundRect(cx-17*s,cy-32*s,34*s,50*s,10*s);
+  p.roundRect(cx-44*s,cy-26*s,32*s,15*s,7.5*s); p.roundRect(cx+12*s,cy-26*s,32*s,15*s,7.5*s);
+  p.roundRect(cx-18*s,cy+6*s,15*s,42*s,7.5*s); p.roundRect(cx+3*s,cy+6*s,15*s,42*s,7.5*s);
+  return p; }
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,gingerMan(92,118,1.25),BAKED,5);
+  ctx.fillStyle=ICING; for(const [x,y] of [[85,57],[99,57]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); }
+  ctx.strokeStyle=ICING; ctx.lineWidth=2.5; ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(92,64,7,0.3,Math.PI-0.3); ctx.stroke();
+  for(const y of [96,114,132]){ ctx.beginPath(); ctx.arc(92,y,3.2,0,7); ctx.fillStyle=ICING; ctx.fill(); }
+  for(const sx of [-1,1]){ ctx.beginPath(); for(let i=0;i<=4;i++){ const x=92+sx*(26+i*5), y=i%2?88:83; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  // przekrój piernika
+  const X=196,Y=60,W=140,H=110; emboss(ctx,rr(X,Y,W,H,12),BAKED,5);
+  ctx.save(); ctx.beginPath(); ctx.rect(X+10,Y+10,W-20,H-20); ctx.fillStyle=CRUMB; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(46,7)){ ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),Y+10+b*(H-20),2+c*4.5,1.6+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore();
+  callout(ctx,"Agujeritos",266,204,250,150);
+}
+
+// ---------- soda + kwas w misce ----------
+const JAR_S={x:26,y:18}, JAR_A={x:254,y:18}, JW=80, JH=76;
+function jar(ctx,x,y,fill,label,inBowl,glass){ ctx.save(); ctx.globalAlpha=inBowl?.38:1;
+  emboss(ctx,rr(x+8,y,JW-16,12,4),C.darkpart,2);
+  emboss(ctx,rr(x,y+10,JW,JH-10,14),C.shell,4);
+  ctx.fillStyle=fill; ctx.fill(rr(x+8,y+26,JW-16,JH-34,9));
+  if(glass){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(rr(x+8,y+26,JW-16,JH-34,9)); }
+  ctx.restore();
+  text(ctx,label,x+JW/2,y+JH+16,{size:12.5,weight:700,align:"center",color:inBowl?C.sub:C.ink});
+  text(ctx,inBowl?"en la masa":"arrastra abajo",x+JW/2,y+JH+32,{size:12,weight:500,align:"center",color:inBowl?C.accent:C.sub}); }
+function bowlPath(o){ const p=new Path2D(); p.moveTo(52+o,196); p.lineTo(308-o,196);
+  p.bezierCurveTo(308-o,280-o*.6,262-o*.4,326-o,180,326-o); p.bezierCurveTo(98+o*.4,326-o,52+o,280-o*.6,52+o,196); p.closePath(); return p; }
+const BUB=seeded(22,11);
+function drawSoda(cv,soda,acid,rise){ const ctx=setup(cv); if(!ctx) return;
+  jar(ctx,JAR_S.x,JAR_S.y,SODA,"Bicarbonato",soda,true);
+  jar(ctx,JAR_A.x,JAR_A.y,HONEY,"Miel (ácido)",acid,false);
+  if(!soda) arrow(ctx,JAR_S.x+JW/2+46,70,JAR_S.x+JW/2+72,150,"rgba(94,104,118,.45)",1.6);
+  if(!acid) arrow(ctx,JAR_A.x+JW/2-46,70,JAR_A.x+JW/2-72,150,"rgba(94,104,118,.45)",1.6);
+  const msg=soda&&acid?"Bicarbonato + ácido = CO₂":soda?"Bicarbonato solo: en frío nada":acid?"Miel sola: no pasa nada":"";
+  if(msg) text(ctx,msg,180,158,{size:12.5,weight:700,align:"center",color:soda&&acid?C.accent:C.sub});
+  // miska
+  emboss(ctx,bowlPath(0),C.shell,6);
+  const inner=bowlPath(12), level=lerp(262,212,rise);
+  ctx.save(); ctx.clip(inner); ctx.fillStyle=C.cavity; ctx.fill(inner);
+  ctx.fillStyle=DOUGH; ctx.fillRect(40,level,280,140);
+  ctx.beginPath(); ctx.ellipse(180,level,118,7,0,0,7); ctx.fill();
+  if(acid){ ctx.strokeStyle="rgba(224,166,58,.85)"; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath();
+    for(let x=96;x<=264;x+=4){ const y=level+26+Math.sin(x/14)*6; x==96?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); }
+  if(soda) for(const [a,b] of seeded(16,3)){ ctx.fillStyle=SODA; ctx.fillRect(84+a*190,level+12+b*(310-level-30),3,3); }
+  if(rise>0) for(const [a,b,c] of BUB){ const x=84+a*192, y=level+10+b*(306-level-16), r=(2+c*5)*rise;
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill();
+    ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); }
+  ctx.restore();
+  if(rise>.6) callout(ctx,"Burbujas de CO₂",286,182,250,level+30);
+}
+let sodaRise=0, sodaRaf=0;
+const TX_SODA=["Arrastra con el dedo el bicarbonato y la miel abajo, al bol de masa. Mira qué hace cada uno por separado y qué hacen juntos.",
+  "El bicarbonato solo no hace nada en masa fría. Le falta un ácido. Arrastra la miel al bol.",
+  "La miel sola solo endulza y da color a la masa. No hay gas porque falta el bicarbonato. Arrástralo al bol.",
+  "El bicarbonato se ha topado con el ácido de la miel. Se forma dióxido de carbono, que se junta en burbujas, y la masa se esponja."];
+let isSoda=()=>false, isAcid=()=>false;
+function updSoda(animate){ const s=isSoda(), a=isAcid(); const k=(s?1:0)+(a?2:0);
+  document.getElementById("tx-soda").textContent=TX_SODA[k];
+  const target=s&&a?1:0, cv=document.getElementById("cv-soda");
+  cancelAnimationFrame(sodaRaf);
+  if(!animate||K.reduced()){ sodaRise=target; drawSoda(cv,s,a,sodaRise); return; }
+  const from=sodaRise, t0=performance.now(), ms=target>from?1100:400;
+  const step=now=>{ const f=clamp((now-t0)/ms,0,1); sodaRise=lerp(from,target,smooth(f)); drawSoda(cv,s,a,sodaRise); if(f<1) sodaRaf=requestAnimationFrame(step); };
+  sodaRaf=requestAnimationFrame(step); }
+isSoda=K.toggle("tg-soda",["Añadir bicarbonato","Quitar bicarbonato"],on=>{ updSoda(true); if(on&&isAcid()) haptic("success"); });
+isAcid=K.toggle("tg-acid",["Añadir miel","Quitar miel"],on=>{ updSoda(true); if(on&&isSoda()) haptic("success"); });
+K.hot("cv-soda",[
+  {x:10,y:0,w:130,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-soda").click()},hides:["tg-soda"],hint:"Arrastra el bicarbonato abajo, al bol"},
+  {x:220,y:0,w:140,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-acid").click()},hides:["tg-acid"],hint:"Arrastra la miel abajo, al bol. Si tocas el tarro, se quita"}]);
+K.onShow["s-soda"]=()=>updSoda(false);
+K.onHide["s-soda"]=()=>{ cancelAnimationFrame(sodaRaf); sodaRise=isSoda()&&isAcid()?1:0; };
+
+// ---------- sama soda kontra soda z kwasem ----------
+function slice(ctx,x,base,w,h,crumb,holes,seed){ emboss(ctx,rr(x,base-h,w,h,10),BAKED,4);
+  ctx.save(); ctx.beginPath(); ctx.rect(x+8,base-h+8,w-16,h-16); ctx.fillStyle=crumb; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(holes,seed)){ ctx.beginPath(); ctx.ellipse(x+8+a*(w-16),base-h+8+b*(h-16),2+c*4,1.5+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore(); }
+function drawAlone(cv){ const ctx=setup(cv); if(!ctx) return;
+  const base=150;
+  slice(ctx,26,base,134,112,CRUMB,40,5);
+  slice(ctx,200,base,134,72,"#C9A04E",14,9);
+  text(ctx,"Bicarbonato + ácido",93,174,{size:13,weight:700,align:"center"});
+  text(ctx,"todo el gas",93,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"sin sabor a jabón",93,212,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"Solo bicarbonato",267,174,{size:13,weight:700,align:"center"});
+  text(ctx,"mitad de gas",267,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"sabor a jabón",267,212,{size:12.5,weight:600,align:"center",color:C.bad});
+}
+
+// ---------- proszek: torebka → mokre ciasto → piekarnik ----------
+const GP=seeded(64,21), GPB=seeded(20,27);
+function grain(ctx,k,x,y,c,big){ const z=big?1.25:1;
+  if(k==0){ ctx.beginPath(); ctx.arc(x,y,4*z,0,7); ctx.fillStyle=SODA; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(); }
+  else if(k==1){ ctx.fillStyle=C.darkpart; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.fillRect(-3.5*z,-3.5*z,7*z,7*z); ctx.restore(); }
+  else if(k==2){ ctx.fillStyle=C.hot; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.beginPath(); ctx.moveTo(0,-5*z); ctx.lineTo(4.5*z,4*z); ctx.lineTo(-4.5*z,4*z); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  else { ctx.beginPath(); ctx.ellipse(x,y,5*z,3.2*z,c*3,0,7); ctx.fillStyle="#B9BEC6"; ctx.fill(); } }
+const POW_TX=["En seco: el bicarbonato y los ácidos están juntos sin tocarse, y el almidón recoge la humedad. Nada reacciona. Desliza a un lado.",
+  "Masa húmeda: el ácido rápido reacciona con parte del bicarbonato. Aparecen las primeras burbujas de dióxido de carbono.",
+  "Horno: con el calor, el ácido lento reacciona con el resto del bicarbonato. Se forma gas nuevo y la masa sube por segunda vez."];
+function drawPowder(cv,st){ const ctx=setup(cv); if(!ctx) return;
+  const X=20,Y=14,W=196,H=196;
+  if(st==0){ const bag=new Path2D(); bag.moveTo(X,Y); bag.lineTo(X+W,Y); bag.lineTo(X+W+6,Y+H+20); bag.lineTo(X-6,Y+H+20); bag.closePath(); emboss(ctx,bag,C.shell,6); }
+  else emboss(ctx,rr(X-6,Y,W+12,H+20,18),st==1?C.shell:"#EFD9C4",6);
+  const wx=X+14,wy=Y+16,ww=W-28,wh=H-12;
+  inset(ctx,wx,wy,ww,wh,14);
+  ctx.save(); ctx.clip(rr(wx,wy,ww,wh,14));
+  if(st>0){ ctx.fillStyle=st==2?"#D7A774":DOUGH; ctx.fillRect(wx,wy,ww,wh); }
+  const nb=st==0?0:st==1?9:20;
+  GPB.slice(0,nb).forEach(([a,b,c])=>{ ctx.beginPath(); ctx.arc(wx+10+a*(ww-20),wy+10+b*(wh-20),3+c*5,0,7); ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); });
+  GP.forEach(([a,b,c],i)=>{ const k=i%4;
+    if(k==1&&st>=1) return; if(k==2&&st>=2) return; if(k==0&&st==2) return; if(k==0&&st==1&&i%8==0) return;
+    grain(ctx,k,wx+8+a*(ww-16),wy+8+b*(wh-16),c,false); });
+  ctx.restore();
+  text(ctx,["en el sobre","en la masa húmeda","en el horno"][st],X+W/2,Y+H+34,{size:12.5,weight:700,align:"center",color:st?C.accent:C.sub});
+  const L=[[0,"Bicarbonato",40],[1,"Ácido rápido",84],[2,"Ácido lento",128],[3,"Almidón",172]];
+  for(const [k,s,y] of L){ const gone=(k==1&&st>=1)||(k==2&&st>=2)||(k==0&&st==2);
+    ctx.save(); ctx.globalAlpha=gone?.35:1; grain(ctx,k,250,y,0,true); text(ctx,s,264,y,{size:13,weight:700,color:gone?C.sub:C.ink}); ctx.restore(); }
+  text(ctx,"usado = pálido",264,206,{size:12,weight:500,color:C.sub});
+}
+let lastPow=-1; const slPow=document.getElementById("sl-pow");
+function updPow(){ const st=+slPow.value; document.getElementById("ro-pow").textContent=["En el sobre","En la masa húmeda","En el horno"][st];
+  drawPowder(document.getElementById("cv-powder"),st); if(lastPow>=0&&st!=lastPow) haptic("selection"); lastPow=st;
+  document.getElementById("tx-pow").textContent=POW_TX[st]; }
+K.hot("cv-powder",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-pow",axis:"x"},hides:["sl-pow"],hint:"Desliza a un lado: sobre, masa, horno"}]);
+K.bind("sl-pow",updPow); K.onShow["s-powder"]=updPow;
+
+// ---------- amoniak spożywczy w cieple ----------
+const TRAY=290, GR=seeded(26,33), GB=seeded(18,41);
+function drawAmm(cv,T,thick){ const ctx=setup(cv); if(!ctx) return;
+  const gone=smooth((T-60)/60);          // ile proszku już się rozłożyło
+  const out=thick?gone*.6:gone;          // ile amoniaku uciekło
+  const left=gone-out;                   // ile amoniaku zostało w środku
+  // wskaźniki
+  const bar=(lab,y,f,col)=>{ text(ctx,lab,20,y,{size:12,weight:700,color:C.sub}); inset(ctx,20,y+10,320,16,8);
+    if(f>0.01){ ctx.fillStyle=col; ctx.fill(rr(22,y+12,Math.max(12,316*f),12,6)); } };
+  bar("POLVO QUE AÚN ESPERA",14,1-gone,C.edge);
+  bar("AMONÍACO ATRAPADO DENTRO",58,left,C.bad);
+  // blacha i ciastko
+  emboss(ctx,rr(24,TRAY,312,12,5),C.metal,3);
+  const h0=thick?92:24, h=h0*(1+.28*gone), top=TRAY-h, X=56, W=248;
+  const raw=mix(DOUGH,BAKED,smooth((T-100)/70));
+  emboss(ctx,rr(X,top,W,h,thick?14:9),raw,3);
+  ctx.save(); ctx.clip(rr(X+4,top+4,W-8,h-8,thick?11:6));
+  // pęcherzyki gazu
+  for(const [a,b,c] of GB){ const r=(1.5+c*(thick?6:3))*gone; if(r<.5) continue;
+    ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),top+6+b*(h-12),r*1.3,r,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  // ziarenka proszku
+  for(const [a,b,c] of GR){ if(c<gone) continue; ctx.fillStyle=SODA; ctx.fillRect(X+10+a*(W-20),top+5+b*(h-12),3.4,3.4); }
+  // uwięziony amoniak
+  if(thick&&left>0.02){ ctx.fillStyle=`rgba(217,71,59,${.18+.5*left})`; ctx.beginPath(); ctx.ellipse(X+W/2,top+h/2,W*.32,h*.28,0,0,7); ctx.fill(); }
+  ctx.restore();
+  // ulatniający się zapach
+  if(gone>0.05&&T<175){ ctx.strokeStyle=`rgba(90,139,200,${.25+.6*Math.min(1,gone*1.5)*(thick?.7:1)})`; ctx.lineWidth=2; ctx.lineCap="round";
+    for(const x of [90,140,190]){ ctx.beginPath(); ctx.moveTo(x,top-6); ctx.bezierCurveTo(x-9,top-16,x+9,top-26,x,top-38); ctx.stroke(); } }
+  const lab=thick?"Masa gruesa":"Galleta fina";
+  text(ctx,lab,180,TRAY+26,{size:12.5,weight:700,align:"center",color:C.sub});
+  if(gone>0.05&&T<175) text(ctx,"amoníaco, CO₂, vapor",282,top-24,{size:12.5,weight:600,align:"center",color:C.accent});
+  return gone; }
+let lastAmm=-1; const slAmm=document.getElementById("sl-amm");
+let isThick=()=>false;
+function updAmm(){ const T=+slAmm.value, thick=isThick();
+  document.getElementById("ro-amm").textContent=`Masa: ${T}\u00a0°C`;
+  const g=drawAmm(document.getElementById("cv-amm"),T,thick);
+  const st=T<60?0:T<120?1:2; if(lastAmm>=0&&st!=lastAmm) haptic("selection"); lastAmm=st;
+  document.getElementById("tx-amm").textContent = st==0
+    ? "Demasiado fría. Los granitos de amoníaco de repostería están en la masa y no pasa nada. Desliza a un lado para calentar."
+    : st==1 ? "Con el calor, claramente desde unos 60\u00a0°C, el polvo se descompone en amoníaco gas, dióxido de carbono y vapor de agua. El gas hincha las burbujas y la masa sube."
+    : thick ? "Todo el polvo se ha hecho gas, pero al amoníaco no le ha dado tiempo a salir del pan de jengibre grueso. Parte se ha quedado dentro y se notará."
+    : "Todo el polvo se ha hecho gas. El amoníaco ha salido rápido de la galleta fina, así que no queda ni olor ni regusto."; }
+isThick=K.toggle("tg-amm",["Ver la masa gruesa","Ver la galleta fina"],()=>updAmm());
+K.hot("cv-amm",[
+  {x:24,y:150,w:312,h:174,drag:{slider:"sl-amm",axis:"x"},tap:()=>document.getElementById("tg-amm").click(),hides:["tg-amm"],hint:"Toca la galleta: fina o gruesa"},
+  {x:0,y:0,w:360,h:324,drag:{slider:"sl-amm",axis:"x"},hides:["sl-amm"],hint:"Desliza a un lado para cambiar la temperatura"}]);
+K.bind("sl-amm",updAmm); K.onShow["s-amm"]=updAmm;
+
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+K.onShow["s-alone"]=()=>drawAlone(document.getElementById("cv-alone"));
+
+K.start();
+</script>
+</body></html>

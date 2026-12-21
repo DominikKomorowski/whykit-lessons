@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Das Induktionskochfeld</title>
+<script type="application/json" id="meta">{"number":2,"slug":"induction-hob","title":{"pl":"Płyta indukcyjna","en":"Induction hob","de":"Das Induktionskochfeld"},"release_date":"2026-12-02","icon":"cooktop.fill","category":"Küche","tell":"Bei Induktion heizt der Topf die Glasplatte auf, nicht umgekehrt."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #002 · Küche</p>
+  <h1>Wie heizt ein Kochfeld, das selbst gar nicht heiß ist?</h1>
+  <p>Stell einen Topf Wasser auf ein Induktionskochfeld. Nach ein paar Minuten kocht das Wasser, aber das Glas direkt neben dem Topf bleibt lange kühl. Unter dem Glas brennt keine Flamme und glüht keine Spirale.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Topf mit kochendem Wasser auf einem Induktionskochfeld"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Das Wasser im Topf kocht. Wo entsteht die Wärme, die es erhitzt?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">In der Spule unter dem Glas, die wie ein Heizstab heizt</button>
+    <button class="opt" data-i="1">Direkt im Topfboden, in dem Strom fließt</button>
+    <button class="opt" data-i="2">Im Glas, das von unten heiß wird</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Strömen im Topfboden darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-coil" hidden>
+  <h2>Unter dem Glas liegt eine Spule</h2>
+  <p>Unter jeder Kochzone liegt eine Spule, also flach aufgewickelter Kupferdraht. Der Strom im Draht erzeugt um ihn herum ein Magnetfeld. Dank so eines Feldes zieht auch ein Magnet Eisen an.</p>
+  <p>In der Spule fließt Wechselstrom: mal in die eine Richtung, mal in die andere. Jedes Mal dreht sich das Feld mit um. Ein solcher Zyklus ist einmal hin und zurück.</p>
+  <p>Der Strom aus der Steckdose macht 50 Zyklen pro Sekunde. Die Elektronik des Kochfelds macht daraus Strom mit meist 25.000 bis 50.000 Zyklen pro Sekunde.</p>
+  <div class="card"><canvas id="cv-coil" data-h="0.95" aria-label="Schnitt durch die Spule unter dem Glas und das Magnetfeld darüber"></canvas></div>
+  <div class="center"><span class="readout" id="ro-coil">Zeit: 10 Mikrosekunden</span></div>
+  <input type="range" id="sl-coil" min="0" max="40" value="10" step="1" aria-label="Zeitpunkt in einem Stromzyklus">
+  <div class="scale"><span>0 µs</span><span>20 µs</span><span>40 µs</span></div>
+  <p class="sub" id="tx-coil" style="min-height:6em">µs heißt Mikrosekunde, eine millionstel Sekunde. Wisch den Punkt auf der Stromkurve hin und her und schau, was mit dem Feld passiert.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-eddy" hidden>
+  <h2>Wirbelströme im Topfboden</h2>
+  <p>Das wechselnde Feld geht durch das Glas in den Metallboden des Topfs. Dort schiebt es die Elektronen im Kreis herum. So entstehen Wirbelströme: Ströme, die im Metall kreisen wie ein Strudel im Wasser.</p>
+  <p>Das Metall setzt diesen Strömen Widerstand entgegen und wird deshalb heiß, wie das Heizelement im Wasserkocher. Heiß wird der Boden selbst, und von ihm das Wasser. Das Glas leitet keinen Strom, es wird nur vom heißen Topf warm.</p>
+  <p>Wichtig: Wirbelströme entstehen nur, wenn sich das Feld ändert. Ein normaler Magnet auf dem Topf macht ihn nicht warm.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Wärme entsteht direkt im Topfboden. Prüf es an der Zeichnung nach." data-no="Dein Tipp: „{typ}“. Die Spule ist kein Heizstab, und das Feld erwärmt das Glas nicht, weil darin kein Strom fließt. Die Wärme entsteht direkt im Topfboden. Prüf es an der Zeichnung nach."></div>
+  <div class="card"><canvas id="cv-eddy" data-h="1" aria-label="Topf auf dem Kochfeld, Wirbelströme im Boden"></canvas></div>
+  <div class="center"><span class="readout" id="ro-eddy">Leistung: 40%</span></div>
+  <input type="range" id="sl-eddy" min="0" max="100" value="40" step="1" aria-label="Leistung des Kochfelds">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-eddy" style="min-height:6em">Ändere die Leistung: Wisch über den Balken unten in der Zeichnung und beobachte den Topfboden.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-pan" hidden>
+  <h2>Der Topf muss magnetisch sein</h2>
+  <p>Am besten klappt es mit einem Boden aus Eisen oder aus Stahl, an dem ein Magnet haftet. In so einem Metall konzentriert sich das Feld direkt an der Oberfläche des Bodens. Die Wirbelströme fließen dort in einer dünnen Schicht, haben wenig Platz und liefern viel Wärme.</p>
+  <p>Aluminium und Kupfer leiten sehr gut und sind nicht magnetisch. Der Strom fließt darin leicht und erzeugt deshalb wenig Wärme. Ein normales Kochfeld bekommt sie kaum heiß und fängt oft gar nicht an zu heizen. In Glas fließt überhaupt kein Strom.</p>
+  <p>Daher der Test: Halt einen Magneten an den Boden. Haftet er fest, funktioniert der Topf.</p>
+  <div class="card"><canvas id="cv-pan" data-h="0.85" aria-label="Stahltopf und Alutopf auf dem Kochfeld, Magnettest"></canvas></div>
+  <button class="chip" id="tg-pan" aria-pressed="false">Alutopf nehmen</button>
+  <p class="sub" id="tx-pan" style="margin-top:12px;min-height:6em">Stahltopf: Der Magnet haftet, und der Boden wird schnell heiß.</p>
+  <details><summary>Mehr dazu: Kochfelder für jedes Metall</summary><div>
+    <p>Viele Alutöpfe haben eine Stahlplatte im Boden. Die erwärmt sich durch das Feld und gibt die Wärme an den Rest des Topfs weiter. Prüf deshalb mit dem Magneten den Boden selbst.</p>
+    <p>Es gibt auch Kochfelder „für jedes Metall“. Sie arbeiten mit viel höherer Frequenz, also mit mehr Zyklen pro Sekunde. So erhitzen sie auch Aluminium und Kupfer.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-gap" hidden>
+  <h2>Das Feld wird mit dem Abstand schwächer</h2>
+  <p>Das Magnetfeld ist direkt über der Spule am stärksten und wird nach oben schnell schwächer. Deshalb muss der Topf flach auf dem Glas stehen, mitten über der Kochzone.</p>
+  <p>Das Kochfeld prüft, ob ein Topf Leistung aufnimmt. Steht nichts auf der Zone oder ist der Topf zu weit weg, erkennt es womöglich keinen Topf und hört auf zu heizen.</p>
+  <div class="card"><canvas id="cv-gap" data-h="1" aria-label="Topf, der über das Glas des Kochfelds gehoben ist"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gap">Abstand: 0 mm</span></div>
+  <input type="range" id="sl-gap" min="0" max="30" value="0" step="1" aria-label="Abstand zwischen Topf und Glas">
+  <div class="scale"><span>0 mm</span><span>15 mm</span><span>30 mm</span></div>
+  <p class="sub" id="tx-gap" style="min-height:6em">Heb den Topf mit dem Finger vom Glas ab.</p>
+  <details><summary>Mehr dazu: Auch das Ummagnetisieren heizt ein wenig</summary><div>
+    <p>In Stahl und Eisen magnetisiert das Wechselfeld das Metall ständig in die andere Richtung um. Auch das bringt etwas Wärme, aber weniger als 10 % der Gesamtmenge. Den Rest liefern die Wirbelströme.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Induktionskochfeld heizt. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Ein Topf aus Aluminium</h2>
+  <p>Du stellst einen Topf aus reinem Aluminium auf ein normales Induktionskochfeld. Ein Magnet haftet nicht daran. Was passiert?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er wird schneller heiß, weil er gut leitet</button>
+    <button class="opt">Er wird genauso heiß wie ein Stahltopf</button>
+    <button class="opt">Er wird kaum warm, oder das Kochfeld startet nicht</button>
+  </div>
+  <div class="fb" hidden data-ok="Aluminium ist nicht magnetisch und leitet Strom sehr leicht. Wirbelströme erzeugen darin wenig Wärme, und oft fängt das Kochfeld gar nicht erst an zu heizen." data-no="Gutes Leiten stört hier: Der Strom fließt in Aluminium leicht und erzeugt wenig Wärme. Außerdem ist Aluminium nicht magnetisch. Ein normales Kochfeld bekommt es kaum heiß."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Warmes Glas</h2>
+  <p>Die Suppe hat 20 Minuten gekocht. Du nimmst den Topf weg, und das Glas an dieser Stelle ist heiß. Woher kommt die Wärme?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Vom heißen Topfboden</button>
+    <button class="opt">Von der Spule, die wie ein Heizstab heizt</button>
+    <button class="opt">Vom Feld, das auch das Glas erwärmt</button>
+  </div>
+  <div class="fb" hidden data-ok="Glas leitet keinen Strom, also erwärmt das Feld es nicht. Der heiße Boden, der darauf stand, hat es aufgewärmt. Deshalb ist es nach dem Kochen oft heiß." data-no="Das Feld erhitzt nur Metall, in dem Wirbelströme fließen. Im Glas gibt es keine. Der heiße Topfboden, der darauf stand, hat es aufgewärmt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Der Magnet fällt ab</h2>
+  <p>Du hast einen glänzenden Edelstahltopf. Ein Magnet haftet nicht an seinem Boden. Was ist auf einem normalen Kochfeld zu erwarten?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Er wird heiß, es ist ja Stahl</button>
+    <button class="opt">Das Kochfeld bekommt ihn eher nicht heiß</button>
+    <button class="opt">Er wird heiß, aber nur auf voller Leistung</button>
+  </div>
+  <div class="fb" hidden data-ok="Nicht jeder Edelstahl ist magnetisch. Es zählt der Magnettest, nicht der Name des Metalls. Fällt der Magnet ab, funktioniert der Topf eher nicht." data-no="Nicht jeder Edelstahl ist magnetisch. Haftet der Magnet nicht am Boden, erzeugen die Wirbelströme wenig Wärme, und ein normales Kochfeld bekommt den Topf eher nicht heiß."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Gleichstrom in der Spule</h2>
+  <p>Jemand hat ein Kochfeld so umgebaut, dass in der Spule Gleichstrom fließt, immer in dieselbe Richtung. Was passiert mit dem Boden eines Stahltopfs?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er wird heißer, weil der Strom ununterbrochen fließt</button>
+    <button class="opt">Er wird so heiß wie immer</button>
+    <button class="opt">Er bleibt kalt, weil sich das Feld nicht ändert</button>
+  </div>
+  <div class="fb" hidden data-ok="Wirbelströme entstehen nur, wenn sich das Feld ändert. Gleichstrom erzeugt ein gleichbleibendes Feld wie ein normaler Magnet, also wird der Boden nicht warm." data-no="Es kommt auf die Änderung des Feldes an, nicht auf das Feld allein. Gleichstrom erzeugt ein gleichbleibendes Feld wie ein normaler Magnet. Dann entstehen keine Wirbelströme, und der Boden bleibt kalt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Topf auf einem Untersetzer</h2>
+  <p>Ein Stahltopf steht auf dem Kochfeld, aber auf einem 2 cm dicken Untersetzer aus Holz. Was passiert?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Er wird genauso heiß, Holz stört nicht</button>
+    <button class="opt">Er wird viel weniger warm oder gar nicht</button>
+    <button class="opt">Er wird heißer, weil Holz die Wärme hält</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Feld wird mit dem Abstand schnell schwächer. 2 cm über dem Glas sind die Wirbelströme im Boden schwach, und das Kochfeld erkennt womöglich keinen Topf." data-no="Nicht das Holz ist hier das Problem, sondern der Abstand. Das Feld wird schnell schwächer: 2 cm über dem Glas wird der Boden viel weniger oder gar nicht warm."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Mitte der 1950er-Jahre zeigte die Firma Frigidaire in einer Wanderausstellung einen Induktionsherd. Er erhitzte einen Topf Wasser, obwohl eine Zeitung zwischen Herd und Topf lag. So sollte gezeigt werden, wie bequem und sicher das ist. In den Handel kam der Herd nie.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Das Induktionskochfeld hat vor dir keine Geheimnisse mehr."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Unter dem Glas liegt eine Spule. Darin fließt Wechselstrom mit meist 25.000 bis 50.000 Zyklen pro Sekunde, deshalb dreht sich ihr Magnetfeld ständig um.</li>
+    <li>Das wechselnde Feld erzeugt im Topfboden Wirbelströme. Das Metall setzt ihnen Widerstand entgegen, und der Boden wird heiß. Ein gleichbleibendes Feld, wie beim normalen Magneten, heizt nicht.</li>
+    <li>Glas leitet keinen Strom. Es wird nur vom heißen Topfboden warm.</li>
+    <li>Der Topf braucht einen magnetischen Boden (Magnettest) und muss flach auf dem Glas stehen, weil das Feld mit dem Abstand schnell schwächer wird. Aluminium, Kupfer und Glas funktionieren auf einem normalen Kochfeld nicht.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Spule, Strom mit 25–50 kHz, Wirbelströme, ferromagnetische Töpfe, Aluminium und Kupfer, Glas nur vom Topf erwärmt, Feldabfall mit dem Abstand, Topferkennung, Hysterese unter 10 %, Kochfelder für jedes Metall, Frigidaire-Vorführung mit Zeitung: en.wikipedia.org/wiki/Induction_cooking</p>
+    <p>Netzstrom in Deutschland, 50 Hz: en.wikipedia.org/wiki/Mains_electricity_by_country</p>
+    <p>Wirbelströme und ihre Wärme: en.wikipedia.org/wiki/Eddy_current</p>
+    <p>Magnettest, Aluminium mit Stahlplatte im Boden, Glas, Aluminium und Kupfer: choice.com.au/home-and-living/kitchen/cookware/buying-guides/induction-cookware</p>
+    <p>Magnettest: ikea.com/se/en/customer-service/knowledge/articles/2e9907ee-e216-4806-bd00-e02cgc741b1d.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+
+// ---------- wspólne ----------
+const GLASS="#3F4650", COPPER="#C58B5E", BX=[120,240], WIRES=[-22.5,-7.5,7.5,22.5];
+function hex(c){ return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); }
+function mix(a,b,t){ const A=hex(a),B=hex(b); return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")})`; }
+function status(ctx,label,col){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,label.toUpperCase(),30,14,{size:12.5,weight:700}); }
+// szyba (gy = górna krawędź) i wnętrze płyty pod nią
+function hob(ctx,gy,depth){ ctx.fillStyle=C.cavity; ctx.fill(rr(20,gy+10,320,depth,[0,0,10,10]));
+  emboss(ctx,rr(16,gy,328,10,3),GLASS,3); }
+// przekrój cewki: 2 wiązki drutów; I = prąd (-1..1), znak = kierunek
+function coil(ctx,cy,I){ BX.forEach((bx,b)=>WIRES.forEach(o=>{ const x=bx+o, p=new Path2D(); p.arc(x,cy,6,0,7); emboss(ctx,p,COPPER,2);
+    if(Math.abs(I)<0.08) return; const into=(I>0)==(b==0); ctx.save(); ctx.globalAlpha=Math.min(1,Math.abs(I)*1.3);
+    ctx.strokeStyle="#fff"; ctx.fillStyle="#fff"; ctx.lineWidth=1.6;
+    if(into){ ctx.beginPath(); ctx.moveTo(x-3,cy-3); ctx.lineTo(x+3,cy+3); ctx.moveTo(x+3,cy-3); ctx.lineTo(x-3,cy+3); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(x,cy,2,0,7); ctx.fill(); } ctx.restore(); })); }
+// linie pola wokół wiązek drutów; strzałki na górze pokazują kierunek
+function loops(ctx,cy,I,rys,alpha=1){ if(Math.abs(I)<0.04) return; const a=Math.min(1,Math.abs(I))*alpha, rxs=[38,48,58];
+  ctx.save(); ctx.globalAlpha=a*.85; ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=1.6;
+  BX.forEach((bx,b)=>rys.forEach((ry,k)=>{ ctx.beginPath(); ctx.ellipse(bx,cy,rxs[k],ry,0,0,7); ctx.stroke();
+    const d=(b==0?1:-1)*(I>0?1:-1), x=bx, y=cy-ry; ctx.beginPath(); ctx.moveTo(x+5*d,y); ctx.lineTo(x-3*d,y-4); ctx.lineTo(x-3*d,y+4); ctx.closePath(); ctx.fill(); }));
+  ctx.restore(); }
+// garnek: ściany, dno (kolor = temperatura), woda, pęcherzyki
+function pot(ctx,x0,x1,top,by,bottomCol,{bubbles=0,ph=0,hot=0}={}){
+  ctx.fillStyle=C.water; ctx.fillRect(x0+8,top+26,x1-x0-16,by-top-26);
+  for(let i=0;i<bubbles;i++){ const bx=x0+22+((i*53)%(x1-x0-44)), span=by-top-36, y=by-6-((i*29+ph*40)%span); ctx.beginPath(); ctx.arc(bx,y,2.5+(i%3),0,7);
+    ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=1.2; ctx.stroke(); }
+  emboss(ctx,rr(x0-14,top+12,16,8,3),C.metal,2); emboss(ctx,rr(x1-2,top+12,16,8,3),C.metal,2);
+  emboss(ctx,rr(x0,top,8,by-top+12,3),C.metal,3); emboss(ctx,rr(x1-8,top,8,by-top+12,3),C.metal,3);
+  emboss(ctx,rr(x0,by,x1-x0,12,4),bottomCol,3);
+  if(hot>0){ ctx.fillStyle=`rgba(224,122,60,${hot})`; ctx.fill(rr(x0+2,by+8,x1-x0-4,4,2)); } }
+
+// ---------- haczyk ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const gy=166;
+  hob(ctx,gy,34);
+  pot(ctx,110,250,70,154,C.metal,{bubbles:7,ph});
+  for(let i=0;i<3;i++){ const x=150+i*30, o=Math.sin(ph*2+i)*4; ctx.beginPath(); ctx.moveTo(x,60); ctx.bezierCurveTo(x+8+o,48,x-8+o,36,x+o,22);
+    ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=2; ctx.lineCap="round"; ctx.stroke(); }
+  callout(ctx,"Glas: kühl",58,130,58,gy+2); }
+
+// ---------- cewka i pole ----------
+const T=40; // µs na jeden cykl (25 kHz)
+const cur=t=>Math.sin(2*Math.PI*t/T);
+const mikro=n=>n==1?"Mikrosekunde":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"Mikrosekunden":"Mikrosekunden";
+function drawCoil(cv,t){ const ctx=setup(cv); if(!ctx) return; const I=cur(t), gy=128, cy=166;
+  status(ctx, Math.abs(I)<.1?"Strom und Feld: fast null":I>0?"Feld zeigt nach unten":"Feld zeigt nach oben", Math.abs(I)<.1?C.edge:C.accent);
+  hob(ctx,gy,78); coil(ctx,cy,I); loops(ctx,cy,I,[20,32,44]);
+  if(Math.abs(I)>.1){ const L=56*Math.abs(I), d=I>0?1:-1; arrow(ctx,180,140-d*L/2,180,140+d*L/2,C.accent,3); }
+  callout(ctx,"Magnetfeld",92,48,91,124); callout(ctx,"Glas",318,48,318,gy+2);
+  callout(ctx,"Spule (Draht)",180,228,142.5,cy+6);
+  const y0=244; inset(ctx,8,y0,344,92,16);
+  text(ctx,"SPULENSTROM",22,y0+16,{size:12.5,weight:700,color:C.sub});
+  const x0=30, w=300, mid=y0+50, A=20;
+  ctx.beginPath(); ctx.moveTo(x0,mid); ctx.lineTo(x0+w,mid); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); for(let i=0;i<=120;i++){ const x=x0+w*i/120, y=mid-A*Math.sin(2*Math.PI*i/120); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  const cx=x0+w*t/T; ctx.beginPath(); ctx.moveTo(cx,y0+28); ctx.lineTo(cx,y0+72); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,mid-A*I,4.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  text(ctx,"0 µs",x0,y0+82,{size:12,color:C.sub}); text(ctx,"40 µs",x0+w,y0+82,{size:12,color:C.sub,align:"right"});
+  return I; }
+
+// ---------- prądy wirowe ----------
+function drawEddy(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=p/100, gy=156, cy=190, by=140;
+  status(ctx, f==0?"Wirbelströme: keine":f<.35?"Wirbelströme: schwach":f<.7?"Wirbelströme: mittel":"Wirbelströme: stark", f==0?C.edge:C.accent);
+  hob(ctx,gy,74);
+  if(f>0){ ctx.fillStyle=`rgba(224,122,60,${.35*f})`; ctx.fillRect(80,gy,200,10); }
+  coil(ctx,cy,f>0?Math.sqrt(f):0); loops(ctx,cy,f>0?Math.max(.25,Math.sqrt(f)):0,[18,32,46]);
+  pot(ctx,80,280,44,by,mix(C.metal,C.hot,f),{bubbles:Math.round(f*9),hot:f*.9});
+  text(ctx,"Wasser",250,88,{size:12.5,color:C.sub,align:"center"});
+  callout(ctx,"Glas",40,132,40,gy+2); callout(ctx,"Topfboden",320,112,276,146); callout(ctx,"Spule",180,248,142.5,cy+6);
+  // dno z góry
+  const y0=262; inset(ctx,8,y0,344,90,16); const ox=64, oy=y0+45;
+  const disk=new Path2D(); disk.arc(ox,oy,34,0,7); emboss(ctx,disk,mix(C.metal,C.hot,f),3);
+  if(f>0){ ctx.save(); ctx.globalAlpha=Math.sqrt(f); ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=2;
+    [26,17,8].forEach(r=>{ ctx.beginPath(); ctx.arc(ox,oy,r,0,7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ox-5,oy-r); ctx.lineTo(ox+3,oy-r-4); ctx.lineTo(ox+3,oy-r+4); ctx.closePath(); ctx.fill(); });
+    ctx.restore(); }
+  text(ctx,"TOPFBODEN VON OBEN",116,y0+20,{size:12.5,weight:700,color:C.sub});
+  text(ctx,f==0?"Keine Wirbelströme":"Wirbelströme kreisen",116,y0+42,{size:12.5});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(116,y0+58,216,12,6));
+  if(f>0){ ctx.fillStyle=C.hot; ctx.fill(rr(116,y0+58,Math.max(12,216*f),12,6)); } }
+
+// ---------- stal czy aluminium ----------
+function drawPan(cv,alu){ const ctx=setup(cv); if(!ctx) return; const gy=166, cy=202, by=150;
+  status(ctx, alu?"Kochfeld heizt nicht":"Boden wird heiß", alu?C.bad:C.ok);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,alu?[22,40,62]:[18,30,44]);
+  pot(ctx,80,280,50,by,alu?"#D7DBE0":mix(C.metal,C.hot,.75),{bubbles:alu?0:6,hot:alu?0:.9});
+  const mag=alu?rr(300,gy-12,24,12,3):rr(280,96,12,24,3); emboss(ctx,mag,C.red,2);
+  callout(ctx,"Magnet",alu?312:318,alu?110:62,alu?312:290,alu?gy-12:96);
+  text(ctx,alu?"Alu: Strom fließt leicht, wenig Wärme":"Stahl: Strom in dünner Bodenschicht",180,270,{size:12.5,align:"center",color:C.sub}); }
+
+// ---------- odstęp od szyby ----------
+const heatAt=d=>Math.exp(-d/8);
+function drawGap(cv,d){ const ctx=setup(cv); if(!ctx) return; const gy=226, cy=262, h=heatAt(d), by=gy-2*d-12;
+  status(ctx, h>.6?"Heizt stark":h>.2?"Heizt schwächer":"Heizt kaum", h>.6?C.ok:h>.2?C.accent:C.bad);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,[18,30,44]);
+  pot(ctx,80,280,by-86,by,mix(C.metal,C.hot,h),{bubbles:Math.round(h*8),hot:h*.9});
+  if(d>=3){ const x=302, y1=by+12, y2=gy; ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,y1); ctx.lineTo(x,y2);
+    ctx.moveTo(x-5,y1); ctx.lineTo(x+5,y1); ctx.moveTo(x-5,y2); ctx.lineTo(x+5,y2); ctx.stroke(); text(ctx,`${d} mm`,310,(y1+y2)/2,{size:12.5}); }
+  callout(ctx,"Glas",40,196,40,gy+2);
+  const y0=312; inset(ctx,8,y0,344,40,16);
+  text(ctx,"BODENWÄRME",22,y0+20,{size:12.5,weight:700,color:C.sub});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(126,y0+14,210,12,6)); ctx.fillStyle=C.hot; ctx.fill(rr(126,y0+14,Math.max(12,210*h),12,6));
+  return h; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastSign=0; const slCoil=document.getElementById("sl-coil");
+function updCoil(){ const t=+slCoil.value; document.getElementById("ro-coil").textContent=`Zeit: ${t} ${mikro(t)}`;
+  const I=drawCoil(document.getElementById("cv-coil"),t); if(I===undefined) return;
+  const s=Math.abs(I)<.1?0:Math.sign(I); if(s!=0&&lastSign!=0&&s!=lastSign) haptic("selection"); if(s!=0) lastSign=s;
+  document.getElementById("tx-coil").textContent = s==0
+    ? "Der Strom wechselt gerade die Richtung. Für einen winzigen Moment verschwindet das Feld fast. µs heißt Mikrosekunde, eine millionstel Sekunde."
+    : s>0 ? "Der Strom fließt in eine Richtung, und das Feld über der Spule zeigt nach unten. Es geht durch das Glas und reicht darüber hinaus."
+    : "Der Strom fließt in die andere Richtung, und das Feld hat sich umgedreht: Jetzt zeigt es nach oben. Ein ganzer Zyklus dauert hier 40 µs, das sind 25.000 Zyklen pro Sekunde."; }
+K.hot("cv-coil",[{x:16,y:244,w:328,h:92,drag:{slider:"sl-coil",axis:"x"},hides:["sl-coil"],hint:"Wisch den Punkt über die Kurve"}]);
+K.bind("sl-coil",updCoil); K.onShow["s-coil"]=updCoil;
+
+let lastBand=-1; const slEddy=document.getElementById("sl-eddy");
+function updEddy(){ const p=+slEddy.value; document.getElementById("ro-eddy").textContent=`Leistung: ${p}%`;
+  drawEddy(document.getElementById("cv-eddy"),p);
+  const band=p==0?0:p<35?1:p<70?2:3; if(lastBand>=0&&band!=lastBand) haptic("selection"); lastBand=band;
+  document.getElementById("tx-eddy").textContent = band==0
+    ? "Kochfeld aus: In der Spule fließt kein Strom. Es gibt weder Feld noch Wirbelströme, der Boden hat also Küchentemperatur."
+    : band==1 ? "Ein schwaches Feld erzeugt schwache Wirbelströme. Der Boden wird langsam warm, und das Glas darunter erwärmt sich nur durch den Topf."
+    : band==2 ? "Stärkeres Feld, stärkere Wirbelströme. Der Boden wird schneller heiß, und das Wasser fängt an zu blubbern."
+    : "Volle Leistung: Starke Wirbelströme heizen den Boden schnell auf. Das Glas neben dem Topf bleibt kühl, weil darin kein Strom fließt."; }
+K.hot("cv-eddy",[{x:104,y:300,w:244,h:50,drag:{slider:"sl-eddy",axis:"x"},hides:["sl-eddy"],hint:"Leistung: wischen"}]);
+K.bind("sl-eddy",updEddy); K.onShow["s-eddy"]=updEddy;
+
+const isAlu=K.toggle("tg-pan",["Alutopf nehmen","Stahltopf nehmen"],()=>updPan());
+function updPan(){ const alu=isAlu(); drawPan(document.getElementById("cv-pan"),alu);
+  document.getElementById("tx-pan").textContent = alu
+    ? "Alutopf: Der Magnet fällt ab. Das Feld geht durch den Boden, der Strom fließt darin leicht und erzeugt wenig Wärme. Das Kochfeld meint, es gebe nichts zu heizen."
+    : "Stahltopf: Der Magnet haftet. Das Feld konzentriert sich an der Oberfläche des Bodens, und die Wirbelströme in der dünnen Schicht heizen ihn schnell auf."; }
+K.hot("cv-pan",[{x:62,y:44,w:268,h:120,tap:()=>document.getElementById("tg-pan").click(),hides:["tg-pan"],hint:"Tippe auf den Topf zum Tauschen"}]);
+K.onShow["s-pan"]=updPan;
+
+let lastGap=-1; const slGap=document.getElementById("sl-gap");
+function updGap(){ const d=+slGap.value; document.getElementById("ro-gap").textContent=`Abstand: ${d} mm`;
+  const h=drawGap(document.getElementById("cv-gap"),d); if(h===undefined) return;
+  const band=h>.6?0:h>.2?1:2; if(lastGap>=0&&band!=lastGap) haptic("selection"); lastGap=band;
+  document.getElementById("tx-gap").textContent = d==0
+    ? "Der Topf steht flach auf dem Glas, direkt über der Spule. Das Feld im Boden ist am stärksten, und der Boden wird sehr heiß."
+    : band<2 ? "Der Topf ist höher, also kommt ein schwächeres Feld am Boden an. Die Wirbelströme werden schwächer, und der Boden wird langsamer warm."
+    : "So weit oben ist das Feld schon schwach. Die Wirbelströme im Boden sind schwach, und das Kochfeld erkennt womöglich keinen Topf."; }
+K.hot("cv-gap",[{x:62,y:60,w:236,h:168,drag:{slider:"sl-gap",axis:"y",invert:true},hides:["sl-gap"],hint:"Topf anheben"}]);
+K.bind("sl-gap",updGap); K.onShow["s-gap"]=updGap;
+
+K.start();
+</script>
+</body></html>

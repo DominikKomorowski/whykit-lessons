@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>La cafetera italiana</title>
+<script type="application/json" id="meta">{"number":13,"slug":"moka-pot","title":{"pl":"Kawiarka","en":"Moka pot","es":"La cafetera italiana"},"release_date":"2026-12-13","icon":"cup.and.saucer.fill","category":"Cocina","tell":"Las cenizas del hijo del inventor de la cafetera italiana reposan en una cafetera grande."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #013 · Cocina</p>
+  <h1>¿Cómo trepa el agua hasta arriba en una cafetera italiana?</h1>
+  <p>El agua se echa abajo del todo y el café aparece en la jarra de arriba. Dentro no hay bomba ni motor. Basta con el fuego de debajo.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.8" aria-label="Cafetera italiana al fuego, el café sale por la chimenea de la jarra superior"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>Con la cafetera al fuego, algo empuja el agua del depósito de abajo a través del café hacia arriba. ¿Qué es?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">El agua hirviendo se agita tanto que salpica por el tubo</button>
+    <button class="opt" data-i="1">El aire y el vapor que hay sobre el agua la empujan cada vez más</button>
+    <button class="opt" data-i="2">El agua caliente pesa menos que la fría y sube sola</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la presión del depósito.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Tres piezas y una junta de goma</h2>
+  <p>La cafetera tiene tres piezas. Abajo está el depósito de agua. Dentro va el embudo: un filtro para el café molido con un tubo largo que llega casi hasta el fondo.</p>
+  <p>Arriba se enrosca la jarra. En su base hay otro filtro y una junta de goma, y por el centro sube la chimenea: el tubo por el que el café sale a la jarra.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.78" aria-label="Corte de la cafetera: jarra con chimenea, junta, embudo con café y tubo, depósito con agua y válvula"></canvas></div>
+  <p>Al enroscarla, la junta cierra el depósito herméticamente. El aire y el vapor no tienen por dónde escapar. El único camino pasa por el tubo, el café y la chimenea.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-pressure" hidden>
+  <h2>El calor sube la presión</h2>
+  <p>Sobre el agua del depósito hay un poco de aire. Al calentarse, quiere ocupar más sitio y empuja el agua con más fuerza.</p>
+  <p>Además, el agua se evapora. Cuanto más caliente, más vapor, y el vapor también empuja. Entre los dos sube la presión, es decir, la fuerza con la que el gas empuja cada trocito de agua.</p>
+  <p>El agua no tiene más salida que el tubo del embudo. Empujada desde arriba, sube por el tubo, atraviesa el café y sale por la chimenea.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Mira en el dibujo cómo crece ese empuje." data-no="Tu respuesta: «{typ}». El agua no necesita hervir ni agitarse, y el agua más caliente no sube sola desde el fondo por un tubo largo. La empuja la presión del aire y el vapor que tiene encima. Compruébalo en el dibujo."></div>
+  <div class="card"><canvas id="cv-press" data-h="1" aria-label="Cafetera en corte, una barra muestra el empuje del aire y el vapor, el agua sube por el tubo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-press">Agua: 20 °C</span></div>
+  <input type="range" id="sl-press" min="20" max="100" value="20" step="1" aria-label="Temperatura del agua en el depósito">
+  <div class="scale"><span>20 °C</span><span>60 °C</span><span>100 °C</span></div>
+  <p class="sub" id="tx-press" style="margin-top:12px;min-height:6em">Arrastra la llama hacia arriba con el dedo para calentar el agua del depósito.</p>
+  <p class="sub">El dibujo es un modelo simplificado: muestra cómo crece el empuje del aire y el vapor según la temperatura del agua.</p>
+  <details><summary>Más a fondo: el café sale antes de hervir</summary><div>
+    <p>Durante mucho tiempo se creyó que el agua de la cafetera tenía que hervir. Unas mediciones de investigadores italianos de 2009 mostraron otra cosa: el café empieza a salir a una temperatura bastante baja.</p>
+    <p>Cuándo exactamente depende de cuánto aire hubiera en el depósito al principio. El aire caliente aporta un empuje extra antes de que haya mucho vapor.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-gurgle" hidden>
+  <h2>De dónde viene el borboteo final</h2>
+  <p>El tubo del embudo termina justo por encima del fondo. Mientras su extremo está bajo el agua, la presión empuja solo agua.</p>
+  <p>Cuando el nivel baja del extremo del tubo, entra vapor con aire. La cafetera empieza a silbar y borbotear y el café sale a trompicones.</p>
+  <div class="card"><canvas id="cv-gurgle" data-h="1" aria-label="Cafetera en corte, el nivel del agua baja hasta el extremo del tubo"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gurgle">Agua abajo: 100%</span></div>
+  <input type="range" id="sl-gurgle" min="5" max="100" value="100" step="1" aria-label="Cuánta agua queda en el depósito">
+  <div class="scale"><span>5%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-gurgle" style="margin-top:12px;min-height:6em">Arrastra el agua del depósito hacia abajo con el dedo: así se va gastando al hacer el café.</p>
+  <p>El vapor caliente con aire atraviesa el café y saca de él demasiado, también sabores amargos y desagradables. Por eso se retira la cafetera del fuego con el primer borboteo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-safety" hidden>
+  <h2>La válvula y la junta vigilan la presión</h2>
+  <p>En un lado del depósito hay una válvula de seguridad. Si la presión sube demasiado, se abre y suelta vapor con un silbido.</p>
+  <p>Puede pasar si algo obstruye el camino del agua, por ejemplo un café molido muy fino y muy prensado. El agua no lo atraviesa y el fuego sigue calentando.</p>
+  <p>El agua se echa hasta la marca o un poco por debajo de la válvula. La junta debe estar entera y flexible. Si se endurece o se agrieta, el vapor escapa por la unión y el café sale flojo.</p>
+  <details><summary>Más a fondo: cafetera o máquina de espresso</summary><div>
+    <p>Una máquina de espresso hace pasar el agua por el café a unos 9 bares de presión. Un bar es más o menos la presión del aire que nos rodea.</p>
+    <p>En la cafetera italiana la presión es de 1–2 bares, o sea, varias veces menor. Por eso su café es fuerte, pero no se considera espresso.</p>
+  </div></details>
+  <details><summary>Más a fondo: el origen de la cafetera</summary><div>
+    <p>La cafetera de aluminio Moka Express la inventó en Italia Alfonso Bialetti en 1933. Durante años se vendió poco.</p>
+    <p>La hizo famosa su hijo Renato con una gran campaña publicitaria. Hoy casi todo el mundo conoce esa forma.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona una cafetera italiana. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>La junta vieja</h2>
+  <p>La junta de la cafetera se ha endurecido y agrietado. Se oye un silbido en la unión. ¿Qué pasa con el café?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Saldrá más rápido, porque el vapor tiene más sitio</button>
+    <button class="opt">Saldrá como siempre, porque la junta solo sujeta el filtro</button>
+    <button class="opt">Saldrá flojo, porque el vapor y el aire escapan por el lado</button>
+  </div>
+  <div class="fb" hidden data-ok="Por la rendija escapan aire y vapor. La presión sobre el agua sube menos, así que el agua sube más despacio." data-no="La junta cierra el depósito. Si pierde, el aire y el vapor escapan por el lado, la presión sube menos y el café sale flojo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Aún no hierve</h2>
+  <p>El agua del depósito aún no hierve y ya sale café por la chimenea. ¿Cómo es posible?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El aire y el vapor calientes ya empujan fuerte el agua</button>
+    <button class="opt">El café del embudo absorbe el agua como una esponja</button>
+    <button class="opt">El tubo del embudo actúa como una bomba y aspira el agua</button>
+  </div>
+  <div class="fb" hidden data-ok="Para empujar el agua no hace falta que hierva. Basta con que la presión del aire y el vapor del depósito sea mayor que la de fuera." data-no="Ni el café ni el tubo aspiran nada. Al agua la empuja la presión del aire caliente y el vapor, que sube antes de que hierva."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Café molido finísimo</h2>
+  <p>Alguien ha molido el café muy fino y lo ha prensado mucho. El agua casi no puede atravesarlo y el fuego sigue calentando. ¿Qué pasará?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La presión bajará porque el vapor se condensará</button>
+    <button class="opt">La presión subirá hasta que la válvula suelte vapor</button>
+    <button class="opt">El agua dejará de calentarse porque no circula</button>
+  </div>
+  <div class="fb" hidden data-ok="El fuego sigue calentando, así que el aire y el vapor empujan cada vez más. Cuando la presión es excesiva, la válvula de seguridad se abre y silba." data-no="El fuego sigue calentando, así que la presión sube. Cuando es demasiada, la válvula de seguridad se abre y suelta vapor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Silbido y borboteo</h2>
+  <p>La cafetera borbotea fuerte y el café sale a trompicones por la chimenea. ¿Qué pasa en el depósito?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El agua acaba de empezar a hervir</button>
+    <button class="opt">La válvula de seguridad acaba de abrirse</button>
+    <button class="opt">El agua ha bajado del extremo del tubo del embudo</button>
+  </div>
+  <div class="fb" hidden data-ok="Por el tubo ya entra vapor con aire en vez de agua. Ese vapor saca sabores amargos del café, así que es buen momento para retirar la cafetera." data-no="El borboteo indica que el agua ha bajado del extremo del tubo. Sube vapor con aire, así que toca retirar la cafetera del fuego."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Italiana o espresso</h2>
+  <p>Un conocido dice que la cafetera italiana hace espresso porque también empuja el agua por el café a presión. ¿Qué falla?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La cafetera italiana hace pasar el agua de arriba abajo</button>
+    <button class="opt">En la cafetera la presión es varias veces menor</button>
+    <button class="opt">El espresso se hace con agua fría, no caliente</button>
+  </div>
+  <div class="fb" hidden data-ok="El espresso se prepara a unos 9 bares. La cafetera italiana da 1–2 bares, así que su café es otra cosa." data-no="En los dos casos el agua atraviesa el café a presión, pero en la italiana es varias veces menor: 1–2 bares en vez de unos 9."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Renato Bialetti, hijo del inventor de la cafetera, murió en 2016 a los 93 años. Siguiendo su deseo, sus cenizas se depositaron en una cafetera grande que hizo de urna.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya conoces la física de tu café."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Sobre el agua del depósito hay aire y vapor. El calor sube su presión, y esta empuja el agua por el tubo y a través del café hacia arriba.</li>
+    <li>El agua no tiene que hervir: el café sale antes, porque ayuda el aire caliente.</li>
+    <li>La junta mantiene la presión dentro y la válvula de seguridad suelta vapor cuando hay demasiada.</li>
+    <li>El borboteo significa que el agua ha bajado del extremo del tubo y sale vapor. Entonces retira la cafetera del fuego. La italiana trabaja a 1–2 bares; una máquina de espresso, a unos 9.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Partes de la cafetera (depósito, embudo, filtro, junta, válvula de seguridad), agua hasta la marca o algo por debajo de la válvula, presión de 1–2 bares, espresso 9 bares, borboteo final y peores sabores, papel del aire que se expande, invención de 1933 y campaña de Renato Bialetti: https://en.wikipedia.org/wiki/Moka_pot</p>
+    <p>El café empieza a salir a temperatura bastante baja, según el aire que haya al principio en el depósito; el mito de que hay que hervir (Navarini y otros, Applied Thermal Engineering 2009): https://doi.org/10.1016/j.applthermaleng.2008.05.014</p>
+    <p>Alfonso Bialetti y la cafetera Moka Express (1933): https://en.wikipedia.org/wiki/Alfonso_Bialetti; https://en.wikipedia.org/wiki/Bialetti</p>
+    <p>Cenizas de Renato Bialetti (fallecido en 2016 a los 93 años) en una cafetera-urna: https://time.com/4230439/coffee-legends-ashes-kept-in-replica-of-espresso-maker/</p>
+    <p>El café del embudo no se prensa; la junta se cambia cuando se endurece, se agrieta o pierde (instrucciones de Bialetti): https://manuals.plus/asin/B00004RFRU; https://www.maxicoffee.com/images/pdf/MOKA_EXPRESS-manual.pdf</p>
+    <p>La presión del vapor de agua crece con la temperatura (modelo del dibujo): https://en.wikipedia.org/wiki/Vapour_pressure_of_water</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+// ---------- geometria kawiarki (płótno 360 szer.) ----------
+const CX=180;
+const JUG={top:104,bot:222,wTop:150,wBot:116};      // górny dzbanek
+const SEAL={y:222,h:10};                              // sitko + uszczelka
+const TANK={top:232,bot:340,wTop:116,wBot:156};      // dolny zbiornik
+const WALL=5;
+const BASKET={top:234,bot:262,wTop:96,wBot:80};      // lejek: miseczka
+const TUBE={w:10,end:328};                            // rurka lejka
+const COL={w:12,top:150};                             // kominek
+const VALVE_Y=276, FLOOR=TANK.bot-WALL, MAXW=290;     // poziom wody: od MAXW (pełno) do FLOOR
+const THR=(FLOOR-TUBE.end)/(FLOOR-MAXW);              // poziom, przy którym rurka łapie parę
+const COFFEE="#6F4E37", GROUND="#5A4030";
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function trap(top,bot,wTop,wBot,ins=0){ const p=new Path2D(); const t=top+ins, b=bot-ins;
+  const hw=y=>lerp(wTop,wBot,(y-top)/(bot-top))/2-ins;
+  p.moveTo(CX-hw(t),t); p.lineTo(CX+hw(t),t); p.lineTo(CX+hw(b),b); p.lineTo(CX-hw(b),b); p.closePath(); return p; }
+const halfW=(o,y)=>lerp(o.wTop,o.wBot,(y-o.top)/(o.bot-o.top))/2;
+const waterY=lvl=>lerp(FLOOR,MAXW,lvl);
+
+// s: {lvl, f (droga wody 0..1), flow 0..1, cup px, gurgle, ph, labels}
+function drawPot(ctx,s){
+  const ph=s.ph||0;
+  // ogień
+  for(let i=0;i<5;i++){ const x=CX-56+i*28, h=10+3*Math.sin(ph*3+i*1.7); const p=new Path2D();
+    p.moveTo(x-7,358); p.quadraticCurveTo(x-6,358-h*.6,x,358-h); p.quadraticCurveTo(x+6,358-h*.6,x+7,358); p.closePath();
+    ctx.fillStyle="rgba(90,139,200,.55)"; ctx.fill(p); }
+  // uchwyt dzbanka
+  const hx=CX+halfW(JUG,130);
+  const handle=new Path2D(); handle.moveTo(hx-2,122); handle.lineTo(hx+44,128); handle.quadraticCurveTo(hx+52,130,hx+50,142);
+  handle.lineTo(hx+28,200); handle.quadraticCurveTo(hx+24,206,hx+16,204); handle.lineTo(CX+halfW(JUG,200)-2,200); handle.lineTo(hx-2,138); handle.closePath();
+  emboss(ctx,handle,C.darkpart,3);
+  // zawór
+  const vx=CX-halfW(TANK,VALVE_Y);
+  emboss(ctx,rr(vx-11,VALVE_Y-6,14,12,3),C.metal,2); ctx.fillStyle=C.darkpart; ctx.fill(rr(vx-14,VALVE_Y-3,5,6,1.5));
+  // zbiornik dolny
+  emboss(ctx,trap(TANK.top,TANK.bot,TANK.wTop,TANK.wBot),C.shell,5);
+  const tIn=trap(TANK.top,TANK.bot,TANK.wTop,TANK.wBot,WALL); ctx.fillStyle=C.cavity; ctx.fill(tIn);
+  // woda w zbiorniku
+  const wy=waterY(s.lvl);
+  ctx.save(); ctx.clip(tIn); ctx.fillStyle=C.water; ctx.fillRect(0,wy,360,FLOOR-wy+2);
+  ctx.beginPath(); ctx.moveTo(0,wy); ctx.lineTo(360,wy); ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=1.2; ctx.stroke(); ctx.restore();
+  // strzałki nacisku na wodę
+  if(s.push>0.02){ const L=4+12*clamp(s.push); for(const dx of [-52,52]){ const x=CX+dx; arrow(ctx,x,wy-L-4,x,wy-3,C.accent,2); } }
+  // dzbanek górny
+  emboss(ctx,trap(JUG.top,JUG.bot,JUG.wTop,JUG.wBot),C.shell,5);
+  const jIn=trap(JUG.top,JUG.bot,JUG.wTop,JUG.wBot,WALL); ctx.fillStyle=C.cavity; ctx.fill(jIn);
+  // dzióbek
+  const sx=CX-JUG.wTop/2; const sp=new Path2D(); sp.moveTo(sx+2,JUG.top+2); sp.lineTo(sx-14,JUG.top-4); sp.lineTo(sx+2,JUG.top+16); sp.closePath(); emboss(ctx,sp,C.shell,3);
+  // pokrywka
+  emboss(ctx,rr(CX-JUG.wTop/2-2,JUG.top-8,JUG.wTop+4,9,4),C.shell,4); emboss(ctx,rr(CX-9,JUG.top-16,18,9,4),C.darkpart,2);
+  // kawa w dzbanku
+  const cupTop=JUG.bot-WALL-(s.cup||0);
+  if(s.cup>0){ ctx.save(); ctx.clip(jIn); ctx.fillStyle=COFFEE; ctx.fillRect(0,cupTop,360,JUG.bot); ctx.restore(); }
+  // sitko + uszczelka (łączenie)
+  emboss(ctx,rr(CX-TANK.wTop/2-3,SEAL.y,TANK.wTop+6,SEAL.h,3),C.metal,2);
+  ctx.fillStyle="#3F464F"; ctx.fill(rr(CX-TANK.wTop/2+WALL,SEAL.y+2,12,SEAL.h-4,2)); ctx.fill(rr(CX+TANK.wTop/2-WALL-12,SEAL.y+2,12,SEAL.h-4,2));
+  ctx.fillStyle=C.cavity; for(let x=CX-38;x<=CX+38;x+=8) ctx.fillRect(x-1.5,SEAL.y+3,3,SEAL.h-6);
+  // lejek: miseczka z kawą
+  const bOut=trap(BASKET.top,BASKET.bot,BASKET.wTop,BASKET.wBot); emboss(ctx,bOut,C.metal,2);
+  const bIn=trap(BASKET.top,BASKET.bot,BASKET.wTop,BASKET.wBot,3); ctx.fillStyle=GROUND; ctx.fill(bIn);
+  // zwilżona kawa (droga wody przez miseczkę)
+  const TL=TUBE.end-BASKET.bot, BL=BASKET.bot-BASKET.top, KL=SEAL.y-COL.top, TOT=TL+BL+KL;
+  const d=clamp(s.f)*TOT;
+  ctx.save(); ctx.clip(bIn); ctx.fillStyle="rgba(140,170,210,.35)"; const wet=clamp((d-TL)/BL); if(wet>0) ctx.fillRect(0,BASKET.bot-wet*BL,360,wet*BL); ctx.restore();
+  ctx.fillStyle="rgba(255,255,255,.18)"; for(let i=0;i<22;i++){ const x=CX-36+((i*37)%72), y=BASKET.top+5+((i*13)%(BL-9)); ctx.fillRect(x,y,2,2); }
+  // rurka lejka
+  emboss(ctx,rr(CX-TUBE.w/2,BASKET.bot-2,TUBE.w,TUBE.end-BASKET.bot+2,2),C.metal,2);
+  ctx.fillStyle=C.cavity; ctx.fillRect(CX-2.5,BASKET.bot,5,TUBE.end-BASKET.bot);
+  const tubeFill=clamp(d/TL)*TL;
+  if(s.gurgle){ ctx.fillStyle="rgba(90,139,200,.55)"; ctx.fillRect(CX-2.5,BASKET.bot,5,TL);
+    for(let i=0;i<6;i++){ const y=BASKET.bot+((i*12+ph*40)%TL); ctx.beginPath(); ctx.arc(CX,y,2.3,0,7); ctx.fillStyle="#fff"; ctx.fill(); } }
+  else if(tubeFill>0){ ctx.fillStyle=C.accent; ctx.fillRect(CX-2.5,TUBE.end-tubeFill,5,tubeFill); }
+  // kominek
+  emboss(ctx,rr(CX-COL.w/2,COL.top,COL.w,SEAL.y-COL.top,3),C.metal,2);
+  ctx.fillStyle=C.cavity; ctx.fillRect(CX-3,COL.top+3,6,SEAL.y-COL.top-3);
+  const colFill=clamp((d-TL-BL)/KL)*KL;
+  if(colFill>0){ ctx.fillStyle=COFFEE; ctx.fillRect(CX-3,SEAL.y-colFill,6,colFill);
+    if(s.gurgle){ for(let i=0;i<4;i++){ const y=COL.top+6+((i*17+ph*55)%(KL-8)); ctx.beginPath(); ctx.arc(CX,y,2.2,0,7); ctx.fillStyle="#fff"; ctx.fill(); } } }
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(CX-COL.w/2-2,COL.top-4,COL.w+4,5,2));
+  // wypływ z kominka
+  if(s.flow>0 && !s.gurgle){ ctx.save(); ctx.clip(jIn); ctx.strokeStyle=COFFEE; ctx.lineWidth=1.2+2.6*s.flow; ctx.lineCap="round";
+    for(const sg of [-1,1]){ const x0=CX+sg*7, x1=CX+sg*(16+22*s.flow); ctx.beginPath(); ctx.moveTo(x0,COL.top+3);
+      ctx.quadraticCurveTo(x1,COL.top-2,x1+sg*2,cupTop); ctx.stroke();
+      if(s.anim){ const t=(ph*1.3+sg*.25)%1, tt=t<0?t+1:t; const bx=(1-tt)*(1-tt)*x0+2*(1-tt)*tt*x1+tt*tt*(x1+sg*2), by=(1-tt)*(1-tt)*(COL.top+3)+2*(1-tt)*tt*(COL.top-2)+tt*tt*cupTop;
+        ctx.beginPath(); ctx.arc(bx,by,2.4,0,7); ctx.fillStyle=COFFEE; ctx.fill(); } }
+    ctx.restore(); }
+  if(s.gurgle){ ctx.save(); ctx.clip(jIn);
+    for(let i=0;i<9;i++){ const a=-2.9+i*0.36, r=10+((i*7+Math.floor(ph*6)*5)%22); ctx.beginPath(); ctx.arc(CX+Math.cos(a)*r,COL.top+Math.sin(a)*r*.7+2,1.8+(i%3)*.6,0,7); ctx.fillStyle=COFFEE; ctx.fill(); }
+    ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=2.2; ctx.lineCap="round";
+    for(const dx of [-12,0,12]){ ctx.beginPath(); const y0=COL.top-8; ctx.moveTo(CX+dx,y0); ctx.bezierCurveTo(CX+dx+6,y0-8,CX+dx-6,y0-14,CX+dx,y0-24); ctx.stroke(); }
+    ctx.restore(); }
+}
+
+// ---------- model ciśnienia ----------
+// nadciśnienie w zamkniętym zbiorniku (bar): powietrze ogrzane od 20 °C + para wodna
+const pv=T=>Math.pow(10,8.07131-1730.63/(233.426+T))/750.06;   // ciśnienie pary (bar), równanie Antoine'a
+const AIR0=1.013-pv(20);
+const airPart=T=>AIR0*((T+273.15)/293.15-1), vapPart=T=>pv(T)-pv(20);
+const gauge=T=>airPart(T)+vapPart(T);
+const G_START=0.3, G_MAX=1.3;
+function pressState(T){ const g=gauge(T); return {g, f:clamp(g/G_START), flow:clamp((g-G_START)/(G_MAX-G_START-0.06))}; }
+
+function drawPress(cv,T){ const ctx=setup(cv); if(!ctx) return; const st=pressState(T);
+  inset(ctx,8,8,344,64,14);
+  text(ctx,"QUÉ EMPUJA",22,24,{size:12.5,weight:700,color:C.sub});
+  const status=st.flow>0?"SALE CAFÉ":st.g>0.02?"AGUA EN EL TUBO":"EN REPOSO";
+  text(ctx,status,338,24,{size:12.5,weight:700,align:"right",color:st.flow>0?C.accent:C.ink});
+  const bx=22, bw=316, by=36, bh=12, sc=bw/G_MAX;
+  ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,bh,6));
+  const a=airPart(T)*sc, v=vapPart(T)*sc;
+  ctx.save(); ctx.clip(rr(bx,by,bw,bh,6)); ctx.fillStyle="#8E96A1"; ctx.fillRect(bx,by,a,bh); ctx.fillStyle=C.accent; ctx.fillRect(bx+a,by,v,bh); ctx.restore();
+  const tx=bx+G_START*sc; ctx.strokeStyle=C.ink; ctx.lineWidth=1.2; ctx.setLineDash([2,2]); ctx.beginPath(); ctx.moveTo(tx,by-3); ctx.lineTo(tx,by+bh+3); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle="#8E96A1"; ctx.fill(rr(22,56,10,10,2)); text(ctx,"aire",38,61,{size:12,color:C.sub,weight:600});
+  ctx.fillStyle=C.accent; ctx.fill(rr(120,56,10,10,2)); text(ctx,"vapor de agua",136,61,{size:12,color:C.sub,weight:600});
+  text(ctx,"┆ sale café",338,61,{size:12,color:C.sub,weight:600,align:"right"});
+  const cup=st.flow>0?6+44*st.flow:0;
+  drawPot(ctx,{lvl:1,f:st.f,flow:st.flow,cup,push:st.g/G_MAX*1.4,gurgle:false,ph:0});
+  callout(ctx,"Aire y vapor",56,248,CX-52,waterY(1)-14);
+  if(cup>12) callout(ctx,"Café",310,214,CX+36,JUG.bot-WALL-cup/2);
+  return st; }
+
+function gurgleState(p){ const lvl=p/100; const g=lvl<THR; return {lvl,g,cup:10+62*(1-lvl)}; }
+function drawGurgle(cv,p,ph){ const ctx=setup(cv); if(!ctx) return; const st=gurgleState(p);
+  inset(ctx,8,8,344,44,14);
+  const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+  dot(24,30,st.g?C.bad:C.ok); text(ctx,st.g?"ENTRA VAPOR":"TUBO EN EL AGUA",34,30,{size:12.5,weight:700});
+  text(ctx,st.g?"BORBOTEO":"SALE CAFÉ",338,30,{size:12.5,weight:700,align:"right",color:st.g?C.bad:C.accent});
+  drawPot(ctx,{lvl:st.lvl,f:1,flow:st.g?0:0.55,cup:st.cup,push:0.6,gurgle:st.g,ph,anim:false});
+  callout(ctx,"Fin del tubo",58,316,CX-6,TUBE.end);
+  callout(ctx,"Agua",314,300,CX+56,Math.min(FLOOR-3,waterY(st.lvl)+4));
+  return st; }
+
+function drawParts(cv){ const ctx=setup(cv); if(!ctx) return;
+  ctx.save(); ctx.translate(0,-80);
+  drawPot(ctx,{lvl:1,f:0,flow:0,cup:0,push:0,gurgle:false,ph:0});
+  callout(ctx,"Tapa",52,90,CX-JUG.wTop/2+6,JUG.top-4);
+  callout(ctx,"Jarra de arriba",56,132,CX-halfW(JUG,150)+3,150);
+  callout(ctx,"Chimenea",50,186,CX-6,186);
+  callout(ctx,"Junta",306,214,CX+TANK.wTop/2-WALL-6,SEAL.y+4);
+  callout(ctx,"Embudo con café",304,250,CX+32,250);
+  callout(ctx,"Válvula",48,262,CX-halfW(TANK,VALVE_Y)-12,VALVE_Y);
+  callout(ctx,"Tubo",52,306,CX-5,306);
+  callout(ctx,"Agua",310,300,CX+50,312);
+  ctx.restore(); }
+
+function drawHook(cv,ph,anim){ const ctx=setup(cv); if(!ctx) return;
+  ctx.save(); ctx.translate(0,-76);
+  drawPot(ctx,{lvl:0.75,f:1,flow:0.75,cup:30+(anim?((ph*4)%20):10),push:0,gurgle:false,ph,anim});
+  ctx.restore(); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  if(K.reduced()){ drawHook(cv,0,false); return; }
+  const loop=now=>{ drawHook(cv,(now-t0)/1000,true); hookRaf=requestAnimationFrame(loop); }; hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-parts"]=()=>drawParts(document.getElementById("cv-parts"));
+
+const slPress=document.getElementById("sl-press"); let lastPhase=-1;
+function updPress(){ const T=+slPress.value; document.getElementById("ro-press").textContent=`Agua: ${T} °C`;
+  const st=drawPress(document.getElementById("cv-press"),T); if(!st) return;
+  const phase=st.flow>0?2:st.g>0.02?1:0; if(lastPhase>=0&&phase!=lastPhase) haptic("selection"); lastPhase=phase;
+  document.getElementById("tx-press").textContent =
+    phase==0 ? "Agua fría: el gas del depósito empuja el agua igual que el aire de fuera. No pasa nada. Arrastra la llama hacia arriba y calienta el agua."
+    : phase==1 ? "La presión del depósito ya es mayor que la de fuera. El agua sube por el tubo y moja el café del embudo."
+    : T<100 ? "El café sale aunque el agua de abajo aún no hierve. Ayuda el aire caliente: el trozo gris de la barra es su parte del empuje."
+    : "Cuanto más calor, más vapor y más fuerte se empuja el agua. El chorro de café de la chimenea crece."; }
+K.hot("cv-press",[{x:96,y:322,w:168,h:38,hides:["sl-press"],hint:"Arrastra la llama arriba",drag:{slider:"sl-press",axis:"y",invert:true}}]);
+K.bind("sl-press",updPress); K.onShow["s-pressure"]=updPress;
+
+const slG=document.getElementById("sl-gurgle"); let lastG=null, gRaf=0;
+function textG(st){ document.getElementById("tx-gurgle").textContent =
+    st.g ? "El extremo del tubo asoma sobre el agua. Por el café pasa vapor con aire: se oye el borboteo y el café sale a trompicones. La presión ya no puede subir el agua que queda bajo el tubo."
+    : st.lvl<THR+0.12 ? "El agua está justo encima del extremo del tubo. Enseguida empezará el borboteo."
+    : st.lvl>0.97 ? "Arrastra el agua del depósito hacia abajo con el dedo: así se va gastando al hacer el café."
+    : "El extremo del tubo está bajo el agua. Sube solo agua y en la jarra se va juntando café."; }
+function updG(){ const p=+slG.value; document.getElementById("ro-gurgle").textContent=`Agua abajo: ${p}%`;
+  cancelAnimationFrame(gRaf); const cv=document.getElementById("cv-gurgle");
+  const st=drawGurgle(cv,p,0); if(!st) return;
+  if(lastG!==null&&st.g!==lastG) haptic(st.g?"warning":"selection"); lastG=st.g; textG(st);
+  if(st.g&&!K.reduced()){ const t0=performance.now(); const loop=now=>{ drawGurgle(cv,p,(now-t0)/1000); gRaf=requestAnimationFrame(loop); }; gRaf=requestAnimationFrame(loop); } }
+K.hot("cv-gurgle",[{x:100,y:230,w:160,h:112,hides:["sl-gurgle"],hint:"Arrastra el agua abajo",drag:{slider:"sl-gurgle",axis:"y",invert:true}}]);
+K.bind("sl-gurgle",updG); K.onShow["s-gurgle"]=updG; K.onHide["s-gurgle"]=()=>cancelAnimationFrame(gRaf);
+
+K.start();
+</script>
+</body></html>

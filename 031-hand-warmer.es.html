@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El calentador de manos con clic</title>
+<script type="application/json" id="meta">{"number":31,"slug":"hand-warmer","title":{"pl":"Ogrzewacz z klikiem","en":"Click hand warmer","es":"El calentador de manos con clic"},"release_date":"2026-12-29","icon":"flame.fill","category":"Casa","tell":"Una bolsita con líquido se pone caliente al doblar una chapita de metal."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #031 · Casa</p>
+  <h1>Clic, y la bolsita se calienta</h1>
+  <p>En la bolsita hay un líquido transparente y una chapita de metal. Basta doblarla con el dedo y al momento la bolsita está muy caliente, a unos 54 °C.</p>
+  <p>¿De dónde sale ese calor?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Bolsita del calentador con líquido y chapita metálica"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Pulsar la chapita</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿De dónde sale el calor tras el clic?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">La chapita doblada roza el líquido y lo calienta por fricción</button>
+    <button class="opt" data-i="1">El líquido se convierte en cristales y al hacerlo suelta calor</button>
+    <button class="opt" data-i="2">El líquido reacciona químicamente con el metal y se calienta</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de los cristales.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-super" hidden>
+  <h2>Un líquido que debería solidificarse</h2>
+  <p>En la bolsita hay acetato de sodio con agua. El acetato de sodio es una sal blanca en cristalitos. Al calentarse se disuelve en esa agua, como azúcar en el té, y queda un líquido transparente.</p>
+  <p>Por debajo de unos 54 °C se forman cristales a partir de él. Pero el primer cristal necesita una semilla: una partícula a la que se enganchen los siguientes. Mientras nada lo provoque, no tiene por dónde empezar.</p>
+  <p>Así que el líquido se enfría hasta la temperatura ambiente y sigue líquido. Se dice que está sobreenfriado.</p>
+  <div class="card"><canvas id="cv-super" data-h="0.74" aria-label="La bolsita se enfría y el líquido sigue líquido por debajo de 54 grados"></canvas></div>
+  <div class="center"><span class="readout" id="ro-super">Líquido: 80 °C</span></div>
+  <input type="range" id="sl-super" min="20" max="90" step="1" value="80" aria-label="Temperatura del líquido de la bolsita">
+  <div class="scale"><span>20 °C</span><span>54 °C</span><span>90 °C</span></div>
+  <p class="sub" id="tx-super" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-crystal" hidden>
+  <h2>Los cristales sueltan calor</h2>
+  <p>Para disolver los cristales de acetato de sodio hubo que darles calor. Cuando los cristales vuelven a formarse, ese mismo calor regresa. Del mismo modo, el agua suelta calor al congelarse.</p>
+  <p>La formación de cristales se llama cristalización. Los cristales crecen desde la chapita y en pocos segundos llenan la bolsita.</p>
+  <p>Los cristales de acetato de sodio con agua atrapada dentro se funden a unos 58 °C. La mezcla de la bolsita solidifica y se funde un poco más abajo, a unos 54 °C. Hasta ahí se calienta el líquido y así se mantiene mientras crecen los cristales. Más no puede, porque a mayor temperatura los cristales no crecerían.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El calor lo da el líquido que cristaliza. Mueve el control y mira cómo ocurre." data-no="Tu respuesta: «{typ}». No es eso: al doblarla hay muy poco roce y el metal no reacciona con el líquido. El calor lo da el líquido que se convierte en cristales."></div>
+  <div class="card"><canvas id="cv-crystal" data-h="0.8" aria-label="Los cristales crecen desde la chapita y el termómetro muestra cómo sube la temperatura"></canvas></div>
+  <div class="center"><span class="readout" id="ro-crystal">Antes del clic · 20 °C</span></div>
+  <input type="range" id="sl-crystal" min="0" max="100" step="1" value="0" aria-label="Avance de la cristalización">
+  <div class="scale"><span>clic</span><span>crecen</span><span>se enfría</span></div>
+  <p class="sub" id="tx-crystal" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Los tiempos del dibujo son un ejemplo. Dependen del tamaño de la bolsita y de dónde esté.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-disc" hidden>
+  <h2>¿Para qué la chapita?</h2>
+  <p>La mejor semilla es un trocito de cristal. Con uno solo arranca toda la bolsita.</p>
+  <p>La explicación más habitual: en las rendijas finísimas de la chapita hay cristalitos microscópicos. Al doblarla, las rendijas se abren, los cristalitos pasan al líquido y desde ellos empieza la cristalización. Los científicos han propuesto varias explicaciones.</p>
+  <div class="card"><canvas id="cv-disc" data-h="0.76" aria-label="Chapita ampliada: una rendija se abre y suelta un cristalito"></canvas></div>
+  <button class="chip" id="tg-disc" aria-pressed="false">Doblar la chapita</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-reset" hidden>
+  <h2>Cómo recargarlo</h2>
+  <p>La bolsita dura se mete en una olla con agua y se hierve unos minutos. Los cristales se disuelven cuando el líquido pasa de unos 54 °C.</p>
+  <p>Saca la bolsita con una cuchara o unas pinzas, que quema. Luego se enfría y vuelve a estar líquida. El calor de la olla queda «dormido» dentro, esperando el siguiente clic.</p>
+  <div class="card"><canvas id="cv-reset" data-h="0.74" aria-label="Bolsita en una olla con agua: los cristales desaparecen por encima de 54 grados"></canvas></div>
+  <div class="center"><span class="readout" id="ro-reset">Agua: 20 °C</span></div>
+  <input type="range" id="sl-reset" min="20" max="100" step="1" value="20" aria-label="Temperatura del agua de la olla">
+  <div class="scale"><span>20 °C</span><span>60 °C</span><span>100 °C</span></div>
+  <p class="sub" id="tx-reset" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Más a fondo: calentadores de un solo uso</summary><div>
+    <p>Los calentadores de un solo uso funcionan de otra manera. Dentro llevan, entre otras cosas, polvo de hierro y sal. Al abrir el envase, el oxígeno del aire va oxidando poco a poco el hierro, como cuando se forma herrumbre. Eso también suelta calor.</p>
+    <p>Ese calentador tarda más en calentarse, pero a cambio dura varias horas. En casa no puedes volver a convertir el óxido en hierro, así que solo sirve una vez.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre el calentador con clic. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>¿Por qué no más caliente?</h2>
+  <p>Tras el clic, la bolsita llega a unos 54 °C y no sube más. ¿Por qué?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El líquido ya ha soltado todo el calor que tenía</button>
+    <button class="opt">La chapita de metal enfría el líquido desde dentro</button>
+    <button class="opt">A más temperatura, los cristales no crecerían</button>
+  </div>
+  <div class="fb" hidden data-ok="La mezcla de la bolsita solidifica a unos 54 °C. Más caliente, los cristales no crecerían y no habría de dónde sacar más calor." data-no="Al líquido aún le queda calor y la chapita no lo enfría. Los cristales solo se forman por debajo de unos 54 °C, así que el líquido no pasa de ese límite."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Un cristal de fuera</h2>
+  <p>Alguien abre el líquido sobreenfriado y echa un trocito de cristal de acetato de sodio. ¿Qué pasará?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Desde el trocito empezará la cristalización y se calentará</button>
+    <button class="opt">El trocito se disolverá en el líquido y no pasará nada más</button>
+    <button class="opt">El líquido se enfriará porque el trocito le quitará calor</button>
+  </div>
+  <div class="fb" hidden data-ok="Un trocito de cristal es el mejor arranque para la cristalización. Desde él crecen los cristales y sueltan calor, como tras el clic." data-no="El líquido sobreenfriado solo espera el arranque. El trocito de cristal lo es: desde él crecen más cristales y sueltan calor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>A la olla</h2>
+  <p>¿Por qué hay que hervir un calentador gastado y duro y no basta con calentarlo en las manos?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Porque el agua hirviendo mete agua nueva a través del plástico</button>
+    <button class="opt">Porque los cristales solo se disuelven por encima de unos 54 °C</button>
+    <button class="opt">Porque las manos pondrían en marcha otra vez la cristalización</button>
+  </div>
+  <div class="fb" hidden data-ok="Los cristales solo desaparecen por encima de unos 54 °C. El agua hirviendo lo consigue de sobra y las manos están mucho más frías." data-no="El plástico no deja pasar nada y las manos no ponen nada en marcha. Los cristales solo se disuelven por encima de unos 54 °C, y las manos están mucho más frías."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>El segundo clic</h2>
+  <p>La bolsita ya está toda dura y fría. Alguien vuelve a doblar la chapita. ¿Se calentará?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Sí, porque cada doblez de la chapita da calor nuevo</button>
+    <button class="opt">Sí, pero menos, porque parte del líquido ya se ha enfriado</button>
+    <button class="opt">No, los cristales ya dieron el calor y hay que disolverlos</button>
+  </div>
+  <div class="fb" hidden data-ok="El calor estaba en el líquido y salió al crecer los cristales. La bolsita dura ya no tiene qué dar. Hay que hervirla para que los cristales vuelvan a disolverse." data-no="La chapita no da calor, solo el arranque. El calor salió al crecer los cristales, así que primero hay que hervir la bolsita dura."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>El de un solo uso</h2>
+  <p>Un calentador con polvo de hierro está en un envase hermético y no calienta. ¿Para qué ese envase?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Guarda la humedad, porque el hierro seco en polvo podría arder</button>
+    <button class="opt">Corta el paso al oxígeno, sin el que el hierro no se oxida</button>
+    <button class="opt">Protege la chapita para que no se doble sola en la tienda</button>
+  </div>
+  <div class="fb" hidden data-ok="El hierro calienta porque se oxida, y para eso necesita el oxígeno del aire. El envase hermético no lo deja pasar, así que el calentador espera." data-no="El hierro calienta porque se oxida. Para eso necesita el oxígeno del aire, y el envase no lo deja pasar."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El acetato de sodio es también un aditivo alimentario con el código E262. Un pariente suyo, el diacetato de sodio, da a las patatas fritas sabor a sal y vinagre.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ahora ya sabes de dónde sale el calor de la bolsita."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El acetato de sodio con agua puede enfriarse por debajo de unos 54 °C y seguir líquido, porque falta una semilla de cristal. Es el sobreenfriamiento.</li>
+    <li>Al crecer, los cristales sueltan el calor que antes hizo falta para disolverlos. El líquido llega a unos 54 °C.</li>
+    <li>La cristalización la inicia una semilla, p. ej. un trocito de cristal de la chapita. La chapita solo da el arranque, no el calor.</li>
+    <li>Recargar es hervir: por encima de unos 54 °C los cristales desaparecen.</li>
+    <li>Los calentadores de un solo uso dan calor porque el hierro se oxida con el oxígeno del aire.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Calentadores reutilizables con acetato de sodio; de un solo uso con hierro y sal, oxidación con el oxígeno del aire, calientan muchas horas: https://en.wikipedia.org/wiki/Hand_warmer</p>
+    <p>El calentador alcanza unos 54 °C: https://www.sciencefocus.com/science/how-do-re-usable-hand-warmers-work</p>
+    <p>Al doblar la chapita se liberan cristalitos que actúan de semillas; cristalización en segundos; recarga de unos minutos en agua hirviendo: https://en.wikipedia.org/wiki/Heating_pad</p>
+    <p>Acetato de sodio: el trihidrato se funde a unos 58 °C, disolución sobreenfriada en calentadores, recarga en agua hirviendo, aditivo E262: https://en.wikipedia.org/wiki/Sodium_acetate; diacetato de sodio (E262) y el sabor a sal y vinagre: https://en.wikipedia.org/wiki/Sodium_diacetate</p>
+    <p>Sobreenfriamiento y cristalización a partir de un germen: https://en.wikipedia.org/wiki/Supercooling; https://en.wikipedia.org/wiki/Nucleation</p>
+    <p>La cristalización suelta calor (calor de cambio de estado): https://en.wikipedia.org/wiki/Latent_heat; la mezcla de la bolsita solidifica a unos 54 °C y por encima vuelve a fundirse (demostración del BCIT): https://commons.bcit.ca/physics-resources/physics-demonstration-manual/thermodynamics-and-fluid-dynamics/dht26-latent-heat-of-fusion-in-supersaturated-sodium-acetate/</p>
+    <p>Cristalitos en las rendijas de la chapita, mecanismo aún en estudio: B. Sandnes, «The physics and the chemistry of the heat pad», Am. J. Phys. 76, 546 (2008): https://chemistry.coe.edu/piper/posts/physics-chemistry-heat-pad; la chapita libera cristalitos: https://en.wikipedia.org/wiki/Heating_pad</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const LIQ="#CFE3F2", LIQ2="#E3EFF8", CRY="#F7F8FA", FOIL="#B9C9D8", WARM="#E07A3C";
+// woreczek z płynem; f = wypełnienie kryształami 0..1 od punktu (dx,dy)
+function pouch(ctx,x,y,w,h,f,dx,dy,col){ const P=rr(x,y,w,h,26);
+  emboss(ctx,P,col||FOIL,5);
+  ctx.save(); ctx.clip(rr(x+8,y+8,w-16,h-16,20));
+  ctx.fillStyle=LIQ; ctx.fillRect(x,y,w,h);
+  ctx.fillStyle="rgba(255,255,255,.45)"; ctx.fill(rr(x+18,y+16,w*.4,10,5));
+  if(f>0){ const R=f*Math.hypot(w,h);
+    ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.fillStyle=CRY; ctx.fill();
+    // igły kryształów
+    ctx.strokeStyle="rgba(160,175,195,.55)"; ctx.lineWidth=1.3;
+    for(let k=0;k<70;k++){ const a=k*2.399, r=(k%7+1)/8*R; if(r>R) continue; const cx=dx+r*Math.cos(a), cy=dy+r*Math.sin(a);
+      for(let j=0;j<3;j++){ const b=a+j*2.09; ctx.beginPath(); ctx.moveTo(cx-6*Math.cos(b),cy-6*Math.sin(b)); ctx.lineTo(cx+6*Math.cos(b),cy+6*Math.sin(b)); ctx.stroke(); } }
+    ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.stroke(); }
+  ctx.restore(); }
+function disc(ctx,x,y,r,bent){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="#9AA2AD"; ctx.fill();
+  ctx.strokeStyle="#C9CED6"; ctx.lineWidth=2; for(const k of [.72,.45]){ ctx.beginPath(); ctx.arc(x,y+(bent?2:0),r*k,0,7); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x-r*.3,y-r*.3,r*.22,0,7); ctx.fillStyle="rgba(255,255,255,.6)"; ctx.fill(); }
+function thermo(ctx,x,y0,y1,t,tmin,tmax,label){ inset(ctx,x-8,y1-6,16,y0-y1+12,8);
+  ctx.beginPath(); ctx.arc(x,y0+16,12,0,7); ctx.fillStyle=WARM; ctx.fill();
+  const yy=lerp(y0,y1,clamp((t-tmin)/(tmax-tmin),0,1)); ctx.fillStyle=WARM; ctx.fill(rr(x-4,yy,8,y0-yy+12,4));
+  text(ctx,label,x,y1-18,{size:12.5,weight:800,align:"center",color:C.ink}); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=smooth(p);
+  pouch(ctx,50,26,220,190,f,110,90);
+  disc(ctx,110,90,18,p>0);
+  const t=Math.round(lerp(20,54,smooth(p*1.3)));
+  thermo(ctx,316,190,56,t,0,70,t+" °C");
+  if(p==0) callout(ctx,"Chapita",186,236,116,108); else text(ctx,p<1?"Crecen cristales…":"Caliente y duro",160,240,{size:13,weight:700,align:"center",color:WARM});
+}
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const t0=performance.now(), p0=hookP; haptic("success");
+  const step=now=>{ const f=clamp((now-t0)/2600,0,1); hookP=lerp(p0,1,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Pulsar la chapita","Desde el principio"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:252,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Toca la chapita"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- przechłodzenie ----------
+const MP=54;
+function drawSuper(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  pouch(ctx,30,40,190,170,0,0,0); disc(ctx,80,96,16,false);
+  // obłoczki pary, gdy gorący
+  if(t>MP){ ctx.strokeStyle=`rgba(224,122,60,${clamp((t-MP)/30,0,1)*.8})`; ctx.lineWidth=2.2;
+    for(let k=0;k<3;k++){ const x=90+k*40; ctx.beginPath(); for(let j=0;j<=18;j++){ const yy=34-j*1.4, xx=x+4*Math.sin(j/3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } }
+  // termometr ze strefą
+  const X=290, y0=210, y1=48, Y=v=>lerp(y0,y1,(v-20)/70);
+  ctx.fillStyle="rgba(90,139,200,.16)"; ctx.fillRect(X-30,Y(MP),60,y0-Y(MP)+8);
+  thermo(ctx,X,y0,y1,t,20,90,t+" °C");
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X-40,Y(MP)); ctx.lineTo(X+40,Y(MP)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"54 °C",X+30,Y(MP)-10,{size:12,weight:700,align:"center",color:C.accent});
+  text(ctx,"aquí saldrían",X,Y(36)-8,{size:12,align:"center",color:C.sub}); text(ctx,"cristales",X,Y(36)+7,{size:12,align:"center",color:C.sub});
+  text(ctx,t>MP?"líquido: normal":"líquido: sobreenfriado",125,236,{size:13,weight:800,align:"center",color:t>MP?C.ink:C.accent});
+}
+let lastS=-1;
+function updSuper(){ const t=+$("sl-super").value, z=t>MP?0:1;
+  $("ro-super").textContent="Líquido: "+t+" °C";
+  $("tx-super").textContent=z?"Por debajo de 54 °C el líquido «debería» volverse cristales. Pero no tiene por dónde empezar y sigue líquido.":"Por encima de unos 54 °C no se forman cristales. El líquido es transparente. Desliza a la izquierda: que se enfríe.";
+  if(lastS>=0&&z!=lastS) haptic("selection"); lastS=z; drawSuper($("cv-super"),t); }
+K.hot("cv-super",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-super",axis:"x"},hint:"Desliza a la izquierda: se enfría"}]);
+K.bind("sl-super",updSuper); K.onShow["s-super"]=updSuper;
+
+// ---------- krystalizacja + wykres temperatury ----------
+const tempAt=s=>s<=5?20:s<=30?lerp(20,54,smooth((s-5)/25)):s<=70?54:lerp(54,36,smooth((s-70)/30));
+function drawCrystal(cv,s){ const ctx=setup(cv); if(!ctx) return; const f=clamp((s-5)/60,0,1);
+  pouch(ctx,14,20,150,140,smooth(f),50,60); disc(ctx,50,60,13,s>4);
+  // wykres
+  const gx0=196, gx1=346, gy0=150, gy1=30, GX=v=>lerp(gx0,gx1,v/100), GY=t=>lerp(gy0,gy1,(t-15)/45);
+  inset(ctx,184,12,168,170,14);
+  text(ctx,"°C",192,32,{size:12,color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.25)"; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(gx0,GY(54)); ctx.lineTo(gx1,GY(54)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"54",gx1-4,GY(54)-10,{size:12,weight:700,align:"right",color:WARM});
+  ctx.beginPath(); for(let v=0;v<=100;v++){ const x=GX(v), y=GY(tempAt(v)); v?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle="rgba(224,122,60,.35)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); for(let v=0;v<=s;v++){ const x=GX(v), y=GY(tempAt(v)); v?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle=WARM; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(GX(s),GY(tempAt(s)),6,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.stroke();
+  text(ctx,"czas →",gx1,gy0+18,{size:12,align:"right",color:C.sub});
+  // podpisy
+  if(s>5&&s<70){ for(const a of [0.4,1.2,2,2.8]) arrow(ctx,90+30*Math.cos(a),200+10*Math.sin(a)-6,90+44*Math.cos(a),200+16*Math.sin(a)-18,WARM,2); text(ctx,"calor",140,216,{size:12.5,weight:700,color:WARM}); }
+  text(ctx,s<=5?"líquido":s<65?"crecen cristales":"duro, cristales blancos",89,262,{size:13,weight:800,align:"center",color:s<=5?C.sub:C.ink});
+}
+let lastC=-1;
+function cPhase(s){ return s<=5?0:s<65?1:s<=70?2:3; }
+function updCrystal(){ const s=+$("sl-crystal").value, ph=cPhase(s), t=Math.round(tempAt(s));
+  $("ro-crystal").textContent=["Antes del clic","Crecen los cristales","Casi todo duro","Se enfría"][ph]+" · "+t+" °C";
+  $("tx-crystal").textContent=["El líquido está a temperatura ambiente. Desliza a la derecha: clic de la chapita.","Los cristales crecen desde la chapita. Cada nuevo trozo de cristal suelta una porción de calor.","El calor de los cristales mantiene unos 54 °C. Cuando dejen de crecer, se acabará.","Cuando los cristales dejan de crecer, ya no hay más calor. La bolsita se enfría hasta la temperatura ambiente."][ph];
+  if(lastC>=0&&ph!=lastC) haptic(ph==1?"success":"selection"); lastC=ph; drawCrystal($("cv-crystal"),s); }
+K.hot("cv-crystal",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-crystal",axis:"x"},hint:"Desliza a la derecha"}]);
+K.bind("sl-crystal",updCrystal); K.onShow["s-crystal"]=updCrystal;
+
+// ---------- blaszka w powiększeniu ----------
+let discP=0, discRaf=0;
+function drawDisc(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  // mała blaszka po lewej
+  disc(ctx,62,70,30,p>0); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(76,62,10,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(84,56); ctx.lineTo(150,30); ctx.moveTo(84,70); ctx.lineTo(150,232); ctx.stroke();
+  text(ctx,"blaszka",62,122,{size:12.5,align:"center",color:C.sub});
+  // powiększenie
+  inset(ctx,150,14,200,232,18);
+  ctx.save(); ctx.clip(rr(150,14,200,232,18));
+  ctx.fillStyle=LIQ; ctx.fillRect(150,14,200,232);
+  const open=smooth(p), gy=130;
+  // metal z rysą
+  ctx.fillStyle="#9AA2AD"; ctx.beginPath(); ctx.moveTo(150,gy+40); ctx.lineTo(240-14*open,gy+40); ctx.lineTo(250,gy+90); ctx.lineTo(260+14*open,gy+40); ctx.lineTo(350,gy+40); ctx.lineTo(350,246); ctx.lineTo(150,246); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#B5BCC6"; ctx.fillRect(150,gy+40,200,5);
+  // kryształek w szczelinie / w płynie
+  const ky=lerp(gy+70,gy-20,smooth((p-.25)/.75));
+  ctx.save(); ctx.translate(250,ky); ctx.rotate(.4); ctx.fillStyle=CRY; ctx.strokeStyle="#8FA3BC"; ctx.lineWidth=1.5; ctx.fill(rr(-7,-7,14,14,2)); ctx.stroke(rr(-7,-7,14,14,2)); ctx.restore();
+  if(p>.7){ const r=(p-.7)/.3*60; ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(250,ky,12+r,0,7); ctx.stroke(); }
+  ctx.restore();
+  text(ctx,"líquido",166,34,{size:12,color:C.sub});
+  callout(ctx,p>.5?"cristalito":"cristalito en la rendija",250,p>.5?40:236,250,p>.5?ky-10:ky+10);
+  text(ctx,"ampliación (esquema)",250,262,{size:12,align:"center",color:C.sub});
+}
+function animDisc(target){ cancelAnimationFrame(discRaf); const cv=$("cv-disc");
+  if(target==0||K.reduced()||$("s-disc").hidden){ discP=target; drawDisc(cv,discP); return; }
+  const t0=performance.now(), p0=discP;
+  const step=now=>{ const f=clamp((now-t0)/1600,0,1); discP=lerp(p0,1,f); drawDisc(cv,discP); if(f<1) discRaf=requestAnimationFrame(step); };
+  discRaf=requestAnimationFrame(step); }
+const discOn=K.toggle("tg-disc",["Doblar la chapita","Desde el principio"],on=>{ if(on&&!$("s-disc").hidden) haptic("light"); animDisc(on?1:0); });
+K.hot("cv-disc",[{x:0,y:0,w:360,h:259,tap:()=>$("tg-disc").click(),hides:["tg-disc"],hint:"Toca para doblar la chapita"}]);
+K.onShow["s-disc"]=()=>{ cancelAnimationFrame(discRaf); discP=discOn()?1:0; drawDisc($("cv-disc"),discP); };
+K.onHide["s-disc"]=()=>{ cancelAnimationFrame(discRaf); discP=discOn()?1:0; };
+
+// ---------- garnek ----------
+function drawReset(cv,t){ const ctx=setup(cv); if(!ctx) return; const m=clamp((t-54)/12,0,1);
+  // garnek
+  const px=20, py=70, pw=230, ph=170;
+  emboss(ctx,rr(px,py,pw,ph,18),C.metal,5);
+  ctx.fillStyle="#6B7380"; ctx.fill(rr(px-14,py+20,16,10,4)); ctx.fill(rr(px+pw-2,py+20,16,10,4));
+  ctx.save(); ctx.clip(rr(px+10,py+14,pw-20,ph-24,12));
+  ctx.fillStyle=`rgb(${Math.round(lerp(186,214,(t-20)/80))},${Math.round(lerp(214,200,(t-20)/80))},${Math.round(lerp(236,200,(t-20)/80))})`; ctx.fillRect(px,py+30,pw,ph);
+  if(t>=96){ ctx.fillStyle="rgba(255,255,255,.75)"; for(let k=0;k<9;k++){ ctx.beginPath(); ctx.arc(px+30+k*22,py+60+(k%3)*30,3+(k%2)*2,0,7); ctx.fill(); } }
+  ctx.restore();
+  // woreczek w wodzie
+  pouch(ctx,px+40,py+62,150,80,1-m,px+40,py+62,"#C9D4DF");
+  text(ctx,m>=1?"líquido":m>0?"cristales fuera":"cristales",px+115,py+156,{size:12.5,weight:700,align:"center",color:m>=1?C.accent:C.ink});
+  // termometr
+  const X=310, y0=230, y1=60, Y=v=>lerp(y0,y1,(v-20)/80);
+  thermo(ctx,X,y0,y1,t,20,100,t+" °C");
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X-30,Y(MP)); ctx.lineTo(X+30,Y(MP)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"54",X-34,Y(MP),{size:12,weight:700,align:"right",color:C.accent});
+}
+let lastR=-1;
+function updReset(){ const t=+$("sl-reset").value, z=t<MP?0:t<96?1:2;
+  $("ro-reset").textContent="Agua: "+t+" °C";
+  $("tx-reset").textContent=["Demasiado fría. Los cristales de la bolsita siguen duros.","Por encima de unos 54 °C los cristales se disuelven y toman calor del agua.","Agua hirviendo: los cristales desaparecen rápido. En unos minutos está lista; solo falta que se enfríe."][z];
+  if(lastR>=0&&z!=lastR) haptic("selection"); lastR=z; drawReset($("cv-reset"),t); }
+K.hot("cv-reset",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-reset",axis:"x"},hint:"Desliza a la derecha: calienta el agua"}]);
+K.bind("sl-reset",updReset); K.onShow["s-reset"]=updReset;
+
+K.start();
+</script>
+</body></html>

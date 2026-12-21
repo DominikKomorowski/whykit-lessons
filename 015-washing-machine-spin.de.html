@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Schleudern in der Waschmaschine</title>
+<script type="application/json" id="meta">{"number":15,"slug":"washing-machine-spin","title":{"pl":"Wirowanie w pralce","en":"Washing machine spin","de":"Schleudern in der Waschmaschine"},"release_date":"2026-12-15","icon":"washer.fill","category":"Zuhause","tell":"In der Waschmaschine ist ein schwerer Betonblock an den Bottich geschraubt. Wozu?"}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #015 · Zuhause</p>
+  <h1>Wie presst die Waschmaschine das Wasser aus der Wäsche?</h1>
+  <p>Nach dem letzten Spülen ist die Wäsche klatschnass. Ein paar Minuten später nimmst du sie nur noch feucht heraus.</p>
+  <p>Die Maschine hat keine Walzen, die sie auswringen. Das macht allein die schnelle Drehung der Trommel.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Waschmaschine mit schleudernder Trommel voller Wäsche"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Die Trommelwand hat viele kleine Löcher. Beim Schleudern entweicht das Wasser dort, die Wäsche bleibt drin. Was schleudert das Wasser hinaus?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Die wirbelnde Luft saugt es durch die Löcher</button>
+    <button class="opt" data-i="1">Das Wasser will geradeaus fliegen, und nichts lenkt es zurück</button>
+    <button class="opt" data-i="2">Die Trommel wird durch Reibung heiß und das Wasser verdunstet</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Tropfen an den Löchern darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-drum" hidden>
+  <h2>Eine Trommel in der Trommel</h2>
+  <p>In der Waschmaschine stecken zwei Trommeln ineinander. Die innere mit den Löchern dreht sich mit der Wäsche. Die äußere ist der Bottich: Er steht still, fängt das Wasser auf, und die Pumpe befördert es in den Abfluss.</p>
+  <p>Beim Waschen dreht sich die Trommel langsam und die Wäsche wälzt sich im Wasser. Beim Schleudern wird sie richtig schnell: Haushaltsmaschinen schaffen meist 1000–1400 Umdrehungen pro Minute, die schnellsten 1600 und mehr.</p>
+  <p>1400 Umdrehungen pro Minute sind über 23 Umdrehungen pro Sekunde. Die Wand einer Trommel mit etwa einem halben Meter Durchmesser rast dann mit rund 130 km/h.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-spin" hidden>
+  <h2>Das Wasser will geradeaus</h2>
+  <p>Etwas, das sich bewegt, fliegt geradeaus, solange es nichts ablenkt. Das ist die Trägheit. Die Wäsche fährt nur deshalb im Kreis, weil die Wand sie ständig zur Mitte drückt. Darum klebt sie an der Wand.</p>
+  <p>Auch das Wasser in der Wäsche will geradeaus. Über einem Loch gibt es keine Wand, die es umlenkt. Der Tropfen fliegt also geradeaus weiter, in die Richtung, in die er gerade unterwegs war, und landet im Bottich.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Prüf es in der Zeichnung: Achte darauf, wie die Tropfen fliegen." data-no="Dein Tipp: „{typ}“. Es ist weder die Luft noch die Wärme. Das Wasser wird von seiner eigenen Trägheit hinausbefördert: Es will geradeaus, und über dem Loch lenkt es nichts zurück. Prüf es in der Zeichnung."></div>
+  <div class="card"><canvas id="cv-spin" data-h="1" aria-label="Querschnitt von Trommel und Bottich, Tropfen fliegen durch die Löcher"></canvas></div>
+  <div class="center"><span class="readout" id="ro-spin">0 U/min · Trommel steht</span></div>
+  <input type="range" id="sl-spin" min="0" max="1600" step="100" value="0" aria-label="Drehzahl der Trommel in Umdrehungen pro Minute">
+  <div class="scale"><span>0</span><span>800</span><span>1600 U/min</span></div>
+  <p class="sub" id="tx-spin" style="margin-top:12px;min-height:6em">Die Trommel steht, die nasse Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber.</p>
+  <p class="sub">Beschleunigung misst man oft in g. 1 g hat ein Stein im freien Fall. Die Wand einer Trommel mit etwa einem halben Meter Durchmesser hat bei 1400 U/min rund 550 g, also über 500-mal so viel.</p>
+  <details><summary>Mehr dazu: und die Fliehkraft?</summary><div>
+    <p>Aus Sicht der Wäsche sieht es so aus, als würde etwas sie von der Mitte wegdrücken. Diese Scheinkraft nennt man Fliehkraft.</p>
+    <p>Genauso spürst du in einer scharfen Autokurve, dass dich etwas gegen die Tür drückt. In Wahrheit will dein Körper geradeaus, und die Tür lenkt ihn zusammen mit dem Auto um.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Schneller heißt trockener</h2>
+  <p>Je schneller sich die Trommel dreht, desto stärker muss die Wand die Wäsche umlenken und desto leichter löst sich das Wasser aus dem Stoff.</p>
+  <p>Die Beschleunigung wächst mit dem Quadrat der Drehzahl. Doppelt so schnell heißt viermal so viel Beschleunigung. Eine größere Trommel hilft auch, aber weniger: Die Beschleunigung wächst nur so stark wie der Durchmesser.</p>
+  <p>Laut Herstellerangaben (6 kg Baumwolle) bleiben nach dem Schleudern bei 1000 U/min etwa 55 % Wasser in der Wäsche, bei 1400 etwa 49 % und bei 1600 etwa 46 %. Ganz trocken schleudert keine Maschine: Wasser, das fest an den Fasern hängt, verschwindet erst beim Trocknen.</p>
+  <details><summary>Mehr dazu: Schleuderklasse und Trockner</summary><div>
+    <p>Auf dem EU-Label der Waschmaschine steht die Schleudereffizienzklasse von A bis G. Klasse A heißt, dass weniger als 45 % Wasser bleiben, Klasse B 45 bis 54 %.</p>
+    <p>Trockenere Wäsche trocknet schneller. Ein Kondensationstrockner braucht für 6 kg Baumwolle nach 1000 U/min etwa 3,6 kWh, nach 1600 U/min etwa 2,9 kWh.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-shake" hidden>
+  <h2>Warum die Maschine hüpft</h2>
+  <p>Liegt die Wäsche gleichmäßig rundum in der Trommel, zieht jeder Teil in eine andere Richtung, und die Rucke heben sich auf.</p>
+  <p>Ballt sie sich auf einer Seite zusammen, muss die Wand nur diesen Klumpen umlenken. Er zieht die Trommel zu sich, und diese schwere Stelle kreist mit. Der ganze Bottich schaukelt und rüttelt am Gehäuse.</p>
+  <div class="card"><canvas id="cv-shake" data-h="1.06" aria-label="Waschmaschine im Querschnitt: Bottich auf Federn und Stoßdämpfern, Wäscheklumpen in der Trommel"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shake">0 U/min</span></div>
+  <input type="range" id="sl-shake" min="0" max="1400" step="100" value="0" aria-label="Drehzahl der Trommel in Umdrehungen pro Minute">
+  <div class="scale"><span>0</span><span>700</span><span>1400 U/min</span></div>
+  <button class="chip" id="tg-spread" aria-pressed="false">Wäsche verteilen</button>
+  <p class="sub" id="tx-shake" style="margin-top:12px;min-height:6em">Die Trommel steht. Ein Klumpen nasser Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber.</p>
+  <details><summary>Mehr dazu: woher die Kilos kommen</summary><div>
+    <p>Ein Klumpen von 1 kg nasser Wäsche an der Wand einer Trommel mit etwa einem halben Meter Durchmesser hat dieselbe Beschleunigung wie die Wand. Bei 1400 U/min sind das etwa 550 g.</p>
+    <p>Um ihn umzulenken, muss die Wand mit einer Kraft ziehen, die dem Gewicht von etwa 550 kg entspricht. Genauso stark zerrt der Klumpen an der Trommel, bei jeder Umdrehung in eine andere Richtung.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-protect" hidden>
+  <h2>Wie sich die Maschine wehrt</h2>
+  <p>Bottich und Trommel sind nicht starr verschraubt. Bei Frontladern hängen sie an Federn, unten ruhen sie auf Stoßdämpfern (Schwingungsdämpfern wie im Auto). Diese bremsen das Schaukeln, bevor es das Gehäuse erreicht.</p>
+  <p>An den Bottich ist außerdem ein schwerer Betonblock geschraubt, oft etwa 25 kg. Etwas Schweres lässt sich schwerer ins Schwingen bringen, also bewegt ihn derselbe Ruck des Klumpens weniger.</p>
+  <p>Neue Maschinen prüfen vor dem Schleudern, wie die Wäsche liegt. Spüren sie eine Unwucht, versuchen sie mehrmals, die Wäsche zu verteilen. Hilft das nicht, drehen sie langsamer oder schleudern gar nicht. Dann bleibt die Wäsche nasser.</p>
+  <p class="sub">Darum lässt sich ein einzelnes schweres Teil, etwa eine Decke, oft schlechter schleudern als eine volle Trommel kleiner Sachen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie die Waschmaschine schleudert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Doppelt so schnell</h2>
+  <p>Maschine A schleudert mit 700 U/min, Maschine B mit 1400 U/min. Die Trommeln haben denselben Durchmesser. Welche Beschleunigung hat die Wand von Trommel B?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Doppelt so hoch, genau wie die Drehzahl</button>
+    <button class="opt">Gleich, weil die Trommeln gleich sind</button>
+    <button class="opt">Viermal so hoch wie bei Maschine A</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Beschleunigung wächst mit dem Quadrat der Drehzahl: 2 × 2 = 4. Darum macht schnelleres Schleudern die Wäsche so deutlich trockener." data-no="Die Beschleunigung wächst mit dem Quadrat der Drehzahl. Doppelt so schnell ergibt 2 × 2, also viermal so viel Beschleunigung."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Trommel ohne Löcher</h2>
+  <p>Jemand hat eine Trommel aus glattem Blech ohne Löcher gebaut und schleudert. Was passiert mit dem Wasser in der Wäsche?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Es bleibt in der Wäsche, an die Wand gedrückt</button>
+    <button class="opt">Es sammelt sich in der Mitte der Trommel, an der Achse</button>
+    <button class="opt">Es verdunstet durch die Reibungswärme an der Wand</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Wasser will geradeaus, aber die geschlossene Wand lenkt es zusammen mit der Wäsche um. Es kann nirgends hinaus, also bleibt die Wäsche nass." data-no="Das Wasser will geradeaus, also nach außen, nicht zur Mitte. Die geschlossene Wand lenkt es um, also bleibt es in der Wäsche an der Wand."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Nur eine Decke</h2>
+  <p>In der Maschine liegt nur eine schwere Decke. Sie hat sich auf einer Seite zu einer Rolle gewickelt. Was macht eine neue Maschine vor dem Schleudern?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sie geht wie immer auf volle Drehzahl</button>
+    <button class="opt">Sie versucht zu verteilen und dreht notfalls langsamer</button>
+    <button class="opt">Sie schleudert andersherum, um die Rolle loszuwerden</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Maschine spürt die Unwucht und versucht mehrmals, die Wäsche zu verteilen. Hilft das nicht, dreht sie langsamer oder gar nicht, um nicht kaputtzugehen." data-no="Die Drehrichtung ändert nichts, und volle Drehzahl mit einem Klumpen gäbe heftige Rucke. Die Maschine versucht zu verteilen, und wenn das nicht klappt, dreht sie langsamer."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Ohne Beton</h2>
+  <p>Jemand hat den Betonblock vom Bottich abgebaut. Der Wäscheklumpen ist derselbe wie vorher. Was ändert sich beim Schleudern?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Die Maschine wird leiser, weil sie leichter ist</button>
+    <button class="opt">Die Trommel kommt schneller auf Touren und schleudert besser</button>
+    <button class="opt">Der Bottich rüttelt stärker</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein leichterer Bottich lässt sich leichter ins Schwingen bringen. Derselbe Ruck des Klumpens bewegt ihn stärker, also wird das Rütteln heftiger." data-no="Der Beton stört das Schleudern nicht, er beschwert nur den Bottich. Ohne ihn schaukelt derselbe Ruck des Klumpens den leichteren Bottich stärker auf."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Tropfen über dem Loch</h2>
+  <p>Ein Tropfen fährt mit der Wand und kommt gerade über ein Loch. Wohin fliegt er?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Geradeaus, dorthin, wohin er gerade unterwegs war</button>
+    <button class="opt">Entlang dem Radius, gerade von der Trommelmitte weg</button>
+    <button class="opt">Im Bogen weiter, mit der sich drehenden Wand</button>
+  </div>
+  <div class="fb" hidden data-ok="Nichts lenkt ihn mehr um, also fliegt er geradeaus in die Richtung, in die er unterwegs war. Diese Gerade führt ihn aus der Trommel in den Bottich." data-no="Im Bogen fuhr er nur, weil die Wand ihn umlenkte. Über dem Loch lenkt ihn nichts um, also fliegt er geradeaus, in die Richtung, in die er gerade unterwegs war."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Viele Waschmaschinen haben am Trommelrand einen Ausgleichsring. Er enthält eine Flüssigkeit, etwa Salzwasser mit Calciumchlorid. Sie hilft, die Trommel beim Schleudern auszuwuchten.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Das Schleudern hat keine Geheimnisse mehr vor dir."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Die Lochtrommel dreht meist mit 1000–1400 U/min. Das Wasser will geradeaus (Trägheit). Über einem Loch lenkt es nichts um, also fliegt es geradeaus in den Bottich. Ohne Löcher bliebe es in der Wäsche.</li>
+    <li>Die Beschleunigung wächst mit dem Quadrat der Drehzahl: doppelt so schnell heißt viermal so viel. Bei 1400 U/min sind es etwa 550 g.</li>
+    <li>Mehr Umdrehungen heißen trockenere Wäsche: etwa 55 % Wasser bei 1000 U/min, etwa 46 % bei 1600.</li>
+    <li>Ein Wäscheklumpen zerrt an der Trommel und die Maschine rüttelt. Federn, Stoßdämpfer und schwerer Beton mildern das. Die Maschine versucht, die Wäsche zu verteilen, und dreht sonst langsamer.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Schleuderdrehzahlen (meist 1000–1600, im Haushalt 1000–1400 U/min), Lochtrommel im Bottich, Beton etwa 25 kg, höhere Beschleunigung entfernt mehr Wasser, Ausgleichsringe mit Calciumchloridlösung: https://en.wikipedia.org/wiki/Washing_machine</p>
+    <p>Restfeuchte nach dem Schleudern (1000: ca. 55 %, 1400: ca. 49 %, 1600: ca. 46 %; 6 kg Baumwolle) und Energie des Trockners (ca. 3,6 und ca. 2,9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/</p>
+    <p>Schleuderklassen A–G auf dem EU-Label (A unter 45 %, B 45–54 %): https://www.legislation.gov.uk/eur/2019/2014/annexes/adopted</p>
+    <p>Beispiel für den Trommeldurchmesser, etwa ein halber Meter (8-kg-Maschine): https://www.panasonic.com/my/support/product-archives/consumer/home-appliances/washers-dryer/front-load-washer/na-148vg4.specs.html</p>
+    <p>Beschleunigung bei der Kreisbewegung a = ω²·r (wächst mit dem Quadrat der Drehzahl, linear mit dem Radius); daraus etwa 550 g, etwa 130 km/h und etwa 550 kg für eine Trommel mit rund einem halben Meter Durchmesser bei 1400 U/min: https://en.wikipedia.org/wiki/Centripetal_force</p>
+    <p>Trägheit und die scheinbare Fliehkraft: https://en.wikipedia.org/wiki/Centrifugal_force</p>
+    <p>Bottich auf Federn, Stoßdämpfer, Betongewichte, ungleich verteilte Wäsche: https://www.ifixit.com/Wiki/Washing_Machine_Shaking</p>
+    <p>Mehrere Versuche, die Wäsche zu verteilen, langsameres oder ausgelassenes Schleudern: https://www.bosch-home.com/us/owner-support/get-support/washing-machine-not-spinning</p>
+    <p>Prüfung der Wäscheverteilung vor dem Schleudern: https://support.aeg.co.uk/support-articles/article/washing-machine-does-not-spin</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,setup,haptic}=K;
+// ---------- fizyka ----------
+const R_DRUM=0.25;                        // promień bębna w metrach (średnica 50 cm)
+const omega=rpm=>rpm*2*Math.PI/60;        // rad/s
+const gOf=rpm=>omega(rpm)**2*R_DRUM/9.81; // przyspieszenie ścianki w g
+const MOIST=[[1000,55],[1200,52],[1400,49],[1600,46]]; // whitegoodshelp, 6 kg bawełny
+function moist(rpm){ if(rpm<1000) return null; for(let i=1;i<MOIST.length;i++){ const [a,ma]=MOIST[i-1],[b,mb]=MOIST[i];
+  if(rpm<=b) return Math.round(ma+(mb-ma)*(rpm-a)/(b-a)); } return MOIST[MOIST.length-1][1]; }
+const fmtG=g=>g<10?String(Math.round(g)):String(Math.round(g/10)*10);
+const visSpeed=rpm=>rpm>0?0.6+rpm/1600*5:0; // prędkość obrotu na rysunku (rad/s), umowna
+
+// ---------- rysunek: pomocnicze ----------
+const TAU=Math.PI*2, CLOTH="#D6C3A3";
+const circ=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,TAU); return p; };
+function ring(x,y,r1,r2){ const p=new Path2D(); p.arc(x,y,r2,0,TAU); p.moveTo(x+r1,y); p.arc(x,y,r1,TAU,0,true); return p; }
+function dot(ctx,x,y,f){ ctx.beginPath(); ctx.arc(x,y,4.5,0,TAU); ctx.fillStyle=f; ctx.fill(); }
+function drumRing(ctx,x,y,r,ph,n){ emboss(ctx,ring(x,y,r,r+6),C.metal,2); ctx.fillStyle=C.darkpart;
+  for(let k=0;k<n;k++){ const a=ph+k*TAU/n; ctx.fill(circ(x+(r+3)*Math.cos(a),y+(r+3)*Math.sin(a),1.6)); } }
+// pranie przyciśnięte do ścianki: pierścień + grudki
+function pressedLaundry(ctx,x,y,r,b,ph,wet){ const p=ring(x,y,r-b,r);
+  for(let k=0;k<7;k++){ const a=ph+k*TAU/7+.3; p.addPath(circ(x+(r-b)*Math.cos(a),y+(r-b)*Math.sin(a),6)); }
+  ctx.fillStyle=CLOTH; ctx.fill(p); ctx.fillStyle=`rgba(90,139,200,${(.42*wet).toFixed(3)})`; ctx.fill(p); }
+// pranie leżące na dnie
+function heapLaundry(ctx,x,y,r,wet){ ctx.save(); ctx.clip(circ(x,y,r)); const p=new Path2D(); p.ellipse(x,y+r-6,r*.78,r*.42,0,0,TAU);
+  for(let k=-2;k<=2;k++) p.addPath(circ(x+k*18,y+r-r*.4+Math.abs(k)*5,10));
+  ctx.fillStyle=CLOTH; ctx.fill(p); ctx.fillStyle=`rgba(90,139,200,${(.42*wet).toFixed(3)})`; ctx.fill(p); ctx.restore(); }
+
+// ---------- haczyk: pralka z wirującym bębnem ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  const cx=180, cy=126;
+  emboss(ctx,rr(96,8,168,206,18),C.shell,7);
+  emboss(ctx,rr(108,18,144,26,9),C.bg,3);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(118,25,56,12,4));
+  emboss(ctx,circ(234,31,8),C.metal,2);
+  emboss(ctx,circ(cx,cy,68),"#CDD2D8",5);
+  ctx.fillStyle=C.cavity; ctx.fill(circ(cx,cy,56));
+  ctx.fillStyle="#DEE1E5"; ctx.fill(circ(cx,cy,46));
+  pressedLaundry(ctx,cx,cy,46,12,ph,.8);
+  drumRing(ctx,cx,cy,46,ph,30);
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(cx,cy,52,-2.6,-1.9); ctx.stroke();
+  // strzałki obrotu po bokach
+  ctx.strokeStyle=C.accent; ctx.fillStyle=C.accent; ctx.lineWidth=2.5; ctx.lineCap="round";
+  for(const s of [0,Math.PI]){ ctx.beginPath(); ctx.arc(cx,cy,82,s-.55,s+.55); ctx.stroke();
+    const a=s+.55, ex=cx+82*Math.cos(a), ey=cy+82*Math.sin(a), tx=-Math.sin(a), ty=Math.cos(a);
+    ctx.beginPath(); ctx.moveTo(ex+tx*8,ey+ty*8); ctx.lineTo(ex-ty*5,ey+tx*5); ctx.lineTo(ex+ty*5,ey-tx*5); ctx.closePath(); ctx.fill(); } }
+
+// ---------- wirowanie: przekrój bębna i zbiornika ----------
+function drawSpin(cv,rpm,ph,tp){ const ctx=setup(cv); if(!ctx) return;
+  const cx=180, cy=154, RT=106, RD=84, B=15, m=moist(rpm), pressed=rpm>=100;
+  const wet=rpm==0?1:m===null?1-rpm/1000*.4:m/100;
+  dot(ctx,20,14,pressed?C.accent:C.edge);
+  text(ctx,(pressed?"Wäsche an der Wand":"Trommel steht, Wäsche unten").toUpperCase(),30,14,{weight:700});
+  // zbiornik
+  emboss(ctx,circ(cx,cy,RT+7),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(circ(cx,cy,RT));
+  ctx.save(); ctx.clip(circ(cx,cy,RT)); ctx.fillStyle=C.water; ctx.fillRect(cx-RT,cy+RT-16,2*RT,16); ctx.restore();
+  // bęben i pranie
+  ctx.fillStyle="#DEE1E5"; ctx.fill(circ(cx,cy,RD));
+  if(pressed) pressedLaundry(ctx,cx,cy,RD,B,ph,wet); else heapLaundry(ctx,cx,cy,RD,wet);
+  drumRing(ctx,cx,cy,RD,ph,40);
+  // krople: lecą po stycznej (prosto) od ścianki do zbiornika
+  if(rpm>=200){ const N=rpm>=800?12:8, r0=RD+6, d=Math.sqrt(RT*RT-r0*r0)-3;
+    for(let k=0;k<N;k++){ const b=k*TAU/N+.2, p=(tp+k*.618)%1, sx=cx+r0*Math.cos(b), sy=cy+r0*Math.sin(b), dx=-Math.sin(b), dy=Math.cos(b);
+      if(k%4==0){ ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.2;
+        ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(sx+dx*d,sy+dy*d); ctx.stroke(); ctx.restore(); }
+      ctx.beginPath(); ctx.arc(sx+dx*d*p,sy+dy*d*p,3.2,0,TAU); ctx.fillStyle=`rgba(90,139,200,${(.95-.4*p).toFixed(3)})`; ctx.fill(); } }
+  // etykiety
+  const at=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  let [x,y]=at(RT+3,-2.45); callout(ctx,"Bottich",46,44,x,y);
+  [x,y]=at(RD+3,-.75); callout(ctx,"Lochtrommel",292,44,x,y);
+  if(pressed) [x,y]=at(RD-8,.85); else [x,y]=[cx+34,cy+RD-14];
+  callout(ctx,"Wäsche",318,268,x,y);
+  // panel: ile wody zostaje
+  const y0=284; inset(ctx,8,y0,344,70,16);
+  text(ctx,"RESTWASSER NACH DEM SCHLEUDERN",22,y0+17,{weight:700,color:C.sub});
+  text(ctx,rpm==0?"tropft":m===null?"über 55%":`ca. ${m}%`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
+  const bx=22, bw=316, by=y0+31; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
+  if(m===null){ ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(bx,by,bw,12,6)); if(rpm>0){ ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*.55,12,6)); } }
+  else { ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*m/100,12,6)); }
+  text(ctx,"0%",bx,y0+57,{size:12,weight:600,color:C.sub});
+  text(ctx,"100%",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
+
+// ---------- drgania: pralka w przekroju ----------
+function spring(ctx,x1,y1,x2,y2){ const n=9, L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L;
+  ctx.beginPath(); ctx.moveTo(x1,y1); for(let i=1;i<n;i++){ const s=i/n*L, w=(i%2?5:-5); ctx.lineTo(x1+ux*s-uy*w,y1+uy*s+ux*w); } ctx.lineTo(x2,y2);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.8; ctx.lineJoin="round"; ctx.stroke(); }
+function damper(ctx,bx,by,tx,ty){ const mx=bx+(tx-bx)*.58, my=by+(ty-by)*.58; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(tx,ty); ctx.strokeStyle=C.metal; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(mx,my); ctx.strokeStyle=C.darkpart; ctx.lineWidth=9; ctx.stroke(); }
+const F_MAX=gOf(1400); // szarpnięcie 1 kg kłębka przy 1400 obr./min, w „kg ciężaru”
+function drawShake(cv,rpm,spread,ph){ const ctx=setup(cv); if(!ctx) return;
+  const F=spread?0:gOf(rpm), u=Math.min(1,F/F_MAX)**.6;
+  const ca=Math.cos(ph), sa=Math.sin(ph);
+  const hx=3.5*u*ca, hy=-2*u*Math.abs(sa);        // obudowa
+  const tx=hx+9*u*ca, ty=hy+6*u*sa;               // zbiornik (na sprężynach)
+  const calm=spread||rpm<100;
+  dot(ctx,20,14,calm?C.ok:(u>.5?C.bad:C.accent));
+  text(ctx,(rpm<100?"Trommel steht":spread?"Ausgewogen: Maschine steht ruhig":u>.5?"Unwucht: Maschine hüpft":"Unwucht: Maschine schaukelt").toUpperCase(),30,14,{weight:700});
+  // podłoga
+  ctx.fillStyle=C.edge; ctx.fillRect(16,306,328,2);
+  // obudowa
+  ctx.save(); ctx.translate(hx,hy);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(104,296,18,10,3)); ctx.fill(rr(238,296,18,10,3));
+  emboss(ctx,rr(92,32,176,266,14),C.shell,6);
+  emboss(ctx,rr(100,38,160,24,8),C.bg,2); emboss(ctx,circ(240,50,7),C.metal,2);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(100,68,160,222,8));
+  ctx.restore();
+  // zbiornik: środek i punkty mocowania
+  const cx=180+tx-hx, cy=178+ty-hy, RT=66, RD=54;
+  const P=(a,r=RT)=>[cx+r*Math.cos(a)+hx,cy+r*Math.sin(a)+hy];
+  ctx.save(); ctx.translate(hx,hy);
+  // sprężyny od górnej części obudowy do zbiornika
+  let [sx,sy]=P(-2.6); spring(ctx,108,70,sx-hx,sy-hy); [sx,sy]=P(-.54); spring(ctx,252,70,sx-hx,sy-hy);
+  // amortyzatory od dna do zbiornika
+  let [dx1,dy1]=P(2.15); damper(ctx,128,288,dx1-hx,dy1-hy); let [dx2,dy2]=P(.99); damper(ctx,232,288,dx2-hx,dy2-hy);
+  emboss(ctx,circ(cx,cy,RT),C.shell,5);
+  emboss(ctx,rr(cx-30,cy-RT-17,60,20,5),"#A3A9B1",3);
+  text(ctx,"BETON",cx,cy-RT-7,{size:12,weight:800,align:"center",color:"#fff"});
+  ctx.fillStyle=C.cavity; ctx.fill(circ(cx,cy,RT-7));
+  ctx.fillStyle="#DEE1E5"; ctx.fill(circ(cx,cy,RD));
+  let lx, ly;
+  if(rpm<100){ heapLaundry(ctx,cx,cy,RD,.8); lx=cx+20; ly=cy+RD-12; }
+  else if(spread){ pressedLaundry(ctx,cx,cy,RD,11,ph,.7); lx=cx+(RD-6)*Math.cos(.9); ly=cy+(RD-6)*Math.sin(.9); }
+  else { const kx=cx+(RD-15)*ca, ky=cy+(RD-15)*sa, p=circ(kx,ky,15);
+    p.addPath(circ(kx-9*sa,ky+9*ca,9)); p.addPath(circ(kx+9*sa,ky-9*ca,9));
+    ctx.save(); ctx.clip(circ(cx,cy,RD)); ctx.fillStyle=CLOTH; ctx.fill(p); ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(p); ctx.restore();
+    lx=kx; ly=ky; }
+  drumRing(ctx,cx,cy,RD,ph,32);
+  ctx.restore();
+  // kreski drgań przy obudowie
+  if(!calm&&u>.15){ ctx.strokeStyle="rgba(217,71,59,.7)"; ctx.lineWidth=2; ctx.lineCap="round"; const n=u>.6?3:u>.35?2:1;
+    for(let i=0;i<n;i++){ for(const [x0,dir] of [[86,-1],[274,1]]){ ctx.beginPath(); ctx.moveTo(x0+dir*i*6,166+i*3); ctx.lineTo(x0+dir*i*6,198-i*3); ctx.stroke(); } } }
+  // etykiety
+  callout(ctx,"Feder",45,96,(108+P(-2.6)[0]-hx)/2+hx,(70+P(-2.6)[1]-hy)/2+hy);
+  callout(ctx,"Stoßdämpfer",45,262,(128+dx1-hx)/2+hx-2,(288+dy1-hy)/2+hy);
+  const [rx,ry]=P(-.6,RD+3); callout(ctx,"Trommel",316,124,rx,ry);
+  callout(ctx,rpm<100||spread?"Wäsche":"Klumpen",316,236,lx+hx,ly+hy);
+  // panel: siła szarpnięcia
+  const y0=320; inset(ctx,8,y0,344,56,16);
+  text(ctx,"RUCK DES KLUMPENS (1 KG)",22,y0+17,{weight:700,color:C.sub});
+  const val=rpm<100?"keiner":spread?"fast null":`wie ${fmtG(F)} kg`;
+  text(ctx,val,338,y0+17,{weight:700,align:"right",color:calm?C.sub:(u>.5?C.bad:C.accent)});
+  ctx.fillStyle=C.cavity; ctx.fill(rr(22,y0+32,316,12,6));
+  if(!calm&&F>0){ ctx.fillStyle=u>.5?C.bad:C.accent; ctx.fill(rr(22,y0+32,Math.max(12,316*F/F_MAX),12,6)); }
+  return F; }
+
+// ---------- animacje ----------
+function animate(secId,draw,upd){ let raf=0, last=0, ph=0, tp=0;
+  K.onShow[secId]=()=>{ cancelAnimationFrame(raf); upd(); draw(.9,.5); if(K.reduced()) return; last=performance.now(); ph=.9; tp=.5;
+    const loop=now=>{ const dt=Math.min(.05,(now-last)/1000); last=now; const v=curSpeed[secId]();
+      ph=(ph+visSpeed(v)*dt)%TAU; tp=(tp+dt*(.6+v/1600*1.2))%1; draw(ph,tp); raf=requestAnimationFrame(loop); };
+    raf=requestAnimationFrame(loop); };
+  K.onHide[secId]=()=>cancelAnimationFrame(raf); }
+const curSpeed={};
+
+// haczyk
+curSpeed["s-hook"]=()=>1000;
+animate("s-hook",ph=>drawHook(document.getElementById("cv-hook"),ph),()=>{});
+
+// wirowanie
+const slSpin=document.getElementById("sl-spin"); let lastSpin=0;
+curSpeed["s-spin"]=()=>+slSpin.value;
+const drawSpinNow=(ph,tp)=>drawSpin(document.getElementById("cv-spin"),+slSpin.value,ph,tp);
+function updSpin(){ const rpm=+slSpin.value, m=moist(rpm), g=gOf(rpm);
+  document.getElementById("ro-spin").textContent=rpm==0?"0 U/min · Trommel steht":`${rpm} U/min · ca. ${fmtG(g)} g`;
+  for(const th of [100,1000]) if((lastSpin<th)!=(rpm<th)) haptic("selection"); lastSpin=rpm;
+  document.getElementById("tx-spin").textContent = rpm==0
+    ? "Die Trommel steht, die nasse Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber."
+    : m===null
+    ? `Die Wand hat eine Beschleunigung von etwa ${fmtG(g)} g. Die Wäsche liegt rundum an ihr an. Tropfen über den Löchern fliegen geradeaus in den Bottich, aber in der Wäsche bleibt noch viel Wasser.`
+    : `Die Wand hat eine Beschleunigung von etwa ${fmtG(g)} g. Nichts lenkt die Tropfen über den Löchern um, also fliegen sie direkt in den Bottich. Es bleiben etwa ${m}% Wasser (6 kg Baumwolle, Herstellerangaben).`;
+  if(K.reduced()) drawSpinNow(.9,.5); }
+K.hot("cv-spin",[{x:60,y:34,w:240,h:240,hides:["sl-spin"],hint:"Dreh die Trommel an",drag:{slider:"sl-spin",axis:"x"}}]);
+K.bind("sl-spin",updSpin);
+animate("s-spin",drawSpinNow,updSpin);
+
+// drgania
+const slShake=document.getElementById("sl-shake"); let lastStrong=false;
+const isSpread=K.toggle("tg-spread",["Wäsche verteilen","Wäsche zusammenballen"],()=>updShake());
+curSpeed["s-shake"]=()=>+slShake.value;
+const drawShakeNow=ph=>drawShake(document.getElementById("cv-shake"),+slShake.value,isSpread(),ph);
+function updShake(){ const rpm=+slShake.value, spread=isSpread(), F=spread?0:gOf(rpm);
+  document.getElementById("ro-shake").textContent=`${rpm} U/min`;
+  const strong=F>F_MAX/2; if(strong!=lastStrong) haptic("selection"); lastStrong=strong;
+  document.getElementById("tx-shake").textContent = rpm<100
+    ? (spread?"Die Trommel steht. Die Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber.":"Die Trommel steht. Ein Klumpen nasser Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber.")
+    : spread
+    ? "Die Wäsche liegt gleichmäßig rundum. Die Rucke von allen Seiten heben sich auf, also dreht die Trommel auch bei hoher Drehzahl ruhig."
+    : F<F_MAX/4
+    ? "Der Klumpen kreist mit der Trommel und zieht sie zu sich. Federn und Stoßdämpfer mildern das Schaukeln. Dreh schneller und sieh, was passiert."
+    : "Der Ruck wächst mit dem Quadrat der Drehzahl. Die Stoßdämpfer kommen nicht mehr mit, und das Gehäuse rüttelt. Eine echte Maschine lässt das nicht zu: Sie dreht langsamer oder versucht, die Wäsche zu verteilen.";
+  if(K.reduced()) drawShakeNow(.9); }
+K.hot("cv-shake",[{x:100,y:100,w:160,h:160,hides:["sl-shake"],hint:"Dreh die Trommel an",drag:{slider:"sl-shake",axis:"x"},tap:()=>document.getElementById("tg-spread").click()},{x:100,y:100,w:160,h:160,hides:["tg-spread"],hint:"Wäsche antippen"}]);
+K.bind("sl-shake",updShake);
+animate("s-shake",ph=>drawShakeNow(ph),updShake);
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Wie filtern Kopfhörer den Lärm weg?</title>
+<script type="application/json" id="meta">{"number":25,"slug":"noise-cancelling","title":{"pl":"Jak słuchawki wycinają hałas?","en":"How do headphones cancel noise?","de":"Wie filtern Kopfhörer den Lärm weg?"},"release_date":"2026-12-22","icon":"headphones","category":"Elektronik","tell":"Kopfhörer mit Geräuschunterdrückung dämpfen Lärm, indem sie noch einen Ton abspielen."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #025 · Elektronik</p>
+  <h1>Wie filtern Kopfhörer den Lärm weg?</h1>
+  <p>Im Flugzeug schaltest du an deinen Kopfhörern die Geräuschunterdrückung ein. Das Dröhnen der Triebwerke wird plötzlich deutlich leiser. Dabei sitzen die Kopfhörer genauso auf den Ohren wie eben.</p>
+  <p>Die Stimme vom Nachbarsitz hörst du aber immer noch. Was passiert hier?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Querschnitt eines Kopfhörers am Ohr: außen eine große Lärmwelle, am Ohr Stille"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Wenn die Geräuschunterdrückung läuft, drücken die Kopfhörer nicht fester. Was macht dann die Elektronik darin?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Sie versteift die Muscheln, damit keine Schwingungen ins Ohr gelangen</button>
+    <button class="opt" data-i="1">Sie spielt einen zweiten Ton, der mit dem Lärm Stille ergibt</button>
+    <button class="opt" data-i="2">Sie dreht den Lautsprecher leiser, wenn das Mikrofon Lärm bemerkt</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen gleich darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-wave" hidden>
+  <h2>Schall ist eine Welle</h2>
+  <p>Schall besteht aus sehr schnellen, winzigen Schwankungen des Luftdrucks. In der Zeichnung geht die Welle dort nach oben, wo der Druck etwas höher ist. Der höchste Punkt heißt Wellenberg, der tiefste Wellental.</p>
+  <p>Die Frequenz sagt, wie viele Wellenberge pro Sekunde am Ohr vorbeikommen. Man misst sie in Hertz (Hz). Ein tiefes Brummen hat eine niedrige Frequenz, ein schrilles Pfeifen eine hohe.</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.72" aria-label="Schallwelle auf einer Strecke von zwei Metern; die Wellenlänge hängt von der Frequenz ab"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">100 Hz</span></div>
+  <input type="range" id="sl-wave" min="0" max="8" step="1" value="1" aria-label="Frequenz des Tons">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-cancel" hidden>
+  <h2>Berg plus Tal ergibt null</h2>
+  <p>Treffen sich zwei Wellen am selben Ort, addieren sich ihre Ausschläge. In der Physik heißt das Interferenz.</p>
+  <p>Berg trifft Berg: Der Berg wird höher, es wird also lauter. Berg und Tal heben sich dagegen auf: Der Druck ist wieder normal, und es ist still. So eine Welle, ein Spiegelbild des Lärms, nennt man gegenphasige Welle.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Kopfhörer fügen einen Ton hinzu, der sich mit dem Lärm aufhebt. Probier es in der Zeichnung aus." data-no="Dein Tipp: „{typ}“. Die Elektronik verändert weder die Muscheln noch dreht sie den Lautsprecher leiser. Der Lautsprecher spielt einen zusätzlichen Ton, der sich mit dem Lärm aufhebt. Probier es in der Zeichnung aus."></div>
+  <div class="card"><canvas id="cv-cancel" data-h="0.95" aria-label="Lärmwelle, Welle aus dem Lautsprecher und ihre Summe"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cancel">Versatz 0% · Summe 200% Lärm</span></div>
+  <input type="range" id="sl-cancel" min="0" max="100" step="5" value="0" aria-label="Verschiebung der Lautsprecherwelle">
+  <div class="scale"><span>0%</span><span>halbe Welle</span><span>ganze Welle</span></div>
+  <p class="sub" id="tx-cancel" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-mic" hidden>
+  <h2>Mikrofon, Chip, Lautsprecher</h2>
+  <p>Außen an der Muschel sitzt ein kleines Mikrofon. Es hört den Lärm, bevor er am Ohr ankommt.</p>
+  <p>Ein Chip im Kopfhörer dreht diesen Ton um: Wo der Lärm einen Berg hat, macht er ein Tal. Der Lautsprecher spielt diese umgedrehte Welle zusammen mit der Musik. Am Ohr heben sich Lärm und Lautsprecherwelle zum großen Teil auf.</p>
+  <p>Viele Kopfhörer haben noch ein zweites Mikrofon innen in der Muschel. Es hört, was vom Lärm übrig ist, und der Chip bessert laufend nach.</p>
+  <div class="card"><canvas id="cv-mic" data-h="0.98" aria-label="Querschnitt eines Kopfhörers: Außenmikrofon, Chip, Lautsprecher, Innenmikrofon und die Wellen am Ohr"></canvas></div>
+  <button class="chip" id="tg-mic" aria-pressed="false">Unterdrückung an</button>
+  <p class="sub" id="tx-mic" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-delay" hidden>
+  <h2>Warum Stimmen durchkommen</h2>
+  <p>Mikrofon, Chip und Lautsprecher brauchen einen kleinen Moment. In dieser Zeit läuft der Lärm weiter. Die umgedrehte Welle trifft also auf einen etwas späteren Moment des Lärms. Sie kommt ein kleines bisschen zu spät.</p>
+  <p>Bei einem tiefen Brummen ist die Welle lang, und die Verspätung ist nur ein winziger Teil davon. Bei einem hohen Ton ist die Welle kurz, und dieselbe Verspätung macht einen großen Teil aus. Das Tal trifft den Berg nicht mehr, und ein Teil des Lärms bleibt.</p>
+  <p>Wichtig ist auch, wie gleichmäßig der Lärm ist. Triebwerksdröhnen oder Straßenrauschen halten lange an und ändern sich kaum. So gleichmäßigen, tiefen Lärm filtert die Unterdrückung am besten weg.</p>
+  <p>Es gibt noch ein zweites Problem. Ein hoher Ton ändert sich schon innerhalb weniger Zentimeter. Der Lautsprecher sitzt etwas vom Trommelfell entfernt. Deshalb passen seine Welle und der Lärm im Ohr nicht genau zusammen.</p>
+  <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="Lärm, verspätete Welle aus dem Lautsprecher und ihre Summe bei der gewählten Frequenz"></canvas></div>
+  <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
+  <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Frequenz des Lärms">
+  <div class="scale"><span>50 Hz</span><span>500 Hz</span><span>2000 Hz</span></div>
+  <p class="sub" id="tx-delay" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Zeichnung zeigt immer denselben Ausschnitt: zwei Wellenberge. Bei einem höheren Ton dauert ein Berg kürzer, deshalb nimmt dieselbe Verspätung einen größeren Teil davon ein. Die Verspätung ist gleichbleibend und nur ein Beispiel. Bei echten Kopfhörern hängt sie von der Bauweise ab.</p>
+  <details><summary>Mehr dazu: Und die Stimme?</summary><div>
+    <p>Eine Stimme ist kein einzelner gleichmäßiger Ton. Sie ändert sich ständig und enthält viele hohe Töne. Der für das Verstehen wichtige Teil der Sprache reicht bis etwa 3400 Hz, also weit über 1000 Hz. Das Telefon überträgt nur etwa 300–3400 Hz, und das reicht, um Sprache zu verstehen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-passive" hidden>
+  <h2>Den Rest erledigen die Polster</h2>
+  <p>Hohe Töne hält ein ganz normales Hindernis auf: dichte Polster und eine harte Muschel. Das nennt man passive Isolierung, also Dämpfung ohne Strom und ohne Elektronik.</p>
+  <p>Deshalb verbinden gute Kopfhörer beides. Die Elektronik filtert vor allem tiefes Brummen, die Polster vor allem hohe Töne.</p>
+  <p>Die Stimme liegt dazwischen: Die Elektronik lässt hier schon nach, und die Polster reichen noch nicht. Deshalb hört man Gespräche am besten.</p>
+  <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Schema: Die Elektronik dämpft tiefe Töne, die Polster hohe"></canvas></div>
+  <p class="note">Schema ohne Maßstab. Die genauen Werte hängen vom Modell ab und davon, wie gut die Kopfhörer anliegen.</p>
+  <h3>Der Transparenzmodus</h3>
+  <p>Manchmal willst du deine Umgebung hören, ohne die Kopfhörer abzusetzen. Der Transparenzmodus arbeitet umgekehrt wie die Geräuschunterdrückung. Dieselben Außenmikrofone fangen die Geräusche um dich herum ein, und der Lautsprecher gibt sie wieder. So hörst du die Straße oder ein Gespräch, obwohl die Kopfhörer weiter auf den Ohren sitzen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie Kopfhörer Lärm wegfiltern. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Im Büro</h2>
+  <p>Im Büro brummt leise die Lüftung, und am Nebentisch telefoniert jemand. Was filtert die Geräuschunterdrückung besser weg?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Das Gespräch, weil die Stimme lauter ist als die Lüftung</button>
+    <button class="opt">Das Brummen der Lüftung, weil es tief ist und sich kaum ändert</button>
+    <button class="opt">Beides gleich, weil das Mikrofon alle Geräusche hört</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein gleichmäßiges, tiefes Brummen hat eine lange Welle. Eine kleine Verspätung der Lautsprecherwelle stört das Auslöschen kaum. Eine Stimme ändert sich schnell und enthält viele hohe Töne." data-no="Das Mikrofon hört beide Geräusche, aber das Auslöschen klappt am besten bei gleichmäßigem, tiefem Brummen. Bei den hohen Tönen der Stimme stört die Verspätung der Lautsprecherwelle."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Fehler im Chip</h2>
+  <p>Durch einen Fehler dreht der Chip den Ton nicht mehr um. Der Lautsprecher spielt eine genaue Kopie des Lärms, ohne sie umzudrehen. Was hörst du?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Stille, weil jeder zusätzliche Ton den Lärm überdeckt</button>
+    <button class="opt">Dasselbe wie ohne Kopfhörer, weil Kopien nicht zählen</button>
+    <button class="opt">Lauteren Lärm, weil sich die Wellenberge addieren</button>
+  </div>
+  <div class="fb" hidden data-ok="Wellen addieren sich. Berg auf Berg ergibt einen höheren Berg, der Lärm wird also lauter. Still wird es nur, wenn ein Berg auf ein Tal trifft." data-no="Wellen addieren sich. Die Kopie hat ihre Berge dort, wo der Lärm sie hat. Sie kommt also dazu, und es wird lauter. Still wird es nur, wenn ein Berg auf ein Tal trifft."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Akku leer</h2>
+  <p>Im Zug ist der Akku deiner Kopfhörer leer, aber du lässt sie auf. Was ändert sich an dem, was du hörst?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Das tiefe Dröhnen ist wieder da, hohe Töne bleiben gedämpft</button>
+    <button class="opt">Die hohen Töne sind wieder da, das tiefe Dröhnen bleibt weg</button>
+    <button class="opt">Nichts ändert sich, weil vor allem die Polster den Lärm abhalten</button>
+  </div>
+  <div class="fb" hidden data-ok="Ohne Strom arbeitet die Elektronik nicht, die tiefe Töne wegfiltert. Polster und Muschel brauchen keinen Strom und dämpfen hohe Töne weiter." data-no="Ohne Strom fällt die Elektronik aus, und sie hat vor allem tiefe Töne weggefiltert. Die Polster wirken ohne Strom und dämpfen weiter hohe Töne."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Ein schnellerer Chip</h2>
+  <p>Ingenieuren ist es gelungen, die Zeit zu verkürzen, die Mikrofon, Chip und Lautsprecher brauchen. Was bringt das?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Stille auch bei Stimmen, weil der Chip jedem Ton folgen kann</button>
+    <button class="opt">Besseres Auslöschen vor allem beim tiefsten, gleichmäßigen Brummen</button>
+    <button class="opt">Das Auslöschen reicht dann zu etwas höheren Tönen als bisher</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine kleinere Verspätung ist ein kleinerer Teil der kurzen Welle. Das Tal trifft den Berg besser, also reicht das Auslöschen weiter nach oben." data-no="Tiefes Brummen wird ohnehin gut ausgelöscht, und bei Stimmen bleibt das zweite Problem: Der Lautsprecher sitzt ein Stück vom Trommelfell entfernt. Eine kleinere Verspätung hilft den kurzen Wellen: Das Tal trifft den Berg besser, also reicht das Auslöschen weiter nach oben."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Am Zebrastreifen</h2>
+  <p>Du gehst mit dicht sitzenden Kopfhörern die Straße entlang und willst die Autos hören, ohne die Kopfhörer abzusetzen. Was hilft und warum?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Geräuschunterdrückung, weil sie Autos hört und nicht wegfiltert</button>
+    <button class="opt">Transparenzmodus, weil der Lautsprecher die Mikrofone wiedergibt</button>
+    <button class="opt">Transparenzmodus, weil er die Polster am Ohr undicht macht</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Außenmikrofone fangen den Straßenlärm ein, und der Lautsprecher gibt ihn wieder. Die Muscheln sitzen weiter auf den Ohren, und trotzdem hörst du die Umgebung." data-no="Die Geräuschunterdrückung sucht sich keine Autos aus: Sie filtert auch deren tiefes, gleichmäßiges Brummen weg. Die Polster verändern sich nicht und dämpfen weiter. Im Transparenzmodus spielt der Lautsprecher ab, was die Außenmikrofone einfangen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Die Idee, Schall mit Schall zu löschen, ist schon 90 Jahre alt. Paul Lueg bekam 1936 ein Patent darauf. Die ersten Kopfhörer mit aktiver Geräuschunterdrückung kamen aber erst Ende der 1980er Jahre in den Handel. Gedacht waren sie für Piloten.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Volltreffer!"></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Schallwellen addieren sich. Berg auf Berg wird lauter, Berg und Tal heben sich auf.</li>
+    <li>Das Mikrofon hört den Lärm, der Chip dreht ihn um, und der Lautsprecher spielt eine gegenphasige Welle. Am Ohr verschwindet der Lärm zum großen Teil.</li>
+    <li>Die Elektronik ist ein kleines bisschen zu spät. Lange, tiefe Wellen stört das kaum, kurze, hohe schon. Darum verschwindet Brummen besser als Stimmen.</li>
+    <li>Hohe Töne dämpfen Polster und Muschel, ganz ohne Strom. Der Transparenzmodus macht das Gegenteil: Der Lautsprecher spielt ab, was die Außenmikrofone hören.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Das Mikrofon fängt den Lärm auf, der Lautsprecher spielt eine gegenphasige Welle, die Wellen heben sich auf (Interferenz); am besten bei tiefen Frequenzen; über etwa 1000 Hz wird das Auslöschen unberechenbar; Patent Lueg 1936; erste Headsets im Handel Ende der 1980er Jahre: https://en.wikipedia.org/wiki/Active_noise_control</p>
+    <p>Wirkt am besten bei gleichmäßigem, brummendem Lärm (z. B. Straßenrauschen), schwächer bei Stimmen; das Mikrofon in der Muschel (Rückkopplungsschaltung) hört, was übrig ist; bei kurzen Wellen müsste der Lautsprecher näher am Trommelfell sitzen, als möglich ist; hohe Töne dämpft die passive Isolierung; erste Kopfhörer für Piloten; Transparenzmodus: https://en.wikipedia.org/wiki/Noise-cancelling_headphones</p>
+    <p>Eine konstante Verzögerung bedeutet bei höheren Frequenzen einen größeren Phasenunterschied: https://vbn.aau.dk/ws/files/548713620/EUSIPCO_2023_camera_ready.pdf</p>
+    <p>Transparenzmodus: Mikrofone nehmen Umgebungsgeräusche auf, Lautsprecher geben sie wieder: https://blog-en.beyerdynamic.com/transparency-mode-in-headphones-simply-explained/</p>
+    <p>Schallgeschwindigkeit in Luft etwa 343 m/s (20 °C): https://en.wikipedia.org/wiki/Speed_of_sound</p>
+    <p>Telefonbandbreite der Sprache etwa 300–3400 Hz, wichtiger Teil der Sprache bis etwa 3400 Hz: https://en.wikipedia.org/wiki/Voice_frequency</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TAU=Math.PI*2, FREQS=[50,100,200,300,500,700,1000,1500,2000], V=343;
+const NOISE="#8A929D", PAD="#9AA2AC";
+// hałas „jak buczenie”: ton podstawowy + wyższa składowa
+const hum=p=>Math.sin(p)+.45*Math.sin(2.7*p+.8);
+function wave(ctx,x0,x1,yc,amp,fn,color,lw=2,dash){ ctx.save(); ctx.beginPath();
+  for(let x=x0;x<=x1;x+=1){ const y=yc-amp*fn(x); x==x0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  if(dash) ctx.setLineDash(dash); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineJoin="round"; ctx.stroke(); ctx.restore(); }
+function zero(ctx,x0,x1,y){ ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke(); ctx.restore(); }
+const fmtM=m=>m>=1?m.toFixed(1).replace(".",",")+" m":Math.round(m*100)+" cm";
+
+// ---------- przekrój słuchawki na uchu (ucho po prawej) ----------
+const CUP={x:150,w:90,h:160};
+function cup(ctx,cy,on){
+  emboss(ctx,rr(270,cy-105,140,210,56),"#D9DCE0",6);           // głowa
+  ctx.fillStyle=C.cavity; ctx.fill(rr(266,cy-9,36,18,9));          // przewód słuchowy
+  emboss(ctx,rr(CUP.x,cy-CUP.h/2,CUP.w,CUP.h,36),C.shell,6);      // muszla
+  ctx.fillStyle=C.cavity; ctx.fill(rr(166,cy-62,74,124,22));
+  emboss(ctx,rr(232,cy-80,36,46,16),PAD,3); emboss(ctx,rr(232,cy+34,36,46,16),PAD,3); // poduszki
+  ctx.fillStyle=on?C.accent:C.metal; ctx.beginPath(); ctx.moveTo(206,cy-30); ctx.lineTo(220,cy-44); ctx.lineTo(220,cy+44); ctx.lineTo(206,cy+30); ctx.closePath(); ctx.fill();
+  emboss(ctx,rr(196,cy-34,10,68,3),C.darkpart,2);                  // głośnik
+  for(const [x,y,r] of [[153,cy-46,4.5],[228,cy+24,3.5]]){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=on?C.accent:C.darkpart; ctx.fill(); }
+}
+
+// ---------- haczyk: statyczny ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return; const cy=140;
+  zero(ctx,14,140,cy); wave(ctx,14,140,cy,22,x=>hum((x-14)/20),NOISE,2.5);
+  cup(ctx,cy,false);
+  ctx.save(); ctx.lineWidth=2; ctx.strokeStyle=C.accent; ctx.beginPath(); ctx.moveTo(244,cy); ctx.lineTo(266,cy); ctx.stroke(); ctx.restore();
+  callout(ctx,"Lärm von außen",78,22,78,cy-34);
+  callout(ctx,"Leise am Ohr",298,22,282,cy);
+}
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+// ---------- fala i jej długość ----------
+const slWave=document.getElementById("sl-wave");
+function drawWave(cv,f){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,196,16);
+  const x0=30,x1=330, PXM=(x1-x0)/2, lam=V/f, lp=lam*PXM, yc=110, A=52;
+  text(ctx,"DRUCK",22,24,{size:12,weight:700,color:C.sub});
+  text(ctx,"höher",x1,24,{size:12,align:"right",color:C.sub}); text(ctx,"niedriger",x1,190,{size:12,align:"right",color:C.sub});
+  zero(ctx,x0,x1,yc); wave(ctx,x0,x1,yc,A,x=>Math.cos((x-x0)/lp*TAU),C.accent,2.5);
+  if(lp<=x1-x0){ const y=yc-A-12; ctx.strokeStyle=C.ink; ctx.lineWidth=1.2; ctx.beginPath();
+    ctx.moveTo(x0,y+5); ctx.lineTo(x0,y); ctx.lineTo(x0+lp,y); ctx.lineTo(x0+lp,y+5); ctx.stroke();
+    if(lp>=60) text(ctx,"1 Welle",x0+lp/2,y-9,{size:12,weight:700,align:"center"}); }
+  // linijka 0–2 m
+  const ry=226; ctx.strokeStyle=C.sub; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(x0,ry); ctx.lineTo(x1,ry); ctx.stroke();
+  [0,1,2].forEach(m=>{ const x=x0+m*PXM; ctx.beginPath(); ctx.moveTo(x,ry-5); ctx.lineTo(x,ry+5); ctx.stroke();
+    text(ctx,m+" m",x,ry+16,{size:12,align:m==0?"left":m==2?"right":"center",color:C.sub}); });
+}
+function updWave(){ const i=+slWave.value, f=FREQS[i], lam=V/f;
+  document.getElementById("ro-wave").textContent=`${f} Hz · Welle ca. ${fmtM(lam)}`;
+  drawWave(document.getElementById("cv-wave"),f);
+  document.getElementById("tx-wave").textContent =
+    `Schall legt etwa 343 m pro Sekunde zurück. Bei ${f} Hz kommen in dieser Zeit ${f} Wellenberge vorbei. Ihr Abstand, also die Wellenlänge, ist daher etwa ${fmtM(lam)}. `
+    + (f<=200 ? "Das ist ein tiefer Ton, wie ein Brummen." : f<1000 ? "Das ist ein mittlerer Ton." : "Das ist ein hoher Ton: je höher, desto kürzer die Welle."); }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:259,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Wisch zur Seite, um den Ton zu ändern"}]);
+K.bind("sl-wave",updWave); K.onShow["s-wave"]=updWave;
+
+// ---------- interferencja: przesuwanie fali z głośnika ----------
+const slCancel=document.getElementById("sl-cancel"), LC=156, XC0=24, XC1=336, AC=20;
+const STRIPS=[{y:8,h:88,l:"LÄRM"},{y:104,h:88,l:"LAUTSPRECHERWELLE"},{y:200,h:136,l:"SUMME: DAS ERREICHT DAS OHR"}];
+function drawCancel(cv,p){ const ctx=setup(cv); if(!ctx) return; const sh=p/100*LC, res=2*Math.abs(Math.cos(Math.PI*p/100));
+  STRIPS.forEach((s,i)=>{ inset(ctx,8,s.y,344,s.h,14); text(ctx,s.l,22,s.y+14,{size:12,weight:700,color:C.sub}); zero(ctx,XC0,XC1,s.y+s.h/2+6); });
+  const c=STRIPS.map(s=>s.y+s.h/2+6), n=x=>Math.sin((x-XC0)/LC*TAU), a=x=>Math.sin((x-XC0-sh)/LC*TAU);
+  wave(ctx,XC0,XC1,c[0],AC,n,NOISE,2.5);
+  wave(ctx,XC0,XC1,c[1],AC,a,C.accent,2.5);
+  wave(ctx,XC0,XC1,c[2],AC,n,"rgba(138,146,157,.45)",1.5,[4,4]);
+  wave(ctx,XC0,XC1,c[2],AC,x=>n(x)+a(x),res<.15?C.ok:C.ink,3);
+  return res; }
+let lastZero=null;
+function updCancel(){ const p=+slCancel.value, res=drawCancel(document.getElementById("cv-cancel"),p);
+  const r=Math.round(2*Math.abs(Math.cos(Math.PI*p/100))*100);
+  document.getElementById("ro-cancel").textContent=`${p==50?"Halbe Welle":`Versatz ${p}%`} · Summe ${r}% Lärm`;
+  const z=p==50; if(lastZero!==null&&z&&!lastZero) haptic("success"); lastZero=z;
+  document.getElementById("tx-cancel").textContent = z
+    ? "Um eine halbe Welle versetzt: Jeder Lärmberg trifft auf ein Tal der Lautsprecherwelle. Die Summe ist flach, also Stille."
+    : r>100 ? "Berge treffen auf Berge oder fast. Die Wellen addieren sich, die Summe ist höher als der Lärm allein: Es wird lauter. Verschieb die blaue Welle."
+    : r>=40 ? "Die Wellen heben sich nur teilweise auf. Die Summe ist kleiner als der Lärm, aber man hört ihn noch."
+    : "Fast geschafft. Die Berge treffen beinahe auf die Täler, und die Summe ist schon klein."; }
+K.hot("cv-cancel",[{x:8,y:96,w:344,h:104,drag:{slider:"sl-cancel",axis:"x"},hides:["sl-cancel"],hint:"Schieb die blaue Welle mit dem Finger"}]);
+K.bind("sl-cancel",updCancel); K.onShow["s-cancel"]=updCancel;
+
+// ---------- mikrofon, układ, głośnik ----------
+function drawMic(cv,on){ const ctx=setup(cv); if(!ctx) return; const cy=160;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=on?C.accent:C.edge; ctx.fill();
+  text(ctx,(on?"Geräuschunterdrückung an":"Geräuschunterdrückung aus").toUpperCase(),30,14,{size:12.5,weight:700});
+  zero(ctx,14,130,cy); wave(ctx,14,130,cy,20,x=>hum((x-14)/16),NOISE,2.5);
+  cup(ctx,cy,on);
+  // przewody i układ
+  ctx.save(); ctx.strokeStyle=on?C.accent:C.edge; ctx.lineWidth=2; ctx.beginPath();
+  ctx.moveTo(149,cy-46); ctx.lineTo(138,cy-46); ctx.lineTo(138,47); ctx.lineTo(150,47);
+  ctx.moveTo(201,60); ctx.lineTo(201,cy-34); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(150,34,80,26,8),on?C.accent:C.darkpart,3); text(ctx,"Chip",190,47,{size:12.5,weight:700,align:"center",color:"#fff"});
+  text(ctx,"Ohr",322,cy,{size:12.5,align:"center",color:C.sub});
+  callout(ctx,"Außenmikrofon",72,82,153,cy-46);
+  callout(ctx,"Lautsprecher",166,252,201,cy+28);
+  callout(ctx,"Innenmikrofon",290,252,228,cy+24);
+  // przy uchu
+  inset(ctx,8,266,344,80,14); text(ctx,"AM OHR",22,280,{size:12,weight:700,color:C.sub});
+  const yc=314, x0=112, x1=340, f=x=>hum((x-x0)/14);
+  [["Lärm",NOISE],["Lautsprecher",on?C.accent:C.edge],["Summe",C.ink]].forEach(([l,c],i)=>{ const y=298+i*16;
+    ctx.fillStyle=c; ctx.fillRect(22,y-1.5,14,3); text(ctx,l,42,y,{size:12,color:C.sub}); });
+  zero(ctx,x0,x1,yc);
+  wave(ctx,x0,x1,yc,12,f,NOISE,1.5);
+  if(on){ wave(ctx,x0,x1,yc,12,x=>-.9*f(x),C.accent,1.5); wave(ctx,x0,x1,yc,12,x=>.1*f(x),C.ink,3); }
+  else wave(ctx,x0,x1,yc,12,f,C.ink,3);
+}
+const micOn=K.toggle("tg-mic",["Unterdrückung an","Unterdrückung aus"],on=>{ updMic(); if(on) haptic("success"); });
+function updMic(){ drawMic(document.getElementById("cv-mic"),micOn());
+  document.getElementById("tx-mic").textContent = micOn()
+    ? "Das Mikrofon hört den Lärm, der Chip dreht ihn um, und der Lautsprecher spielt eine gegenphasige Welle. Am Ohr ist die Summe fast flach."
+    : "Unterdrückung aus. Ans Ohr kommt der Lärm, der durch die Muschel gedrungen ist. Tippe in der Zeichnung auf den Kopfhörer."; }
+K.hot("cv-mic",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-mic").click(),hides:["tg-mic"],hint:"Kopfhörer antippen"}]);
+K.onShow["s-mic"]=updMic;
+
+// ---------- spóźnienie a częstotliwość ----------
+const slDelay=document.getElementById("sl-delay"), DLY=80e-6, LD=156, XD0=24, XD1=336;
+const resid=f=>2*Math.sin(Math.PI*f*DLY);
+function drawDelay(cv,f){ const ctx=setup(cv); if(!ctx) return; const s=f*DLY*LD, r=resid(f), yc=108, A=40;
+  inset(ctx,8,8,344,196,16);
+  const n=x=>Math.sin((x-XD0)/LD*TAU), a=x=>-Math.sin((x-XD0-s)/LD*TAU);
+  zero(ctx,XD0,XD1,yc);
+  wave(ctx,XD0,XD1,yc,A,n,NOISE,2); wave(ctx,XD0,XD1,yc,A,a,C.accent,2); wave(ctx,XD0,XD1,yc,A,x=>n(x)+a(x),C.ink,3);
+  // klamra „spóźnienie” przy dolinie hałasu
+  const xt=XD0+.75*LD, y=yc+A+16; ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath();
+  ctx.moveTo(xt,y-5); ctx.lineTo(xt,y); ctx.lineTo(xt+s,y); ctx.lineTo(xt+s,y-5); ctx.stroke();
+  text(ctx,"Verspätung",xt+Math.max(s,0)/2,y+12,{size:12,align:"center",color:C.accent});
+  [["Lärm",NOISE],["Lautsprecher",C.accent],["Summe",C.ink]].forEach(([l,c],i)=>{ const x=22+i*110;
+    ctx.fillStyle=c; ctx.fillRect(x,22-1.5,14,3); text(ctx,l,x+20,22,{size:12,color:C.sub}); });
+  text(ctx,"VOM LÄRM BLEIBT",22,230,{size:12,weight:700,color:C.sub});
+  text(ctx,`ca. ${Math.round(r*100)}%`,338,230,{size:12.5,weight:700,align:"right",color:r>.4?C.bad:C.accent});
+  inset(ctx,8,244,344,20,10); ctx.fillStyle=r>.4?C.bad:C.accent; ctx.fill(rr(10,246,Math.max(14,340*clamp(r,0,1)),16,8));
+}
+let lastBand=-1;
+function updDelay(){ const f=FREQS[+slDelay.value], r=Math.round(resid(f)*100);
+  document.getElementById("ro-delay").textContent=`${f} Hz · es bleiben ca. ${r}%`;
+  drawDelay(document.getElementById("cv-delay"),f);
+  const band=f<=200?0:f<1000?1:2; if(lastBand>=0&&band!=lastBand) haptic("selection"); lastBand=band;
+  document.getElementById("tx-delay").textContent=[
+    "Tiefes Brummen: Die Welle ist lang, die Verspätung nur ein winziger Teil davon. Das Tal trifft den Berg fast genau, und die Summe ist beinahe flach.",
+    "Mittlerer Ton: Dieselbe Verspätung ist schon ein größerer Teil der Welle. Das Auslöschen wird schwächer.",
+    "Hoher Ton: Die Welle ist kurz, die Verspätung ein ordentliches Stück davon. Das Tal verfehlt den Berg, und viel Lärm bleibt."][band]; }
+K.hot("cv-delay",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-delay",axis:"x"},hides:["sl-delay"],hint:"Wisch zur Seite, um die Tonhöhe zu ändern"}]);
+K.bind("sl-delay",updDelay); K.onShow["s-delay"]=updDelay;
+
+// ---------- izolacja pasywna: schemat ----------
+function drawPassive(cv){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,164,16);
+  const x0=30,x1=330,yb=150,H=104, X=u=>x0+u*(x1-x0), Y=v=>yb-v*H;
+  const anc=u=>1/(1+Math.exp((u-.42)/.07)), pas=u=>.08+.86/(1+Math.exp(-(u-.5)/.11));
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  for(const [fn,c] of [[pas,C.darkpart],[anc,C.accent]]){ ctx.beginPath();
+    for(let i=0;i<=100;i++){ const u=i/100, x=X(u), y=Y(fn(u)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=c; ctx.lineWidth=3; ctx.stroke(); }
+  text(ctx,"Elektronik",X(.05),Y(1)-14,{size:12.5,weight:700,color:C.accent});
+  text(ctx,"Polster und Muschel",X(.98),Y(.94)-14,{size:12.5,weight:700,align:"right",color:C.darkpart});
+  text(ctx,"Dämpfung",X(0),Y(.5),{size:12,color:C.sub});
+  [["Brummen",.1],["Stimme",.5],["Gläserklirren",.9]].forEach(([l,u])=>{ ctx.beginPath(); ctx.arc(X(u),yb,3,0,7); ctx.fillStyle=C.ink; ctx.fill();
+    text(ctx,l,X(u),190,{size:12.5,align:"center"}); });
+  text(ctx,"tiefere Töne",x0,210,{size:12,color:C.sub}); text(ctx,"höhere Töne",x1,210,{size:12,align:"right",color:C.sub}); }
+K.onShow["s-passive"]=()=>drawPassive(document.getElementById("cv-passive"));
+
+K.start();
+</script>
+</body></html>

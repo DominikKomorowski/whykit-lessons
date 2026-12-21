@@ -8,18 +8,18 @@ const haptic = k => { if(!quiet) send({type:"haptic", kind:k}); };
 
 // ---------- teksty interfejsu kitu: język z <html lang> (pl domyślnie, en) ----------
 const TX={
- skipped:["Test pominięty.","Quiz skipped."], yourScore:["Twój wynik z quizu.","Your quiz score."], perfect:["Komplet.","Full marks."],
- good:["Dobrze. Najważniejsze już wiesz.","Well done. You've got the key ideas."], retry:["Warto jeszcze raz przejść lekcję.","It's worth going through the lesson again."],
- ok:["Dobrze","Correct"], no:["Nie tym razem","Not this time"], qOf:["Pytanie {n} z {t}","Question {n} of {t}"],
- report:["Zgłoś błąd w lekcji","Report a problem"], like:["Jak Ci się podobała ta lekcja?","How did you like this lesson?"],
- rating:["Ocena od 1 do 5","Rating from 1 to 5"], difficulty:["Trudność","Difficulty"], easy:["Za łatwa","Too easy"], justRight:["W sam raz","Just right"],
- hard:["Za trudna","Too hard"], thanks:["Dziękujemy!","Thank you!"], reportEnd:["Zgłoś błąd w tej lekcji","Report a problem in this lesson"],
- tomorrow:["Jutro","Tomorrow"], soon:["Wkrótce","Coming soon"], nextLesson:["Następna lekcja","Next lesson"], share:["Udostępnij lekcję","Share this lesson"],
- done:["Lekcja ukończona","Lesson completed"], behind:["Ta lekcja jest za Tobą","You've finished this lesson"], quizSkipped:["Quiz pominięty.","Quiz skipped."],
- yourScore2:["Twój wynik z quizu","Your quiz score"], resume:["Kontynuuj od miejsca przerwy","Continue where you left off"], again:["Przejdź jeszcze raz","Go through it again"],
- onlyQuiz:["Tylko quiz","Quiz only"], factSum:["Ciekawostka i podsumowanie","Fun fact and summary"], back:["Wróć","Back"], dragHint:["Przesuń palcem po rysunku","Slide your finger across the drawing"]};
-const EN=()=>/^en/i.test(document.documentElement.lang||"");
-const tr=(k,v)=>{ let s=(TX[k]||[k,k])[EN()?1:0]; for(const x in (v||{})) s=s.replace("{"+x+"}",v[x]); return s; };
+ skipped:["Test pominięty.","Quiz skipped.","Quiz übersprungen.","Quiz omitido."], yourScore:["Twój wynik z quizu.","Your quiz score.","Dein Quiz-Ergebnis.","Tu resultado en el quiz."], perfect:["Komplet.","Full marks.","Alles richtig.","Pleno."],
+ good:["Dobrze. Najważniejsze już wiesz.","Well done. You've got the key ideas.","Gut gemacht. Das Wichtigste weißt du schon.","Bien hecho. Ya sabes lo más importante."], retry:["Warto jeszcze raz przejść lekcję.","It's worth going through the lesson again.","Es lohnt sich, die Lektion noch einmal durchzugehen.","Vale la pena repasar la lección otra vez."],
+ ok:["Dobrze","Correct","Richtig","Correcto"], no:["Nie tym razem","Not this time","Diesmal nicht","Esta vez no"], qOf:["Pytanie {n} z {t}","Question {n} of {t}","Frage {n} von {t}","Pregunta {n} de {t}"],
+ report:["Zgłoś błąd w lekcji","Report a problem","Fehler melden","Avisar de un error"], like:["Jak Ci się podobała ta lekcja?","How did you like this lesson?","Wie hat dir diese Lektion gefallen?","¿Qué te ha parecido esta lección?"],
+ rating:["Ocena od 1 do 5","Rating from 1 to 5","Bewertung von 1 bis 5","Valoración del 1 al 5"], difficulty:["Trudność","Difficulty","Schwierigkeit","Dificultad"], easy:["Za łatwa","Too easy","Zu leicht","Muy fácil"], justRight:["W sam raz","Just right","Genau richtig","En su punto"],
+ hard:["Za trudna","Too hard","Zu schwer","Muy difícil"], thanks:["Dziękujemy!","Thank you!","Danke!","¡Gracias!"], reportEnd:["Zgłoś błąd w tej lekcji","Report a problem in this lesson","Fehler in dieser Lektion melden","Avisar de un error en esta lección"],
+ tomorrow:["Jutro","Tomorrow","Morgen","Mañana"], soon:["Wkrótce","Coming soon","Demnächst","Próximamente"], nextLesson:["Następna lekcja","Next lesson","Nächste Lektion","Siguiente lección"], share:["Udostępnij lekcję","Share this lesson","Lektion teilen","Compartir la lección"],
+ done:["Lekcja ukończona","Lesson completed","Lektion beendet","Lección terminada"], behind:["Ta lekcja jest za Tobą","You've finished this lesson","Diese Lektion hast du geschafft","Ya has terminado esta lección"], quizSkipped:["Quiz pominięty.","Quiz skipped.","Quiz übersprungen.","Quiz omitido."],
+ yourScore2:["Twój wynik z quizu","Your quiz score","Dein Quiz-Ergebnis","Tu resultado en el quiz"], resume:["Kontynuuj od miejsca przerwy","Continue where you left off","Dort weitermachen, wo du warst","Seguir donde lo dejaste"], again:["Przejdź jeszcze raz","Go through it again","Noch einmal durchgehen","Repasarla otra vez"],
+ onlyQuiz:["Tylko quiz","Quiz only","Nur das Quiz","Solo el quiz"], factSum:["Ciekawostka i podsumowanie","Fun fact and summary","Fun Fact und Zusammenfassung","Curiosidad y resumen"], back:["Wróć","Back","Zurück","Volver"], dragHint:["Przesuń palcem po rysunku","Slide your finger across the drawing","Streich mit dem Finger über die Zeichnung","Desliza el dedo por el dibujo"]};
+const LI=()=>Math.max(0,["pl","en","de","es"].indexOf((document.documentElement.lang||"pl").slice(0,2).toLowerCase()));
+const tr=(k,v)=>{ let s=(TX[k]||[k,k])[LI()]; for(const x in (v||{})) s=s.replace("{"+x+"}",v[x]); return s; };
 // ---------- kolory i rysowanie ----------
 const C={bg:"#E1E3E6",well:"#DADDE1",dark:"rgba(164,169,177,.75)",accent:"#5A8BC8",ink:"#2A3340",sub:"#5E6876",ok:"#2E9E5B",bad:"#D9473B",
   red:"#E5483D",shell:"#E8EAED",cavity:"#D3D7DC",edge:"#A9AEB6",metal:"#B7BDC5",darkpart:"#5C6470",warm:"#E7E2DA",
@@ -251,7 +251,7 @@ function shareUI(fin){ if(document.getElementById("share")) return;
   const anchor=document.getElementById("report-end")||fin; anchor.before(b); }
 // „Głębiej”: rozwinięcie sekcji <details> (bez „Źródła”/„Sources”). Most: {type:"deeper", i: numer sekcji w lekcji}, raz na sekcję.
 function deeperUI(){ let n=0; document.querySelectorAll("main details").forEach(d=>{ const sm=d.querySelector("summary");
-  if(!sm||/^\s*(źródła|sources)/iu.test(sm.textContent)) return; const i=n++; let sent=false;
+  if(!sm||/^\s*(źródła|sources|quellen|fuentes)/iu.test(sm.textContent)) return; const i=n++; let sent=false;
   d.addEventListener("toggle",()=>{ if(d.open&&!sent&&!quiet){ sent=true; send({type:"deeper", i}); } }); }); }
 // Po rozwinięciu <details> treść ma być cała widoczna nad przyciskiem „Dalej” (decyzja Dominika 20.12.2026).
 function detailsScroll(){ document.querySelectorAll("main details").forEach(d=>d.addEventListener("toggle",()=>{ if(!d.open) return;

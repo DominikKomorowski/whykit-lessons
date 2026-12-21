@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Woher hat Feuerwerk seine Farben?</title>
+<script type="application/json" id="meta">{"number":29,"slug":"fireworks","title":{"pl":"Skąd fajerwerki biorą kolory?","en":"Where do firework colours come from?","de":"Woher hat Feuerwerk seine Farben?"},"release_date":"2026-12-31","icon":"sparkles","category":"Welt","tell":"Die am schwersten zu erzeugende Feuerwerksfarbe ist Blau."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #029 · Welt</p>
+  <h1>Woher hat Feuerwerk seine Farben?</h1>
+  <p>Um Mitternacht wird der Himmel rot, dann grün, dann golden. Da oben gibt es weder Farbe noch bunte Glühbirnen. Nur Feuer.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Nachthimmel über der Stadt, eine Feuerwerksbombe fliegt nach oben"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Feuerwerk zünden</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Das Feuer im Kamin ist gelb-orange. Woher kommt beim Feuerwerk ein reines Rot oder Grün?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Von einer bunten Hülle, durch die das Feuer scheint</button>
+    <button class="opt" data-i="1">Von einem Metall, das in der Flamme in seiner Farbe leuchtet</button>
+    <button class="opt" data-i="2">Von der Temperatur: je heißer, desto grüner</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Flamme darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-salt" hidden>
+  <h2>Jedes Metall hat seine Farbe</h2>
+  <p>Das bunte Licht kommt von den Sternen: kleinen, gepressten Klumpen aus brennbarer Masse im Inneren des Feuerwerks.</p>
+  <p>In den Sternen stecken Metalle, die in der heißen Flamme in eigener Farbe leuchten: Strontium rot, Barium grün, Kupfer blau und Natrium gelb.</p>
+  <p>Die Metalle werden als Salze zugegeben. Ein Salz ist eine Verbindung: ein Metall, fest verbunden mit einem anderen Element oder einer Gruppe aus mehreren. Ein Element ist ein Grundbaustein der Materie, zum Beispiel die Metalle und Chlor. Kochsalz ist Natrium, verbunden mit Chlor.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Farbe kommt von dem Metall, das in der Flamme leuchtet. Probier es unten aus." data-no="Dein Tipp: „{typ}“. Weder eine Hülle noch die Temperatur allein ergeben ein reines Rot oder Grün. Das macht ein Metall, das in der Flamme in seiner Farbe leuchtet. Probier es unten aus."></div>
+  <div class="card"><canvas id="cv-salt" data-h="0.95" aria-label="Brennerflamme und vier Gläser mit Salzen: Strontium, Barium, Kupfer, Natrium"></canvas></div>
+  <div class="center"><span class="readout" id="ro-salt">Ohne Salz</span></div>
+  <input type="range" id="sl-salt" min="0" max="4" step="1" value="0" aria-label="Metallsalz in der Flamme">
+  <div class="scale"><span>keins</span><span>Strontium</span><span>Barium</span><span>Kupfer</span><span>Natrium</span></div>
+  <p class="sub" id="tx-salt" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">Genauso funktioniert die Flammenprobe im Labor: An der Flammenfarbe erkennt man, welches Metall in der Probe ist.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-jump" hidden>
+  <h2>Der Elektronensprung</h2>
+  <p>Alles besteht aus Atomen. In einem Atom gibt es Elektronen: winzige Teilchen mit elektrischer Ladung.</p>
+  <p>Ein Elektron kann nur auf bestimmten Energiestufen sein, wie auf den Stufen einer Treppe. Die Wärme der Flamme hebt es höher. Dann ist das Atom angeregt.</p>
+  <p>Kurz darauf fällt das Elektron zurück und gibt die Energie als Lichtportion (Photon) ab. Rotes Licht trägt wenig Energie, blaues viel. Ein kleiner Fall gibt deshalb Rot, ein großer Blau. Jedes Metall hat eine andere Treppe und leuchtet darum in einer anderen Farbe.</p>
+  <div class="card"><canvas id="cv-jump" data-h="0.92" aria-label="Energiestufen eines Elektrons: Sprung nach oben durch Wärme und Fall mit Aussenden von Licht"></canvas></div>
+  <button class="chip" id="tg-metal" aria-pressed="false">Kupfer-Treppe zeigen</button>
+  <div class="center"><span class="readout" id="ro-jump">1 · Wärme</span></div>
+  <input type="range" id="sl-jump" min="0" max="100" step="1" value="0" aria-label="Ablauf: vom Erhitzen bis zum Aussenden von Licht">
+  <div class="scale"><span>Wärme</span><span>Sprung</span><span>Fall</span></div>
+  <p class="sub" id="tx-jump" style="margin-top:12px;min-height:6em"></p>
+  <details><summary>Mehr dazu: Funken und bunte Sterne</summary><div>
+    <p>Goldene und weiße Funken leuchten anders. Es sind glühende Teilchen, die leuchten wie der Draht in einer Glühbirne. Ihre Farbe hängt vor allem von der Temperatur ab.</p>
+    <p>In den Sternen senden oft nicht einzelne Atome das Licht aus, sondern kleine Atomgruppen mit dem Metall. Das Prinzip ist dasselbe: Das Elektron springt hoch, fällt und gibt eine Lichtportion ab.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-blue" hidden>
+  <h2>Blau ist am schwersten</h2>
+  <p>Blau gilt als schwierigste Farbe im Feuerwerk. Sie kommt von einer Kupferverbindung, die nur in einem engen Temperaturbereich gut leuchtet.</p>
+  <p>Zu kühl: Das Leuchten ist schwach. Zu heiß: Die Verbindung zerfällt, und andere heiße Stoffe überstrahlen das Blau mit ihrem Licht.</p>
+  <p>Der Abendhimmel ist oft bläulich, deshalb heben sich viele Blautöne schlecht davon ab.</p>
+  <div class="card"><canvas id="cv-blue" data-h="0.7" aria-label="Flammenthermometer und ein blauer Stern, der bei zu wenig und zu viel Hitze verblasst"></canvas></div>
+  <div class="center"><span class="readout" id="ro-blue">Flamme: zu kühl</span></div>
+  <input type="range" id="sl-temp" min="0" max="100" step="1" value="15" aria-label="Flammentemperatur">
+  <div class="scale"><span>kühler</span><span>heißer</span></div>
+  <p class="sub" id="tx-blue" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Skala in der Zeichnung dient nur der Anschauung, ohne echte Grade.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-shell" hidden>
+  <h2>Was in der Bombe steckt</h2>
+  <p>Große Feuerwerkskörper sind meist sogenannte Bomben, die aus einem Rohr geschossen werden. Das Rohr heißt Mörser.</p>
+  <p>In der Bombe stecken zwei Portionen Pulver. Das ist ein Stoff, der sehr schnell verbrennt und viel heißes Gas erzeugt. Fachleute nennen sie Ladungen. Mit elektrischer Ladung hat das nichts zu tun.</p>
+  <p>Die Ausstoßladung sitzt unten an der Bombe, die Zerlegerladung in ihrer Mitte. Dazwischen läuft ein Verzögerungszünder, und rundherum liegen die Sterne.</p>
+  <div class="card"><canvas id="cv-shell" data-h="0.62" aria-label="Querschnitt der Bombe: Sterne, Zerlegerladung, Verzögerungszünder, Ausstoßladung"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-fly" hidden>
+  <h2>Flug und Explosion</h2>
+  <p>Beim Start schießt das Gas der Ausstoßladung die Bombe aus dem Rohr, sogar rund 300 m hoch. Dabei entzündet sich auch der Verzögerungszünder, der während des Flugs brennt.</p>
+  <p>Kurz vor dem höchsten Punkt erreicht die Glut die Zerlegerladung. Diese explodiert und schleudert die Sterne nach allen Seiten.</p>
+  <div class="card"><canvas id="cv-fly" data-h="0.95" aria-label="Flug der Bombe aus dem Mörser, brennender Zünder und die Explosion der Sterne"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fly">Im Rohr</span></div>
+  <input type="range" id="sl-fly" min="0" max="100" step="1" value="0" aria-label="Flugverlauf der Bombe">
+  <div class="scale"><span>Start</span><span>Flug</span><span>Knall</span></div>
+  <p class="sub" id="tx-fly" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Höhen in der Zeichnung sind Beispiele.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-sound" hidden>
+  <h2>Erst der Blitz, dann der Knall</h2>
+  <p>Licht legt fast 300 000 km pro Sekunde zurück. Aus ein paar Kilometern erreicht es das Auge in weniger als einer tausendstel Sekunde, also für uns sofort.</p>
+  <p>Schall ist viel langsamer: In der Luft schafft er etwa 340 m pro Sekunde, bei Frost etwas weniger. Das ist ungefähr ein Kilometer in 3 Sekunden.</p>
+  <p>Zähl also die Sekunden vom Blitz bis zum Knall und teile durch 3. Das ergibt die Entfernung in Kilometern, z. B. 9 s : 3 = 3 km. Genauso schätzt man, wie weit ein Gewitter weg ist.</p>
+  <div class="card"><canvas id="cv-sound" data-h="0.68" aria-label="Feuerwerksexplosion in verschiedenem Abstand zum Zuschauer und die Verzögerung des Knalls"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sound">Entfernung: 1,0 km</span></div>
+  <input type="range" id="sl-dist" min="1" max="30" step="1" value="10" aria-label="Entfernung zur Explosion">
+  <div class="scale"><span>100 m</span><span>1,5 km</span><span>3 km</span></div>
+  <p class="sub" id="tx-sound" style="margin-top:12px;min-height:5em"></p>
+  <p class="sub">Der Knall von Feuerwerk kann Vögel und andere Tiere aufschrecken, Haustiere wie Wildtiere.</p>
+  <p class="sub">Die meisten Hunde haben bei Feuerwerk Stress und Angst.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zu den Farben und dem Knall von Feuerwerk. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Übergekochtes Wasser</h2>
+  <p>Salzwasser ist aus dem Topf auf die Flamme des Gasherds übergekocht. Die Flamme wird kurz kräftig gelb. Woher kommt die Farbe?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Wasser löscht die Flamme teils, nur ihre gelbe Mitte bleibt</button>
+    <button class="opt">Das Natrium im Kochsalz leuchtet in der Flamme in seiner Farbe</button>
+    <button class="opt">Der Wasserdampf wird in der Flamme heiß und leuchtet selbst gelb</button>
+  </div>
+  <div class="fb" hidden data-ok="Kochsalz ist eine Verbindung aus Natrium und Chlor. Natrium leuchtet in der heißen Flamme gelb, genau wie im Feuerwerk." data-no="Weder das Wasser noch der Dampf sind es. Kochsalz enthält Natrium, und Natrium leuchtet in der heißen Flamme gelb, genau wie im Feuerwerk."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Wessen Treppe ist höher?</h2>
+  <p>Ein Metall leuchtet in der Flamme rot, ein anderes blau. Bei welchem fällt das Elektron von einer höheren Stufe?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Beim roten, weil Rot das stärkste Licht ist</button>
+    <button class="opt">Bei beiden gleich, sie unterscheidet nur die Menge an Metall</button>
+    <button class="opt">Beim blauen, weil blaues Licht mehr Energie trägt</button>
+  </div>
+  <div class="fb" hidden data-ok="Blaues Licht trägt mehr Energie als rotes, und dafür muss das Elektron tiefer fallen." data-no="Die Farbe hängt von der Höhe des Falls ab. Blaues Licht trägt mehr Energie als rotes, also braucht es einen größeren Fall des Elektrons."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Stärker heizen?</h2>
+  <p>Die blauen Sterne geraten blass. Jemand schlägt vor: Machen wir die Flamme viel heißer. Was passiert am ehesten?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die Kupferverbindung zerfällt, und das Blau wird noch blasser</button>
+    <button class="opt">Das Blau wird kräftiger, denn mehr Wärme heißt mehr Licht</button>
+    <button class="opt">Das Kupfer beginnt rot zu leuchten, so wie Strontium</button>
+  </div>
+  <div class="fb" hidden data-ok="Blau hat ein enges Temperaturfenster. Bei zu viel Hitze zerfällt die Kupferverbindung, und andere heiße Stoffe leuchten mit und überstrahlen das Blau." data-no="Mehr Wärme hilft dem Blau nicht. Bei zu viel Hitze zerfällt die Kupferverbindung, und das Licht anderer Stoffe überdeckt das Blau."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Zünder zu kurz</h2>
+  <p>In einer Bombe ist der Verzögerungszünder zu kurz geraten. Was siehst du?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Sie explodiert höher, weil sie schneller Feuer bekommt</button>
+    <button class="opt">Sie fliegt langsamer, weil der Zünder sie nicht hochschiebt</button>
+    <button class="opt">Sie explodiert tiefer, noch auf dem Weg nach oben</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein kürzerer Zünder brennt früher ab, also fliegen die Sterne auseinander, bevor die Bombe den höchsten Punkt erreicht." data-no="Aus dem Rohr drückt die Ausstoßladung die Bombe, der Zünder misst nur die Zeit. Ein kürzerer Zünder zündet die Zerlegerladung früher, also weiter unten."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Bis sechs zählen</h2>
+  <p>Du siehst ein Aufleuchten am Himmel und hörst den Knall etwa 6 Sekunden später. Wie weit weg ist die Show?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Etwa 6 km, weil Schall einen Kilometer pro Sekunde schafft</button>
+    <button class="opt">Etwa 2 km, weil Schall einen Kilometer in 3 Sekunden schafft</button>
+    <button class="opt">Etwa 18 km, weil man die Sekunden mit 3 malnehmen muss</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Licht kommt praktisch sofort an, der Schall schafft etwa einen Kilometer in 3 Sekunden. 6 : 3 = etwa 2 km." data-no="Schall schafft keinen Kilometer pro Sekunde, und die Sekunden werden nicht malgenommen, sondern geteilt. Er braucht etwa 3 Sekunden pro Kilometer, also 6 : 3 = etwa 2 km."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Das gelbe Natriumlicht kennst du auch von der Straße. Natrium-Niederdrucklampen (mit Gas unter niedrigem Druck) leuchten fast nur in dieser einen Farbe. In ihrem Licht kann man die Farben der Dinge schwer unterscheiden, weil alle anderen Farben darin fehlen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, woher die Farben am Himmel kommen."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Die Farbe kommt von Metallsalzen in den Sternen: Strontium leuchtet rot, Barium grün, Kupfer blau, Natrium gelb. Blau ist am schwersten, weil die Kupferverbindung bei zu viel Hitze zerfällt.</li>
+    <li>Wärme hebt ein Elektron auf eine höhere Stufe. Beim Fallen gibt es eine Lichtportion ab: Ein kleiner Fall ergibt Rot, ein großer Blau.</li>
+    <li>Die Ausstoßladung schießt die Bombe hoch, der Zünder misst die Flugzeit, und die Zerlegerladung verteilt die Sterne.</li>
+    <li>Der Knall braucht etwa 3 Sekunden pro Kilometer. Die Sekunden vom Blitz bis zum Knall durch 3 geteilt ergeben die Entfernung in km.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Strontium rot, Barium grün, Kupfer blau, Natrium gelb; Farben aus den Sternen; Funken leuchten als glühende Teilchen; Tiere werden vom Knall aufgeschreckt, die meisten Hunde haben Stress und Angst: https://en.wikipedia.org/wiki/Fireworks</p>
+    <p>Wärme regt Atome an, bei der Rückkehr senden sie Licht in der für das Element typischen Farbe aus; Farben von Natrium, Strontium, Barium, Kupfer; Metalle an der Flamme erkennen: https://en.wikipedia.org/wiki/Flame_test</p>
+    <p>Das Elektron fällt auf eine niedrigere Stufe und sendet Licht einer bestimmten Farbe aus; Blau braucht einen engen Temperaturbereich, zu kalt blass, zu heiß zerfallen die Verbindungen; Moleküle im Gas leuchten: https://www.aps.org/apsnews/2026/06/the-showy-science-of-fireworks</p>
+    <p>Blau am schwersten; der dunkle Himmel hebt blaue Sterne schlecht hervor: https://theconversation.com/red-white-but-rarely-blue-the-science-of-fireworks-colors-explained-119284</p>
+    <p>Die Energie einer Lichtportion ist umgekehrt proportional zur Wellenlänge: https://en.wikipedia.org/wiki/Photon_energy; Rot hat die längsten Wellen, Blau kürzere: https://en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Die Farbe eines glühenden Körpers hängt von der Temperatur ab: https://en.wikipedia.org/wiki/Incandescence</p>
+    <p>Ein Element lässt sich chemisch nicht in einfachere Stoffe zerlegen; eine Verbindung besteht aus mindestens zwei chemisch verbundenen Elementen: https://en.wikipedia.org/wiki/Chemical_element; https://en.wikipedia.org/wiki/Chemical_compound</p>
+    <p>In der Chemie ist ein Salz eine Verbindung aus Ionen, auch mehratomigen (z. B. Nitrat); Kochsalz ist Natriumchlorid: https://en.wikipedia.org/wiki/Salt_(chemistry); https://en.wikipedia.org/wiki/Sodium_chloride</p>
+    <p>Aufbau der Bombe: Ausstoßladung aus Pulver unten, das Gas schießt die Bombe sogar rund 1000 Fuß (etwa 300 m) hoch, der Verzögerungszünder zündet die Zerlegerladung nahe dem Gipfel, Sterne: https://www.pbs.org/wgbh/nova/fireworks/anat_nf.html</p>
+    <p>Lichtgeschwindigkeit 299 792 458 m/s: https://en.wikipedia.org/wiki/Speed_of_light</p>
+    <p>Schall etwa 331 m/s bei 0 °C und etwa 343 m/s bei 20 °C; Sekunden vom Blitz bis zum Donner durch 3 = km: https://en.wikipedia.org/wiki/Speed_of_sound</p>
+    <p>Natrium-Niederdrucklampen: fast einfarbig gelbes Licht, Farben schwer zu unterscheiden: https://en.wikipedia.org/wiki/Sodium-vapor_lamp</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+function rgba(h,a){ const A=hex(h); return `rgba(${A[0]},${A[1]},${A[2]},${a})`; }
+const NIGHT="#1F2633", CITY="#141A24", LIGHT="#C8CFD9";
+const RED="#E8393F", GREEN="#4DBF5A", BLUE="#3F72E6", GOLD="#F5C02A";
+function setRange(id,v){ const sl=$(id); v=clamp(v,+sl.min,+sl.max); if(+sl.value===v) return; sl.value=v; sl.dispatchEvent(new Event("input")); haptic("selection"); }
+function night(ctx,x,y,w,h){ ctx.fillStyle=NIGHT; ctx.fill(rr(x,y,w,h,18)); }
+// etykieta na ciemnym tle
+function lab(ctx,s,x,y,o={}){ text(ctx,s,x,y,Object.assign({size:12.5,color:LIGHT},o)); }
+function calloutL(ctx,label,px,py,qx,qy){ ctx.beginPath(); ctx.moveTo(px,py+(qy>py?8:-8)); ctx.lineTo(qx,qy);
+  ctx.strokeStyle="rgba(200,207,217,.55)"; ctx.lineWidth=1; ctx.stroke(); ctx.beginPath(); ctx.arc(qx,qy,2.5,0,7); ctx.fillStyle=LIGHT; ctx.fill();
+  lab(ctx,label,px,py,{align:"center"}); }
+// rozbłysk: promienie z kropek
+function burst(ctx,cx,cy,R,color,n=18,a=1){ if(R<=0) return;
+  ctx.save(); ctx.shadowColor=color; ctx.shadowBlur=8;
+  for(let k=0;k<n;k++){ const ang=k/n*Math.PI*2+.13;
+    for(let j=0;j<5;j++){ const r=R*(1-j*.13); ctx.beginPath(); ctx.arc(cx+r*Math.cos(ang),cy+r*Math.sin(ang),Math.max(.8,2.8-j*.45),0,7);
+      ctx.fillStyle=rgba(color,a*(1-j*.18)); ctx.fill(); } }
+  ctx.restore(); }
+
+// ---------- haczyk: pocisk w górę, stuknięcie = wybuch (jedno przejście, bez pętli) ----------
+const SKY=[[8,34],[30,56],[56,40],[78,70],[100,46],[124,30],[146,62],[176,38],[200,52],[226,74],[252,42],[276,58],[300,36],[322,64]];
+function skyline(ctx,yb){ ctx.fillStyle=CITY; SKY.forEach(([x,h],i)=>{ const w=i==SKY.length-1?30:SKY[i+1][0]-x; ctx.fillRect(x,yb-h,w,h); });
+  ctx.fillStyle="rgba(245,192,42,.35)"; SKY.forEach(([x,h],i)=>{ if(i%3==1) for(let y=yb-h+10;y<yb-8;y+=14) ctx.fillRect(x+6,y,4,5); }); }
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const H=259;
+  ctx.save(); ctx.clip(rr(8,8,344,H-16,18)); night(ctx,8,8,344,H-16); skyline(ctx,H-8);
+  if(p<=0){ ctx.setLineDash([2,6]); ctx.strokeStyle="rgba(245,192,42,.6)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(180,H-70); ctx.lineTo(180,118); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(180,110,5,0,7); ctx.fillStyle=GOLD; ctx.shadowColor=GOLD; ctx.shadowBlur=10; ctx.fill(); ctx.shadowBlur=0; }
+  else { const e=1-Math.pow(1-clamp(p,0,1),3);
+    burst(ctx,104,84,58*e,RED,18); burst(ctx,258,74,64*e,GREEN,20); burst(ctx,184,150,44*e,GOLD,16); }
+  ctx.restore(); }
+
+// ---------- sole w płomieniu ----------
+const SALT=[{s:"",n:"Ohne Salz",c:"#AFC2E4",w:"fast farblos"},{s:"Sr",n:"Strontium",c:RED,w:"rot"},{s:"Ba",n:"Barium",c:GREEN,w:"grün"},{s:"Cu",n:"Kupfer",c:BLUE,w:"blau"},{s:"Na",n:"Natrium",c:GOLD,w:"gelb"}];
+const JX=[54,138,222,306], JY=266, FX=180, FB=204;
+function flame(ctx,cx,by,h,w){ const p=new Path2D(); p.moveTo(cx,by-h);
+  p.bezierCurveTo(cx+w*.12,by-h*.62,cx+w*.56,by-h*.42,cx+w*.5,by-h*.14); p.quadraticCurveTo(cx+w*.44,by,cx,by);
+  p.quadraticCurveTo(cx-w*.44,by,cx-w*.5,by-h*.14); p.bezierCurveTo(cx-w*.56,by-h*.42,cx-w*.12,by-h*.62,cx,by-h); return p; }
+function drawSalt(cv,i){ const ctx=setup(cv); if(!ctx) return; const S=SALT[i];
+  ctx.save(); ctx.clip(rr(70,10,220,236,18)); night(ctx,70,10,220,236);
+  ctx.fillStyle="#6B7380"; ctx.fill(rr(FX-14,FB,28,50,4)); ctx.fillStyle="#89909B"; ctx.fill(rr(FX-18,FB,36,8,3));
+  ctx.save(); ctx.shadowColor=S.c; ctx.shadowBlur=i?30:12; ctx.fillStyle=rgba(S.c,i?.9:.45); ctx.fill(flame(ctx,FX,FB,i?160:130,i?78:60)); ctx.restore();
+  ctx.fillStyle=i?mix(S.c,"#FFFFFF",.55):"rgba(220,230,250,.55)"; ctx.fill(flame(ctx,FX,FB,i?82:66,i?34:26));
+  if(i){ ctx.fillStyle="rgba(255,255,255,.8)"; [[-16,150],[12,128],[-6,104],[20,168],[-22,184]].forEach(([dx,y])=>{ ctx.beginPath(); ctx.arc(FX+dx,y,1.6,0,7); ctx.fill(); }); }
+  lab(ctx,"Flamme: "+S.w,FX,28,{align:"center",weight:700,color:i?"#FFFFFF":LIGHT});
+  ctx.restore();
+  JX.forEach((x,k)=>{ const on=i==k+1, M=SALT[k+1];
+    if(on){ ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(rr(x-31,JY-5,62,54,15)); }
+    emboss(ctx,rr(x-26,JY,52,44,12),C.shell,4);
+    ctx.beginPath(); ctx.ellipse(x,JY+30,17,7,0,Math.PI,0); ctx.fillStyle="#F4F3EF"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x+15,JY+9,5,0,7); ctx.fillStyle=M.c; ctx.fill();
+    text(ctx,M.s,x-6,JY+14,{size:14,weight:800,align:"center",color:C.sub});
+    text(ctx,M.n,x,JY+62,{size:13,weight:on?800:600,align:"center",color:on?C.accent:C.ink}); });
+  if(i){ const x=JX[i-1]; arrow(ctx,x,JY-10,lerp(x,FX,.72),FB+30,C.accent,2); }
+}
+
+// ---------- skok elektronu ----------
+const G=286, EX={sr:206,cu:130}, EXX=70, WL={sr:34,cu:19};
+function jumpY(s,E){ if(s<=30) return G; if(s<=45) return lerp(G,E,smooth((s-30)/15)); if(s<=65) return E; if(s<=75) return lerp(E,G,smooth((s-65)/10)); return G; }
+function drawJump(cv,s,cu){ const ctx=setup(cv); if(!ctx) return; const E=cu?EX.cu:EX.sr, col=cu?BLUE:RED;
+  // przełącznik metalu
+  [["Strontium",20,false],["Kupfer",190,true]].forEach(([t,x,v])=>{ const on=v==cu; const p=rr(x,8,150,30,15);
+    if(on){ ctx.fillStyle=C.accent; ctx.fill(p); } else emboss(ctx,p,C.shell,3);
+    text(ctx,"Treppe: "+t,x+75,23,{size:13,weight:700,align:"center",color:on?"#FFFFFF":C.sub}); });
+  // poziomy
+  const others=cu?[206,170]:[150,110];
+  ctx.strokeStyle="rgba(94,104,118,.25)"; ctx.lineWidth=2; ctx.setLineDash([4,5]);
+  others.forEach(y=>{ ctx.beginPath(); ctx.moveTo(30,y); ctx.lineTo(196,y); ctx.stroke(); }); ctx.setLineDash([]);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; for(const y of [G,E]){ ctx.beginPath(); ctx.moveTo(30,y); ctx.lineTo(196,y); ctx.stroke(); }
+  text(ctx,"unterste Stufe",196,G-12,{size:12,align:"right",color:C.sub});
+  text(ctx,"höhere Stufe",196,E-12,{size:12,align:"right",color:C.sub});
+  // ciepło
+  if(s<=45){ const a=s<=30?.35+.65*s/30:1-(s-30)/15; for(const dx of [-16,0,16]) arrow(ctx,EXX+dx,G+38,EXX+dx,G+16,rgba("#E07A3C",clamp(a,0,1)),2.2);
+    text(ctx,"Wärme",EXX+28,G+28,{size:12.5,weight:700,align:"left",color:rgba("#E07A3C",clamp(a,.4,1))}); }
+  // spadek
+  if(s>65){ arrow(ctx,140,E+8,140,G-24,col,2.2); text(ctx,"Fall",148,(E+G)/2-6,{size:12.5,weight:700,color:col}); }
+  // elektron
+  const y=jumpY(s,E); if(s>45&&s<=65){ ctx.beginPath(); ctx.arc(EXX,y,15,0,7); ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fill(); }
+  ctx.beginPath(); ctx.arc(EXX,y,8,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  if(s<=8) callout(ctx,"Elektron",EXX,G-46,EXX,G-9);
+  // fala światła
+  if(s>65){ const x0=214, len=clamp((s-65)/30,0,1)*128, ym=(E+G)/2, wl=cu?WL.cu:WL.sr;
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=2.5; ctx.shadowColor=col; ctx.shadowBlur=6; ctx.beginPath();
+    for(let x=0;x<=len;x+=1){ const yy=ym-10*Math.sin(x/wl*Math.PI*2); x==0?ctx.moveTo(x0+x,yy):ctx.lineTo(x0+x,yy); } ctx.stroke(); ctx.restore();
+    if(len>20) arrow(ctx,x0+len-2,ym+24,x0+len+10,ym+24,col,2);
+    if(s>=80) text(ctx,cu?"blaues Licht":"rotes Licht",278,ym-30,{size:12.5,weight:700,align:"center",color:col}); }
+}
+
+// ---------- niebieski: okno temperatury ----------
+const WIN=[40,62];
+function blueState(t){ return t<WIN[0]?0:t<=WIN[1]?1:2; }
+function drawBlue(cv,t){ const ctx=setup(cv); if(!ctx) return; night(ctx,8,8,344,236);
+  const ty0=200, ty1=36, TY=v=>lerp(ty0,ty1,v/100);
+  ctx.fillStyle="rgba(90,139,200,.35)"; ctx.fillRect(26,TY(WIN[1]),26,TY(WIN[0])-TY(WIN[1]));
+  ctx.fillStyle="#3A4352"; ctx.fill(rr(32,ty1-6,14,ty0-ty1+12,7));
+  ctx.beginPath(); ctx.arc(39,ty0+14,11,0,7); ctx.fillStyle="#E07A3C"; ctx.fill();
+  ctx.fillStyle="#E07A3C"; ctx.fill(rr(35,TY(t),8,ty0-TY(t)+6,4));
+  lab(ctx,"zu heiß",60,TY(88)); lab(ctx,"genau richtig",60,TY((WIN[0]+WIN[1])/2),{weight:700,color:"#9CC0FF"}); lab(ctx,"zu kühl",60,TY(12));
+  const I=t<WIN[0]?.18+.82*smooth(t/WIN[0]):1, w=t>WIN[1]?smooth((t-WIN[1])/30):0, col=t>WIN[1]?"#"+hex(BLUE).map((v,i)=>Math.round(lerp(v,hex("#F3E9C8")[i],w)).toString(16).padStart(2,"0")).join(""):BLUE;
+  burst(ctx,240,118,58+16*I,col,20,clamp(I,0,1));
+  ctx.beginPath(); ctx.arc(240,118,6+6*I,0,7); ctx.fillStyle=rgba(col,I); ctx.fill();
+  const st=blueState(t); lab(ctx,st==0?"blasses Blau":st==1?"reines Blau":w>.6?"Blau überstrahlt":"Blau verblasst",240,216,{align:"center",weight:700,color:st==1?"#9CC0FF":LIGHT});
+}
+
+// ---------- przekrój pocisku ----------
+function stars(ctx,cx,cy,r,n,sz){ for(let k=0;k<n;k++){ const a=k/n*Math.PI*2; ctx.beginPath(); ctx.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),sz,0,7); ctx.fillStyle=k%2?GREEN:RED; ctx.fill(); } }
+function drawShell(cv){ const ctx=setup(cv); if(!ctx) return; const cx=180, cy=98;
+  const ball=new Path2D(); ball.arc(cx,cy,62,0,7); emboss(ctx,ball,C.shell,5);
+  ctx.beginPath(); ctx.arc(cx,cy,54,0,7); ctx.fillStyle=C.cavity; ctx.fill();
+  stars(ctx,cx,cy,41,16,6.5);
+  ctx.beginPath(); ctx.arc(cx,cy,21,0,7); ctx.fillStyle="#6B7380"; ctx.fill();
+  ctx.fillStyle="#4A515C"; ctx.fill(rr(cx-30,cy+64,60,24,8));
+  ctx.strokeStyle="#B07A3A"; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cx,cy+66); ctx.lineTo(cx,cy+22); ctx.stroke();
+  callout(ctx,"Sterne",62,24,cx-29,cy-29);
+  callout(ctx,"Zerlegerladung",284,20,cx+10,cy-8);
+  callout(ctx,"Verzögerungszünder",290,150,cx+3,cy+44);
+  callout(ctx,"Ausstoßladung",82,206,cx-24,cy+80);
+}
+
+// ---------- lot pocisku ----------
+const Y0=262, YT=92, BX=180, TB=75;
+const shellY=s=>{ if(s<=5) return Y0; const f=clamp((s-5)/(TB-5),0,1); return lerp(Y0,YT,1-(1-f)*(1-f)); };
+function flyPhase(s){ return s==0?0:s<12?1:s<TB?2:s<84?3:4; }
+function drawFly(cv,s){ const ctx=setup(cv); if(!ctx) return;
+  ctx.save(); ctx.clip(rr(8,8,344,326,18)); night(ctx,8,8,344,326); ctx.fillStyle="#2B3341"; ctx.fillRect(8,300,344,34);
+  // moździerz
+  ctx.fillStyle="#7A818C"; ctx.fill(rr(BX-15,248,30,58,3)); ctx.fillStyle="#2B3341"; ctx.fillRect(BX-10,250,20,6);
+  calloutL(ctx,"Mörser",86,262,BX-16,272);
+  if(s>=2&&s<14){ const a=1-Math.abs(s-6)/8; ctx.save(); ctx.shadowColor="#F5A03A"; ctx.shadowBlur=20; ctx.beginPath(); ctx.arc(BX,246,10+10*a,0,7); ctx.fillStyle=rgba("#F5A03A",clamp(a,0,1)*.9); ctx.fill(); ctx.restore(); }
+  const y=shellY(s);
+  if(s>5&&s<TB+4){ ctx.setLineDash([2,6]); ctx.strokeStyle="rgba(245,160,58,.55)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(BX,246); ctx.lineTo(BX,Math.max(y+14,YT)); ctx.stroke(); ctx.setLineDash([]); }
+  if(s<TB){ const ball=new Path2D(); ball.arc(BX,y,12,0,7); ctx.fillStyle=C.shell; ctx.fill(ball);
+    if(s>=1){ ctx.beginPath(); ctx.arc(BX,y+12,3,0,7); ctx.fillStyle="#F5A03A"; ctx.fill(); }
+    if(s>0) lab(ctx,"Bombe",BX+22,y,{weight:700}); }
+  else { const f=(s-TB)/(100-TB), R=12+96*(1-Math.pow(1-f,2));
+    if(f<.3){ ctx.save(); ctx.shadowColor="#FFFFFF"; ctx.shadowBlur=24; ctx.beginPath(); ctx.arc(BX,YT,16*(1-f/.3)+4,0,7); ctx.fillStyle=rgba("#FFFFFF",1-f/.3); ctx.fill(); ctx.restore(); }
+    ctx.save(); ctx.shadowBlur=8; for(let k=0;k<16;k++){ const a=k/16*Math.PI*2, c=k%2?GREEN:RED; ctx.shadowColor=c;
+      for(let j=0;j<4;j++){ const r=R*(1-j*.12); ctx.beginPath(); ctx.arc(BX+r*Math.cos(a),YT+r*Math.sin(a),Math.max(.8,3-j*.6),0,7); ctx.fillStyle=rgba(c,1-j*.22); ctx.fill(); } }
+    ctx.restore();
+    if(s>=84) lab(ctx,"Sterne",BX,YT+R+20,{align:"center",weight:700}); }
+  // wskaźnik lontu
+  const left=s<5?1:clamp(1-(s-5)/(TB-5),0,1);
+  lab(ctx,"ZÜNDER",300,32,{size:12,weight:700,align:"center"});
+  ctx.fillStyle="#3A4352"; ctx.fill(rr(268,44,64,10,5));
+  if(left>0){ ctx.fillStyle="#B07A3A"; ctx.fill(rr(268,44,Math.max(10,64*left),10,5)); if(s>=1){ ctx.beginPath(); ctx.arc(268+Math.max(10,64*left)-3,49,4,0,7); ctx.fillStyle="#F5A03A"; ctx.fill(); } }
+  else lab(ctx,"abgebrannt",300,66,{size:12,align:"center"});
+  ctx.restore(); }
+
+// ---------- błysk i huk ----------
+const VS=331, RX0=44, RX1=330, RXd=d=>lerp(RX0,RX1,d/3);
+function drawSound(cv,d){ const ctx=setup(cv); if(!ctx) return; const H=245, gy=184;
+  ctx.save(); ctx.clip(rr(8,8,344,H-16,18)); night(ctx,8,8,344,H-16); ctx.fillStyle="#2B3341"; ctx.fillRect(8,gy,344,H);
+  // widz
+  ctx.fillStyle=LIGHT; ctx.beginPath(); ctx.arc(RX0,gy-42,8,0,7); ctx.fill(); ctx.fill(rr(RX0-8,gy-32,16,32,6));
+  const bx=RXd(d), by=58, t=d*1000/VS;
+  // światło
+  ctx.strokeStyle="rgba(245,215,110,.8)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(RX0+6,gy-46); ctx.stroke();
+  // dźwięk
+  ctx.setLineDash([3,5]); ctx.strokeStyle="rgba(200,207,217,.55)"; ctx.lineWidth=1.5;
+  for(const r of [30,44,58]){ ctx.beginPath(); ctx.arc(bx,by,r,Math.PI*.55,Math.PI*.95); ctx.stroke(); } ctx.setLineDash([]);
+  burst(ctx,bx,by,22,GOLD,14);
+  const lx=clamp(bx,70,290);
+  lab(ctx,"Knall nach ca. "+t.toFixed(1).replace(".",",")+" s",lx,20,{align:"center",weight:700,color:"#FFFFFF"});
+  lab(ctx,"Licht: sofort",RX0+18,gy-14,{color:"#F5D76E",weight:700});
+  // linijka
+  const ry=gy+22; ctx.strokeStyle=LIGHT; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(RX0,ry); ctx.lineTo(RX1,ry); ctx.stroke();
+  for(let k=0;k<=3;k++){ const x=RXd(k); ctx.beginPath(); ctx.moveTo(x,ry-5); ctx.lineTo(x,ry+5); ctx.stroke(); lab(ctx,k?k+" km":"0",x,ry+17,{size:12,align:"center"}); }
+  ctx.beginPath(); ctx.moveTo(bx,by+26); ctx.lineTo(bx,ry); ctx.strokeStyle="rgba(245,192,42,.35)"; ctx.setLineDash([2,4]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(bx,ry,4.5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  ctx.restore(); }
+
+// ---------- ekrany ----------
+let hookP=0, hookRaf=0;
+const hookOn=K.toggle("tg-hook",["Feuerwerk zünden","Von vorn"],on=>animHook(on?1:0));
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); if(target) haptic("success"); return; }
+  const t0=performance.now(); haptic("success");
+  const step=now=>{ const f=clamp((now-t0)/1100,0,1); hookP=f; drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:259,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tippe auf den Himmel zum Zünden"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+const TX_SALT=["Zieh eines der Salze nach oben in die Flamme. Jedes färbt sie anders. Auf den Gläsern stehen die Kürzel der Metalle: Sr, Ba, Cu, Na.",
+  "Strontium leuchtet rot. Damit macht man rote Sterne.",
+  "Barium gibt Grün. Sterne mit Barium blitzen grün auf.",
+  "Kupfer gibt Blau, aber nur in der passenden Verbindung und in nicht zu heißer Flamme. Sonst leuchtet es eher blaugrün.",
+  "Natrium leuchtet gelb. Es gibt goldene und gelbe Sterne."];
+function updSalt(){ const i=+$("sl-salt").value; $("ro-salt").textContent=i?`${SALT[i].n} · ${SALT[i].w}`:"Ohne Salz";
+  $("tx-salt").textContent=TX_SALT[i]; drawSalt($("cv-salt"),i); }
+K.hot("cv-salt",[...JX.map((x,k)=>({x:x-32,y:JY-8,w:64,h:84,pull:{axis:"y",dist:-18,fn:()=>setRange("sl-salt",k+1)},
+    hides:k==0?["sl-salt"]:undefined,hint:k==0?"Zieh ein Salz nach oben in die Flamme":undefined})),
+  {x:70,y:10,w:220,h:236,tap:()=>setRange("sl-salt",0),hint:"Tippe auf die Flamme, um sie zu reinigen"}]);
+K.bind("sl-salt",updSalt); K.onShow["s-salt"]=updSalt;
+
+const TX_JUMP=["Das Elektron sitzt auf der untersten Stufe. Die Flamme liefert Wärme. Wisch nach rechts.",
+  "Die Wärme hebt das Elektron auf eine höhere Stufe. Halb oben kann es nicht stehen. Zwischen den Stufen kann ein Elektron einfach nicht sein.",
+  "Das Atom ist angeregt: Es hat überschüssige Energie. Lange hält es das nicht aus.",
+  "Das Elektron fällt zurück und gibt die Energie als Lichtportion ab. Die Farbe hängt von der Höhe des Falls ab."];
+function jumpPhase(s){ return s<=30?0:s<=45?1:s<=65?2:3; }
+let lastJ=-1;
+function updJump(){ const s=+$("sl-jump").value, cu=metalCu(), ph=jumpPhase(s);
+  $("ro-jump").textContent=["1 · Wärme","2 · Sprung nach oben","3 · Atom angeregt","4 · Fall und Licht"][ph];
+  $("tx-jump").textContent= ph==3 ? (cu?"Die Kupfer-Treppe ist hoch: großer Fall, viel Energie auf einmal. Es entsteht blaues Licht.":"Die Strontium-Treppe ist niedrig: kleiner Fall, wenig Energie. Es entsteht rotes Licht.")+" Vereinfacht: Oft leuchten kleine Atomgruppen, aber das Prinzip ist dasselbe. Tippe oben auf den Schalter zum Vergleichen." : TX_JUMP[ph];
+  if(lastJ>=0&&ph!=lastJ) haptic("selection"); lastJ=ph; drawJump($("cv-jump"),s,cu); }
+const metalCu=K.toggle("tg-metal",["Kupfer-Treppe zeigen","Strontium-Treppe zeigen"],()=>updJump());
+K.hot("cv-jump",[{x:20,y:4,w:150,h:38,tap:()=>{ if(metalCu()) $("tg-metal").click(); },hides:["tg-metal"],hint:"Tippe auf Strontium oder Kupfer"},
+  {x:190,y:4,w:150,h:38,tap:()=>{ if(!metalCu()) $("tg-metal").click(); }},
+  {x:0,y:44,w:360,h:287,drag:{slider:"sl-jump",axis:"x"},hides:["sl-jump"],hint:"Wisch nach rechts"}]);
+K.bind("sl-jump",updJump); K.onShow["s-jump"]=updJump;
+
+let lastB=-1;
+function updBlue(){ const t=+$("sl-temp").value, st=blueState(t);
+  $("ro-blue").textContent="Flamme: "+["zu kühl","genau richtig","zu heiß"][st];
+  $("tx-blue").textContent=["Zu kühl. Das Blau ist blass.",
+    "Genau richtig. Ein reines, kräftiges Blau. Dieser Bereich ist eng.",
+    "Zu heiß. Die Kupferverbindung zerfällt, und anderes Licht überstrahlt das Blau."][st];
+  if(lastB>=0&&st!=lastB) haptic("selection"); lastB=st; drawBlue($("cv-blue"),t); }
+K.hot("cv-blue",[{x:0,y:0,w:360,h:252,drag:{slider:"sl-temp",axis:"x"},hides:["sl-temp"],hint:"Wisch nach rechts: heißer"}]);
+K.bind("sl-temp",updBlue); K.onShow["s-blue"]=updBlue;
+
+let lastF=-1;
+function updFly(){ const s=+$("sl-fly").value, ph=flyPhase(s), h=Math.round((Y0-shellY(Math.min(s,TB)))/(Y0-YT)*300/10)*10;
+  $("ro-fly").textContent=["Im Rohr","Start","Flug · "+h+" m","Knall · ca. 300 m","Sterne fliegen"][ph];
+  $("tx-fly").textContent=["Die Bombe steckt im Mörser. Zieh sie mit dem Finger nach oben.",
+    "Die Ausstoßladung verbrennt, und das Gas drückt die Bombe aus dem Rohr. Der Zünder innen brennt schon.",
+    "Die Bombe steigt und wird langsamer. Der Zünder innen brennt und misst die Flugzeit.",
+    "Die Glut hat die Zerlegerladung erreicht. Die Bombe platzt nahe dem höchsten Punkt.",
+    "Die Sterne fliegen auseinander und leuchten in der Farbe ihrer Metalle."][ph];
+  if(lastF>=0&&ph!=lastF) haptic(ph==3?"success":"selection"); lastF=ph; drawFly($("cv-fly"),s); }
+K.hot("cv-fly",[{x:8,y:8,w:344,h:326,drag:{slider:"sl-fly",axis:"y",invert:true},hides:["sl-fly"],hint:"Zieh die Bombe mit dem Finger nach oben"}]);
+K.bind("sl-fly",updFly); K.onShow["s-shell"]=()=>drawShell($("cv-shell")); K.onShow["s-fly"]=updFly;
+
+function updSound(){ const n=+$("sl-dist").value, d=n/10, t=d*1000/VS, ds=d.toFixed(1).replace(".",","), ts=t.toFixed(1).replace(".",",");
+  $("ro-sound").textContent=d<1?`Entfernung: ${n*100} m`:`Entfernung: ${ds} km`;
+  $("tx-sound").textContent=`Den Blitz siehst du sofort. Der Knall kommt nach ca. ${ts} s.`+(d<=.5?" Aus der Nähe kommen Blitz und Knall fast zugleich.":d>=2?" Du kannst in Ruhe die Sekunden zählen.":"");
+  drawSound($("cv-sound"),d); }
+K.hot("cv-sound",[{x:0,y:0,w:360,h:245,drag:{slider:"sl-dist",axis:"x"},hides:["sl-dist"],hint:"Schieb die Explosion zur Seite"}]);
+K.bind("sl-dist",updSound); K.onShow["s-sound"]=updSound;
+
+K.start();
+</script>
+</body></html>

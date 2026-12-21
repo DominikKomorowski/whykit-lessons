@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Rauchmelder</title>
+<script type="application/json" id="meta">{"number":24,"slug":"smoke-detector","title":{"pl":"Czujka dymu","en":"Smoke detector","de":"Rauchmelder"},"release_date":"2026-12-21","icon":"smoke.fill","category":"Zuhause","tell":"Ein Rauchmelder kann schon beim Duschdampf piepsen, taugt aber nicht gegen Kohlenmonoxid."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #024 · Zuhause</p>
+  <h1>Wie funktioniert ein Rauchmelder?</h1>
+  <p>Dir brennt ein Toast an. Es gibt kein Feuer, aber das runde Gerät an der Decke fängt an, ohrenbetäubend zu piepsen.</p>
+  <p>Das Spannendste: Innen sitzt ein winziger Lichtsensor (eine Fotodiode). Solange kein Rauch da ist, sitzt er im Dunkeln. Wie kann Rauch ihn wecken?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Küche: Aus dem Toaster steigt Rauch auf, und der Melder an der Decke piepst"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Die Fotodiode sitzt in einer dunklen Kammer des Melders. Was passiert, wenn Toastrauch hineinzieht?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Der Rauch erwärmt die Fotodiode, und die Wärme löst den Alarm aus</button>
+    <button class="opt" data-i="1">Der Rauch verdeckt den Strahl, der sonst auf die Fotodiode fällt</button>
+    <button class="opt" data-i="2">Rauchteilchen werfen Licht auf die Fotodiode im Dunkeln</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen darauf zurück, wenn du Rauch in den Melder lässt.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-chamber" hidden>
+  <h2>Die dunkle Kammer</h2>
+  <p>Der Melder ist das ganze Gerät an der Decke. Der optische Rauchmelder ist eine der zwei wichtigsten Arten. Innen hat er eine kleine, dunkle Kammer.</p>
+  <p>Um die Kammer stehen schräg gestellte Wände, ein sogenanntes Labyrinth. Es lässt Rauch hinein, hält aber das Zimmerlicht ab.</p>
+  <div class="card"><canvas id="cv-chamber" data-h="0.98" aria-label="Querschnitt der Melderkammer: LED, Strahl, Fotodiode an der Seite und Labyrinth ringsum"></canvas></div>
+  <button class="chip" id="tg-maze" aria-pressed="false">Labyrinth abnehmen</button>
+  <p class="sub" id="tx-maze" style="margin-top:12px;min-height:4.5em"></p>
+  <p>An der Seite der Kammer leuchtet eine LED, also ein winziges Lämpchen. Oft leuchtet sie im Infrarot: Licht, das das Auge nicht sieht.</p>
+  <p>Die Fotodiode ist ein Sensor, der Licht in Strom umwandelt. Sie sitzt seitlich und nicht gegenüber der LED. In sauberer Luft läuft der Strahl an ihr vorbei und trifft auf die dunkle Wand gegenüber.</p>
+  <p class="note">Der Strahl ist in der Zeichnung orange, damit man ihn sieht. In Wirklichkeit ist er oft unsichtbar.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>Rauch lenkt das Licht zur Seite</h2>
+  <p>Im Rauch schweben neben Gasen auch Teilchen: winzige Stücke Ruß und andere Verbrennungsreste.</p>
+  <p>Teilchen im Strahl streuen das Licht, sie werfen es also in alle Richtungen. Ein Teil trifft die Fotodiode. Übersteigt ihr Signal einen festen Wert (die Schwelle), löst der Melder Alarm aus.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Rauchteilchen werfen das Licht der LED auf die Fotodiode, die sonst im Dunkeln liegt." data-no="Dein Tipp: „{typ}“. Die Fotodiode sitzt außerhalb des Strahls im Dunkeln. Erst die Rauchteilchen werfen Licht auf sie. Sieh es dir in der Zeichnung an." data-no0="Dein Tipp: „{typ}“. Ein optischer Melder misst keine Wärme. Die Fotodiode sitzt im Dunkeln, und Rauchteilchen werfen Licht auf sie. Sieh es dir in der Zeichnung an." data-no1="Dein Tipp: „{typ}“. Der Strahl fällt gar nicht auf die Fotodiode, also gibt es nichts zu verdecken. Die Rauchteilchen werfen von der Seite Licht auf sie. Sieh es dir in der Zeichnung an."></div>
+  <div class="card"><canvas id="cv-scatter" data-h="1.0" aria-label="Eine Rauchwolke zieht in die Kammer, Teilchen werfen LED-Licht auf die Fotodiode"></canvas></div>
+  <div class="center"><span class="readout" id="ro-scatter">Signal: 0 % (Schwelle 100 %)</span></div>
+  <input type="range" id="sl-scatter" min="0" max="100" step="1" value="0" aria-label="Position der Rauchwolke">
+  <div class="scale"><span>Rauch fern</span><span>am Melder</span><span>in der Kammer</span></div>
+  <p class="sub" id="tx-scatter" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Die Zeichnung ist vereinfacht: In Wirklichkeit sind die Teilchen viel kleiner und sehr zahlreich.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-ion" hidden>
+  <h2>Die zweite Methode: Ionen</h2>
+  <p>Die andere Hauptart ist der Ionisationsmelder. In seiner Kammer sind zwei Metallplatten unter Spannung und ein kleines bisschen Americium (ein Element, das von selbst Strahlung aussendet).</p>
+  <p>Die Strahlung lädt Luftmoleküle elektrisch auf. Solche geladenen Teilchen heißen Ionen. Sie wandern zu den Platten, deshalb fließt durch die Kammer ein schwacher Strom.</p>
+  <div class="card"><canvas id="cv-ion" data-h="0.92" aria-label="Ionisationskammer: Platten, Ionen, Rauchteilchen und Strommessgerät"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ion">Strom: 100 % (Schwelle 60 %)</span></div>
+  <input type="range" id="sl-ion" min="0" max="100" step="1" value="0" aria-label="Rauchmenge in der Kammer">
+  <div class="scale"><span>saubere Luft</span><span>wenig Rauch</span><span>viel Rauch</span></div>
+  <p class="sub" id="tx-ion" style="margin-top:12px;min-height:5em"></p>
+  <p>Der Rauch fängt Ionen ein, und der Strom wird schwächer. Fällt er unter die Schwelle, löst der Melder Alarm aus. Hier ist es umgekehrt wie beim optischen Melder: Dort löst mehr Licht den Alarm aus, hier weniger Strom.</p>
+  <p class="sub">Americium sendet zwei Arten von Strahlung aus. Die erste (Alpha) stoppen schon eine Luftschicht und das Kunststoffgehäuse. Die zweite (Gamma) ist schwach, und es ist so wenig Americium da, dass ein funktionierender Melder nicht gefährlich ist. Die Kammer sollte man trotzdem nicht öffnen.</p>
+  <details><summary>Mehr dazu: welche Art für welchen Brand</summary><div>
+    <p>Offenes Feuer erzeugt sehr feine Teilchen, kleiner als 0,3 Mikrometer (ein Mikrometer ist ein Tausendstel Millimeter). Auf solchen Rauch reagiert der Ionisationsmelder besser.</p>
+    <p>Ein Schwelbrand ohne Flamme erzeugt größere Teilchen, von 0,3 bis 10 Mikrometern. Auf solchen Rauch reagiert der optische Melder besser.</p>
+    <p>Im Melder sind etwa 0,3 Mikrogramm Americium (ein Mikrogramm ist ein millionstel Gramm).</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-false" hidden>
+  <h2>Toast und Dusche</h2>
+  <p>Der Melder prüft nicht, woher die Teilchen kommen. Es zählt nur, was in seiner Kammer passiert.</p>
+  <div class="card"><canvas id="cv-false" data-h="0.86" aria-label="Melderkammer mit Rauchteilchen oder Wassertröpfchen, in beiden Fällen Alarm"></canvas></div>
+  <button class="chip" id="tg-src" aria-pressed="false">Duschdampf zeigen</button>
+  <p class="sub" id="tx-false" style="margin-top:12px;min-height:3.5em"></p>
+  <p>Ein verbrannter Toast erzeugt echten Rauch, also tut der Melder, wofür er gebaut ist. Der Dunst über der Dusche besteht aus feinen Wassertröpfchen. Auch sie streuen Licht, deshalb kann der Melder sie für Rauch halten.</p>
+  <p>Deshalb rät die britische Feuerwehr, keinen Rauchmelder in Küche oder Bad zu montieren. In der Küche eignet sich besser ein Hitzemelder (er reagiert auf hohe Temperatur, nicht auf Rauch).</p>
+  <p>Dieselbe Feuerwehr rät außerdem, den Melder unabhängig vom Ort jeden Monat zu prüfen, zum Beispiel mit der Testtaste.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-co" hidden>
+  <h2>Kohlenmonoxid ist etwas anderes</h2>
+  <p>Kohlenmonoxid (CO) ist ein giftiges Gas ohne Farbe und Geruch. Ein Rauchmelder ist nicht dafür gebaut, es zu erkennen.</p>
+  <div class="card"><canvas id="cv-co" data-h="0.8" aria-label="Rauchmelder und CO-Melder in einem Zimmer mit Kohlenmonoxid"></canvas></div>
+  <button class="chip" id="tg-co" aria-pressed="false">CO hereinlassen</button>
+  <p class="sub" id="tx-co" style="margin-top:12px;min-height:4.5em"></p>
+  <p>Kohlenmonoxid entsteht, wenn etwas unvollständig verbrennt, zum Beispiel in einem defekten Ofen oder einer defekten Therme. Es sind einzelne Gasmoleküle in der Luft, ohne Teilchen, die wie Rauch Licht streuen würden.</p>
+  <p>Für Kohlenmonoxid gibt es einen eigenen Melder mit elektrochemischem Sensor. Er arbeitet ein bisschen wie eine kleine Batterie: CO reagiert darin und erzeugt Strom. Je mehr CO, desto mehr Strom. Es gibt auch Geräte mit beiden Sensoren in einem Gehäuse.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Rauchmelder funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Insekt in der Kammer</h2>
+  <p>Durch einen Spalt ist ein kleines Insekt in die Kammer des optischen Melders gekrochen und im Strahl der LED sitzen geblieben. Was kann passieren?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Nichts, weil das Insekt weder Rauch noch Wärme abgibt</button>
+    <button class="opt">Alarm, weil das Insekt Licht auf die Fotodiode wirft</button>
+    <button class="opt">Nichts, weil das Insekt die Fotodiode vom Licht abschirmt</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Melder weiß nicht, was im Strahl ist. Das Insekt wirft LED-Licht zur Seite, auch auf die Fotodiode, und kann so ohne Rauch Alarm auslösen." data-no="Der Melder sucht weder Rauch noch Wärme, sondern Licht auf der Fotodiode. Ein Insekt im Strahl wirft Licht zur Seite, auch auf die Fotodiode, und kann Alarm auslösen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Folie am Melder</h2>
+  <p>Beim Streichen der Decke hat jemand den Melder dicht mit Folie abgeklebt und vergessen, sie abzunehmen. Was ändert das?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Rauch kommt nicht hinein, der Melder kann stumm bleiben</button>
+    <button class="opt">Nichts, weil der Melder Rauch durch dünne Folie merkt</button>
+    <button class="opt">Er warnt früher, weil sich Rauch unter der Folie sammelt</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Teilchen müssen durch das Labyrinth in die Kammer und in den Strahl. Die Folie versperrt ihnen den Weg, also erkennt der Melder bei einem Brand womöglich nichts." data-no="Der Melder reagiert nur auf das, was in seiner Kammer ist. Dichte Folie lässt keinen Rauch ins Labyrinth, also kann er bei einem Brand stumm bleiben."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Zwei Zimmer</h2>
+  <p>In zwei Zimmern hängen gleiche Ionisationsmelder. Im ersten ist der Strom in der Kammer voll, im zweiten deutlich schwächer. Wo ist Rauch?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Im ersten, weil Rauch den Stromfluss erleichtert</button>
+    <button class="opt">Unklar, weil der Strom nur vom Licht abhängt</button>
+    <button class="opt">Im zweiten, weil Rauchteilchen Ionen einfangen</button>
+  </div>
+  <div class="fb" hidden data-ok="Ionen bleiben an Rauchteilchen hängen und transportieren keinen Strom mehr. Schwächerer Strom heißt: Rauch in der Kammer." data-no="Ein Ionisationsmelder nutzt kein Licht, und Rauch hilft dem Strom nicht. Die Teilchen fangen Ionen ein, also wird der Strom dort schwächer, wo Rauch ist: im zweiten Zimmer."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Stilles Schlafzimmer</h2>
+  <p>Im Schlafzimmer hängt nur ein Rauchmelder, und er schweigt. Im selben Zimmer läuft ein defekter Gasofen, der nicht qualmt. Was folgt aus der Stille?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Kein CO da, sonst hätte der Melder sicher gepiepst</button>
+    <button class="opt">Nichts über CO, denn ein Rauchmelder erkennt es nicht</button>
+    <button class="opt">Der Melder ist kaputt, er müsste den Ofen bemerken</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein Rauchmelder reagiert auf Teilchen, die Licht streuen. CO ist ein Gas ohne Teilchen, also sagt die Stille nichts darüber. Dafür braucht es einen eigenen Melder." data-no="Ein Rauchmelder reagiert auf Teilchen, die Licht streuen, und CO ist ein Gas ohne Teilchen. Die Stille heißt weder, dass kein CO da ist, noch dass er kaputt ist. Nötig ist ein eigener CO-Melder."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Fotodiode gegenüber</h2>
+  <p>Jemand baut einen optischen Melder und setzt die Fotodiode direkt gegenüber der LED, mitten in den Strahl. Was ist daran falsch?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Licht trifft sie immer, auch ohne Rauch</button>
+    <button class="opt">Dann kommt kein Rauch mehr in die Kammer</button>
+    <button class="opt">Die LED hört auf, im Infrarot zu leuchten</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Fotodiode an der Seite liegt im Dunkeln, bis Rauch Licht auf sie wirft. Gegenüber bekommt sie ständig Licht, und saubere Luft lässt sich schwer von Rauch unterscheiden." data-no="LED und Labyrinth funktionieren genauso. Das Problem: Gegenüber bekommt die Fotodiode ständig Licht, auch ohne Rauch. Seitlich ist sie dunkel, bis Rauch Licht auf sie wirft."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Einer beliebten Erzählung nach wurde der Ionisationsmelder zufällig entdeckt. Ende der 1930er-Jahre versuchte der Schweizer Physiker Walter Jaeger, einen Sensor für Giftgas zu bauen. Kleine Gasmengen änderten die Anzeige nicht. Enttäuscht zündete er sich eine Zigarette an und bemerkte, dass der Strom im Gerät gesunken war. Das war der Zigarettenrauch.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Rauchmelder hat keine Geheimnisse mehr vor dir."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Der optische Melder hat eine dunkle Kammer mit LED und einer seitlich sitzenden Fotodiode. Das Labyrinth lässt Rauch hinein, aber kein Zimmerlicht.</li>
+    <li>Rauchteilchen streuen Licht auf die Fotodiode. Übersteigt das Signal die Schwelle, piepst der Melder. Wassertröpfchen aus der Dusche oder ein Insekt im Strahl lenken ebenfalls Licht ab und können ihn ebenso auslösen.</li>
+    <li>Der Ionisationsmelder misst den Ionenstrom zwischen Platten. Rauch fängt Ionen ein, der Strom wird schwächer, und das löst den Alarm aus.</li>
+    <li>Kohlenmonoxid ist ein Gas ohne Farbe und Geruch, ohne Teilchen. Ein Rauchmelder ist nicht dafür gebaut. Dafür gibt es einen eigenen Melder mit elektrochemischem Sensor.</li>
+    <li>In Küche und Bad kann ein Rauchmelder ohne Brand piepsen (Toast, Dampf). In der Küche ist ein Hitzemelder besser. Jeden Monat lohnt ein Druck auf die Testtaste.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Zwei Hauptarten von Meldern; optisch (Infrarot, sichtbares oder UV-Licht, oft mit LED, Streuung am Rauch), Ionisation (etwa 0,3 µg Americium, Ionen haften an Teilchen, Strom sinkt), Teilchengrößen 0,01–0,3 µm und 0,3–10 µm, welche Art für welchen Brand, Ionisationsmelder geben häufiger Fehlalarme, optische sind nahe der Küche weniger anfällig, in der Küche besser ein Hitzemelder, Alphastrahlung von Americium wird von Luft oder Gehäuse gestoppt, schwaches Gamma, keine nennenswerte Gefahr, monatlicher Tastentest (NFPA), Geschichte von Walter Jaeger: https://en.wikipedia.org/wiki/Smoke_detector</p>
+    <p>Infrarot-LED, Fotodiode, die Kammer hält Umgebungslicht ab und lässt Rauch ein: https://patents.google.com/patent/US6778091</p>
+    <p>Dunkle Kammer mit Labyrinth, Sensor außerhalb des Strahls, Alarm beim Überschreiten der Schwelle: https://patents.google.com/patent/US5400014</p>
+    <p>LED und Empfänger so angeordnet, dass Licht nicht direkt auf den Empfänger fällt; Rauch streut das Licht; auch ein Insekt in der Kammer streut es: https://patents.google.com/patent/US5642099</p>
+    <p>Rauch besteht aus in der Luft schwebenden Teilchen und Gasen: https://en.wikipedia.org/wiki/Smoke</p>
+    <p>Dampf aus Küche oder Bad kann beim optischen Melder einen Fehlalarm auslösen: https://patents.google.com/patent/US8232885</p>
+    <p>Sichtbarer „Dampf“ ist ein Nebel aus Wassertröpfchen: https://en.wikipedia.org/wiki/Steam</p>
+    <p>Britische Feuerwehr (Hertfordshire): keinen Rauchmelder in Küche oder Bad montieren (Dünste, Dampf), ihn monatlich prüfen: https://www.hertfordshire.gov.uk/services/fire-and-rescue/home-fire-safety/</p>
+    <p>Dampf kann einen Rauchmelder auslösen: https://www.northyorksfire.gov.uk/business-safety/reducing-false-alarms/common-causes/</p>
+    <p>Ein Hitzemelder reagiert auf Temperatur: https://en.wikipedia.org/wiki/Heat_detector</p>
+    <p>Kohlenmonoxid: Gas ohne Farbe und Geruch aus unvollständiger Verbrennung; CO- und Rauchmelder sind getrennte Geräte; der elektrochemische Sensor arbeitet wie eine Brennstoffzelle; Kombimelder: https://en.wikipedia.org/wiki/Carbon_monoxide_detector</p>
+    <p>Quellen von Kohlenmonoxid zu Hause (defekte Öfen, Heizgeräte): https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const BEAM="rgba(224,122,60,.55)", SMOKE="#6E7480", DROP="#5A8BC8";
+// stały „losowy” rozkład punktów
+function rand(seed){ let s=seed; return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function circ(x,y,r){ const p=new Path2D(); p.arc(x,y,r,0,Math.PI*2); return p; }
+
+// ---------- części wspólne: komora optyczna ----------
+// G: {cx,cy,R,W} — R promień wnętrza, W grubość labiryntu
+function chamberGeo(cx,cy,R,W){ return {cx,cy,R,W, led:{x:cx-R+10,y:cy}, trap:{x:cx+R-6,y:cy}, pd:{x:cx,y:cy+R-12}}; }
+function drawMaze(ctx,G,on){ if(!on) return; const n=18;
+  ctx.strokeStyle="#9AA2AC"; ctx.lineWidth=5; ctx.lineCap="round";
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, b=a+0.2;
+    ctx.beginPath(); ctx.moveTo(G.cx+(G.R+3)*Math.cos(a),G.cy+(G.R+3)*Math.sin(a)); ctx.lineTo(G.cx+(G.R+G.W)*Math.cos(b),G.cy+(G.R+G.W)*Math.sin(b)); ctx.stroke(); } }
+function drawChamberBase(ctx,G,maze){
+  ctx.fillStyle="#E4E8EE"; ctx.fill(circ(G.cx,G.cy,G.R+G.W+6));
+  ctx.fillStyle=C.cavity; ctx.fill(circ(G.cx,G.cy,G.R));
+  drawMaze(ctx,G,maze);
+  // dioda
+  emboss(ctx,rr(G.led.x-12,G.led.y-9,18,18,5),C.darkpart,2);
+  ctx.fillStyle=C.hot; ctx.fill(rr(G.led.x+4,G.led.y-5,5,10,2));
+  // pochłaniacz promienia
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(G.trap.x-4,G.trap.y-12,8,24,3)); }
+function drawPD(ctx,G,lit){
+  emboss(ctx,rr(G.pd.x-11,G.pd.y-4,22,16,4),C.darkpart,2);
+  ctx.fillStyle=lit>0?`rgba(224,122,60,${.35+.65*clamp(lit,0,1)})`:"#3B4350"; ctx.fill(rr(G.pd.x-7,G.pd.y-6,14,5,2)); }
+function drawBeam(ctx,G){ ctx.strokeStyle=BEAM; ctx.lineWidth=7; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(G.led.x+9,G.led.y); ctx.lineTo(G.trap.x-4,G.trap.y); ctx.stroke(); }
+function status(ctx,s,alarm){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=alarm?C.bad:C.edge; ctx.fill();
+  text(ctx,s.toUpperCase(),30,14,{size:12.5,weight:700,color:alarm?C.bad:C.ink}); }
+function soundWaves(ctx,x,y,col){ ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.lineCap="round";
+  for(const r of [10,18]){ ctx.beginPath(); ctx.arc(x,y,r,-0.6,0.6); ctx.stroke(); } }
+
+// ---------- haczyk (statyczny) ----------
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  ctx.fillStyle="#E4E8EE"; ctx.fillRect(0,0,360,22);
+  // czujka na suficie
+  emboss(ctx,rr(130,20,100,22,11),C.shell,4);
+  ctx.beginPath(); ctx.arc(208,31,3.5,0,7); ctx.fillStyle=C.bad; ctx.fill();
+  for(const x of [146,156,166]){ ctx.fillStyle="rgba(94,104,118,.35)"; ctx.fillRect(x,28,5,6); }
+  // fale dźwięku
+  ctx.save(); ctx.translate(0,0); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  ctx.save(); ctx.translate(360,0); ctx.scale(-1,1); soundWaves(ctx,240,31,C.bad); ctx.restore();
+  // blat
+  ctx.fillStyle="#D9DEE5"; ctx.fill(rr(20,222,320,12,4));
+  // toster
+  emboss(ctx,rr(118,162,124,60,20),C.shell,6);
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(144,158,22,8,3)); ctx.fill(rr(194,158,22,8,3));
+  ctx.fillStyle="#5B3E28"; ctx.fill(rr(147,140,16,22,4)); ctx.fill(rr(197,140,16,22,4));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(240,184,14,8,3));
+  // dym: smugi i drobiny
+  ctx.strokeStyle="rgba(110,116,128,.45)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(const [x,dx] of [[155,-14],[205,12],[180,0]]){ ctx.beginPath(); ctx.moveTo(x,136);
+    ctx.bezierCurveTo(x+dx-14,112,x+dx+16,92,x+dx,70); ctx.bezierCurveTo(x+dx-12,58,x+dx+4,52,x+dx*0.5,46); ctx.stroke(); }
+  const r=rand(7); ctx.fillStyle="rgba(90,96,108,.55)";
+  for(let i=0;i<34;i++){ const y=50+r()*86, x=180+(r()-.5)*(30+ (136-y)*0.9); ctx.beginPath(); ctx.arc(x,y,1.4+r()*1.4,0,7); ctx.fill(); }
+  callout(ctx,"Melder",70,64,132,34);
+  callout(ctx,"Toastrauch",300,92,214,96);
+}
+
+// ---------- komora i labirynt ----------
+const GC=chamberGeo(180,178,96,26);
+function drawChamber(cv,removed){ const ctx=setup(cv); if(!ctx) return; const G=GC;
+  status(ctx,removed?"Fotodiode: Zimmerlicht":"Fotodiode: dunkel",removed);
+  drawChamberBase(ctx,G,!removed);
+  drawBeam(ctx,G);
+  // światło z pokoju: lampa po lewej na dole
+  const L={x:30,y:322}; ctx.fillStyle="#F3C75B"; ctx.fill(circ(L.x,L.y,9));
+  ctx.strokeStyle="#E3B23C"; ctx.lineWidth=2; for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; ctx.beginPath(); ctx.moveTo(L.x+12*Math.cos(a),L.y+12*Math.sin(a)); ctx.lineTo(L.x+16*Math.cos(a),L.y+16*Math.sin(a)); ctx.stroke(); }
+  const targets=[{x:G.pd.x-6,y:G.pd.y-6},{x:G.pd.x,y:G.pd.y-6},{x:G.pd.x+6,y:G.pd.y-6}];
+  const outer=G.R+G.W+2;
+  targets.forEach((t,i)=>{ const sx=L.x+14, sy=L.y-8-i*6;
+    let ex=t.x, ey=t.y;
+    if(!removed){ // zatrzymaj na zewnętrznej krawędzi labiryntu
+      const dx=t.x-sx, dy=t.y-sy; let lo=0,hi=1; for(let k=0;k<30;k++){ const m=(lo+hi)/2; const px=sx+dx*m, py=sy+dy*m; if(Math.hypot(px-G.cx,py-G.cy)>outer) lo=m; else hi=m; }
+      ex=sx+dx*lo; ey=sy+dy*lo; }
+    ctx.strokeStyle="rgba(227,178,60,.85)"; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.stroke(); ctx.setLineDash([]);
+    if(!removed){ ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(ex-4,ey-4); ctx.lineTo(ex+4,ey+4); ctx.moveTo(ex+4,ey-4); ctx.lineTo(ex-4,ey+4); ctx.stroke(); } });
+  drawPD(ctx,G,removed?1:0);
+  callout(ctx,"LED",62,44,G.led.x-4,G.led.y-10);
+  callout(ctx,"Strahl",250,44,G.cx+30,G.cy-4);
+  if(!removed) callout(ctx,"Labyrinth",318,92,G.cx+(G.R+G.W*0.6)*Math.cos(-0.6),G.cy+(G.R+G.W*0.6)*Math.sin(-0.6));
+  callout(ctx,"Fotodiode",300,336,G.pd.x+10,G.pd.y+8);
+  callout(ctx,"Dunkle Wand",306,268,G.trap.x+2,G.trap.y+12);
+  text(ctx,"Zimmerlicht",48,346,{size:12,color:C.sub});
+}
+
+// ---------- rozpraszanie: chmura dymu ----------
+const GS=chamberGeo(226,170,92,22), CLOUD_R=46, CLOUD_X0=62, CLOUD_X1=GS.cx, CLOUD_Y=GS.cy;
+const PARTS=(()=>{ const r=rand(11), a=[]; while(a.length<70){ const x=(r()*2-1)*CLOUD_R, y=(r()*2-1)*CLOUD_R; if(Math.hypot(x,y)<CLOUD_R) a.push({x,y,s:1.3+r()*1.4}); } return a; })();
+function scatterState(v){ const cx=lerp(CLOUD_X0,CLOUD_X1,v/100); const G=GS; const hits=[]; let inside=0;
+  for(const p of PARTS){ const x=cx+p.x, y=CLOUD_Y+p.y;
+    const inC=Math.hypot(x-G.cx,y-G.cy)<G.R-4, inBeam=Math.abs(y-G.cy)<6 && x>G.led.x+10 && x<G.trap.x-6;
+    if(inC) inside++; if(inC&&inBeam) hits.push({x,y}); }
+  // sygnał rośnie z liczbą drobin w komorze; światło odbijają te w promieniu
+  const sig=hits.length?inside/IN_THR:0; return {cx,hits,sig,alarm:sig>=THR_S}; }
+const THR_S=1, IN_THR=PARTS.length*.45;
+function drawScatter(cv,v){ const ctx=setup(cv); if(!ctx) return; const G=GS, st=scatterState(v);
+  status(ctx,st.alarm?"Alarm!":"Stille",st.alarm);
+  drawChamberBase(ctx,G,true);
+  drawBeam(ctx,G);
+  // chmura
+  ctx.fillStyle="rgba(110,116,128,.16)";
+  for(const [dx,dy,r] of [[0,0,CLOUD_R],[-24,-14,26],[22,-18,24],[18,20,26],[-20,22,22]]) ctx.fill(circ(st.cx+dx,CLOUD_Y+dy,r));
+  ctx.fillStyle="rgba(80,86,98,.75)";
+  for(const p of PARTS){ ctx.beginPath(); ctx.arc(st.cx+p.x,CLOUD_Y+p.y,p.s,0,7); ctx.fill(); }
+  // rozproszone światło
+  st.hits.forEach((h,i)=>{ ctx.fillStyle=C.hot; ctx.beginPath(); ctx.arc(h.x,h.y,3,0,7); ctx.fill();
+    if(i%Math.ceil(st.hits.length/6)) return;
+    arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6);
+    ctx.strokeStyle="rgba(224,122,60,.5)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(h.x,h.y-4); ctx.lineTo(h.x+(h.x<G.cx?-12:12),h.y-18); ctx.stroke(); });
+  drawPD(ctx,G,st.sig/THR_S);
+  if(st.alarm) soundWaves(ctx,96,14,C.bad);
+  // pasek sygnału
+  const bx=60,bw=240,by=318; text(ctx,"FOTODIODE",8,by+8,{size:12,weight:700,color:C.sub});
+  inset(ctx,bx+28,by,bw,16,8); const f=clamp(st.sig/(THR_S*2),0,1);
+  ctx.fillStyle=st.alarm?C.bad:C.accent; ctx.fill(rr(bx+30,by+2,Math.max(12,(bw-4)*f),12,6));
+  const tx=bx+30+(bw-4)*.5; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+20); ctx.stroke();
+  text(ctx,"Schwelle",tx,by+32,{size:12,align:"center",color:C.sub});
+  callout(ctx,"Rauchwolke",64,64,st.cx,CLOUD_Y-CLOUD_R+4);
+  return st; }
+
+// ---------- jonizacja ----------
+const ION={L:96,R:236,T:44,B:200}, IONS=(()=>{ const r=rand(23), a=[]; for(let j=0;j<5;j++) for(let i=0;i<5;i++) a.push({x:ION.L+22+i*24+(r()-.5)*12, y:ION.T+20+j*29+(r()-.5)*12, q:(i+j)%2?1:-1}); for(let k=a.length-1;k>0;k--){ const m=Math.floor(r()*(k+1)); [a[k],a[m]]=[a[m],a[k]]; } return a; })();
+const DUST=(()=>{ const r=rand(5), a=[]; for(let i=0;i<14;i++) a.push({x:ION.L+22+r()*(ION.R-ION.L-44), y:ION.T+18+r()*(ION.B-ION.T-36)}); return a; })();
+const THR_I=.6;
+function ionCurrent(v){ return 1-.75*v/100; }
+function drawIon(cv,v){ const ctx=setup(cv); if(!ctx) return; const cur=ionCurrent(v), alarm=cur<THR_I;
+  status(ctx,alarm?"Alarm!":"Stille",alarm);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(ION.L,ION.T,ION.R-ION.L,ION.B-ION.T,10));
+  // płytki
+  emboss(ctx,rr(ION.L-12,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  emboss(ctx,rr(ION.R+2,ION.T-4,10,ION.B-ION.T+8,3),C.metal,2);
+  text(ctx,"+",ION.L-7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  text(ctx,"−",ION.R+7,ION.T-16,{size:14,weight:800,align:"center",color:C.sub});
+  // ameryk
+  ctx.fillStyle="#5B6270"; ctx.fill(rr(ION.L-2,(ION.T+ION.B)/2-10,7,20,2));
+  // drobiny i jony
+  const nd=Math.round(DUST.length*v/100), dust=DUST.slice(0,nd);
+  for(const d of dust){ ctx.fillStyle="rgba(80,86,98,.8)"; ctx.beginPath(); ctx.arc(d.x,d.y,5,0,7); ctx.fill(); }
+  const caught=Math.round(IONS.length*.75*v/100);
+  IONS.forEach((o,i)=>{ let x=o.x,y=o.y, free=i>=caught;
+    if(!free&&dust.length){ const d=dust[i%dust.length], a=i*2.4; x=d.x+8*Math.cos(a); y=d.y+8*Math.sin(a); }
+    ctx.fillStyle=free?C.accent:"#9AA2AC"; ctx.beginPath(); ctx.arc(x,y,5.5,0,7); ctx.fill();
+    text(ctx,o.q>0?"+":"−",x,y,{size:12,weight:800,align:"center",color:"#fff"}); });
+  // obwód i miernik
+  const M={x:166,y:262};
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(ION.L-7,ION.B+4); ctx.lineTo(ION.L-7,M.y); ctx.lineTo(M.x-40,M.y); ctx.moveTo(M.x+40,M.y); ctx.lineTo(ION.R+7,M.y); ctx.lineTo(ION.R+7,ION.B+4); ctx.stroke();
+  inset(ctx,M.x-40,M.y-30,80,50,10);
+  const ang=c=>Math.PI*(1.2+.6*c), oy=M.y+14;
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(1)); ctx.stroke();
+  ctx.strokeStyle="rgba(214,80,80,.45)"; ctx.beginPath(); ctx.arc(M.x,oy,30,ang(0),ang(THR_I)); ctx.stroke();
+  const a=ang(cur); ctx.strokeStyle=alarm?C.bad:C.accent; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(M.x,oy); ctx.lineTo(M.x+28*Math.cos(a),oy+28*Math.sin(a)); ctx.stroke();
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(M.x,oy,3,0,7); ctx.fill();
+  if(alarm) soundWaves(ctx,96,14,C.bad);
+  callout(ctx,"Americium",36,236,ION.L+1,(ION.T+ION.B)/2+8);
+  callout(ctx,"Platte",312,64,ION.R+10,ION.T+20);
+  callout(ctx,"Strommesser",300,304,M.x+36,M.y+14);
+  if(nd) callout(ctx,"Rauchteilchen",312,124,dust[0].x+4,dust[0].y);
+  else callout(ctx,"Ionen",312,124,IONS[3].x+4,IONS[3].y);
+  return {cur,alarm}; }
+
+// ---------- tost i prysznic ----------
+const GF=chamberGeo(236,166,80,20);
+function drawFalse(cv,steam){ const ctx=setup(cv); if(!ctx) return; const G=GF;
+  status(ctx,steam?"Duschdampf: Alarm!":"Toastrauch: Alarm!",true);
+  // źródło
+  if(steam){ // słuchawka prysznica
+    ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(30,70); ctx.lineTo(30,52); ctx.lineTo(70,52); ctx.stroke();
+    emboss(ctx,rr(56,52,36,14,6),C.metal,2);
+    ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.6; for(const x of [62,70,78,86]){ ctx.beginPath(); ctx.moveTo(x,70); ctx.lineTo(x-4,170); ctx.stroke(); }
+  } else {
+    emboss(ctx,rr(20,190,100,48,16),C.shell,5); ctx.fillStyle="#5B3E28"; ctx.fill(rr(42,172,14,22,4)); ctx.fill(rr(84,172,14,22,4));
+  }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G);
+  const r=rand(steam?31:17), col=steam?DROP:"rgba(80,86,98,.85)", hits=[];
+  // smuga drobin od źródła do komory
+  for(let i=0;i<46;i++){ const t=r(), x=lerp(steam?90:70,G.cx+40,t), y=lerp(steam?150:170,G.cy,t)+(r()-.5)*60*(1-t*.4);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?2.4:1.9,0,7); ctx.fill(); }
+  for(const dx of [-40,-12,16,42]){ const x=G.cx+dx, y=G.cy+(dx%3?1:-1)*2; hits.push({x,y});
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,steam?3:2.6,0,7); ctx.fill(); }
+  for(const h of hits){ arrow(ctx,h.x,h.y+4,G.pd.x+(h.x-G.pd.x)*0.12,G.pd.y-10,C.hot,1.6); }
+  drawPD(ctx,G,1);
+  callout(ctx,steam?"Wassertröpfchen":"Rauchteilchen",steam?110:80,steam?250:104,118,steam?158:150);
+  callout(ctx,"Fotodiode",300,296,G.pd.x+10,G.pd.y+8); }
+
+// ---------- czad ----------
+function drawCO(cv,co){ const ctx=setup(cv); if(!ctx) return;
+  const G=chamberGeo(100,150,62,16);
+  text(ctx,"RAUCHMELDER",G.cx,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,"CO-MELDER",276,26,{size:12.5,weight:700,align:"center",color:C.sub});
+  // cząsteczki czadu w pokoju
+  if(co){ for(const [x,y] of [[24,48],[176,48],[340,52],[202,104],[200,170],[344,150],[344,226],[24,262],[200,234]]){
+      ctx.fillStyle="rgba(94,104,118,.10)"; ctx.fill(rr(x-11,y-8,22,16,8)); text(ctx,"CO",x,y,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.55)"}); } }
+  drawChamberBase(ctx,G,true); drawBeam(ctx,G); drawPD(ctx,G,0);
+  if(co){ for(const [dx,dy] of [[-22,-26],[18,-18],[-4,24],[26,20]]) text(ctx,"CO",G.cx+dx,G.cy+dy,{size:12,weight:700,align:"center",color:"rgba(94,104,118,.7)"}); }
+  text(ctx,"Stille",G.cx,G.cy+G.R+G.W+22,{size:13,weight:700,align:"center",color:C.sub});
+  // czujka czadu
+  emboss(ctx,rr(226,76,100,130,18),C.shell,5);
+  inset(ctx,242,92,68,34,8);
+  text(ctx,co?"ALARM":"OK",276,109,{size:14,weight:800,align:"center",mono:true,color:co?C.bad:C.ok});
+  ctx.fillStyle=co?C.accent:"#9AA2AC"; ctx.fill(rr(252,140,48,30,6));
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; for(const y of [148,155,162]){ ctx.beginPath(); ctx.moveTo(258,y); ctx.lineTo(294,y); ctx.stroke(); }
+  if(co) soundWaves(ctx,334,100,C.bad);
+  callout(ctx,"Elektrochemischer Sensor",230,262,276,170);
+}
+
+// ---------- ekrany ----------
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+
+const mazeOff=K.toggle("tg-maze",["Labyrinth abnehmen","Labyrinth aufsetzen"],on=>{
+  document.getElementById("tx-maze").textContent = on
+    ? "Ohne Labyrinth fällt Zimmerlicht in die Kammer und auf die Fotodiode. Der Melder könnte es nicht von Rauch unterscheiden."
+    : "Das Labyrinth hält das Zimmerlicht ab. Die Fotodiode liegt im Dunkeln, weil der LED-Strahl an ihr vorbeiläuft.";
+  drawChamber(document.getElementById("cv-chamber"),on); });
+K.hot("cv-chamber",[{x:0,y:0,w:360,h:353,tap:()=>document.getElementById("tg-maze").click(),hides:["tg-maze"],hint:"Tippe auf die Kammer: Labyrinth ab/an"}]);
+K.onShow["s-chamber"]=()=>{ const on=mazeOff(); document.getElementById("tx-maze").textContent = on
+    ? "Ohne Labyrinth fällt Zimmerlicht in die Kammer und auf die Fotodiode. Der Melder könnte es nicht von Rauch unterscheiden."
+    : "Das Labyrinth hält das Zimmerlicht ab. Die Fotodiode liegt im Dunkeln, weil der LED-Strahl an ihr vorbeiläuft.";
+  drawChamber(document.getElementById("cv-chamber"),on); };
+
+let lastAlarmS=null; const slS=document.getElementById("sl-scatter");
+function guessBackSpecific(){ const gb=document.querySelector("#s-scatter .guess-back"), g=K.guess, q=document.getElementById("q-guess");
+  if(!gb||g<0||gb.dataset["no"+g]===undefined) return; gb.hidden=false; gb.textContent=gb.dataset["no"+g].replace("{typ}",q.querySelectorAll(".opt")[g].textContent.trim()); }
+function updScatter(){ const v=+slS.value, st=scatterState(v); guessBackSpecific();
+  document.getElementById("ro-scatter").textContent=`Signal: ${Math.min(250,Math.round(st.sig/THR_S*100))} % (Schwelle 100 %)`;
+  drawScatter(document.getElementById("cv-scatter"),v);
+  if(lastAlarmS!==null&&st.alarm!==lastAlarmS&&st.alarm) haptic("warning"); lastAlarmS=st.alarm;
+  document.getElementById("tx-scatter").textContent = v<25
+    ? "Der Rauch ist noch außerhalb des Melders. In der Kammer ist saubere Luft: Der Strahl läuft an der Fotodiode vorbei, die im Dunkeln bleibt."
+    : !st.hits.length ? "Der Rauch zieht durch das Labyrinth, aber noch ist kein Teilchen im Strahl. Die Fotodiode liegt weiter im Dunkeln."
+    : !st.alarm ? "Die ersten Teilchen sind im Strahl und werfen etwas Licht auf die Fotodiode. Das Signal liegt noch unter der Schwelle."
+    : "Viele Teilchen sind im Strahl. Die Fotodiode bekommt so viel gestreutes Licht, dass das Signal die Schwelle übersteigt und der Melder piepst."; }
+K.hot("cv-scatter",[{x:0,y:60,w:360,h:240,drag:{slider:"sl-scatter",axis:"x"},hides:["sl-scatter"],hint:"Zieh die Rauchwolke in die Kammer"}]);
+K.bind("sl-scatter",updScatter); K.onShow["s-scatter"]=updScatter;
+
+let lastAlarmI=null; const slI=document.getElementById("sl-ion");
+function updIon(){ const v=+slI.value, cur=ionCurrent(v), alarm=cur<THR_I;
+  document.getElementById("ro-ion").textContent=`Strom: ${Math.round(cur*100)} % (Schwelle ${Math.round(THR_I*100)} %)`;
+  drawIon(document.getElementById("cv-ion"),v);
+  if(lastAlarmI!==null&&alarm!==lastAlarmI&&alarm) haptic("warning"); lastAlarmI=alarm;
+  document.getElementById("tx-ion").textContent = v==0
+    ? "Saubere Luft: Die Ionen wandern frei zu den Platten, und das Messgerät zeigt vollen Strom."
+    : !alarm ? "Wenig Rauch: Ein Teil der Ionen bleibt an Teilchen hängen. Der Strom sinkt leicht, liegt aber noch über der Schwelle."
+    : "Viel Rauch: Die Teilchen fangen viele Ionen ein. Der Strom fällt unter die Schwelle, und der Melder gibt Alarm."; }
+K.hot("cv-ion",[{x:60,y:30,w:220,h:200,drag:{slider:"sl-ion",axis:"x"},hides:["sl-ion"],hint:"Wisch in der Kammer nach rechts, um Rauch hineinzulassen"}]);
+K.bind("sl-ion",updIon); K.onShow["s-ion"]=updIon;
+
+const TX_FALSE=["Toastrauch: Die Teilchen werfen Licht auf die Fotodiode, und der Melder piepst, obwohl es nicht brennt.",
+  "Duschdampf: Wassertröpfchen tun dasselbe, also piepst der Melder auch."];
+const srcSteam=K.toggle("tg-src",["Duschdampf zeigen","Toastrauch zeigen"],on=>{
+  document.getElementById("tx-false").textContent=TX_FALSE[on?1:0];
+  drawFalse(document.getElementById("cv-false"),on); });
+K.hot("cv-false",[{x:0,y:0,w:360,h:310,tap:()=>document.getElementById("tg-src").click(),hides:["tg-src"],hint:"Tippe aufs Bild: Toast oder Dusche"}]);
+K.onShow["s-false"]=()=>{ const on=srcSteam(); document.getElementById("tx-false").textContent=TX_FALSE[on?1:0]; drawFalse(document.getElementById("cv-false"),on); };
+
+const TX_CO=["Saubere Luft. Beide Melder schweigen.",
+  "Kohlenmonoxid füllt das Zimmer und dringt in beide Melder. In der Kammer des Rauchmelders sind keine Teilchen, die Fotodiode bleibt dunkel. Nur der CO-Melder gibt Alarm."];
+const coOn=K.toggle("tg-co",["CO hereinlassen","Zimmer lüften"],on=>{
+  document.getElementById("tx-co").textContent=TX_CO[on?1:0]; if(on) haptic("warning");
+  drawCO(document.getElementById("cv-co"),on); });
+K.hot("cv-co",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-co").click(),hides:["tg-co"],hint:"Tippe aufs Zimmer: CO rein oder lüften"}]);
+K.onShow["s-co"]=()=>{ const on=coOn(); document.getElementById("tx-co").textContent=TX_CO[on?1:0]; drawCO(document.getElementById("cv-co"),on); };
+
+K.start();
+</script>
+</body></html>

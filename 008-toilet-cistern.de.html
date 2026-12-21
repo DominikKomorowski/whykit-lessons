@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Der Spülkasten</title>
+<script type="application/json" id="meta">{"number":8,"slug":"toilet-cistern","title":{"pl":"Spłuczka","en":"Toilet cistern","de":"Der Spülkasten"},"release_date":"2026-12-08","icon":"toilet.fill","category":"Zuhause","tell":"Im Spülkasten dreht sich das Wasser selbst den Hahn zu."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #008 · Zuhause</p>
+  <h1>Woher weiß der Spülkasten, wann er aufhören muss zu füllen?</h1>
+  <p>Du drückst den Knopf, das Wasser rauscht ins WC-Becken, und der Kasten füllt sich wieder. Nach einer Weile verstummt das Rauschen. Das Wasser bleibt jedes Mal auf derselben Höhe stehen, obwohl niemand einen Hahn zudreht.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.96" aria-label="Schnitt durch den Spülkasten: Das Wasser läuft ab und füllt sich wieder auf"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>In den Kasten fließt Wasser aus einer Leitung, die ständig unter Druck steht. Was schließt den Zulauf genau dann, wenn der Kasten voll ist?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Ein Ventil misst eine feste Zeit ab und schließt dann</button>
+    <button class="opt" data-i="1">Eine Feder unter dem Kasten spürt das Gewicht des Wassers</button>
+    <button class="opt" data-i="2">Etwas, das auf dem Wasser schwimmt, steigt mit und schließt ihn</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Schwimmer darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Was im Spülkasten steckt</h2>
+  <p>Der Spülkasten ist ein Wasserbehälter über dem WC-Becken oder versteckt in der Wand. Darin sitzen zwei Ventile.</p>
+  <p>Das Füllventil lässt Wasser aus der Hausleitung herein. Das Ablaufventil am Boden lässt es ins Becken. Darauf steht das Überlaufrohr: ein hohles Rohr, dessen oberes Ende aus dem Wasser ragt.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.96" aria-label="Schnitt durch den Spülkasten mit beschrifteten Teilen"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-float" hidden>
+  <h2>Der Schwimmer wacht über den Pegel</h2>
+  <p>Der Schwimmer ist eine leichte, hohle Kugel oder ein Becher. Er schwimmt auf dem Wasser wie ein Korken. Ein Arm verbindet ihn mit dem Füllventil.</p>
+  <p>Sinkt das Wasser, sinkt der Schwimmer mit und öffnet das Ventil. Steigt das Wasser wieder, geht der Schwimmer nach oben und drückt immer fester auf das Ventil, bis es zu ist.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Der Schwimmer schließt den Zulauf. Prüf es mit dem Regler." data-no="Dein Tipp: „{typ}“. Der Spülkasten misst weder die Zeit noch das Gewicht des Wassers. Den Zulauf schließt der Schwimmer, der mit dem Wasser steigt. Prüf es mit dem Regler."></div>
+  <div class="card"><canvas id="cv-float" data-h="0.96" aria-label="Wasserstand, Schwimmer und Füllventil"></canvas></div>
+  <div class="center"><span class="readout" id="ro-float">Wasserstand: 4 cm</span></div>
+  <input type="range" id="sl-float" min="0" max="21" value="4" step="1" aria-label="Wasserstand im Spülkasten">
+  <div class="scale"><span>0 cm</span><span>10 cm</span><span>21 cm</span></div>
+  <p class="sub" id="tx-float" style="margin-top:12px;min-height:6em">Zieh das Wasser mit dem Finger nach oben, um nachzufüllen.</p>
+  <details><summary>Mehr dazu: die Rückkopplung</summary><div>
+    <p>Je höher das Wasser steht, desto schwächer wird der Zulauf. Die Wirkung bremst sich selbst. So etwas nennt man Rückkopplung. Nach demselben Prinzip schaltet ein Thermostat die Heizung ab, wenn es warm genug ist.</p>
+    <p>Das Schwimmerventil in seiner heutigen Form beschrieb 1790 der mexikanische Gelehrte José Antonio de Alzate y Ramírez. 1797 ließ es der Engländer Edmund Cartwright für Dampfmaschinen patentieren.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-flush" hidden>
+  <h2>Großer und kleiner Knopf</h2>
+  <p>Der Knopf hebt das Ablaufventil an. Das Loch im Boden wird frei, und das Wasser stürzt ins Becken.</p>
+  <p>Viele neue Spülkästen haben zwei Knöpfe. Der große lässt zum Beispiel etwa 6 Liter ab, der kleine etwa 3 Liter: Dann fällt das Ablaufventil früher zu.</p>
+  <p>Der Schwimmer weiß nicht, welcher Knopf gedrückt wurde. Er lässt Wasser nachlaufen, bis es wieder dieselbe Höhe erreicht, also genau so viel, wie fehlt.</p>
+  <div class="card"><canvas id="cv-flush" data-h="0.96" aria-label="Spülen und erneutes Füllen des Kastens"></canvas></div>
+  <div class="center"><span class="readout" id="ro-flush">Abgeflossen: 0,0 l</span></div>
+  <input type="range" id="sl-flush" min="0" max="100" value="0" step="1" aria-label="Zeit seit dem Knopfdruck">
+  <div class="scale"><span>Drücken</span><span>Spülung</span><span>voll</span></div>
+  <button class="chip" id="tg-big" aria-pressed="false">Zum großen Knopf wechseln</button>
+  <p class="sub" id="tx-flush" style="margin-top:12px;min-height:6em">Drück mit dem Finger den kleinen Knopf auf dem Deckel und wisch dann auf der Zeichnung nach rechts.</p>
+  <details><summary>Mehr dazu: Spülkasten mit Siphon</summary><div>
+    <p>In Großbritannien mussten Spülkästen bis zum 1. Januar 2001 statt eines Bodenventils einen Siphon haben. Ein Siphon ist ein gebogenes Rohr. Ein Hebel schiebt eine Portion Wasser über den Bogen, dann saugt das Wasser den Rest des Kastens von selbst nach.</p>
+    <p>Ein Siphon hat keine Dichtung, die verschleißen und lecken könnte.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-set" hidden>
+  <h2>Auf welcher Höhe das Wasser stehen bleibt</h2>
+  <p>Den Schwimmer kann man verstellen, etwa an der Stange verschieben oder über eine Schraube. Davon hängt ab, wie viel Wasser in den Kasten passt.</p>
+  <p>Das obere Ende des Überlaufs liegt tiefer als der Rand des Kastens. Steigt das Wasser bis dahin, läuft es durch das Rohr ins Becken und nicht auf den Boden.</p>
+  <div class="card"><canvas id="cv-set" data-h="0.96" aria-label="Einstellung des Schwimmers, Wasserstand und Überlauf"></canvas></div>
+  <div class="center"><span class="readout" id="ro-set">Schwimmer schließt bei: 21 cm</span></div>
+  <input type="range" id="sl-set" min="14" max="30" value="21" step="1" aria-label="Höhe, bei der der Schwimmer das Ventil schließt">
+  <div class="scale"><span>14 cm</span><span>22 cm</span><span>30 cm</span></div>
+  <p class="sub" id="tx-set" style="margin-top:12px;min-height:6em">Schieb den Schwimmer mit dem Finger höher oder tiefer.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-leak" hidden>
+  <h2>Warum ein Spülkasten läuft</h2>
+  <p>Die erste häufige Ursache ist ein zu hoch eingestellter Schwimmer. Das Wasser erreicht den Überlauf, bevor der Schwimmer den Zulauf schließt. So läuft es endlos ins Becken, und das Ventil rauscht ständig.</p>
+  <p>Die zweite ist eine abgenutzte Dichtung am Ablaufventil. Wasser sickert ins Becken, und der Pegel sinkt langsam. Der Schwimmer sinkt mit, also füllt das Ventil ab und zu von selbst nach.</p>
+  <p>Fachleute raten, das Wasser etwa 1–2,5 cm unter dem oberen Ende des Überlaufs stehen zu lassen. Zu tief ist auch schlecht: Dann ist weniger Wasser im Kasten, und die Spülung wird schwach.</p>
+  <p class="sub">Untersuchungen in Großbritannien ergaben, dass 5–8 % der Spülkästen lecken. So ein Kasten verliert 215 bis 400 Liter Wasser am Tag.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Spülkasten funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Der Schwimmer klemmt</h2>
+  <p>Nach dem Spülen ist der Schwimmer an der Wand oben hängen geblieben, obwohl das Wasser gesunken ist. Was passiert?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Der Kasten füllt sich nicht, weil der Zulauf zu ist</button>
+    <button class="opt">Das Wasser läuft, bis es durch den Überlauf abfließt</button>
+    <button class="opt">Der Kasten füllt sich halb und dann ist Schluss</button>
+  </div>
+  <div class="fb" hidden data-ok="Der hängende Schwimmer hält das Ventil zu, als wäre der Kasten voll. Es fließt kein Wasser, solange der Schwimmer nicht absinkt." data-no="Das Ventil hört nur auf den Schwimmer. Schwimmer oben heißt für das Ventil „voll“, also bleibt der Zulauf zu und der Kasten leer."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Ein leises Leck</h2>
+  <p>Die Dichtung am Ablaufventil lässt ein dünnes Rinnsal ins Becken durch. Was hörst du ab und zu?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Eine laute Spülung wie nach einem Knopfdruck</button>
+    <button class="opt">Nichts, denn der Schwimmer hat den Kasten endgültig geschlossen</button>
+    <button class="opt">Ein kurzes Rauschen, weil Wasser nachläuft</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Wasser wird weniger, der Schwimmer sinkt und öffnet den Zulauf. Das Ventil füllt das Fehlende nach und schließt wieder. Und so immer weiter." data-no="Der Schwimmer schließt nur den Zulauf, unten läuft das Wasser weiter ab. Der Pegel sinkt, der Schwimmer öffnet das Ventil, und ab und zu hört man kurz Wasser nachlaufen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Schwimmer zu tief</h2>
+  <p>Jemand hat den Schwimmer viel tiefer gestellt als vorher. Wie funktioniert der Spülkasten jetzt?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Das Wasser läuft durch den Überlauf ins Becken</button>
+    <button class="opt">Es ist weniger Wasser im Kasten, die Spülung wird schwächer</button>
+    <button class="opt">Der Kasten füllt sich endlos</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Schwimmer schließt den Zulauf früher, das Wasser steht also tiefer. Im Kasten ist weniger davon, und die Spülung ist oft zu schwach." data-no="Ein tiefer eingestellter Schwimmer schließt den Zulauf bei niedrigerem Pegel. Den Überlauf erreicht das Wasser nicht, aber es ist weniger im Kasten, und die Spülung wird schwächer."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Ventil kaputt</h2>
+  <p>Das Füllventil ist kaputt und schließt gar nicht mehr. Wohin fließt das überschüssige Wasser?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Auf den Boden, über den Rand des Kastens</button>
+    <button class="opt">Durch den Überlauf ins Becken</button>
+    <button class="opt">Zurück in die Leitung in der Wand</button>
+  </div>
+  <div class="fb" hidden data-ok="Das obere Ende des Überlaufs liegt tiefer als der Rand des Kastens. Das Wasser läuft vorher hinein und ins Becken, der Boden bleibt trocken." data-no="Dafür gibt es den Überlauf. Sein oberes Ende liegt tiefer als der Rand des Kastens, also fließt das überschüssige Wasser durch ihn ins Becken, bevor etwas überschwappt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Der kleine Knopf</h2>
+  <p>Du drückst den kleinen Knopf, und etwa 3 Liter Wasser laufen ab. Wie viel lässt das Füllventil danach nachlaufen?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Etwa 3 Liter, also so viel, wie fehlt</button>
+    <button class="opt">6 Liter, also eine volle Portion</button>
+    <button class="opt">Nichts, den Zulauf öffnet nur der große Knopf</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Schwimmer schließt den Zulauf, wenn das Wasser wieder auf seiner Höhe ist. 3 Liter sind weg, also kommen 3 Liter zurück." data-no="Die Knöpfe steuern nur den Ablauf. Über den Zulauf bestimmt der Schwimmer: Er schließt ihn, wenn das Wasser wieder auf seiner Höhe ist, also nach etwa 3 Litern."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Der erste praxistaugliche Spülkasten mit zwei Knöpfen wurde 1980 bei der australischen Firma Caroma entworfen. Er ließ 11 oder 5,5 Liter Wasser ab. Nach Änderungen 1994 waren es nur noch 6 und 3 Liter. Solche Mengen haben heute viele Spülkästen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Spülkasten hat vor dir keine Geheimnisse mehr."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Der Schwimmer steigt mit dem Wasser und schließt über einen Arm das Füllventil. Sinkt das Wasser, öffnet er den Zulauf. Das ist Rückkopplung: Die Wirkung bremst die Ursache.</li>
+    <li>Das obere Ende des Überlaufs liegt tiefer als der Rand des Kastens. Überschüssiges Wasser fließt durch ihn ins Becken, nicht auf den Boden.</li>
+    <li>Der große Knopf lässt meist etwa 6 Liter ab, der kleine etwa 3 Liter. Der Schwimmer lässt so viel nachlaufen, wie fehlt.</li>
+    <li>Ein Spülkasten läuft ständig, wenn der Schwimmer zu hoch steht (Wasser entweicht durch den Überlauf) oder die Ablaufdichtung undicht ist. Ein zu tiefer Schwimmer bedeutet schwache Spülung.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Schwimmerventil: Der Schwimmer steigt und schließt den Zulauf; Geschichte (1790, 1797): en.wikipedia.org/wiki/Ballcock</p>
+    <p>Der Schwimmer sinkt mit dem Wasser und öffnet das Ventil, steigt und schließt es: explainthatstuff.com/howtoiletswork.html</p>
+    <p>Ablaufventil, Siphon in Großbritannien bis 1.01.2001, Siphon ohne Dichtung, 5–8 % lecke Spülkästen und 215–400 l am Tag: en.wikipedia.org/wiki/Flush_toilet</p>
+    <p>Zwei Knöpfe mit etwa 6 und 3 Litern, Caroma 1980 (11 und 5,5 l), Änderung 1994: en.wikipedia.org/wiki/Dual_flush_toilet</p>
+    <p>Der Überlauf leitet überschüssiges Wasser ins Becken; Wasser im Überlauf bedeutet, dass der Schwimmer zu hoch steht: greatersudbury.ca/live/water-wastewater-treatment-compliance/water/water-efficiency-and-conservation/water-efficiency-and-conservation-accordion-2-toilet-leaks/overflow-tubes/</p>
+    <p>Wasser etwa 1/2–1 Zoll (etwa 1–2,5 cm) unter der Oberkante des Überlaufs; zu hoch heißt ständiges Nachlaufen, zu tief schwache Spülung: hometips.com/repair-fix/adjust-toilet-fill-valve.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,text,callout,arrow,setup,haptic}=K;
+// ---------- geometria zbiornika (cm → px) ----------
+const PX=6, TB=270, TANK_CM=32, TY=TB-TANK_CM*PX, TX=100, TW=180;   // wnętrze zbiornika
+const FVX=126, HEAD_CM=27, OVX=258, OV_CM=24;                       // zawór napełniający, przelew
+const ARM=95, BALL_R=13, BALL_MIN=12, CLOSE_BAND=2;                 // ramię i pływak
+const S_DEF=21, L_PER_CM=0.375;                                     // ustawienie domyślne, litry na 1 cm
+const yOf=cm=>TB-cm*PX, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const PIV={x:FVX+12,y:yOf(HEAD_CM)};
+// pływak: na wodzie, ale nie niżej niż pozwala ramię
+const ballCm=level=>Math.max(level,BALL_MIN);
+const openness=(level,S)=>clamp((S-ballCm(level))/CLOSE_BAND,0,1);
+const fmt=v=>v.toFixed(1).replace(".",",");
+
+function label2(ctx,l1,l2,x,y,qx,qy){ ctx.beginPath(); ctx.moveTo(x,qy<y?y-9:y+24); ctx.lineTo(qx,qy);
+  ctx.strokeStyle="rgba(94,104,118,.6)"; ctx.lineWidth=1; ctx.stroke(); ctx.beginPath(); ctx.arc(qx,qy,2.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  text(ctx,l1,x,y,{align:"center"}); text(ctx,l2,x,y+15,{align:"center"}); }
+function status(ctx,left,dot,right){ ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=dot; ctx.fill();
+  text(ctx,left.toUpperCase(),30,14,{weight:700}); if(right) text(ctx,right.toUpperCase(),342,14,{weight:700,align:"right"}); }
+
+// st: {level, S, lift (px), big (który przycisk wciśnięty), pressed, sLine, labels}
+function drawCistern(ctx,st){
+  const {level,S,lift=0,pressed=false,big=false,sLine=false,labels=false}=st;
+  const op=openness(level,S), spill=level>=OV_CM-0.01&&op>0;
+  // rura z sieci i odpływ do muszli (pod zbiornikiem)
+  emboss(ctx,rr(18,TB+26,FVX-12,12,6),C.metal,3); emboss(ctx,rr(FVX-6,TB+4,12,34,4),C.metal,3);
+  emboss(ctx,rr(OVX-14,TB+4,28,48,4),C.shell,4); ctx.fillStyle=C.cavity; ctx.fill(rr(OVX-8,TB+4,16,48,2));
+  // obudowa i wnętrze
+  emboss(ctx,rr(TX-8,TY-14,TW+16,TB-TY+22,10),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(TX,TY,TW,TB-TY,4)); ctx.fillRect(OVX-8,TB-2,16,8);
+  // woda
+  ctx.save(); ctx.beginPath(); ctx.rect(TX,TY,TW,TB-TY); ctx.clip();
+  if(level>0){ ctx.fillStyle=C.water; ctx.fillRect(TX,yOf(level),TW,level*PX); ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(TX,yOf(level)-1,TW,2); }
+  ctx.restore();
+  const outFlow=lift>2||spill;
+  if(outFlow){ ctx.fillStyle=lift>2?"rgba(90,139,200,.55)":"rgba(90,139,200,.75)"; ctx.fillRect(OVX-8,TB-2,16,54); }
+  // linia ustawienia pływaka
+  if(sLine){ ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(TX,yOf(S)); ctx.lineTo(TX+TW,yOf(S)); ctx.stroke(); ctx.restore(); }
+  // zawór napełniający: rurka, głowica, strumień
+  emboss(ctx,rr(FVX-6,yOf(HEAD_CM),12,TB-yOf(HEAD_CM),3),C.metal,3);
+  emboss(ctx,rr(FVX-13,yOf(HEAD_CM)-12,26,22,6),C.shell,3);
+  ctx.fillStyle=op>0?C.accent:C.darkpart; ctx.fill(rr(FVX+5,yOf(HEAD_CM)-5,6,8,2));
+  if(op>0.01){ const w=1.5+3.5*op, top=yOf(HEAD_CM)+10, bot=Math.max(top,yOf(level)); ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(FVX-11-w/2,top,w,bot-top);
+    ctx.fillStyle="rgba(90,139,200,.8)"; ctx.fillRect(FVX-2,TB+4,4,34); ctx.fillRect(18,TB+30,FVX-14,4); }
+  // przelew + zawór spustowy (podnoszą się razem)
+  const tubeTop=yOf(OV_CM)-lift, sealY=TB-8-lift;
+  emboss(ctx,rr(OVX-7,tubeTop,14,sealY-tubeTop,3),C.shell,3); ctx.fillStyle=spill?"rgba(90,139,200,.75)":C.cavity; ctx.fill(rr(OVX-3,tubeTop+2,6,sealY-tubeTop-2,2));
+  emboss(ctx,rr(OVX-18,sealY,36,8,3),C.darkpart,2);
+  if(spill){ ctx.fillStyle="rgba(90,139,200,.75)"; ctx.fillRect(OVX-7,tubeTop-3,14,4); }
+  if(lift>2){ arrow(ctx,OVX-24,TB-14,OVX-6,TB+4,C.accent,1.6); arrow(ctx,OVX+24,TB-14,OVX+6,TB+4,C.accent,1.6); }
+  if(outFlow) arrow(ctx,OVX,TB+40,OVX,TB+58,C.accent,2);
+  // przycisk na pokrywie i cięgno
+  ctx.beginPath(); ctx.moveTo(OVX,TY-13); ctx.lineTo(OVX,tubeTop); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.5; ctx.stroke();
+  emboss(ctx,rr(OVX-24,TY-25,48,11,4),C.shell,2);
+  if(pressed){ ctx.fillStyle=C.accent; ctx.fill(big?rr(OVX-1,TY-24,24,9,3):rr(OVX-23,TY-24,22,9,3)); }
+  ctx.beginPath(); ctx.moveTo(OVX,TY-25); ctx.lineTo(OVX,TY-14); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke();
+  // ramię i pływak
+  const bc=ballCm(level), by=yOf(bc), dy=by-PIV.y, bx=PIV.x+Math.sqrt(Math.max(0,ARM*ARM-dy*dy));
+  ctx.beginPath(); ctx.moveTo(PIV.x,PIV.y); ctx.lineTo(bx,by); ctx.strokeStyle=C.darkpart; ctx.lineWidth=3; ctx.lineCap="round"; ctx.stroke();
+  ctx.beginPath(); ctx.arc(PIV.x,PIV.y,3.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
+  const ball=new Path2D(); ball.arc(bx,by,BALL_R,0,7); emboss(ctx,ball,"#CFE0F3",3); ctx.strokeStyle=C.accent; ctx.lineWidth=1.2; ctx.stroke(ball);
+  if(labels){
+    label2(ctx,"Ventil","am Zulauf",50,150,FVX-13,yOf(HEAD_CM)-2);
+    callout(ctx,"Schwimmer",bx-30,yOf(level)+44,bx,by+BALL_R);
+    callout(ctx,"Überlauf",322,90,OVX+7,tubeTop+6);
+    label2(ctx,"Ventil","am Ablauf",322,214,OVX+18,sealY+4);
+    callout(ctx,"Knopf",322,48,OVX+24,TY-20);
+    text(ctx,"Wasserleitung",22,TB+52,{align:"left",color:C.sub});
+    text(ctx,"Ins Becken",OVX,TB+70,{align:"center",color:C.sub});
+  } else {
+    text(ctx,"Ins Becken",OVX,TB+70,{align:"center",color:C.sub,size:12});
+  }
+  return {op,spill,bx,by};
+}
+
+// ---------- haczyk: spłukanie i napełnianie w pętli ----------
+function hookState(t){ // t w sekundach, cykl 9 s
+  const c=t%9, low=5;
+  if(c<1) return {level:S_DEF,lift:0};
+  if(c<2.6){ const k=(c-1)/1.6; return {level:S_DEF-(S_DEF-low)*k,lift:22,pressed:true,big:true}; }
+  if(c<7.4){ const k=(c-2.6)/4.8; return {level:low+(S_DEF-low)*Math.min(1,k*1.05),lift:0}; }
+  return {level:S_DEF,lift:0}; }
+let hookRaf=0;
+function drawHook(t){ const ctx=setup("cv-hook"); if(!ctx) return; const s=hookState(t);
+  const r=drawCistern(ctx,{...s,S:S_DEF});
+  status(ctx,s.lift?"Spülen":r.op>0?"Füllen":"Voll, Ruhe",s.lift||r.op>0?C.accent:C.ok,`Wasser: ${Math.round(s.level)} cm`); }
+K.onShow["s-hook"]=()=>{ const t0=performance.now(); drawHook(0);
+  const loop=now=>{ drawHook((now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- części ----------
+K.onShow["s-parts"]=()=>{ const ctx=setup("cv-parts"); if(!ctx) return; drawCistern(ctx,{level:S_DEF,S:S_DEF,labels:true}); };
+
+// ---------- suwak: poziom wody ----------
+const slFloat=document.getElementById("sl-float"); let wasClosed=null;
+function updFloat(){ const lv=+slFloat.value, ctx=setup("cv-float"), op=openness(lv,S_DEF), pct=Math.round(op*100);
+  document.getElementById("ro-float").textContent=`Wasserstand: ${lv} cm · Zulauf: ${pct}%`;
+  if(ctx){ drawCistern(ctx,{level:lv,S:S_DEF});
+    status(ctx,op>0?`Zulauf offen: ${pct}%`:"Zulauf zu",op>0?C.accent:C.ok,`Wasser: ${lv} cm`); }
+  const closed=op==0; if(wasClosed!==null&&closed!=wasClosed) haptic(closed?"success":"selection"); wasClosed=closed;
+  document.getElementById("tx-float").textContent =
+    lv<BALL_MIN ? "Das Wasser steht tief. Der Schwimmer hängt am Arm über dem Wasser, das Ventil ist ganz offen. Das Wasser läuft in vollem Strahl."
+    : op>=1 ? "Das Wasser erreicht den Schwimmer und hebt ihn an. Der Arm dreht sich nach oben, aber das Ventil ist noch ganz offen."
+    : op>0 ? "Fast voll. Der Schwimmer drückt immer fester auf das Ventil, der Zulauf wird schwächer. Der Strahl wird dünner."
+    : "Der Schwimmer hat die eingestellte Höhe erreicht und das Ventil geschlossen. Der Zulauf steht, im Kasten ist es still."; }
+K.hot("cv-float",[{x:TX,y:TY,w:TW,h:TB-TY,drag:{slider:"sl-float",axis:"y",invert:true},hides:["sl-float"],hint:"Wasser ziehen"}]);
+K.bind("sl-float",updFloat); K.onShow["s-float"]=updFloat;
+
+// ---------- suwak: spłukiwanie małym / dużym przyciskiem ----------
+const slFlush=document.getElementById("sl-flush"); let flushPhase=-1;
+const isBig=K.toggle("tg-big",["Zum großen Knopf wechseln","Zum kleinen Knopf wechseln"],()=>{ flushPhase=-1; updFlush(); });
+function flushState(t,big){ // t: 0..1
+  const D=big?16:8, td=big?0.5:0.25, low=S_DEF-D, rate=D/td;   // ten sam przepływ przy spuszczaniu i dolewaniu
+  if(t<=0) return {level:S_DEF,lift:0,out:0,inn:0,phase:0};
+  if(t<td){ const k=t/td; return {level:S_DEF-D*k,lift:22,out:D*k*L_PER_CM,inn:0,phase:1}; }
+  const lv=Math.min(S_DEF,low+rate*(t-td)); return {level:lv,lift:0,out:D*L_PER_CM,inn:(lv-low)*L_PER_CM,phase:lv>=S_DEF?3:2}; }
+function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big), ctx=setup("cv-flush");
+  document.getElementById("ro-flush").textContent = s.phase<2 ? `Abgeflossen: ${fmt(s.out)} l` : `Abgeflossen: ${fmt(s.out)} l · nachgefüllt: ${fmt(s.inn)} l`;
+  if(ctx){ const r=drawCistern(ctx,{level:s.level,S:S_DEF,lift:s.lift,pressed:s.phase==1,big});
+    status(ctx,s.phase==1?(big?"Großer Knopf":"Kleiner Knopf"):r.op>0?"Füllen":"Voll",s.phase==3||s.phase==0?C.ok:C.accent,`Wasser: ${Math.round(s.level)} cm`); }
+  if(flushPhase>=0&&s.phase!=flushPhase) haptic(s.phase==3?"success":"selection"); flushPhase=s.phase;
+  const n=big?"6":"3";
+  document.getElementById("tx-flush").textContent =
+    s.phase==0 ? `Drück mit dem Finger den ${big?"großen":"kleinen"} Knopf auf dem Deckel und wisch dann auf der Zeichnung nach rechts.`
+    : s.phase==1 ? `Das Ablaufventil ist angehoben, das Wasser stürzt ins Becken. Der Schwimmer sinkt schon und öffnet den Zulauf, aber der Ablauf ist viel schneller.`
+    : s.phase==2 ? `Das Ablaufventil ist nach etwa ${n} Litern zugefallen. Jetzt arbeitet nur noch das Füllventil, und der Schwimmer steigt langsam wieder.`
+    : `Das Wasser ist zurück auf 21 cm, der Schwimmer hat den Zulauf geschlossen. Nachgelaufen ist so viel, wie abgeflossen ist: etwa ${n} Liter.`; }
+function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=10; slFlush.dispatchEvent(new Event("input")); }
+K.hot("cv-flush",[{x:OVX-36,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(false)},hides:["tg-big"],hint:"Drück den Knopf auf dem Deckel"},{x:OVX,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(true)}}]);
+K.bind("sl-flush",updFlush); K.onShow["s-flush"]=updFlush;
+
+// ---------- suwak: ustawienie pływaka i przelew ----------
+const slSet=document.getElementById("sl-set"); let lastSpill=null;
+function updSet(){ const S=+slSet.value, lv=Math.min(S,OV_CM), op=openness(lv,S), spill=lv>=OV_CM&&op>0, ctx=setup("cv-set");
+  document.getElementById("ro-set").textContent=`Schwimmer schließt bei: ${S} cm`;
+  if(ctx){ drawCistern(ctx,{level:lv,S,sLine:true});
+    status(ctx,spill?"Ab in den Überlauf":"Zulauf zu",spill?C.bad:C.ok,`Wasser: ${lv} cm`);
+    text(ctx,"Schwimmer",46,yOf(S)-8,{align:"center",color:C.accent,size:12}); text(ctx,`stoppt: ${S} cm`,46,yOf(S)+8,{align:"center",color:C.accent,size:12});
+    label2(ctx,"Überlauf","24 cm",322,150,OVX+7,yOf(OV_CM)+4); }
+  if(lastSpill!==null&&spill!=lastSpill) haptic("selection"); lastSpill=spill;
+  document.getElementById("tx-set").textContent =
+    spill ? "Der Schwimmer steht höher als das Ende des Überlaufs. Das Wasser läuft in den Überlauf, bevor der Schwimmer das Ventil schließt. Der Zulauf stoppt nicht, und ständig fließt Wasser ins Becken."
+    : S>=OV_CM ? "Das Wasser steht genau am Ende des Überlaufs. Das ist grenzwertig: Eine kleine Änderung genügt, und das Wasser läuft davon."
+    : S<=16 ? `Das Wasser bleibt bei ${S} cm stehen, weit unter dem Überlauf. Nichts läuft aus, aber es ist wenig Wasser im Kasten, die Spülung wird schwach.`
+    : `Das Wasser bleibt bei ${S} cm stehen, unter dem Überlauf. Der Schwimmer schließt den Zulauf, und nichts läuft aus.`; }
+K.hot("cv-set",[{x:20,y:yOf(31),w:TX+TW-20,h:yOf(13)-yOf(31),drag:{slider:"sl-set",axis:"y",invert:true},hides:["sl-set"],hint:"Schwimmer schieben"}]);
+K.bind("sl-set",updSet); K.onShow["s-set"]=updSet;
+
+K.start();
+</script>
+</body></html>

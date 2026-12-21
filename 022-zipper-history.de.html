@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Die Geschichte des Reißverschlusses</title>
+<script type="application/json" id="meta">{"number":22,"slug":"zipper-history","title":{"pl":"Historia zamka błyskawicznego","en":"History of the zipper","de":"Die Geschichte des Reißverschlusses"},"release_date":"2026-12-27","icon":"clock.arrow.circlepath","category":"Geschichte","tell":"Der englische Name des Reißverschlusses, „zipper“, stammt von Gummiüberschuhen."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #022 · Geschichte</p>
+  <h1>Warum brauchte der Reißverschluss über 60 Jahre?</h1>
+  <p>Die Idee eines verschiebbaren Verschlusses wird Elias Howe zugeschrieben, der 1851 ein Patent darauf bekam. Ein Verschluss, der wirklich hielt, wurde erst 1913 gebaut, mehr als 60 Jahre später.</p>
+  <p>Dazwischen gab es weitere Versionen. Die einen klemmten, die anderen gingen von selbst auf. Und in Hosen setzte er sich erst in den 1930ern durch.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.68" aria-label="Zwei Verschlüsse mit Schieber: der von 1893 mit Haken, der aufgeht und klemmt, und der von 1913 mit Zähnchen, der hält"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>1893 entstand ein Verschluss mit Haken auf der einen und Ösen auf der anderen Seite. Der Schieber verband sie nacheinander. Bei welcher Stellung ließen sich laut Patent die geschlossenen Teile trennen?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Wenn sie in einer Linie lagen und man sie auseinanderzog</button>
+    <button class="opt" data-i="1">Wenn ein Teil um etwa 90° vom anderen weggebogen war</button>
+    <button class="opt" data-i="2">Wenn ein Teil um etwa 30° vom anderen weggebogen war</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei Judsons Haken darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-howe" hidden>
+  <h2>1851: eine Idee, die niemand trug</h2>
+  <p>Elias Howe, der Erfinder der Nähmaschine, bekam 1851 ein Patent auf eine „Verbesserung an Kleidungsverschlüssen“.</p>
+  <p>An den Rändern des Kleidungsstücks saßen Rippen, also schmale Leisten. Darauf fuhren kleine Klammern. Zog man an einer Schnur, glitten sie hinauf oder hinunter. Das erinnerte eher an einen Kordelzug als an den heutigen Reißverschluss.</p>
+  <div class="card"><canvas id="cv-howe" data-h="0.72" aria-label="Howes Verschluss: zwei Rippen, Klammerpaare mit Verbindern und eine Schnur"></canvas></div>
+  <p class="sub">Howe versuchte nicht ernsthaft, den Verschluss zu verkaufen, vielleicht weil er schon an der Nähmaschine verdiente. Praktisch trug ihn niemand.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-judson" hidden>
+  <h2>1893: Haken und Schieber</h2>
+  <p>Whitcomb Judson aus Chicago ließ sich 1893 den „Clasp Locker“ patentieren: einen Verschluss für Schuhe, der lange Schnürsenkel ersetzen sollte.</p>
+  <p>Auf der einen Seite saßen Haken, auf der anderen Ösen. Der Schieber hatte vorne zwei Kanäle, die zu einem zusammenliefen. Schob man ihn nach oben, führte er die Haken nacheinander in die Ösen.</p>
+  <p>Haken und Öse bilden zusammen ein Paar. Laut Patent halten die Teile, wenn die Ränder des Schuhs seitlich gezogen werden, quer zum Verschluss. Sie lösen sich erst, wenn man sie um etwa 90° wegbiegt.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Zieht man die Ränder seitlich, quer zum Verschluss, drückt das den Haken nur fester in die Öse. Sieh es dir in der Zeichnung an." data-no="Dein Tipp: „{typ}“. Laut Patent lösen sich die Teile erst, wenn man sie um etwa 90° wegbiegt. Zieht man die Ränder seitlich, drückt das den Haken nur fester in die Öse. Sieh es dir in der Zeichnung an."></div>
+  <div class="card"><canvas id="cv-judson" data-h="0.8" aria-label="Haken in der Öse von der Seite: Biegen des rechten Teils, bis der Haken herausfällt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-judson">Biegung: 0°</span></div>
+  <input type="range" id="sl-bend" min="0" max="90" step="1" value="0" aria-label="Biegewinkel zwischen Haken und Öse">
+  <div class="scale"><span>0°</span><span>45°</span><span>90°</span></div>
+  <p class="sub" id="tx-judson" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">Die Vorführung auf der Weltausstellung 1893 in Chicago verpuffte. Der Verschluss klemmte oft und ging auch von selbst auf. Die Haken waren spitz und rissen den Stoff auf.</p>
+  <p class="note">Die Quellen sagen nicht, warum genau der Verschluss aufging. Eine wahrscheinliche Erklärung: An einem sich biegenden Schuh oder Kleidungsstück konnte ein Paar in einen großen Winkel geraten.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-sundback" hidden>
+  <h2>1913: Zähnchen statt Haken</h2>
+  <p>Judson gründete mit Lewis Walker eine Firma, die den Verschluss jahrelang verbesserte. 1905 brachte sie eine Version für Kleidung namens C-curity heraus (sprich „Sikjuriti“). Auch diese Version konnte von selbst aufgehen.</p>
+  <p>1906 stellte die Firma Gideon Sundbäck ein, einen Ingenieur aus Schweden. 1913 baute er einen Verschluss ohne Haken, das Patent dafür bekam er 1917.</p>
+  <p>Jedes Zähnchen hat auf einer Seite eine Erhebung und auf der anderen eine Vertiefung. Die Erhebung eines Zähnchens der einen Reihe greift in die Vertiefung eines Zähnchens der anderen. So hält die ganze Reihe zusammen.</p>
+  <p>Die Erhebung sitzt in der Vertiefung, also kann das Zähnchen nirgends herausrutschen, auch wenn sich der Verschluss biegt. Laut Patent hält er sogar fast in der Mitte gefaltet. Den Schieber mit zwei zusammenlaufenden Kanälen übernahm Sundbäck von Judson. Geändert hat er, was der Schieber verbindet.</p>
+  <div class="card"><canvas id="cv-run" data-h="0.6" aria-label="Vergleich: Schieber über Judsons Haken und über Sundbäcks Zähnchen"></canvas></div>
+  <button class="chip" id="tg-kind" aria-pressed="false">Judsons Haken</button>
+  <div class="center"><span class="readout" id="ro-run">Zu: 0 %</span></div>
+  <input type="range" id="sl-run" min="0" max="100" step="1" value="0" aria-label="Stellung des Schiebers">
+  <div class="scale"><span>Offen</span><span>Zu</span></div>
+  <p class="sub" id="tx-run" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Die Zeichnung ist vereinfacht. Sie zeigt, was schiefgehen konnte, nicht ein bestimmtes Exemplar.</p>
+  <details><summary>Mehr dazu: 1913 oder 1917?</summary><div>
+    <p>1913 bekam Sundbäck ein Patent auf einen Antrag von 1908. Darin ging es noch um Haken und Ösen.</p>
+    <p>Den Verschluss mit Zähnchen baute er 1913. Er meldete ihn 1914 beim Amt an, und das Patent wurde am 20. März 1917 erteilt. Deshalb heißt es: Verschluss von 1913, Patent von 1917.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-time" hidden>
+  <h2>Der lange Weg in die Hose</h2>
+  <p>Ein guter Verschluss ist noch kein Erfolg. 1917 kaufte man ihn vor allem für Geldgürtel von US-Matrosen, weil deren Uniformen keine Taschen hatten. In die Mode kam er erst Mitte der 1930er.</p>
+  <p>Sogar seinen Namen bekam er spät. Das englische Wort „zipper“ (sprich „Sipper“) erfand 1923 die Firma B. F. Goodrich für ihre Gummiüberschuhe mit Verschluss. Später ging der Name auf den Verschluss selbst über.</p>
+  <div class="card"><canvas id="cv-time" data-h="0.6" aria-label="Zeitleiste des Reißverschlusses von 1851 bis 1937"></canvas></div>
+  <div class="center"><span class="readout" id="ro-time">Jahr: 1851</span></div>
+  <input type="range" id="sl-year" min="1851" max="1937" step="1" value="1851" aria-label="Jahr auf der Zeitleiste">
+  <div class="scale"><span>1851</span><span>1937</span></div>
+  <p class="sub" id="tx-time" style="margin-top:12px;min-height:7em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zur Geschichte des Reißverschlusses. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Ein Patent ist nicht alles</h2>
+  <p>Was wurde aus dem Verschluss, auf den Elias Howe 1851 ein Patent bekam?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er verkaufte sich gut, aber nur in Amerika</button>
+    <button class="opt">Er brachte ihm mehr ein als die Nähmaschine</button>
+    <button class="opt">Howe bot ihn kaum an, er setzte sich nicht durch</button>
+  </div>
+  <div class="fb" hidden data-ok="Howe versuchte nicht ernsthaft, den Verschluss zu verkaufen, also trug ihn praktisch niemand. Ein Patent allein reichte nicht." data-no="Howe hatte ein Patent, versuchte aber nicht ernsthaft, den Verschluss zu verkaufen. Praktisch trug ihn niemand. Er verdiente an der Nähmaschine."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Die Taschenecke</h2>
+  <p>Ein Verschluss mit Sundbäcks Zähnchen läuft um die runde Ecke einer Tasche. Warum geht er an dieser Biegung nicht auf?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Jedes Zähnchen sitzt in der Mulde eines Zähnchens der anderen Reihe</button>
+    <button class="opt">Die Zähnchen sind aus härterem Metall als Judsons Haken</button>
+    <button class="opt">Der Schieber bleibt an der Ecke und drückt die Zähnchen ständig an</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Erhebung eines Zähnchens greift in die Vertiefung eines Zähnchens der anderen Reihe. Die Zähnchen halten sich gegenseitig, also die ganze Reihe." data-no="Es kommt auf die Form an, nicht auf Metall oder Schieber. Die Erhebung greift in die Vertiefung der anderen Reihe, also halten sich die Zähnchen gegenseitig."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Die ersten Kunden</h2>
+  <p>1917 gingen Sundbäcks Verschlüsse vor allem in Geldgürtel für US-Matrosen. Warum brauchten sie solche Gürtel?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Reißverschlüsse waren damals in Alltagskleidung Mode</button>
+    <button class="opt">Ihre Uniformen hatten keine Taschen für Geld</button>
+    <button class="opt">Der Gürtel schützte den Verschluss vor Rost im Meerwasser</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Uniformen der Matrosen hatten keine Taschen, und ein Gürtel mit Verschluss hielt das Geld sicher. Zuerst half der Verschluss dort, wo er besonders praktisch war." data-no="In die Mode kam der Verschluss erst Mitte der 1930er, und die Quellen sprechen von fehlenden Taschen, nicht vom Wasser. Die Matrosen kauften Gürtel, weil ihre Uniformen keine Taschen hatten."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Was von Judson blieb</h2>
+  <p>Sundbäck ersetzte die Haken durch Zähnchen. Welche Idee von Judson überlebte in seinem Verschluss?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Die Schnur, die die Klammern bewegt</button>
+    <button class="opt">Die Ösen, die an einem Rand angenäht sind</button>
+    <button class="opt">Der Schieber mit zwei Kanälen, die zu einem zusammenlaufen</button>
+  </div>
+  <div class="fb" hidden data-ok="Den Schieber, der zwei Reihen führt und nacheinander verbindet, gab es schon bei Judson. Sundbäck änderte, was der Schieber verbindet." data-no="Die Schnur war Howes Idee, und die Ösen schaffte Sundbäck ab. Von Judson blieb der Schieber mit zwei Kanälen, die zu einem zusammenlaufen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Woher „zipper“ kommt</h2>
+  <p>Jemand behauptet, Sundbäck selbst habe den englischen Namen „zipper“ erfunden. Was sagt die Geschichte dazu?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Stimmt, so nannte er den Verschluss im Patent von 1917</button>
+    <button class="opt">Der Name stammt von Goodrich-Überschuhen aus dem Jahr 1923</button>
+    <button class="opt">So nannte schon Judson 1893 seinen Verschluss</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Firma B. F. Goodrich nannte 1923 ihre Gummiüberschuhe mit diesem Verschluss so. Der Name ging später auf den Verschluss selbst über." data-no="Den Namen „zipper“ gab 1923 die Firma B. F. Goodrich ihren Gummiüberschuhen mit diesem Verschluss. Der Name ging später auf den Verschluss selbst über."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Walkers Firma, in der Sundbäck arbeitete, hieß Hookless Fastener Company, also „Firma für Verschlüsse ohne Haken“. 1937 benannte sie sich in Talon um. Auf Englisch heißt das „Kralle“, die gebogene Klaue eines Greifvogels.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Du kennst den ganzen Weg des Reißverschlusses vom Patent bis in die Hose."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Die Idee eines verschiebbaren Verschlusses wird Elias Howe zugeschrieben (Patent von 1851). Er versuchte nicht ernsthaft, ihn zu verkaufen, also trug ihn praktisch niemand.</li>
+    <li>Judsons Verschluss (1893) hielt, wenn man die Ränder seitlich zog, und löste sich, wenn man ihn um etwa 90° wegbog.</li>
+    <li>Sundbäcks Zähnchen (1913) sitzen mit der Erhebung in der Vertiefung des Nachbarn und halten auch an Biegungen. Der Schieber stammt von Judson.</li>
+    <li>Die ersten Verschlüsse kamen in Gürtel von Matrosen ohne Taschen (1917). Der Name „zipper“ stammt von Überschuhen aus dem Jahr 1923.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Howes Patent Nr. 8540 von 1851, Klammern auf Rippen, mit einer Schnur verschoben: https://patents.google.com/patent/US8540A/en</p>
+    <p>Howe versuchte nicht ernsthaft, den Verschluss zu verkaufen, vielleicht wegen des Erfolgs der Nähmaschine: https://en.wikipedia.org/wiki/Elias_Howe</p>
+    <p>Judsons Patent Nr. 504038 (29.08.1893): Die Teile verbinden und lösen sich nur bei einem Winkel von etwa 90°, lassen sich nicht durch Längsbewegung öffnen, Schieber mit zwei zusammenlaufenden Kanälen, Verschluss für Schuhe: https://patents.google.com/patent/US504038A/en</p>
+    <p>Vorführung in Chicago 1893 ohne Interesse, häufiges Klemmen, anstelle von Schnürsenkeln in Schuhen: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>Judsons Firma, gegründet mit Lewis Walker (und H. Earle); C-curity von 1905 ging von selbst auf, die Bekleidungshersteller waren nicht interessiert: https://en.wikipedia.org/wiki/Whitcomb_L._Judson</p>
+    <p>Idee des verschiebbaren Verschlusses, Howe zugeschrieben; scharfe Haken rissen den Stoff und gingen auf; Sundbäck 1906 eingestellt; Geldgürtel für Matrosen ohne Taschen 1917; Bestellung der US-Marine für 10.000 Fliegerkombis 1918: https://daily.jstor.org/how-wwi-made-the-zipper-a-success/</p>
+    <p>Judsons Verschluss mit Haken, Ösen und Schieber; Hookless Fastener Company (Walkers Firma); Hookless No. 2 mit Zähnchen 1913; Name Talon nach Walkers Tod 1937 (nach den Krallen von Greifvögeln): https://en.wikipedia.org/wiki/Talon_Zipper</p>
+    <p>Sundbäcks Patent Nr. 1060378 (angemeldet 1908, erteilt 29.04.1913) mit Haken und Ösen: https://patents.google.com/patent/US1060378A/en</p>
+    <p>Sundbäcks Patent Nr. 1219881 (angemeldet 1914, erteilt 20.03.1917): Zähnchen mit Erhebung und Vertiefung, die ineinandergreifen, halten sogar fast gefaltet, Schieber mit zusammenlaufenden Kanälen: https://patents.google.com/patent/US1219881A/en</p>
+    <p>Sundbäck: Schwede, seit 1905 in den USA: https://en.wikipedia.org/wiki/Gideon_Sundback</p>
+    <p>Howes Verschluss eher ein Kordelzug, Name „zipper“ von B.-F.-Goodrich-Überschuhen (1923), der Verschluss besiegt 1937 die Knöpfe in Hosen: https://en.wikipedia.org/wiki/Zipper</p>
+    <p>Die Mode nahm den Verschluss Mitte der 1930er an: https://lemelson.mit.edu/resources/whitcomb-judson</p>
+    <p>Verschluss in Lee-Arbeitshosen schon 1926–27 (in den 1930ern setzte er sich also eher durch, als dass er neu auftauchte): https://www.lee.com/lee-101.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const TAPE="#C9CED6", TAPE_EDGE="#AEB4BD";
+
+// ---------- łańcuch zamka: haczyki Judsona (kind 0) albo ząbki Sundbäcka (kind 1) ----------
+const X0=20, X1=340, SX0=52, SX1=316;
+const PJ=24, NJ=13, JX=i=>X0+12+i*PJ;          // pary haczyk–oczko
+const BEND0=96, BEND1=170;                        // tu materiał się zgina
+const JAM_I=10, JAM_X=JX(JAM_I), SX_JAM=JAM_X-24; // tu haczyk nie trafia w oczko
+const PS=12, NS=27, SXT=i=>X0+6+i*PS;             // ząbki
+const gapAt=(x,sx)=>x<=sx?0:Math.min(14,(x-sx)*.3);
+const posX=v=>lerp(SX0,SX1,v/100);
+// stan łańcucha dla położenia v (0–100)
+function chainState(kind,v){ const want=posX(v);
+  if(kind==1) return {sx:want, jam:false, popped:[]};
+  const sx=Math.min(want,SX_JAM), jam=want>SX_JAM+2, popped=[];
+  for(let i=0;i<NJ;i++){ const x=JX(i); if(x>=BEND0&&x<=BEND1&&sx>x+34) popped.push(i); }
+  return {sx, jam, popped}; }
+function tape(ctx,yc,sx,side){ // side −1 górna, +1 dolna
+  ctx.beginPath(); for(let x=X0;x<=X1;x+=4){ const y=yc+side*(12+gapAt(x,sx)); x==X0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  for(let x=X1;x>=X0;x-=4) ctx.lineTo(x,yc+side*(27+gapAt(x,sx)));
+  ctx.closePath(); ctx.fillStyle=TAPE; ctx.fill(); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(); }
+function drawChain(ctx,yc,kind,v,showBend){ const st=chainState(kind,v), sx=st.sx;
+  tape(ctx,yc,sx,-1); tape(ctx,yc,sx,1);
+  if(kind==1){
+    for(let i=0;i<NS;i++){ const xt=SXT(i), xb=xt+PS/2, gt=gapAt(xt,sx), gb=gapAt(xb,sx);
+      for(const [x,y] of [[xt,yc-14-gt],[xb,yc-3+gb]]){ if(x>X1-4) continue; const p=rr(x-3,y,6.5,17,2.5);
+        ctx.fillStyle=C.metal; ctx.fill(p); ctx.strokeStyle="#8E959F"; ctx.lineWidth=1; ctx.stroke(p); } } }
+  else {
+    if(showBend){ ctx.fillStyle="rgba(217,71,59,.08)"; ctx.fill(rr(BEND0-12,yc-34,BEND1-BEND0+24,68,10)); }
+    for(let i=0;i<NJ;i++){ const x=JX(i), pop=st.popped.includes(i), g=pop?7:gapAt(x,sx), col=pop?C.bad:C.darkpart;
+      ctx.lineCap="round"; ctx.lineJoin="round";
+      // oczko (dolny brzeg)
+      ctx.strokeStyle=pop?C.bad:"#7E8691"; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.moveTo(x+1,yc+13+g); ctx.lineTo(x+1,yc+7+g); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x+1,yc+2.5+g,4.5,0,7); ctx.stroke();
+      // haczyk (górny brzeg)
+      ctx.save(); if(i==JAM_I){ ctx.translate(x,yc-12); ctx.rotate(.55); ctx.translate(-x,-(yc-12)); }
+      ctx.strokeStyle=(i==JAM_I&&st.jam)?C.bad:col; ctx.lineWidth=2.6;
+      ctx.beginPath(); ctx.moveTo(x,yc-13-g); ctx.lineTo(x,yc+3-g); ctx.quadraticCurveTo(x+1,yc+8-g,x+5,yc+4-g); ctx.stroke(); ctx.restore(); } }
+  // suwak
+  emboss(ctx,rr(sx-40,yc-6,26,12,6),C.darkpart,3);
+  emboss(ctx,rr(sx-16,yc-21,32,42,9),st.jam?"#D9A9A4":C.metal,4);
+  ctx.fillStyle="rgba(42,51,64,.25)"; ctx.fill(rr(sx+4,yc-14,8,28,4));
+  return st; }
+
+// ---------- okładka: dwa zamki zapinane w pętli ----------
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  const v=clamp(t*1.25,0,1)*100;
+  text(ctx,"1893 · JUDSONS HAKEN",X0,18,{size:12.5,weight:700,color:C.sub});
+  const a=drawChain(ctx,80,0,v,false);
+  if(a.jam) text(ctx,"Er klemmt",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  else if(a.popped.length) text(ctx,"Geht auf",X1,18,{size:12.5,weight:700,align:"right",color:C.bad});
+  text(ctx,"1913 · SUNDBÄCKS ZÄHNCHEN",X0,134,{size:12.5,weight:700,color:C.sub});
+  drawChain(ctx,190,1,v,false);
+  if(v>=100) text(ctx,"Hält",X1,134,{size:12.5,weight:700,align:"right",color:C.ok}); }
+
+// ---------- Howe 1851 ----------
+function drawHowe(cv){ const ctx=setup(cv); if(!ctx) return;
+  const L=150, R=210, ys=[64,104,144,184];
+  for(const x of [L,R]){ ctx.fillStyle=TAPE; ctx.fill(rr(x+(x==L?-70:10),24,60,216,8)); emboss(ctx,rr(x-4,24,8,216,4),C.metal,3); }
+  // sznurek
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2.4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(180,40); ys.forEach((y,i)=>ctx.lineTo(180+(i%2?-5:5),y)); ctx.lineTo(180,226); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,30,9,10,0,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(180,236,9,10,0,0,7); ctx.stroke();
+  for(const y of ys){ ctx.fillStyle=C.darkpart; ctx.fill(rr(L+8,y-3,R-L-16,6,3));
+    for(const x of [L,R]) emboss(ctx,rr(x-10,y-9,20,18,6),C.shell,3);
+    ctx.beginPath(); ctx.arc(180,y,4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  callout(ctx,"Rippe",60,40,L-4,48);
+  callout(ctx,"Klammer",60,124,L-10,104);
+  callout(ctx,"Schnur",304,36,186,30);
+  callout(ctx,"Verbinder",304,164,196,144); }
+
+// ---------- Judson: haczyk w oczku, zginanie ----------
+const P={x:160,y:186}, REL0=55, REL1=80;
+function rot(a,x,y){ const c=Math.cos(a), s=Math.sin(a); return [P.x+x*c+y*s, P.y-x*s+y*c]; }
+function drawJudson(cv,deg){ const ctx=setup(cv); if(!ctx) return; const a=deg*Math.PI/180;
+  const slip=smooth((deg-REL0)/(REL1-REL0)), out=deg>=REL1;
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=out?C.bad:C.accent; ctx.fill();
+  text(ctx,(out?"Haken aus der Öse gefallen":slip>0?"Haken rutscht heraus":"Das Paar hält").toUpperCase(),30,14,{size:12.5,weight:700,color:out?C.bad:C.ink});
+  // lewa część z oczkiem
+  ctx.fillStyle=TAPE; ctx.fill(rr(24,P.y-8,P.x-34,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(24,P.y-8,P.x-34,16,5));
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(P.x-14,P.y); ctx.lineTo(P.x-11,P.y); ctx.stroke();
+  ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*1.02,Math.PI*1.98); ctx.stroke(); // tylna połowa oczka
+  // kąt
+  if(deg>0){ ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1.5; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(P.x+20,P.y); ctx.lineTo(P.x+120,P.y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(P.x,P.y,64,-a,0); ctx.stroke();
+    if(deg>=20){ const [tx,ty]=[P.x+84*Math.cos(a/2),P.y-84*Math.sin(a/2)]; text(ctx,`${deg}°`,tx,ty,{size:13,weight:700,align:"center",color:C.accent}); } }
+  // prawa część z haczykiem (obrócona, przy wysuwaniu przesunięta)
+  ctx.save(); ctx.translate(P.x,P.y); ctx.rotate(-a); ctx.translate(26*slip,-22*slip);
+  const hc=out?C.bad:C.darkpart;
+  ctx.fillStyle=TAPE; ctx.fill(rr(22,-8,118,16,5)); ctx.strokeStyle=TAPE_EDGE; ctx.lineWidth=1; ctx.stroke(rr(22,-8,118,16,5));
+  ctx.strokeStyle=hc; ctx.lineWidth=5; ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.beginPath(); ctx.moveTo(26,0); ctx.lineTo(0,0); ctx.quadraticCurveTo(-9,1,-6,11); ctx.quadraticCurveTo(-3,16,4,14); ctx.stroke();
+  ctx.restore();
+  // przednia połowa oczka (haczyk przechodzi przez nie)
+  ctx.strokeStyle="#7E8691"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath(); ctx.arc(P.x,P.y,11,Math.PI*.02,Math.PI*.98); ctx.stroke();
+  // siła w linii
+  if(deg<10){ arrow(ctx,64,P.y-34,22,P.y-34,C.accent); arrow(ctx,266,P.y-34,308,P.y-34,C.accent);
+    text(ctx,"Zug quer zum Verschluss",165,P.y-34,{size:12.5,align:"center",color:C.sub}); }
+  callout(ctx,"Öse",70,P.y+64,P.x-6,P.y+11);
+  const [hx,hy]=rot(a,26*slip+120,-22*slip-8); callout(ctx,"Haken",310,44,hx,hy); }
+
+// ---------- porównanie: suwak przez haczyki i ząbki ----------
+function drawRun(cv,kind,v){ const ctx=setup(cv); if(!ctx) return;
+  const segs=[{x:20,l:"Judson, 1893"},{x:184,l:"Sundbäck, 1913"}];
+  segs.forEach((s,i)=>{ const on=i==kind; if(on){ emboss(ctx,rr(s.x,8,156,32,16),C.accent,3); }
+    else inset(ctx,s.x,8,156,32,16);
+    text(ctx,s.l,s.x+78,24,{size:13,weight:700,align:"center",color:on?"#fff":C.sub}); });
+  const st=drawChain(ctx,118,kind,v,kind==0);
+  if(kind==0) text(ctx,"hier biegt sich Stoff",(BEND0+BEND1)/2,60,{size:12,weight:600,align:"center",color:C.bad});
+  let msg="", col=C.sub;
+  if(kind==0){ if(st.jam){ msg="Schieber steckt am schiefen Haken"; col=C.bad; } else if(st.popped.length){ msg="Hinter dem Schieber lösen sich Haken"; col=C.bad; } }
+  else if(v>0){ msg=v>=100?"Alle Zähnchen halten":"Hinter dem Schieber halten sie"; col=C.ok; }
+  if(msg) text(ctx,msg,180,178,{size:13,weight:700,align:"center",color:col});
+  return st; }
+
+// ---------- oś czasu ----------
+const EV=[
+  {y:1851,lab:"1851",t:"Patent von Elias Howe",d:"Die Idee eines verschiebbaren Verschlusses wird Howe zugeschrieben. Die Klammern fuhren über Rippen und wurden mit einer Schnur bewegt. Howe versuchte nicht ernsthaft, ihn zu verkaufen."},
+  {y:1893,lab:"1893",t:"Judsons „Clasp Locker“",d:"Patent auf einen Schuhverschluss: Haken, Ösen und Schieber. Die Vorführung auf der Weltausstellung in Chicago verpufft."},
+  {y:1905,lab:"1905",t:"Der Verschluss C-curity",d:"Verbesserte Version für Kleidung. Sie kann immer noch von selbst aufgehen, deshalb haben die Bekleidungshersteller kein Interesse."},
+  {y:1906,lab:"1906",t:"Sundbäck in der Firma",d:"Gideon Sundbäck, ein Ingenieur aus Schweden, beginnt bei der Firma von Judson und Walker."},
+  {y:1913,lab:"1913",t:"Zähnchen statt Haken",d:"Sundbäck baut einen Verschluss mit Zähnchen, die ineinandergreifen. Diesmal hält er wirklich."},
+  {y:1917,lab:"1917",t:"Patent und erste Aufträge",d:"Sundbäck bekommt das Patent auf den neuen Verschluss. Er kommt in Geldgürtel für US-Matrosen, deren Uniformen keine Taschen hatten."},
+  {y:1918,lab:"1918",t:"Fliegerkombis",d:"Die US-Marine bestellt Verschlüsse für 10.000 Fliegerkombis."},
+  {y:1923,lab:"1923",t:"Überschuhe „Zipper“",d:"Die Firma B. F. Goodrich näht den Verschluss in Gummiüberschuhe und nennt sie „Zipper“. Der Name geht später auf den Verschluss selbst über."},
+  {y:1937,lab:"1937",t:"Reißverschluss schlägt Knöpfe",d:"Der Reißverschluss besiegt die Knöpfe im Hosenschlitz von Männerhosen. Walkers Firma, in der Sundbäck arbeitete, nennt sich nun Talon."}];
+const TY0=1846, TY1=1942, AX0=24, AX1=336, AY=150, TX=y=>AX0+(y-TY0)/(TY1-TY0)*(AX1-AX0);
+const evAt=y=>{ let k=0; EV.forEach((e,i)=>{ if(e.y<=y) k=i; }); return k; };
+function drawTime(cv,year){ const ctx=setup(cv); if(!ctx) return; const k=evAt(year), e=EV[k];
+  text(ctx,e.lab,180,42,{size:34,weight:800,align:"center",color:C.ink});
+  text(ctx,e.t,180,84,{size:15,weight:700,align:"center",color:C.accent});
+  inset(ctx,AX0-12,AY-18,AX1-AX0+24,36,18);
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(AX1,AY); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(AX0,AY); ctx.lineTo(TX(year),AY); ctx.stroke();
+  EV.forEach((ev,i)=>{ ctx.beginPath(); ctx.arc(TX(ev.y),AY,i==k?5:3.5,0,7); ctx.fillStyle=i<=k?C.accent:C.edge; ctx.fill(); });
+  emboss(ctx,(()=>{ const p=new Path2D(); p.arc(TX(year),AY,11,0,7); return p; })(),C.shell,3);
+  ctx.beginPath(); ctx.arc(TX(year),AY,4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  for(const d of [1850,1870,1890,1910,1930]) text(ctx,String(d),TX(d),AY+34,{size:12,align:"center",color:C.sub});
+  return k; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/6000)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,1); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-howe"]=()=>drawHowe(document.getElementById("cv-howe"));
+
+let lastOut=null; const slBend=document.getElementById("sl-bend");
+function updJudson(){ const d=+slBend.value, out=d>=REL1;
+  document.getElementById("ro-judson").textContent=`Biegung: ${d}°`;
+  drawJudson(document.getElementById("cv-judson"),d);
+  if(lastOut!==null&&out!==lastOut) haptic(out?"success":"selection"); lastOut=out;
+  document.getElementById("tx-judson").textContent = d<10
+    ? "Das Paar liegt flach. Zug an den Rändern, quer zum Verschluss, drückt den Haken nur in die Öse, also hält es. Bieg den rechten Teil mit dem Finger nach oben."
+    : d<REL0 ? "Leichte Biegung. Der Haken sitzt noch in der Öse. So sieht der Verschluss an einem flachen Stück Schuh aus."
+    : !out ? "Großer Winkel. Der Haken beginnt, aus der Öse zu rutschen. An einem sich biegenden Schuh konnte ein Paar ähnlich liegen."
+    : "Etwa 90°. Der Haken fällt aus der Öse, und dieses Paar ist offen. Laut Patent lösen sich Judsons Teile erst bei diesem Winkel."; }
+K.hot("cv-judson",[{x:150,y:24,w:210,h:236,drag:{slider:"sl-bend",axis:"rot",cx:P.x,cy:P.y,a0:0,a1:-90},hides:["sl-bend"],hint:"Bieg den Haken nach oben"}]);
+K.bind("sl-bend",updJudson); K.onShow["s-judson"]=updJudson;
+
+const slRun=document.getElementById("sl-run"); let lastRun="";
+function updRun(){ const v=+slRun.value, kind=isSund()?1:0;
+  const st=drawRun(document.getElementById("cv-run"),kind,v), eff=kind==0?Math.round((chainState(0,v).sx-SX0)/(SX1-SX0)*100):v;
+  document.getElementById("ro-run").textContent=`Zu: ${eff} %`;
+  const key=kind+(st?(st.jam?"j":st.popped.length?"p":"o"):"");
+  if(lastRun&&key!=lastRun&&st&&(st.jam||st.popped.length)) haptic("selection"); lastRun=key;
+  document.getElementById("tx-run").textContent = kind==1
+    ? (v<100 ? "Sundbäcks Zähnchen: Der Schieber verbindet die Reihen, und jedes Zähnchen greift in die Mulde des Nachbarn. Eine Biegung trennt sie nicht." : "Ganz zu. Die Zähnchen halten sich auf der ganzen Länge, auch dort, wo sich der Stoff biegt.")
+    : st&&st.jam ? "Judsons Haken: Der Schieber bleibt an einem schiefen Haken hängen. Das ist eine mögliche Ursache für das häufige Klemmen, von dem die Quellen schreiben."
+    : st&&st.popped.length ? "Judsons Haken: Hinter dem Schieber sind die Paare an der Biegung aus den Ösen gesprungen. So kann das Aufgehen von selbst ausgesehen haben."
+    : "Judsons Haken: Zieh den Schieber nach rechts durch die Biegung im Stoff. Tippe dann auf „Sundbäck, 1913“ und vergleiche."; }
+const isSund=K.toggle("tg-kind",["Judsons Haken","Sundbäcks Zähnchen"],()=>updRun());
+const tgKind=document.getElementById("tg-kind");
+K.hot("cv-run",[
+  {x:20,y:4,w:156,h:40,tap:()=>{ if(isSund()) tgKind.click(); },hides:["tg-kind"],hint:"Tippe auf Judson oder Sundbäck"},
+  {x:184,y:4,w:156,h:40,tap:()=>{ if(!isSund()) tgKind.click(); }},
+  {x:0,y:48,w:360,h:168,drag:{slider:"sl-run",axis:"x"},hides:["sl-run"],hint:"Zieh den Schieber nach rechts"}]);
+K.bind("sl-run",updRun); K.onShow["s-sundback"]=updRun;
+
+const slYear=document.getElementById("sl-year"); let lastEv=-1;
+function updTime(){ const y=+slYear.value; document.getElementById("ro-time").textContent=`Jahr: ${y}`;
+  drawTime(document.getElementById("cv-time"),y); const k=evAt(y);
+  if(lastEv>=0&&k!=lastEv) haptic("selection"); lastEv=k;
+  document.getElementById("tx-time").textContent=EV[k].d; }
+K.hot("cv-time",[{x:0,y:100,w:360,h:116,drag:{slider:"sl-year",axis:"x"},hides:["sl-year"],hint:"Wisch über die Zeitleiste"}]);
+K.bind("sl-year",updTime); K.onShow["s-time"]=updTime;
+
+K.start();
+</script>
+</body></html>

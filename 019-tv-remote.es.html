@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El mando de la tele</title>
+<script type="application/json" id="meta">{"number":19,"slug":"tv-remote","title":{"pl":"Pilot do telewizora","en":"TV remote","es":"El mando de la tele"},"release_date":"2026-12-19","icon":"av.remote.fill","category":"Electrónica","tell":"Muchas cámaras de móvil ven la luz del mando. Tú no."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #019 · Electrónica</p>
+  <h1>¿Cómo le dice el mando a la tele qué botón has pulsado?</h1>
+  <p>Pulsas «Subir volumen» y la tele sube al momento. Sin cable, sin sonido, y en el mando no se ve ni un destello.</p>
+  <p>Y eso que en la habitación hay sol y lámparas. Aun así, la tele no los confunde con el mando.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.55" aria-label="El mando envía a la tele una señal invisible"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>El mando brilla con luz invisible. El sol y las lámparas también dan esa luz. ¿Cómo sabe el receptor de la tele que es el mando?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">El mando le da mucha más luz que el sol</button>
+    <button class="opt" data-i="1">La luz del mando parpadea muy rápido y a un ritmo fijo</button>
+    <button class="opt" data-i="2">El mando brilla en un color que no está en la luz del sol</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del parpadeo del led.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-ir" hidden>
+  <h2>Una luz que no ves</h2>
+  <p>En la punta del mando hay un led, pero no uno corriente. Emite en infrarrojo: luz con una longitud de onda de unos 940 nm (nanómetros, millonésimas de milímetro).</p>
+  <p>El ojo ve ondas de unos 380 a 750 nm. El infrarrojo queda más allá del rojo, así que es invisible para el ojo.</p>
+  <div class="card"><canvas id="cv-ir" data-h="0.4" aria-label="Rango de la luz visible y la onda de 940 nm del mando"></canvas></div>
+  <p>El sensor de la cámara del móvil capta un rango más amplio que el ojo. Por eso, a través de la cámara, a menudo se ve parpadear el led, casi siempre en violeta.</p>
+  <p class="sub">No todas las cámaras lo muestran: algunas llevan un filtro que frena los infrarrojos. Prueba entonces con la otra cámara del móvil, por ejemplo la delantera.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-carrier" hidden>
+  <h2>38 000 parpadeos por segundo</h2>
+  <p>El sol y las bombillas también dan infrarrojos. Si el receptor reaccionara a cualquier luz así, la tele cambiaría sola.</p>
+  <p>Por eso el led no brilla fijo, sino que parpadea muy rápido. Lo más habitual son 38 000 veces por segundo, una frecuencia de 38 kHz (kilohercios). El receptor lleva un filtro que solo deja pasar ese parpadeo.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El receptor no mira el brillo, sino el ritmo. Comprueba en la curva lo fino que es su «oído»." data-no="Tu respuesta: «{typ}». El sol brilla mucho más que el mando y también tiene infrarrojos. Lo que cuenta es otra cosa: un parpadeo rápido y a ritmo fijo. Compruébalo en la curva."></div>
+  <div class="card"><canvas id="cv-carrier" data-h="0.86" aria-label="Parpadeo del led y sensibilidad de un receptor sintonizado a 38 kHz"></canvas></div>
+  <div class="center"><span class="readout" id="ro-carrier">Parpadeo del led: 38 kHz</span></div>
+  <input type="range" id="sl-carrier" min="20" max="60" step="0.5" value="38" aria-label="Frecuencia de parpadeo del led">
+  <div class="scale"><span>20 kHz</span><span>40 kHz</span><span>60 kHz</span></div>
+  <p class="sub" id="tx-carrier" style="min-height:6em">A 38 kHz el receptor oye mejor al mando. Arrastra el punto de lado por la curva y mira cómo cambia la sensibilidad.</p>
+  <details><summary>Más a fondo: otras frecuencias</summary><div>
+    <p>38 kHz es la frecuencia del popular código NEC. Otras marcas usan otras: por ejemplo, los códigos RC-5 y RC-6 de Philips parpadean a 36 kHz. Suelen ser valores de unos 33 a 40 kHz o de 50 a 60 kHz.</p>
+    <p>Un receptor sintonizado a 38 kHz también acepta un parpadeo algo distinto, pero con menos fuerza. Con unos 2 kHz de diferencia su sensibilidad ya cae cerca de un 30 %. La curva del dibujo está simplificada.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-code" hidden>
+  <h2>Un código de pausas cortas y largas</h2>
+  <p>El parpadeo por sí solo únicamente dice: «soy el mando». Falta decir qué botón has pulsado. Para eso el mando envía ráfagas de parpadeo (destellos) con pausas entre ellas.</p>
+  <p>En el popular código NEC cada destello dura unos 0,56 ms (milésimas de segundo). Lo que cuenta es la pausa que le sigue: corta (0,56 ms) es el bit 0, larga (1,69 ms) es el bit 1. Un bit es una cifra: 0 o 1.</p>
+  <p>Primero va un destello largo de inicio (9 ms) y una pausa de 4,5 ms. Después, 32 bits: la dirección (el número del aparato), la orden (el número del botón) y copias invertidas de ambas (los mismos bits, pero con los ceros y unos cambiados).</p>
+  <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="Secuencia de destellos y pausas de un botón y los bits leídos"></canvas></div>
+  <div class="center"><span class="readout" id="ro-code">Tiempo: 0,0 ms</span></div>
+  <input type="range" id="sl-code" min="0" max="690" value="0" aria-label="Tiempo desde que pulsas el botón">
+  <div class="scale"><span>0 ms</span><span>34 ms</span><span>69 ms</span></div>
+  <button class="chip" id="tg-btn" aria-pressed="false"></button>
+  <p class="sub" id="tx-code" style="margin-top:12px;min-height:6em">Arrastra la raya de la barra de arriba hacia la derecha y verás qué envía el mando al pulsar el botón.</p>
+  <details><summary>Más a fondo: para qué las copias invertidas</summary><div>
+    <p>Una copia invertida son los mismos bits al revés: donde había un 0 hay un 1, y viceversa. El receptor compara el original con la copia. Si no coinciden porque algo ha estropeado la señal, descarta el paquete.</p>
+    <p>De paso, todos los paquetes duran lo mismo, unos 68 ms, porque siempre hay tantos ceros como unos. Si mantienes pulsado el botón, el mando no repite todo el paquete. Solo envía cada 110 ms una breve señal de «sigo pulsando».</p>
+    <p>Cada destello de 0,56 ms son unos 21 parpadeos del led a 38 kHz.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-receiver" hidden>
+  <h2>El receptor de la tele</h2>
+  <p>Tras una ventanita en el marco de la tele hay un pequeño receptor. Su carcasa es de plástico oscuro, que actúa como filtro: deja pasar el infrarrojo y frena buena parte de la luz normal.</p>
+  <p>Dentro, un fotodiodo (un sensor de luz) convierte la luz en corriente. Un amplificador refuerza esa corriente débil y un filtro de 38 kHz solo deja pasar el parpadeo rápido. El demodulador, que recupera el código, convierte las ráfagas en impulsos simples: hay destello o no.</p>
+  <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="La señal en tres puntos del receptor: antes del filtro, después del filtro y después del demodulador"></canvas></div>
+  <p>El procesador de la tele mide las pausas, monta con ellas los bits y comprueba las copias. Solo entonces sube el volumen.</p>
+  <details><summary>Más a fondo: el receptor se regula solo</summary><div>
+    <p>Cuando hay muchas interferencias, por ejemplo de lámparas, el receptor baja por su cuenta la sensibilidad para no captar señales falsas. Por eso, en una habitación muy iluminada el mando puede llegar menos lejos.</p>
+    <p>A oscuras el alcance es grande: un fabricante indica para su receptor, con un led de prueba, unos 30 m típicos.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-wall" hidden>
+  <h2>Rebotando sí, a través de la pared no</h2>
+  <p>El infrarrojo se comporta como la luz normal y se refleja, por ejemplo en un espejo. Parte de esa luz llega a la tele. El receptor es tan sensible que a menudo basta.</p>
+  <div class="card"><canvas id="cv-wall" data-h="0.72" aria-label="Vista desde arriba: la luz reflejada en la pared llega a la tele, y la pared entre habitaciones la detiene"></canvas></div>
+  <p>La luz no atraviesa una pared, igual que a través de ella no ves una lámpara. Por eso un mando en la cocina no cambia la tele del salón.</p>
+  <p>Los mandos más nuevos, por ejemplo los de algunas «smart TV», también usan ondas de radio, como Bluetooth. Con ellos no hace falta apuntar.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona un mando. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>La prueba de la cámara</h2>
+  <p>La tele no responde al mando. Miras el led por la cámara del móvil, pulsas un botón y ves una luz que parpadea. ¿Qué significa?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Las pilas del mando están totalmente gastadas</button>
+    <button class="opt">El mando emite: busca el fallo en la tele</button>
+    <button class="opt">El led brilla con luz normal, visible</button>
+  </div>
+  <div class="fb" hidden data-ok="La cámara ha mostrado destellos infrarrojos, así que el mando envía un código. Mira si algo tapa la ventanita del receptor de la tele." data-no="Si la cámara ve destellos, el mando tiene corriente y emite infrarrojos, que el ojo no ve. El fallo está más bien en la tele, por ejemplo una ventanita tapada."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Un mando ajeno</h2>
+  <p>El mando de otro aparato parpadea a 56 kHz. El receptor de la tele está sintonizado a 38 kHz. ¿Qué pasará?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Reaccionará antes, porque el parpadeo es más rápido</button>
+    <button class="opt">Aceptará el código, porque también es infrarrojo</button>
+    <button class="opt">No reaccionará, porque el filtro rechaza ese parpadeo</button>
+  </div>
+  <div class="fb" hidden data-ok="56 kHz queda lejos de 38 kHz. El filtro del receptor solo deja pasar el parpadeo cercano a su frecuencia, así que esta señal casi no le llega." data-no="El receptor no reacciona a cualquier infrarrojo. Su filtro solo deja pasar un parpadeo cercano a 38 kHz, y 56 kHz está lejos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Sol en la ventanita</h2>
+  <p>El sol da de lleno en la ventanita del receptor y trae bastante infrarrojo. ¿Por qué la tele no cambia sola de canal?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El sol brilla fijo y el filtro busca 38 kHz</button>
+    <button class="opt">El sol solo da luz visible, sin infrarrojos</button>
+    <button class="opt">La ventanita frena todo el infrarrojo del sol</button>
+  </div>
+  <div class="fb" hidden data-ok="Al receptor no le basta el brillo. Necesita un parpadeo a 38 kHz, y el sol brilla fijo. Un sol muy fuerte, como mucho, reduce el alcance del mando." data-no="El sol da bastante infrarrojo y la ventanita lo deja pasar. Nos salva el filtro: solo reacciona a un parpadeo de 38 kHz, y el sol brilla fijo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Apuntando al techo</h2>
+  <p>Estás de lado a la tele y apuntas con el mando al techo claro. La tele sube igual. ¿Cómo le ha llegado la señal?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El receptor capta el mando desde todas partes, como una radio</button>
+    <button class="opt">El mando envió un segundo paquete directo a la tele</button>
+    <button class="opt">El techo dispersó la luz y parte llegó al receptor</button>
+  </div>
+  <div class="fb" hidden data-ok="El infrarrojo se refleja como la luz normal. El techo claro lo dispersa hacia los lados y el receptor, muy sensible, capta incluso la pequeña parte que le llega." data-no="Un mando por infrarrojos no funciona como una radio ni apunta solo. El techo claro dispersó su luz y el receptor, sensible, captó la parte que le llegó."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Paquete estropeado</h2>
+  <p>Una lámpara ha estropeado la señal. El receptor tiene la orden y su copia, pero la copia no es la inversa de la orden. ¿Qué hará la tele?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ejecutará la orden de la primera parte</button>
+    <button class="opt">Descartará el paquete y esperará al siguiente</button>
+    <button class="opt">Elegirá, de las dos, la que tenga más unos</button>
+  </div>
+  <div class="fb" hidden data-ok="La copia tiene que ser la inversa exacta. Si no coincide, no se sabe qué parte está mal, así que el paquete va a la basura. Basta con pulsar otra vez." data-no="El receptor no adivina. Si la copia no es la inversa, no se sabe qué parte está mal y se descarta el paquete entero."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Antes del infrarrojo, los mandos «hablaban» con ultrasonidos, es decir, con sonidos demasiado agudos para el oído. En un mando Zenith de los años 50, el botón golpeaba con un martillito una varilla de aluminio que sonaba como un diapasón. La tele reconocía el tono.</p>
+  <p>Ese mando no necesitaba pilas. Los mandos de ultrasonidos se usaron en las teles unos 25 años, hasta que los sustituyó el infrarrojo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El mando ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El mando brilla en infrarrojo, a unos 940 nm. El ojo no lo ve, pero muchas cámaras de móvil sí.</li>
+    <li>El led suele parpadear a 38 kHz. El filtro del receptor solo deja pasar ese parpadeo, así que ni el sol, que brilla fijo, ni las lámparas, con otro ritmo, lo confunden.</li>
+    <li>El código son destellos y pausas. En el código NEC, una pausa corta es 0 y una larga, 1. La dirección y la orden viajan con copias invertidas, y el receptor descarta el paquete si la copia no cuadra.</li>
+    <li>El infrarrojo rebota en paredes y techos claros, pero no atraviesa una pared. Con los mandos de radio, por ejemplo Bluetooth, no hace falta apuntar.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Led de 940 nm, infrarrojo visible en la cámara, reflexión como la luz normal, mandos por radio (Bluetooth, RF4CE), mando Zenith de 1956 por ultrasonidos: en.wikipedia.org/wiki/Remote_control</p>
+    <p>Frecuencias portadoras (33–40 kHz, 50–60 kHz), NEC 38 kHz, RC-5 y RC-6 36 kHz, datos en la longitud de las pausas: en.wikipedia.org/wiki/Consumer_IR</p>
+    <p>Código NEC: destello de 0,56 ms (unos 21 parpadeos), bit 0 = 1,125 ms, bit 1 = 2,25 ms, inicio 9 ms + 4,5 ms, copias invertidas, repetición cada 110 ms, duración fija del paquete: sbprojects.net/knowledge/ir/nec.php</p>
+    <p>Receptor: filtro infrarrojo en la carcasa, fotodiodo, amplificador, filtro paso banda, demodulador, sensibilidad automática, resistencia a las lámparas, ancho de banda f0/10, alcance 30 m: vishay.com/docs/82491/tsop382.pdf</p>
+    <p>Comprobar el mando con la cámara del móvil, filtro infrarrojo en algunas cámaras: sony.co.in/electronics/support/televisions-projectors-lcd-tvs/kd-65x7002e/articles/00025283</p>
+    <p>Rango de la luz visible, aprox. 380–750 nm: en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Mando Zenith: varillas golpeadas con martillito, sin pilas, ultrasonidos durante unos 25 años: en.wikipedia.org/wiki/Robert_Adler</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const IR="rgba(90,139,200,.55)";
+const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- pilot (mały, z góry) ----------
+function drawRemote(ctx,x,y,ang,len=46){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  emboss(ctx,rr(-len/2,-8,len,16,7),C.shell,3); ctx.beginPath(); ctx.arc(len/2-3,0,3,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.fillStyle=C.edge; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(-len/2+9+k*8,0,2,0,7); ctx.fill(); } ctx.restore(); }
+
+// ---------- haczyk ----------
+const LED={x:142,y:135}, RCV={x:326,y:114};
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  // telewizor
+  emboss(ctx,rr(196,16,150,106,10),C.shell,6);
+  ctx.fillStyle="#39424E"; ctx.fill(rr(204,24,134,80,5));
+  const vol=Math.floor(ph/1.6)%8+1;
+  text(ctx,"VOLUMEN",218,46,{size:12,weight:700,color:"#C9D3DF"});
+  for(let k=0;k<8;k++){ ctx.fillStyle=k<vol?C.accent:"rgba(201,211,223,.25)"; ctx.fill(rr(218+k*14,60,10,28,2)); }
+  ctx.fillStyle="#5A3A44"; ctx.fill(rr(RCV.x-8,RCV.y-4,16,8,3));
+  emboss(ctx,rr(256,122,30,10,3),C.metal,2); emboss(ctx,rr(236,132,70,8,4),C.metal,2);
+  // pilot
+  emboss(ctx,rr(16,118,120,34,16),C.shell,5);
+  ctx.fillStyle=C.edge; for(let k=0;k<4;k++){ ctx.beginPath(); ctx.arc(36+k*18,135,4,0,7); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(110,135,6,0,7); ctx.fillStyle=C.red; ctx.fill();
+  emboss(ctx,rr(134,128,10,14,5),C.darkpart,2);
+  // promień: niewidzialny, więc przerywany
+  ctx.save(); ctx.setLineDash([3,5]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(LED.x+4,LED.y); ctx.lineTo(RCV.x,RCV.y); ctx.stroke(); ctx.restore();
+  const p=(ph%1.6)/1.2; // paczka leci przez 1,2 s, potem przerwa
+  if(p<=1){ const dx=RCV.x-LED.x, dy=RCV.y-LED.y, L=Math.hypot(dx,dy), pat=[0,4,6,8,10,13,15,18,20,22];
+    ctx.strokeStyle=IR; ctx.lineWidth=4; ctx.lineCap="round";
+    pat.forEach((o,k)=>{ const s=p*L-o*4, e=s-(k==0?14:4); const a=Math.max(0,Math.min(L,e)), b=Math.max(0,Math.min(L,s)); if(b<=a) return;
+      ctx.beginPath(); ctx.moveTo(LED.x+dx*a/L,LED.y+dy*a/L); ctx.lineTo(LED.x+dx*b/L,LED.y+dy*b/L); ctx.stroke(); }); }
+  callout(ctx,"Led",150,180,140,143); callout(ctx,"Receptor",296,166,RCV.x,RCV.y+5);
+  text(ctx,"el ojo no lo ve",88,104,{size:12,color:C.sub}); }
+
+// ---------- widmo ----------
+function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-350)/700*320;
+  ctx.fillStyle=C.warm; ctx.fill(rr(X(380),40,X(750)-X(380),56,6));
+  text(ctx,"El ojo ve",(X(380)+X(750))/2,62,{size:13,weight:700,align:"center"});
+  text(ctx,"violeta",X(380)+8,84,{size:12,color:C.sub}); text(ctx,"rojo",X(750)-8,84,{size:12,color:C.sub,align:"right"});
+  text(ctx,"infrarrojo",(X(750)+X(940))/2+2,84,{size:12,color:C.sub,align:"center"});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,100); ctx.lineTo(340,100); ctx.stroke();
+  [400,600,800,1000].forEach(n=>{ ctx.beginPath(); ctx.moveTo(X(n),100); ctx.lineTo(X(n),105); ctx.stroke(); text(ctx,n==1000?"1000 nm":String(n),X(n),116,{size:12,color:C.sub,align:"center"}); });
+  const x=X(940); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,40); ctx.lineTo(x,100); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,40,5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"Mando: 940 nm",x,24,{size:13,weight:700,align:"center",color:C.accent});
+  text(ctx,"longitud de onda",180,136,{size:12,color:C.sub,align:"center"}); }
+
+// ---------- nośna i czułość ----------
+const F0=38, Q=10;
+const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
+const status=h=>h>=0.7?0:h>=0.25?1:2;
+const ST=["RECEPTOR: OYE DE LEJOS","RECEPTOR: SOLO DE CERCA","RECEPTOR: NO OYE NADA"];
+function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
+  text(ctx,"LED DEL MANDO (TRAMO DE 0,2 MS)",16,12,{size:12.5,weight:700,color:C.sub});
+  inset(ctx,8,24,344,60,14);
+  const n=f*0.2, per=320/n, base=72, top=36;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,base); ctx.lineTo(340,base); ctx.stroke();
+  ctx.fillStyle=C.accent; for(let x=20;x<340-0.1;x+=per){ const w=Math.min(per/3,340-x); ctx.fillRect(x,top,w,base-top); }
+  // krzywa
+  const PX=f=>40+(f-20)/40*300, PT=122, PB=236, PY=v=>PB-v*(PB-PT);
+  text(ctx,"SENSIBILIDAD A 38 KHZ",16,100,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(40,PT-4); ctx.lineTo(40,PB); ctx.lineTo(340,PB); ctx.stroke();
+  [20,30,40,50,60].forEach(v=>{ ctx.beginPath(); ctx.moveTo(PX(v),PB); ctx.lineTo(PX(v),PB+5); ctx.stroke();
+    text(ctx,v==60?"60 kHz":String(v),v==60?352:PX(v),PB+16,{size:12,color:C.sub,align:v==60?"right":"center"}); });
+  const curve=new Path2D(); for(let x=40;x<=340;x++){ const fv=20+(x-40)/300*40; x==40?curve.moveTo(x,PY(resp(fv))):curve.lineTo(x,PY(resp(fv))); }
+  const area=new Path2D(curve); area.lineTo(340,PB); area.lineTo(40,PB); area.closePath(); ctx.fillStyle=C.water; ctx.fill(area);
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke(curve);
+  const mx=PX(f), my=PY(h);
+  ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(mx,PB); ctx.lineTo(mx,my); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(mx,my,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  const lab=`sensib. ${Math.round(h*100)} %`, right=mx<200, ly=Math.max(116,Math.min(PB-14,my-14));
+  text(ctx,lab,right?mx+12:mx-12,ly,{size:12.5,weight:700,align:right?"left":"right"});
+  // stan
+  const col=[C.ok,C.hot,C.bad][s]; ctx.beginPath(); ctx.arc(20,284,5,0,7); ctx.fillStyle=col; ctx.fill();
+  text(ctx,ST[s],32,284,{size:13,weight:700});
+  return s; }
+
+// ---------- kod NEC ----------
+const ADDR=0x20, CMDS=[0x02,0x03], NAMES=["Subir","Bajar"];
+const ROWS=["Dirección","Direc. inv.","Orden","Orden inv."];
+function nec(addr,cmd){ const bytes=[addr,~addr&255,cmd,~cmd&255], bursts=[], bits=[]; let t=0;
+  bursts.push([0,9]); t=13.5;
+  bytes.forEach((b,r)=>{ for(let i=0;i<8;i++){ const v=(b>>i)&1; bursts.push([t,t+0.5625]); t+=0.5625; const e=t+(v?1.6875:0.5625); bits.push({v,r,s:t,e}); t=e; } });
+  bursts.push([t,t+0.5625]); t+=0.5625; return {bursts,bits,T:t}; }
+function part(F,t){ if(t<=0) return -1; if(t<9) return 0; if(t<13.5) return 1;
+  for(let r=0;r<4;r++){ if(t<F.bits[r*8+7].e) return 2+r; } return t<F.T?6:7; }
+const PARTS=["INICIO: DESTELLO LARGO","PAUSA TRAS EL INICIO","DIRECCIÓN","DIRECCIÓN INVERTIDA","ORDEN","ORDEN INVERTIDA","DESTELLO FINAL","PAQUETE COMPLETO"];
+function drawCode(cv,t,btn){ const ctx=setup(cv); if(!ctx) return; const F=nec(ADDR,CMDS[btn]), p=part(F,t);
+  text(ctx,p<0?"PILOT CZEKA NA PRZYCISK":PARTS[p],16,12,{size:12.5,weight:700,color:p<0?C.sub:C.ink});
+  // cały ciąg
+  inset(ctx,8,24,344,42,12); const OX=20, OW=320, OS=OW/69, ox=ms=>OX+ms*OS;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(OX,56); ctx.lineTo(OX+OW,56); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ ctx.fillStyle=a<t?C.accent:"rgba(94,104,118,.22)"; const e=Math.min(b,Math.max(a,t));
+    ctx.fillRect(ox(a),34,Math.max(1.2,(b-a)*OS),22); if(a<t&&e<b){ ctx.fillStyle="rgba(94,104,118,.22)"; ctx.fillRect(ox(e),34,(b-e)*OS,22); } });
+  ctx.fillStyle=C.ink; ctx.fillRect(ox(Math.min(t,69))-1,28,2,34);
+  // powiększenie
+  const ZW=12, left=t-9, zx=ms=>20+(ms-left)/ZW*320, ZT=100, ZB=142;
+  inset(ctx,8,76,344,98,14);
+  text(ctx,"DE CERCA: ÚLTIMOS 9 MS",20,90,{size:12,weight:700,color:C.sub});
+  ctx.save(); ctx.beginPath(); ctx.rect(20,76,320,98); ctx.clip();
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,ZB); ctx.lineTo(zx(t),ZB); ctx.stroke();
+  F.bursts.forEach(([a,b])=>{ if(a>=t||b<left) return; const e=Math.min(b,t); emboss(ctx,rr(zx(a),ZT,Math.max(2,zx(e)-zx(a)),ZB-ZT,2),C.accent,2); });
+  if(t>1.5&&left<8){ const a=Math.max(left,0), b=Math.min(t,9); if(zx(b)-zx(a)>44) text(ctx,"start",(zx(a)+zx(b))/2,ZT+21,{size:12.5,weight:700,color:"#fff",align:"center"}); }
+  F.bits.forEach(b=>{ if(b.e>t||b.e<left) return; const cx=(zx(b.s)+zx(b.e))/2; if(cx<28) return; text(ctx,String(b.v),cx,ZB+16,{size:14,weight:700,mono:true,align:"center",color:b.v?C.accent:C.ink}); });
+  ctx.restore();
+  ctx.fillStyle=C.ink; ctx.fillRect(zx(t)-1,96,2,62);
+  // tabela bitów
+  const got=F.bits.filter(b=>b.e<=t).length;
+  ROWS.forEach((name,r)=>{ const y=192+r*28, active=got>=r*8&&got<r*8+8&&p>=2;
+    text(ctx,name,16,y,{size:12.5,weight:active?700:600,color:active?C.ink:C.sub});
+    for(let i=0;i<8;i++){ const k=r*8+i, x=124+i*25, has=k<got, cell=rr(x,y-11,21,22,5);
+      if(has){ ctx.fillStyle="#fff"; ctx.fill(cell); text(ctx,String(F.bits[k].v),x+10.5,y+1,{size:13,weight:700,mono:true,align:"center",color:F.bits[k].v?C.accent:C.ink}); }
+      else { ctx.strokeStyle="rgba(94,104,118,.3)"; ctx.lineWidth=1; ctx.stroke(cell); } }
+    if((r==1||r==3)&&got>=r*8+8) text(ctx,"✓",336,y+1,{size:15,weight:800,color:C.ok,align:"center"}); });
+  const done=t>=F.T;
+  text(ctx,done?`TELE: ${NAMES[btn].toUpperCase()}`:"LA TELE ESPERA EL PAQUETE ENTERO",16,310,{size:13,weight:700,color:done?C.accent:C.sub});
+  return {got,done,p}; }
+
+// ---------- odbiornik: sygnał w trzech miejscach ----------
+const BURSTS=[[24,92],[108,122],[144,158],[196,210],[232,246],[286,300]];
+const inB=x=>BURSTS.some(([a,b])=>x>=a&&x<=b);
+function drawRx(cv){ const ctx=setup(cv); if(!ctx) return;
+  const rows=[["EN EL FOTODIODO: MANDO + SOL + LUCES",0],["TRAS EL FILTRO DE 38 KHZ",1],["TRAS EL DEMODULADOR",2]];
+  rows.forEach(([lab,k],r)=>{ const y0=r*72; inset(ctx,8,y0,344,64,14); text(ctx,lab,20,y0+14,{size:12,weight:700,color:C.sub});
+    const mid=y0+42; ctx.beginPath();
+    for(let x=20;x<=340;x+=1){ let y;
+      if(k==0){ const nz=Math.sin(x*12.9898)*43758.5453; y=mid+6-4*Math.sin(x/9)-4*(nz-Math.floor(nz)) - (inB(x)?(x%3<1.5?14:2):0); }
+      else if(k==1){ y=mid-(inB(x)?(x%3<1.5?10:-10):0); }
+      else { y=mid+8-(inB(x)?18:0); }
+      x==20?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle=k==2?C.accent:k==1?C.accent:C.darkpart; ctx.lineWidth=k==2?2:1.2; ctx.lineJoin="round"; ctx.stroke(); }); }
+
+// ---------- ściana ----------
+function drawWall(cv){ const ctx=setup(cv); if(!ctx) return; const T=14,B=238,L=14,R=346,W=252;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=8; ctx.lineJoin="round"; ctx.strokeRect(L,T,R-L,B-T); ctx.beginPath(); ctx.moveTo(W,T); ctx.lineTo(W,B); ctx.stroke();
+  // telewizor przy dolnej ścianie
+  emboss(ctx,rr(80,222,100,10,3),C.darkpart,2); ctx.fillStyle="#5A3A44"; ctx.fill(rr(158,218,12,5,2));
+  text(ctx,"Tele",130,250,{size:12.5,weight:700,align:"center"});
+  // odbicie od górnej ściany
+  const H={x:200,y:22}, P={x:62,y:118};
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(P.x+20,P.y-14); ctx.lineTo(H.x,H.y); ctx.stroke();
+  [[100,214],[132,214],[196,214],[228,200]].forEach(([x,y])=>{ ctx.strokeStyle="rgba(90,139,200,.25)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(H.x,H.y); ctx.lineTo(x,y); ctx.stroke(); });
+  arrow(ctx,H.x,H.y,164,214,C.accent,2);
+  drawRemote(ctx,P.x,P.y,Math.atan2(H.y-P.y,H.x-P.x));
+  text(ctx,"La pared dispersa",24,42,{size:12.5,weight:700});
+  text(ctx,"la luz",24,58,{size:12.5,weight:700});
+  // drugi pokój
+  drawRemote(ctx,312,130,Math.PI);
+  ctx.strokeStyle=IR; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(288,130); ctx.lineTo(264,130); ctx.stroke();
+  ctx.strokeStyle=C.bad; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(260,124); ctx.lineTo(268,136); ctx.moveTo(268,124); ctx.lineTo(260,136); ctx.stroke();
+  text(ctx,"Tras la pared",299,44,{size:12.5,weight:700,align:"center"}); text(ctx,"no llega",299,60,{size:12.5,weight:700,align:"center"}); }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1000); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0.6); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
+
+let lastSt=-1; const slCar=document.getElementById("sl-carrier");
+const CAR_TX=["El receptor oye bien este parpadeo. El filtro lo deja pasar casi sin pérdidas, así que el mando funciona incluso desde el otro lado de la habitación.",
+  "El parpadeo es algo rápido o algo lento. El filtro solo deja pasar parte de la señal, así que el mando, como mucho, funcionará de cerca.",
+  "Demasiado lejos de 38 kHz. El filtro rechaza este parpadeo como si fuera ruido. Igual rechaza la luz fija del sol, que no parpadea nada."];
+function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`Parpadeo del led: ${f%1?fmt(f):f} kHz`;
+  const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
+  if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }
+K.hot("cv-carrier",[{x:28,y:108,w:324,h:146,drag:{slider:"sl-carrier",axis:"x"},hides:["sl-carrier"],hint:"Arrastra el punto de lado"}]);
+K.bind("sl-carrier",updCarrier); K.onShow["s-carrier"]=updCarrier;
+
+let lastGot=0, lastDone=false; const slCode=document.getElementById("sl-code");
+const btnB=K.toggle("tg-btn",["Cambiar botón a: Bajar","Cambiar botón a: Subir"],()=>{ lastGot=0; lastDone=false; updCode(); });
+const CODE_TX=["Inicio: un destello largo de 9 ms. Despierta al receptor y avisa: ahora viene un código.",
+  "Tras el inicio, pausa de 4,5 ms. Enseguida empiezan los bits.",
+  "Dirección: el número del aparato. Así el mando de la tele no maneja, por ejemplo, el equipo de música. Pausa corta tras el destello es 0; larga, 1.",
+  "Copia invertida de la dirección: cada 0 pasa a 1 y viceversa. El receptor la compara con el original.",
+  "Orden: el número del botón. Cambia de botón bajo el dibujo: entre «Subir» y «Bajar» solo cambia el primer bit.",
+  "Copia invertida de la orden. Si algo la estropea y no encaja, el receptor descarta el paquete.",
+  "Un último destello corto cierra el paquete: solo así se sabe cuánto duró la última pausa.",
+  "El paquete entero ha durado unos 68 ms. Las dos copias cuadran, así que la tele ejecuta la orden."];
+function updCode(){ const t=slCode.value/10, b=btnB()?1:0;
+  document.getElementById("ro-code").textContent=`${NAMES[b]} · ${fmt(t)} ms`;
+  const r=drawCode(document.getElementById("cv-code"),t,b); if(!r) return;
+  if(r.done&&!lastDone) haptic("success"); else if(r.got!=lastGot) haptic("selection"); lastGot=r.got; lastDone=r.done;
+  document.getElementById("tx-code").textContent=r.p<0?"Arrastra la raya de la barra de arriba hacia la derecha y verás qué envía el mando al pulsar el botón.":CODE_TX[r.p]; }
+K.hot("cv-code",[{x:8,y:20,w:344,h:50,drag:{slider:"sl-code",axis:"x"},hides:["sl-code"],hint:"Arrastra la raya a la derecha"}]);
+K.bind("sl-code",updCode); K.onShow["s-code"]=updCode;
+
+K.onShow["s-receiver"]=()=>drawRx(document.getElementById("cv-rx"));
+K.onShow["s-wall"]=()=>drawWall(document.getElementById("cv-wall"));
+
+K.start();
+</script>
+</body></html>

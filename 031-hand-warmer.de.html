@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Der Klick-Handwärmer</title>
+<script type="application/json" id="meta">{"number":31,"slug":"hand-warmer","title":{"pl":"Ogrzewacz z klikiem","en":"Click hand warmer","de":"Der Klick-Handwärmer"},"release_date":"2026-12-29","icon":"flame.fill","category":"Zuhause","tell":"Ein Beutel mit Flüssigkeit wird heiß, sobald man ein Metallplättchen knickt."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #031 · Zuhause</p>
+  <h1>Ein Klick, und der Beutel wird heiß</h1>
+  <p>Im Beutel sind eine klare Flüssigkeit und ein kleines Metallplättchen. Ein Knick mit dem Finger genügt, und kurz darauf ist der Beutel sehr warm, etwa 54 °C.</p>
+  <p>Woher kommt diese Wärme?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Handwärmer-Beutel mit Flüssigkeit und Metallplättchen"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Plättchen knicken</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Woher kommt nach dem Klick die Wärme?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Das geknickte Plättchen reibt an der Flüssigkeit und heizt sie auf</button>
+    <button class="opt" data-i="1">Die Flüssigkeit wird zu Kristallen und gibt dabei Wärme ab</button>
+    <button class="opt" data-i="2">Die Flüssigkeit reagiert chemisch mit dem Metall und wird heiß</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Kristallen darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-super" hidden>
+  <h2>Eine Flüssigkeit, die eigentlich erstarren sollte</h2>
+  <p>Im Beutel ist Natriumacetat mit Wasser. Natriumacetat ist ein weißes Salz in kleinen Kristallen. Beim Erwärmen löst es sich in diesem Wasser, wie Zucker im Tee, und es bleibt eine klare Flüssigkeit.</p>
+  <p>Unterhalb von etwa 54 °C bilden sich daraus Kristalle. Der erste Kristall braucht aber einen Keim: ein Teilchen, an das sich die nächsten anlagern. Solange nichts den Anstoß gibt, fehlt der Anfang.</p>
+  <p>So kühlt die Flüssigkeit auf Zimmertemperatur ab und bleibt trotzdem flüssig. Man sagt, sie ist unterkühlt.</p>
+  <div class="card"><canvas id="cv-super" data-h="0.74" aria-label="Der Beutel kühlt ab, und die Flüssigkeit bleibt unter 54 Grad flüssig"></canvas></div>
+  <div class="center"><span class="readout" id="ro-super">Flüssigkeit: 80 °C</span></div>
+  <input type="range" id="sl-super" min="20" max="90" step="1" value="80" aria-label="Temperatur der Flüssigkeit im Beutel">
+  <div class="scale"><span>20 °C</span><span>54 °C</span><span>90 °C</span></div>
+  <p class="sub" id="tx-super" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-crystal" hidden>
+  <h2>Kristalle geben Wärme ab</h2>
+  <p>Um die Kristalle aus Natriumacetat aufzulösen, musste man Wärme zuführen. Bilden sich die Kristalle neu, kommt dieselbe Wärme zurück. Genauso gibt Wasser beim Gefrieren Wärme ab.</p>
+  <p>Das Entstehen von Kristallen heißt Kristallisation. Die Kristalle wachsen vom Plättchen aus und füllen in wenigen Sekunden den Beutel.</p>
+  <p>Kristalle aus Natriumacetat mit eingeschlossenem Wasser schmelzen bei etwa 58 °C. Die Mischung im Beutel erstarrt und schmilzt etwas tiefer, bei etwa 54 °C. Bis dahin erwärmt sich die Flüssigkeit, und so warm bleibt sie, solange die Kristalle wachsen. Heißer geht nicht, denn bei höherer Temperatur würden die Kristalle nicht wachsen.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Wärme liefert die Flüssigkeit, die kristallisiert. Verschieb den Regler und sieh, wie das abläuft." data-no="Dein Tipp: „{typ}“. Leider nicht: Das Knicken erzeugt zu wenig Reibung, und das Metall reagiert nicht mit der Flüssigkeit. Die Wärme liefert die Flüssigkeit, die zu Kristallen wird."></div>
+  <div class="card"><canvas id="cv-crystal" data-h="0.8" aria-label="Kristalle wachsen vom Plättchen aus, und das Thermometer zeigt, wie die Temperatur steigt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-crystal">Vor dem Klick · 20 °C</span></div>
+  <input type="range" id="sl-crystal" min="0" max="100" step="1" value="0" aria-label="Fortschritt der Kristallisation">
+  <div class="scale"><span>Klick</span><span>wachsen</span><span>kühlt ab</span></div>
+  <p class="sub" id="tx-crystal" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Zeiten in der Zeichnung sind Beispiele. Sie hängen von der Größe des Beutels ab und davon, wo er liegt.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-disc" hidden>
+  <h2>Wozu das Plättchen?</h2>
+  <p>Der beste Keim ist ein Kristallkrümel. Ein einziger genügt, um den ganzen Beutel in Gang zu setzen.</p>
+  <p>Die häufigste Erklärung: In feinen Spalten des Plättchens sitzen winzige Kristalle. Knickst du es, öffnen sich die Spalten, die Kriställchen gelangen in die Flüssigkeit, und von ihnen aus beginnt die Kristallisation. Die Forschung hat mehrere Erklärungen vorgeschlagen.</p>
+  <div class="card"><canvas id="cv-disc" data-h="0.76" aria-label="Vergrößertes Plättchen: Ein Spalt öffnet sich und gibt ein Kriställchen frei"></canvas></div>
+  <button class="chip" id="tg-disc" aria-pressed="false">Plättchen knicken</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-reset" hidden>
+  <h2>So lädst du ihn auf</h2>
+  <p>Den harten Beutel legt man in einen Topf mit Wasser und kocht ihn ein paar Minuten. Die Kristalle lösen sich auf, sobald die Flüssigkeit etwa 54 °C überschreitet.</p>
+  <p>Nimm den Beutel mit einem Löffel oder einer Zange heraus, denn er ist heiß. Dann kühlt er ab und ist wieder flüssig. Die Wärme aus dem Topf „schläft“ in ihm und wartet auf den nächsten Klick.</p>
+  <div class="card"><canvas id="cv-reset" data-h="0.74" aria-label="Beutel im Wassertopf: Über 54 Grad verschwinden die Kristalle"></canvas></div>
+  <div class="center"><span class="readout" id="ro-reset">Wasser: 20 °C</span></div>
+  <input type="range" id="sl-reset" min="20" max="100" step="1" value="20" aria-label="Wassertemperatur im Topf">
+  <div class="scale"><span>20 °C</span><span>60 °C</span><span>100 °C</span></div>
+  <p class="sub" id="tx-reset" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Mehr dazu: Einweg-Wärmer</summary><div>
+    <p>Einweg-Wärmer funktionieren anders. Darin sind unter anderem Eisenpulver und Salz. Ist die Packung offen, oxidiert der Sauerstoff aus der Luft langsam das Eisen, das Eisen rostet also. Auch dabei wird Wärme frei.</p>
+    <p>So ein Wärmer wird langsamer warm, heizt dafür aber mehrere Stunden. Aus dem Rost wird zu Hause kein Eisen mehr, deshalb geht er nur einmal.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zum Klick-Handwärmer. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Warum nicht heißer?</h2>
+  <p>Nach dem Klick wird der Beutel etwa 54 °C warm und nicht wärmer. Warum?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Die Flüssigkeit hat schon ihre ganze Wärme abgegeben</button>
+    <button class="opt">Das Metallplättchen kühlt die Flüssigkeit von innen</button>
+    <button class="opt">Bei höherer Temperatur würden die Kristalle nicht wachsen</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Mischung im Beutel erstarrt bei etwa 54 °C. Wärmer würden die Kristalle nicht wachsen, und so gäbe es keine weitere Wärme." data-no="Die Flüssigkeit hat noch Wärme abzugeben, und das Plättchen kühlt sie nicht. Kristalle bilden sich nur unter etwa 54 °C, darüber hinaus erwärmt sich die Flüssigkeit also nicht."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Ein Krümel von außen</h2>
+  <p>Jemand öffnet die unterkühlte Flüssigkeit und wirft einen Kristallkrümel aus Natriumacetat hinein. Was passiert?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Am Krümel startet die Kristallisation, die Flüssigkeit wird warm</button>
+    <button class="opt">Der Krümel löst sich in der Flüssigkeit auf, mehr passiert nicht</button>
+    <button class="opt">Die Flüssigkeit kühlt ab, weil der Krümel ihr Wärme nimmt</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein Kristallkrümel ist der beste Start für die Kristallisation. Von ihm aus wachsen die Kristalle und geben Wärme ab, wie nach dem Klick." data-no="Die unterkühlte Flüssigkeit wartet nur auf den Start. Der Kristallkrümel ist einer: Von ihm aus wachsen weitere Kristalle und geben Wärme ab."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Ab in den Topf</h2>
+  <p>Warum muss man einen verbrauchten, harten Wärmer kochen und kann ihn nicht einfach in den Händen wärmen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Weil kochendes Wasser durch die Folie neues Wasser nachfüllt</button>
+    <button class="opt">Weil sich die Kristalle erst oberhalb von etwa 54 °C lösen</button>
+    <button class="opt">Weil die Hände die Kristallisation sofort neu starten würden</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Kristalle verschwinden erst oberhalb von etwa 54 °C. Kochendes Wasser schafft das leicht, Hände sind viel kühler." data-no="Die Folie lässt nichts durch, und die Hände starten nichts. Die Kristalle lösen sich erst oberhalb von etwa 54 °C, und Hände sind viel kühler."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Der zweite Klick</h2>
+  <p>Der Beutel ist schon ganz hart und abgekühlt. Jemand knickt das Plättchen noch einmal. Wird der Beutel warm?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Ja, jeder Knick am Plättchen liefert neue Wärme</button>
+    <button class="opt">Ja, aber schwächer, weil ein Teil schon abgekühlt ist</button>
+    <button class="opt">Nein, die Wärme ist raus, erst müssen sich die Kristalle wieder lösen</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Wärme steckte in der Flüssigkeit und kam heraus, als die Kristalle wuchsen. Ein harter Beutel hat nichts mehr abzugeben. Man muss ihn kochen, damit sich die Kristalle wieder lösen." data-no="Das Plättchen liefert keine Wärme, nur den Start. Die Wärme kam beim Wachsen der Kristalle frei, also muss der harte Beutel erst gekocht werden."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Der Einweg-Wärmer</h2>
+  <p>Ein Wärmer mit Eisenpulver steckt in dichter Folie und heizt nicht. Wozu die Folie?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sie hält die Feuchte, sonst könnte trockenes Eisenpulver brennen</button>
+    <button class="opt">Sie sperrt den Luftsauerstoff aus, ohne den Eisen nicht rostet</button>
+    <button class="opt">Sie schützt das Plättchen davor, im Laden zu knicken</button>
+  </div>
+  <div class="fb" hidden data-ok="Eisen wärmt, weil es rostet, und dafür braucht es Sauerstoff aus der Luft. Die dichte Folie sperrt ihn aus, deshalb wartet der Wärmer." data-no="Eisen wärmt, weil es rostet. Dafür braucht es Sauerstoff aus der Luft, und die Folie sperrt ihn aus."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Natriumacetat ist auch ein Lebensmittelzusatz mit dem Kürzel E262. Ein Verwandter, Natriumdiacetat, gibt Chips den Geschmack nach Salz und Essig.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, woher die Wärme im Beutel kommt."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Natriumacetat mit Wasser kann unter etwa 54 °C abkühlen und flüssig bleiben, weil ein Kristallkeim fehlt. Das nennt man Unterkühlung.</li>
+    <li>Wachsen die Kristalle, geben sie die Wärme ab, die vorher zum Auflösen nötig war. Die Flüssigkeit erreicht etwa 54 °C.</li>
+    <li>Die Kristallisation startet ein Keim, z. B. ein Kristallkrümel aus dem Plättchen. Das Plättchen gibt nur den Start, keine Wärme.</li>
+    <li>Aufladen heißt Kochen: Oberhalb von etwa 54 °C verschwinden die Kristalle.</li>
+    <li>Einweg-Wärmer heizen, weil Eisen im Sauerstoff der Luft rostet.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Wiederverwendbare Wärmer mit Natriumacetat; Einweg-Wärmer mit Eisen und Salz, Oxidation durch Luftsauerstoff, heizen viele Stunden: https://en.wikipedia.org/wiki/Hand_warmer</p>
+    <p>Der Wärmer erwärmt sich auf etwa 54 °C: https://www.sciencefocus.com/science/how-do-re-usable-hand-warmers-work</p>
+    <p>Das Knicken des Plättchens setzt winzige Kristalle frei, die als Keime wirken; Kristallisation in wenigen Sekunden; Aufladen ein paar Minuten in kochendem Wasser: https://en.wikipedia.org/wiki/Heating_pad</p>
+    <p>Natriumacetat: Das Trihydrat schmilzt bei etwa 58 °C, unterkühlte Lösung in Wärmern, Aufladen in kochendem Wasser, Zusatzstoff E262: https://en.wikipedia.org/wiki/Sodium_acetate; Natriumdiacetat (E262) und der Geschmack nach Salz und Essig: https://en.wikipedia.org/wiki/Sodium_diacetate</p>
+    <p>Unterkühlung und Kristallisation vom Keim aus: https://en.wikipedia.org/wiki/Supercooling; https://en.wikipedia.org/wiki/Nucleation</p>
+    <p>Kristallisation setzt Wärme frei (Umwandlungswärme): https://en.wikipedia.org/wiki/Latent_heat; die Mischung im Beutel erstarrt bei etwa 54 °C und schmilzt darüber wieder (Demonstration des BCIT): https://commons.bcit.ca/physics-resources/physics-demonstration-manual/thermodynamics-and-fluid-dynamics/dht26-latent-heat-of-fusion-in-supersaturated-sodium-acetate/</p>
+    <p>Kristalle in den Spalten des Plättchens, Mechanismus noch erforscht: B. Sandnes, „The physics and the chemistry of the heat pad“, Am. J. Phys. 76, 546 (2008): https://chemistry.coe.edu/piper/posts/physics-chemistry-heat-pad; das Plättchen setzt winzige Kristalle frei: https://en.wikipedia.org/wiki/Heating_pad</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const LIQ="#CFE3F2", LIQ2="#E3EFF8", CRY="#F7F8FA", FOIL="#B9C9D8", WARM="#E07A3C";
+// woreczek z płynem; f = wypełnienie kryształami 0..1 od punktu (dx,dy)
+function pouch(ctx,x,y,w,h,f,dx,dy,col){ const P=rr(x,y,w,h,26);
+  emboss(ctx,P,col||FOIL,5);
+  ctx.save(); ctx.clip(rr(x+8,y+8,w-16,h-16,20));
+  ctx.fillStyle=LIQ; ctx.fillRect(x,y,w,h);
+  ctx.fillStyle="rgba(255,255,255,.45)"; ctx.fill(rr(x+18,y+16,w*.4,10,5));
+  if(f>0){ const R=f*Math.hypot(w,h);
+    ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.fillStyle=CRY; ctx.fill();
+    // igły kryształów
+    ctx.strokeStyle="rgba(160,175,195,.55)"; ctx.lineWidth=1.3;
+    for(let k=0;k<70;k++){ const a=k*2.399, r=(k%7+1)/8*R; if(r>R) continue; const cx=dx+r*Math.cos(a), cy=dy+r*Math.sin(a);
+      for(let j=0;j<3;j++){ const b=a+j*2.09; ctx.beginPath(); ctx.moveTo(cx-6*Math.cos(b),cy-6*Math.sin(b)); ctx.lineTo(cx+6*Math.cos(b),cy+6*Math.sin(b)); ctx.stroke(); } }
+    ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.stroke(); }
+  ctx.restore(); }
+function disc(ctx,x,y,r,bent){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="#9AA2AD"; ctx.fill();
+  ctx.strokeStyle="#C9CED6"; ctx.lineWidth=2; for(const k of [.72,.45]){ ctx.beginPath(); ctx.arc(x,y+(bent?2:0),r*k,0,7); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x-r*.3,y-r*.3,r*.22,0,7); ctx.fillStyle="rgba(255,255,255,.6)"; ctx.fill(); }
+function thermo(ctx,x,y0,y1,t,tmin,tmax,label){ inset(ctx,x-8,y1-6,16,y0-y1+12,8);
+  ctx.beginPath(); ctx.arc(x,y0+16,12,0,7); ctx.fillStyle=WARM; ctx.fill();
+  const yy=lerp(y0,y1,clamp((t-tmin)/(tmax-tmin),0,1)); ctx.fillStyle=WARM; ctx.fill(rr(x-4,yy,8,y0-yy+12,4));
+  text(ctx,label,x,y1-18,{size:12.5,weight:800,align:"center",color:C.ink}); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=smooth(p);
+  pouch(ctx,50,26,220,190,f,110,90);
+  disc(ctx,110,90,18,p>0);
+  const t=Math.round(lerp(20,54,smooth(p*1.3)));
+  thermo(ctx,316,190,56,t,0,70,t+" °C");
+  if(p==0) callout(ctx,"Plättchen",186,236,116,108); else text(ctx,p<1?"Kristalle wachsen…":"Warm und hart",160,240,{size:13,weight:700,align:"center",color:WARM});
+}
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const t0=performance.now(), p0=hookP; haptic("success");
+  const step=now=>{ const f=clamp((now-t0)/2600,0,1); hookP=lerp(p0,1,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Plättchen knicken","Von vorn"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:252,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tippe aufs Plättchen"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- przechłodzenie ----------
+const MP=54;
+function drawSuper(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  pouch(ctx,30,40,190,170,0,0,0); disc(ctx,80,96,16,false);
+  // obłoczki pary, gdy gorący
+  if(t>MP){ ctx.strokeStyle=`rgba(224,122,60,${clamp((t-MP)/30,0,1)*.8})`; ctx.lineWidth=2.2;
+    for(let k=0;k<3;k++){ const x=90+k*40; ctx.beginPath(); for(let j=0;j<=18;j++){ const yy=34-j*1.4, xx=x+4*Math.sin(j/3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } }
+  // termometr ze strefą
+  const X=290, y0=210, y1=48, Y=v=>lerp(y0,y1,(v-20)/70);
+  ctx.fillStyle="rgba(90,139,200,.16)"; ctx.fillRect(X-30,Y(MP),60,y0-Y(MP)+8);
+  thermo(ctx,X,y0,y1,t,20,90,t+" °C");
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X-40,Y(MP)); ctx.lineTo(X+40,Y(MP)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"54 °C",X+30,Y(MP)-10,{size:12,weight:700,align:"center",color:C.accent});
+  text(ctx,"hier entstünden",X,Y(36)-8,{size:12,align:"center",color:C.sub}); text(ctx,"Kristalle",X,Y(36)+7,{size:12,align:"center",color:C.sub});
+  text(ctx,t>MP?"flüssig: normal":"flüssig: unterkühlt",125,236,{size:13,weight:800,align:"center",color:t>MP?C.ink:C.accent});
+}
+let lastS=-1;
+function updSuper(){ const t=+$("sl-super").value, z=t>MP?0:1;
+  $("ro-super").textContent="Flüssig: "+t+" °C";
+  $("tx-super").textContent=z?"Unter 54 °C „sollte“ die Flüssigkeit zu Kristallen werden. Ihr fehlt aber der Anfang, deshalb bleibt sie flüssig.":"Oberhalb von etwa 54 °C entstehen keine Kristalle. Die Flüssigkeit ist klar. Wisch nach links: abkühlen lassen.";
+  if(lastS>=0&&z!=lastS) haptic("selection"); lastS=z; drawSuper($("cv-super"),t); }
+K.hot("cv-super",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-super",axis:"x"},hint:"Wisch nach links: Sie kühlt ab"}]);
+K.bind("sl-super",updSuper); K.onShow["s-super"]=updSuper;
+
+// ---------- krystalizacja + wykres temperatury ----------
+const tempAt=s=>s<=5?20:s<=30?lerp(20,54,smooth((s-5)/25)):s<=70?54:lerp(54,36,smooth((s-70)/30));
+function drawCrystal(cv,s){ const ctx=setup(cv); if(!ctx) return; const f=clamp((s-5)/60,0,1);
+  pouch(ctx,14,20,150,140,smooth(f),50,60); disc(ctx,50,60,13,s>4);
+  // wykres
+  const gx0=196, gx1=346, gy0=150, gy1=30, GX=v=>lerp(gx0,gx1,v/100), GY=t=>lerp(gy0,gy1,(t-15)/45);
+  inset(ctx,184,12,168,170,14);
+  text(ctx,"°C",192,32,{size:12,color:C.sub});
+  ctx.strokeStyle="rgba(94,104,118,.25)"; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(gx0,GY(54)); ctx.lineTo(gx1,GY(54)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"54",gx1-4,GY(54)-10,{size:12,weight:700,align:"right",color:WARM});
+  ctx.beginPath(); for(let v=0;v<=100;v++){ const x=GX(v), y=GY(tempAt(v)); v?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle="rgba(224,122,60,.35)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); for(let v=0;v<=s;v++){ const x=GX(v), y=GY(tempAt(v)); v?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle=WARM; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(GX(s),GY(tempAt(s)),6,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.stroke();
+  text(ctx,"czas →",gx1,gy0+18,{size:12,align:"right",color:C.sub});
+  // podpisy
+  if(s>5&&s<70){ for(const a of [0.4,1.2,2,2.8]) arrow(ctx,90+30*Math.cos(a),200+10*Math.sin(a)-6,90+44*Math.cos(a),200+16*Math.sin(a)-18,WARM,2); text(ctx,"Wärme",140,216,{size:12.5,weight:700,color:WARM}); }
+  text(ctx,s<=5?"Lösung":s<65?"Kristalle wachsen":"hart, weiße Kristalle",89,262,{size:13,weight:800,align:"center",color:s<=5?C.sub:C.ink});
+}
+let lastC=-1;
+function cPhase(s){ return s<=5?0:s<65?1:s<=70?2:3; }
+function updCrystal(){ const s=+$("sl-crystal").value, ph=cPhase(s), t=Math.round(tempAt(s));
+  $("ro-crystal").textContent=["Vor dem Klick","Kristalle wachsen","Fast ganz hart","Kühlt ab"][ph]+" · "+t+" °C";
+  $("tx-crystal").textContent=["Die Flüssigkeit hat Zimmertemperatur. Wisch nach rechts: Das Plättchen klickt.","Die Kristalle wachsen vom Plättchen aus. Jedes neue Stück Kristall gibt eine Portion Wärme ab.","Die Wärme der Kristalle hält etwa 54 °C. Wachsen sie nicht mehr, ist es mit der Wärme vorbei.","Wachsen die Kristalle nicht mehr, kommt keine neue Wärme. Der Beutel kühlt auf Umgebungstemperatur ab."][ph];
+  if(lastC>=0&&ph!=lastC) haptic(ph==1?"success":"selection"); lastC=ph; drawCrystal($("cv-crystal"),s); }
+K.hot("cv-crystal",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-crystal",axis:"x"},hint:"Wisch nach rechts"}]);
+K.bind("sl-crystal",updCrystal); K.onShow["s-crystal"]=updCrystal;
+
+// ---------- blaszka w powiększeniu ----------
+let discP=0, discRaf=0;
+function drawDisc(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  // mała blaszka po lewej
+  disc(ctx,62,70,30,p>0); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(76,62,10,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(84,56); ctx.lineTo(150,30); ctx.moveTo(84,70); ctx.lineTo(150,232); ctx.stroke();
+  text(ctx,"blaszka",62,122,{size:12.5,align:"center",color:C.sub});
+  // powiększenie
+  inset(ctx,150,14,200,232,18);
+  ctx.save(); ctx.clip(rr(150,14,200,232,18));
+  ctx.fillStyle=LIQ; ctx.fillRect(150,14,200,232);
+  const open=smooth(p), gy=130;
+  // metal z rysą
+  ctx.fillStyle="#9AA2AD"; ctx.beginPath(); ctx.moveTo(150,gy+40); ctx.lineTo(240-14*open,gy+40); ctx.lineTo(250,gy+90); ctx.lineTo(260+14*open,gy+40); ctx.lineTo(350,gy+40); ctx.lineTo(350,246); ctx.lineTo(150,246); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#B5BCC6"; ctx.fillRect(150,gy+40,200,5);
+  // kryształek w szczelinie / w płynie
+  const ky=lerp(gy+70,gy-20,smooth((p-.25)/.75));
+  ctx.save(); ctx.translate(250,ky); ctx.rotate(.4); ctx.fillStyle=CRY; ctx.strokeStyle="#8FA3BC"; ctx.lineWidth=1.5; ctx.fill(rr(-7,-7,14,14,2)); ctx.stroke(rr(-7,-7,14,14,2)); ctx.restore();
+  if(p>.7){ const r=(p-.7)/.3*60; ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(250,ky,12+r,0,7); ctx.stroke(); }
+  ctx.restore();
+  text(ctx,"Lösung",166,34,{size:12,color:C.sub});
+  callout(ctx,p>.5?"Kriställchen":"Kriställchen im Spalt",250,p>.5?40:236,250,p>.5?ky-10:ky+10);
+  text(ctx,"Vergrößerung (Schema)",250,262,{size:12,align:"center",color:C.sub});
+}
+function animDisc(target){ cancelAnimationFrame(discRaf); const cv=$("cv-disc");
+  if(target==0||K.reduced()||$("s-disc").hidden){ discP=target; drawDisc(cv,discP); return; }
+  const t0=performance.now(), p0=discP;
+  const step=now=>{ const f=clamp((now-t0)/1600,0,1); discP=lerp(p0,1,f); drawDisc(cv,discP); if(f<1) discRaf=requestAnimationFrame(step); };
+  discRaf=requestAnimationFrame(step); }
+const discOn=K.toggle("tg-disc",["Plättchen knicken","Von vorn"],on=>{ if(on&&!$("s-disc").hidden) haptic("light"); animDisc(on?1:0); });
+K.hot("cv-disc",[{x:0,y:0,w:360,h:259,tap:()=>$("tg-disc").click(),hides:["tg-disc"],hint:"Tippe, um das Plättchen zu knicken"}]);
+K.onShow["s-disc"]=()=>{ cancelAnimationFrame(discRaf); discP=discOn()?1:0; drawDisc($("cv-disc"),discP); };
+K.onHide["s-disc"]=()=>{ cancelAnimationFrame(discRaf); discP=discOn()?1:0; };
+
+// ---------- garnek ----------
+function drawReset(cv,t){ const ctx=setup(cv); if(!ctx) return; const m=clamp((t-54)/12,0,1);
+  // garnek
+  const px=20, py=70, pw=230, ph=170;
+  emboss(ctx,rr(px,py,pw,ph,18),C.metal,5);
+  ctx.fillStyle="#6B7380"; ctx.fill(rr(px-14,py+20,16,10,4)); ctx.fill(rr(px+pw-2,py+20,16,10,4));
+  ctx.save(); ctx.clip(rr(px+10,py+14,pw-20,ph-24,12));
+  ctx.fillStyle=`rgb(${Math.round(lerp(186,214,(t-20)/80))},${Math.round(lerp(214,200,(t-20)/80))},${Math.round(lerp(236,200,(t-20)/80))})`; ctx.fillRect(px,py+30,pw,ph);
+  if(t>=96){ ctx.fillStyle="rgba(255,255,255,.75)"; for(let k=0;k<9;k++){ ctx.beginPath(); ctx.arc(px+30+k*22,py+60+(k%3)*30,3+(k%2)*2,0,7); ctx.fill(); } }
+  ctx.restore();
+  // woreczek w wodzie
+  pouch(ctx,px+40,py+62,150,80,1-m,px+40,py+62,"#C9D4DF");
+  text(ctx,m>=1?"Lösung":m>0?"Kristalle weg":"Kristalle",px+115,py+156,{size:12.5,weight:700,align:"center",color:m>=1?C.accent:C.ink});
+  // termometr
+  const X=310, y0=230, y1=60, Y=v=>lerp(y0,y1,(v-20)/80);
+  thermo(ctx,X,y0,y1,t,20,100,t+" °C");
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X-30,Y(MP)); ctx.lineTo(X+30,Y(MP)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"54",X-34,Y(MP),{size:12,weight:700,align:"right",color:C.accent});
+}
+let lastR=-1;
+function updReset(){ const t=+$("sl-reset").value, z=t<MP?0:t<96?1:2;
+  $("ro-reset").textContent="Wasser: "+t+" °C";
+  $("tx-reset").textContent=["Zu kalt. Die Kristalle im Beutel bleiben hart.","Oberhalb von etwa 54 °C lösen sich die Kristalle und nehmen Wärme aus dem Wasser auf.","Kochendes Wasser: Die Kristalle verschwinden schnell. Nach ein paar Minuten ist der Beutel fertig, sobald er abgekühlt ist."][z];
+  if(lastR>=0&&z!=lastR) haptic("selection"); lastR=z; drawReset($("cv-reset"),t); }
+K.hot("cv-reset",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-reset",axis:"x"},hint:"Wisch nach rechts: Wasser erhitzen"}]);
+K.bind("sl-reset",updReset); K.onShow["s-reset"]=updReset;
+
+K.start();
+</script>
+</body></html>

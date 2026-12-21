@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Der Kühlschrank</title>
+<script type="application/json" id="meta">{"number":4,"slug":"fridge","title":{"pl":"Lodówka","en":"Fridge","de":"Der Kühlschrank"},"release_date":"2026-12-04","icon":"refrigerator.fill","category":"Küche","tell":"Ein offener Kühlschrank kühlt das Zimmer nicht ab. Er heizt es sogar ein wenig."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #004 · Küche</p>
+  <h1>Woher nimmt der Kühlschrank die Kälte?</h1>
+  <p>Im Kühlschrank steckt kein Eisblock und kein Kältevorrat. Trotzdem hält er drinnen rund um die Uhr etwa 4 °C, obwohl es in der Küche viel wärmer ist.</p>
+  <p>Noch seltsamer: Das Gitter hinten am Kühlschrank ist warm.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Schnitt durch den Kühlschrank: kalter Innenraum und warmes Gitter hinten"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Das Essen im Kühlschrank wird kalt, es verliert also Wärme. Was passiert mit dieser Wärme?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Sie verschwindet: Der Strom macht daraus Kälte</button>
+    <button class="opt">Sie fließt durch Rohre und landet in der Küche</button>
+    <button class="opt">Sie bleibt drinnen, von der Kälte zugedeckt</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Rohrkreislauf darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Der Kühlschrank macht keine Kälte</h2>
+  <p>Kälte ist einfach wenig Wärme. Der Kühlschrank fügt keine Kälte hinzu. Er trägt Wärme von drinnen nach draußen.</p>
+  <p>Wärme fließt von selbst vom Wärmeren zum Kälteren. Die Küche ist wärmer, also sickert ihre Wärme ständig durch die Wände und die Türdichtungen in den Kühlschrank.</p>
+  <p>Um sie wieder hinauszubringen, muss man sie „bergauf“ drücken: vom Kalten ins Warme. Von allein fließt sie da nicht hin. Das erledigt der Kompressor, eine Pumpe, die mit Strom läuft. Ihm hilft eine schlaue Flüssigkeit, die verdampft und wieder kondensiert.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-evap" hidden>
+  <h2>Verdunsten nimmt Wärme mit</h2>
+  <p>Wenn du aus dem Schwimmbecken steigst, friert die nasse Haut. Das Wasser verdunstet, und dafür braucht es Wärme. Die holt es sich von der Haut.</p>
+  <p>In den Rohren des Kühlschranks kreist ein Kältemittel: eine Flüssigkeit, die sehr leicht verdampft. Oft ist es Isobutan. Bei normalem Luftdruck (etwa 1 bar) siedet es schon bei etwa −12 °C.</p>
+  <p>Die Siedetemperatur hängt vom Druck ab. Hoch in den Bergen ist der Druck niedriger, deshalb siedet Wasser dort unter 100 °C.</p>
+  <p>Beim Isobutan ist es genauso. Bei etwa 0,6 bar siedet es bei etwa −25 °C, bei etwa 5,3 bar erst bei etwa 40 °C. Das ist das ganze Geheimnis des Kühlschranks.</p>
+  <details><summary>Mehr dazu: was Isobutan ist</summary><div>
+    <p>Isobutan ist ein Gas, ähnlich dem aus Feuerzeugen. Bei Kühlschränken heißt es R-600a. Man nutzt es seit 1993, weil es die Ozonschicht nicht zerstört.</p>
+    <p>Es ist brennbar, deshalb ist der Rohrkreislauf dicht verschlossen. Man darf ihn nicht anstechen oder beschädigen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-cycle" hidden>
+  <h2>Der Kreislauf in vier Schritten</h2>
+  <p>Das Kältemittel kreist in einer geschlossenen Rohrschleife. Sie hat zwei Seiten: niedrigen Druck drinnen im Kühlschrank und hohen Druck draußen. Die Grenzen sind der Kompressor und die Kapillare (ein sehr dünnes Röhrchen).</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Das Kältemittel nimmt drinnen Wärme auf und gibt sie hinten am Kühlschrank an die Küche ab. Verfolg das auf der Zeichnung." data-no="Dein Tipp: „{typ}“. Die Wärme verschwindet nicht und bleibt auch nicht drinnen. Das Kältemittel nimmt sie drinnen auf und gibt sie hinten am Kühlschrank an die Küche ab. Verfolg das auf der Zeichnung."></div>
+  <div class="card"><canvas id="cv-cycle" data-h="1.1" aria-label="Schnitt durch den Kühlschrank mit Rohrschleife: Verdampfer, Kompressor, Kondensator und Kapillare"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cycle">Kreislauf: 0%</span></div>
+  <input type="range" id="sl-cycle" min="0" max="1000" value="0" aria-label="Position der Kältemittelportion im Kreislauf">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-cycle" style="margin-top:12px;min-height:6em">Wisch seitlich über die Zeichnung: Die Portion Kältemittel läuft einmal durch die ganze Schleife.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-door" hidden>
+  <h2>Thermostat und offene Tür</h2>
+  <p>Ein Thermostat ist ein Temperatursensor mit Schalter. Er schaltet den Kompressor ein, wenn es drinnen zu warm wird, und aus, wenn es kalt genug ist. Empfohlen sind im Kühlschrank etwa 4 °C.</p>
+  <p>Auch der Strom, den der Kompressor verbraucht, wird in der Küche zu Wärme. Der Kondensator gibt also mehr Wärme an die Küche ab, als der Verdampfer drinnen aufgenommen hat.</p>
+  <p class="sub">Schalte die Tür um und vergleiche. Die Zahlen in der Zeichnung sind ein Beispiel, keine Messung.</p>
+  <div class="card"><canvas id="cv-door" data-h="1.0" aria-label="Kühlschrank, Verlauf der Innentemperatur und Wärmebilanz der Küche"></canvas></div>
+  <div class="center"><span class="readout" id="ro-door">Zeit: 0 Min.</span></div>
+  <input type="range" id="sl-door" min="0" max="60" value="0" step="1" aria-label="Laufzeit des Kühlschranks in Minuten">
+  <div class="scale"><span>0 Min.</span><span>30 Min.</span><span>60 Min.</span></div>
+  <button class="chip" id="tg-door" aria-pressed="false">Tür öffnen</button>
+  <p class="sub" id="tx-door" style="margin-top:12px;min-height:6em">Die Tür ist zu. Wisch über das Diagramm und schau, wann der Kompressor läuft.</p>
+  <details><summary>Mehr dazu: Die Klimaanlage nutzt denselben Trick</summary><div>
+    <p>Eine Klimaanlage arbeitet wie ein Kühlschrank. Der Verdampfer ist im Zimmer, der Kondensator außerhalb des Gebäudes.</p>
+    <p>Deshalb hängt ihr heißer Teil draußen vor dem Fenster. Stünde er im Zimmer, gäbe er die Wärme wieder dorthin zurück.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Kühlschrank funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Enge Nische</h2>
+  <p>Ein Kühlschrank wurde so in eine Nische geschoben, dass seine Rückseite fast die Wand berührt und dahinter kaum Luft zirkuliert. Was passiert?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er kühlt besser, weil er geschützt steht</button>
+    <button class="opt">Nichts, denn der Kondensator braucht keine Luft</button>
+    <button class="opt">Er wird die Wärme schlechter los und läuft länger</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Kondensator gibt die Wärme an die Luft ab. Steht die Luft, wird es um ihn herum warm, und die Abgabe geht langsamer. Der Kühlschrank kühlt schlechter, und der Kompressor läuft länger." data-no="Der Kondensator muss die Wärme an die Küchenluft abgeben. Ohne Luftzug wird es um ihn herum warm. Also kühlt der Kühlschrank schlechter, und der Kompressor läuft länger."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Hitze und offener Kühlschrank</h2>
+  <p>Es ist heiß. Jemand schließt Fenster und Zimmertür und lässt den Kühlschrank die ganze Nacht offen, um den Raum abzukühlen. Was passiert?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Der Raum wird etwas wärmer</button>
+    <button class="opt">Der Raum kühlt um ein paar Grad ab</button>
+    <button class="opt">Die Temperatur im Raum bleibt gleich</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Wärme, die aus dem Raum geholt wird, kommt über den Kondensator wieder zurück. Dazu kommt noch die Wärme aus dem Strom. Unterm Strich ist es mehr, also wird der Raum wärmer." data-no="Der Kühlschrank verschiebt nur Wärme vom Raum in denselben Raum. Außerdem wird der Strom des Kompressors zu Wärme, also wird der Raum etwas wärmer."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Druck am Kompressor</h2>
+  <p>Bei der Wartung wird der Druck im Rohr direkt vor und direkt hinter dem Kompressor gemessen. Was zeigt sich?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">An beiden Stellen derselbe Druck</button>
+    <button class="opt">Höherer Druck hinter dem Kompressor</button>
+    <button class="opt">Höherer Druck vor dem Kompressor</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Kompressor presst den Dampf aus dem Verdampfer zusammen. Dahinter ist der Druck hoch (in unserem Beispiel etwa 5,3 bar), davor niedrig (etwa 0,6 bar)." data-no="Der Kompressor presst den Dampf zusammen, also ist der Druck dahinter hoch und davor niedrig. Genau deshalb ist das Gas hinter dem Kompressor heiß."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Ein Topf warme Suppe</h2>
+  <p>Jemand stellt einen großen Topf warme Suppe in den Kühlschrank. Was macht der Thermostat?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er schaltet den Kompressor aus, damit die Suppe von selbst abkühlt</button>
+    <button class="opt">Nichts, denn der Thermostat arbeitet nach der Uhr</button>
+    <button class="opt">Er schaltet den Kompressor ein, der dann länger läuft</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Suppe wärmt den Innenraum, der Thermostat merkt, dass es zu warm ist, und schaltet den Kompressor ein. Aus schaltet er ihn erst, wenn es drinnen wieder kalt genug ist." data-no="Der Thermostat reagiert auf die Temperatur, nicht auf die Uhr. Warme Suppe wärmt den Innenraum, also schaltet er den Kompressor ein und lässt ihn länger laufen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Ohne Druckabfall</h2>
+  <p>Stell dir vor, im Verdampfer ist der Druck genauso hoch wie im Kondensator (etwa 5,3 bar). Was wird aus der Kühlung?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Das Kältemittel würde erst bei etwa 40 °C sieden und nicht kühlen</button>
+    <button class="opt">Der Kühlschrank würde stärker kühlen, weil der Druck höher ist</button>
+    <button class="opt">Nichts ändert sich, es zählt nur der Kompressor</button>
+  </div>
+  <div class="fb" hidden data-ok="Bei etwa 5,3 bar siedet Isobutan erst bei etwa 40 °C. Im Kühlschrank könnte es also nicht verdampfen und Wärme aufnehmen. Deshalb braucht es die Kapillare." data-no="Die Siedetemperatur hängt vom Druck ab. Bei etwa 5,3 bar siedet das Kältemittel erst bei etwa 40 °C. Im kalten Innenraum würde es also nicht verdampfen und keine Wärme aufnehmen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Albert Einstein hat auch einen Kühlschrank erfunden. Zusammen mit seinem ehemaligen Studenten Leó Szilárd ließ er in den USA ein Kühlgerät ohne bewegliche Teile patentieren (Patent von 1930).</p>
+  <p>Anlass waren Berichte aus Berlin über eine Familie, die sich an Gas aus einem undichten Kühlschrank vergiftet hatte. Ihr Gerät hatte keine Dichtungen, die nachgeben konnten.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Kühlschrank hat vor dir keine Geheimnisse mehr."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Der Kühlschrank macht keine Kälte. Er trägt Wärme von drinnen in die Küche, und die Arbeit leistet der Kompressor mit Strom.</li>
+    <li>Eine verdampfende Flüssigkeit nimmt Wärme auf. Bei niedrigem Druck siedet das Kältemittel bei sehr niedriger Temperatur, bei hohem Druck erst bei hoher.</li>
+    <li>Der Kreislauf: Verdampfer (Flüssigkeit verdampft und nimmt Wärme auf), Kompressor (presst den Dampf, der wird heiß), Kondensator (gibt Wärme an die Küchenluft ab), Kapillare (der Druck fällt).</li>
+    <li>Der Thermostat schaltet den Kompressor ein, wenn es drinnen zu warm ist. Ein offener Kühlschrank kühlt das Zimmer nicht, er heizt es ein wenig.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Kompressionskreislauf, Verdichten erhöht die Temperatur, Kapillare als Drosselorgan: en.wikipedia.org/wiki/Vapor-compression_refrigeration</p>
+    <p>Aufbau des Kühlschranks, Thermostat, empfohlen etwa 4 °C (FDA, 3–5 °C): en.wikipedia.org/wiki/Refrigerator</p>
+    <p>Isobutan (R-600a): Siedepunkt etwa −12 °C, Brennbarkeit, in Kühlschränken seit 1993: en.wikipedia.org/wiki/Isobutane</p>
+    <p>Druck und Siedetemperatur von Isobutan (etwa 0,6 bar bei −25 °C, etwa 5,3 bar bei 40 °C): refrigeranthq.com/r-600a-isobutane-refrigerant-pt-chart/</p>
+    <p>Kapillare als einfachstes und häufigstes Drosselorgan in Kühlschränken: patents.google.com/patent/US5655387A/en</p>
+    <p>Luftdruck etwa 1 bar: en.wikipedia.org/wiki/Atmospheric_pressure; Sieden von Wasser in den Bergen: en.wikipedia.org/wiki/Boiling_point</p>
+    <p>Ein offener Kühlschrank heizt den Raum: van.physics.illinois.edu/ask/listing/1790</p>
+    <p>Klimaanlage, Verdampfer im Zimmer und Kondensator draußen: explainthatstuff.com/airconditioner.html</p>
+    <p>Der Kühlschrank von Einstein und Szilárd (US-Patent 1 781 541, 1930): en.wikipedia.org/wiki/Einstein_refrigerator</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,arrow,setup,haptic}=K;
+const HOT_DIM="rgba(224,122,60,.3)", COLD_DIM="rgba(90,139,200,.3)";
+const fmt=v=>v.toFixed(1).replace(".",",");
+
+// ---------- wspólne: przewód (linia łamana) ----------
+function pipe(ctx,pts,color,w){ ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+function polyAt(pts,u){ const seg=[]; let tot=0;
+  for(let i=1;i<pts.length;i++){ const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(l); tot+=l; }
+  let d=Math.max(0,Math.min(1,u))*tot;
+  for(let i=0;i<seg.length;i++){ if(d<=seg[i]||i==seg.length-1){ const k=seg[i]?Math.min(1,d/seg[i]):0;
+      return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k, pts[i][1]+(pts[i+1][1]-pts[i][1])*k]; } d-=seg[i]; } }
+
+// ---------- haczyk: lodówka w przekroju, ciepła kratka z tyłu ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"Küche",52,108,{align:"center",color:C.sub});
+  emboss(ctx,rr(100,18,140,186,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(112,30,116,162,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [96,146]){ ctx.beginPath(); ctx.moveTo(114,y); ctx.lineTo(226,y); ctx.stroke(); }
+  emboss(ctx,rr(122,70,26,26,4),"#C9CFD6",2); emboss(ctx,rr(160,62,22,34,6),C.warm,2); emboss(ctx,rr(124,124,44,22,6),"#C9CFD6",2);
+  emboss(ctx,rr(180,118,32,28,6),C.warm,2); emboss(ctx,rr(130,170,80,16,4),"#C9CFD6",2);
+  text(ctx,"4 °C",192,44,{size:18,weight:700,color:C.cold,align:"center"});
+  // kratka z tyłu (skraplacz)
+  const cond=[]; for(let k=0;k<8;k++){ const y=180-k*20, x=k%2?246:262; cond.push([k%2?262:246,y],[x,y]); }
+  pipe(ctx,cond,C.metal,4);
+  // ciepło unoszące się od kratki
+  ctx.strokeStyle=C.hot; ctx.lineWidth=2; ctx.lineCap="round";
+  for(const [x0,o] of [[282,0],[304,2.1],[326,4.2]]){ ctx.beginPath();
+    for(let y=186;y>=28;y-=4){ const x=x0+4*Math.sin(y/16+ph+o); y==186?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.globalAlpha=.7; ctx.stroke(); ctx.globalAlpha=1; }
+  text(ctx,"Wärme",304,204,{align:"center",color:C.hot,weight:700}); }
+
+// ---------- obieg czynnika ----------
+const EVAP=[[44,70],[160,70],[160,86],[44,86],[44,102],[160,102]];
+const SUCT=[[160,102],[204,102],[204,255]];
+const COMP=[[204,255],[248,255],[262,255],[262,230]];
+const COND=[[262,230]]; for(let k=0;k<8;k++){ const y=230-20*k, x=k%2?262:318; COND.push([x,y]); if(k<7) COND.push([x,y-20]); }
+const CAP=[[262,90],[262,33],[44,33],[44,70]];
+const P_LO=0.6, P_HI=5.3;
+const STAGES=[
+  {id:"evap",pts:EVAP,share:.30,name:"Verdampfer (im Kühlschrank)"},
+  {id:"suct",pts:SUCT,share:.10,name:"Rohr zum Kompressor"},
+  {id:"comp",pts:COMP,share:.15,name:"Kompressor"},
+  {id:"cond",pts:COND,share:.30,name:"Kondensator (hinten am Gerät)"},
+  {id:"cap", pts:CAP, share:.15,name:"Kapillare"}];
+function stageAt(f){ let a=0; for(const s of STAGES){ if(f<a+s.share||s.id=="cap") return {s,u:Math.min(1,(f-a)/s.share)}; a+=s.share; } }
+// stan porcji: faza (0 ciecz, 1 para, pomiędzy: mieszanina), ciśnienie, temperatura (tekst), czy gorąca
+function parcel(id,u){
+  if(id=="evap") return {gas:Math.min(1,.15+u),stan:u<.85?"flüssig + Gas":"Dampf",p:P_LO,T:"etwa −25 °C",hot:false};
+  if(id=="suct") return {gas:1,stan:"Dampf",p:P_LO,T:"unter 0 °C",hot:false};
+  if(id=="comp") return {gas:1,stan:"Dampf",p:P_LO+(P_HI-P_LO)*u,T:u<.85?"steigt ↑":"über 40 °C",hot:u>.5};
+  if(id=="cond") return {gas:u<.2?1:u>.9?0:1-(u-.2)/.7,stan:u<.2?"heißer Dampf":u>.9?"flüssig":"Gas → flüssig",p:P_HI,T:u<.2?"über 40 °C":"etwa 40 °C",hot:true};
+  return {gas:u<.3?0:.15,stan:u<.3?"flüssig":"flüssig + Gas",p:P_HI-(P_HI-P_LO)*u,T:u<.95?"fällt ↓":"etwa −25 °C",hot:u<.5}; }
+const TX={
+  evap:"Verdampfer: Bei niedrigem Druck (etwa 0,6 bar) siedet das Kältemittel schon bei etwa −25 °C. Beim Verdampfen nimmt es Wärme aus der Luft und dem Essen auf.",
+  suct:"Kalter Dampf strömt durch das Rohr zum Kompressor. Er trägt die Wärme aus dem Kühlschrank mit sich.",
+  comp:"Der Kompressor presst den Dampf zusammen. Der Druck steigt auf etwa 5,3 bar, und das gepresste Gas wird heiß, heißer als die Küchenluft.",
+  cond:"Kondensator: Der heiße Dampf gibt Wärme an die Küchenluft ab und wird flüssig. Deshalb ist das Gitter hinten am Kühlschrank warm.",
+  cap:"Die Kapillare bremst den Fluss stark. Dahinter fällt der Druck, ein Teil verdampft sofort, und das Kältemittel wird sehr kalt. Es fließt zurück in den Verdampfer."};
+
+function drawCycle(cv,f){ const ctx=setup(cv); if(!ctx) return; const {s,u}=stageAt(f), st=parcel(s.id,u), on=id=>s.id==id;
+  // obudowa i wnętrze
+  emboss(ctx,rr(14,40,176,240,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(28,54,148,212,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,200); ctx.lineTo(174,200); ctx.stroke();
+  emboss(ctx,rr(38,176,30,24,4),"#C9CFD6",2); emboss(ctx,rr(84,170,28,30,6),C.warm,2); emboss(ctx,rr(134,182,36,18,5),"#C9CFD6",2);
+  text(ctx,"Innen etwa 4 °C",102,236,{align:"center",color:C.sub,size:12});
+  // ciepło: z jedzenia do parownika, ze skraplacza do kuchni
+  const ev=on("evap"), cd=on("cond");
+  arrow(ctx,53,172,53,112,ev?C.hot:HOT_DIM); arrow(ctx,152,178,152,112,ev?C.hot:HOT_DIM);
+  for(const y of [130,160,190]) arrow(ctx,326,y,350,y,cd?C.hot:HOT_DIM);
+  // rurki
+  pipe(ctx,CAP,C.edge,2);
+  pipe(ctx,EVAP,C.cold,5); pipe(ctx,SUCT,C.cold,5);
+  pipe(ctx,COMP.slice(1),C.hot,5); pipe(ctx,COND,C.hot,5);
+  emboss(ctx,rr(196,236,52,38,14),C.darkpart,3);
+  // podpisy (aktywny na niebiesko)
+  const lab=(t,x,y,id,al="center")=>text(ctx,t,x,y,{align:al,weight:700,color:on(id)?C.accent:C.ink});
+  lab("Verdampfer",102,124,"evap"); lab("Kompressor",222,290,"comp"); lab("Kondensator",300,250,"cond"); lab("Kapillare",150,13,"cap");
+  text(ctx,"Küche",344,13,{align:"right",color:C.sub});
+  // porcja czynnika
+  const [px,py]=polyAt(s.pts,u), col=st.hot?C.hot:C.cold;
+  ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.lineWidth=2.5; ctx.strokeStyle=col; ctx.stroke();
+  const liq=1-st.gas; if(liq>0){ ctx.save(); ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.clip(); ctx.fillStyle=col; ctx.fillRect(px-9,py+9-18*liq,18,18*liq); ctx.restore(); }
+  if(st.gas>.5){ ctx.fillStyle=col; for(const [dx,dy] of [[-3,-3],[3,-2],[0,3]]){ ctx.beginPath(); ctx.arc(px+dx,py+dy,1.4,0,7); ctx.fill(); } }
+  // panel stanu
+  const y0=302; inset(ctx,8,y0,344,86,16);
+  text(ctx,s.name.toUpperCase(),22,y0+17,{size:12.5,weight:700,color:C.accent});
+  const cols=[["Zustand",st.stan,22],["Druck","ca. "+fmt(st.p)+" bar",140],["Temperatur",st.T,250]];
+  for(const [h,v,x] of cols){ text(ctx,h,x,y0+42,{size:12,color:C.sub}); text(ctx,v,x,y0+64,{size:14,weight:700}); }
+  return s.id; }
+
+// ---------- termostat i drzwi: prosty model (przykład) ----------
+const DT=0.05, TMAX=60, T_KITCHEN=22;
+function simulate(open){ let T=4, on=false, Qin=0, W=0; const out=[];
+  for(let i=0;i<=TMAX/DT;i++){ out.push({T,on,Qin,W});
+    if(open) T+=(0.15*(T_KITCHEN-T)-(on?1.5:0))*DT; else T+=(on?-0.25:0.125)*DT;
+    if(T>=5) on=true; if(T<=3) on=false;
+    if(on){ Qin+=2*DT; W+=1*DT; } }
+  return out; }
+const SIM=[simulate(false),simulate(true)];
+const at=(open,t)=>SIM[open?1:0][Math.round(t/DT)];
+
+function drawDoor(cv,t,open){ const ctx=setup(cv); if(!ctx) return; const S=at(open,t), sim=SIM[open?1:0];
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=S.on?C.accent:C.edge; ctx.fill();
+  text(ctx,(S.on?"Kompressor: läuft":"Kompressor: aus").toUpperCase(),30,14,{weight:700});
+  text(ctx,`INNEN: ${Math.round(S.T)} °C`,342,14,{weight:700,align:"right"});
+  // lodówka z przodu
+  if(!open){ emboss(ctx,rr(30,40,80,134,10),C.shell,5); emboss(ctx,rr(38,80,5,40,2.5),C.darkpart,1.5); }
+  else { emboss(ctx,rr(30,40,80,134,10),C.shell,5); ctx.fillStyle=C.cavity; ctx.fill(rr(38,48,64,118,6));
+    ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [90,130]){ ctx.beginPath(); ctx.moveTo(40,y); ctx.lineTo(100,y); ctx.stroke(); }
+    emboss(ctx,rr(46,70,18,20,3),"#C9CFD6",2); emboss(ctx,rr(70,110,22,20,4),C.warm,2);
+    const door=new Path2D(); door.moveTo(110,40); door.lineTo(132,52); door.lineTo(132,162); door.lineTo(110,174); door.closePath(); emboss(ctx,door,C.shell,3);
+    arrow(ctx,6,62,52,62,C.hot); arrow(ctx,52,152,6,152,C.cold); }
+  // wykres temperatury w środku
+  inset(ctx,142,34,210,146,14);
+  text(ctx,"Im Kühlschrank (Beispiel)",154,50,{size:12,color:C.sub});
+  const X0=178, X1=338, Y0=146, Y1=66, tx=v=>X0+(X1-X0)*v/TMAX, ty=v=>Y0-(Y0-Y1)*v/15;
+  ctx.fillStyle="rgba(90,139,200,.14)"; ctx.fillRect(X0,ty(5),X1-X0,ty(3)-ty(5));
+  for(const v of [0,5,10,15]){ text(ctx,v+"°",172,ty(v),{size:12,color:C.sub,align:"right"});
+    ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X0,ty(v)); ctx.lineTo(X1,ty(v)); ctx.stroke(); }
+  ctx.fillStyle=C.cavity; ctx.fillRect(X0,152,X1-X0,6);
+  const n=Math.round(t/DT);
+  ctx.fillStyle=C.accent; for(let i=0;i<n;i++) if(sim[i].on) ctx.fillRect(tx(i*DT),152,tx(DT)-tx(0)+.3,6);
+  if(n>0){ ctx.beginPath(); for(let i=0;i<=n;i++){ const x=tx(i*DT), y=ty(sim[i].T); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(tx(t),ty(S.T),4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"0",X0,168,{size:12,color:C.sub,align:"center"}); text(ctx,"30",(X0+X1)/2,168,{size:12,color:C.sub,align:"center"});
+  text(ctx,"60 min",X1,168,{size:12,color:C.sub,align:"right"});
+  // bilans ciepła kuchni
+  const y0=192; inset(ctx,8,y0,344,160,16);
+  text(ctx,`WÄRMEBILANZ NACH ${t} MIN.`,22,y0+18,{weight:700,color:C.sub});
+  const BX=22, BW=316, k=BW/180, bar=(y,parts)=>{ ctx.fillStyle=C.cavity; ctx.fill(rr(BX,y,BW,12,6));
+    let x=BX; for(const [v,c] of parts){ const w=v*k; if(w>.5){ ctx.fillStyle=c; ctx.fill(rr(x,y,w,12,Math.min(6,w/2))); } x+=w; } };
+  text(ctx,"Aus dem Inneren geholte Wärme",BX,y0+40); bar(y0+50,[[S.Qin,C.hot]]);
+  text(ctx,"Stromverbrauch des Kompressors",BX,y0+78); bar(y0+88,[[S.W,C.accent]]);
+  text(ctx,"Vom Kondensator an die Küche",BX,y0+116); bar(y0+126,[[S.Qin,C.hot],[S.W,C.accent]]);
+  return S; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,-(now-t0)/400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastStage=""; const slCycle=document.getElementById("sl-cycle");
+function updCycle(){ const v=+slCycle.value, f=Math.min(.999,v/1000);
+  document.getElementById("ro-cycle").textContent=`Kreislauf: ${Math.round(v/10)}%`;
+  const id=drawCycle(document.getElementById("cv-cycle"),f); if(!id) return;
+  if(lastStage&&id!=lastStage) haptic("selection"); lastStage=id;
+  document.getElementById("tx-cycle").textContent= v==0 ? "Wisch seitlich über die Zeichnung: Eine Portion Kältemittel läuft durch die ganze Schleife. Der Kreis zeigt ihren Zustand: voll heißt flüssig, leer mit Punkten heißt Dampf." : TX[id]; }
+K.hot("cv-cycle",[{x:0,y:0,w:360,h:396,drag:{slider:"sl-cycle",axis:"x"},hides:["sl-cycle"],hint:"Wisch über die Zeichnung"}]);
+K.bind("sl-cycle",updCycle); K.onShow["s-cycle"]=updCycle;
+
+const slDoor=document.getElementById("sl-door"); let lastOn=null;
+const doorOpen=K.toggle("tg-door",["Tür öffnen","Tür schließen"],()=>{ lastOn=null; updDoor(); });
+function updDoor(){ const t=+slDoor.value, open=doorOpen();
+  document.getElementById("ro-door").textContent=`Zeit: ${t} Min.`;
+  const S=drawDoor(document.getElementById("cv-door"),t,open); if(!S) return;
+  if(lastOn!==null&&S.on!=lastOn) haptic("selection"); lastOn=S.on;
+  document.getElementById("tx-door").textContent = !open
+    ? (t==0 ? "Die Tür ist zu. Wisch über das Diagramm und schau, wann der Kompressor läuft (blauer Streifen darunter)."
+       : "Wärme aus der Küche dringt langsam durch die Wände. In diesem Beispiel schaltet der Thermostat den Kompressor bei etwa 5 °C ein und bei etwa 3 °C aus. Deshalb läuft der Kühlschrank mit Pausen.")
+    : (t==0 ? "Die Tür ist offen. Wisch über das Diagramm und schau auf die Wärmebilanz der Küche."
+       : "Ständig strömt warme Küchenluft hinein, deshalb läuft der Kompressor ohne Pause. Die Wärme von drinnen kommt zurück in die Küche, dazu die Wärme aus dem Strom. Die Küche wird nicht kühler, sondern etwas wärmer."); }
+K.hot("cv-door",[{x:24,y:34,w:112,h:146,tap:()=>document.getElementById("tg-door").click(),hides:["tg-door"],hint:"Tippe auf die Tür"},{x:142,y:34,w:212,h:146,drag:{slider:"sl-door",axis:"x"},hides:["sl-door"],hint:"Wisch über das Diagramm"}]);
+K.bind("sl-door",updDoor); K.onShow["s-door"]=updDoor;
+
+K.start();
+</script>
+</body></html>

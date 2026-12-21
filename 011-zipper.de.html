@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Der Reißverschluss</title>
+<script type="application/json" id="meta">{"number":11,"slug":"zipper","title":{"pl":"Zamek błyskawiczny","en":"Zipper","de":"Der Reißverschluss"},"release_date":"2026-12-11","icon":"jacket.fill","category":"Kleidung","tell":"Ein Reißverschluss hält, wenn du seitlich ziehst. Erst gebogen gibt er nach."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #011 · Kleidung</p>
+  <h1>Warum kriegst du ihn durch Ziehen an den Rändern nicht auf?</h1>
+  <p>Eine geschlossene Jacke hält einen kräftigen Ruck an den Vorderteilen aus. Aber ein leichter Zug am kleinen Schieber genügt, und die Zähnchen lösen sich eins nach dem anderen.</p>
+  <p>Der Schieber hat weder Feder noch Motor. Er ist ein Stück Metall mit einem Kanal darin.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Der Schieber fährt den Reißverschluss entlang und schließt ihn"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Ein Ruck an den Rändern öffnet den Reißverschluss nicht, eine leichte Bewegung des Schiebers schon. Was macht der Schieber?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Er drückt die Zähnchen zusammen, bis sie kurz schmaler werden</button>
+    <button class="opt">Er biegt die Reihen schräg, und die Zähnchen haken aus</button>
+    <button class="opt">Er erwärmt die Zähnchen durch Reibung, sie werden weich und lassen los</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Aushaken der Zähnchen darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-teeth" hidden>
+  <h2>Zwei Reihen Zähnchen</h2>
+  <p>Ein Reißverschluss besteht aus zwei Stoffbändern. Am Rand jedes Bandes sitzt eine Reihe Zähnchen.</p>
+  <p>Jedes Zähnchen hat am Ende einen breiteren Kopf und näher am Band einen schmaleren Hals. Zwischen den Hälsen zweier Nachbarzähnchen bleibt also eine Vertiefung. In sie passt der Kopf eines Zähnchens von der anderen Seite.</p>
+  <p>Damit das klappt, sind die Reihen um ein halbes Zähnchen versetzt. Ein Zähnchen von links trifft genau die Lücke rechts, und umgekehrt.</p>
+  <p class="sub">In den Zeichnungen sehen wir den Reißverschluss vereinfacht von oben.</p>
+  <div class="card"><canvas id="cv-teeth" data-h="0.95" aria-label="Ineinandergehakte Zähnchen zweier Bänder, Blick von oben"></canvas></div>
+  <button class="chip" id="tg-pull" aria-pressed="false"></button>
+  <p class="sub" id="tx-teeth" style="margin-top:12px;min-height:5em">Zieh mit dem Finger das Band zur Seite, als würdest du an der Jacke zerren.</p>
+  <details><summary>Mehr dazu: ein echtes Metallzähnchen</summary><div>
+    <p>Bei einem Metallreißverschluss ist der Kopf eine Erhebung auf der Oberseite des Zähnchens, darunter liegt die Vertiefung. Die Zähnchen beider Bänder liegen abwechselnd dicht an dicht, und die Erhebung jedes Zähnchens greift in die Vertiefung des Nachbarn.</p>
+    <p>So beschrieb es Gideon Sundbäck in einem Patent von 1917: Jedes Zähnchen hat auf einer Seite eine runde Vertiefung und auf der anderen eine passende Erhebung. Das Prinzip ist dasselbe wie in der Zeichnung: Eingehakte Zähnchen halten sich gegenseitig.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-angle" hidden>
+  <h2>Aushaken geht nur schräg</h2>
+  <p>Der Kopf ist breiter als der Spalt zwischen zwei Köpfen auf der anderen Seite. Darum bringt gerades Ziehen zur Seite nichts.</p>
+  <p>Anders ist es, wenn sich die Reihe biegt. Dann spreizen sich die Zähnchen wie ein Fächer und der Spalt zwischen ihren Köpfen wird größer.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Prüf mit dem Finger in der Zeichnung, bei welcher Biegung der Kopf herauskommt." data-no="Dein Tipp: „{typ}“. Die Zähnchen ändern ihre Form nicht und werden nicht weich. Es ändert sich nur ihre Lage: Die Reihe biegt sich schräg. Prüf es mit dem Finger in der Zeichnung."></div>
+  <div class="card"><canvas id="cv-angle" data-h="0.83" aria-label="Zwei Zähnchen der gebogenen Reihe und ein Kopf von der anderen Seite, aus der Nähe"></canvas></div>
+  <div class="center"><span class="readout" id="ro-angle">Biegung der Reihe: 0°</span></div>
+  <input type="range" id="sl-angle" min="0" max="20" step="0.5" value="0" aria-label="Biegung der Zähnchenreihe">
+  <div class="scale"><span>0°</span><span>10°</span><span>20°</span></div>
+  <p class="sub" id="tx-angle" style="margin-top:12px;min-height:6em">Die Reihe ist gerade. Du ziehst das blaue Zähnchen nach rechts, aber sein Kopf passt nicht durch den Spalt. Zieh das linke Band mit dem Finger nach links, um die Reihe zu biegen.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-slider" hidden>
+  <h2>Der Schieber: ein Kanal in Y-Form</h2>
+  <p>Im Schieber steckt ein Kanal in Form eines Y. Oben laufen die zwei Reihen getrennt hinein, unten kommen sie als eine heraus.</p>
+  <p>Die Wände des Kanals sind gebogen, also biegen sich im Schieber auch beide Reihen. Nur dort stehen die Zähnchen schräg und können sich ein- oder aushaken.</p>
+  <p>Oben im Kanal, zwischen den Reihen, ragt ein Keil hervor: ein dreieckiger Vorsprung.</p>
+  <div class="card"><canvas id="cv-slider" data-h="1" aria-label="Reißverschluss von oben, Schieber mit sichtbarem Kanal und Keil"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slider">Geschlossen: 0%</span></div>
+  <input type="range" id="sl-slider" min="0" max="100" value="0" aria-label="Position des Schiebers">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-slider" style="margin-top:12px;min-height:6em">Der Schieber steht unten. Beide Reihen sind offen. Schieb ihn mit dem Finger nach oben.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-wear" hidden>
+  <h2>Wenn er hinter dem Schieber aufgeht</h2>
+  <p>Der Schieber muss die Reihen ganz bis zum Anschlag zusammendrücken. Erst dann sitzen die Köpfe in den Vertiefungen.</p>
+  <p>Ein abgenutzter oder aufgebogener Schieber hat einen zu weiten Ausgang. Er gleitet über die Zähnchen, verbindet sie aber nicht, und der Reißverschluss geht gleich hinter ihm auf.</p>
+  <div class="card"><canvas id="cv-wear" data-h="1" aria-label="Reißverschluss mit abgenutztem Schieber, hinter ihm gehen die Zähnchen auseinander"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wear">Abnutzung des Schiebers: 0%</span></div>
+  <input type="range" id="sl-wear" min="0" max="100" value="0" aria-label="Abnutzung des Schiebers">
+  <div class="scale"><span>neu</span><span>aufgebogen</span></div>
+  <p class="sub" id="tx-wear" style="margin-top:12px;min-height:6em">Ein neuer Schieber drückt die Reihen ganz zusammen. Die Köpfe rasten in die Vertiefungen, und unter dem Schieber ist alles zu. Zieh den Schieber mit dem Finger nach rechts, um ihn aufzubiegen.</p>
+  <details><summary>Mehr dazu: Reparatur mit der Zange</summary><div>
+    <p>Der Schieber hat zwei Plättchen, ein oberes und ein unteres. Dazwischen liegt der Kanal. Biegen sich die Plättchen auseinander, drückt der Schieber die Zähnchen nicht mehr zusammen.</p>
+    <p>Reparaturanleitungen raten, die Plättchen vorsichtig mit einer Zange zusammenzudrücken, Stück für Stück und auf beiden Seiten. Drückst du zu fest, läuft der Schieber schwer. Ist das Metall stark abgenutzt, tauscht man ihn besser aus.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Reißverschluss funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Ruck an der Jacke</h2>
+  <p>Die Jacke ist zu. Jemand zieht kräftig beide Vorderteile zur Seite. Was passiert mit den Zähnchen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sie gehen von unten auf, wie beim Schieber</button>
+    <button class="opt">Die Köpfe stemmen sich gegen die Nachbarzähnchen und halten</button>
+    <button class="opt">Sie verbiegen sich, bis der ganze Verschluss auf einmal reißt</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Reihe bleibt gerade, und der Spalt zwischen den Köpfen ist schmaler als der Kopf. Seitliches Ziehen drückt die Köpfe nur fester gegen die Nachbarn." data-no="Seitliches Ziehen biegt die Reihe nicht. Der Spalt zwischen den Köpfen bleibt schmaler als der Kopf, also stemmen sich die Köpfe gegen die Nachbarn und der Verschluss hält."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Zähnchen genau gegenüber</h2>
+  <p>In der Fabrik wurden die Bänder so angenäht, dass sich die Zähnchen genau gegenüberstehen. Was passiert beim Schließen?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die Köpfe stoßen frontal zusammen, er geht nicht zu</button>
+    <button class="opt">Er geht zu, ist nur etwas steifer</button>
+    <button class="opt">Er geht zu, aber der Schieber läuft schwerer</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Kopf muss in die Lücke zwischen zwei Zähnchen der anderen Seite treffen. Darum sind die Reihen um ein halbes Zähnchen versetzt." data-no="Ohne den Versatz um ein halbes Zähnchen hat der Kopf keine Lücke, in die er passt. Er trifft frontal auf den Kopf gegenüber, und der Verschluss geht nicht zu."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Der Reißverschluss geht auf</h2>
+  <p>Du ziehst den Schieber hoch, aber gleich dahinter gehen die Zähnchen wieder auseinander. Was ist am wahrscheinlichsten die Ursache?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Die Bänder sind zu stramm an die Jacke genäht</button>
+    <button class="opt">Die Zähnchen sind zu fest aneinandergedrückt</button>
+    <button class="opt">Der Schieber ist aufgebogen und drückt nicht mehr genug</button>
+  </div>
+  <div class="fb" hidden data-ok="Ein aufgebogener oder abgenutzter Schieber hat einen zu weiten Ausgang. Die Reihen kommen nicht nah genug zusammen, die Köpfe greifen nicht in die Vertiefungen." data-no="Das ist ein typischer Schieberfehler. Ist sein Kanal zu weit, kommen die Reihen nicht zusammen und die Köpfe greifen nicht in die Vertiefungen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Schieber auf nur einer Reihe</h2>
+  <p>Der Schieber ist aus der rechten Reihe gesprungen und läuft nur noch auf der linken. Du ziehst ihn hoch. Was passiert?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Er geht zu, nur langsamer als sonst</button>
+    <button class="opt">Nichts schließt sich, weil die zweite Reihe fehlt</button>
+    <button class="opt">Er geht zu, weil die linke Reihe die rechte anzieht</button>
+  </div>
+  <div class="fb" hidden data-ok="Schließen kann nur der Kanal, der beide Reihen zugleich führt und sie schräg aneinanderbringt. Die rechte Reihe ist außerhalb, also drückt nichts auf sie." data-no="Die Reihen ziehen sich nicht von selbst an. Es schließt der Kanal des Schiebers, der beide Reihen zugleich führt. Die rechte ist außerhalb, also schließt sich nichts."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Ohne Schieber</h2>
+  <p>Du hast ein Stück geschlossenen Reißverschluss ohne Schieber. Wie bekommst du ihn mit den Händen am leichtesten auf?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Beide Ränder kräftig auseinanderreißen</button>
+    <button class="opt">Die Zähnchen zusammendrücken, damit die Köpfe schrumpfen</button>
+    <button class="opt">Die Reihen vom Ende her auseinanderbiegen, Zahn für Zahn</button>
+  </div>
+  <div class="fb" hidden data-ok="Biegst du die Reihen am Ende auseinander, tust du dasselbe wie der Keil im Schieber: Die Zähnchen stehen schräg und die Köpfe kommen einer nach dem anderen aus den Vertiefungen." data-no="Seitliches Zerren drückt die Köpfe nur fester, und Zusammendrücken ändert ihre Form nicht. Du musst tun, was der Keil tut: die Reihen schräg auseinanderbiegen, Zahn für Zahn."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Der englische Name „zipper“ stammt nicht vom Erfinder. 1923 gab ihn die Firma B. F. Goodrich, die so einen Verschluss in neue Gummi-Überschuhe einnähte. Der Name setzte sich durch.</p>
+  <p>Den Verschluss selbst gab es da schon seit 10 Jahren zu kaufen. Gideon Sundbäck hatte die Zahl der Zähnchen darin von 4 auf 10 oder 11 pro Zoll erhöht, also pro 2,54 cm.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Reißverschluss hat keine Geheimnisse mehr vor dir."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Ein Reißverschluss sind zwei Reihen Zähnchen, um ein halbes Zähnchen versetzt. Der Kopf jedes Zähnchens greift in die Vertiefung zwischen zwei Zähnchen der anderen Seite.</li>
+    <li>Eingehakte Köpfe halten, wenn man seitlich zieht. Lösen lassen sie sich nur, wenn sich die Reihe schräg biegt.</li>
+    <li>Der Schieber hat einen Y-förmigen Kanal. Beim Schließen bringen die Wände die Reihen schräg zusammen, beim Öffnen spreizt der Keil in der Mitte sie auseinander.</li>
+    <li>Ein abgenutzter oder aufgebogener Schieber drückt die Reihen nicht zusammen, und der Verschluss geht gleich hinter ihm auf.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Zwei Reihen abwechselnder Zähnchen, Schieber mit Y-Kanal, abgenutzter Schieber verbindet die Zähnchen nicht, Verkauf seit 1913, von 4 auf 10–11 Zähnchen pro Zoll, Name „zipper“ (B. F. Goodrich, 1923): https://en.wikipedia.org/wiki/Zipper</p>
+    <p>Zähnchen mit Vertiefung auf der einen und Erhebung auf der anderen Seite, Zähnchen beider Bänder abwechselnd, Schieber mit Y-Kanälen und Klinge dazwischen (Patent von G. Sundbäck, 1917): https://patents.google.com/patent/US1219881A/en</p>
+    <p>Der Keil im Schieber dreht die Zähnchen und trennt sie, geschlossene Zähnchen lassen sich durch Ziehen an den Bändern nur sehr schwer trennen: https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm</p>
+    <p>Der Schieber biegt den Reißverschluss leicht, damit die Zähnchen an ihren Platz kommen: https://blog.ubiquity.acm.org/zipper-extraordinary-ordinary-things/</p>
+    <p>Reißverschluss, der hinter dem Schieber aufgeht, Plättchen mit der Zange Stück für Stück zusammendrücken: https://www.ifixit.com/Guide/Repairing+Zipper+Slider/35496</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,text,arrow,callout,setup,haptic}=K;
+// ---------- geometria ząbka (jednostki rysunku przy skali 1) ----------
+const P=16, E=22, L=27, R=4.6, NW=2.6;   // skok ząbków, brzeg taśmy od osi, ząbek do środka główki, promień główki, pół szyjki
+const TW=34, SH=32, S0=18, SMAX=48, KUP=0.55; // taśma, pół wysokości suwaka, rozchył na wejściu suwaka, maks. rozchył, nachylenie V
+const LOCK=2.7;                            // rozsunięcie, przy którym główki już nie siedzą we wgłębieniach
+const TILT=0.5; // ząbki w zakręcie pochylone łagodniej, żeby się nie nakładały na rysunku
+const ROW=["#B7BDC5","#9AA3AE"];
+const TOOTH=(()=>{ const k=Math.sqrt(R*R-NW*NW), al=Math.asin(NW/R), p=new Path2D(); // ząbek wzdłuż osi x, główka w (L,0)
+  p.moveTo(-4,NW); p.lineTo(L-k,NW); p.arc(L,0,R,Math.PI-al,-Math.PI+al,true); p.lineTo(-4,-NW); p.closePath(); return p; })();
+function tooth(ctx,bx,by,a,s,col){ const q=new Path2D(); q.addPath(TOOTH,new DOMMatrix().translate(bx,by).rotate(a*180/Math.PI).scale(s));
+  emboss(ctx,q,col,Math.min(3,1.4*s)); return {hx:bx+Math.cos(a)*L*s, hy:by+Math.sin(a)*L*s}; }
+function status(ctx,s,col,y=12){ ctx.beginPath(); ctx.arc(20,y,4.5,0,7); ctx.fillStyle=col; ctx.fill(); text(ctx,s.toUpperCase(),30,y,{size:12.5,weight:700}); }
+
+// ---------- zamek z góry: taśmy, ząbki, suwak z kanałem Y i klinem ----------
+function exitGap(w){ return w<0.3? w*9 : 7.6+(w-0.3)*9; } // rozchył rzędów na wyjściu suwaka
+function makeSp(ys,yB,wear){ const g0=exitGap(wear), seated=g0<LOCK, yJr=ys+SH+40+Math.max(0,wear-0.3)/0.7*140, yJ=yB-10-Math.ceil((yB-10-yJr)/(P/2))*(P/2)+2;
+  return y=>{ y=Math.min(y,yB);
+    if(y>ys+SH) return seated?0: y<yJ? g0 : Math.max(0,g0*(1-(y-yJ)/4));
+    if(y>=ys-SH){ const u=(ys+SH-y)/(2*SH); return g0+(S0-g0)*u*u; }
+    return Math.min(SMAX,S0+KUP*(ys-SH-y)); }; }
+function drawZip(ctx,{yT,yB,ys,wear=0,cx=180}){
+  const sp=makeSp(ys,yB,wear), sp0=makeSp(ys,yB,0), xl=y=>cx-E-sp(y), xr=y=>cx+E+sp(y);
+  // taśmy
+  for(const [xe,sg] of [[xl,-1],[xr,1]]){ const p=new Path2D(); p.moveTo(xe(yT),yT);
+    for(let y=yT;y<=yB+8;y+=3) p.lineTo(xe(y),y); for(let y=yB+8;y>=yT;y-=3) p.lineTo(xe(y)+sg*TW,y); p.closePath(); emboss(ctx,p,C.warm,3);
+    ctx.beginPath(); for(let y=yT;y<=yB+8;y+=3){ const x=xe(y)+sg*9; y==yT?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(); ctx.setLineDash([]); }
+  // korpus suwaka i kanał
+  emboss(ctx,rr(cx-48,ys-SH,96,2*SH,10),C.shell,5);
+  const ch=new Path2D(); ch.moveTo(xl(ys-SH)-3,ys-SH); for(let y=ys-SH;y<=ys+SH;y+=2) ch.lineTo(xl(y)-3,y);
+  for(let y=ys+SH;y>=ys-SH;y-=2) ch.lineTo(xr(y)+3,y); ch.closePath(); ctx.fillStyle=C.cavity; ctx.fill(ch);
+  // ząbki: lewy rząd i prawy przesunięty o pół ząbka
+  let loose=0;
+  for(let y0=yB-10;y0>yT+2;y0-=P) for(const [y,side] of [[y0,0],[y0-P/2,1]]){ if(y<yT+2) continue;
+    const inS=Math.abs(y-ys)<SH, bad=y>ys+SH&&sp(y)>LOCK; if(bad) loose++;
+    const col=bad?C.bad:inS?C.accent:ROW[side];
+    if(side==0){ const sl=(xl(y+1)-xl(y-1))/2; tooth(ctx,xl(y),y,Math.atan(-sl*TILT),1,col); }
+    else { const sr=(xr(y+1)-xr(y-1))/2; tooth(ctx,xr(y),y,Math.PI-Math.atan(sr*TILT),1,col); } }
+  // klin: tam, gdzie między główkami jest miejsce
+  const wl=[]; for(let y=ys-SH;y<=ys+SH;y+=1){ const hw=Math.min(sp(y),sp0(y))-5-R-1.5; if(hw<=0.3) break; wl.push([y,hw]); }
+  if(wl.length>1){ const w=new Path2D(); wl.forEach(([y,h],i)=>i?w.lineTo(cx-h,y):w.moveTo(cx-h,y)); for(let i=wl.length-1;i>=0;i--) w.lineTo(cx+wl[i][1],wl[i][0]); w.closePath(); emboss(ctx,w,C.darkpart,2); }
+  // stoper na dole
+  emboss(ctx,rr(cx-16,yB-3,32,9,3),C.metal,2);
+  return {loose, wedgeY: wl.length?wl[0][0]+4:ys-SH+4};
+}
+
+// ---------- haczyk ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; const yT=8, yB=200, a=yT+SH+18, b=yB-SH-6;
+  drawZip(ctx,{yT,yB,ys:a+(b-a)*(Math.cos(ph)*.5+.5)}); }
+
+// ---------- ząbki z bliska + ciągnięcie taśm ----------
+function drawTeeth(cv,pull){ const ctx=setup(cv); if(!ctx) return; const s=2.2, cx=180, d=pull?2.7*s:0, tw=36, y0=34, yEnd=312;
+  const xl=cx-E*s-d, xr=cx+E*s+d;
+  emboss(ctx,rr(xl-tw,22,tw,yEnd-22,6),C.warm,3); emboss(ctx,rr(xr,22,tw,yEnd-22,6),C.warm,3);
+  const lefts=[], rights=[];
+  for(let i=0;i<7;i++) lefts.push(y0+i*P*s); for(let i=0;i<8;i++) rights.push(y0+P*s/2+i*P*s);
+  lefts.forEach(y=>tooth(ctx,xl,y,0,s,ROW[0])); rights.forEach(y=>tooth(ctx,xr,y,Math.PI,s,ROW[1]));
+  if(pull){ lefts.forEach(y=>{ for(const dy of [-P*s/2,P*s/2]){ if(!rights.some(r=>Math.abs(r-(y+dy))<1)) continue; const hx1=xl+L*s, hx2=xr-L*s; const mx=(hx1+hx2)/2, my=y+dy/2;
+      ctx.beginPath(); ctx.arc(mx,my,3.2,0,7); ctx.fillStyle=C.bad; ctx.fill(); } });
+    arrow(ctx,xl-tw/2,170,xl-tw/2-30,170,C.bad,2.5); arrow(ctx,xr+tw/2,170,xr+tw/2+30,170,C.bad,2.5); }
+  // pół ząbka
+  const yA=lefts[1], yB=rights[1], bx=58;
+  ctx.setLineDash([2,3]); ctx.strokeStyle="rgba(94,104,118,.55)"; ctx.lineWidth=1; ctx.beginPath();
+  ctx.moveTo(bx,yA); ctx.lineTo(xl-tw-2,yA); ctx.moveTo(bx,yB); ctx.lineTo(xl-tw-2,yB); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(bx,yA); ctx.lineTo(bx,yB); ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"halber",28,yA+4,{size:12.5,align:"center",color:C.accent}); text(ctx,"Zahn",28,yB+2,{size:12.5,align:"center",color:C.accent});
+  callout(ctx,"Band",40,150,xl-tw/2,190);
+  callout(ctx,"Kopf",252,12,xl+L*s+4,y0-R*s+2);
+  const py=rights[6]+P*s/2; callout(ctx,"Vertiefung",300,330,cx+5*s+4,py+R*s-2);
+  ctx.beginPath(); ctx.arc(cx+5*s,py,R*s,0,7); ctx.setLineDash([3,3]); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); ctx.setLineDash([]); }
+
+// ---------- kąt: dwa ząbki zgiętego rzędu i główka z drugiej strony ----------
+const S4=4;
+function gapAt(deg){ const h=deg*Math.PI/360; return 2*(L*Math.sin(h)+P/2*Math.cos(h))-2*R; } // szczelina między główkami (skala 1)
+let THR=0; while(gapAt(THR)<2*R+0.5) THR+=0.1;
+function drawAngle(cv,deg){ const ctx=setup(cv); if(!ctx) return; const s=S4, h=deg*Math.PI/360, M={x:46,y:162}, free=deg>=THR;
+  status(ctx,free?"Kopf kommt raus":"Kopf eingehakt",free?C.ok:C.bad);
+  for(const sg of [-1,1]){ ctx.save(); ctx.translate(M.x,M.y); ctx.rotate(sg*h);
+    emboss(ctx,rr(-30,sg<0?-104:0,30,104,sg<0?[6,0,0,6]:[0,6,6,0]),C.warm,3);
+    tooth(ctx,0,sg*P/2*s,0,s,ROW[0]); ctx.restore(); }
+  const po=Math.max(0,Math.min(1,(deg-THR)/4))*50, rhx=M.x+L*s-10*s+po, rbx=rhx+L*s;
+  emboss(ctx,rr(rbx,M.y-44,30,88,6),C.warm,3); tooth(ctx,rbx,M.y,Math.PI,s,C.accent);
+  arrow(ctx,rbx+38,M.y,rbx+62,M.y,C.accent,2.5);
+  // szczelina między główkami
+  const hx=M.x+L*s*Math.cos(h)-P/2*s*Math.sin(h), hy=L*s*Math.sin(h)+P/2*s*Math.cos(h), gx=hx+R*s+10, gy1=M.y-hy+R*s, gy2=M.y+hy-R*s;
+  const gc=free?C.ok:C.bad; ctx.strokeStyle=gc; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(gx,gy1); ctx.lineTo(gx,gy2); ctx.moveTo(gx-5,gy1); ctx.lineTo(gx+5,gy1); ctx.moveTo(gx-5,gy2); ctx.lineTo(gx+5,gy2); ctx.stroke();
+  text(ctx,"Spalt",gx+10,M.y-hy-R*s-8,{size:12.5,color:gc});
+  return free; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1100); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,1.2); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+const pulled=K.toggle("tg-pull",["Zieh die Bänder zur Seite","Bänder loslassen"],()=>updTeeth());
+function updTeeth(){ drawTeeth(document.getElementById("cv-teeth"),pulled());
+  document.getElementById("tx-teeth").textContent=pulled()
+    ? "Die Bänder sind nur ein winziges Stück auseinandergegangen. Jeder Kopf stößt an zwei Köpfe der anderen Seite (rote Punkte) und kommt nicht weiter."
+    : "Zieh mit dem Finger das Band zur Seite, als würdest du an der Jacke zerren."; }
+K.onShow["s-teeth"]=updTeeth;
+const pullTg=()=>{ if(!pulled()) document.getElementById("tg-pull").click(); }, tapTg=()=>document.getElementById("tg-pull").click();
+K.hot("cv-teeth",[{x:78,y:20,w:60,h:296,hides:["tg-pull"],hint:"Zieh das Band zur Seite",tap:tapTg,pull:{axis:"x",dist:-20,fn:pullTg}},{x:222,y:20,w:60,h:296,tap:tapTg,pull:{axis:"x",dist:20,fn:pullTg}}]);
+
+let wasFree=false; const slAngle=document.getElementById("sl-angle");
+function updAngle(){ const deg=+slAngle.value; document.getElementById("ro-angle").textContent=`Biegung der Reihe: ${String(deg).replace(".",",")}°`;
+  const free=drawAngle(document.getElementById("cv-angle"),deg); if(free===undefined) return;
+  if(free!==wasFree) haptic("selection"); wasFree=free;
+  document.getElementById("tx-angle").textContent = deg==0
+    ? "Die Reihe ist gerade. Du ziehst das blaue Zähnchen nach rechts, aber sein Kopf passt nicht durch den Spalt. Zieh das linke Band mit dem Finger nach links, um die Reihe zu biegen."
+    : !free ? "Die Reihe biegt sich leicht und der Spalt wächst, ist aber noch schmaler als der Kopf. Das Zähnchen hält noch."
+    : "Die gebogene Reihe spreizt die Zähnchen wie einen Fächer. Der Spalt ist jetzt breiter als der Kopf, und das Zähnchen gleitet mühelos heraus."; }
+K.hot("cv-angle",[{x:0,y:40,w:72,h:252,hides:["sl-angle"],hint:"Zieh das Band zur Seite",drag:{slider:"sl-angle",axis:"x",invert:true}}]);
+K.bind("sl-angle",updAngle); K.onShow["s-angle"]=updAngle;
+
+let lastP=0; const slSlider=document.getElementById("sl-slider");
+function updSlider(){ const p=+slSlider.value, cv=document.getElementById("cv-slider"); document.getElementById("ro-slider").textContent=`Geschlossen: ${p}%`;
+  const ctx=setup(cv); if(!ctx) return; const yT=14, yB=344, ys=yB-10-SH-p/100*(yB-yT-10-2*SH);
+  const r=drawZip(ctx,{yT,yB,ys});
+  callout(ctx,"Keil",322,ys-16,181,r.wedgeY); callout(ctx,"Y-Kanal",322,ys+18,180+E+4,ys+SH-8);
+  if((p==100||p==0)&&p!=lastP) haptic("success");
+  document.getElementById("tx-slider").textContent = p>=100 ? "Ganz geschlossen. Unter dem Schieber stehen alle Zähnchen in einer geraden Linie, also halten sie."
+    : p<=0 ? "Der Schieber steht unten. Beide Reihen sind offen. Schieb ihn mit dem Finger nach oben."
+    : p>lastP ? "Der Schieber fährt hoch. Die Kanalwände führen beide Reihen schräg und bringen sie zusammen. Die Köpfe rasten in die Vertiefungen, und unter dem Schieber wird die Reihe gerade."
+    : p<lastP ? "Der Schieber fährt runter. Der Keil geht zwischen die Reihen und spreizt sie schräg auseinander. Die Köpfe kommen aus den Vertiefungen, Zahn für Zahn."
+    : document.getElementById("tx-slider").textContent;
+  lastP=p; }
+K.hot("cv-slider",[{x:126,y:0,w:108,h:360,hides:["sl-slider"],hint:"Beweg den Schieber",drag:{slider:"sl-slider",axis:"y",invert:true}}]);
+K.bind("sl-slider",updSlider); K.onShow["s-slider"]=updSlider;
+
+let wasLoose=false; const slWear=document.getElementById("sl-wear");
+function updWear(){ const w=+slWear.value/100; document.getElementById("ro-wear").textContent=`Abnutzung des Schiebers: ${Math.round(w*100)}%`;
+  const ctx=setup(document.getElementById("cv-wear")); if(!ctx) return; const yT=34, yB=344, ys=yT+SH+4;
+  const r=drawZip(ctx,{yT,yB,ys,wear:w}), loose=r.loose>0;
+  status(ctx,loose?"Zähnchen gehen auf":"Zähnchen eingehakt",loose?C.bad:C.ok);
+  callout(ctx,"Kanalausgang",300,ys+SH+40,180+E+exitGap(w)+4,ys+SH-3);
+  if(loose!==wasLoose) haptic("selection"); wasLoose=loose;
+  document.getElementById("tx-wear").textContent = w==0 ? "Ein neuer Schieber drückt die Reihen ganz zusammen. Die Köpfe rasten in die Vertiefungen, und unter dem Schieber ist alles zu. Zieh den Schieber mit dem Finger nach rechts, um ihn aufzubiegen."
+    : !loose ? "Der Kanal ist etwas weiter, aber die Reihen kommen noch nah genug zusammen, dass die Köpfe einrasten. Er geht noch zu."
+    : "Der Ausgang ist zu weit. Die Reihen kommen nicht zusammen, die Köpfe greifen nicht in die Vertiefungen, und der Verschluss geht gleich hinter dem Schieber auf."; }
+K.hot("cv-wear",[{x:126,y:34,w:108,h:72,hides:["sl-wear"],hint:"Bieg den Schieber auf",drag:{slider:"sl-wear",axis:"x"}}]);
+K.bind("sl-wear",updWear); K.onShow["s-wear"]=updWear;
+
+K.start();
+</script>
+</body></html>

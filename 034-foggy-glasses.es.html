@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Por qué se empañan las gafas?</title>
+<script type="application/json" id="meta">{"number":34,"slug":"foggy-glasses","title":{"pl":"Dlaczego okulary parują?","en":"Why do glasses fog up?","es":"¿Por qué se empañan las gafas?"},"release_date":"2027-01-02","icon":"eyeglasses","category":"Casa","tell":"El vaho de las gafas son millones de gotitas de agua que salen del aire de tu propia habitación."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #034 · Casa</p>
+  <h1>¿Por qué se empañan las gafas?</h1>
+  <p>En invierno vienes del frío, entras en casa y en un segundo solo ves una niebla blanca. Al cabo de uno o dos minutos, los cristales se aclaran solos. En cambio, en la calle, bajo cero, seguían limpios. ¿Qué aparece en ellos y por qué desaparece solo?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Unas gafas que se empañan al entrar en una casa caliente"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Entra en casa</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿De dónde sale el vaho blanco de los cristales?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">El cambio brusco de temperatura llena el cristal de rayitas</button>
+    <button class="opt" data-i="1">El vapor de agua del aire caliente se deposita en gotitas sobre el cristal frío</button>
+    <button class="opt" data-i="2">El cristal suda por dentro, porque el frío le saca el agua</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-dew" hidden>
+  <h2>El punto de rocío</h2>
+  <p>En el aire siempre hay algo de vapor de agua. No se ve, porque son moléculas de agua sueltas mezcladas con el aire.</p>
+  <p>El aire caliente puede tener más vapor que el frío. Si lo enfrías, al final sobra vapor y se junta en gotitas. Eso es la condensación. La temperatura a la que empieza es el punto de rocío.</p>
+  <p>El cristal frío enfría una capa fina de aire justo a su lado. Si el cristal está más frío que el punto de rocío, el vapor se deposita en él en forma de gotitas.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El vapor del aire de la habitación se junta en gotitas sobre el cristal frío. Mira cuándo ocurre." data-no="Tu respuesta: «{typ}». No es eso. El vaho desaparece sin dejar rastro, así que no es cosa del cristal. Es vapor del aire de la habitación que se deposita en el cristal frío."></div>
+  <p class="note">Un ejemplo: en la habitación hay 20 °C y el aire tiene una humedad normal. Entonces el punto de rocío es de unos 9 °C.</p>
+  <div class="card"><canvas id="cv-dew" data-h="0.78" aria-label="Una lente de gafas y un termómetro: las gotitas aparecen por debajo del punto de rocío"></canvas></div>
+  <div class="center"><span class="readout" id="ro-dew">Cristal: −5 °C</span></div>
+  <input type="range" id="sl-dew" min="-10" max="25" step="1" value="-5" aria-label="Temperatura de los cristales de las gafas">
+  <div class="scale"><span>−10 °C</span><span>7,5 °C</span><span>25 °C</span></div>
+  <p class="sub" id="tx-dew" style="margin-top:12px;min-height:5em"></p>
+  <p>¿Y por qué desaparece el vaho cuando vienes del frío? El aire de la habitación calienta los cristales. Cuando están más calientes que el punto de rocío, las gotitas se evaporan. Mueve el control a la derecha: eso es justo lo que hace la habitación con tus gafas.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-humid" hidden>
+  <h2>La humedad mueve el límite</h2>
+  <p>La humedad indica cuánto vapor hay en el aire comparado con el que cabe a esa temperatura. 100 % significa que ya no cabe más.</p>
+  <p>Cuanto más húmedo, más alto es el punto de rocío. En el baño, después de una ducha caliente, se acerca a la temperatura ambiente, así que hasta el espejo se empaña. Un espejo puede estar algo más frío que el aire. Pongamos que está a 17 °C. Después de la ducha, eso basta para que se empañe.</p>
+  <div class="card"><canvas id="cv-humid" data-h="0.82" aria-label="Gráfico: el punto de rocío sube con la humedad, con una habitación a 20 grados"></canvas></div>
+  <div class="center"><span class="readout" id="ro-humid">Humedad: 50%</span></div>
+  <input type="range" id="sl-humid" min="20" max="100" step="5" value="50" aria-label="Humedad del aire en la habitación">
+  <div class="scale"><span>20%</span><span>60%</span><span>100%</span></div>
+  <p class="sub" id="tx-humid" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Valores calculados con una fórmula aproximada para una habitación a 20 °C.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-drops" hidden>
+  <h2>¿Por qué es blanco?</h2>
+  <p>Cada gotita del cristal es como una lente diminuta y desvía un rayo de luz de forma distinta que la de al lado. Un millón de gotitas reparten la luz en todas direcciones, es decir, la dispersan. En lugar de una imagen ves un resplandor blanco.</p>
+  <p>El tratamiento antivaho no frena el vapor. Hace que el agua se extienda en una capa fina y uniforme en vez de formar gotitas. Una capa uniforme no dispersa la luz, así que se sigue viendo a través del cristal.</p>
+  <div class="card"><canvas id="cv-drops" data-h="0.7" aria-label="Corte de un cristal: las gotitas dispersan los rayos y una fina capa de agua los deja pasar"></canvas></div>
+  <button class="chip" id="tg-drops" aria-pressed="false">Activa el antivaho</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-mask" hidden>
+  <h2>El aliento bajo la mascarilla</h2>
+  <p>El aire que sueltas al respirar está caliente y muy húmedo. Su punto de rocío es mucho más alto que el del aire de la habitación.</p>
+  <p>Si la mascarilla no se ajusta bien a la nariz, el aliento se escapa hacia arriba, directo a los cristales. Entonces las gafas se empañan incluso en una habitación cálida. Ayuda ajustar bien la mascarilla a la nariz.</p>
+  <div class="card"><canvas id="cv-mask" data-h="0.66" aria-label="Cara con mascarilla: el aliento se escapa por encima de la nariz hacia las gafas"></canvas></div>
+  <div class="center"><span class="readout" id="ro-mask">Hueco en la nariz: grande</span></div>
+  <input type="range" id="sl-mask" min="0" max="100" step="1" value="80" aria-label="Hueco entre la mascarilla y la nariz">
+  <div class="scale"><span>ajustada</span><span>suelta</span></div>
+  <p class="sub" id="tx-mask" style="margin-top:12px;min-height:4em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre gafas empañadas. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>La botella que suda</h2>
+  <p>Un día de calor sacas de la nevera una botella de agua. Al rato está mojada por fuera. ¿De dónde sale esa agua?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Se filtra por las paredes de la botella, porque el frío las dilata</button>
+    <button class="opt">Es escarcha de la nevera que se derrite con el aire caliente</button>
+    <button class="opt">Es vapor del aire que se condensa sobre la botella fría</button>
+  </div>
+  <div class="fb" hidden data-ok="La botella está más fría que el punto de rocío del aire de la cocina. El vapor se deposita en ella en gotitas, igual que en las gafas." data-no="El agua no se filtra por la botella, y en la nevera hay más de 0 °C, así que la botella no tiene escarcha. Es vapor del aire que se deposita en la botella, más fría que el punto de rocío."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Fresco, pero no demasiado</h2>
+  <p>En la habitación hay 20 °C y un 50 % de humedad, así que el punto de rocío es de unos 9 °C. Entras desde la escalera con unas gafas a 15 °C. ¿Se empañarán?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">No, porque los cristales están más calientes que el punto de rocío</button>
+    <button class="opt">Sí, porque todo cristal más frío que la habitación se empaña</button>
+    <button class="opt">Sí, pero solo si la habitación está totalmente seca</button>
+  </div>
+  <div class="fb" hidden data-ok="El cristal tiene que estar más frío que el punto de rocío. 15 °C es más que 9 °C, así que el vapor no se condensa en él." data-no="El límite es el punto de rocío, no la temperatura de la habitación. El cristal está a 15 °C y el punto de rocío es de unos 9 °C, así que no se forman gotitas."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>El espejo del baño</h2>
+  <p>Normalmente el espejo del baño está limpio. Después de una ducha caliente se empaña, aunque el espejo no se ha enfriado nada. ¿Por qué?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">El agua caliente salpica el espejo y deja gotas</button>
+    <button class="opt">El aire está muy húmedo, así que el punto de rocío ha subido de golpe</button>
+    <button class="opt">El vapor de agua pesa más que el aire y cae sobre el espejo</button>
+  </div>
+  <div class="fb" hidden data-ok="La ducha añade mucho vapor. Cuanto más húmedo, más alto el punto de rocío, hasta que un espejo a su temperatura normal queda por debajo." data-no="Se trata de la humedad. La ducha añade mucho vapor, el punto de rocío sube y el espejo, a su temperatura normal, queda por debajo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Cristales con tratamiento</h2>
+  <p>Unas gafas con antivaho pasan del frío de la calle, bajo cero, a una casa caliente. ¿Qué le ocurre al vapor?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">No se condensa, porque el tratamiento calienta el cristal</button>
+    <button class="opt">No llega al cristal, porque el tratamiento lo frena</button>
+    <button class="opt">Se condensa, pero en una capa fina y uniforme, sin gotitas</button>
+  </div>
+  <div class="fb" hidden data-ok="El vapor se condensa igual, porque el cristal está frío. El tratamiento hace que el agua forme una capa uniforme que no dispersa la luz." data-no="El tratamiento ni calienta ni frena el vapor. Hace que el agua condensada se extienda en una capa uniforme que no dispersa la luz."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Habitación cálida, cristales mojados</h2>
+  <p>En una habitación cálida, alguien se pone una mascarilla y al rato tiene las gafas empañadas. Los cristales están a temperatura ambiente. ¿Qué ha pasado?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La mascarilla retiene el calor, los cristales se calientan y se empañan</button>
+    <button class="opt">El aliento tiene un punto de rocío alto y se escapa por un hueco hacia los cristales</button>
+    <button class="opt">La tela de la mascarilla suelta vapor que se deposita en los cristales</button>
+  </div>
+  <div class="fb" hidden data-ok="El aire que se exhala es caliente y muy húmedo. Su punto de rocío es más alto que la temperatura de los cristales, así que el vapor se condensa en ellos." data-no="Un cristal caliente se empañaría menos, y la mascarilla no suelta nada. El aire exhalado es muy húmedo, así que su punto de rocío supera la temperatura de los cristales."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El punto de rocío toma su nombre del rocío de la mañana. En una noche despejada, la hierba cede calor al cielo y se enfría más que el aire. Cuando está más fría que el punto de rocío, el vapor del aire se deposita en las briznas. Por la mañana ves gotitas, aunque no haya llovido.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya sabes por qué se empañan las gafas."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Las gafas se empañan cuando el cristal está más frío que el punto de rocío del aire. Entonces el vapor del aire se condensa en gotitas.</li>
+    <li>Cuanto más húmedo el aire, más alto el punto de rocío. Por eso se empaña el espejo tras la ducha.</li>
+    <li>El vaho es blanco porque las gotitas dispersan la luz. El antivaho convierte las gotitas en una capa uniforme y transparente.</li>
+    <li>El aire exhalado tiene un punto de rocío alto; por eso el aliento de una mascarilla suelta empaña las gafas.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Punto de rocío: la temperatura a la que el vapor empieza a condensarse; a más humedad, punto de rocío más alto; fórmula aproximada (de Magnus) con la que se calculó que 20 °C al 50 % ≈ 9 °C: https://en.wikipedia.org/wiki/Dew_point</p>
+    <p>Humedad relativa y que en el aire más caliente puede haber más vapor: https://en.wikipedia.org/wiki/Humidity</p>
+    <p>Condensación del vapor sobre una superficie fría: https://en.wikipedia.org/wiki/Condensation</p>
+    <p>El tratamiento antivaho reduce la tensión superficial: el agua forma una capa fina en lugar de gotitas que dispersan la luz: https://en.wikipedia.org/wiki/Anti-fog; https://news.mit.edu/2005/fog</p>
+    <p>El aire exhalado es caliente y húmedo: https://en.wikipedia.org/wiki/Breathing</p>
+    <p>Las gafas se empañan por el aliento que escapa de la mascarilla; ayuda ajustarla a la nariz: https://www.aao.org/eye-health/tips-prevention/face-mask-foggy-glasses-coronavirus-covid</p>
+    <p>Rocío: de noche las superficies irradian calor y se enfrían por debajo del punto de rocío: https://en.wikipedia.org/wiki/Dew; nombre del punto de rocío: https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Dew</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// punkt rosy (Magnus)
+function dewPoint(T,RH){ const b=17.62,c=243.12, g=Math.log(RH/100)+b*T/(c+T); return c*g/(b-g); }
+const ROOM=20, DEW=dewPoint(20,50);
+const fmt=v=>(v<0?"−":"")+Math.abs(v).toFixed(0)+" °C", fmt1=v=>(v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",")+" °C";
+// mgiełka na soczewce: f 0..1
+function fogDots(ctx,clip,x,y,w,h,f,seed=1){ if(f<=0) return; ctx.save(); ctx.clip(clip);
+  ctx.fillStyle=`rgba(245,248,252,${.85*f})`; ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=`rgba(255,255,255,${f})`; let s=seed*9301;
+  for(let k=0;k<Math.floor(260*f);k++){ s=(s*9301+49297)%233280; const rx=x+s/233280*w; s=(s*9301+49297)%233280; const ry=y+s/233280*h; ctx.beginPath(); ctx.arc(rx,ry,1+(k%3)*.7,0,7); ctx.fill(); }
+  ctx.restore(); }
+function glasses(ctx,cx,cy,s,f){ const L=new Path2D(); L.ellipse(cx-56*s,cy,48*s,38*s,0,0,7); const R=new Path2D(); R.ellipse(cx+56*s,cy,48*s,38*s,0,0,7);
+  for(const P of [L,R]){ ctx.fillStyle="rgba(190,214,236,.35)"; ctx.fill(P); }
+  fogDots(ctx,L,cx-110*s,cy-40*s,110*s,80*s,f,1); fogDots(ctx,R,cx+4*s,cy-40*s,110*s,80*s,f,2);
+  ctx.lineWidth=6*s; ctx.strokeStyle="#3A414C"; ctx.stroke(L); ctx.stroke(R);
+  ctx.beginPath(); ctx.moveTo(cx-10*s,cy-6*s); ctx.quadraticCurveTo(cx,cy-16*s,cx+10*s,cy-6*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-104*s,cy-8*s); ctx.lineTo(cx-136*s,cy-16*s); ctx.moveTo(cx+104*s,cy-8*s); ctx.lineTo(cx+136*s,cy-16*s); ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.55)"; ctx.fill(rr(cx-84*s,cy-24*s,16*s,6*s,3)); ctx.fill(rr(cx+28*s,cy-24*s,16*s,6*s,3)); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  const f=p<.15?smooth(p/.15):p<.55?1:1-smooth((p-.55)/.45);
+  ctx.fillStyle=p>0?"#F3E6D3":"#DDE6EF"; ctx.fill(rr(8,8,344,200,18));
+  if(p==0){ ctx.fillStyle="#FFFFFF"; [[40,30],[90,60],[300,40],[250,80],[60,170],[320,160]].forEach(([x,y])=>{ ctx.beginPath(); ctx.arc(x,y,2.5,0,7); ctx.fill(); }); }
+  glasses(ctx,180,112,1,f);
+  text(ctx,p==0?"En la calle: −5 °C":p<.55?"En casa: 20 °C, cristal frío":"Cristales calientes",180,32,{size:13,weight:700,align:"center",color:p==0?"#4B86C8":"#C8642A"}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target&&K.reduced()?.3:target; drawHook(cv,hookP); return; }
+  const t0=performance.now(); haptic("light");
+  const step=now=>{ hookP=clamp((now-t0)/4000,0,1); drawHook(cv,hookP); if(hookP<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Entra en casa","Desde el principio"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Toca para entrar en casa"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- punkt rosy ----------
+function fogOf(T,dew){ return clamp((dew-T)/6,0,1); }
+function thermo(ctx,X,y0,y1,t,tmin,tmax){ inset(ctx,X-8,y1-6,16,y0-y1+12,8); ctx.beginPath(); ctx.arc(X,y0+16,12,0,7);
+  const col=t<0?"#4B86C8":"#E07A3C"; ctx.fillStyle=col; ctx.fill(); const yy=lerp(y0,y1,clamp((t-tmin)/(tmax-tmin),0,1)); ctx.fill(rr(X-4,yy,8,y0-yy+12,4)); }
+function drawDew(cv,T){ const ctx=setup(cv); if(!ctx) return; const f=T<DEW?Math.max(.22,fogOf(T,DEW)):0;
+  const L=new Path2D(); L.ellipse(118,140,96,80,0,0,7);
+  ctx.fillStyle="#F3E6D3"; ctx.fill(rr(8,8,240,264,18));
+  ctx.fillStyle="rgba(190,214,236,.4)"; ctx.fill(L); fogDots(ctx,L,22,60,192,160,f,3); ctx.lineWidth=7; ctx.strokeStyle="#3A414C"; ctx.stroke(L);
+  // para w powietrzu
+  ctx.fillStyle="rgba(90,139,200,.45)"; for(let k=0;k<14;k++){ const a=k*1.9, r=112+8*Math.sin(k); const x=118+r*Math.cos(a), y=140+r*.85*Math.sin(a); if(y<16||y>266||x<14||x>244) continue; ctx.beginPath(); ctx.arc(x,y,2.2,0,7); ctx.fill(); }
+  text(ctx,"vapor en el aire",128,28,{size:12,align:"center",color:C.sub});
+  text(ctx,f>0?"gotitas en el cristal":"cristal limpio",118,252,{size:13,weight:800,align:"center",color:f>0?C.accent:C.ok});
+  // termometr
+  const X=300, y0=236, y1=40, Y=v=>lerp(y0,y1,(v+10)/35);
+  ctx.fillStyle="rgba(90,139,200,.16)"; ctx.fillRect(X-30,Y(DEW),60,y0-Y(DEW)+10);
+  thermo(ctx,X,y0,y1,T,-10,25);
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X-38,Y(DEW)); ctx.lineTo(X+38,Y(DEW)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"punto de rocío",X,Y(DEW)-12,{size:12,weight:700,align:"center",color:C.accent});
+  text(ctx,"cristal "+fmt(T),X,y1-20,{size:12.5,weight:800,align:"center"});
+}
+let lastD=-1;
+function updDew(){ const T=+$("sl-dew").value, z=T<DEW?1:0;
+  $("ro-dew").textContent="Cristal: "+fmt(T);
+  $("tx-dew").textContent=z?(T<DEW-5?"El cristal está mucho más frío que el punto de rocío. El vapor se deposita en abundancia y todo se ve blanco.":"El cristal está algo por debajo del punto de rocío. Hay menos gotitas y el vaho es más ligero."):"El cristal está más caliente que el punto de rocío (unos 9 °C). El vapor no se condensa y el cristal está limpio.";
+  if(lastD>=0&&z!=lastD) haptic("selection"); lastD=z; drawDew($("cv-dew"),T); }
+K.hot("cv-dew",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-dew",axis:"x"},hint:"Desliza a la derecha: se calienta"}]);
+K.bind("sl-dew",updDew); K.onShow["s-dew"]=updDew;
+
+// ---------- wykres wilgotności ----------
+const HX0=50, HX1=336, HY0=228, HY1=44, HX=rh=>lerp(HX0,HX1,(rh-20)/80), HY=t=>lerp(HY0,HY1,(t+10)/32);
+const MIRROR=17;
+function drawHumid(cv,rh){ const ctx=setup(cv); if(!ctx) return; const d=dewPoint(ROOM,rh);
+  inset(ctx,8,8,344,280,16);
+  text(ctx,"PUNTO DE ROCÍO A 20 °C",22,30,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(HX0,HY1-4); ctx.lineTo(HX0,HY0); ctx.lineTo(HX1,HY0); ctx.stroke();
+  for(const t of [-10,0,10,20]){ text(ctx,fmt(t),HX0-6,HY(t),{size:12,align:"right",color:C.sub}); }
+  for(const r of [20,60,100]) text(ctx,r+"%",HX(r),HY0+16,{size:12,align:"center",color:C.sub});
+  // linia lustra
+  ctx.setLineDash([4,4]); ctx.strokeStyle="rgba(224,122,60,.8)"; ctx.beginPath(); ctx.moveTo(HX0,HY(MIRROR)); ctx.lineTo(HX1,HY(MIRROR)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"espejo: 17 °C",HX0+8,HY(MIRROR)-10,{size:12,weight:700,color:"#C8642A"});
+  ctx.beginPath(); for(let r=20;r<=100;r++){ const x=HX(r), y=HY(dewPoint(ROOM,r)); r==20?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  const x=HX(rh), y=HY(d); ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.85)"; ctx.fill(rr(clamp(x,110,272)-68,clamp(y+26,60,HY0-12)-10,136,20,6));
+  text(ctx,"punto de rocío "+fmt1(d),clamp(x,110,272),clamp(y+26,60,HY0-12),{size:12.5,weight:800,align:"center",color:C.ink});
+}
+let lastH=-1;
+function updHumid(){ const rh=+$("sl-humid").value, d=dewPoint(ROOM,rh), z=d>MIRROR?1:0;
+  $("ro-humid").textContent="Humedad: "+rh+"%";
+  $("tx-humid").textContent=z?`El punto de rocío, ${fmt1(d)}, supera la temperatura del espejo. El espejo se empaña, como tras la ducha.`:`Punto de rocío ${fmt1(d)}. El espejo (17 °C) está más caliente, así que sigue limpio.`;
+  if(lastH>=0&&z!=lastH) haptic("selection"); lastH=z; drawHumid($("cv-humid"),rh); }
+K.hot("cv-humid",[{x:HX0-10,y:HY1-20,w:HX1-HX0+20,h:HY0-HY1+30,drag:{slider:"sl-humid",axis:"x"},hint:"Arrastra el punto a un lado"}]);
+K.bind("sl-humid",updHumid); K.onShow["s-humid"]=updHumid;
+
+// ---------- kropelki a warstwa ----------
+let drP=0, drRaf=0;
+function drawDrops(cv,p){ const ctx=setup(cv); if(!ctx) return; const gy=120;
+  ctx.fillStyle="rgba(190,214,236,.55)"; ctx.fill(rr(20,gy,320,40,6)); text(ctx,"cristal",330,gy+22,{size:12,align:"right",color:C.sub});
+  const film=smooth(p);
+  // kropelki → warstwa
+  ctx.fillStyle="rgba(90,139,200,.6)";
+  if(film<1){ for(let k=0;k<9;k++){ const x=44+k*34, r=lerp(11,2,film); ctx.beginPath(); ctx.ellipse(x,gy-r*.7+1,r+film*10,r*.8*(1-film)+1,0,Math.PI,0); ctx.fill(); } }
+  if(film>0){ ctx.globalAlpha=film; ctx.fillRect(20,gy-4,320,4); ctx.globalAlpha=1; }
+  // promienie światła z góry
+  for(let k=0;k<5;k++){ const x=60+k*60; ctx.strokeStyle="#F5C02A"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,20); ctx.lineTo(x,gy-14); ctx.stroke();
+    if(film<.5){ const a=(k-2)*.5+(k%2?.35:-.35); arrow(ctx,x,gy-14,x+60*Math.sin(a),gy-14-40*Math.cos(a)*(k%2?-1:1)*-1,"#F5C02A",2); }
+    else arrow(ctx,x,gy+44,x,gy+90,"#F5C02A",2); }
+  text(ctx,film<.5?"las gotitas dispersan la luz: niebla":"capa lisa: pasa la luz y se ve",180,232,{size:13,weight:800,align:"center",color:film<.5?C.sub:C.accent}); }
+function animDrops(on){ cancelAnimationFrame(drRaf); const cv=$("cv-drops");
+  if(K.reduced()||$("s-drops").hidden){ drP=on?1:0; drawDrops(cv,drP); return; }
+  const p0=drP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/900,0,1); drP=lerp(p0,on?1:0,f); drawDrops(cv,drP); if(f<1) drRaf=requestAnimationFrame(step); };
+  drRaf=requestAnimationFrame(step); }
+const drOn=K.toggle("tg-drops",["Activa el antivaho","Quita el antivaho"],on=>animDrops(on));
+K.hot("cv-drops",[{x:0,y:0,w:360,h:252,tap:()=>$("tg-drops").click(),hides:["tg-drops"],hint:"Toca para activar el antivaho"}]);
+K.onShow["s-drops"]=()=>{ cancelAnimationFrame(drRaf); drP=drOn()?1:0; drawDrops($("cv-drops"),drP); };
+K.onHide["s-drops"]=()=>{ cancelAnimationFrame(drRaf); drP=drOn()?1:0; };
+
+// ---------- maseczka ----------
+function drawMask(cv,g){ const ctx=setup(cv); if(!ctx) return; const f=g/100;
+  // profil głowy, twarz w prawo
+  const face=new Path2D(); face.moveTo(60,14); face.lineTo(140,14); face.quadraticCurveTo(178,22,178,80); face.lineTo(176,96); face.lineTo(206,130); face.lineTo(186,136); face.lineTo(190,156); face.lineTo(184,166); face.quadraticCurveTo(190,206,160,214); face.lineTo(150,240); face.lineTo(60,240); face.closePath();
+  ctx.fillStyle="#E9D2BD"; ctx.fill(face);
+  ctx.beginPath(); ctx.arc(164,88,3,0,7); ctx.fillStyle="#5E6876"; ctx.fill();
+  // maseczka
+  const m=new Path2D(); m.moveTo(176,120+14*f); m.lineTo(214,134); m.lineTo(214,190); m.quadraticCurveTo(190,226,140,214); m.lineTo(134,140); m.closePath();
+  ctx.fillStyle="#B9C9D8"; ctx.fill(m); ctx.strokeStyle="#8FA3BC"; ctx.lineWidth=2; for(const y of [168,186]){ ctx.beginPath(); ctx.moveTo(146,y); ctx.lineTo(210,y-2); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(136,150); ctx.lineTo(96,110); ctx.stroke();
+  // okulary
+  const lens=new Path2D(); lens.ellipse(194,86,7,24,0,0,7); ctx.fillStyle="rgba(190,214,236,.55)"; ctx.fill(lens);
+  fogDots(ctx,lens,186,62,16,48,f<.25?0:clamp(.3+(f-.25)/.5,0,1),4); ctx.strokeStyle="#3A414C"; ctx.lineWidth=4; ctx.stroke(lens);
+  ctx.beginPath(); ctx.moveTo(190,80); ctx.lineTo(110,76); ctx.stroke();
+  if(f>.25){ ctx.strokeStyle=`rgba(90,139,200,${.3+.6*f})`; ctx.lineWidth=2.5;
+    for(let k=0;k<3;k++){ ctx.beginPath(); ctx.moveTo(184+k*7,128+8*f); ctx.quadraticCurveTo(204+k*5,116,196+k*3,112); ctx.stroke(); }
+    text(ctx,"cálido, húmedo",286,124,{size:12,weight:700,align:"center",color:C.accent}); text(ctx,"aliento al cristal",286,140,{size:12,weight:700,align:"center",color:C.accent}); }
+  else { text(ctx,"el aliento pasa",286,166,{size:12,weight:700,align:"center",color:C.ok}); text(ctx,"por la mascarilla",286,182,{size:12,weight:700,align:"center",color:C.ok}); }
+  callout(ctx,"cristal",286,52,202,70);
+}
+function updMask(){ const g=+$("sl-mask").value, z=g<25?0:g<60?1:2;
+  $("ro-mask").textContent="Hueco en la nariz: "+["ninguno","pequeño","grande"][z];
+  $("tx-mask").textContent=["La mascarilla está ajustada. El aliento atraviesa la tela y no llega a los cristales.","Algo de aliento se escapa hacia arriba. Los cristales se empañan un poco.","Hueco grande: el aliento va directo a los cristales y se empañan."][z];
+  drawMask($("cv-mask"),g); }
+K.hot("cv-mask",[{x:0,y:0,w:360,h:238,drag:{slider:"sl-mask",axis:"x"},hint:"Desliza a la izquierda: ajústala"}]);
+K.bind("sl-mask",updMask); K.onShow["s-mask"]=updMask;
+
+K.start();
+</script>
+</body></html>

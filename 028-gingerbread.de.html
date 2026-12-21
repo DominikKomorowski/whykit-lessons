@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lebkuchen ohne Hefe</title>
+<script type="application/json" id="meta">{"number":28,"slug":"gingerbread","title":{"pl":"Piernik bez drożdży","en":"Gingerbread without yeast","de":"Lebkuchen ohne Hefe"},"release_date":"2026-12-25","icon":"birthday.cake.fill","category":"Küche","tell":"Das Backtriebmittel Hirschhornsalz trägt den Hirsch nicht zufällig im Namen."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #028 · Küche</p>
+  <h1>Warum geht Lebkuchen ohne Hefe auf?</h1>
+  <p>Im Lebkuchenteig steckt oft kein einziges Gramm Hefe. Trotzdem geht er im Ofen auf, und beim Durchschneiden sieht man darin lauter kleine Löcher.</p>
+  <p>Früher kam in Lebkuchen ein Salz, das aus Hirschhorn gewonnen wurde. Was hat ein Hirschgeweih mit lockerem Teig zu tun?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Lebkuchenmann und aufgeschnittener Lebkuchen mit kleinen Löchern"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Woher kommen die Löcher im fertigen Lebkuchen, wenn gar keine Hefe im Teig war?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Der Zucker aus dem Honig schmilzt und hinterlässt Lücken</button>
+    <button class="opt" data-i="1">Das Mehl quillt in der Wärme und wird von selbst löchrig</button>
+    <button class="opt" data-i="2">Ein weißes Pulver im Teig reagiert und setzt Gas frei</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Teigschüssel darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-soda" hidden>
+  <h2>Natron sucht Säure</h2>
+  <p>Eine Säure ist hier eine Zutat, die sauer schmeckt, wie Zitronensaft. Natron (Natriumhydrogencarbonat) ist ein weißes Pulver, das allein in kaltem Teig nichts tut.</p>
+  <p>Trifft Natron im feuchten Teig auf Säure, setzt es Kohlendioxid (CO₂) frei, dasselbe Gas wie im Sprudelwasser.</p>
+  <p>Säure bringen im Lebkuchen zum Beispiel Honig, Buttermilch und gewöhnlicher, naturbelassener Kakao mit (er ist leicht sauer). Alkalisierter Kakao („Dutch Process“) ist entsäuert, deshalb reagiert Natron damit schwächer.</p>
+  <div class="well guess-back" hidden data-ok="Richtig. Das Gas entsteht, wenn Natron mit Säure reagiert. Probier es in der Schüssel aus." data-no="Diesmal nicht. Die Löcher macht das Gas, das entsteht, wenn Natron mit Säure reagiert. Probier es in der Schüssel aus."></div>
+  <div class="card"><canvas id="cv-soda" data-h="0.95" aria-label="Ein Glas Natron, ein Glas Honig und eine Schüssel Teig, in dem Bläschen entstehen"></canvas></div>
+  <button class="chip" id="tg-soda" aria-pressed="false"></button>
+  <button class="chip" id="tg-acid" aria-pressed="false"></button>
+  <p class="sub" id="tx-soda" style="margin-top:12px;min-height:6em"></p>
+  <p class="sub">Im Ofen dehnt sich das Gas in den Bläschen aus und macht den Teig noch lockerer.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-alone" hidden>
+  <h2>Warum nicht Natron allein?</h2>
+  <p>Auch ohne Säure gibt Natron irgendwann Gas ab, aber erst im heißen Teig, oberhalb von etwa 80&nbsp;°C. Und nur halb so viel, wie es könnte.</p>
+  <p>Der Rest wird zu Natriumcarbonat. Davon schmeckt der Teig bitter und seifig und wird gelblich.</p>
+  <p>Mit Säure klappt es besser. Ist genug davon da, gibt das Natron sein ganzes Gas schon im feuchten Teig ab, und es bleibt kein Seifengeschmack.</p>
+  <div class="card"><canvas id="cv-alone" data-h="0.66" aria-label="Vergleich: Lebkuchen mit Natron und Säure und mit Natron allein"></canvas></div>
+  <p class="note">Die Zeichnung dient nur der Anschauung.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-powder" hidden>
+  <h2>Backpulver: beides in einem Tütchen</h2>
+  <p>Backpulver ist Natron und Säure in Pulverform, gemischt mit Stärke. Stärke ist ein feines weißes Pulver, das Feuchtigkeit aufsaugt. So reagieren Natron und Säure nicht schon im Tütchen.</p>
+  <p>Wird das Pulver nass, beginnen Natron und Säure zu reagieren. Deshalb bewahrt man das Tütchen trocken auf.</p>
+  <p>Manche Backpulver sind doppelt wirkend, sie enthalten also zwei Säuren. Die eine reagiert sofort im feuchten Teig, die andere erst in der Ofenhitze. So geht der Teig ein zweites Mal auf.</p>
+  <div class="card"><canvas id="cv-powder" data-h="0.74" aria-label="Körnchen von Backpulver: Natron, zwei Säuren und Stärke, im Tütchen, im Teig und im Ofen"></canvas></div>
+  <div class="center"><span class="readout" id="ro-pow">Im Tütchen</span></div>
+  <input type="range" id="sl-pow" min="0" max="2" step="1" value="0" aria-label="Wo das Pulver ist">
+  <div class="scale"><span>Tütchen</span><span>Feuchter Teig</span><span>Ofen</span></div>
+  <p class="sub" id="tx-pow" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Mehr dazu: Bevor es Backpulver gab</summary><div>
+    <p>Im 19. Jahrhundert lockerte man Teig unter anderem mit Sauermilch und Natron. Dabei schlich sich leicht ein fremder Geschmack ein. So entstanden fertige Pulver, die verlässlich wirken.</p>
+    <p>1843 mischte der englische Chemiker Alfred Bird Natron und Weinsäure zu einem Pulver. Der Überlieferung nach tat er es für seine Frau, die Hefe schlecht vertrug.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-amm" hidden>
+  <h2>Hirschhornsalz: gut für dünnes Gebäck</h2>
+  <p>Hirschhornsalz ist ein weißes Backtriebmittel (vor allem Ammoniumhydrogencarbonat). Säure braucht es nicht: In der Wärme, deutlich ab etwa 60&nbsp;°C, zerfällt es in stechend riechendes Ammoniakgas, Kohlendioxid und Wasserdampf.</p>
+  <div class="card"><canvas id="cv-amm" data-h="0.9" aria-label="Querschnitt eines Plätzchens auf dem Blech: Hirschhornsalz zerfällt in der Wärme zu Gasen"></canvas></div>
+  <div class="center"><span class="readout" id="ro-amm">Teig: 20&nbsp;°C</span></div>
+  <input type="range" id="sl-amm" min="20" max="180" step="5" value="20" aria-label="Teigtemperatur">
+  <div class="scale"><span>20&nbsp;°C</span><span>100&nbsp;°C</span><span>180&nbsp;°C</span></div>
+  <button class="chip" id="tg-amm" aria-pressed="false"></button>
+  <p class="sub" id="tx-amm" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Die Temperaturen in der Zeichnung sind Beispiele. Der Ammoniakgeruch beim Backen ist normal und verfliegt aus dünnem Gebäck schnell.</p>
+  <p class="sub">Und das Hirschgeweih vom Anfang? Das klärt sich beim Fun Fact am Ende.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, warum Lebkuchen aufgeht. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Natron vergessen</h2>
+  <p>Im Lebkuchenteig sind Honig, gewöhnlicher Kakao und Buttermilch, aber du vergisst das Natron. Backpulver und Hefe fehlen auch. Was passiert im Ofen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Er geht auf, weil Honig und Buttermilch selbst Gas liefern</button>
+    <button class="opt">Er geht kaum auf, weil Säure allein kein Gas liefert</button>
+    <button class="opt">Er geht auf, schmeckt aber seifig</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Säuren aus Honig, Kakao und Buttermilch warten auf das Natron. Ohne Natron gibt es keine Reaktion und kein Kohlendioxid." data-no="Gas entsteht erst, wenn Natron auf Säure trifft. Säure allein setzt nichts frei, und den Seifengeschmack macht Natron, das hier fehlt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Feuchtes Tütchen</h2>
+  <p>Ein offenes Tütchen Backpulver stand lange an einem feuchten Ort und ist verklumpt. Teig mit diesem Pulver geht kaum auf. Warum?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die Feuchte hat die Reaktion gestartet, das Gas ist schon weg</button>
+    <button class="opt">Die Feuchte hat die Säure ausgewaschen, das Natron ist allein</button>
+    <button class="opt">Die Stärke ist voll Wasser und blockiert jetzt das Natron</button>
+  </div>
+  <div class="fb" hidden data-ok="Natron und Säure reagieren, wenn sie nass werden. In der Feuchte hat ein Teil schon im Tütchen reagiert. Dieses Gas war weg, bevor das Pulver in den Teig kam." data-no="Die Reaktion von Natron und Säure startet, sobald das Pulver nass wird. In der Feuchte passierte das zum Teil schon im Tütchen, und das Gas war weg, bevor das Pulver in den Teig kam."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Dicker Lebkuchen</h2>
+  <p>Du backst einen hohen Lebkuchen in der Form und nimmst statt Natron Hirschhornsalz. Was kann schiefgehen?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er geht nicht auf, weil Hirschhornsalz Säure aus Honig braucht</button>
+    <button class="opt">Er geht nur am Rand auf, weil die Mitte kalt bleibt</button>
+    <button class="opt">Innen kann der stechende Ammoniakgeruch bleiben</button>
+  </div>
+  <div class="fb" hidden data-ok="Gas gibt es genug, aber aus dickem Teig entkommt das Ammoniak nicht rechtzeitig. Deshalb nimmt man dieses Salz für dünnes Gebäck." data-no="Hirschhornsalz braucht keine Säure, und im Ofen wird der ganze Teig heiß. Das Problem ist ein anderes: Aus dickem Teig entkommt das Ammoniakgas nicht rechtzeitig und bleibt drin."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Ohne Säure</h2>
+  <p>Ein Teig besteht aus Mehl, Zucker, Butter, Wasser und Natron. Saures ist nicht dabei. Wie kommt er aus dem Ofen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Er geht gar nicht auf, weil Natron ohne Säure nichts tut</button>
+    <button class="opt">Er geht etwas auf, wird aber leicht bitter und gelblich</button>
+    <button class="opt">Er geht auf, weil auch Mehl und Zucker mit Natron Gas bilden</button>
+  </div>
+  <div class="fb" hidden data-ok="Oberhalb von etwa 80&nbsp;°C gibt Natron allein die Hälfte des Gases ab. Der Rest bleibt als Natriumcarbonat: bitterer Beigeschmack, gelbliche Farbe." data-no="Natron allein gibt im heißen Teig nur die Hälfte des Gases ab. Der Rest bleibt als Natriumcarbonat: bitter-seifiger Geschmack und gelbliche Farbe."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Der Teig wartet</h2>
+  <p>Du gibst doppelt wirkendes Backpulver in den Teig. Das Telefon klingelt, und der Teig wartet 20 Minuten, bevor er in den Ofen kommt. Geht er dort noch auf?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Ja, weil die zweite Säure erst in der Wärme reagiert</button>
+    <button class="opt">Nein, weil das ganze Gas schon in der Schüssel entwichen ist</button>
+    <button class="opt">Nein, weil das Natron nach 20 Minuten verbraucht ist</button>
+  </div>
+  <div class="fb" hidden data-ok="Die erste Säure hat in der Schüssel gewirkt, die zweite wartet auf Wärme. Im Ofen entsteht neues Gas, und der Teig geht noch einmal auf." data-no="Das Natron wurde in der Schüssel nicht ganz verbraucht. Die zweite Säure des doppelt wirkenden Backpulvers reagiert erst in der Ofenhitze."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Hirschhornsalz heißt wirklich nach dem Hirschgeweih. Auf Englisch sagte man früher „hartshorn“, also Hirschhorn.</p>
+  <p>Der Name ist kein Zufall. Früher gewann man ein ähnliches Pulver aus gemahlenem Hirschgeweih. Heute entsteht es in der Fabrik, und kein Hirsch wird mehr gebraucht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Deine Lebkuchen können in Ruhe aufgehen."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Natron mit Säure (Honig, Kakao, Buttermilch) liefert im feuchten Teig Kohlendioxid. Säure allein liefert kein Gas.</li>
+    <li>Natron allein liefert nur die Hälfte des Gases, erst oberhalb von etwa 80&nbsp;°C, und schmeckt seifig nach.</li>
+    <li>Backpulver ist Natron, Säure und Stärke. Es startet, wenn es nass wird, doppelt wirkendes ein zweites Mal in der Wärme.</li>
+    <li>Hirschhornsalz wird in der Wärme zu Gasen. Das Ammoniak entweicht aus dünnem Gebäck, aus dickem nicht rechtzeitig.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Natron mit Säure ergibt CO₂; Natron allein gibt oberhalb von 80&nbsp;°C die Hälfte des CO₂ ab, und Natriumcarbonat macht den Geschmack bitter-seifig und die Farbe gelb: https://en.wikipedia.org/wiki/Sodium_bicarbonate</p>
+    <p>Die Milchsäure der Buttermilch reagiert mit Natron und ergibt CO₂: https://en.wikipedia.org/wiki/Buttermilk</p>
+    <p>Honig ist sauer (pH im Schnitt 3,9): https://en.wikipedia.org/wiki/Honey</p>
+    <p>Naturbelassener Kakao ist sauer, alkalisierter entsäuert, deshalb reagiert Natron damit schwächer: https://en.wikipedia.org/wiki/Dutch_process_chocolate; https://www.kingarthurbaking.com/blog/2020/07/15/dutch-process-vs-natural-cocoa</p>
+    <p>CO₂ sorgt für die Bläschen im Sprudelwasser: https://en.wikipedia.org/wiki/Carbonated_water</p>
+    <p>Backpulver: Natron, Säure und Stärke; reagiert, wenn es nass wird; doppelt wirkendes reagiert ein zweites Mal in der Wärme; das Gas in den Bläschen dehnt sich aus; Alfred Bird 1843, Weinsäure: https://en.wikipedia.org/wiki/Baking_powder</p>
+    <p>Sauermilch und Natron im 19. Jahrhundert, fertige Pulver gegen den Beigeschmack: https://en.wikipedia.org/wiki/Leavening_agent</p>
+    <p>Hirschhornsalz ist vor allem Ammoniumhydrogencarbonat; Zerfall ab etwa 60&nbsp;°C in Ammoniak, Wasser und CO₂: https://pl.wikipedia.org/wiki/Wodorowęglan_amonu; wirkt oberhalb von 60&nbsp;°C: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>Für flaches Gebäck, kein Nachgeschmack, in dickem Teig bleibt Ammoniak zurück: https://en.wikipedia.org/wiki/Ammonium_bicarbonate; https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+    <p>Früher aus gemahlenem Hirschgeweih (hartshorn), nur für dünnes, trockenes Gebäck: https://en.wikipedia.org/wiki/Ammonium_carbonate; heute chemisch hergestellt: https://www.test.de/Hirschhornsalz-und-Pottasche-Fuer-Lebkuchen-und-Printen-1221309-0/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(a,b,t){ const A=hex(a),B=hex(b); t=clamp(t,0,1); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")})`; }
+const DOUGH="#C9935F", BAKED="#9A6136", CRUMB="#B57A47", HOLE="#E9D3B6", ICING="#FBF7F0", HONEY="#E0A63A", SODA="#FFFFFF";
+// stałe „losowe” pozycje (bez Math.random, żeby rysunek był zawsze ten sam)
+function seeded(n,seed){ let s=seed; const r=()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; return Array.from({length:n},()=>[r(),r(),r()]); }
+const circle=(x,y,r)=>{ const p=new Path2D(); p.arc(x,y,r,0,7); return p; };
+
+// ---------- haczyk: ludzik piernikowy i przekrój piernika (bez animacji) ----------
+function gingerMan(cx,cy,s){ const p=new Path2D();
+  p.arc(cx,cy-46*s,18*s,0,7);
+  p.roundRect(cx-17*s,cy-32*s,34*s,50*s,10*s);
+  p.roundRect(cx-44*s,cy-26*s,32*s,15*s,7.5*s); p.roundRect(cx+12*s,cy-26*s,32*s,15*s,7.5*s);
+  p.roundRect(cx-18*s,cy+6*s,15*s,42*s,7.5*s); p.roundRect(cx+3*s,cy+6*s,15*s,42*s,7.5*s);
+  return p; }
+function drawHook(cv){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,gingerMan(92,118,1.25),BAKED,5);
+  ctx.fillStyle=ICING; for(const [x,y] of [[85,57],[99,57]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); }
+  ctx.strokeStyle=ICING; ctx.lineWidth=2.5; ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(92,64,7,0.3,Math.PI-0.3); ctx.stroke();
+  for(const y of [96,114,132]){ ctx.beginPath(); ctx.arc(92,y,3.2,0,7); ctx.fillStyle=ICING; ctx.fill(); }
+  for(const sx of [-1,1]){ ctx.beginPath(); for(let i=0;i<=4;i++){ const x=92+sx*(26+i*5), y=i%2?88:83; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  // przekrój piernika
+  const X=196,Y=60,W=140,H=110; emboss(ctx,rr(X,Y,W,H,12),BAKED,5);
+  ctx.save(); ctx.beginPath(); ctx.rect(X+10,Y+10,W-20,H-20); ctx.fillStyle=CRUMB; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(46,7)){ ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),Y+10+b*(H-20),2+c*4.5,1.6+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore();
+  callout(ctx,"Kleine Löcher",266,204,250,150);
+}
+
+// ---------- soda + kwas w misce ----------
+const JAR_S={x:26,y:18}, JAR_A={x:254,y:18}, JW=80, JH=76;
+function jar(ctx,x,y,fill,label,inBowl,glass){ ctx.save(); ctx.globalAlpha=inBowl?.38:1;
+  emboss(ctx,rr(x+8,y,JW-16,12,4),C.darkpart,2);
+  emboss(ctx,rr(x,y+10,JW,JH-10,14),C.shell,4);
+  ctx.fillStyle=fill; ctx.fill(rr(x+8,y+26,JW-16,JH-34,9));
+  if(glass){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.stroke(rr(x+8,y+26,JW-16,JH-34,9)); }
+  ctx.restore();
+  text(ctx,label,x+JW/2,y+JH+16,{size:12.5,weight:700,align:"center",color:inBowl?C.sub:C.ink});
+  text(ctx,inBowl?"im Teig":"nach unten ziehen",x+JW/2,y+JH+32,{size:12,weight:500,align:"center",color:inBowl?C.accent:C.sub}); }
+function bowlPath(o){ const p=new Path2D(); p.moveTo(52+o,196); p.lineTo(308-o,196);
+  p.bezierCurveTo(308-o,280-o*.6,262-o*.4,326-o,180,326-o); p.bezierCurveTo(98+o*.4,326-o,52+o,280-o*.6,52+o,196); p.closePath(); return p; }
+const BUB=seeded(22,11);
+function drawSoda(cv,soda,acid,rise){ const ctx=setup(cv); if(!ctx) return;
+  jar(ctx,JAR_S.x,JAR_S.y,SODA,"Natron",soda,true);
+  jar(ctx,JAR_A.x,JAR_A.y,HONEY,"Honig (Säure)",acid,false);
+  if(!soda) arrow(ctx,JAR_S.x+JW/2+46,70,JAR_S.x+JW/2+72,150,"rgba(94,104,118,.45)",1.6);
+  if(!acid) arrow(ctx,JAR_A.x+JW/2-46,70,JAR_A.x+JW/2-72,150,"rgba(94,104,118,.45)",1.6);
+  const msg=soda&&acid?"Natron + Säure = Kohlendioxid":soda?"Nur Natron: kalt passiert nichts":acid?"Nur Honig: nichts passiert":"";
+  if(msg) text(ctx,msg,180,158,{size:12.5,weight:700,align:"center",color:soda&&acid?C.accent:C.sub});
+  // miska
+  emboss(ctx,bowlPath(0),C.shell,6);
+  const inner=bowlPath(12), level=lerp(262,212,rise);
+  ctx.save(); ctx.clip(inner); ctx.fillStyle=C.cavity; ctx.fill(inner);
+  ctx.fillStyle=DOUGH; ctx.fillRect(40,level,280,140);
+  ctx.beginPath(); ctx.ellipse(180,level,118,7,0,0,7); ctx.fill();
+  if(acid){ ctx.strokeStyle="rgba(224,166,58,.85)"; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath();
+    for(let x=96;x<=264;x+=4){ const y=level+26+Math.sin(x/14)*6; x==96?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); }
+  if(soda) for(const [a,b] of seeded(16,3)){ ctx.fillStyle=SODA; ctx.fillRect(84+a*190,level+12+b*(310-level-30),3,3); }
+  if(rise>0) for(const [a,b,c] of BUB){ const x=84+a*192, y=level+10+b*(306-level-16), r=(2+c*5)*rise;
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill();
+    ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); }
+  ctx.restore();
+  if(rise>.6) callout(ctx,"CO₂-Bläschen",286,182,250,level+30);
+}
+let sodaRise=0, sodaRaf=0;
+const TX_SODA=["Zieh Natron und Honig mit dem Finger nach unten in die Teigschüssel. Sieh, was jedes allein tut und was beide zusammen.",
+  "Natron allein tut in kaltem Teig nichts. Ihm fehlt die Säure. Zieh den Honig in die Schüssel.",
+  "Honig allein süßt und färbt nur den Teig. Kein Gas, denn das Natron fehlt. Zieh das Natron in die Schüssel.",
+  "Natron trifft auf die Säure im Honig. Es entsteht Kohlendioxid, das sich in Bläschen sammelt, und der Teig wird locker."];
+let isSoda=()=>false, isAcid=()=>false;
+function updSoda(animate){ const s=isSoda(), a=isAcid(); const k=(s?1:0)+(a?2:0);
+  document.getElementById("tx-soda").textContent=TX_SODA[k];
+  const target=s&&a?1:0, cv=document.getElementById("cv-soda");
+  cancelAnimationFrame(sodaRaf);
+  if(!animate||K.reduced()){ sodaRise=target; drawSoda(cv,s,a,sodaRise); return; }
+  const from=sodaRise, t0=performance.now(), ms=target>from?1100:400;
+  const step=now=>{ const f=clamp((now-t0)/ms,0,1); sodaRise=lerp(from,target,smooth(f)); drawSoda(cv,s,a,sodaRise); if(f<1) sodaRaf=requestAnimationFrame(step); };
+  sodaRaf=requestAnimationFrame(step); }
+isSoda=K.toggle("tg-soda",["Natron dazu","Natron raus"],on=>{ updSoda(true); if(on&&isAcid()) haptic("success"); });
+isAcid=K.toggle("tg-acid",["Honig dazu","Honig raus"],on=>{ updSoda(true); if(on&&isSoda()) haptic("success"); });
+K.hot("cv-soda",[
+  {x:10,y:0,w:130,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-soda").click()},hides:["tg-soda"],hint:"Zieh das Natron nach unten in die Schüssel"},
+  {x:220,y:0,w:140,h:150,pull:{axis:"y",dist:24,fn:()=>document.getElementById("tg-acid").click()},hides:["tg-acid"],hint:"Zieh den Honig in die Schüssel. Tippen aufs Glas nimmt ihn raus"}]);
+K.onShow["s-soda"]=()=>updSoda(false);
+K.onHide["s-soda"]=()=>{ cancelAnimationFrame(sodaRaf); sodaRise=isSoda()&&isAcid()?1:0; };
+
+// ---------- sama soda kontra soda z kwasem ----------
+function slice(ctx,x,base,w,h,crumb,holes,seed){ emboss(ctx,rr(x,base-h,w,h,10),BAKED,4);
+  ctx.save(); ctx.beginPath(); ctx.rect(x+8,base-h+8,w-16,h-16); ctx.fillStyle=crumb; ctx.fill(); ctx.clip();
+  for(const [a,b,c] of seeded(holes,seed)){ ctx.beginPath(); ctx.ellipse(x+8+a*(w-16),base-h+8+b*(h-16),2+c*4,1.5+c*3,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  ctx.restore(); }
+function drawAlone(cv){ const ctx=setup(cv); if(!ctx) return;
+  const base=150;
+  slice(ctx,26,base,134,112,CRUMB,40,5);
+  slice(ctx,200,base,134,72,"#C9A04E",14,9);
+  text(ctx,"Natron + Säure",93,174,{size:13,weight:700,align:"center"});
+  text(ctx,"das ganze Gas",93,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"ohne Seifengeschmack",93,212,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"Nur Natron",267,174,{size:13,weight:700,align:"center"});
+  text(ctx,"halbes Gas",267,194,{size:12.5,weight:500,align:"center",color:C.sub});
+  text(ctx,"Seifengeschmack",267,212,{size:12.5,weight:600,align:"center",color:C.bad});
+}
+
+// ---------- proszek: torebka → mokre ciasto → piekarnik ----------
+const GP=seeded(64,21), GPB=seeded(20,27);
+function grain(ctx,k,x,y,c,big){ const z=big?1.25:1;
+  if(k==0){ ctx.beginPath(); ctx.arc(x,y,4*z,0,7); ctx.fillStyle=SODA; ctx.fill(); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(); }
+  else if(k==1){ ctx.fillStyle=C.darkpart; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.fillRect(-3.5*z,-3.5*z,7*z,7*z); ctx.restore(); }
+  else if(k==2){ ctx.fillStyle=C.hot; ctx.save(); ctx.translate(x,y); ctx.rotate(c*3); ctx.beginPath(); ctx.moveTo(0,-5*z); ctx.lineTo(4.5*z,4*z); ctx.lineTo(-4.5*z,4*z); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  else { ctx.beginPath(); ctx.ellipse(x,y,5*z,3.2*z,c*3,0,7); ctx.fillStyle="#B9BEC6"; ctx.fill(); } }
+const POW_TX=["Trocken: Natron und Säuren liegen nebeneinander, die Stärke fängt Feuchte ein. Nichts reagiert. Wisch zur Seite.",
+  "Feuchter Teig: Die schnelle Säure reagiert mit einem Teil des Natrons. Die ersten Bläschen Kohlendioxid entstehen.",
+  "Ofen: In der Wärme reagiert die träge Säure mit dem restlichen Natron. Neues Gas entsteht, und der Teig geht ein zweites Mal auf."];
+function drawPowder(cv,st){ const ctx=setup(cv); if(!ctx) return;
+  const X=20,Y=14,W=196,H=196;
+  if(st==0){ const bag=new Path2D(); bag.moveTo(X,Y); bag.lineTo(X+W,Y); bag.lineTo(X+W+6,Y+H+20); bag.lineTo(X-6,Y+H+20); bag.closePath(); emboss(ctx,bag,C.shell,6); }
+  else emboss(ctx,rr(X-6,Y,W+12,H+20,18),st==1?C.shell:"#EFD9C4",6);
+  const wx=X+14,wy=Y+16,ww=W-28,wh=H-12;
+  inset(ctx,wx,wy,ww,wh,14);
+  ctx.save(); ctx.clip(rr(wx,wy,ww,wh,14));
+  if(st>0){ ctx.fillStyle=st==2?"#D7A774":DOUGH; ctx.fillRect(wx,wy,ww,wh); }
+  const nb=st==0?0:st==1?9:20;
+  GPB.slice(0,nb).forEach(([a,b,c])=>{ ctx.beginPath(); ctx.arc(wx+10+a*(ww-20),wy+10+b*(wh-20),3+c*5,0,7); ctx.fillStyle="rgba(255,255,255,.8)"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.stroke(); });
+  GP.forEach(([a,b,c],i)=>{ const k=i%4;
+    if(k==1&&st>=1) return; if(k==2&&st>=2) return; if(k==0&&st==2) return; if(k==0&&st==1&&i%8==0) return;
+    grain(ctx,k,wx+8+a*(ww-16),wy+8+b*(wh-16),c,false); });
+  ctx.restore();
+  text(ctx,["im Tütchen","im feuchten Teig","im Ofen"][st],X+W/2,Y+H+34,{size:12.5,weight:700,align:"center",color:st?C.accent:C.sub});
+  const L=[[0,"Natron",40],[1,"Rasche Säure",84],[2,"Träge Säure",128],[3,"Stärke",172]];
+  for(const [k,s,y] of L){ const gone=(k==1&&st>=1)||(k==2&&st>=2)||(k==0&&st==2);
+    ctx.save(); ctx.globalAlpha=gone?.35:1; grain(ctx,k,250,y,0,true); text(ctx,s,264,y,{size:13,weight:700,color:gone?C.sub:C.ink}); ctx.restore(); }
+  text(ctx,"leer = blass",264,206,{size:12,weight:500,color:C.sub});
+}
+let lastPow=-1; const slPow=document.getElementById("sl-pow");
+function updPow(){ const st=+slPow.value; document.getElementById("ro-pow").textContent=["Im Tütchen","Im feuchten Teig","Im Ofen"][st];
+  drawPowder(document.getElementById("cv-powder"),st); if(lastPow>=0&&st!=lastPow) haptic("selection"); lastPow=st;
+  document.getElementById("tx-pow").textContent=POW_TX[st]; }
+K.hot("cv-powder",[{x:0,y:0,w:360,h:266,drag:{slider:"sl-pow",axis:"x"},hides:["sl-pow"],hint:"Wisch zur Seite: Tütchen, Teig, Ofen"}]);
+K.bind("sl-pow",updPow); K.onShow["s-powder"]=updPow;
+
+// ---------- amoniak spożywczy w cieple ----------
+const TRAY=290, GR=seeded(26,33), GB=seeded(18,41);
+function drawAmm(cv,T,thick){ const ctx=setup(cv); if(!ctx) return;
+  const gone=smooth((T-60)/60);          // ile proszku już się rozłożyło
+  const out=thick?gone*.6:gone;          // ile amoniaku uciekło
+  const left=gone-out;                   // ile amoniaku zostało w środku
+  // wskaźniki
+  const bar=(lab,y,f,col)=>{ text(ctx,lab,20,y,{size:12,weight:700,color:C.sub}); inset(ctx,20,y+10,320,16,8);
+    if(f>0.01){ ctx.fillStyle=col; ctx.fill(rr(22,y+12,Math.max(12,316*f),12,6)); } };
+  bar("PULVER, DAS NOCH WARTET",14,1-gone,C.edge);
+  bar("AMMONIAK IM INNERN GEFANGEN",58,left,C.bad);
+  // blacha i ciastko
+  emboss(ctx,rr(24,TRAY,312,12,5),C.metal,3);
+  const h0=thick?92:24, h=h0*(1+.28*gone), top=TRAY-h, X=56, W=248;
+  const raw=mix(DOUGH,BAKED,smooth((T-100)/70));
+  emboss(ctx,rr(X,top,W,h,thick?14:9),raw,3);
+  ctx.save(); ctx.clip(rr(X+4,top+4,W-8,h-8,thick?11:6));
+  // pęcherzyki gazu
+  for(const [a,b,c] of GB){ const r=(1.5+c*(thick?6:3))*gone; if(r<.5) continue;
+    ctx.beginPath(); ctx.ellipse(X+10+a*(W-20),top+6+b*(h-12),r*1.3,r,0,0,7); ctx.fillStyle=HOLE; ctx.fill(); }
+  // ziarenka proszku
+  for(const [a,b,c] of GR){ if(c<gone) continue; ctx.fillStyle=SODA; ctx.fillRect(X+10+a*(W-20),top+5+b*(h-12),3.4,3.4); }
+  // uwięziony amoniak
+  if(thick&&left>0.02){ ctx.fillStyle=`rgba(217,71,59,${.18+.5*left})`; ctx.beginPath(); ctx.ellipse(X+W/2,top+h/2,W*.32,h*.28,0,0,7); ctx.fill(); }
+  ctx.restore();
+  // ulatniający się zapach
+  if(gone>0.05&&T<175){ ctx.strokeStyle=`rgba(90,139,200,${.25+.6*Math.min(1,gone*1.5)*(thick?.7:1)})`; ctx.lineWidth=2; ctx.lineCap="round";
+    for(const x of [90,140,190]){ ctx.beginPath(); ctx.moveTo(x,top-6); ctx.bezierCurveTo(x-9,top-16,x+9,top-26,x,top-38); ctx.stroke(); } }
+  const lab=thick?"Dicker Lebkuchen":"Dünnes Plätzchen";
+  text(ctx,lab,180,TRAY+26,{size:12.5,weight:700,align:"center",color:C.sub});
+  if(gone>0.05&&T<175) text(ctx,"Ammoniak, CO₂, Dampf",282,top-24,{size:12.5,weight:600,align:"center",color:C.accent});
+  return gone; }
+let lastAmm=-1; const slAmm=document.getElementById("sl-amm");
+let isThick=()=>false;
+function updAmm(){ const T=+slAmm.value, thick=isThick();
+  document.getElementById("ro-amm").textContent=`Teig: ${T}\u00a0°C`;
+  const g=drawAmm(document.getElementById("cv-amm"),T,thick);
+  const st=T<60?0:T<120?1:2; if(lastAmm>=0&&st!=lastAmm) haptic("selection"); lastAmm=st;
+  document.getElementById("tx-amm").textContent = st==0
+    ? "Zu kalt. Die Körnchen Hirschhornsalz liegen im Teig, und nichts passiert. Wisch zur Seite, um zu heizen."
+    : st==1 ? "In der Wärme, deutlich ab etwa 60\u00a0°C, zerfällt das Salz in Ammoniakgas, Kohlendioxid und Wasserdampf. Das Gas bläht die Bläschen, der Teig geht auf."
+    : thick ? "Das Salz ist ganz zu Gas geworden, aber aus dem dicken Lebkuchen kam das Ammoniak nicht rechtzeitig heraus. Ein Teil blieb drin, und man wird ihn riechen."
+    : "Das Salz ist ganz zu Gas geworden. Aus dem dünnen Plätzchen ist das Ammoniak schnell entwichen, es bleiben weder Geruch noch Beigeschmack."; }
+isThick=K.toggle("tg-amm",["Dicken Lebkuchen zeigen","Dünnes Plätzchen zeigen"],()=>updAmm());
+K.hot("cv-amm",[
+  {x:24,y:150,w:312,h:174,drag:{slider:"sl-amm",axis:"x"},tap:()=>document.getElementById("tg-amm").click(),hides:["tg-amm"],hint:"Tippe aufs Gebäck: dünn oder dick"},
+  {x:0,y:0,w:360,h:324,drag:{slider:"sl-amm",axis:"x"},hides:["sl-amm"],hint:"Wisch zur Seite: Temperatur ändern"}]);
+K.bind("sl-amm",updAmm); K.onShow["s-amm"]=updAmm;
+
+K.onShow["s-hook"]=()=>drawHook(document.getElementById("cv-hook"));
+K.onShow["s-alone"]=()=>drawAlone(document.getElementById("cv-alone"));
+
+K.start();
+</script>
+</body></html>

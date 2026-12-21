@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Wie man sich ein Datum merkt</title>
+<script type="application/json" id="meta">{"number":23,"slug":"remembering-dates","title":{"pl":"Jak zapamiętać datę","en":"How to remember a date","de":"Wie man sich ein Datum merkt"},"release_date":"2027-01-03","icon":"brain.head.profile","category":"Kopf","tell":"Ebbinghaus erforschte das Vergessen an einer einzigen Person: an sich selbst."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #023 · Kopf</p>
+  <h1>Warum ist eine Jahreszahl aus dem Unterricht nach ein paar Tagen weg?</h1>
+  <p>Am Abend vor dem Test ist alles klar. Eine Woche später bleibt nur „irgendwas mit vierzehnhundert“. Das Gedächtnis verliert Dinge nach einem ziemlich festen Muster.</p>
+  <p>Das Spannendste: Die fünfte Runde durch dieselben Notizen bringt viel weniger, als man denkt. Es gibt Wege, die in derselben Zeit besser wirken.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Die Ziffern der Jahreszahl 1410 verblassen mit den Tagen und werden zu Fragezeichen"></canvas></div>
+  <p class="note">Die Zeichnung dient nur der Anschauung.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Die Gedächtnisspur, also das, was nach dem Lernen im Kopf bleibt, wird mit der Zeit schwächer. Was lässt sie langsamer verblassen?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Dasselbe lange am Stück lesen</button>
+    <button class="opt" data-i="1">Sich alle paar Tage daran erinnern, ohne Zettel</button>
+    <button class="opt" data-i="2">Es oft hintereinander mit der Hand abschreiben</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Wiederholungen darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-curve" hidden>
+  <h2>Die Vergessenskurve</h2>
+  <p>In den 1880er-Jahren erforschte Hermann Ebbinghaus das Gedächtnis an sich selbst. Er lernte Listen sinnloser Silben auswendig, etwa „BUP“ oder „LOZ“. Sinnlos, damit er nichts damit verband.</p>
+  <p>Nach einiger Zeit lernte er dieselbe Liste noch einmal und maß die Ersparnis: um wie viel kürzer das zweite Lernen war. Je größer die Ersparnis, desto mehr war im Gedächtnis geblieben.</p>
+  <div class="card"><canvas id="cv-curve" data-h="0.86" aria-label="Diagramm der Ersparnis beim erneuten Lernen je nach Zeit, Daten von Ebbinghaus"></canvas></div>
+  <div class="center"><span class="readout" id="ro-curve">Nach 20 Minuten</span></div>
+  <input type="range" id="sl-curve" min="0" max="6" step="1" value="0" aria-label="Zeit seit dem Lernen">
+  <div class="scale"><span>20 Min.</span><span>1 Tag</span><span>31 Tage</span></div>
+  <p class="sub" id="tx-curve" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Das sind Ergebnisse einer einzigen Person mit sinnlosen Silben. Sinnvolles verschwindet langsamer, und die Zahlen sind bei jedem anders. Die Form der Kurve, erst steil, dann immer flacher, zeigt sich aber in vielen Studien.</p>
+  <details><summary>Mehr dazu: warum wir vergessen</summary><div>
+    <p>Darüber wird in der Forschung noch diskutiert. Ein Teil der Spur im Gehirn wird schwächer. Ein Teil bleibt, ist aber schwer zu finden, weil andere, ähnliche Erinnerungen stören. Das nennt man Interferenz.</p>
+    <p>Ähnlich ist das Gefühl „es liegt mir auf der Zunge“: Die Information ist im Gedächtnis, man kommt nur schwer an sie heran.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-spacing" hidden>
+  <h2>Wiederholen macht die Kurve flacher</h2>
+  <p>Jede Wiederholung frischt die Spur auf. Danach verblasst die Erinnerung langsamer als vorher. Dieselben Wiederholungen wirken besser, wenn sie auf verschiedene Tage verteilt statt auf einen Tag gedrängt sind.</p>
+  <p>Eine Erklärung: Wenn schon etwas entglitten ist, kostet das Erinnern Mühe. Diese Mühe stärkt die Spur mehr als eine Wiederholung von etwas, das noch frisch ist.</p>
+  <p>Angenommen, der Test ist in 30 Tagen, und du hast Zeit für drei Wiederholungen. Nach dem Test wiederholst du nicht mehr.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Erinnern nach einer Pause, wenn schon etwas entglitten ist, stärkt die Spur am meisten. Prüf es im Diagramm." data-no="Dein Tipp: „{typ}“. Wiederholen am Stück trifft auf eine frische Spur und bringt weniger, als man denkt. Am meisten bringen Pausen und das Erinnern. Prüf es im Diagramm."></div>
+  <div class="card"><canvas id="cv-spacing" data-h="1" aria-label="Modell der Stärke der Gedächtnisspur über 30 Tage mit drei verschiebbaren Wiederholungen"></canvas></div>
+  <div class="center"><span class="readout" id="ro-spacing">Wiederholungen: Tag 1, 3, 5</span></div>
+  <input type="range" id="sl-r1" min="1" max="29" step="1" value="1" aria-label="Tag der ersten Wiederholung">
+  <input type="range" id="sl-r2" min="1" max="29" step="1" value="3" aria-label="Tag der zweiten Wiederholung">
+  <input type="range" id="sl-r3" min="1" max="29" step="1" value="5" aria-label="Tag der dritten Wiederholung">
+  <p class="sub" id="tx-spacing" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Das ist ein vereinfachtes Modell, keine Messung. Es zeigt, wie viel du ohne Hinweise abrufen kannst. Ebbinghaus maß etwas anderes: wie viel leichter das zweite Lernen fällt. Diese Leichtigkeit bleibt oft, selbst wenn dir gar nichts mehr einfällt. Die Werte sind frei gewählt.</p>
+  <details><summary>Mehr dazu: wie groß die Abstände sein sollen</summary><div>
+    <p>In einer Studie von 2008 lernten über tausend Menschen wissenswerte Fakten, wiederholten sie nach unterschiedlich langer Pause und machten nach unterschiedlich langer Zeit einen Test.</p>
+    <p>Ergebnis: Die beste Pause wächst damit, wie lange du etwas behalten willst. Bei einem Test nach einer Woche war eine Pause von etwa 1 Tag am besten, bei einem Test nach einem Jahr einige Wochen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-retrieve" hidden>
+  <h2>Erinnern statt lesen</h2>
+  <p>Nicht jede Wiederholung ist gleich gut. Nochmal lesen gibt das Gefühl „kenne ich“, weil der Text vertraut aussieht. Im Test musst du aber etwas ohne Zettel wiedergeben, und das ist eine andere Aufgabe.</p>
+  <p>In einer Studie von 2006 lasen Studierende zwei kurze Texte. Den einen lasen sie noch einmal, vom anderen schrieben sie aus dem Gedächtnis auf, so viel sie konnten. Später notierten sie, was sie von beiden noch wussten.</p>
+  <div class="card"><canvas id="cv-retrieve" data-h="0.8" aria-label="Balken: wie viel nach 5 Minuten, 2 Tagen und einer Woche behalten wurde, beim Nochmal-Lesen und beim Erinnern"></canvas></div>
+  <div class="center"><span class="readout" id="ro-retrieve">Test nach 5 Minuten</span></div>
+  <input type="range" id="sl-test" min="0" max="2" step="1" value="0" aria-label="Zeit vom Lernen bis zum Test">
+  <div class="scale"><span>5 Minuten</span><span>2 Tage</span><span>1 Woche</span></div>
+  <p class="sub" id="tx-retrieve" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Die Balken zeigen das Muster der Ergebnisse aus der Studie von Roediger und Karpicke, ungefähr.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-code" hidden>
+  <h2>Ziffern in Bilder verwandeln</h2>
+  <p>Bei Jahreszahlen kommt etwas dazu. Ziffern bedeuten nichts und lassen sich leicht verwechseln: 1410, 1401, 1140. Leichter merkt man sich Dinge, die man sehen und benennen kann, zum Beispiel „Kerze“.</p>
+  <p>Eine Erklärung: Ein konkretes Wort landet doppelt im Gedächtnis, als Wort und als Bild. Deshalb machen wir aus Ziffern Bilder. Jede Ziffer bekommt ein Bild mit ähnlicher Form, damit klar ist, wofür es steht.</p>
+  <div class="card"><canvas id="cv-code" data-h="0.6" aria-label="Die Ziffern der Jahreszahl 1410 werden zu Bildern: Kerze, Segelboot, Kerze, Reifen"></canvas></div>
+  <input type="range" id="sl-code" min="0" max="4" step="1" value="0" aria-label="Wie viele Ziffern in Bilder verwandeln">
+  <div class="scale"><span>0</span><span>2</span><span>4</span></div>
+  <p class="sub" id="tx-code" style="margin-top:12px;min-height:6em"></p>
+  <p>Bilder, die zu einer Szene oder Geschichte verbunden sind, ruft man leichter der Reihe nach ab als einzelne Bilder: Eins holt das nächste hervor.</p>
+  <p>Der Trick hilft bei Jahreszahlen und Listen, ersetzt aber keine Wiederholungen. Eine Forschungsübersicht von 2013 bewertete ähnliche Bildertricks (Schlüsselwörter, sich Inhalte vorstellen) als allgemeine Lernmethode schlecht.</p>
+  <details><summary>Mehr dazu: Bilder für alle Ziffern</summary><div>
+    <p>Ein beliebter Satz: 0 – Reifen, 1 – Kerze, 2 – Schwan, 3 – Handschellen, 4 – Segelboot, 5 – Haken, 6 – Kirsche, 7 – Bumerang, 8 – Schneemann, 9 – Luftballon an der Schnur.</p>
+    <p>Du kannst die Bilder selbst wählen. Wichtig ist, dass die Form an die Ziffer erinnert und du immer dieselben nimmst.</p>
+    <p>Beispiel: 1939 ist Kerze, Luftballon, Handschellen, Luftballon.</p>
+  </div></details>
+  <details><summary>Mehr dazu: das phonetische System</summary><div>
+    <p>Fortgeschrittener ist das phonetische System. Jede Ziffer hat ihren Mitlaut, im Major-System etwa 1 = t, 2 = n, 3 = m, 4 = r. Vokale setzt man beliebig dazu. So ist 41 (r, t) „Rat“ und 14 (t, r) „Tor“. Jeder Mitlaut aus der Tabelle zählt, also ist „Turm“ (t, r, m) schon 143.</p>
+    <p>Man muss erst die Tabelle lernen, dafür klappt es mit beliebig langen Zahlen.</p>
+    <p>Die erwähnte Übersicht von 2013 hielt ähnliche Tricks (etwa die Schlüsselwortmethode beim Vokabellernen) für allgemein wenig nützlich. Sie passen nur zu einem Teil des Stoffs, und die Wirkung hält oft nur kurz. Am besten bewertet wurden Selbsttests aus dem Gedächtnis und verteiltes Wiederholen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-apply" hidden>
+  <h2>Eine Jahreszahl von Anfang bis Ende</h2>
+  <p>Die Schlacht bei Grunwald (Tannenberg) am 15. Juli 1410: Polen und Litauen besiegten den Deutschen Orden. Nehmen wir nur das Jahr und verbinden wir alles aus dieser Lektion.</p>
+  <p><b>1. Bild.</b> Stell dir das Feld bei Grunwald vor. Ein Ritter mit einer Kerze (1) springt in ein Segelboot (4), daneben steht ein zweiter Ritter mit einer Kerze (1), und beide schauen durch einen riesigen Reifen (0). Sieh es ein paar Sekunden lang deutlich vor dir.</p>
+  <p><b>2. Sofort aus dem Gedächtnis.</b> Schließ die Augen, ruf die Szene auf und daraus das Jahr. Nicht spicken.</p>
+  <p><b>3. Verteilt wiederholen.</b> Morgen, in ein paar Tagen und in etwa 2 Wochen: Erinnere dich an die Zahl, bevor du hinschaust. Erst danach prüfen.</p>
+  <div class="card"><canvas id="cv-apply" data-h="0.78" aria-label="Plan: Szene aus vier Bildern und drei Wiederholungen aus dem Gedächtnis auf einer 30-Tage-Achse"></canvas></div>
+  <p class="sub">Die Abstände sind Beispiele. Je länger du etwas behalten willst, desto länger dürfen die Pausen zwischen den Wiederholungen sein.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie das Merken funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen. Es lohnt sich aber: Wie du aus dieser Lektion weißt, hilft Selbsttesten beim Merken.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Zwei Arten zu lernen</h2>
+  <p>Zwei Personen haben gleich viel Zeit. Die erste liest die Notizen am Sonntag fünfmal. Die zweite liest sie am Sonntag einmal und testet sich dann zweimal pro Woche aus dem Gedächtnis. Wer weiß nach einem Monat mehr?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Die erste, weil sie ganze fünfmal gelesen hat</button>
+    <button class="opt">Beide gleich viel, weil die Zeit gleich war</button>
+    <button class="opt">Die zweite, weil sie aus dem Gedächtnis übte</button>
+  </div>
+  <div class="fb" hidden data-ok="Die zweite Person verbindet zwei Dinge: Abstände zwischen den Wiederholungen und Erinnern. Beides bremst das Vergessen." data-no="Es zählt nicht nur die Zeit, sondern auch ihre Verteilung. Verteilte Wiederholungen aus dem Gedächtnis bremsen das Vergessen stärker als Lesen am Stück."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Das Gefühl „kenne ich“</h2>
+  <p>Nach dem dritten Lesen wirkt das Kapitel sehr vertraut. Was sagt dieses Gefühl darüber, wie viel in einer Woche noch da ist?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Wenig: Wiedererkennen ist nicht dasselbe wie abrufen</button>
+    <button class="opt">Viel: Wenn der Text vertraut ist, sitzt er schon</button>
+    <button class="opt">Viel: Wer dreimal liest, behält länger</button>
+  </div>
+  <div class="fb" hidden data-ok="Beim Lesen einen Text wiederzuerkennen ist leicht. Im Test musst du ihn ohne Zettel wiedergeben, und das übt nur das Erinnern." data-no="Vertrautheit beim Lesen kann täuschen. In einer Studie von 2006 wussten die Studierenden nach einer Woche mehr von dem Text, den sie aus dem Gedächtnis aufgeschrieben hatten, als von dem noch einmal gelesenen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Wann am meisten verschwindet</h2>
+  <p>Du lernst eine Liste mit 20 neuen Vokabeln und schaust danach nie mehr hinein. Wann verschwinden sie am schnellsten?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Gleichmäßig, jeden Tag ein bisschen, einen Monat lang</button>
+    <button class="opt">In den ersten Stunden und Tagen nach dem Lernen</button>
+    <button class="opt">Erst nach einigen Wochen, dafür plötzlich</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Vergessenskurve fällt zuerst steil, dann immer flacher. Deshalb solltest du die erste Wiederholung nicht zu lange aufschieben." data-no="Vergessen ist nicht gleichmäßig. Am Anfang verschwindet am meisten, danach immer weniger. So sah die Kurve von Ebbinghaus aus."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Drei Wiederholungen</h2>
+  <p>Der Test ist in einem Monat. Jemand wiederholt dreimal: 10, 20 und 30 Minuten nach dem Lernen. Was würde am meisten helfen?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Eine vierte Wiederholung nach 40 Minuten</button>
+    <button class="opt">Alle drei in der 10. Minute machen</button>
+    <button class="opt">Die Wiederholungen auf Tage und Wochen verteilen</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine Wiederholung auf frischer Spur bringt wenig. Nach einer Pause, wenn schon etwas entglitten ist, stärkt das Erinnern das Gedächtnis mehr." data-no="In eine halbe Stunde gepackte Wiederholungen treffen auf eine frische Spur und bringen wenig. Besser auf Tage und Wochen vor dem Test verteilen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Ziffern oder Bilder</h2>
+  <p>Die Jahreszahl 1410 merkt man sich als Szene „Kerze, Segelboot, Kerze, Reifen“ leichter als vier Ziffern. Warum?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Weil man sich weniger Bilder als Ziffern merken muss</button>
+    <button class="opt">Weil man ein Bild sehen kann und es etwas bedeutet, eine Ziffer nicht</button>
+    <button class="opt">Weil man Bilder nie vergisst, sie bleiben für immer</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine Ziffer allein bedeutet nichts. Ein Bild kann man sehen und benennen, und die Szene verbindet die Bilder zu einem Ganzen, das man leichter wiederfindet." data-no="Es sind genauso viele Bilder wie Ziffern, und ohne Wiederholen vergisst man sie auch. Sie helfen, weil man sie sehen kann und sie etwas bedeuten, Ziffern allein nicht."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Ebbinghaus war der einzige Teilnehmer seines eigenen Experiments. Er bildete etwa 2300 sinnlose Silben und lernte jahrelang Listen davon.</p>
+  <p>2015 wiederholten Jaap Murre und Joeri Dros die Studie. Einer von ihnen lernte etwa 70 Stunden lang solche Listen. Die Vergessenskurve sah ganz ähnlich aus wie die von vor 130 Jahren.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Und jetzt: In welchem Jahr war die Schlacht bei Grunwald? Nicht spicken."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Am meisten vergessen wir direkt nach dem Lernen, dann immer langsamer. So sah die Kurve von Ebbinghaus aus. Seine Zahlen stammen von einer Person und sinnlosen Silben.</li>
+    <li>Dieselben Wiederholungen bringen mehr, wenn sie auf verschiedene Tage verteilt statt auf einen Tag gedrängt sind.</li>
+    <li>Sich aus dem Gedächtnis zu erinnern stärkt die Spur mehr als nochmaliges Lesen, obwohl Lesen das Gefühl gibt, man könne es.</li>
+    <li>Ziffern allein bedeuten nichts. Als Bilder in einer Szene merkt man sie sich leichter, muss sie aber auch wiederholen.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Ebbinghaus: Versuche an sich selbst, sinnlose Silben, Ersparnismethode, Vergessenskurve: https://en.wikipedia.org/wiki/Forgetting_curve; https://en.wikipedia.org/wiki/Hermann_Ebbinghaus</p>
+    <p>Daten von Ebbinghaus (Ersparnis nach 20 Min., 1 Std., etwa 9 Std., 1, 2, 6 und 31 Tagen), Wiederholung der Studie 2015, etwa 70 Stunden Lernen: Murre, Dros (2015), PLOS ONE, https://doi.org/10.1371/journal.pone.0120644</p>
+    <p>Etwa 2300 sinnlose Silben: https://en.wikipedia.org/wiki/Hermann_Ebbinghaus</p>
+    <p>Form der Vergessenskurve passt zu über 100 Jahren Forschung: Cepeda et al. (2008), https://escholarship.org/uc/item/0kp5q19x. Sinnvoller Stoff wird langsamer vergessen: https://en.wikipedia.org/wiki/Forgetting_curve</p>
+    <p>Die Ersparnis bleibt, auch wenn sich nichts abrufen lässt: Murre, Dros (2015), wie oben.</p>
+    <p>Das Gefühl „auf der Zunge“: https://en.wikipedia.org/wiki/Tip_of_the_tongue</p>
+    <p>Interferenz als eine Ursache des Vergessens: https://en.wikipedia.org/wiki/Interference_theory</p>
+    <p>Effekt verteilter Wiederholungen (Forschungsübersicht): Cepeda et al. (2006), Psychological Bulletin, https://pubmed.ncbi.nlm.nih.gov/16719566/</p>
+    <p>Die beste Pause wächst mit der Zeit bis zum Test (etwa 1 Tag bei einem Test nach einer Woche, einige Wochen nach einem Jahr), über 1300 Teilnehmende: Cepeda et al. (2008), Psychological Science, https://escholarship.org/uc/item/0kp5q19x</p>
+    <p>Erinnern gegenüber nochmaligem Lesen nach 5 Minuten, 2 Tagen und einer Woche: Roediger, Karpicke (2006), Psychological Science, https://pubmed.ncbi.nlm.nih.gov/16507066/</p>
+    <p>Bewertung von Lerntechniken (Selbsttests und verteiltes Wiederholen hoch; Schlüsselwörter und Vorstellungsbilder niedrig, Wirkung oft kurz): Dunlosky et al. (2013), https://www.aft.org/ae/fall2013/dunlosky</p>
+    <p>Theorie der dualen Kodierung (Paivio), konkrete Wörter werden besser behalten als abstrakte: https://en.wikipedia.org/wiki/Dual-coding_theory</p>
+    <p>Zu einer Geschichte verbundene Bilder lassen sich leichter der Reihe nach abrufen, eins holt das nächste hervor: https://en.wikipedia.org/wiki/Mnemonic_link_system</p>
+    <p>Zahlenformsystem, Bilder für 0–9 (Reifen, Kerze, Schwan, Handschellen, Segelboot, Haken, Kirsche, Bumerang, Schneemann, Luftballon): https://artofmemory.com/blog/number-shape-system/; https://artofmemory.com/wiki/Number_Shape_System</p>
+    <p>Phonetisches System, jeder Mitlaut zählt: https://en.wikipedia.org/wiki/Mnemonic_major_system</p>
+    <p>Schlacht bei Grunwald, 15. Juli 1410: https://pl.wikipedia.org/wiki/Bitwa_pod_Grunwaldem</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const $=id=>document.getElementById(id);
+function setRange(id,v){ const sl=$(id); v=clamp(v,+sl.min,+sl.max); if(+sl.value===v) return; sl.value=v; sl.dispatchEvent(new Event("input")); haptic("selection"); }
+
+// ---------- obrazki cyfr (system kształtów) ----------
+function candle(ctx,cx,cy,s,col){ // 1
+  ctx.fillStyle=col; ctx.fill(rr(cx-7*s,cy-16*s,14*s,44*s,3*s));
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2*s; ctx.beginPath(); ctx.moveTo(cx,cy-16*s); ctx.lineTo(cx,cy-21*s); ctx.stroke();
+  ctx.fillStyle=C.hot; ctx.beginPath(); ctx.moveTo(cx,cy-38*s); ctx.quadraticCurveTo(cx+8*s,cy-26*s,cx,cy-20*s); ctx.quadraticCurveTo(cx-8*s,cy-26*s,cx,cy-38*s); ctx.fill(); }
+function sail(ctx,cx,cy,s,col){ // 4
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2.5*s; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cx+6*s,cy-36*s); ctx.lineTo(cx+6*s,cy+14*s); ctx.stroke();
+  ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(cx+3*s,cy-34*s); ctx.lineTo(cx-20*s,cy+8*s); ctx.lineTo(cx+3*s,cy+8*s); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.moveTo(cx-26*s,cy+16*s); ctx.lineTo(cx+26*s,cy+16*s); ctx.lineTo(cx+18*s,cy+28*s); ctx.lineTo(cx-18*s,cy+28*s); ctx.closePath(); ctx.fill(); }
+function ring(ctx,cx,cy,s,col){ // 0
+  ctx.strokeStyle=col; ctx.lineWidth=7*s; ctx.beginPath(); ctx.ellipse(cx,cy-4*s,20*s,28*s,0,0,7); ctx.stroke(); }
+const DATE=[1,4,1,0], PIC={1:candle,4:sail,0:ring}, NAME={1:"Kerze",4:"Segelboot",0:"Reifen"};
+
+// ---------- haczyk: cyfry bledną z czasem ----------
+const ebb=min=>1.84/(Math.pow(Math.log10(Math.max(min,2)),1.25)+1.84); // wzór Ebbinghausa (t w minutach), 0..1
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  const day=30*clamp(p/.85,0,1), R=day<.005?1:ebb(day*1440);
+  inset(ctx,40,16,280,112,18);
+  const TH=[.215,.205,.33,.45], X0=101, DX=53;
+  DATE.forEach((d,i)=>{ const keep=R>TH[i], a=keep?clamp((R-TH[i])/.12,0.35,1):1;
+    ctx.globalAlpha=a; text(ctx,keep?String(d):"?",X0+i*DX,72,{size:58,weight:800,align:"center",color:keep?C.ink:C.edge}); ctx.globalAlpha=1; });
+  const x0=40,x1=320, X=d=>x0+d/30*(x1-x0), y=168;
+  ctx.strokeStyle=C.edge; ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+  [[0,"heute","left"],[7,"1 Woche","center"],[14,"2 Wochen","center"],[30,"1 Monat","right"]].forEach(([d,l,al])=>{
+    ctx.fillStyle=C.edge; ctx.beginPath(); ctx.arc(X(d),y,4,0,7); ctx.fill(); text(ctx,l,al=="left"?x0-4:al=="right"?x1+4:X(d),194,{size:12.5,weight:500,align:al,color:C.sub}); });
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(X(day),y); ctx.stroke();
+  ctx.beginPath(); ctx.arc(X(day),y,7,0,7); ctx.fillStyle=C.accent; ctx.fill(); }
+
+// ---------- krzywa Ebbinghausa (jego dane: oszczędność przy ponownej nauce) ----------
+const EBB=[{m:20,ro:"Nach 20 Minuten",v:58},{m:60,ro:"Nach 1 Stunde",v:44},{m:526,ro:"Nach etwa 9 Stunden",v:36},{m:1440,ro:"Nach 1 Tag",v:34},
+  {m:2880,ro:"Nach 2 Tagen",v:28},{m:8640,ro:"Nach 6 Tagen",v:25},{m:44640,ro:"Nach 31 Tagen",v:21}];
+const TX_CURVE=[
+  "Nach 20 Minuten war das zweite Lernen etwa 58 % kürzer als das erste. Viel ist geblieben, aber ein Teil der Liste ist schon verwischt.",
+  "Nach 1 Stunde sank die Ersparnis auf etwa 44 %. Am Anfang vergisst man am schnellsten.",
+  "Nach etwa 9 Stunden: etwa 36 %. Der Abfall wird deutlich langsamer.",
+  "Nach 1 Tag: etwa 34 %. Von jetzt an geht nur noch langsam etwas verloren.",
+  "Nach 2 Tagen: etwa 28 %. Der Abfall ist schon langsam.",
+  "Nach 6 Tagen: etwa 25 %. Die Kurve ist fast flach.",
+  "Nach einem Monat noch etwa 21 %. Etwas bleibt lange. Der größte Teil des Abfalls passiert am ersten Tag."];
+function drawCurve(cv,k){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,294,16);
+  text(ctx,"ERSPARNIS BEIM ERNEUTEN LERNEN",22,28,{size:12,weight:700,color:C.sub});
+  const x0=56,x1=334,yt=56,yb=246, MAXD=31, X=min=>x0+Math.sqrt(min/1440/MAXD)*(x1-x0), Y=v=>yb-v/100*(yb-yt);
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-6); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x0,Y(50)); ctx.lineTo(x1,Y(50)); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"100%",x0-6,Y(100),{size:12,align:"right",color:C.sub}); text(ctx,"50%",x0-6,Y(50),{size:12,align:"right",color:C.sub}); text(ctx,"0%",x0-6,yb,{size:12,align:"right",color:C.sub});
+  // wzór Ebbinghausa
+  ctx.beginPath(); ctx.moveTo(x0,Y(100)); for(let i=0;i<=200;i++){ const min=Math.max(1,Math.pow(i/200,2)*MAXD*1440); ctx.lineTo(X(min),Y(100*ebb(min))); }
+  ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1.5; ctx.stroke();
+  EBB.forEach((e,i)=>{ ctx.beginPath(); ctx.arc(X(e.m),Y(e.v),i==k?6:3.5,0,7); ctx.fillStyle=i==k?C.accent:i<k?"rgba(90,139,200,.55)":C.edge; ctx.fill(); });
+  const e=EBB[k]; ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.beginPath(); ctx.moveTo(X(e.m),Y(e.v)+7); ctx.lineTo(X(e.m),yb); ctx.stroke(); ctx.setLineDash([]);
+  const lx=clamp(X(e.m)+10,x0+10,x1-60); text(ctx,`ok. ${e.v}%`,lx,Y(e.v)-18,{size:14,weight:800,color:C.accent});
+  [[0,"0","left"],[1440,"1 Tag","center"],[8640,"6 Tage","center"],[44640,"31 Tage","right"]].forEach(([m,l,al])=>text(ctx,l,al=="right"?x1:X(m),264,{size:12,align:al,color:C.sub}));
+  text(ctx,"Zeitachse gestaucht, damit ein Monat passt",180,288,{size:12,weight:500,align:"center",color:C.sub}); }
+
+// ---------- model powtórek (umowny) ----------
+const S0=1.2, GAIN=5;
+function sim(rs){ let S=S0, tl=0; const ev=[{t:0,S}];
+  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.min(1,R/.25); tl=r; ev.push({t:r,S}); } return ev; }
+function ret(ev,t){ let e=ev[0]; for(const x of ev) if(x.t<=t) e=x; return Math.exp(-(t-e.t)/e.S); }
+function plotModel(ctx,rs,x0,x1,yt,yb,days){ const X=d=>x0+d/days*(x1-x0), Y=r=>yb-r*(yb-yt);
+  const draw=(ev,col,w)=>{ ctx.beginPath(); let prev=-1;
+    for(let i=0;i<=days*20;i++){ const t=i/20; const r=ret(ev,t); const jump=ev.some(e=>e.t>prev&&e.t<=t&&e.t>0);
+      if(i==0) ctx.moveTo(X(t),Y(r)); else if(jump){ const e=ev.find(e=>e.t>prev&&e.t<=t); ctx.lineTo(X(e.t),Y(ret(ev,e.t-1e-6))); ctx.lineTo(X(e.t),Y(1)); ctx.lineTo(X(t),Y(r)); } else ctx.lineTo(X(t),Y(r)); prev=t; }
+    ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.stroke(); };
+  draw(sim([]),"rgba(94,104,118,.3)",1.5); draw(sim(rs),C.accent,2.5); return {X,Y}; }
+const word=r=>r>=.6?"stark":r>=.35?"mittel":r>=.12?"schwach":"fast nichts";
+
+const SL_R=["sl-r1","sl-r2","sl-r3"], HX0=30, HX1=330, HY=314;
+const zones=SL_R.map((id,i)=>({x:0,y:290,w:24,h:64,drag:{slider:id,axis:"x"},hides:[id],hint:i==0?"Zieh die Punkte entlang der Achse":undefined}));
+K.hot("cv-spacing",zones);
+function meter(ctx,label,y,r){ text(ctx,label,16,y,{size:12,weight:700,color:C.sub});
+  text(ctx,word(r),344,y,{size:12.5,weight:800,align:"right",color:r>=.35?C.accent:C.bad});
+  inset(ctx,16,y+10,328,14,7); ctx.fillStyle=r>=.35?C.accent:C.bad; ctx.fill(rr(18,y+12,Math.max(10,324*r),10,5)); }
+function drawSpacing(cv,days){ const ctx=setup(cv); if(!ctx) return; const rs=[...days].sort((a,b)=>a-b), ev=sim(rs);
+  meter(ctx,"BEIM TEST (TAG 30)",14,ret(ev,30)); meter(ctx,"30 TAGE NACH DEM TEST",56,ret(ev,60));
+  inset(ctx,8,94,344,260,16);
+  text(ctx,"STÄRKE DER SPUR (MODELL)",22,110,{size:12,weight:700,color:C.sub}); text(ctx,"Test",338,110,{size:12.5,weight:700,align:"right",color:C.ink});
+  const yt=132,yb=262;
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(HX0,yt-4); ctx.lineTo(HX0,yb); ctx.lineTo(HX1,yb); ctx.stroke();
+  ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(HX1,yt-8); ctx.lineTo(HX1,yb); ctx.stroke(); ctx.setLineDash([]);
+  const {X,Y}=plotModel(ctx,rs,HX0,HX1,yt,yb,30);
+  [[0,"0","left"],[10,"10","center"],[20,"20","center"],[30,"30 Tage","right"]].forEach(([d,l,al])=>text(ctx,l,al=="right"?HX1+4:X(d),276,{size:12,align:al,color:C.sub}));
+  days.forEach((d,i)=>{ const x=X(d); zones[i].x=x-12;
+    ctx.setLineDash([3,3]); ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,HY-14); ctx.lineTo(x,Y(1)); ctx.stroke(); ctx.setLineDash([]);
+    emboss(ctx,(()=>{const p=new Path2D(); p.arc(x,HY,10,0,7); return p;})(),C.accent,3);
+    ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=1.5; for(const dx of [-3,3]){ ctx.beginPath(); ctx.moveTo(x+dx,HY-5); ctx.lineTo(x+dx,HY+5); ctx.stroke(); } });
+  text(ctx,"Wiederholung",344,342,{size:12,weight:500,align:"right",color:C.sub});
+  return {rs,exam:ret(ev,30),later:ret(ev,60)}; }
+
+let goodBefore=null;
+function updSpacing(){ const days=SL_R.map(id=>+$(id).value), rs=[...days].sort((a,b)=>a-b);
+  $("ro-spacing").textContent=`Wiederholungen: Tag ${rs.join(", ")}`;
+  drawSpacing($("cv-spacing"),days);
+  const ev=sim(rs), exam=ret(ev,30), later=ret(ev,60), gaps=[rs[0],rs[1]-rs[0],rs[2]-rs[1]];
+  let t;
+  if(rs[0]>=20) t="Lernen in letzter Minute. Bis dahin ist die Spur stark verblasst, und man muss fast neu lernen. Beim Test bleibt etwas, einen Monat später aber wenig.";
+  else if(rs[2]<=6) t="Die Wiederholungen drängen sich in den ersten Tagen. Jede trifft auf eine frische Spur und bringt wenig. Bis zum Test verblasst sie. Zieh sie auseinander.";
+  else if(rs[0]>=6) t="Die erste Wiederholung kam spät. Bis dahin war die Spur stark verblasst und muss fast neu aufgebaut werden. Versuch die erste früher.";
+  else if(exam>=.5&&later>=.3) t="Gut verteilt. Jede Wiederholung kommt, wenn schon etwas entglitten ist, und stärkt die Spur mehr. Danach verblasst die Erinnerung langsamer.";
+    else if(exam<.2&&!gaps.some(g=>g<3)) t="Die Pausen sind zu lang. Bis zur nächsten Wiederholung ist die Spur stark verblasst. Verkürz die Abstände.";
+  else t=gaps.some(g=>g==0)?"Zwei Wiederholungen am selben Tag bringen viel weniger als dieselben an zwei Tagen. Zieh sie auseinander.":"Verteil die Wiederholungen mehr auf verschiedene Tage. Sieh, wie die Kurve flacher wird.";
+  $("tx-spacing").textContent=t;
+  const good=exam>=.5&&later>=.3; if(goodBefore===false&&good) haptic("success"); goodBefore=good; }
+SL_R.forEach(id=>K.bind(id,updSpacing)); K.onShow["s-spacing"]=updSpacing;
+
+// ---------- przypominanie vs czytanie (Roediger, Karpicke 2006, w przybliżeniu) ----------
+const RO_T=["Test nach 5 Minuten","Test nach 2 Tagen","Test nach 1 Woche"], RS=[.81,.54,.42], RT=[.75,.68,.56], DELAY=["5 Minuten","2 Tage","1 Woche"], GX=[86,180,274];
+const TX_TEST=[
+  "Nach 5 Minuten schnitt Nochmal-Lesen besser ab. Der Text war frisch, und das zweite Lesen hat ihn aufgefrischt.",
+  "Nach 2 Tagen hat sich das Ergebnis gedreht. Wer sich aus dem Gedächtnis erinnert hatte, wusste deutlich mehr.",
+  "Nach einer Woche blieb der Vorsprung des Erinnerns. Das Lesen gab das Gefühl, alles sei im Kopf, aber dieses Gefühl täuschte."];
+function drawRetrieve(cv,k){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,272,16);
+  text(ctx,"BEHALTEN AUS DEM TEXT",22,28,{size:12,weight:700,color:C.sub});
+  ctx.fillStyle=C.edge; ctx.fill(rr(22,46,12,12,3)); text(ctx,"nochmal lesen",40,52,{size:12.5,weight:500,color:C.sub});
+  ctx.fillStyle=C.accent; ctx.fill(rr(196,46,12,12,3)); text(ctx,"erinnern",214,52,{size:12.5,weight:500,color:C.sub});
+  const yb=232, H=150;
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(24,yb); ctx.lineTo(336,yb); ctx.stroke();
+  GX.forEach((gx,i)=>{ const on=i==k; ctx.globalAlpha=on?1:.35;
+    ctx.fillStyle=C.edge; ctx.fill(rr(gx-34,yb-RS[i]*H,32,RS[i]*H,6));
+    ctx.fillStyle=C.accent; ctx.fill(rr(gx+2,yb-RT[i]*H,32,RT[i]*H,6)); ctx.globalAlpha=1;
+    text(ctx,DELAY[i],gx,252,{size:12.5,weight:on?800:500,align:"center",color:on?C.ink:C.sub}); });
+  const gx=GX[k], best=RT[k]>RS[k]?gx+18:gx-18, top=yb-Math.max(RT[k],RS[k])*H;
+  text(ctx,"besser",best,top-12,{size:12.5,weight:800,align:"center",color:RT[k]>RS[k]?C.accent:C.sub}); }
+let lastK=-1;
+function updRetrieve(){ const k=+$("sl-test").value; $("ro-retrieve").textContent=RO_T[k];
+  drawRetrieve($("cv-retrieve"),k); $("tx-retrieve").textContent=TX_TEST[k]; lastK=k; }
+K.hot("cv-retrieve",GX.map((gx,i)=>({x:gx-47,y:60,w:94,h:220,tap:()=>setRange("sl-test",i),hides:i==0?["sl-test"]:undefined,hint:i==0?"Tippe oder schieb: 5 Min, 2 Tage, Woche":undefined})));
+K.bind("sl-test",updRetrieve); K.onShow["s-retrieve"]=updRetrieve;
+
+// ---------- cyfry → obrazki ----------
+const TW=72, TG=12, TX0=(360-4*TW-3*TG)/2, TY=12, TH=118;
+function drawCode(cv,n){ const ctx=setup(cv); if(!ctx) return;
+  DATE.forEach((d,i)=>{ const x=TX0+i*(TW+TG), cx=x+TW/2, on=i<n;
+    if(on){ emboss(ctx,rr(x,TY,TW,TH,16),C.shell,5); PIC[d](ctx,cx,TY+64,1,C.accent);
+      text(ctx,String(d),x+10,TY+14,{size:13,weight:800,color:C.sub}); }
+    else { inset(ctx,x,TY,TW,TH,16); text(ctx,String(d),cx,TY+TH/2+2,{size:56,weight:800,align:"center"}); }
+    text(ctx,on?NAME[d]:"Ziffer",cx,TY+TH+18,{size:12.5,weight:on?700:500,align:"center",color:on?C.ink:C.sub}); });
+  text(ctx,n==4?"1410: Kerze, Segelboot, Kerze, Reifen":`Bilder: ${n} von 4`,180,192,{size:13,weight:700,align:"center",color:n==4?C.accent:C.sub}); }
+const TX_CODE=[
+  "Vier Ziffern. Allein sagen sie nichts.",
+  "Die 1 sieht aus wie eine Kerze: gerade und hoch.",
+  "Die 4 erinnert an ein Segelboot: ein dreieckiges Segel an einem Mast.",
+  "Die zweite Eins ist eine zweite Kerze.",
+  "Die 0 ist ein Reifen. Statt „1410“ hast du vier Dinge, die man sehen kann. Jetzt musst du sie zu einer Szene verbinden."];
+function updCode(){ const n=+$("sl-code").value; drawCode($("cv-code"),n); $("tx-code").textContent=TX_CODE[n]; }
+K.hot("cv-code",DATE.map((d,i)=>({x:TX0+i*(TW+TG)-4,y:0,w:TW+8,h:216,tap:()=>{ const n=+$("sl-code").value; setRange("sl-code",n>i?i:i+1); },
+  hides:i==0?["sl-code"]:undefined,hint:i==0?"Tippe auf die Ziffer: Sie wird zum Bild":undefined})));
+K.bind("sl-code",updCode); K.onShow["s-code"]=updCode;
+
+// ---------- plan dla jednej daty ----------
+function drawApply(cv){ const ctx=setup(cv); if(!ctx) return;
+  DATE.forEach((d,i)=>{ const cx=90+i*60; PIC[d](ctx,cx,52,.8,C.accent); text(ctx,String(d),cx,100,{size:13,weight:800,align:"center",color:C.sub}); });
+  inset(ctx,8,118,344,160,16);
+  const x0=30,x1=330,yt=140,yb=236, rs=[1,4,14];
+  ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,yt-4); ctx.lineTo(x0,yb); ctx.lineTo(x1,yb); ctx.stroke();
+  const {X}=plotModel(ctx,rs,x0,x1,yt,yb,30);
+  rs.forEach((d,i)=>{ ctx.beginPath(); ctx.arc(X(d),yb,9,0,7); ctx.fillStyle=C.accent; ctx.fill(); text(ctx,String(i+1),X(d),yb+.5,{size:12,weight:800,align:"center",color:"#fff"}); });
+  text(ctx,"Wiederholen: morgen, Tag 4, Tag 14",x0,262,{size:12.5,weight:600,color:C.sub});
+  text(ctx,"30 Tage",x1,262,{size:12,align:"right",color:C.sub}); }
+K.onShow["s-apply"]=()=>drawApply($("cv-apply"));
+
+// ---------- ekrany z animacją / wykresem ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=$("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,((now-t0)/7000)%1); hookRaf=requestAnimationFrame(loop); };
+  cancelAnimationFrame(hookRaf); if(K.reduced()) drawHook(cv,.3); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastC=-1;
+function updCurve(){ const k=+$("sl-curve").value; $("ro-curve").textContent=EBB[k].ro;
+  drawCurve($("cv-curve"),k); $("tx-curve").textContent=TX_CURVE[k]; lastC=k; }
+K.hot("cv-curve",[{x:8,y:8,w:344,h:294,drag:{slider:"sl-curve",axis:"x"},hides:["sl-curve"],hint:"Wisch über das Diagramm nach rechts"}]);
+K.bind("sl-curve",updCurve); K.onShow["s-curve"]=updCurve;
+
+K.start();
+</script>
+</body></html>

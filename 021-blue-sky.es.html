@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Por qué el cielo es azul?</title>
+<script type="application/json" id="meta">{"number":21,"slug":"blue-sky","title":{"pl":"Dlaczego niebo jest niebieskie?","en":"Why is the sky blue?","es":"¿Por qué el cielo es azul?"},"release_date":"2026-12-26","icon":"sun.max.fill","category":"Mundo","tell":"En Marte, las puestas de sol a veces son azules."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #021 · Mundo</p>
+  <h1>¿Por qué el cielo es azul?</h1>
+  <p>La luz del Sol es blanca y el espacio es negro. Aun así, en un día despejado tenemos un manto azul sobre la cabeza.</p>
+  <p>Al atardecer el cielo se vuelve naranja junto al horizonte. Y las nubes al mediodía son blancas, aunque las ilumina la misma luz. Es más, la física sugiere que el cielo debería ser más bien violeta. Y no lo es.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Paisaje de día o al atardecer: cielo azul o naranja"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Ver el atardecer</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿De dónde sale el azul del cielo en un día despejado?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">El cielo refleja el azul de los mares y océanos</button>
+    <button class="opt" data-i="1">El aire dispersa la luz azul más que las demás</button>
+    <button class="opt" data-i="2">El aire absorbe el rojo y solo deja pasar el azul</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella dentro de unas pantallas.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-white" hidden>
+  <h2>Blanca, o sea, todos los colores</h2>
+  <p>La luz es una onda. Su color depende de la longitud de onda, la distancia entre una cresta y la siguiente. Se mide en nanómetros (nm), millonésimas de milímetro.</p>
+  <p>El ojo ve ondas de unos 380 nm (violeta) a unos 750 nm (rojo). La luz del Sol las tiene todas a la vez. Esa mezcla se ve blanca.</p>
+  <div class="card"><canvas id="cv-white" data-h="0.6" aria-label="Un prisma separa la luz blanca en colores del rojo al violeta"></canvas></div>
+  <p class="sub">Un prisma separa la luz blanca porque desvía cada longitud de onda de forma un poco distinta.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>Onda más corta, más dispersión</h2>
+  <p>El aire es sobre todo moléculas de nitrógeno y oxígeno. Son mucho más pequeñas que la longitud de onda de la luz.</p>
+  <p>Cuando la luz choca con una de esas moléculas, una pequeña parte se desvía hacia los lados, en todas direcciones. Es la dispersión de Rayleigh (se pronuncia «réili»).</p>
+  <p>Su fuerza depende mucho de la longitud de onda. Una onda la mitad de larga se dispersa 16 veces más (2 × 2 × 2 × 2).</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.95" aria-label="Un rayo de un color y la luz dispersada por las moléculas del aire"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">450 nm</span></div>
+  <input type="range" id="sl-wave" min="400" max="700" step="5" value="450" aria-label="Longitud de onda de la luz">
+  <div class="scale"><span>400 nm</span><span>550 nm</span><span>700 nm</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:4.5em"></p>
+  <p class="note">En el control, el violeta (400 nm) se dispersa unas 9 veces más que el rojo (700 nm). No son 16 porque el rojo es solo unas 1,75 veces más largo, no el doble.</p>
+  <details><summary>Más a fondo: la notación de la física y algo de historia</summary><div>
+    <p>En física, esta relación se escribe 1/λ⁴ (λ, se lee «lambda», es la longitud de onda). Vale para partículas mucho más pequeñas que la onda, como las moléculas del aire.</p>
+    <p>Lord Rayleigh lo describió en 1871. Antes, John Tyndall había mostrado en el laboratorio que las partículas finas dispersan luz azulada. Los dos pensaron al principio que el azul del cielo venía del polvo y las gotitas. Más tarde se vio que bastan las propias moléculas del aire.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-sky" hidden>
+  <h2>Azul por todas partes</h2>
+  <p>Un rayo de sol atraviesa el aire. Por el camino, las moléculas desvían hacia los lados sobre todo la luz azul.</p>
+  <p>Mires donde mires en el cielo, desde allí llega a tu ojo parte de esa luz dispersada. Por eso brilla todo el cielo y no solo el Sol. Y brilla en azul.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Las moléculas del aire dispersan la luz azul hacia los lados, también hacia tus ojos." data-no="Tu respuesta: «{typ}». No es eso. El aire no refleja los mares ni quita el rojo. Sus moléculas dispersan más el azul hacia los lados, y ese azul te llega desde todo el cielo."></div>
+  <div class="card"><canvas id="cv-sky" data-h="0.8" aria-label="Un rayo de sol, moléculas de aire y luz azul dispersada que llega al ojo"></canvas></div>
+  <button class="chip" id="tg-air" aria-pressed="false">Quitar el aire</button>
+  <p class="sub" id="tx-sky" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-violet" hidden>
+  <h2>¿Por qué no violeta?</h2>
+  <p>El violeta tiene una onda más corta que el azul, así que se dispersa todavía más. Entonces el cielo debería ser violeta. No lo es, sobre todo por dos motivos.</p>
+  <p>Primero, el Sol emite menos violeta que azul. Segundo, el ojo es mucho menos sensible al violeta que al azul.</p>
+  <p>En la luz dispersada hay también otros colores. Juntos, el ojo los ve como un azul claro, algo blanquecino.</p>
+  <div class="card"><canvas id="cv-violet" data-h="0.84" aria-label="Comparación entre violeta y azul: dispersión, luz del Sol, sensibilidad del ojo"></canvas></div>
+  <button class="chip" id="tg-eye" aria-pressed="false">Añadir Sol y ojo</button>
+  <p class="sub" id="tx-violet" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Las barras son solo orientativas, sin escala.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-sunset" hidden>
+  <h2>Por qué el atardecer es rojo</h2>
+  <p>Con el Sol alto, su luz recorre poco aire. Cuando está bajo, llega en diagonal y tiene que cruzar mucho más.</p>
+  <p>Por el camino se va desviando cada vez más azul y luego verde. Del Sol llega directo a tu ojo sobre todo lo que queda: amarillo, naranja y rojo.</p>
+  <p>El cielo junto al horizonte también brilla con luz solar dispersada. Pero ya casi no le queda azul, así que se vuelve naranja.</p>
+  <p class="sub">La altura del Sol se mide en grados sobre el horizonte: 0° es el horizonte y 90°, justo encima.</p>
+  <div class="card"><canvas id="cv-sun" data-h="1.15" aria-label="El Sol sobre el horizonte, el color del cielo y lo que llega directo del Sol"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sun">Sol 45°</span></div>
+  <input type="range" id="sl-sun" min="0" max="60" step="1" value="45" aria-label="Altura del Sol sobre el horizonte">
+  <div class="scale"><span>0°</span><span>30°</span><span>60°</span></div>
+  <p class="sub" id="tx-sun" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">La lectura «camino ×2» significa que la luz cruza el doble de aire que con el Sol justo encima. Los colores del dibujo están simplificados. El polvo, las gotitas o la ceniza volcánica pueden avivar aún más los colores del amanecer y el atardecer.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-clouds" hidden>
+  <h2>Por qué las nubes son blancas</h2>
+  <p>Una nube es un montón de gotitas de agua o cristalitos de hielo. Una gotita es mucho más grande que una molécula de aire. Mide como la onda de la luz o más.</p>
+  <p>Partículas así dispersan todos los colores más o menos por igual. Es la dispersión de Mie (se pronuncia «mi»). Todos los colores juntos dan blanco.</p>
+  <div class="card"><canvas id="cv-cloud" data-h="0.72" aria-label="La luz blanca llega a una molécula de aire o a una gota de agua y se dispersa"></canvas></div>
+  <button class="chip" id="tg-drop" aria-pressed="false">Ver una gota de agua</button>
+  <p class="sub" id="tx-cloud" style="margin-top:12px;min-height:5em"></p>
+  <p>Una nube gruesa deja pasar poca luz. Por eso por debajo a veces es gris o incluso casi negra.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre el origen de los colores del cielo. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>El cielo en la Luna</h2>
+  <p>Una astronauta está en la Luna a pleno sol. ¿Qué cielo ve sobre su cabeza?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Azul, porque el Sol brilla allí igual que aquí</button>
+    <button class="opt">Blanco, porque la luz rebota en el suelo claro</button>
+    <button class="opt">Negro, porque no hay aire que disperse la luz</button>
+  </div>
+  <div class="fb" hidden data-ok="La Luna no tiene una atmósfera de verdad. Nada desvía la luz hacia los lados, así que el cielo es negro incluso de día." data-no="El Sol por sí solo no tiñe el cielo. El azul lo pone el aire, y la Luna no tiene una atmósfera de verdad. Nada desvía la luz, así que el cielo es negro."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>El violeta pierde</h2>
+  <p>El violeta se dispersa en el aire aún más que el azul. ¿Por qué entonces vemos el cielo azul?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El Sol da menos violeta y el ojo lo capta mal</button>
+    <button class="opt">El violeta rebota en las nubes y se va al espacio</button>
+    <button class="opt">El violeta se convierte en el aire en luz azul</button>
+  </div>
+  <div class="fb" hidden data-ok="Hay menos violeta disperso porque el Sol emite menos. Y el ojo reacciona a él mucho menos que al azul." data-no="El violeta no desaparece ni cambia de color. Simplemente el Sol emite menos violeta que azul, y el ojo es mucho menos sensible a él."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>El Sol en el horizonte</h2>
+  <p>El Sol está justo sobre el horizonte y es naranja. ¿Por qué?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Por la tarde el Sol se enfría y da un rojo más débil</button>
+    <button class="opt">Su luz hace un camino largo y en él pierde el azul</button>
+    <button class="opt">El aire fresco de la tarde tiñe la luz de rojo</button>
+  </div>
+  <div class="fb" hidden data-ok="Bajo en el horizonte, la luz cruza mucho más aire. El azul y el verde se dispersan por el camino y quedan el naranja y el rojo." data-no="El Sol brilla igual todo el día. Lo que cambia es el recorrido de su luz: en el horizonte es mucho más largo, así que se dispersan el azul y el verde."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Azul y rojo</h2>
+  <p>Luz azul (unos 450 nm) y roja (unos 700 nm) chocan con las mismas moléculas de aire. ¿Qué pasa?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">La roja se dispersa más porque su onda es más larga</button>
+    <button class="opt">Las dos se dispersan más o menos igual</button>
+    <button class="opt">La azul se dispersa varias veces más</button>
+  </div>
+  <div class="fb" hidden data-ok="La onda más corta se dispersa mucho más. Con 450 y 700 nm sale unas 6 veces más." data-no="Es al revés: cuanto más corta la onda, más se dispersa. El azul (450 nm) se dispersa unas 6 veces más que el rojo (700 nm)."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Niebla por la mañana</h2>
+  <p>La niebla es una nube a ras de suelo, hecha de gotitas de agua. ¿De qué color es en una mañana soleada?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Azul, porque las gotitas dispersan el azul como el aire</button>
+    <button class="opt">Blanca, porque dispersan todos los colores por igual</button>
+    <button class="opt">Roja, porque las gotitas frenan la luz azul</button>
+  </div>
+  <div class="fb" hidden data-ok="Las gotitas son como la longitud de onda o mayores. Dispersan todos los colores más o menos igual, y juntos dan blanco." data-no="Las gotitas son mucho más grandes que las moléculas de aire. Dispersan todos los colores más o menos igual, y juntos dan blanco."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En Marte, las puestas de sol a veces son azules. El róver Curiosity fotografió una el 15 de abril de 2015.</p>
+  <p>En el aire marciano flota un polvo muy fino. Su tamaño hace que la luz azul atraviese esa atmósfera algo mejor que la roja. Por eso alrededor del Sol que se pone aparece un resplandor azul.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya sabes de dónde salen los colores del cielo."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La luz blanca del Sol es una mezcla de todos los colores. El color depende de la longitud de onda.</li>
+    <li>Las moléculas del aire desvían la luz hacia los lados, mucho más las ondas cortas: una onda la mitad de larga se dispersa 16 veces más.</li>
+    <li>El azul disperso llega al ojo desde todo el cielo. Sin aire, el cielo es negro.</li>
+    <li>El violeta se dispersa aún más, pero el Sol da menos y el ojo lo capta mal.</li>
+    <li>Bajo en el horizonte, la luz cruza mucho más aire y pierde el azul, así que el Sol y el atardecer son naranjas.</li>
+    <li>Las gotas de las nubes y la niebla dispersan todos los colores por igual, por eso son blancas.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Dispersión de Rayleigh ~1/λ⁴ para partículas mucho menores que la onda; el violeta se dispersa más, pero el ojo es menos sensible a él y la luz solar tiene menos; atardecer rojo; Tyndall y Rayleigh (1871): https://en.wikipedia.org/wiki/Rayleigh_scattering</p>
+    <p>La luz del Sol contiene todos los colores; atardecer; nubes y bruma blancas porque las partículas grandes dispersan todos los colores por igual; hipótesis anteriores sobre polvo y gotitas: https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html</p>
+    <p>Las moléculas de gas del aire son menores que la onda de la luz; el Sol emite más azul que violeta; camino más largo al amanecer y al atardecer; polvo, gotitas y ceniza volcánica avivan los colores: https://www.weather.gov/fgz/SkyBlue</p>
+    <p>El color del cielo, como azul mezclado con blanco; atardecer: azul y verde dispersados; las gotas de las nubes dispersan todos los colores por igual: https://en.wikipedia.org/wiki/Diffuse_sky_radiation</p>
+    <p>Dispersión de Mie: partículas del tamaño de la longitud de onda, todos los colores dispersados por igual, nubes blancas o grises: https://en.wikipedia.org/wiki/Mie_scattering</p>
+    <p>Nube gruesa por debajo, de gris claro a muy oscura según el grosor: https://en.wikipedia.org/wiki/Cloud</p>
+    <p>Rango de la luz visible, aprox. 380–750 nm, y bandas de color: https://en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Camino por la atmósfera: unas 2 veces más largo con el Sol a 30° sobre el horizonte, unas 38 veces en el horizonte: https://en.wikipedia.org/wiki/Air_mass_(astronomy)</p>
+    <p>En la Luna no hay atmósfera, así que nada dispersa la luz y el cielo es negro: https://www.astronomy.com/observing/how-is-it-that-in-space-despite-the-suns-presence-the-surroundings-look-black-apollo-photos-show-a-black-sky-even-with-strong-sunlight-on-the-surface/</p>
+    <p>Puesta de sol azul en Marte, Curiosity, 15.04.2015, polvo fino: https://www.jpl.nasa.gov/images/pia19400-sunset-in-mars-gale-crater/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const rgb=a=>`rgb(${a.map(v=>Math.round(clamp(v,0,255))).join(",")})`;
+const rgba=(a,al)=>`rgba(${a.map(v=>Math.round(clamp(v,0,255))).join(",")},${al})`;
+const mixA=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],clamp(t,0,1)));
+const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- kolor fali (przybliżenie) ----------
+function wlRGB(l){ let r=0,g=0,b=0;
+  if(l<440){ r=(440-l)/60; b=1; } else if(l<490){ g=(l-440)/50; b=1; } else if(l<510){ g=1; b=(510-l)/20; }
+  else if(l<580){ r=(l-510)/70; g=1; } else if(l<645){ r=1; g=(645-l)/65; } else r=1;
+  const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;
+  return [r,g,b].map(v=>255*Math.pow(v*f,.8)); }
+// siła rozpraszania Rayleigha względem fali 700 nm
+const rayleigh=l=>Math.pow(700/l,4);
+const BANDS=[[450,"violeta"],[485,"azul"],[500,"azul verdoso"],[565,"verde"],[590,"amarillo"],[625,"naranja"],[999,"rojo"]];
+const band=l=>BANDS.findIndex(b=>l<b[0]);
+
+// ---------- Słońce, droga przez powietrze, kolory nieba (model poglądowy) ----------
+// masa powietrza wg wzoru Kastena i Younga (e = wysokość Słońca w stopniach)
+const airMass=e=>1/(Math.sin(e*Math.PI/180)+0.50572*Math.pow(e+6.07995,-1.6364));
+const TAU=l=>0.1*Math.pow(550/l,4); // grubość optyczna Rayleigha przy pionie (ok. 0,1 dla 550 nm)
+const trans=(l,e)=>Math.exp(-TAU(l)*airMass(e));
+function sunRGB(e){ const t=[640,550,460].map(l=>trans(l,e)), m=Math.max(...t); return t.map(v=>255*(.08+.92*v/m)); }
+const ZEN_DAY=[64,124,210], ZEN_DUSK=[58,72,128], HOR_DAY=[184,212,240], GROUND=[142,153,166], GROUND2=[120,131,144], DUSK_G=[78,84,96];
+function scene(ctx,R,e,{cloud=true}={}){ const g=1-smooth(e/22), sun=sunRGB(e);
+  const clip=rr(R.x,R.y,R.w,R.h,16); ctx.save(); ctx.clip(clip);
+  const gr=ctx.createLinearGradient(0,R.y,0,R.hz);
+  gr.addColorStop(0,rgb(mixA(ZEN_DAY,ZEN_DUSK,g))); gr.addColorStop(.6,rgb(mixA(mixA(ZEN_DAY,HOR_DAY,.55),mixA(ZEN_DUSK,sun,.45),g)));
+  gr.addColorStop(1,rgb(mixA(HOR_DAY,sun,g*.92)));
+  ctx.fillStyle=gr; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  const sx=R.x+R.w*(.78-.33*e/60), sy=R.hz-7-e/60*(R.hz-R.y-48);
+  const rg=ctx.createRadialGradient(sx,sy,8,sx,sy,90); rg.addColorStop(0,rgba(sun,.55)); rg.addColorStop(1,rgba(sun,0));
+  ctx.fillStyle=rg; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  ctx.beginPath(); ctx.arc(sx,sy,13,0,7); ctx.fillStyle=rgb(mixA(sun,[255,250,236],.35+.15*(1-g))); ctx.fill(); ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; ctx.stroke();
+  if(cloud){ const cx=R.x+R.w*.26, cy=R.y+(R.hz-R.y)*.32, cc=mixA([250,251,253],mixA(sun,[255,140,90],.2),g*.75);
+    const p=new Path2D(); p.arc(cx-20,cy+4,13,0,7); p.arc(cx,cy-4,18,0,7); p.arc(cx+22,cy+3,14,0,7); p.addPath(rr(cx-33,cy+3,69,14,7));
+    ctx.fillStyle=rgb(cc); ctx.fill(p); ctx.fillStyle=rgba(mixA([150,160,175],[90,80,110],g),.25); ctx.fill(rr(cx-31,cy+10,65,7,4)); }
+  // ziemia: płaski horyzont i wzgórze po lewej
+  ctx.fillStyle=rgb(mixA(GROUND,DUSK_G,g*.6)); ctx.fillRect(R.x,R.hz,R.w,R.y+R.h-R.hz);
+  ctx.beginPath(); ctx.moveTo(R.x,R.hz-24); ctx.bezierCurveTo(R.x+R.w*.18,R.hz-40,R.x+R.w*.32,R.hz-6,R.x+R.w*.5,R.hz); ctx.lineTo(R.x,R.hz); ctx.closePath();
+  ctx.fillStyle=rgb(mixA(GROUND2,DUSK_G,g*.7)); ctx.fill();
+  ctx.restore(); return {sx,sy,sun}; }
+
+// ---------- haczyk: dzień przechodzi w zachód i z powrotem ----------
+function drawHook(cv,e){ const ctx=setup(cv); if(!ctx) return; const H=360*.62;
+  scene(ctx,{x:6,y:6,w:348,h:H-12,hz:H-46},e); }
+
+// ---------- pryzmat ----------
+function drawWhite(cv){ const ctx=setup(cv); if(!ctx) return;
+  const P={x:168,y:112}, tri=new Path2D(); tri.moveTo(P.x,P.y-62); tri.lineTo(P.x+54,P.y+34); tri.lineTo(P.x-54,P.y+34); tri.closePath();
+  // biały promień
+  ctx.lineCap="round"; ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(20,128); ctx.lineTo(P.x-26,P.y+4); ctx.stroke();
+  ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=6; ctx.stroke();
+  // wachlarz kolorów
+  const X1=268, ya=58, yb=170;
+  for(let l=700;l>=400;l-=6){ const y=lerp(ya,yb,(700-l)/300); ctx.beginPath(); ctx.moveTo(P.x+22,P.y+2); ctx.lineTo(X1,y); ctx.strokeStyle=rgb(wlRGB(l)); ctx.lineWidth=3; ctx.stroke(); }
+  emboss(ctx,tri,"rgba(232,236,241,.92)",4); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1.2; ctx.stroke(tri);
+  text(ctx,"rojo",X1+8,ya,{size:12.5,color:C.ink}); text(ctx,"violeta",X1+8,yb,{size:12.5,color:C.ink});
+  text(ctx,"700 nm",X1+8,ya+16,{size:12,weight:500,color:C.sub}); text(ctx,"400 nm",X1+8,yb-16,{size:12,weight:500,color:C.sub});
+  text(ctx,"Luz blanca",20,106,{size:12.5}); text(ctx,"Prisma",P.x,P.y+56,{size:12.5,align:"center"}); }
+
+// ---------- rozpraszanie: długość fali → siła ----------
+const SX0=30, SX1=330, SY=22, SH=26, XL=l=>SX0+(l-400)/300*(SX1-SX0);
+function drawWave(cv,l){ const ctx=setup(cv); if(!ctx) return; const col=wlRGB(l), s=rayleigh(l)/rayleigh(400);
+  // pasek widma z uchwytem
+  inset(ctx,SX0-14,SY-8,SX1-SX0+28,SH+16,14);
+  for(let x=SX0;x<=SX1;x++){ ctx.fillStyle=rgb(wlRGB(400+(x-SX0)/(SX1-SX0)*300)); ctx.fillRect(x,SY,1.5,SH); }
+  const hx=XL(l); emboss(ctx,rr(hx-9,SY-6,18,SH+12,7),C.shell,3); ctx.fillStyle=rgb(col); ctx.fill(rr(hx-4,SY+2,8,SH-4,3));
+  text(ctx,"400 nm",SX0,SY+SH+22,{size:12,color:C.sub}); text(ctx,"700 nm",SX1,SY+SH+22,{size:12,color:C.sub,align:"right"});
+  // promień i cząsteczki
+  const BY=176; ctx.lineCap="round"; ctx.strokeStyle=rgb(col); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(18,BY); ctx.lineTo(332,BY); ctx.stroke();
+  arrow(ctx,320,BY,342,BY,rgb(col),5);
+  const L=8+36*s;
+  for(const mx of [120,210,300]){ for(const a of [-140,-90,-40,40,90,140]){ const r=a*Math.PI/180;
+      ctx.globalAlpha=.35+.65*s; arrow(ctx,mx+9*Math.cos(r),BY+9*Math.sin(r),mx+(9+L)*Math.cos(r),BY+(9+L)*Math.sin(r),rgb(col),2); ctx.globalAlpha=1; }
+    ctx.beginPath(); ctx.arc(mx,BY,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  text(ctx,"Rayo",18,BY+18,{size:12.5,color:C.sub});
+  // siła rozpraszania
+  inset(ctx,12,250,336,80,16);
+  text(ctx,"FUERZA DE DISPERSIÓN",26,268,{size:12,weight:700,color:C.sub});
+  text(ctx,`×${fmt(rayleigh(l))} (rojo = ×1)`,334,268,{size:12.5,weight:700,align:"right",color:C.ink});
+  inset(ctx,26,284,308,18,9); ctx.fillStyle=rgb(col); ctx.fill(rr(28,286,Math.max(14,304*s),14,7));
+  text(ctx,"Sin escala: las moléculas son mucho menores.",26,318,{size:12,weight:500,color:C.sub});
+  return band(l); }
+
+// ---------- niebo z powietrzem i bez ----------
+const SKY={x:10,y:10,w:340,h:268,hz:236}, SUN={x:58,y:56}, EYE={x:270,y:190};
+function drawSky(cv,noAir){ const ctx=setup(cv); if(!ctx) return; const blue=[70,130,220];
+  const clip=rr(SKY.x,SKY.y,SKY.w,SKY.h,16); ctx.save(); ctx.clip(clip);
+  if(noAir){ ctx.fillStyle="#15181D"; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  else { const g=ctx.createLinearGradient(0,SKY.y,0,SKY.hz); g.addColorStop(0,"#5E97DE"); g.addColorStop(1,"#B9D5F1"); ctx.fillStyle=g; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  ctx.fillStyle=noAir?"#9AA0A8":"#8E99A6"; ctx.fillRect(SKY.x,SKY.hz,SKY.w,SKY.h);
+  // Słońce
+  const rg=ctx.createRadialGradient(SUN.x,SUN.y,10,SUN.x,SUN.y,noAir?26:60); rg.addColorStop(0,"rgba(255,246,214,.8)"); rg.addColorStop(1,"rgba(255,246,214,0)");
+  ctx.fillStyle=rg; ctx.fillRect(SKY.x,SKY.y,200,140); ctx.beginPath(); ctx.arc(SUN.x,SUN.y,16,0,7); ctx.fillStyle="#FFF6D6"; ctx.fill();
+  // promień: widać go tylko, gdy jest co rozpraszać
+  const B1={x:350,y:150}, at=t=>({x:lerp(SUN.x,B1.x,t),y:lerp(SUN.y,B1.y,t)});
+  if(!noAir){ ctx.strokeStyle="rgba(255,250,232,.9)"; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(SUN.x+16,SUN.y+6); ctx.lineTo(B1.x,B1.y); ctx.stroke();
+    const ms=[.3,.55,.8].map(at);
+    ms.forEach((m,i)=>{ for(const a of [-140,-90,-40,70,120,160]){ const r=a*Math.PI/180; arrow(ctx,m.x+7*Math.cos(r),m.y+7*Math.sin(r),m.x+34*Math.cos(r),m.y+34*Math.sin(r),rgba(blue,.8),2.2); } });
+    // do oka
+    const m=ms[1], d=Math.hypot(EYE.x-m.x,EYE.y-m.y), ux=(EYE.x-m.x)/d, uy=(EYE.y-m.y)/d;
+    arrow(ctx,m.x+8*ux,m.y+8*uy,EYE.x-13*ux,EYE.y-13*uy,"#2F63B8",3);
+    ms.forEach(m=>{ ctx.beginPath(); ctx.arc(m.x,m.y,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); });
+  }
+  // obserwator
+  ctx.fillStyle=noAir?"#E8EAED":C.darkpart; ctx.beginPath(); ctx.arc(EYE.x,EYE.y,9,0,7); ctx.fill(); ctx.fill(rr(EYE.x-9,EYE.y+12,18,SKY.hz-EYE.y-8,7));
+  ctx.restore();
+  text(ctx,noAir?"SIN AIRE: CIELO NEGRO":"CON AIRE",SKY.x+SKY.w-12,SKY.y+18,{size:12,weight:700,align:"right",color:noAir?"#E8EAED":"#1F3B66"});
+  if(!noAir) text(ctx,"Azul disperso",150,212,{size:12.5,align:"center",color:"#1F3B66"});
+  text(ctx,"Sol",SUN.x+24,SUN.y-18,{size:12.5,color:noAir?"#E8EAED":C.ink}); }
+
+// ---------- fiolet kontra niebieski ----------
+const VIO=[150,80,230], BLU=[50,110,230];
+function drawViolet(cv,all){ const ctx=setup(cv); if(!ctx) return;
+  const sc=rayleigh(410)/rayleigh(410), sb=rayleigh(470)/rayleigh(410); // 1 i ok. 0,58
+  const rows=[["Dispersión",sc,sb,true],["Luz del Sol",.8,1,all],["Sensib. del ojo",.04,1,all]];
+  const tv=rows.reduce((p,r)=>p*(r[3]?r[1]:1),1), tb=rows.reduce((p,r)=>p*(r[3]?r[2]:1),1), m=Math.max(tv,tb);
+  rows.push(["En total",tv/m,tb/m,true]);
+  // legenda
+  ctx.fillStyle=rgb(VIO); ctx.fill(rr(16,12,14,14,4)); text(ctx,"violeta (unos 410 nm)",36,19,{size:12.5});
+  ctx.fillStyle=rgb(BLU); ctx.fill(rr(184,12,14,14,4)); text(ctx,"azul (unos 470 nm)",204,19,{size:12.5});
+  const X0=136, W=206;
+  rows.forEach((r,i)=>{ const y=56+i*64+(i==3?10:0), on=r[3];
+    if(i==3){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(16,y-22); ctx.lineTo(344,y-22); ctx.stroke(); }
+    text(ctx,r[0],16,y+12,{size:12.5,weight:i==3?800:600,color:on?C.ink:C.edge});
+    inset(ctx,X0,y,W,14,7); inset(ctx,X0,y+20,W,14,7);
+    if(on){ ctx.fillStyle=rgb(VIO); ctx.fill(rr(X0+2,y+2,Math.max(10,(W-4)*r[1]),10,5));
+      ctx.fillStyle=rgb(BLU); ctx.fill(rr(X0+2,y+22,Math.max(10,(W-4)*r[2]),10,5)); }
+    else text(ctx,"?",X0+W/2,y+17,{size:14,weight:700,align:"center",color:C.edge}); });
+}
+
+// ---------- zachód: wysokość Słońca → droga i kolory ----------
+const SR={x:10,y:10,w:340,h:256,hz:230};
+function drawSun(cv,e){ const ctx=setup(cv); if(!ctx) return;
+  scene(ctx,SR,e);
+  inset(ctx,10,280,340,124,16);
+  text(ctx,"LO QUE LLEGA DIRECTO DEL SOL",24,298,{size:12,weight:700,color:C.sub});
+  [["Azul",460],["Verde",550],["Rojo",640]].forEach(([lab,l],i)=>{ const y=318+i*28, t=trans(l,e);
+    text(ctx,lab,24,y+7,{size:12.5}); inset(ctx,112,y,224,14,7);
+    ctx.fillStyle=rgb(wlRGB(l)); ctx.fill(rr(114,y+2,Math.max(10,220*t),10,5)); });
+}
+function pathTxt(e){ const m=airMass(e); return m<9.5?`×${fmt(m)}`:`×${Math.round(m)}`; }
+
+// ---------- chmura: cząsteczka kontra kropla ----------
+function drawCloud(cv,drop){ const ctx=setup(cv); if(!ctx) return; const H=360*.72, P={x:186,y:118};
+  ctx.fillStyle="#27303B"; ctx.fill(rr(8,8,344,H-16,16));
+  const cols=[[230,70,60],[80,200,90],[70,120,240]];
+  // białe światło jako trzy kolory obok siebie
+  cols.forEach((c,i)=>{ ctx.strokeStyle=rgb(c); ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(24,P.y-5+i*5); ctx.lineTo(P.x-(drop?36:10),P.y-5+i*5); ctx.stroke(); });
+  text(ctx,"Luz blanca",24,P.y-22,{size:12.5,color:"#E8EAED"});
+  const dirs=[-150,-105,-60,-20,20,60,105,150, 0];
+  if(drop){ ctx.beginPath(); ctx.arc(P.x,P.y,30,0,7); ctx.fillStyle="rgba(150,190,235,.35)"; ctx.fill(); ctx.strokeStyle="rgba(200,225,250,.8)"; ctx.lineWidth=1.5; ctx.stroke();
+    dirs.forEach(a=>{ const r=a*Math.PI/180, L=Math.abs(a)<25?68:Math.abs(a)<70?50:36; // więcej do przodu
+      arrow(ctx,P.x+34*Math.cos(r),P.y+34*Math.sin(r),P.x+(34+L)*Math.cos(r),P.y+(34+L)*Math.sin(r),"#F4F6F8",2.5); });
+    text(ctx,"Gota de agua",P.x,P.y+H*.0+92,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"Todos por igual: blanco",180,H-26,{size:12.5,weight:700,align:"center",color:"#FFFFFF"}); }
+  else { dirs.forEach(a=>{ const r=a*Math.PI/180;
+      [[0,12],[1,26],[2,48]].forEach(([ci,L],k)=>{ const o=(k-1)*.09, rr2=r+o;
+        arrow(ctx,P.x+8*Math.cos(rr2),P.y+8*Math.sin(rr2),P.x+(8+L)*Math.cos(rr2),P.y+(8+L)*Math.sin(rr2),rgb(cols[ci]),2); }); });
+    ctx.beginPath(); ctx.arc(P.x,P.y,4,0,7); ctx.fillStyle="#E8EAED"; ctx.fill();
+    text(ctx,"Molécula de aire",P.x,P.y+70,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"Sobre todo azul",180,H-26,{size:12.5,weight:700,align:"center",color:"#9CC0FF"}); }
+}
+
+// ---------- ekrany ----------
+// haczyk: statyczny; stuknięcie przełącza dzień/wieczór (jedno przejście, bez pętli)
+const HOOK_DAY=40, HOOK_EVE=1; let hookE=HOOK_DAY, hookRaf=0;
+const hookEve=K.toggle("tg-hook",["Ver el atardecer","Ver el día"],on=>animHook(on?HOOK_EVE:HOOK_DAY));
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=document.getElementById("cv-hook");
+  if(K.reduced()||document.getElementById("s-hook").hidden){ hookE=target; drawHook(cv,hookE); return; }
+  const from=hookE, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1600,0,1); hookE=lerp(from,target,smooth(f)); drawHook(cv,hookE); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:224,tap:()=>document.getElementById("tg-hook").click(),hides:["tg-hook"],hint:"Toca el cielo: día o tarde"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookE=hookEve()?HOOK_EVE:HOOK_DAY; drawHook(document.getElementById("cv-hook"),hookE); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-white"]=()=>drawWhite(document.getElementById("cv-white"));
+
+const TX_WAVE=[
+  "Violeta: las ondas más cortas que ve el ojo. Se dispersan más que ninguna, unas 6–9 veces más que el rojo.",
+  "Azul: se dispersa unas 4–6 veces más que el rojo. Mucha de esta luz se va hacia los lados.",
+  "Azul verdoso: se dispersa unas 4 veces más que el rojo.",
+  "Verde: se dispersa menos que el azul, pero aún unas 2–4 veces más que el rojo.",
+  "Amarillo: ya solo se dispersa unas 2 veces más que el rojo.",
+  "Naranja y rojo: ondas largas. Son las que menos se dispersan y casi toda la luz sigue recta.",
+  "Naranja y rojo: ondas largas. Son las que menos se dispersan y casi toda la luz sigue recta."];
+let lastBand=-1; const slWave=document.getElementById("sl-wave");
+function updWave(){ const l=+slWave.value; document.getElementById("ro-wave").textContent=`${l} nm · ${BANDS[band(l)][1]}`;
+  const b=drawWave(document.getElementById("cv-wave"),l); const bb=band(l);
+  if(b!==undefined&&lastBand>=0&&bb!=lastBand) haptic("selection"); lastBand=bb;
+  document.getElementById("tx-wave").textContent=TX_WAVE[bb]; }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:84,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Desliza la marca por los colores"}]);
+K.bind("sl-wave",updWave); K.onShow["s-scatter"]=updWave;
+
+const airOff=K.toggle("tg-air",["Quitar el aire","Devolver el aire"],off=>{
+  document.getElementById("tx-sky").textContent = off
+    ? "Sin aire, nada desvía la luz hacia los lados. El Sol brilla con fuerza, pero el cielo es negro. Así se ve un cielo sin atmósfera, incluso de día."
+    : "Las flechas azules son luz desviada hacia los lados. Parte llega directa al ojo desde cualquier punto del cielo.";
+  drawSky(document.getElementById("cv-sky"),off); });
+K.hot("cv-sky",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-air").click(),hides:["tg-air"],hint:"Toca el cielo: sin aire o con él"}]);
+K.onShow["s-sky"]=()=>{ const off=airOff();
+  document.getElementById("tx-sky").textContent = off
+    ? "Sin aire, nada desvía la luz hacia los lados. El Sol brilla con fuerza, pero el cielo es negro. Así se ve un cielo sin atmósfera, incluso de día."
+    : "Las flechas azules son luz desviada hacia los lados. Parte llega directa al ojo desde cualquier punto del cielo.";
+  drawSky(document.getElementById("cv-sky"),off); };
+
+const TXV=["Solo la dispersión: gana el violeta. Si solo contara ella, el cielo sería violeta.",
+  "El Sol da menos violeta y el ojo lo capta mal. El azul aporta mucho más a la impresión de color, así que vemos el cielo azul."];
+const eyeOn=K.toggle("tg-eye",["Añadir Sol y ojo","Ver solo la dispersión"],on=>{
+  document.getElementById("tx-violet").textContent=TXV[on?1:0]; drawViolet(document.getElementById("cv-violet"),on); });
+K.hot("cv-violet",[{x:0,y:0,w:360,h:303,tap:()=>document.getElementById("tg-eye").click(),hides:["tg-eye"],hint:"Toca: con o sin Sol y ojo"}]);
+K.onShow["s-violet"]=()=>{ document.getElementById("tx-violet").textContent=TXV[eyeOn()?1:0]; drawViolet(document.getElementById("cv-violet"),eyeOn()); };
+
+let lastSunPh=-1; const slSun=document.getElementById("sl-sun");
+function updSun(){ const e=+slSun.value, ph=e>=25?0:e>=8?1:e>=2?2:3;
+  document.getElementById("ro-sun").textContent=`Sol ${e}° · camino ${pathTxt(e)}`;
+  drawSun(document.getElementById("cv-sun"),e);
+  if(lastSunPh>=0&&ph!=lastSunPh) haptic("selection"); lastSunPh=ph;
+  document.getElementById("tx-sun").textContent=[
+    "Sol alto. El camino por el aire es corto, la luz llega casi blanca y el cielo es azul.",
+    "Sol más bajo. El camino por el aire es claramente más largo. Se pierde azul y el Sol se vuelve amarillento.",
+    "Sol bajo. Casi no queda azul y también falta verde. El Sol y el cielo del horizonte se vuelven naranjas.",
+    "Sol pegado al horizonte. La luz cruza decenas de veces más aire que con el Sol encima (en el mismo horizonte, unas 38 veces). Queda sobre todo el rojo."][ph]; }
+K.hot("cv-sun",[{x:0,y:0,w:360,h:270,drag:{slider:"sl-sun",axis:"y",invert:true},hides:["sl-sun"],hint:"Mueve el Sol arriba o abajo"}]);
+K.bind("sl-sun",updSun); K.onShow["s-sunset"]=updSun;
+
+const TXC=["Una molécula de aire es mucho menor que la onda. Dispersa sobre todo la luz azul y poco la roja.",
+  "Una gota mide como la onda o más. Dispersa todos los colores casi por igual (sobre todo hacia delante). Juntos dan blanco."];
+const dropOn=K.toggle("tg-drop",["Ver una gota de agua","Ver una molécula de aire"],on=>{
+  document.getElementById("tx-cloud").textContent=TXC[on?1:0]; drawCloud(document.getElementById("cv-cloud"),on); });
+K.hot("cv-cloud",[{x:0,y:0,w:360,h:260,tap:()=>document.getElementById("tg-drop").click(),hides:["tg-drop"],hint:"Toca: molécula o gota"}]);
+K.onShow["s-clouds"]=()=>{ document.getElementById("tx-cloud").textContent=TXC[dropOn()?1:0]; drawCloud(document.getElementById("cv-cloud"),dropOn()); };
+
+K.start();
+</script>
+</body></html>

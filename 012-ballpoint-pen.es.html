@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El bolígrafo</title>
+<script type="application/json" id="meta">{"number":12,"slug":"ballpoint-pen","title":{"pl":"Długopis","en":"Ballpoint pen","es":"El bolígrafo"},"release_date":"2026-12-12","icon":"pencil.tip","category":"Casa","tell":"Un bolígrafo normal funciona gracias a la gravedad."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #012 · Casa</p>
+  <h1>¿Por qué no gotea un boli?</h1>
+  <p>Dentro hay un tubito lleno de tinta y en la punta hay un agujero. El boli va en el bolsillo o en la mochila y no deja manchas.</p>
+  <p>Pero si intentas escribir en un papel por encima de la cabeza, al rato deja de pintar.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.55" aria-label="Un bolígrafo traza una línea ondulada en un papel"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>La punta del boli tiene una abertura y detrás está la tinta. ¿Qué impide que salga sola?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">La tinta se seca en la punta y forma una costra fina</button>
+    <button class="opt" data-i="1">Una bolita tapa la abertura y la tinta espesa no puede pasar</button>
+    <button class="opt" data-i="2">El depósito hermético succiona la tinta hacia dentro</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la bolita de la punta.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-ball" hidden>
+  <h2>Una bolita que rueda</h2>
+  <p>En el extremo de la carga (el tubito de la tinta) hay una punta de metal con un asiento, es decir, un hueco. Dentro va una bolita diminuta. Suele medir de 0,28 a 1,6 mm de diámetro.</p>
+  <p>La boca del hueco es más estrecha que la bolita, así que no se cae. Por delante asoma fuera y por detrás toca la tinta.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. La bolita hace de tapón y la tinta espesa no logra pasar. Compruébalo en el dibujo." data-no="Tu respuesta: «{typ}». No es eso: la abertura la tapa la propia bolita, y la tinta es tan espesa que no logra pasar. Compruébalo en el dibujo."></div>
+  <div class="card"><canvas id="cv-ball" data-h="0.95" aria-label="Corte de la punta del boli: la bolita en su asiento, la tinta y el papel"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ball">Recorrido: 0 mm</span></div>
+  <input type="range" id="sl-ball" min="0" max="200" step="5" value="0" aria-label="Recorrido de la bolita sobre el papel">
+  <div class="scale"><span>0 mm</span><span>10 mm</span><span>20 mm</span></div>
+  <button class="chip" id="tg-thin" aria-pressed="false">Poner tinta líquida</button>
+  <p class="sub" id="tx-ball" style="margin-top:12px;min-height:6em">Desliza el papel con el dedo hacia la izquierda.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-ink" hidden>
+  <h2>Tinta: ni muy espesa ni muy líquida</h2>
+  <p>La tinta del boli es espesa y pegajosa, mucho más que el agua. Con la bolita quieta, no logra pasar. Cuando la bolita rueda, la saca fuera en una capa fina.</p>
+  <p>Todo tiene que estar bien ajustado. Si la tinta es muy líquida o el asiento muy holgado, el boli gotea y mancha. Si es muy espesa o el asiento muy justo, la tinta no llega al papel.</p>
+  <p>Así que la bolita hace dos cosas a la vez. Lleva la tinta al papel y cierra la carga como un tapón, para que no se salga.</p>
+  <details><summary>Más a fondo: quién inventó el boli</summary><div>
+    <p>La primera patente de una pluma con bolita fue para el estadounidense John J. Loud, el 30 de octubre de 1888. Su pluma servía para marcar superficies ásperas, como cajas o madera. Para escribir cartas era demasiado basta.</p>
+    <p>El bolígrafo de verdad se lo debemos a László Bíró, un redactor de periódico húngaro. Se fijó en que la tinta de imprenta se seca rápido y no se corre. Con ayuda de su hermano György, combinó una tinta espesa con una bolita en un asiento. Solicitó la patente británica el 15 de junio de 1938 y, en 1943, otra en Argentina, adonde se fueron los hermanos.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-gravity" hidden>
+  <h2>La tinta baja</h2>
+  <p>En un boli normal nada empuja la tinta hacia la bolita. Lo hace la gravedad: tira de la tinta espesa hacia abajo por el tubito, hasta la bolita.</p>
+  <p>Si pones el boli con la punta hacia arriba, la gravedad tira de la tinta al revés, lejos de la bolita. La bolita gasta lo que lleva encima y la línea empieza a desaparecer.</p>
+  <div class="card"><canvas id="cv-grav" data-h="0.9" aria-label="Un boli que gira de vertical a boca abajo, con la tinta en la carga"></canvas></div>
+  <div class="center"><span class="readout" id="ro-grav">Ángulo con la vertical: 0°</span></div>
+  <input type="range" id="sl-grav" min="0" max="180" step="5" value="0" aria-label="Ángulo del boli con la vertical">
+  <div class="scale"><span>0° hacia abajo</span><span>90° horizontal</span><span>180° hacia arriba</span></div>
+  <button class="chip" id="tg-press" aria-pressed="false">Poner carga a presión</button>
+  <p class="sub" id="tx-grav" style="margin-top:12px;min-height:6em">Gira el boli con el dedo, agarrándolo por la punta de la bolita.</p>
+  <details><summary>Más a fondo: el boli espacial</summary><div>
+    <p>Hay bolígrafos que escriben boca abajo. La carga del Fisher Space Pen está cerrada herméticamente, y detrás de la tinta hay nitrógeno (un gas) a unos 310 kPa de presión. Son unas 3 veces la presión del aire que nos rodea. El gas empuja la tinta hacia la bolita en cualquier postura.</p>
+    <p>Su tinta es como un gel: espesa en reposo, solo se vuelve más líquida cuando la bolita rueda. La bolita ajusta con precisión, así que no se escapa nada a pesar de la presión. Una de las primeras patentes se solicitó el 19 de mayo de 1965. La NASA, tras probarlo, lo eligió para los vuelos Apolo. La famosa historia de que la NASA gastó millones en él es falsa: Paul Fisher lo desarrolló con dinero privado.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-air" hidden>
+  <h2>El aire tiene que entrar</h2>
+  <p>Cada línea que dibujas se lleva un poco de tinta de la carga. Algo tiene que ocupar su sitio. Es aire, que entra por un agujero en el extremo trasero de la carga.</p>
+  <p>Si la carga estuviera cerrada por detrás, tras la tinta que se gasta se formaría un vacío parcial (aire más escaso que fuera). Tiraría de la tinta hacia atrás y dejaría de llegar a la bolita.</p>
+  <p>Por eso algunos bolis tienen también un agujero en el lateral. En el BIC Cristal transparente, ese agujero iguala la presión del aire de dentro y de fuera.</p>
+  <p class="sub">La carga a presión funciona de otra manera: es hermética porque la tinta la empuja un gas y no la gravedad.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona un bolígrafo. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Papel en el techo</h2>
+  <p>Alguien escribe desde la cama con un boli normal en un papel pegado al techo. La punta mira hacia arriba. ¿Qué pasará?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">No escribirá nada, porque la bolita se secará al instante</button>
+    <button class="opt">Escribirá normal, porque la bolita sigue rodando</button>
+    <button class="opt">Escribirá un poco y luego la línea irá desapareciendo</button>
+  </div>
+  <div class="fb" hidden data-ok="En la bolita queda un poco de tinta, así que las primeras palabras salen. Pero la gravedad aleja la tinta de la bolita y no llega más." data-no="La bolita lleva un poco de tinta, así que escribe un momento. Luego deja de hacerlo, porque la gravedad aleja la tinta de la bolita y no llega más."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Tinta como agua</h2>
+  <p>La fábrica se ha equivocado y ha llenado bolis normales con tinta líquida como el agua. ¿Qué se notará al estrenarlos?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Borrones y tinta que se cuela junto a la bolita</button>
+    <button class="opt">Una línea más fina y clara de lo normal</button>
+    <button class="opt">Una bolita que ha dejado de girar</button>
+  </div>
+  <div class="fb" hidden data-ok="La bolita tapa la abertura, pero la tinta líquida se cuela junto a ella incluso con el boli tumbado. Por eso la tinta del boli es espesa." data-no="La tinta líquida se cuela junto a la bolita incluso con el boli tumbado. Salen borrones. Por eso la tinta del boli es espesa."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Carga sellada</h2>
+  <p>Alguien ha tapado herméticamente con celo el extremo trasero de una carga normal y sigue escribiendo, con la punta hacia abajo. ¿Qué pasará al cabo de un rato?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La línea será más gruesa porque la tinta no se seca</button>
+    <button class="opt">La tinta dejará de llegar a la bolita</button>
+    <button class="opt">La tinta empezará a salirse junto a la bolita</button>
+  </div>
+  <div class="fb" hidden data-ok="En el sitio de la tinta gastada no entra aire. Se forma un vacío que tira de la tinta hacia atrás, así que deja de llegar." data-no="El extremo sellado no deja que el aire ocupe el sitio de la tinta gastada. El vacío tira de la tinta hacia atrás, así que deja de llegar a la bolita."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Bolita atascada</h2>
+  <p>La tinta seca ha bloqueado la bolita en su asiento. La carga está llena, pero el boli solo araña el papel. ¿Por qué no escribe?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">La tinta seca ha tapado el agujero trasero de la carga</button>
+    <button class="opt">La gravedad ya no tira de la tinta hacia abajo</button>
+    <button class="opt">La bolita no rueda, así que no transporta la tinta</button>
+  </div>
+  <div class="fb" hidden data-ok="La tinta llega al papel solo porque la bolita gira: por detrás la recoge de la carga y por delante la deja en el papel. Una bolita quieta solo araña." data-no="La tinta está en su sitio. El papel solo la recibe cuando la bolita gira: por detrás la recoge y por delante la suelta. Una bolita quieta solo araña."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>El boli espacial al revés</h2>
+  <p>Alguien escribe en el techo con un boli de carga a presión, como el Fisher Space Pen. ¿Qué pasará?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Seguirá escribiendo, porque el gas empuja la tinta</button>
+    <button class="opt">Dejará de escribir, porque la gravedad aleja la tinta</button>
+    <button class="opt">Seguirá escribiendo, porque su tinta es como agua</button>
+  </div>
+  <div class="fb" hidden data-ok="En la carga hermética, el gas a presión aprieta todo el rato la tinta contra la bolita. La gravedad aquí no importa." data-no="Esta carga es hermética y el gas a presión empuja la tinta hacia la bolita en cualquier postura. Su tinta en reposo es espesa como un gel, no líquida."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El BIC Cristal transparente llegó a las tiendas en 1950. En septiembre de 2006 se vendió la unidad número cien mil millones.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El boli ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Una bolita diminuta (normalmente 0,28–1,6 mm) rueda en su asiento: por detrás recoge tinta de la carga y por delante la deja en el papel. Si la bolita no rueda, no escribe.</li>
+    <li>La bolita tapa la abertura como un tapón y la tinta es espesa, así que no gotea. Una tinta líquida se colaría y haría borrones.</li>
+    <li>Un boli normal necesita la gravedad. Con la punta hacia arriba, la tinta se aleja de la bolita. La carga a presión (un gas empuja la tinta) escribe en cualquier postura.</li>
+    <li>El aire tiene que ocupar el sitio de la tinta gastada; por eso la carga tiene un agujero detrás.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Bolita de 0,28–1,6 mm, acero, latón, carburo de wolframio; la gravedad lleva la tinta a la bolita y la aleja de la punta al darle la vuelta; tinta muy líquida o asiento holgado, fuga; muy espesa o asiento justo, falta de tinta; Loud 30.10.1888; Bíró, hermano György, patente 15.06.1938, Argentina 1943: https://en.wikipedia.org/wiki/Ballpoint_pen</p>
+    <p>La bolita que rueda actúa como un tapón continuo, la tinta no se escapa; la bolita en su asiento recoge tinta de la carga: https://dayspringpens.com/blogs/the-jotted-line/how-do-ballpoint-pens-work</p>
+    <p>La bolita lleva la tinta al otro lado y la deja en el papel: https://www.iit.edu/news/wetting-ball-improving-ballpoint-performance</p>
+    <p>El agujero trasero de la carga deja entrar aire; tinta espesa en reposo, más líquida cuando la bolita gira: https://patents.google.com/patent/US5984559A/en</p>
+    <p>Si no entra aire en el sitio de la tinta gastada, baja la presión en la carga y la tinta deja de fluir; el agujero iguala la presión: https://nowiknow.com/the-hole-truth-about-ballpoint-pens/</p>
+    <p>BIC Cristal: bolita de 1 mm, lanzamiento en 1950, el agujero del cuerpo iguala la presión, 100 000 millones de unidades en septiembre de 2006: https://en.wikipedia.org/wiki/Bic_Cristal</p>
+    <p>Fisher Space Pen: nitrógeno a unos 310 kPa, tinta tixotrópica (espesa en reposo), bolita ajustada con precisión, escribe en cualquier postura, patente 19.05.1965, la NASA y el mito de los millones: https://en.wikipedia.org/wiki/Space_Pen</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const INK="#3D6CB0", BALLC="#CDD2D8";
+const fmt=x=>Number.isInteger(x)?String(x):x.toFixed(1).replace(".",",");
+const dot=(ctx,x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+
+// ---------- haczyk: długopis pisze falę ----------
+const HX0=50, HX1=280, hy=x=>100+22*Math.sin((x-HX0)/22);
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(24,14,312,170,14),"#FBFBFA",6);
+  ctx.strokeStyle="rgba(90,139,200,.18)"; ctx.lineWidth=1; for(let y=40;y<=160;y+=24){ ctx.beginPath(); ctx.moveTo(36,y); ctx.lineTo(324,y); ctx.stroke(); }
+  const xe=HX0+p*(HX1-HX0);
+  if(xe>HX0){ ctx.beginPath(); for(let x=HX0;x<=xe;x+=2) x==HX0?ctx.moveTo(x,hy(x)):ctx.lineTo(x,hy(x)); ctx.lineTo(xe,hy(xe));
+    ctx.strokeStyle=INK; ctx.lineWidth=2.5; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.save(); ctx.translate(xe,hy(xe)); ctx.rotate(Math.asin(.6));
+  emboss(ctx,rr(-8,-88,16,70,6),C.shell,4); emboss(ctx,rr(-8,-50,16,20,4),C.accent,2);
+  const cone=new Path2D(); cone.moveTo(-7,-19); cone.lineTo(7,-19); cone.lineTo(2.5,-3); cone.lineTo(-2.5,-3); cone.closePath(); emboss(ctx,cone,C.metal,2);
+  ctx.beginPath(); ctx.arc(0,-1.5,2.5,0,7); ctx.fillStyle="#8E96A1"; ctx.fill(); ctx.restore(); }
+
+// ---------- kulka w gnieździe (przekrój) ----------
+const B={cx:180,by:188,r:34,pxmm:8,lip:.55};
+function drawBall(cv,d,thin){ const ctx=setup(cv); if(!ctx) return;
+  const {cx,by,r,pxmm,lip}=B, py=by+r, rot=d/0.5, coneY=by+r*lip, a0=Math.asin(lip), hw=r*.95+8;
+  // status
+  dot(ctx,20,12,thin?C.bad:C.ok); text(ctx,(thin?"Tinta líquida: gotea":"Tinta espesa: no gotea").toUpperCase(),30,12,{weight:700});
+  text(ctx,`LÍNEA: ${fmt(d)} MM`,346,12,{weight:700,align:"right"});
+  // wkład z tuszem
+  emboss(ctx,rr(124,26,112,96,10),C.shell,5); ctx.fillStyle=INK; ctx.fill(rr(136,26,88,96,3));
+  // oprawka (metal) z gniazdem
+  const cone=new Path2D(); cone.moveTo(126,116); cone.lineTo(234,116); cone.lineTo(cx+hw,coneY); cone.lineTo(cx-hw,coneY); cone.closePath();
+  emboss(ctx,cone,C.metal,4);
+  ctx.save(); ctx.clip(cone); ctx.fillStyle=INK; ctx.fillRect(cx-14,110,28,by-r-100);
+  ctx.beginPath(); ctx.arc(cx,by,r+3,0,7); ctx.fill(); ctx.restore();
+  // kulka
+  const ball=new Path2D(); ball.arc(cx,by,r,0,7); emboss(ctx,ball,BALLC,3);
+  ctx.save(); ctx.clip(ball); ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.lineCap="round";
+  for(let k=0;k<3;k++){ const a=rot+k*2*Math.PI/3; ctx.beginPath(); ctx.moveTo(cx,by); ctx.lineTo(cx+Math.cos(a)*(r-9),by+Math.sin(a)*(r-9)); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(cx+Math.cos(rot)*(r-9),by+Math.sin(rot)*(r-9),4,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); ctx.restore();
+  // tusz wyniesiony na odsłoniętej części kulki
+  if(rot>0){ const e=a0+rot; ctx.lineCap="butt";
+    ctx.beginPath(); ctx.arc(cx,by,r-1.5,a0,Math.min(e,Math.PI/2)); ctx.strokeStyle=INK; ctx.lineWidth=4; ctx.stroke();
+    if(e>Math.PI/2){ ctx.beginPath(); ctx.arc(cx,by,r-1,Math.PI/2,Math.min(e,Math.PI-a0)); ctx.strokeStyle="rgba(61,108,176,.55)"; ctx.lineWidth=1.6; ctx.stroke(); } }
+  // kartka
+  ctx.fillStyle="#fff"; ctx.fill(rr(14,py,332,12,2));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=1; for(let k=0;k<12;k++){ const x=14+(((k*30-d*pxmm)%330)+330)%330; if(x>18&&x<342){ ctx.beginPath(); ctx.moveTo(x,py+4); ctx.lineTo(x,py+9); ctx.stroke(); } }
+  const len=Math.min(d*pxmm,cx-16); ctx.fillStyle=INK;
+  if(len>0) ctx.fillRect(cx-len,py-(thin?4.5:2.5),len,thin?5:3);
+  if(thin){ for(const s of [-1,1]){ const dx=cx+s*(r*Math.cos(a0)+1); const drop=new Path2D(); drop.ellipse(dx,coneY+6,3.5,6,0,0,7); ctx.fill(drop); }
+    const pud=new Path2D(); pud.ellipse(cx,py-2,22,4,0,0,7); ctx.fill(pud); }
+  if(d>0){ arrow(ctx,120,py+26,64,py+26,C.sub,1.6); text(ctx,"papel a la izquierda",130,py+26,{size:12,color:C.sub}); }
+  // widok z góry
+  const y0=268; inset(ctx,14,y0,332,66,12); text(ctx,"DESDE ARRIBA",26,y0+14,{size:12,weight:700,color:C.sub});
+  ctx.fillStyle="#fff"; ctx.fill(rr(26,y0+26,308,30,4)); const ly=y0+41, len2=Math.min(d*pxmm,cx-34);
+  if(len2>0){ ctx.beginPath(); ctx.moveTo(cx-len2,ly); ctx.lineTo(cx,ly); ctx.strokeStyle=INK; ctx.lineWidth=thin?8:3; ctx.lineCap="round"; ctx.stroke(); }
+  if(thin){ ctx.fillStyle=INK; for(let x=cx;x>=cx-len2;x-=34){ ctx.beginPath(); ctx.arc(x,ly+(x==cx?0:2),x==cx?9:6,0,7); ctx.fill(); } }
+  ctx.beginPath(); ctx.arc(cx,ly,6,0,7); ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.5; ctx.stroke();
+  // podpisy
+  callout(ctx,"Carga con tinta",64,52,140,70);
+  callout(ctx,"Asiento",298,118,224,160);
+  callout(ctx,"Bolita",298,170,cx+r-6,by+14);
+}
+
+// ---------- długopis pod kątem ----------
+const G={cx:180,cy:165,LI:120,tipIn:84};
+function gravState(deg,press){ return press||deg<=95?0:deg<=130?1:2; }
+function drawGrav(cv,deg,press){ const ctx=setup(cv); if(!ctx) return; const {cx,cy,LI,tipIn}=G;
+  const gap=press?0:Math.max(0,Math.min(1,(deg-95)/60))*78, st=gravState(deg,press);
+  dot(ctx,20,14,[C.ok,C.hot,C.bad][st]);
+  text(ctx,["Escribe: la tinta llega","Aún escribe un poco","No escribe: no llega"][st].toUpperCase(),30,14,{weight:700});
+  arrow(ctx,334,30,334,66,C.sub,2); text(ctx,"Gravedad",350,84,{align:"right",color:C.sub});
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(-deg*Math.PI/180);
+  emboss(ctx,rr(-16,-120,32,208,10),C.shell,5);
+  const cone=new Path2D(); cone.moveTo(-15,86); cone.lineTo(15,86); cone.lineTo(5,110); cone.lineTo(-5,110); cone.closePath(); emboss(ctx,cone,C.metal,3);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(-7,-114,14,198,4));
+  ctx.fillStyle=gap==0?INK:C.cavity; ctx.fillRect(-2,84,4,26);
+  ctx.fillStyle=INK; ctx.fill(rr(-7,tipIn-gap-LI,14,LI,3));
+  if(press){ const g0=-108, g1=tipIn-LI; ctx.fillStyle="rgba(90,139,200,.2)"; ctx.fillRect(-7,g0,14,g1-g0);
+    ctx.fillStyle=C.accent; for(let y=g0+6,i=0;y<g1-4;y+=10,i++){ ctx.beginPath(); ctx.arc(i%2?3:-3,y,1.6,0,7); ctx.fill(); }
+    emboss(ctx,rr(-9,-120,18,12,3),C.darkpart,2); }
+  else { ctx.fillStyle=C.bg; ctx.fill(rr(-4,-122,8,10,2)); }
+  ctx.beginPath(); ctx.arc(0,114,5,0,7); ctx.fillStyle="#8E96A1"; ctx.fill();
+  if(st==0){ ctx.beginPath(); ctx.arc(0,114,5,Math.PI*.15,Math.PI*.85); ctx.strokeStyle=INK; ctx.lineWidth=2; ctx.stroke(); }
+  ctx.restore();
+  // legenda
+  const sw=(x,col,lab)=>{ ctx.fillStyle=col; ctx.fill(rr(x,302,12,12,3)); text(ctx,lab,x+18,308,{size:12,color:C.sub}); };
+  sw(20,INK,"Tinta"); sw(92,C.cavity,"Aire"); if(press) sw(196,"rgba(90,139,200,.45)","Gas a presión");
+  return st; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ const t=((now-t0)/1000)%5.5; drawHook(cv,Math.min(1,t/4)); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,.75); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+const slBall=document.getElementById("sl-ball"); let lastTurn=0;
+const thinInk=K.toggle("tg-thin",["Poner tinta líquida","Volver a la tinta espesa"],()=>updBall());
+function updBall(){ const d=slBall.value/10, thin=thinInk(), turns=d/Math.PI;
+  document.getElementById("ro-ball").textContent=d==0?"Recorrido: 0 mm":`Recorrido: ${fmt(d)} mm · ${turns.toFixed(1).replace(".",",")} vueltas`;
+  drawBall(document.getElementById("cv-ball"),d,thin);
+  const n=Math.floor(turns); if(n!=lastTurn){ haptic("selection"); lastTurn=n; }
+  document.getElementById("tx-ball").textContent = thin
+    ? "La tinta líquida se cuela junto a la bolita incluso con el boli quieto. Salen borrones y la línea es gruesa y corrida. Por eso la tinta del boli es espesa."
+    : d==0 ? "Desliza el papel con el dedo hacia la izquierda. En el dibujo el boli está quieto y el papel pasa por debajo hacia la izquierda, como si el boli fuera a la derecha. La bolita mide aquí 1 mm."
+    : turns<1 ? "La bolita gira en su asiento. Su parte trasera roza la tinta de la carga y la saca fuera, un poco como un desodorante de bola."
+    : "En cada vuelta, una bolita de 1 mm recorre unos 3,1 mm, que es su perímetro. Por detrás recoge tinta y por delante la deja en el papel."; }
+const tapThin=()=>document.getElementById("tg-thin").click();
+K.hot("cv-ball",[{x:14,y:206,w:332,h:50,hides:["sl-ball"],hint:"Desliza el papel",drag:{slider:"sl-ball",axis:"x",invert:true}},{x:14,y:268,w:332,h:66,drag:{slider:"sl-ball",axis:"x",invert:true}},{x:120,y:22,w:120,h:100,hides:["tg-thin"],hint:"Toca la carga",tap:tapThin}]);
+K.bind("sl-ball",updBall); K.onShow["s-ball"]=updBall;
+
+const slGrav=document.getElementById("sl-grav"); let lastSt=0;
+const pressed=K.toggle("tg-press",["Poner carga a presión","Volver a la carga normal"],()=>updGrav());
+function updGrav(){ const deg=+slGrav.value, press=pressed();
+  document.getElementById("ro-grav").textContent=`Ángulo con la vertical: ${deg}°`+(deg==0?" · abajo":deg==90?" · horizontal":deg==180?" · arriba":"");
+  const st=drawGrav(document.getElementById("cv-grav"),deg,press); if(st===undefined) return;
+  if(st!=lastSt) haptic("selection"); lastSt=st;
+  document.getElementById("tx-grav").textContent = press
+    ? "La carga a presión está cerrada herméticamente. El gas empuja la tinta hacia la bolita, así que el boli escribe en cualquier postura, incluso boca abajo."
+    : deg==0 ? "La gravedad tira de la tinta espesa hacia abajo por la carga, directa a la bolita. Gira el boli con el dedo, agarrándolo por la punta de la bolita."
+    : deg<=60 ? "La gravedad tira de la tinta espesa hacia abajo por la carga, directa a la bolita. La bolita siempre tiene con qué escribir."
+    : deg<=95 ? "La tinta sigue junto a la bolita, así que el boli escribe. Pero la gravedad ya no le ayuda."
+    : deg<=130 ? "La punta está más alta que la tinta. La bolita gasta el resto y no llega más. Enseguida la línea empezará a cortarse."
+    : "La gravedad aleja la tinta de la bolita. Cuando la bolita gasta lo que llevaba, el boli deja de escribir. Basta con poner la punta hacia abajo."; }
+K.hot("cv-grav",[{x:130,y:30,w:50,h:100,hides:["tg-press"],hint:"Toca la carga",tap:()=>document.getElementById("tg-press").click()},{x:186,y:30,w:150,h:262,hides:["sl-grav"],hint:"Gira el boli",drag:{slider:"sl-grav",axis:"rot",cx:180,cy:165,a0:90,a1:-90}}]);
+K.bind("sl-grav",updGrav); K.onShow["s-gravity"]=updGrav;
+
+K.start();
+</script>
+</body></html>

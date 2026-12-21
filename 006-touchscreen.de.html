@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Der Touchscreen</title>
+<script type="application/json" id="meta">{"number":6,"slug":"touchscreen","title":{"pl":"Ekran dotykowy","en":"Touchscreen","de":"Der Touchscreen"},"release_date":"2026-12-06","icon":"hand.tap.fill","category":"Elektronik","tell":"Der Touchscreen deines Handys weiß höchstwahrscheinlich nicht, wie fest du drückst."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #006 · Elektronik</p>
+  <h1>Woher weiß das Handy, wo dein Finger ist?</h1>
+  <p>Unter dem Glas des Displays gibt es keine Tasten. Trotzdem trifft das Handy einen kleinen Buchstaben auf der Tastatur, obwohl die Fingerkuppe breiter ist.</p>
+  <p>Eine Stiftkappe aus Plastik dagegen bewirkt gar nichts, selbst wenn du fest drückst.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Handy, dessen Display ein Finger berührt"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Ein normales Handydisplay reagiert auf den Finger, auf Plastik aber nicht. Was spürt es eigentlich?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Wie stark sich das Glas unter dem Finger biegt</button>
+    <button class="opt" data-i="1">Wie der Finger das elektrische Feld unter dem Glas verändert</button>
+    <button class="opt" data-i="2">Den Schatten des Fingers, mit kleinen Lichtsensoren</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Messung unter dem Glas darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-grid" hidden>
+  <h2>Unter dem Glas liegt ein unsichtbares Gitter</h2>
+  <p>Unter der Scheibe liegen dünne Streifen, die Strom leiten. Das sind Elektroden. Meist bestehen sie aus Indiumzinnoxid (kurz ITO). Dieses Material leitet Strom und ist dabei durchsichtig, es verdeckt also das Bild nicht.</p>
+  <p>Die einen Streifen laufen waagerecht (Zeilen), die anderen senkrecht (Spalten). Wo sie sich kreuzen, entsteht ein Messpunkt.</p>
+  <div class="card"><canvas id="cv-grid" data-h="0.8" aria-label="Gitter aus Zeilen und Spalten unter dem Glas, Zeile für Zeile geprüft"></canvas></div>
+  <p>Ein kleiner Chip, der Controller, prüft die Punkte Zeile für Zeile, viele Male pro Sekunde. Das iPhone X macht das zum Beispiel 120-mal pro Sekunde.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-field" hidden>
+  <h2>Der Finger zapft das Feld an</h2>
+  <p>Der Controller schickt schnelle Spannungsimpulse auf eine Zeile. Das elektrische Feld überträgt einen Teil davon auf die Spalte. Wie viel ankommt, hängt von der Kapazität ab: also davon, wie stark sich die beiden Elektroden durch das Feld „spüren“.</p>
+  <p>Der Körper enthält viel Wasser und leitet Strom. Ein Finger nah am Glas nimmt einen Teil des Feldes auf, also kommt weniger in der Spalte an. Die Kapazität an diesem Punkt sinkt. Diesen Rückgang erkennt der Controller.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Beweg den Finger in der Zeichnung und schau, wie er das Feld anzapft." data-no="Dein Tipp: „{typ}“. Das Display misst keinen Druck und schaut den Finger nicht an. Es misst, wie der Finger das elektrische Feld zwischen den Elektroden verändert. Sieh es dir in der Zeichnung an."></div>
+  <div class="card"><canvas id="cv-field" data-h="1.0" aria-label="Schnitt durch das Display: Feld zwischen Zeile und Spalte, Finger über dem Glas"></canvas></div>
+  <div class="center"><span class="readout" id="ro-field">Finger 6 mm über dem Glas</span></div>
+  <input type="range" id="sl-field" min="0" max="10" step="0.5" value="6" aria-label="Abstand des Fingers zum Glas">
+  <div class="scale"><span>am Glas</span><span>5 mm</span><span>10 mm</span></div>
+  <button class="chip" id="tg-stylus" aria-pressed="false">Plastikstift statt Finger</button>
+  <p class="sub" id="tx-field" style="margin-top:12px;min-height:6em">Zieh den Finger in der Zeichnung nach unten zum Glas.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-map" hidden>
+  <h2>Die Signalkarte</h2>
+  <p>Nach jedem Durchlauf durchs Gitter hat der Controller eine Karte: eine Zahl für jeden Punkt. Der Finger verändert das Signal am stärksten im Punkt direkt darunter, in den Nachbarpunkten schwächer.</p>
+  <p>Den Berührungsort berechnet der Controller aus mehreren benachbarten Punkten, ein bisschen wie einen Schwerpunkt. Deshalb ist das Ergebnis genauer als der Gitterabstand, der meist einige Millimeter beträgt.</p>
+  <div class="card"><canvas id="cv-map" data-h="0.86" aria-label="Signalkarte an den Gitterpunkten und berechneter Berührungspunkt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-map">Finger: 8 mm von links</span></div>
+  <input type="range" id="sl-map" min="1" max="24" step="0.5" value="8" aria-label="Position des Fingers über dem Gitter">
+  <div class="scale"><span>1 mm</span><span>12 mm</span><span>24 mm</span></div>
+  <button class="chip" id="tg-two" aria-pressed="false">Zweiten Finger dazu</button>
+  <p class="sub" id="tx-map" style="margin-top:12px;min-height:6em">Zieh den Kreis (den Finger in der Zeichnung) zur Seite und beobachte die Zahlen.</p>
+  <details><summary>Mehr dazu: warum das Gitter nicht dichter ist</summary><div>
+    <p>Den Abstand der Elektroden wählt man passend zur Größe der Fingerkuppe. Beim Entwurf nimmt man meist etwa die halbe Breite der Kuppe, also rund 5–7 mm.</p>
+    <p>Ein dichteres Gitter brächte wenig, weil die Position ohnehin aus mehreren Punkten berechnet wird. Dafür bräuchte es mehr Leitungen und mehr Messungen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-trouble" hidden>
+  <h2>Plastik und nasses Display</h2>
+  <p>Plastik leitet keinen Strom. Das Feld geht fast so hindurch, als wäre es nicht da, deshalb sieht der Controller keine Veränderung. Stifte für solche Displays haben einen leitenden Schaft und eine weiche, leitende Spitze. Sie wirken wie eine Verlängerung des Fingers.</p>
+  <p>Auch Wasser leitet Strom. Regentropfen oder Schweiß können eine zusätzliche Verbindung zwischen den Elektroden schaffen. Der Controller sieht dann eine ähnliche Veränderung wie beim Finger. Das Display „klickt“ von selbst oder verpasst die echte Berührung.</p>
+  <details><summary>Mehr dazu: zwei Messverfahren</summary><div>
+    <p>Die Messung aus dieser Lektion prüft jede Kreuzung von Zeile und Spalte. Sie erkennt mehrere Finger gleichzeitig gut, verwechselt aber leicht Tropfen mit Berührungen.</p>
+    <p>Das zweite Verfahren misst jede Elektrode einzeln: wie viel Feld von ihr zu Dingen abfließt, die mit der Umgebung verbunden sind, etwa zu deinem Körper. Ein Tropfen auf dem Glas ist mit nichts verbunden, deshalb sieht diese Messung ihn kaum. Dafür kommt sie mit mehreren Fingern schlecht zurecht. Darum nutzt man in Handys beide.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie ein Touchscreen funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Die Stiftkappe</h2>
+  <p>Du tippst mit einer Stiftkappe aus Plastik aufs Display und drückst fest. Was macht das Handy?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nichts: Plastik zapft das Feld nicht an</button>
+    <button class="opt">Es reagiert, weil der Druck stark ist</button>
+    <button class="opt">Es reagiert, aber an der falschen Stelle</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Display misst keinen Druck. Plastik leitet keinen Strom, also ändert sich das Feld zwischen den Elektroden fast nicht." data-no="Das Display misst nicht den Druck, sondern die Veränderung des Feldes. Plastik leitet keinen Strom und zapft das Feld nicht an, also sieht der Controller nichts."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Regen auf dem Display</h2>
+  <p>Ein paar Regentropfen sind aufs Display gefallen. Das Handy scrollt von selbst. Was passiert da?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Kaltes Wasser verformt das Glas</button>
+    <button class="opt">Die Tropfen leiten und verändern das Feld</button>
+    <button class="opt">Das Wasser verdeckt das Bild</button>
+  </div>
+  <div class="fb" hidden data-ok="Wasser leitet Strom, also verändern die Tropfen das Feld zwischen den Elektroden ähnlich wie ein Finger. Der Controller kann sie für eine Berührung halten." data-no="Das Display schaut nicht auf das Bild und spürt keine Verformung des Glases. Wasser leitet Strom und verändert das Feld zwischen den Elektroden ähnlich wie ein Finger."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Zwischen den Punkten</h2>
+  <p>Der Finger berührt das Glas genau in der Mitte zwischen vier Kreuzungen des Gitters. Was macht der Controller?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er wählt die nächste Kreuzung</button>
+    <button class="opt">Er bemerkt nichts, weil er dort nicht misst</button>
+    <button class="opt">Er berechnet die Mitte aus den Nachbarsignalen</button>
+  </div>
+  <div class="fb" hidden data-ok="Die vier Nachbarpunkte bekommen ein ähnlich starkes Signal. Aus dem Vergleich ergibt sich die Mitte dazwischen, also die echte Position des Fingers." data-no="Der Finger verändert das Signal an mehreren Nachbarpunkten zugleich. Der Controller vergleicht sie und berechnet die Position genauer als der Gitterabstand."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Zwei Finger</h2>
+  <p>Du ziehst zwei Finger auseinander, um ein Foto zu vergrößern. Woher weiß das Handy, wo jeder von ihnen ist?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Auf der Karte entstehen zwei getrennte Signalhügel</button>
+    <button class="opt">Es berechnet einen Punkt mitten zwischen den Fingern</button>
+    <button class="opt">Den zweiten Finger spürt ein eigener Sensor</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Controller misst jede Kreuzung einzeln. Zwei Finger verändern das Signal an zwei Stellen, und die Mitte jedes Hügels wird einzeln berechnet." data-no="Es gibt keinen eigenen Sensor und auch nicht nur einen Punkt. Jede Kreuzung wird einzeln gemessen, deshalb ergeben zwei Finger zwei Hügel auf der Karte."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Finger knapp über dem Glas</h2>
+  <p>Du hältst den Finger ein paar Millimeter über das Display, ohne es zu berühren. Was sieht der Controller?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nichts, solange der Finger das Glas nicht berührt</button>
+    <button class="opt">Eine volle Berührung, weil der Finger nah ist</button>
+    <button class="opt">Eine schwache Änderung unter der Berührschwelle</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Feld reicht ein wenig über das Glas hinaus, deshalb verändert es schon ein naher Finger. Die Änderung ist aber klein und bleibt unter der Berührschwelle." data-no="Das Feld reicht ein wenig über das Glas hinaus, also verändert der Finger es schon vor der Berührung. Je näher, desto größer die Änderung. Als Berührung zählt erst, was über der Schwelle liegt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Den ersten Touchscreen, den man mit dem Finger bediente, beschrieb 1965 Eric Johnson vom britischen Royal Radar Establishment. Er funktionierte nach demselben Prinzip wie das Display deines Handys: Er maß die Kapazität.</p>
+  <p>Ein paar Jahre später bauten Ingenieure am CERN einen durchsichtigen Touchscreen. Er wurde ab 1973 eingesetzt.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Der Touchscreen hat vor dir keine Geheimnisse mehr."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Unter dem Glas liegt ein durchsichtiges Elektrodengitter (z. B. aus ITO): Zeilen und Spalten. Der Controller misst jede Kreuzung viele Male pro Sekunde.</li>
+    <li>Der Finger leitet Strom und nimmt einen Teil des Feldes auf, deshalb sinkt die Kapazität an den Punkten in der Nähe. Das Display misst keinen Druck, und Plastik zapft das Feld nicht an.</li>
+    <li>Das Feld reicht ein wenig über das Glas hinaus. Ein Finger knapp über dem Display ergibt eine schwache Änderung, als Berührung zählt erst, was über der Schwelle liegt.</li>
+    <li>Der Berührungsort wird aus mehreren Nachbarpunkten berechnet, genauer als der Gitterabstand. Zwei Finger sind zwei Hügel auf der Karte.</li>
+    <li>Auch Wasser leitet Strom, deshalb können Tropfen eine Berührung vortäuschen.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Aufbau des kapazitiven Displays, ITO, Gitter aus Zeilen und Spalten, Finger verändert Feld und Kapazität, Multitouch, Erkennen des Fingers knapp über dem Glas, leitende Stifte, Johnson 1965 und CERN 1973: en.wikipedia.org/wiki/Touchscreen</p>
+    <p>ITO als durchsichtiger Leiter: en.wikipedia.org/wiki/Indium_tin_oxide</p>
+    <p>120 Berührungsmessungen pro Sekunde beim iPhone X: macworld.com/article/3235709/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html</p>
+    <p>Position aus mehreren Nachbarpunkten berechnet, genauer als der Elektrodenabstand: Patent US20100097329A1 (patents.google.com/patent/US20100097329A1)</p>
+    <p>Elektrodenabstand etwa 5–7 mm, halbe Breite der Fingerkuppe: Patent US9116582B2 (patents.google.com/patent/US9116582B2); Texas Instruments, CapTIvate trackpad electrode design (e2e.ti.com)</p>
+    <p>Wasser und Touchscreen, zwei Messverfahren: popsci.com/why-does-drop-water-confuse-my-touchscreen; aip.org/inside-science/why-does-water-confuse-my-touch-screen</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const FINGER="#E9C9AE", NAIL="#F6E9DD";
+const fmt=v=>(Math.round(v*10)/10).toString().replace(".",",");
+
+// ---------- haczyk: telefon i stuknięcia ----------
+const TAPS=[[152,62],[206,98],[162,146],[212,168]];
+function drawFinger(ctx,x,y,ang,len=150){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  emboss(ctx,rr(-16,-4,32,len,16),FINGER,4); ctx.fillStyle=NAIL; ctx.fill(rr(-10,8,20,22,8)); ctx.restore(); }
+function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  emboss(ctx,rr(110,8,140,200,24),C.shell,7); ctx.fillStyle="#3A4350"; ctx.fill(rr(119,20,122,176,14));
+  for(let r=0;r<4;r++) for(let c=0;c<3;c++){ ctx.fillStyle="rgba(255,255,255,.18)"; ctx.fill(rr(132+c*34,34+r*36,24,24,6)); }
+  const per=1400, k=Math.floor(t/per)%TAPS.length, p=(t%per)/per, [x,y]=TAPS[k];
+  if(p<.7){ const q=p/.7; ctx.beginPath(); ctx.arc(x,y,5+q*20,0,7); ctx.strokeStyle=`rgba(90,139,200,${1-q})`; ctx.lineWidth=3; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x,y,5,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  drawFinger(ctx,x+10,y+14,-0.5); }
+
+// ---------- siatka: rząd po rzędzie ----------
+const GRID={x:30,y:34,w:180,h:216,cols:6,rows:8};
+function drawGrid(cv,active){ const ctx=setup(cv); if(!ctx) return; const g=GRID, cw=g.w/g.cols, rh=g.h/g.rows;
+  text(ctx,"Spalten: senkrecht",g.x+g.w/2,14,{align:"center",color:C.sub});
+  inset(ctx,g.x-8,g.y-8,g.w+16,g.h+16,12);
+  for(let j=0;j<g.rows;j++){ const y=g.y+(j+.5)*rh; ctx.fillStyle=j==active?C.accent:"rgba(169,174,182,.55)"; ctx.fill(rr(g.x,y-3,g.w,6,3)); }
+  for(let i=0;i<g.cols;i++){ const x=g.x+(i+.5)*cw; ctx.fillStyle="rgba(120,130,145,.35)"; ctx.fill(rr(x-3,g.y,6,g.h,3)); }
+  const ay=g.y+(active+.5)*rh;
+  for(let i=0;i<g.cols;i++){ const x=g.x+(i+.5)*cw; ctx.beginPath(); ctx.arc(x,ay,6,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke(); }
+  arrow(ctx,g.x+g.w+34,ay,g.x+g.w+10,ay,C.accent);
+  text(ctx,"Zeile sendet",g.x+g.w+40,ay,{color:C.ink});
+  text(ctx,"Kreise: Messpunkte dieser Zeile",180,276,{align:"center",color:C.sub}); }
+
+// ---------- przekrój: pole między rzędem a kolumną ----------
+const F={GT:196,GB:212,EY:222,DY:236,TX:120,RX:240,MM:10,ARCS:[14,28,44,62,82,104],TH:.9};
+const fieldSignal=(d,stylus)=>stylus?0:Math.max(0,1-d/8)**2;
+function drawField(cv,d,stylus){ const ctx=setup(cv); if(!ctx) return; const s=fieldSignal(d,stylus), touch=s>=F.TH, FB=F.GT-d*F.MM;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=touch?C.ok:C.edge; ctx.fill();
+  text(ctx,(touch?"Berührung":"Keine Berührung").toUpperCase(),30,14,{weight:700});
+  text(ctx,"ANSCHAUUNGSMODELL",342,14,{weight:700,align:"right",color:C.sub});
+  // wyświetlacz i elektrody
+  ctx.fillStyle="#3A4350"; ctx.fill(rr(16,F.DY,328,18,4)); text(ctx,"Display",28,F.DY+9,{size:12,color:"#C9D0D9"});
+  emboss(ctx,rr(F.TX-22,F.EY-4,44,8,3),touch?C.accent:"#8FA6C2",2); emboss(ctx,rr(F.RX-22,F.EY-4,44,8,3),"#8FA6C2",2);
+  const holder=!stylus;
+  if(stylus){ ctx.save(); ctx.beginPath(); ctx.rect(0,28,360,F.GT); ctx.clip(); ctx.globalAlpha=.9; emboss(ctx,rr(166,FB-220,28,220,12),"#C3C9D1",3); ctx.restore(); }
+  // linie pola
+  F.ARCS.forEach(h=>{ const top=F.EY-h, taken=holder&&top<FB; ctx.beginPath(); ctx.ellipse(180,F.EY,60,h,0,Math.PI,2*Math.PI);
+    ctx.strokeStyle=taken?"rgba(94,104,118,.45)":C.accent; ctx.lineWidth=taken?1.5:2; ctx.setLineDash(taken?[4,4]:[]); ctx.stroke(); ctx.setLineDash([]); });
+  // szkło
+  ctx.fillStyle="rgba(191,214,238,.45)"; ctx.fill(rr(16,F.GT,328,F.GB-F.GT,3)); ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.stroke(rr(16,F.GT,328,F.GB-F.GT,3));
+  text(ctx,"Glas",28,(F.GT+F.GB)/2,{size:12,color:C.sub});
+  // palec
+  if(holder){ ctx.save(); ctx.beginPath(); ctx.rect(0,28,360,F.GT); ctx.clip();
+    const fp=new Path2D(); fp.roundRect(110,FB-240,140,240,[0,0,50,50]); emboss(ctx,fp,FINGER,5); ctx.restore(); }
+  // odległość
+  if(d>=2){ arrow(ctx,290,FB+2,290,F.GT-2,C.sub,1.5); arrow(ctx,290,F.GT-2,290,FB+2,C.sub,1.5); text(ctx,fmt(d)+" mm",298,(FB+F.GT)/2,{color:C.sub}); }
+  callout(ctx,"Zeile: sendet",F.TX,276,F.TX,F.EY+5); callout(ctx,"Spalte: empfängt",F.RX,276,F.RX,F.EY+5);
+  // panel sygnału
+  const y0=292; inset(ctx,8,y0,344,60,14);
+  text(ctx,`SIGNALÄNDERUNG: ${Math.round(s*100)}%`,22,y0+16,{weight:700,color:C.sub});
+  text(ctx,"Berührschwelle",338,y0+16,{align:"right",color:C.sub,size:12});
+  const bx=22,bw=316,by=y0+32; ctx.fillStyle="rgba(169,174,182,.45)"; ctx.fill(rr(bx,by,bw,14,7));
+  if(s>0.005){ ctx.fillStyle=touch?C.ok:C.accent; ctx.fill(rr(bx,by,Math.max(14,bw*s),14,7)); }
+  const tx=bx+bw*F.TH; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+18); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  return {s,touch}; }
+
+// ---------- mapa sygnałów ----------
+const M={x0:72,y0:46,P:44,cols:6,rows:5,mm:5,sig:3,y1:6.5,f2:[21,17]};
+const mx=x=>M.x0+x/M.mm*M.P, my=y=>M.y0+y/M.mm*M.P;
+function mapValues(fingers){ const v=[]; for(let j=0;j<M.rows;j++){ v.push([]); for(let i=0;i<M.cols;i++){ let s=0;
+  for(const [fx,fy] of fingers){ const dx=i*M.mm-fx, dy=j*M.mm-fy; s+=Math.exp(-(dx*dx+dy*dy)/(2*M.sig*M.sig)); } v[j].push(Math.min(1,s)); } } return v; }
+function peaks(v){ const out=[];
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const c=v[j][i]; if(c<.3) continue; let best=true;
+    for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ if(!a&&!b) continue; const jj=j+b, ii=i+a; if(jj<0||ii<0||jj>=M.rows||ii>=M.cols) continue;
+      const n=v[jj][ii]; if(n>c||(n==c&&(b<0||(b==0&&a<0)))) best=false; }
+    if(!best) continue; let sw=0,sx=0,sy=0;
+    for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ const jj=j+b, ii=i+a; if(jj<0||ii<0||jj>=M.rows||ii>=M.cols) continue; const w=v[jj][ii]; sw+=w; sx+=w*ii*M.mm; sy+=w*jj*M.mm; }
+    out.push([sx/sw,sy/sw]); }
+  return out; }
+function drawMap(cv,x,two){ const ctx=setup(cv); if(!ctx) return; const fingers=[[x,M.y1]]; if(two) fingers.push(M.f2);
+  const v=mapValues(fingers), pk=peaks(v), W=(M.cols-1)*M.P, H=(M.rows-1)*M.P;
+  inset(ctx,M.x0-30,M.y0-30,W+60,H+60,14);
+  for(let i=0;i<M.cols;i++){ text(ctx,"S"+(i+1),mx(i*M.mm),M.y0-38,{size:12,align:"center",color:C.sub}); ctx.fillStyle="rgba(120,130,145,.3)"; ctx.fillRect(mx(i*M.mm)-2,M.y0-22,4,H+44); }
+  for(let j=0;j<M.rows;j++){ text(ctx,"R"+(j+1),M.x0-44,my(j*M.mm),{size:12,align:"center",color:C.sub}); ctx.fillStyle="rgba(169,174,182,.45)"; ctx.fillRect(M.x0-22,my(j*M.mm)-2,W+44,4); }
+  for(const [fx,fy] of fingers){ ctx.beginPath(); ctx.arc(mx(fx),my(fy),26,0,7); ctx.fillStyle="rgba(233,201,174,.55)"; ctx.fill(); ctx.setLineDash([5,4]); ctx.strokeStyle="#B8763F"; ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]); }
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const s=v[j][i], cx=mx(i*M.mm), cy=my(j*M.mm), p=rr(cx-16,cy-16,32,32,8);
+    ctx.fillStyle="#fff"; ctx.fill(p); ctx.fillStyle=`rgba(90,139,200,${s})`; ctx.fill(p); }
+  for(const [px,py] of pk){ const X=mx(px), Y=my(py); ctx.beginPath(); ctx.arc(X,Y,13,0,7); ctx.strokeStyle="#fff"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.stroke(); }
+  for(let j=0;j<M.rows;j++) for(let i=0;i<M.cols;i++){ const s=v[j][i];
+    text(ctx,String(Math.round(s*99)),mx(i*M.mm),my(j*M.mm)+1,{size:12,weight:700,mono:true,align:"center",color:s>.55?"#fff":C.ink}); }
+  // legenda i wynik
+  const ly=M.y0+H+48; ctx.beginPath(); ctx.arc(28,ly,7,0,7); ctx.fillStyle="rgba(233,201,174,.55)"; ctx.fill(); ctx.setLineDash([3,3]); ctx.strokeStyle="#B8763F"; ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"Finger",42,ly,{color:C.sub}); ctx.beginPath(); ctx.arc(110,ly,6,0,7); ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.stroke();
+  text(ctx,"berechneter Punkt",122,ly,{color:C.sub}); text(ctx,"Gitter alle 5 mm",342,ly,{align:"right",color:C.sub});
+  const first=pk.reduce((b,p)=>!b||Math.hypot(p[0]-x,p[1]-M.y1)<Math.hypot(b[0]-x,b[1]-M.y1)?p:b,null);
+  text(ctx,`Finger: ${fmt(x)} mm · berechnet: ${first?fmt(first[0]):"?"} mm`,180,ly+26,{align:"center",weight:700});
+  return {n:pk.length}; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  if(K.reduced()){ drawHook(cv,400); return; }
+  const loop=now=>{ drawHook(cv,now-t0); hookRaf=requestAnimationFrame(loop); }; hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let gridTimer=0, gridRow=0;
+K.onShow["s-grid"]=()=>{ const cv=document.getElementById("cv-grid"); clearInterval(gridTimer);
+  if(K.reduced()){ drawGrid(cv,2); return; }
+  drawGrid(cv,gridRow); gridTimer=setInterval(()=>{ gridRow=(gridRow+1)%GRID.rows; drawGrid(cv,gridRow); },450); };
+K.onHide["s-grid"]=()=>clearInterval(gridTimer);
+
+const slField=document.getElementById("sl-field"); let lastTouch=false;
+const isStylus=K.toggle("tg-stylus",["Plastikstift statt Finger","Zurück zum Finger"],()=>updField());
+function updField(){ const d=+slField.value, st=isStylus(), who=st?"Stift":"Finger";
+  document.getElementById("ro-field").textContent=d==0?`${who} am Glas`:`${who} ${fmt(d)} mm über dem Glas`;
+  const r=drawField(document.getElementById("cv-field"),d,st); if(!r) return;
+  if(r.touch&&!lastTouch) haptic("success"); lastTouch=r.touch;
+  document.getElementById("tx-field").textContent = st
+    ? "Plastik leitet keinen Strom. Das Feld geht fast so durch den Stift, als wäre er nicht da, deshalb kommt in der Spalte so viel an wie sonst. Der Controller sieht nichts."
+    : r.touch ? "Der Finger am Glas nimmt viel Feld auf. Die Änderung liegt über der Schwelle, also meldet der Controller: Hier ist eine Berührung."
+    : r.s>0.02 ? "Der Finger ist nah. Der Controller sieht schon eine schwache Änderung, sie ist aber zu klein, um als Berührung zu zählen."
+    : "Der Finger ist weit weg. Fast das ganze Feld der Zeile kommt in der Spalte an, das Signal ändert sich nicht."; }
+K.hot("cv-field",[{x:100,y:28,w:160,h:F.GT-28,drag:{slider:"sl-field",axis:"y",invert:true},tap:()=>document.getElementById("tg-stylus").click(),hides:["sl-field","tg-stylus"],hint:"Finger nach unten"},{x:0,y:0,w:0,h:0,hint:"Finger antippen: Stift"}]);
+K.bind("sl-field",updField); K.onShow["s-field"]=updField;
+
+const slMap=document.getElementById("sl-map"); let lastCol=-1;
+const isTwo=K.toggle("tg-two",["Zweiten Finger dazu","Zweiten Finger weg"],()=>updMap());
+function updMap(){ const x=+slMap.value, two=isTwo();
+  document.getElementById("ro-map").textContent=`Finger: ${fmt(x)} mm von links`;
+  const r=drawMap(document.getElementById("cv-map"),x,two); if(!r) return;
+  const col=Math.round(x/M.mm); if(lastCol>=0&&col!=lastCol) haptic("selection"); lastCol=col;
+  const near=Math.abs(x-col*M.mm)<=0.5, a=Math.floor(x/M.mm)+1;
+  document.getElementById("tx-map").textContent = two
+    ? `Zwei Finger ergeben zwei getrennte Hügel auf der Karte. Der Controller berechnet die Mitte jedes Hügels einzeln. So funktioniert Multitouch: Er sieht ${r.n==2?"beide Finger":"die Finger"} gleichzeitig.`
+    : near ? `Der Finger ist fast über der Spalte S${col+1}. Der Punkt darunter hat das stärkste Signal, die Nachbarn links und rechts ein schwächeres, ähnlich starkes.`
+    : `Der Finger ist zwischen den Spalten S${a} und S${a+1}. Kein Punkt liegt genau darunter. Der Controller vergleicht die Nachbarsignale und berechnet, wo der Finger wirklich ist.`; }
+K.hot("cv-map",[{x:50,y:72,w:262,h:64,drag:{slider:"sl-map",axis:"x"},hides:["sl-map","tg-two"],hint:"Finger seitlich"},{x:40,y:150,w:280,h:100,tap:()=>document.getElementById("tg-two").click(),hint:"Gitter antippen: 2. Finger"}]);
+K.bind("sl-map",updMap); K.onShow["s-map"]=updMap;
+
+K.start();
+</script>
+</body></html>

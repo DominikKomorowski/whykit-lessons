@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Die Thermoskanne</title>
+<script type="application/json" id="meta">{"number":5,"slug":"thermos","title":{"pl":"Termos","en":"Vacuum flask","de":"Die Thermoskanne"},"release_date":"2026-12-05","icon":"waterbottle.fill","category":"Zuhause","tell":"Die Thermoskanne verliert die meiste Wärme nicht durch die Wände, sondern durch Hals und Verschluss."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #005 · Zuhause</p>
+  <h1>Wie hält eine Thermoskanne ohne Strom warm?</h1>
+  <p>Gieß kochendes Wasser in eine Tasse und in eine Thermoskanne. Nach einer Stunde ist der Tee in der Tasse lauwarm, in der Kanne noch heiß.</p>
+  <p>Die Kanne hat weder Heizung noch Batterie. Und dieselbe Kanne hält auch kalte Limonade lange kalt.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Tasse mit lauwarmem Tee und Thermoskanne mit heißem Tee nach einer Stunde"></canvas></div>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Die Thermoskanne heizt nicht. Sie kann die Wärme nur langsamer entweichen lassen. Was in ihr schafft das am besten?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Eine dicke Schaumstoffschicht unter dem Gehäuse</button>
+    <button class="opt">Ein luftleerer Raum zwischen den Wänden</button>
+    <button class="opt">Eine dicke Stahlwand, die Wärme speichert</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Aufbau der Wände darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-ways" hidden>
+  <h2>Drei Fluchtwege der Wärme</h2>
+  <p>Wärme fließt von selbst nur vom Wärmeren zum Kühleren. Der heiße Tee in der Tasse verliert sie auf drei Arten.</p>
+  <p><b>Wärmeleitung:</b> Schwingende Teilchen stoßen ihre Nachbarn an. So wandert Wärme durch ein Material, etwa durch die Tassenwand.</p>
+  <p><b>Konvektion:</b> Erwärmte Luft und Dampf steigen nach oben und nehmen die Wärme mit.</p>
+  <p><b>Strahlung:</b> Jeder warme Körper sendet unsichtbare Wärmestrahlung aus (Infrarot).</p>
+  <div class="card"><canvas id="cv-ways" data-h="0.86" aria-label="Tasse Tee und drei Pfeile, die zeigen, wie Wärme entweicht"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ways">Tee: 80 °C</span></div>
+  <input type="range" id="sl-ways" min="20" max="95" value="80" step="1" aria-label="Temperatur des Tees">
+  <div class="scale"><span>20 °C (wie das Zimmer)</span><span>95 °C</span></div>
+  <p class="sub" id="tx-ways" style="margin-top:12px;min-height:6em">Wisch auf der Tasse nach oben oder unten und beobachte die Pfeile.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-vacuum" hidden>
+  <h2>Zwischen den Wänden ist keine Luft</h2>
+  <p>Eine Thermoskanne hat zwei Wände, eine in der anderen. Verbunden sind sie nur oben am Hals. Aus dem Spalt dazwischen wurde die Luft abgepumpt.</p>
+  <p>Wärmeleitung und Konvektion brauchen Teilchen: Sie müssen zusammenstoßen oder die Wärme mittragen. Ohne Teilchen sind beide Wege versperrt.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Prüf auf der Zeichnung, wie viel Luft raus muss." data-no="Dein Tipp: „{typ}“. Schaumstoff dämmt ein bisschen, und Stahl leitet Wärme gut. Besser wirkt ein Spalt ohne Luft. Prüf auf der Zeichnung, wie viel Luft raus muss."></div>
+  <div class="card"><canvas id="cv-gap" data-h="0.9" aria-label="Schnitt durch die Wände der Thermoskanne und Luftteilchen im Spalt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-gap">Druck: 1013 hPa</span></div>
+  <input type="range" id="sl-gap" min="0" max="600" value="0" step="1" aria-label="Luft aus dem Spalt abpumpen">
+  <div class="scale"><span>1013 hPa</span><span>1 hPa</span><span>0,001 hPa</span></div>
+  <p class="sub" id="tx-gap" style="margin-top:12px;min-height:6em">Wisch im Spalt nach rechts, um die Luft abzupumpen.</p>
+  <p class="note">hPa (Hektopascal) ist eine Einheit für den Druck. Die Luft um uns hat etwa 1013 hPa.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-mirror" hidden>
+  <h2>Ein Spiegel für die Strahlung</h2>
+  <p>Strahlung braucht keine Teilchen. So kommt die Wärme der Sonne durch den leeren Weltraum zur Erde. Das Vakuum hält sie nicht auf.</p>
+  <p>Deshalb glänzen die Wände auf der Seite zum Spalt: in Glaskannen sind sie versilbert, in Stahlkannen poliert. Eine glänzende Fläche wirft Wärmestrahlung zurück.</p>
+  <div class="card"><canvas id="cv-mirror" data-h="0.84" aria-label="Wärmestrahlung im Spalt mit und ohne Spiegel"></canvas></div>
+  <button class="chip" id="tg-mirror" aria-pressed="false"></button>
+  <p class="sub" id="tx-mirror" style="margin-top:12px;min-height:6em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-neck" hidden>
+  <h2>Die Schwachstelle: Hals und Verschluss</h2>
+  <p>Irgendwo müssen die beiden Wände verbunden sein. Das sind sie am Hals. Dort fließt die Wärme durch das Material selbst, also durch Wärmeleitung.</p>
+  <p>Den Hals verschließt ein Stopfen oder Schraubdeckel. Darunter gibt es kein Vakuum. Deshalb entweicht gerade durch Hals und Verschluss die meiste Wärme.</p>
+  <div class="card"><canvas id="cv-neck" data-h="1.0" aria-label="Schnitt durch die Thermoskanne: Verschluss, Hals, Vakuum und glänzende Wände"></canvas></div>
+  <p>Steht die Kanne offen, steigen Dampf und warme Luft durch die Öffnung nach oben. Dann hat die Konvektion freie Bahn.</p>
+  <details><summary>Mehr dazu: warum die Kanne heiß ausspülen?</summary><div>
+    <p>Die kalte Innenwand nimmt dem Tee zuerst etwas Wärme weg. Spülst du die Kanne vorher heiß aus, ist die Wand schon warm, und der Tee bleibt länger heiß.</p>
+    <p>Bei kalten Getränken ist es umgekehrt: Kühl die Kanne vorher mit Eiswasser.</p>
+  </div></details>
+  <details><summary>Mehr dazu: die Thermoskanne im Labor</summary><div>
+    <p>So ein doppelwandiges Gefäß mit Vakuum heißt in der Forschung Dewargefäß. Darin lagert man zum Beispiel flüssigen Stickstoff, der bei −196 °C siedet. Es funktioniert wie eine Thermoskanne mit Tee, nur fließt die Wärme nach innen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-time" hidden>
+  <h2>Heiß und kalt: derselbe Trick</h2>
+  <p>Die Thermoskanne weiß nicht, ob Tee oder Limonade drin ist. Sie bremst die Wärme in beide Richtungen: vom heißen Getränk ins Zimmer und vom warmen Zimmer ins kalte Getränk.</p>
+  <p>Ein Hersteller testet das so: Er füllt Wasser mit 95 °C (oder 4 °C) ein, verschließt die Kanne und lässt sie 6 Stunden in einem 20 °C warmen Raum stehen.</p>
+  <div class="card"><canvas id="cv-time" data-h="0.86" aria-label="Verlauf der Getränketemperatur in Tasse und Thermoskanne über 6 Stunden"></canvas></div>
+  <div class="center"><span class="readout" id="ro-time">Zeit: 0 Std. 0 Min.</span></div>
+  <input type="range" id="sl-time" min="0" max="360" value="0" step="5" aria-label="Zeit seit dem Einfüllen">
+  <div class="scale"><span>0 Std.</span><span>3 Std.</span><span>6 Std.</span></div>
+  <button class="chip" id="tg-cold" aria-pressed="false"></button>
+  <p class="sub" id="tx-time" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Die Kurven sind ein vereinfachtes Modell. Tasse: nach einer Messung an einer abkühlenden Tasse Wasser. Thermoskanne: nach Herstellerangaben für eine 0,5-l-Kanne.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, wie eine Thermoskanne funktioniert. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Die Kanne nach dem Sturz</h2>
+  <p>Die Thermoskanne ist auf Beton gefallen. Wenn man jetzt Tee einfüllt, wird das Gehäuse schnell heiß. Was ist wohl passiert?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Die glänzende Schicht am Gehäuse ist abgeplatzt</button>
+    <button class="opt">Der Verschluss schließt nicht mehr dicht</button>
+    <button class="opt">In den Spalt zwischen den Wänden ist Luft eingedrungen</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Gehäuse blieb kühl, weil das Vakuum Wärmeleitung und Konvektion gestoppt hat. Mit Luft im Spalt gelangt die Wärme auf ganzer Höhe ans Gehäuse." data-no="Die glänzenden Wände liegen innen im Spalt, und ein undichter Verschluss würde nur oben wärmen. Ist das ganze Gehäuse heiß, ist Luft im Spalt."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Offene Kanne</h2>
+  <p>Du lässt die Thermoskanne mit Tee eine Stunde offen stehen. Wo entweicht die meiste Wärme?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Durch die Öffnung: Dampf und warme Luft steigen auf</button>
+    <button class="opt">Durch das Vakuum zwischen den Wänden, zur Seite</button>
+    <button class="opt">Durch den Boden, weil die Wände dort am dünnsten sind</button>
+  </div>
+  <div class="fb" hidden data-ok="Über der Öffnung gibt es weder Vakuum noch Spiegel. Dampf und warme Luft steigen auf und nehmen die Wärme mit: Das ist Konvektion." data-no="Das Vakuum wirkt an den Seiten und am Boden. Über der Öffnung ersetzt es nichts, also tragen Dampf und warme Luft die Wärme nach oben: Das ist Konvektion."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Limonade im heißen Auto</h2>
+  <p>Eine Thermoskanne mit kalter Limonade bleibt im aufgeheizten Auto. Was passiert mit der Limonade?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sie wird schneller warm als in einer Tasse</button>
+    <button class="opt">Sie wird warm, aber viel langsamer als in einer Tasse</button>
+    <button class="opt">Sie bleibt kalt, weil das Vakuum keine Wärme durchlässt</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Thermoskanne bremst die Wärme in beide Richtungen. Die Hitze aus dem Auto kommt nur langsam hinein, vor allem durch Hals und Verschluss." data-no="Die Thermoskanne bremst die Wärme nur, und zwar in beide Richtungen. Die Hitze aus dem Auto kommt trotzdem hinein, etwa durch Hals und Verschluss, aber viel langsamer als in eine Tasse."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Ein Raumschiff im All</h2>
+  <p>Um ein Raumschiff herum ist Vakuum. Wie kann ein heißes Raumschiff Wärme an die Umgebung abgeben?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nur durch Strahlung</button>
+    <button class="opt">Durch Konvektion, weil das Vakuum sie verstärkt</button>
+    <button class="opt">Gar nicht, das Vakuum hält jede Wärme auf</button>
+  </div>
+  <div class="fb" hidden data-ok="Ohne Teilchen ringsum gibt es weder Wärmeleitung noch Konvektion. Es bleibt die Strahlung, die durch den leeren Raum geht wie die Sonnenwärme zur Erde." data-no="Das Vakuum versperrt Wärmeleitung und Konvektion, weil es darin keine Teilchen gibt. Strahlung geht hindurch wie die Sonnenwärme zur Erde."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Die halbe Luft</h2>
+  <p>In der Fabrik wurde nur die Hälfte der Luft aus dem Spalt gepumpt. Wie gut dämmt so eine Kanne?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Doppelt so gut wie mit der ganzen Luft</button>
+    <button class="opt">Perfekt, denn die Hälfte reicht für ein Vakuum</button>
+    <button class="opt">Fast so schlecht wie mit der ganzen Luft</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Hälfte der Teilchen ist immer noch ein riesiges Gedränge. Jedes fliegt zwischen zwei Stößen weiter, deshalb leitet das Gas fast genauso. Es muss fast die ganze Luft raus." data-no="Werden es weniger Teilchen, fliegt jedes zwischen zwei Stößen weiter, und unterm Strich ändert sich fast nichts. Die Leitung nimmt erst ab, wenn nur sehr wenig Luft übrig ist."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Der schottische Forscher James Dewar baute 1892 so ein Gefäß, um verflüssigte Gase zu untersuchen, und ließ es nicht patentieren. 1904 begannen zwei deutsche Glasbläser, es unter dem Namen Thermos zu verkaufen. Später verlor Dewar gegen ihre Firma den Prozess um die Rechte an der Erfindung.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Die Thermoskanne hat vor dir keine Geheimnisse mehr."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Wärme entweicht auf drei Wegen: durch Wärmeleitung, Konvektion und Strahlung. Von selbst fließt sie immer vom Wärmeren zum Kühleren.</li>
+    <li>Das Vakuum zwischen den Wänden versperrt Wärmeleitung und Konvektion. Fast die ganze Luft muss raus, die Hälfte reicht nicht. Dringt Luft in den Spalt, wird das Gehäuse heiß.</li>
+    <li>Strahlung geht durch das Vakuum (so wärmt die Sonne). Deshalb glänzen die Wände und werfen sie zurück.</li>
+    <li>Die meiste Wärme entweicht durch Hals und Verschluss. Die Thermoskanne bremst die Wärme in beide Richtungen, hält also auch kalt.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Aufbau der Thermoskanne, versilberte Wände, Hals als wichtigster Wärmeweg, flüssiger Stickstoff (77 K, also −196 °C), Dewar 1892, Thermos 1904, Prozess: en.wikipedia.org/wiki/Vacuum_flask</p>
+    <p>Drei Wege der Wärme, polierte Wände werfen Infrarot zurück, kühles Gehäuse, Ausspülen vor dem Gebrauch: thermos.com/blogs/news/how-vacuum-insulation-works-the-science-behind-thermos%C2%AE-products</p>
+    <p>Herstellertest (95 °C oder 4 °C, Raum 20 °C) und Ergebnis nach 6 Stunden für die 0,5-l-Kanne JNL-506: mindestens 68 °C, höchstens 10 °C: thermos.jp/product/catalogue/2024/book/pdf/14.pdf; Testbedingungen: thermos.jp/product/catalogue/professional/book/pdf/32.pdf</p>
+    <p>Abkühlen einer Tasse (der Temperaturunterschied halbiert sich in etwa 15–20 Minuten): web.mae.ufl.edu/uhk/COOLING-COFFEE.pdf</p>
+    <p>Weg eines Teilchens zwischen zwei Stößen (etwa 68 nm bei 1013 hPa, länger bei niedrigerem Druck): en.wikipedia.org/wiki/Mean_free_path</p>
+    <p>Die Wärmeleitung eines Gases hängt kaum vom Druck ab und nimmt erst in stark verdünntem Gas ab: en.wikipedia.org/wiki/Thermal_conductivity_and_resistivity</p>
+    <p>Wärmestrahlung braucht kein Medium: en.wikipedia.org/wiki/Thermal_radiation</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const ROOM=20;
+// ---------- kolory temperatury ----------
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const NEUTRAL=hex("#B7BDC5"), HOT=hex("#E07A3C"), COLD=hex("#5A8BC8");
+function tempColor(T){ const a=T>=ROOM?Math.min(1,(T-ROOM)/75):Math.min(1,(ROOM-T)/16), b=T>=ROOM?HOT:COLD;
+  return `rgb(${NEUTRAL.map((v,i)=>Math.round(v+(b[i]-v)*a)).join(",")})`; }
+const pl=s=>String(s).replace(".",",");
+function dot(ctx,x,y,f){ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); }
+function status(ctx,s,col){ dot(ctx,20,14,col); text(ctx,s.toUpperCase(),30,14,{size:12.5,weight:700}); }
+// fala promieniowania (poziomo), zakończona grotem
+function wave(ctx,x1,y,x2,color,w=2){ const dir=Math.sign(x2-x1), L=Math.abs(x2-x1)-10; if(L<6) return;
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath();
+  for(let s=0;s<=L;s+=1){ const yy=y+Math.sin(s/14*Math.PI*2)*4.5; s?ctx.lineTo(x1+dir*s,yy):ctx.moveTo(x1,yy); } ctx.stroke(); ctx.restore();
+  arrow(ctx,x1+dir*L,y,x2,y,color,w); }
+// wznosząca się fala (konwekcja), zakończona grotem
+function rise(ctx,x,y1,y2,color,w=2){ const L=y1-y2-10; if(L<6) return;
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; ctx.beginPath();
+  for(let s=0;s<=L;s++){ const xx=x+Math.sin(s/26*Math.PI*2)*5; s?ctx.lineTo(xx,y1-s):ctx.moveTo(xx,y1); } ctx.stroke(); ctx.restore();
+  arrow(ctx,x,y1-L,x,y2,color,w); }
+
+// ---------- haczyk: kubek i termos po godzinie ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"NACH 1 STUNDE",180,14,{size:12.5,weight:700,color:C.sub,align:"center"});
+  // kubek
+  const handle=new Path2D(); handle.arc(140,148,20,-Math.PI/2,Math.PI/2); handle.arc(140,148,11,Math.PI/2,-Math.PI/2,true); handle.closePath();
+  emboss(ctx,handle,C.shell,3);
+  emboss(ctx,rr(60,104,84,92,12),C.shell,5);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(68,112,68,76,7));
+  ctx.fillStyle=tempColor(42); ctx.fill(rr(68,124,68,64,[0,0,7,7]));
+  // termos
+  emboss(ctx,rr(196,58,70,138,20),C.shell,6);
+  emboss(ctx,rr(210,42,42,22,6),C.metal,3);
+  emboss(ctx,rr(204,24,54,24,8),C.darkpart,3);
+  // kubeczek z gorącą herbatą
+  emboss(ctx,rr(276,150,44,46,8),C.shell,4);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(282,156,32,34,5)); ctx.fillStyle=tempColor(88); ctx.fill(rr(282,164,32,26,[0,0,5,5]));
+  // para
+  ctx.save(); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=2; ctx.lineCap="round";
+  for(let k=0;k<3;k++){ const x0=288+k*10; ctx.beginPath();
+    for(let s=0;s<=40;s++){ const y=144-s, x=x0+Math.sin(s/10+ph+k*1.7)*3.5; s?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  ctx.restore();
+  text(ctx,"Tasse · lau",100,212,{size:12.5,align:"center"});
+  text(ctx,"Kanne · heiß",258,212,{size:12.5,align:"center"}); }
+
+// ---------- trzy drogi: kubek ----------
+const MUG={x:120,y:112,w:104,h:132};
+function drawWays(cv,T){ const ctx=setup(cv); if(!ctx) return;
+  const a=(T-ROOM)/75, K4=t=>Math.pow(t+273.15,4), r=(K4(T)-K4(ROOM))/(K4(95)-K4(ROOM));
+  // podstawka (stół)
+  ctx.fillStyle=C.edge; ctx.fillRect(40,MUG.y+MUG.h+2,280,3);
+  const handle=new Path2D(); handle.arc(MUG.x+MUG.w,MUG.y+46,24,-Math.PI/2,Math.PI/2); handle.arc(MUG.x+MUG.w,MUG.y+46,13,Math.PI/2,-Math.PI/2,true); handle.closePath();
+  emboss(ctx,handle,C.shell,3);
+  emboss(ctx,rr(MUG.x,MUG.y,MUG.w,MUG.h,14),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(MUG.x+10,MUG.y+10,MUG.w-20,MUG.h-20,8));
+  ctx.fillStyle=tempColor(T); ctx.fill(rr(MUG.x+10,MUG.y+26,MUG.w-20,MUG.h-36,[0,0,8,8]));
+  const col=C.hot;
+  if(a>0.01){
+    // konwekcja: w górę znad herbaty
+    const L=16+44*a, w=1.2+3.3*a;
+    rise(ctx,MUG.x+36,MUG.y-6,MUG.y-6-L,col,w); rise(ctx,MUG.x+68,MUG.y-6,MUG.y-6-L*.85,col,w);
+    // przewodzenie: przez ściankę w prawo, pod uchem
+    const Lc=14+46*a; arrow(ctx,MUG.x+MUG.w-6,MUG.y+100,MUG.x+MUG.w+4+Lc,MUG.y+100,col,1.2+3.3*a); }
+  if(r>0.01){ const Lr=18+58*r, w=1.2+3.3*r;
+    wave(ctx,MUG.x-4,MUG.y+56,MUG.x-4-Lr,col,w); wave(ctx,MUG.x-4,MUG.y+96,MUG.x-4-Lr,col,w); }
+  text(ctx,"Konvektion",MUG.x+52,22,{align:"center"});
+  text(ctx,"Strahlung",58,MUG.y+20,{align:"center"});
+  text(ctx,"Wärmeleitung",296,MUG.y+120,{align:"center"});
+  text(ctx,"Dickerer Pfeil: Wärme entweicht schneller",180,296,{size:12.5,weight:600,color:C.sub,align:"center"});
+  return a; }
+
+// ---------- przekrój ścianek (próżnia i lustro) ----------
+const W={liq0:10,iw0:50,iw1:64,ow0:296,ow1:310,top:34,bot:226};
+function wallBase(ctx,{outerWarm=false,mirror=false}={}){
+  ctx.fillStyle=tempColor(90); ctx.fill(rr(W.liq0,W.top,W.iw0-W.liq0+4,W.bot-W.top,[10,0,0,10]));
+  ctx.fillStyle=C.cavity; ctx.fillRect(W.iw1,W.top,W.ow0-W.iw1,W.bot-W.top);
+  emboss(ctx,rr(W.iw0,W.top,W.iw1-W.iw0,W.bot-W.top,3),C.metal,3);
+  emboss(ctx,rr(W.ow0,W.top,W.ow1-W.ow0,W.bot-W.top,3),outerWarm?"#E3B595":C.metal,3);
+  if(mirror){ ctx.fillStyle=C.accent; ctx.fillRect(W.iw1-1,W.top,3,W.bot-W.top); ctx.fillRect(W.ow0-2,W.top,3,W.bot-W.top); }
+  text(ctx,"Tee",30,244,{align:"center",size:12.5});
+  text(ctx,"Spalt zwischen den Wänden",180,244,{align:"center",size:12.5});
+  text(ctx,"Zimmer",330,244,{align:"center",size:12.5}); }
+// cząsteczki: stałe pozycje (powtarzalne losowanie)
+const MOL=(()=>{ let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647, out=[];
+  for(let i=0;i<60;i++) out.push([W.iw1+10+rnd()*(W.ow0-W.iw1-20),W.top+8+rnd()*(W.bot-W.top-16)]); return out; })();
+const GAP=0.005; // szerokość szczeliny w modelu: 5 mm
+const pOf=s=>1013*Math.pow(10,-s/100);           // hPa
+const lambdaOf=p=>68e-9*1013/p;                   // m
+const gasOf=p=>1/(1+2*lambdaOf(p)/GAP);           // udział przewodzenia przez gaz
+function fmtP(p){ return p>=10?String(Math.round(p)):p>=1?pl(p.toFixed(1)):pl(String(+p.toPrecision(1))); }
+function fmtL(l){ return l<1e-6?Math.round(l*1e9)+" nm":l<1e-3?pl(String(+(l*1e6).toPrecision(2)))+" µm":l<1e-2?pl((l*1e3).toFixed(1))+" mm":pl((l*1e2).toFixed(1))+" cm"; }
+function drawGap(cv,p){ const ctx=setup(cv); if(!ctx) return; const g=gasOf(p);
+  status(ctx,"Im Spalt: "+(p>=100?"Luft":g>0.3?"dünne Luft":"fast Vakuum"),p>=100?C.edge:g>0.3?C.edge:C.accent);
+  wallBase(ctx);
+  if(g>0.03){ ctx.save(); ctx.globalAlpha=.25+.75*g; for(const y of [80,130,180]) arrow(ctx,W.iw1+6,y,W.ow0-6,y,C.hot,1+4*g); ctx.restore(); }
+  const n=Math.round(MOL.length*p/1013); ctx.fillStyle=C.darkpart;
+  for(let i=0;i<n;i++){ ctx.beginPath(); ctx.arc(MOL[i][0],MOL[i][1],2.6,0,7); ctx.fill(); }
+  text(ctx,"WÄRME DURCH DAS GAS IM SPALT",20,268,{size:12.5,weight:700,color:C.sub});
+  text(ctx,Math.round(g*100)+"%",340,268,{size:12.5,weight:700,align:"right"});
+  inset(ctx,20,280,320,18,9); if(g>0.02){ ctx.fillStyle=C.hot; ctx.fill(rr(22,282,316*g,14,7)); }
+  text(ctx,"Weg eines Teilchens zwischen Stößen: "+fmtL(lambdaOf(p)),180,316,{size:12.5,weight:600,align:"center"});
+  return g; }
+function drawMirror(cv,off){ const ctx=setup(cv); if(!ctx) return;
+  status(ctx,off?"Ohne Spiegel: Strahlung geht durch":"Spiegel wirft Strahlung zurück",off?C.bad:C.accent);
+  wallBase(ctx,{outerWarm:off,mirror:!off});
+  for(const y of [80,150]){
+    if(off){ wave(ctx,W.iw1+4,y,348,C.hot,3); }
+    else { wave(ctx,W.iw1+6,y,W.ow0-6,C.hot,2); ctx.save(); ctx.globalAlpha=.55; wave(ctx,W.ow0-8,y+30,W.iw1+8,C.hot,2); ctx.restore(); } }
+  text(ctx,"WÄRME DURCH STRAHLUNG",20,268,{size:12.5,weight:700,color:C.sub});
+  text(ctx,off?"VIEL":"WENIG",340,268,{size:12.5,weight:700,align:"right",color:off?C.bad:C.ink});
+  inset(ctx,20,280,320,18,9); ctx.fillStyle=C.hot; ctx.fill(rr(22,282,off?316:34,14,7)); }
+
+// ---------- przekrój całego termosu ----------
+function drawNeck(cv){ const ctx=setup(cv); if(!ctx) return;
+  const cx=160;
+  emboss(ctx,rr(cx-64,100,128,250,28),C.shell,6);                 // ścianka zewnętrzna
+  ctx.fillStyle="#EEF0F3"; ctx.fill(rr(cx-56,108,112,234,22));      // próżnia
+  ctx.fillStyle=C.metal; ctx.fill(rr(cx-46,118,92,214,16));         // ścianka wewnętrzna
+  ctx.fillStyle=C.accent; ctx.lineWidth=2.5; ctx.strokeStyle=C.accent;
+  ctx.stroke(rr(cx-46,118,92,214,16)); ctx.stroke(rr(cx-56,108,112,234,22)); // lśniące powierzchnie od strony szczeliny
+  ctx.fillStyle=tempColor(88); ctx.fill(rr(cx-38,132,76,192,10));    // napój
+  emboss(ctx,rr(cx-46,72,92,52,6),C.shell,3);                        // szyjka: ścianki złączone
+  ctx.fillStyle=C.cavity; ctx.fillRect(cx-32,96,64,36);              // powietrze nad napojem
+  emboss(ctx,rr(cx-38,50,76,52,8),C.darkpart,3);                     // korek
+  // ciepło uciekające szyjką i korkiem
+  arrow(ctx,cx,46,cx,14,C.hot,3); arrow(ctx,cx+48,98,cx+86,88,C.hot,3); arrow(ctx,cx-48,98,cx-86,88,C.hot,3);
+  callout(ctx,"Stopfen",290,40,cx+36,62);
+  callout(ctx,"Hals",42,130,cx-44,112);
+  callout(ctx,"Vakuum",300,170,cx+51,190);
+  callout(ctx,"Glänzende Wände",290,250,cx+46,262);
+  callout(ctx,"Getränk",42,250,cx-30,262); }
+
+// ---------- stygnięcie w czasie ----------
+const KMUG=0.045, KTH=Math.log(75/48)/360, KTHC=Math.log(16/10)/360; // na minutę
+function temps(t,cold){ return cold?{mug:ROOM-16*Math.exp(-KMUG*t),th:ROOM-16*Math.exp(-KTHC*t)}:{mug:ROOM+75*Math.exp(-KMUG*t),th:ROOM+75*Math.exp(-KTH*t)}; }
+const P={x0:52,x1:340,y0:24,y1:220};
+const px=t=>P.x0+(P.x1-P.x0)*t/360, py=T=>P.y1-(P.y1-P.y0)*T/100;
+function drawTime(cv,t,cold){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,P.x0-8,P.y0-12,P.x1-P.x0+16,P.y1-P.y0+24,12);
+  ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1;
+  for(let T=0;T<=100;T+=20){ ctx.beginPath(); ctx.moveTo(P.x0,py(T)); ctx.lineTo(P.x1,py(T)); ctx.stroke(); text(ctx,T+"°",P.x0-14,py(T),{size:12,color:C.sub,align:"right"}); }
+  for(let h=0;h<=6;h++) text(ctx,h+" h",px(h*60),P.y1+24,{size:12,color:C.sub,align:"center"});
+  ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle=C.sub; ctx.beginPath(); ctx.moveTo(P.x0,py(ROOM)); ctx.lineTo(P.x1,py(ROOM)); ctx.stroke(); ctx.restore();
+  text(ctx,"Zimmer",P.x1-4,py(ROOM)-10,{size:12,color:C.sub,align:"right"});
+  const series=[["mug",C.darkpart],["th",C.accent]];
+  for(const [k,col] of series){ for(const [a,b,al,w] of [[0,360,.25,2],[0,t,1,3]]){ if(b<=a) continue;
+    ctx.save(); ctx.globalAlpha=al; ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.beginPath();
+    for(let s=a;s<=b;s+=2){ const x=px(s), y=py(temps(s,cold)[k]); s==a?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); ctx.restore(); } }
+  ctx.save(); ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(px(t),P.y0-4); ctx.lineTo(px(t),P.y1+4); ctx.stroke(); ctx.restore();
+  const v=temps(t,cold);
+  for(const [k,col] of series){ ctx.beginPath(); ctx.arc(px(t),py(v[k]),5,0,7); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1.5; ctx.stroke(); }
+  // legenda z odczytem
+  const leg=(x,col,s)=>{ ctx.fillStyle=col; ctx.fill(rr(x,268,18,6,3)); text(ctx,s,x+26,271,{size:13,weight:700}); };
+  leg(36,C.accent,`Kanne: ${Math.round(v.th)} °C`); leg(200,C.darkpart,`Tasse: ${Math.round(v.mug)} °C`);
+  return v; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let waysZone=-1; const slWays=document.getElementById("sl-ways");
+function updWays(){ const T=+slWays.value; document.getElementById("ro-ways").textContent=`Tee: ${T} °C`;
+  drawWays(document.getElementById("cv-ways"),T);
+  const z=T<=ROOM?0:T<50?1:2; if(waysZone>=0&&z!=waysZone) haptic("selection"); waysZone=z;
+  document.getElementById("tx-ways").textContent = z==0
+    ? "Der Tee hat Zimmertemperatur. Ohne Temperaturunterschied entweicht nirgends Wärme, und die Pfeile verschwinden."
+    : z==1 ? "Der Temperaturunterschied ist klein, also entweicht die Wärme langsam. Die Pfeile sind dünn."
+    : "Je größer der Temperaturunterschied, desto schneller entweicht die Wärme. Alle drei Pfeile wachsen. Die Kanne muss alle drei Wege versperren."; }
+K.hot("cv-ways",[{x:110,y:100,w:150,h:150,drag:{slider:"sl-ways",axis:"y",invert:true},hides:["sl-ways"],hint:"Wisch über die Tasse"}]);
+K.bind("sl-ways",updWays); K.onShow["s-ways"]=updWays;
+
+let gapZone=-1; const slGap=document.getElementById("sl-gap");
+function updGap(){ const p=pOf(+slGap.value); document.getElementById("ro-gap").textContent=`Druck: ${fmtP(p)} hPa`;
+  const g=drawGap(document.getElementById("cv-gap"),p); if(g===undefined) return;
+  const z=p>=100?0:g>0.9?1:g>0.3?2:3; if(gapZone>=0&&z!=gapZone) haptic(z==3?"success":"selection"); gapZone=z;
+  document.getElementById("tx-gap").textContent = [
+    "Die Punkte sind Luftteilchen. Werden es weniger, fließt trotzdem fast gleich viel Wärme durchs Gas: weniger Teilchen, aber jedes fliegt zwischen zwei Stößen weiter.",
+    "Punkte sieht man kaum noch, aber im Spalt sind immer noch ungeheuer viele Teilchen. Durchs Gas fließt fast so viel Wärme wie am Anfang.",
+    "Jetzt fliegt ein Teilchen ohne Stoß ungefähr so weit, wie der Spalt breit ist. Erst hier nimmt die Wärme durchs Gas deutlich ab.",
+    "Fast Vakuum. Es sind so wenige Teilchen, dass Wärmeleitung und Konvektion im Spalt fast verschwinden. So ist es in der Thermoskanne."][z]; }
+K.hot("cv-gap",[{x:0,y:0,w:360,h:324,drag:{slider:"sl-gap",axis:"x"},hides:["sl-gap"],hint:"Wisch nach rechts"}]);
+K.bind("sl-gap",updGap); K.onShow["s-vacuum"]=updGap;
+
+const mirrorOff=K.toggle("tg-mirror",["Spiegel entfernen","Spiegel zurück"],()=>updMirror());
+function updMirror(){ const off=mirrorOff(); drawMirror(document.getElementById("cv-mirror"),off);
+  document.getElementById("tx-mirror").textContent = off
+    ? "Ohne Spiegel geht die Strahlung durchs Vakuum und wärmt die Außenwand. Von dort entweicht die Wärme ins Zimmer."
+    : "Glänzende Flächen werfen die Strahlung zum Getränk zurück. Durch den Spalt kommt nur wenig."; }
+K.hot("cv-mirror",[{x:50,y:34,w:262,h:192,tap:()=>document.getElementById("tg-mirror").click(),hides:["tg-mirror"],hint:"Spiegel antippen"}]);
+K.onShow["s-mirror"]=updMirror;
+
+K.onShow["s-neck"]=()=>drawNeck(document.getElementById("cv-neck"));
+
+let timeZone=-1; const slTime=document.getElementById("sl-time");
+const isCold=K.toggle("tg-cold",["Kaltes rein (4 °C)","Heißes rein (95 °C)"],()=>{ timeZone=-1; updTime(); });
+function updTime(){ const t=+slTime.value, cold=isCold(); document.getElementById("ro-time").textContent=`Zeit: ${Math.floor(t/60)} Std. ${t%60} Min.`;
+  drawTime(document.getElementById("cv-time"),t,cold);
+  const z=t==0?0:t<=45?1:t<360?2:3; if(timeZone>=0&&z!=timeZone) haptic(z==3?"success":"selection"); timeZone=z;
+  document.getElementById("tx-time").textContent = (cold?[
+    "Am Start haben beide Getränke 4 °C. Jetzt fließt Wärme vom Zimmer ins Getränk.",
+    "In die Tasse kommt die Zimmerwärme schnell, das Getränk wird rasch warm.",
+    "Die Tasse hat fast Zimmertemperatur. In die Kanne kommt die Wärme langsam, vor allem durch Hals und Verschluss.",
+    "Nach 6 Stunden hat das Getränk in einer 0,5-l-Kanne laut Hersteller höchstens 10 °C."]:[
+    "Am Start haben beide Getränke 95 °C.",
+    "Die Tasse verliert schnell Wärme: Nach etwa 15–20 Minuten hat sich der Unterschied zwischen Getränk und Zimmer ungefähr halbiert.",
+    "Die Tasse hat fast Zimmertemperatur. Die Kanne verliert die Wärme langsam, vor allem durch Hals und Verschluss.",
+    "Nach 6 Stunden hat das Wasser in einer 0,5-l-Kanne laut Hersteller mindestens 68 °C. Die Tasse ist längst kalt."])[z]; }
+K.hot("cv-time",[{x:40,y:14,w:310,h:216,drag:{slider:"sl-time",axis:"x"},hides:["sl-time"],hint:"Wisch über das Diagramm"}]);
+K.bind("sl-time",updTime); K.onShow["s-time"]=updTime;
+
+K.start();
+</script>
+</body></html>

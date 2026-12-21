@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Was macht der Drehknopf an der Heizung?</title>
+<script type="application/json" id="meta">{"number":35,"slug":"radiator-valve","title":{"pl":"Co robi pokrętło na kaloryferze?","en":"What does the radiator knob do?","de":"Was macht der Drehknopf an der Heizung?"},"release_date":"2027-01-04","icon":"heater.vertical.fill","category":"Zuhause","tell":"In einem kalten Zimmer heizt ein Heizkörper auf 3 anfangs genauso stark wie auf 5."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #035 · Zuhause</p>
+  <h1>Was macht der Drehknopf an der Heizung?</h1>
+  <p>Du kommst in die kalte Wohnung und drehst den Heizkörper auf 5, damit es schneller warm wird. Klingt vernünftig. Aber in einem kalten Zimmer heizt er auf 3 anfangs genauso stark. Wozu sind dann die Zahlen?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Heizkörper mit Thermostat: Auf 3 und auf 5 heizt er gleich stark, wenn das Zimmer kalt ist"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Dreh auf 5</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Was stellst du wirklich ein, wenn du am Heizkörper drehst?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Wie warm das Wasser im Heizkörper ist</button>
+    <button class="opt" data-i="1">Wie warm es im Zimmer sein soll</button>
+    <button class="opt" data-i="2">Wie schnell der Heizkörper warm werden soll</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Beim Fühler im Thermostatkopf kommen wir darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-sensor" hidden>
+  <h2>Der Fühler im Thermostat</h2>
+  <p>Der Drehknopf ist ein Thermostatkopf. Darin steckt ein kleiner Behälter mit Wachs oder Flüssigkeit. Diese Füllung dehnt sich aus, wenn es wärmer wird, und zieht sich zusammen, wenn es kälter wird.</p>
+  <p>Angenommen, der Knopf steht auf 3, also etwa 20 °C. Wird es im Zimmer warm, dehnt sich die Füllung aus und drückt einen Stift ins Ventil. Das Ventil geht etwas zu, und weniger heißes Wasser fließt in den Heizkörper. Kühlt das Zimmer ab, geht der Stift zurück und das Ventil öffnet sich.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Der Knopf stellt die Zimmertemperatur ein, und der Thermostat regelt selbst, wie viel Wasser hineinfließt." data-no="Dein Tipp: „{typ}“. Leider nicht. Das Wasser in der Anlage hat seine eigene Temperatur, der Knopf ändert sie nicht. Auch nicht, wie schnell geheizt wird. Du stellst die Zimmertemperatur ein, und der Thermostat regelt, wie viel Wasser hineinfließt."></div>
+  <div class="card"><canvas id="cv-sensor" data-h="0.86" aria-label="Querschnitt durch Thermostat und Ventil: Wird das Zimmer wärmer, schließt der Stift das Ventil"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sensor">Zimmer: 16 °C</span></div>
+  <input type="range" id="sl-sensor" min="12" max="26" step="0.5" value="16" aria-label="Lufttemperatur im Zimmer">
+  <div class="scale"><span>12 °C</span><span>19 °C</span><span>26 °C</span></div>
+  <p class="sub" id="tx-sensor" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Knopf auf 3, also etwa 20 °C. Die Zeichnung ist vereinfacht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-numbers" hidden>
+  <h2>Was die Zahlen bedeuten</h2>
+  <p>Mit dem Knopf verschiebst du den Punkt, an dem der Thermostat anfängt, das Ventil zu schließen. Bei einer höheren Zahl muss der Thermostat wärmer werden, bevor er das Ventil schließt. Jede Zahl steht also für eine andere Zimmertemperatur.</p>
+  <p>Bei vielen Herstellern steht die 3 für etwa 20 °C, und jede Stufe macht etwa 3–4 °C aus. Das Sternchen ist der Frostschutz: Der Heizkörper geht erst an, wenn das Zimmer auf wenige Grad abkühlt.</p>
+  <div class="card"><canvas id="cv-numbers" data-h="0.7" aria-label="Drehknopf mit Zahlen und ein Thermometer mit der Temperatur, die er hält"></canvas></div>
+  <div class="center"><span class="readout" id="ro-numbers">Stufe: 3</span></div>
+  <input type="range" id="sl-numbers" min="0" max="5" step="1" value="3" aria-label="Stellung des Knopfs vom Sternchen bis 5">
+  <div class="scale"><span>✱</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  <p class="sub" id="tx-numbers" style="margin-top:12px;min-height:4em"></p>
+  <p class="note">Ungefähre Werte. Die genauen stehen in der Anleitung zum jeweiligen Thermostat.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-fast" hidden>
+  <h2>Mit 5 geht es nicht schneller</h2>
+  <p>In einem kalten Zimmer ist das Ventil auf 3 wie auf 5 ganz offen. Der Heizkörper heizt dann so stark, wie es das heiße Wasser in der Anlage hergibt. Schneller geht es nicht.</p>
+  <p>Der Unterschied kommt später. Auf 3 geht das Ventil kurz vor 20 °C langsam zu. Auf 5 heizt es weiter, sogar bis etwa 28 °C. Das Zimmer kann viel zu warm werden, und die Rechnung steigt.</p>
+  <div class="card"><canvas id="cv-fast" data-h="0.82" aria-label="Diagramm der Zimmertemperatur über die Zeit bei Stufe 3 und 5"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fast">Nach 30 Min.</span></div>
+  <input type="range" id="sl-fast" min="0" max="180" step="5" value="30" aria-label="Minuten seit Beginn des Heizens">
+  <div class="scale"><span>0</span><span>1,5 h</span><span>3 h</span></div>
+  <p class="sub" id="tx-fast" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Schematisches Diagramm. Wie schnell es warm wird, hängt von Heizkörper, Zimmer und Anlage ab.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-curtain" hidden>
+  <h2>Ein Vorhang täuscht den Fühler</h2>
+  <p>Der Thermostat misst die Temperatur der Luft direkt neben sich. Verdeckst du den Heizkörper mit einem dicken Vorhang oder einem Möbelstück, bleibt die warme Luft dahinter.</p>
+  <p>Der Fühler spürt die Wärme und schließt das Ventil, obwohl der Rest des Zimmers noch kühl ist. Es hilft, den Thermostat freizumachen oder einen separaten Fühler an der Wand anzubringen, der über ein dünnes Röhrchen mit dem Ventil verbunden ist.</p>
+  <div class="card"><canvas id="cv-curtain" data-h="0.78" aria-label="Heizkörper hinter einem Vorhang: dahinter warm, im Zimmer kühl"></canvas></div>
+  <button class="chip" id="tg-curtain" aria-pressed="false">Heizkörper verdecken</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zum Drehknopf der Heizung. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Kalter Heizkörper</h2>
+  <p>Der Knopf steht auf 3, der Heizkörper ist lauwarm. Das Thermometer im Zimmer zeigt 21 °C. Ist etwas kaputt?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nein, es ist schon warm, also hat sich das Ventil geschlossen</button>
+    <button class="opt">Ja, auf 3 sollte der Heizkörper immer heiß sein</button>
+    <button class="opt">Ja, im Heizkörper muss Luft sein</button>
+  </div>
+  <div class="fb" hidden data-ok="Auf 3 hält der Thermostat etwa 20 °C. Bei 21 °C schließt er das Ventil, und der Heizkörper kühlt ab. So soll es sein." data-no="Der Knopf stellt die Zimmertemperatur ein, keinen heißen Heizkörper. Bei 21 °C schließt ein Thermostat auf 3 das Ventil, und der Heizkörper kühlt ab. So soll es sein."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>In Eile</h2>
+  <p>Ein Zimmer hat 15 °C. Du willst es schnell auf etwa 20 °C heizen, aber nicht überheizen. Was stellst du ein?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">5, weil der Heizkörper dann stärker heizt</button>
+    <button class="opt">Kurz auf 5 und dann zurück auf 1</button>
+    <button class="opt">3, weil das Ventil bei 15 °C sowieso ganz offen ist</button>
+  </div>
+  <div class="fb" hidden data-ok="In einem kalten Zimmer ist das Ventil auf 3 und auf 5 ganz offen. Auf 3 heizt der Heizkörper also genauso stark, und das Zimmer wird nicht zu warm." data-no="Auf 5 heizt er nicht stärker. Bei 15 °C ist das Ventil auch auf 3 ganz offen, und auf 5 wird das Zimmer nur zu warm."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Sofa vor der Heizung</h2>
+  <p>Jemand hat ein Sofa direkt vor den Heizkörper gestellt. Das Zimmer ist kühl, der Knopf steht auf 3. Was passiert?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Der Heizkörper heizt stärker, weil das Sofa die Wärme festhält</button>
+    <button class="opt">Hinter dem Sofa ist es warm, also schließt der Thermostat das Ventil zu früh</button>
+    <button class="opt">Nichts, weil der Thermostat die Wassertemperatur misst, nicht die Luft</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Thermostat spürt die warme Luft, die hinter dem Sofa festsitzt. Er hält das Zimmer für warm und schließt das Ventil." data-no="Der Thermostat misst die Luft direkt neben sich. Hinter dem Sofa ist es warm, also hält er das Zimmer für warm und schließt das Ventil."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Verreisen im Winter</h2>
+  <p>Du fährst im Januar eine Woche weg. Die Heizung läuft. Du willst sparen, aber der Heizkörper soll nicht einfrieren. Wohin drehst du den Knopf?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Aufs Sternchen, also den Frostschutz</button>
+    <button class="opt">Auf 3, damit es bei der Rückkehr gleich warm ist</button>
+    <button class="opt">Auf 5, damit die Wohnung nicht ganz auskühlt</button>
+  </div>
+  <div class="fb" hidden data-ok="Beim Sternchen geht der Heizkörper erst bei wenigen Grad an. Er heizt wenig, und im Zimmer friert es nicht." data-no="Auf 3 und auf 5 heizt der Heizkörper die ganze Woche ein leeres Zimmer. Das Sternchen schaltet ihn erst bei wenigen Grad ein."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Sonne im Fenster</h2>
+  <p>An einem sonnigen Winternachmittag wärmt die Sonne das Zimmer kräftig. Der Knopf steht auf 3. Was macht der Heizkörper?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er heizt gleich weiter, weil er nichts von der Sonne weiß</button>
+    <button class="opt">Er heizt stärker, um die Kälte am Fenster auszugleichen</button>
+    <button class="opt">Er schließt das Ventil, weil die Luft um den Thermostat wärmer geworden ist</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Thermostat spürt, dass die Zimmerluft wärmer geworden ist, und schließt selbst das Ventil. Die Sonne heizt gratis." data-no="Der Thermostat weiß nicht, woher die Wärme kommt, aber er spürt sie. Wärmt die Sonne das Zimmer, schließt er das Ventil."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Jedes Grad weniger macht etwas aus. Laut der Internationalen Energieagentur sinkt der Energieverbrauch fürs Heizen im Schnitt um etwa 7 %, wenn man die Heizung um 1 °C herunterdreht. Von 4 auf 3 sind es oft gleich ein paar Grad.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, was der Drehknopf macht."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Der Knopf am Heizkörper stellt die Zimmertemperatur ein, nicht die Heizleistung.</li>
+    <li>Die Füllung im Fühler des Thermostats dehnt sich bei Wärme aus und drückt einen Stift hinein, der das Ventil schließt.</li>
+    <li>Auf 5 wird das Zimmer nicht schneller warm, nur wärmer. Im kalten Zimmer ist das Ventil sowieso ganz offen.</li>
+    <li>Vorhang oder Möbel vor dem Thermostat täuschen den Fühler. Das Sternchen schützt vor Frost.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Thermostatkopf: Wachsfühler, ein Stift schließt das Ventil; Skala des Knopfs (✱ etwa 7 °C, 3 etwa 20 °C); Vorhänge stören die Messung: https://en.wikipedia.org/wiki/Thermostatic_radiator_valve; Thermostatköpfe mit Flüssigkeit und mit Fühler am dünnen Röhrchen: https://onninen.pl/lib/documents/4397665.pdf</p>
+    <p>Stufe 5 beschleunigt das Aufheizen nicht: https://www.strath.ac.uk/whystrathclyde/sustainablestrathclyde/climatetrainingengagement/strathclydeswitchoff/heatingcontrolguidance/; Zahlen und Temperaturen: https://www.energuide.be/en/heating-and-cooling/thermostats-and-regulation/to-which-temperature-do-the-digits-or-scales-on-a-thermostatic-radiator-valve-correspond</p>
+    <p>Wärmeausdehnung von Wachs und Flüssigkeiten: https://en.wikipedia.org/wiki/Thermal_expansion</p>
+    <p>Heizung um 1 °C herunterdrehen spart etwa 7 % Heizenergie (IEA, „Playing my part“, 2022): https://www.iea.org/reports/playing-my-part</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const HOT="#E0603C", COLD="#4B86C8";
+const SET=[7,12,16,20,24,28], LBL=["✱","1","2","3","4","5"];
+const fmt=v=>String(Math.round(v*10)/10).replace(".",",")+" °C";
+// otwarcie zaworu: pełne poniżej celu−2, zero przy celu
+const openAt=(room,target)=>clamp((target-room)/2,0,1);
+function radiator(ctx,x,y,w,h,heat){ const n=Math.floor(w/22);
+  for(let i=0;i<n;i++){ const p=rr(x+i*22,y,18,h,8); emboss(ctx,p,"#EEF0F2",3); if(heat>0){ ctx.fillStyle=`rgba(224,96,60,${.55*heat})`; ctx.fill(p); } }
+  ctx.fillStyle="#C9CED6"; ctx.fillRect(x-4,y+10,n*22+4,6); ctx.fillRect(x-4,y+h-16,n*22+4,6); }
+function knob(ctx,cx,cy,r,pos){ const d=new Path2D(); d.arc(cx,cy,r,0,7); emboss(ctx,d,"#F4F5F7",4);
+  const a=-Math.PI*.75+pos/5*Math.PI*1.5;
+  for(let i=0;i<6;i++){ const b=-Math.PI*.75+i/5*Math.PI*1.5; text(ctx,LBL[i],cx+(r+14)*Math.sin(b),cy-(r+14)*Math.cos(b),{size:12,weight:700,align:"center",color:i==pos?C.accent:C.sub}); }
+  ctx.strokeStyle=C.accent; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cx+(r-18)*Math.sin(a),cy-(r-18)*Math.cos(a)); ctx.lineTo(cx+(r-6)*Math.sin(a),cy-(r-6)*Math.cos(a)); ctx.stroke(); }
+function waves(ctx,x,y,heat,t){ if(heat<=0) return; ctx.strokeStyle=`rgba(224,96,60,${.25+.5*heat})`; ctx.lineWidth=2;
+  for(let k=0;k<3;k++){ ctx.beginPath(); for(let j=0;j<=20;j++){ const yy=y-j*3, xx=x+k*40+5*Math.sin(j*.6+t); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const pos=p<.5?3:5;
+  radiator(ctx,24,90,220,110,1); waves(ctx,60,86,1,0);
+  knob(ctx,296,120,34,pos);
+  text(ctx,pos==3?"auf 3":"auf 5",296,186,{size:13,weight:800,align:"center"});
+  text(ctx,"Zimmer 15 °C",134,16,{size:13,weight:700,align:"center",color:COLD});
+  text(ctx,p<.5?"Ventil ganz offen":"Ventil noch ganz auf: heizt gleich",180,214,{size:12.5,weight:800,align:"center",color:C.accent}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const p0=hookP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/600,0,1); hookP=lerp(p0,target,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Dreh auf 5","Zurück auf 3"],on=>animHook(on?1:0));
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tippe, um zu drehen"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- czujnik ----------
+function drawSensor(cv,room){ const ctx=setup(cv); if(!ctx) return; const op=openAt(room,20), exp=clamp((room-12)/10,0,1);
+  // głowica
+  emboss(ctx,rr(110,16,140,112,26),"#F4F5F7",4);
+  inset(ctx,132,32,96,58,14);
+  ctx.fillStyle="#F1C75B"; ctx.fill(rr(138,38+(1-exp)*16,84,46-(1-exp)*16,10));
+  text(ctx,"Fühler",180,64,{size:12,weight:700,align:"center",color:"#7A5B12"});
+  // trzpień
+  // zawór i rura
+  ctx.fillStyle="#C9CED6"; ctx.fillRect(16,170,328,40);
+  emboss(ctx,rr(140,132,80,96,14),"#DADDE2",3);
+  ctx.fillStyle="#B4BBC5"; ctx.fillRect(140,178,80,24);
+  // woda
+  ctx.fillStyle=`rgba(224,96,60,${.25+.6*op})`; ctx.fillRect(16,178,124,24); if(op>0) ctx.fillRect(220,178,124,24);
+  if(op>0){ ctx.fillRect(140,178,80,24); arrow(ctx,40,190,120,190,HOT,2.5); arrow(ctx,240,190,320,190,HOT,2.5); }
+  // trzpień z grzybkiem: przy 0% przegradza cały kanał
+  const plugY=lerp(177,146,op); ctx.fillStyle="#6B7583"; ctx.fill(rr(174,90,12,plugY-86,4)); ctx.fillStyle="#4A5361"; ctx.fill(rr(158,plugY,44,26,4));
+  text(ctx,"heißes Wasser",80,226,{size:12,align:"center",color:C.sub}); text(ctx,"zum Heizkörper",282,226,{size:12,align:"center",color:C.sub});
+  callout(ctx,"Stift",292,108,188,112);
+  const bar=lerp(0,120,op); inset(ctx,120,256,120,14,7); ctx.fillStyle=C.accent; ctx.fill(rr(120,256,Math.max(14,bar),14,7));
+  text(ctx,"Ventil offen: "+Math.round(op*100)+"%",180,288,{size:12.5,weight:800,align:"center"});
+}
+let lastS=-1;
+function updSensor(){ const r=+$("sl-sensor").value, op=openAt(r,20), z=op>=1?0:op>0?1:2;
+  $("ro-sensor").textContent="Zimmer: "+fmt(r);
+  $("tx-sensor").textContent=["Das Zimmer ist deutlich kälter als 20 °C. Der Fühler ist zusammengezogen, der Stift zurück, das Ventil ganz offen.","Das Zimmer nähert sich 20 °C. Die Füllung dehnt sich aus, der Stift beginnt das Ventil zu schließen. Es fließt weniger Wasser.","Das Zimmer hat 20 °C oder mehr. Der Stift hat das Ventil geschlossen. Der Heizkörper kühlt ab, bis es im Zimmer wieder kälter wird."][z];
+  if(lastS>=0&&z!=lastS) haptic("selection"); lastS=z; drawSensor($("cv-sensor"),r); }
+K.hot("cv-sensor",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-sensor",axis:"x"},hint:"Wisch nach rechts: Zimmer wird warm"}]);
+K.bind("sl-sensor",updSensor); K.onShow["s-sensor"]=updSensor;
+
+// ---------- cyfry ----------
+function drawNumbers(cv,pos){ const ctx=setup(cv); if(!ctx) return; const t=SET[pos];
+  knob(ctx,110,126,58,pos);
+  const X=268, y0=214, y1=40, Y=v=>lerp(y0,y1,v/30);
+  inset(ctx,X-9,y1-6,18,y0-y1+12,9); ctx.beginPath(); ctx.arc(X,y0+18,14,0,7); const col=t<14?COLD:HOT; ctx.fillStyle=col; ctx.fill(); ctx.fill(rr(X-5,Y(t),10,y0-Y(t)+14,5));
+  for(const v of [0,10,20,30]){ ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+14,Y(v)); ctx.lineTo(X+22,Y(v)); ctx.stroke(); text(ctx,v+"°",X+26,Y(v),{size:12,color:C.sub}); }
+  text(ctx,"ca. "+t+" °C",X-20,Y(t),{size:13,weight:800,align:"right",color:col});
+}
+function updNumbers(){ const p=+$("sl-numbers").value;
+  $("ro-numbers").textContent="Stufe: "+LBL[p];
+  $("tx-numbers").textContent=["Sternchen: Der Heizkörper wartet, bis das Zimmer auf wenige Grad abkühlt. Das schützt ihn vor dem Einfrieren.","Etwa 12 °C: gut für ein ungenutztes Zimmer.","Etwa 16 °C: kühl, für viele gut zum Schlafen.","Etwa 20 °C: normale Zimmertemperatur.","Etwa 24 °C: warm, die Rechnung steigt.","Etwa 28 °C: Hitze im Zimmer und die höchste Rechnung."][p];
+  drawNumbers($("cv-numbers"),p); }
+K.hot("cv-numbers",[{x:0,y:0,w:360,h:252,drag:{slider:"sl-numbers",axis:"x"},hint:"Wisch zur Seite: Knopf drehen"}]);
+K.bind("sl-numbers",updNumbers); K.onShow["s-numbers"]=updNumbers;
+
+// ---------- wykres: 3 kontra 5 ----------
+const FX0=46, FX1=338, FY0=236, FY1=40, FX=m=>lerp(FX0,FX1,m/180), FY=t=>lerp(FY0,FY1,(t-12)/20);
+// model: zawór przymyka się stopniowo tuż przed celem (krok 1 min)
+function roomAt(m,target){ let T=15; for(let i=0;i<m;i++) T+=(10+21*openAt(T,target+.8)-T)/90; return T; }
+function drawFast(cv,m){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,282,16);
+  text(ctx,"RAUMTEMPERATUR",22,28,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(FX0,FY1); ctx.lineTo(FX0,FY0); ctx.lineTo(FX1,FY0); ctx.stroke();
+  for(const t of [15,20,25,30]) text(ctx,t+"°",FX0-6,FY(t),{size:12,align:"right",color:C.sub});
+  for(const [mm,l] of [[0,"0"],[90,"1,5 h"],[180,"3 h"]]) text(ctx,l,FX(mm),FY0+16,{size:12,align:"center",color:C.sub});
+  const line=(target,col,w)=>{ ctx.beginPath(); for(let k=0;k<=180;k+=2){ const x=FX(k), y=FY(roomAt(k,target)); k?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle=col; ctx.lineWidth=w; ctx.stroke(); };
+  line(28,HOT,3); ctx.setLineDash([6,5]); line(20,C.accent,3); ctx.setLineDash([]);
+  text(ctx,"auf 5",FX(160),FY(28)-12,{size:12.5,weight:800,align:"center",color:HOT}); text(ctx,"auf 3",FX(160),FY(20)+14,{size:12.5,weight:800,align:"center",color:C.accent});
+  ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(FX(m),FY1); ctx.lineTo(FX(m),FY0); ctx.stroke();
+  for(const [tg,col] of [[28,HOT],[20,C.accent]]){ ctx.beginPath(); ctx.arc(FX(m),FY(roomAt(m,tg)),7,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=col; ctx.stroke(); }
+}
+function updFast(){ const m=+$("sl-fast").value, a=roomAt(m,20), b=roomAt(m,28);
+  $("ro-fast").textContent="Nach "+(m<60?m+" Min.":(m/60).toFixed(1).replace(".",",").replace(",0","")+" h");
+  $("tx-fast").textContent=a<18.5?`Auf 3 und auf 5 hat das Zimmer jetzt etwa ${fmt(a)}. In beiden Fällen ist das Ventil weit offen, also heizt es gleich schnell.`:m<60?`Auf 3 hat das Zimmer etwa ${fmt(a)}, und das Ventil geht schon zu. Auf 5 sind es etwa ${fmt(b)}, und das Ventil ist noch ganz offen, weil das Ziel (etwa 28 °C) noch weit weg ist.`:`Auf 3 hält das Zimmer etwa 20 °C. Auf 5 wird weiter geheizt: schon etwa ${fmt(b)}. Schneller ging es nicht, es ist nur heißer.`;
+  drawFast($("cv-fast"),m); }
+K.hot("cv-fast",[{x:FX0-10,y:FY1-10,w:FX1-FX0+20,h:FY0-FY1+20,drag:{slider:"sl-fast",axis:"x"},hint:"Zieh die Linie: Zeit vergeht"}]);
+K.bind("sl-fast",updFast); K.onShow["s-fast"]=updFast;
+
+// ---------- zasłona ----------
+let cuP=0, cuRaf=0;
+function drawCurtain(cv,p){ const ctx=setup(cv); if(!ctx) return; const c=smooth(p);
+  ctx.fillStyle="#EDE6DA"; ctx.fill(rr(8,8,344,264,18));
+  ctx.fillStyle="#D9E6F2"; ctx.fill(rr(60,24,170,90,6)); if(c<.5) text(ctx,"Fenster",145,70,{size:12,align:"center",color:C.sub});
+  radiator(ctx,66,150,154,70,1-.6*c); knob(ctx,252,186,18,3);
+  if(c>0){ ctx.fillStyle=`rgba(150,110,160,${.4*c})`; for(let i=0;i<8;i++){ ctx.fill(rr(40+i*28,18,26,lerp(0,226,c),10)); }
+    ctx.fillStyle=`rgba(224,96,60,${.22*c})`; ctx.fill(rr(50,130,230,110,12)); knob(ctx,252,186,18,3); }
+  const behind=c>0?lerp(20,24,c):20, room=c>0?lerp(20,16,c):20;
+  emboss(ctx,rr(276,30,68,52,12),"#FFFFFF",3); text(ctx,"Zimmer",310,46,{size:12,align:"center",color:C.sub}); text(ctx,Math.round(room)+" °C",310,66,{size:15,weight:800,align:"center",color:room<19?COLD:C.ink});
+  emboss(ctx,rr(276,206,68,52,12),"#FFFFFF",3); text(ctx,"Thermostat",310,222,{size:12,align:"center",color:C.sub}); text(ctx,Math.round(behind)+" °C",310,242,{size:15,weight:800,align:"center",color:behind>21?HOT:C.ink});
+  text(ctx,c<.5?"Thermostat und Zimmer: gleich":"Thermostat: „warm!“, Zimmer kühlt aus",160,262,{size:12.5,weight:800,align:"center",color:c<.5?C.ok:C.bad}); }
+function animCurtain(on){ cancelAnimationFrame(cuRaf); const cv=$("cv-curtain");
+  if(K.reduced()||$("s-curtain").hidden){ cuP=on?1:0; drawCurtain(cv,cuP); return; }
+  const p0=cuP, t0=performance.now(); haptic("light");
+  const step=now=>{ const f=clamp((now-t0)/1200,0,1); cuP=lerp(p0,on?1:0,f); drawCurtain(cv,cuP); if(f<1) cuRaf=requestAnimationFrame(step); };
+  cuRaf=requestAnimationFrame(step); }
+const cuOn=K.toggle("tg-curtain",["Heizkörper verdecken","Wieder freimachen"],on=>animCurtain(on));
+K.hot("cv-curtain",[{x:0,y:0,w:360,h:281,tap:()=>$("tg-curtain").click(),hides:["tg-curtain"],hint:"Tippe zum Verdecken"}]);
+K.onShow["s-curtain"]=()=>{ cancelAnimationFrame(cuRaf); cuP=cuOn()?1:0; drawCurtain($("cv-curtain"),cuP); };
+K.onHide["s-curtain"]=()=>{ cancelAnimationFrame(cuRaf); cuP=cuOn()?1:0; };
+
+K.start();
+</script>
+</body></html>

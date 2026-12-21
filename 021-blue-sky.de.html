@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warum ist der Himmel blau?</title>
+<script type="application/json" id="meta">{"number":21,"slug":"blue-sky","title":{"pl":"Dlaczego niebo jest niebieskie?","en":"Why is the sky blue?","de":"Warum ist der Himmel blau?"},"release_date":"2026-12-26","icon":"sun.max.fill","category":"Welt","tell":"Auf dem Mars sind Sonnenuntergänge manchmal blau."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #021 · Welt</p>
+  <h1>Warum ist der Himmel blau?</h1>
+  <p>Sonnenlicht ist weiß, und das Weltall ist schwarz. Trotzdem spannt sich an einem klaren Tag Blau über unseren Köpfen.</p>
+  <p>Abends wird der Himmel am Horizont orange. Und die Wolken sind mittags weiß, obwohl dasselbe Licht sie beleuchtet. Außerdem sagt die Physik, der Himmel müsste eher violett sein. Ist er aber nicht.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Landschaft am Tag oder am Abend: blauer oder orangefarbener Himmel"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Abend zeigen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Woher kommt das Blau des Himmels an einem klaren Tag?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Der Himmel spiegelt das Blau der Meere und Ozeane</button>
+    <button class="opt" data-i="1">Die Luft streut blaues Licht stärker als anderes</button>
+    <button class="opt" data-i="2">Die Luft verschluckt das Rot und lässt nur Blau durch</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen in ein paar Schritten darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-white" hidden>
+  <h2>Weiß, also alle Farben</h2>
+  <p>Licht ist eine Welle. Seine Farbe hängt von der Wellenlänge ab, also vom Abstand zwischen zwei Wellenbergen. Man misst sie in Nanometern (nm), millionstel Millimetern.</p>
+  <p>Das Auge sieht Wellen von etwa 380 nm (Violett) bis etwa 750 nm (Rot). Sonnenlicht enthält sie alle gleichzeitig. Diese Mischung sieht weiß aus.</p>
+  <div class="card"><canvas id="cv-white" data-h="0.6" aria-label="Ein Prisma zerlegt weißes Licht in die Farben von Rot bis Violett"></canvas></div>
+  <p class="sub">Ein Prisma zerlegt weißes Licht, weil es jede Wellenlänge etwas anders bricht.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-scatter" hidden>
+  <h2>Kürzere Welle, stärkere Streuung</h2>
+  <p>Luft besteht vor allem aus Stickstoff- und Sauerstoffmolekülen. Sie sind viel kleiner als die Wellenlänge des Lichts.</p>
+  <p>Trifft Licht auf ein solches Molekül, wird ein kleiner Teil davon abgelenkt, in alle Richtungen. Das nennt man Rayleigh-Streuung (sprich „Reli“).</p>
+  <p>Wie stark sie ist, hängt sehr von der Wellenlänge ab. Eine halb so lange Welle wird gleich 16-mal stärker gestreut (2 × 2 × 2 × 2).</p>
+  <div class="card"><canvas id="cv-wave" data-h="0.95" aria-label="Ein Strahl einer Farbe und das von Luftmolekülen gestreute Licht"></canvas></div>
+  <div class="center"><span class="readout" id="ro-wave">450 nm</span></div>
+  <input type="range" id="sl-wave" min="400" max="700" step="5" value="450" aria-label="Wellenlänge des Lichts">
+  <div class="scale"><span>400 nm</span><span>550 nm</span><span>700 nm</span></div>
+  <p class="sub" id="tx-wave" style="margin-top:12px;min-height:4.5em"></p>
+  <p class="note">Auf dem Regler wird Violett (400 nm) etwa 9-mal stärker gestreut als Rot (700 nm). Es sind nicht 16, weil Rot nur etwa 1,75-mal so lang ist und nicht doppelt so lang.</p>
+  <details><summary>Mehr dazu: die Schreibweise der Physik und etwas Geschichte</summary><div>
+    <p>In der Physik schreibt man diese Abhängigkeit als 1/λ⁴ (λ, sprich „Lambda“, ist die Wellenlänge). Sie gilt für Teilchen, die viel kleiner als die Welle sind, wie Luftmoleküle.</p>
+    <p>Lord Rayleigh beschrieb das 1871. Zuvor hatte John Tyndall im Labor gezeigt, dass feine Teilchen bläuliches Licht streuen. Beide dachten zuerst, das Himmelsblau käme von Staub und Wassertröpfchen. Später zeigte sich, dass die Luftmoleküle allein genügen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-sky" hidden>
+  <h2>Blau aus jeder Richtung</h2>
+  <p>Ein Sonnenstrahl läuft durch die Luft. Unterwegs streuen die Moleküle daraus vor allem blaues Licht zur Seite.</p>
+  <p>Wohin du auch in den Himmel schaust, von dort kommt etwas von diesem Streulicht ins Auge. Deshalb leuchtet der ganze Himmel und nicht nur die Sonne. Und zwar blau.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die Luftmoleküle streuen blaues Licht zur Seite, auch in Richtung deiner Augen." data-no="Dein Tipp: „{typ}“. Leider nicht. Die Luft spiegelt keine Meere und nimmt kein Rot weg. Ihre Moleküle streuen Blau stärker zur Seite, und dieses Blau kommt von überall am Himmel ins Auge."></div>
+  <div class="card"><canvas id="cv-sky" data-h="0.8" aria-label="Sonnenstrahl, Luftmoleküle und gestreutes blaues Licht, das ins Auge trifft"></canvas></div>
+  <button class="chip" id="tg-air" aria-pressed="false">Luft wegnehmen</button>
+  <p class="sub" id="tx-sky" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-violet" hidden>
+  <h2>Warum nicht violett?</h2>
+  <p>Violett hat eine kürzere Welle als Blau, wird also noch stärker gestreut. Dann müsste der Himmel violett sein. Ist er nicht, vor allem aus zwei Gründen.</p>
+  <p>Erstens sendet die Sonne weniger Violett als Blau aus. Zweitens ist das Auge für Violett viel weniger empfindlich als für Blau.</p>
+  <p>Im Streulicht sind auch andere Farben. Zusammen nimmt das Auge sie als helles, leicht weißliches Blau wahr.</p>
+  <div class="card"><canvas id="cv-violet" data-h="0.84" aria-label="Vergleich von Violett und Blau: Streuung, Sonnenlicht, Empfindlichkeit des Auges"></canvas></div>
+  <button class="chip" id="tg-eye" aria-pressed="false">Sonne und Auge dazu</button>
+  <p class="sub" id="tx-violet" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Balken dienen nur der Anschauung und haben keinen Maßstab.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-sunset" hidden>
+  <h2>Warum der Abendhimmel rot ist</h2>
+  <p>Steht die Sonne hoch, legt ihr Licht nur einen kurzen Weg durch die Luft zurück. Steht sie tief, läuft es schräg und muss durch viel mehr Luft.</p>
+  <p>Unterwegs wird immer mehr Blau herausgestreut, dann auch Grün. Direkt von der Sonne kommt vor allem der Rest ins Auge: Gelb, Orange und Rot.</p>
+  <p>Auch der Himmel am Horizont leuchtet mit gestreutem Sonnenlicht. Blau ist darin aber kaum noch, also wird der Himmel orange.</p>
+  <p class="sub">Die Höhe der Sonne messen wir in Grad über dem Horizont: 0° ist der Horizont, 90° ist genau über dir.</p>
+  <div class="card"><canvas id="cv-sun" data-h="1.15" aria-label="Sonne über dem Horizont, Himmelsfarbe und was direkt von der Sonne ankommt"></canvas></div>
+  <div class="center"><span class="readout" id="ro-sun">Sonne 45°</span></div>
+  <input type="range" id="sl-sun" min="0" max="60" step="1" value="45" aria-label="Höhe der Sonne über dem Horizont">
+  <div class="scale"><span>0°</span><span>30°</span><span>60°</span></div>
+  <p class="sub" id="tx-sun" style="margin-top:12px;min-height:6em"></p>
+  <p class="note">Die Anzeige „Weg ×2“ heißt: Das Licht läuft durch doppelt so viel Luft wie bei Sonne genau über dir. Die Farben in der Zeichnung sind vereinfacht. Staub, Wassertröpfchen oder Vulkanasche können die Farben von Sonnenauf- und -untergang noch verstärken.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-clouds" hidden>
+  <h2>Warum Wolken weiß sind</h2>
+  <p>Eine Wolke besteht aus unzähligen winzigen Wassertröpfchen oder Eiskristallen. Ein Tröpfchen ist viel größer als ein Luftmolekül. Es ist so groß wie die Lichtwelle oder größer.</p>
+  <p>Solche Teilchen streuen alle Farben ungefähr gleich. Das ist die Mie-Streuung (sprich „Mi“). Alle Farben zusammen ergeben Weiß.</p>
+  <div class="card"><canvas id="cv-cloud" data-h="0.72" aria-label="Weißes Licht trifft ein Luftmolekül oder einen Wassertropfen und wird gestreut"></canvas></div>
+  <button class="chip" id="tg-drop" aria-pressed="false">Wassertropfen zeigen</button>
+  <p class="sub" id="tx-cloud" style="margin-top:12px;min-height:5em"></p>
+  <p>Eine dicke Wolke lässt wenig Licht durch. Deshalb ist sie von unten manchmal grau oder sogar fast schwarz.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen dazu, woher die Farben des Himmels kommen. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Der Himmel auf dem Mond</h2>
+  <p>Eine Astronautin steht auf dem Mond in vollem Sonnenschein. Wie sieht der Himmel über ihr aus?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Blau, weil die Sonne dort genauso scheint wie bei uns</button>
+    <button class="opt">Weiß, weil das Licht vom hellen Boden zurückstrahlt</button>
+    <button class="opt">Schwarz, weil keine Luft das Licht streut</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Mond hat keine richtige Atmosphäre. Nichts streut das Licht zur Seite, also ist der Himmel selbst am Tag schwarz." data-no="Die Sonne allein färbt den Himmel nicht. Das Blau macht die Luft, und der Mond hat keine richtige Atmosphäre. Nichts streut das Licht zur Seite, also ist der Himmel schwarz."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Violett verliert</h2>
+  <p>Violett wird in der Luft noch stärker gestreut als Blau. Warum sehen wir den Himmel trotzdem blau?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Die Sonne gibt weniger Violett, und das Auge sieht es schlecht</button>
+    <button class="opt">Violett prallt an Wolken ab und entweicht ins All</button>
+    <button class="opt">Violett verwandelt sich in der Luft in blaues Licht</button>
+  </div>
+  <div class="fb" hidden data-ok="Es gibt weniger gestreutes Violett, weil die Sonne weniger davon sendet. Und das Auge reagiert darauf viel schwächer als auf Blau." data-no="Violett verschwindet nicht und ändert nicht die Farbe. Die Sonne sendet einfach weniger davon als Blau, und das Auge ist dafür viel weniger empfindlich."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Sonne am Horizont</h2>
+  <p>Die Sonne hängt knapp über dem Horizont und ist orange. Warum?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Abends kühlt die Sonne ab und leuchtet schwächer rot</button>
+    <button class="opt">Ihr Licht hat einen langen Weg und verliert dabei Blau</button>
+    <button class="opt">Die kühle Abendluft färbt das Licht rot</button>
+  </div>
+  <div class="fb" hidden data-ok="Tief am Horizont läuft das Licht durch viel mehr Luft. Blau und Grün werden unterwegs gestreut, übrig bleiben Orange und Rot." data-no="Die Sonne leuchtet den ganzen Tag gleich. Es ändert sich der Weg ihres Lichts: Am Horizont ist er viel länger, also werden Blau und Grün unterwegs herausgestreut."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Blau und Rot</h2>
+  <p>Blaues Licht (etwa 450 nm) und rotes (etwa 700 nm) treffen auf dieselben Luftmoleküle. Was passiert?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Rot wird stärker gestreut, weil seine Welle länger ist</button>
+    <button class="opt">Beide werden ungefähr gleich stark gestreut</button>
+    <button class="opt">Blau wird um ein Vielfaches stärker gestreut</button>
+  </div>
+  <div class="fb" hidden data-ok="Eine kürzere Welle wird viel stärker gestreut. Für 450 und 700 nm ergibt sich etwa das 6-Fache." data-no="Es ist umgekehrt: Je kürzer die Welle, desto stärker die Streuung. Blau (450 nm) wird etwa 6-mal stärker gestreut als Rot (700 nm)."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Nebel am Morgen</h2>
+  <p>Nebel ist eine Wolke direkt am Boden, aus feinen Wassertröpfchen. Welche Farbe hat er an einem sonnigen Morgen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Blau, weil die Tröpfchen wie die Luft Blau streuen</button>
+    <button class="opt">Weiß, weil die Tröpfchen alle Farben ähnlich streuen</button>
+    <button class="opt">Rot, weil die Tröpfchen das blaue Licht festhalten</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Tröpfchen sind so groß wie die Wellenlänge oder größer. Sie streuen alle Farben ungefähr gleich, und zusammen ergibt das Weiß." data-no="Wassertröpfchen sind viel größer als Luftmoleküle. Sie streuen alle Farben ungefähr gleich, und zusammen ergibt das Weiß."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Auf dem Mars sind Sonnenuntergänge manchmal blau. Der Rover Curiosity hat am 15. April 2015 einen solchen fotografiert.</p>
+  <p>In der Marsluft schwebt sehr feiner Staub. Er hat genau die Größe, bei der blaues Licht etwas besser durch die dortige Atmosphäre kommt als rotes. Deshalb entsteht um die untergehende Sonne ein blauer Schein.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Du weißt jetzt, woher die Farben des Himmels kommen."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Das weiße Sonnenlicht ist eine Mischung aus allen Farben. Die Farbe hängt von der Wellenlänge ab.</li>
+    <li>Luftmoleküle streuen Licht zur Seite, kurze Wellen viel stärker: Eine halb so lange Welle wird 16-mal stärker gestreut.</li>
+    <li>Das gestreute Blau kommt vom ganzen Himmel ins Auge. Ohne Luft ist der Himmel schwarz.</li>
+    <li>Violett wird noch stärker gestreut, aber die Sonne gibt weniger davon, und das Auge nimmt es nur schwach wahr.</li>
+    <li>Tief am Horizont läuft das Licht durch viel mehr Luft und verliert Blau, deshalb sind Sonne und Abendhimmel orange.</li>
+    <li>Tropfen in Wolken und Nebel streuen alle Farben ähnlich, deshalb sind sie weiß.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Rayleigh-Streuung ~1/λ⁴ für Teilchen viel kleiner als die Welle; Violett wird stärker gestreut, aber das Auge ist dafür weniger empfindlich, und das Sonnenlicht enthält weniger davon; roter Sonnenuntergang; Tyndall und Rayleigh (1871): https://en.wikipedia.org/wiki/Rayleigh_scattering</p>
+    <p>Sonnenlicht enthält alle Farben; Sonnenuntergang; Wolken und Dunst weiß, weil große Teilchen alle Farben ähnlich streuen; frühere Vermutungen zu Staub und Tröpfchen: https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html</p>
+    <p>Die Gasmoleküle der Luft sind kleiner als die Lichtwelle; die Sonne sendet mehr Blau als Violett; längerer Weg bei Sonnenauf- und -untergang; Staub, Wassertröpfchen und Vulkanasche verstärken die Farben: https://www.weather.gov/fgz/SkyBlue</p>
+    <p>Himmelsfarbe wie Blau, mit Weiß gemischt; Sonnenuntergang: Blau und Grün herausgestreut; Tropfen in Wolken streuen alle Farben ähnlich: https://en.wikipedia.org/wiki/Diffuse_sky_radiation</p>
+    <p>Mie-Streuung: Teilchen ähnlich groß wie die Wellenlänge, alle Farben ähnlich gestreut, Wolken weiß oder grau: https://en.wikipedia.org/wiki/Mie_scattering</p>
+    <p>Dicke Wolke von unten hellgrau bis sehr dunkel, je nach Dicke: https://en.wikipedia.org/wiki/Cloud</p>
+    <p>Bereich des sichtbaren Lichts etwa 380–750 nm und Farbbänder: https://en.wikipedia.org/wiki/Visible_spectrum</p>
+    <p>Weg durch die Atmosphäre: etwa 2-mal länger bei Sonne 30° über dem Horizont, etwa 38-mal am Horizont: https://en.wikipedia.org/wiki/Air_mass_(astronomy)</p>
+    <p>Auf dem Mond gibt es keine Atmosphäre, also streut nichts das Licht, und der Himmel ist schwarz: https://www.astronomy.com/observing/how-is-it-that-in-space-despite-the-suns-presence-the-surroundings-look-black-apollo-photos-show-a-black-sky-even-with-strong-sunlight-on-the-surface/</p>
+    <p>Blauer Sonnenuntergang auf dem Mars, Curiosity, 15.04.2015, feiner Staub: https://www.jpl.nasa.gov/images/pia19400-sunset-in-mars-gale-crater/</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const rgb=a=>`rgb(${a.map(v=>Math.round(clamp(v,0,255))).join(",")})`;
+const rgba=(a,al)=>`rgba(${a.map(v=>Math.round(clamp(v,0,255))).join(",")},${al})`;
+const mixA=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],clamp(t,0,1)));
+const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
+
+// ---------- kolor fali (przybliżenie) ----------
+function wlRGB(l){ let r=0,g=0,b=0;
+  if(l<440){ r=(440-l)/60; b=1; } else if(l<490){ g=(l-440)/50; b=1; } else if(l<510){ g=1; b=(510-l)/20; }
+  else if(l<580){ r=(l-510)/70; g=1; } else if(l<645){ r=1; g=(645-l)/65; } else r=1;
+  const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;
+  return [r,g,b].map(v=>255*Math.pow(v*f,.8)); }
+// siła rozpraszania Rayleigha względem fali 700 nm
+const rayleigh=l=>Math.pow(700/l,4);
+const BANDS=[[450,"Violett"],[485,"Blau"],[500,"Blaugrün"],[565,"Grün"],[590,"Gelb"],[625,"Orange"],[999,"Rot"]];
+const band=l=>BANDS.findIndex(b=>l<b[0]);
+
+// ---------- Słońce, droga przez powietrze, kolory nieba (model poglądowy) ----------
+// masa powietrza wg wzoru Kastena i Younga (e = wysokość Słońca w stopniach)
+const airMass=e=>1/(Math.sin(e*Math.PI/180)+0.50572*Math.pow(e+6.07995,-1.6364));
+const TAU=l=>0.1*Math.pow(550/l,4); // grubość optyczna Rayleigha przy pionie (ok. 0,1 dla 550 nm)
+const trans=(l,e)=>Math.exp(-TAU(l)*airMass(e));
+function sunRGB(e){ const t=[640,550,460].map(l=>trans(l,e)), m=Math.max(...t); return t.map(v=>255*(.08+.92*v/m)); }
+const ZEN_DAY=[64,124,210], ZEN_DUSK=[58,72,128], HOR_DAY=[184,212,240], GROUND=[142,153,166], GROUND2=[120,131,144], DUSK_G=[78,84,96];
+function scene(ctx,R,e,{cloud=true}={}){ const g=1-smooth(e/22), sun=sunRGB(e);
+  const clip=rr(R.x,R.y,R.w,R.h,16); ctx.save(); ctx.clip(clip);
+  const gr=ctx.createLinearGradient(0,R.y,0,R.hz);
+  gr.addColorStop(0,rgb(mixA(ZEN_DAY,ZEN_DUSK,g))); gr.addColorStop(.6,rgb(mixA(mixA(ZEN_DAY,HOR_DAY,.55),mixA(ZEN_DUSK,sun,.45),g)));
+  gr.addColorStop(1,rgb(mixA(HOR_DAY,sun,g*.92)));
+  ctx.fillStyle=gr; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  const sx=R.x+R.w*(.78-.33*e/60), sy=R.hz-7-e/60*(R.hz-R.y-48);
+  const rg=ctx.createRadialGradient(sx,sy,8,sx,sy,90); rg.addColorStop(0,rgba(sun,.55)); rg.addColorStop(1,rgba(sun,0));
+  ctx.fillStyle=rg; ctx.fillRect(R.x,R.y,R.w,R.hz-R.y);
+  ctx.beginPath(); ctx.arc(sx,sy,13,0,7); ctx.fillStyle=rgb(mixA(sun,[255,250,236],.35+.15*(1-g))); ctx.fill(); ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.5; ctx.stroke();
+  if(cloud){ const cx=R.x+R.w*.26, cy=R.y+(R.hz-R.y)*.32, cc=mixA([250,251,253],mixA(sun,[255,140,90],.2),g*.75);
+    const p=new Path2D(); p.arc(cx-20,cy+4,13,0,7); p.arc(cx,cy-4,18,0,7); p.arc(cx+22,cy+3,14,0,7); p.addPath(rr(cx-33,cy+3,69,14,7));
+    ctx.fillStyle=rgb(cc); ctx.fill(p); ctx.fillStyle=rgba(mixA([150,160,175],[90,80,110],g),.25); ctx.fill(rr(cx-31,cy+10,65,7,4)); }
+  // ziemia: płaski horyzont i wzgórze po lewej
+  ctx.fillStyle=rgb(mixA(GROUND,DUSK_G,g*.6)); ctx.fillRect(R.x,R.hz,R.w,R.y+R.h-R.hz);
+  ctx.beginPath(); ctx.moveTo(R.x,R.hz-24); ctx.bezierCurveTo(R.x+R.w*.18,R.hz-40,R.x+R.w*.32,R.hz-6,R.x+R.w*.5,R.hz); ctx.lineTo(R.x,R.hz); ctx.closePath();
+  ctx.fillStyle=rgb(mixA(GROUND2,DUSK_G,g*.7)); ctx.fill();
+  ctx.restore(); return {sx,sy,sun}; }
+
+// ---------- haczyk: dzień przechodzi w zachód i z powrotem ----------
+function drawHook(cv,e){ const ctx=setup(cv); if(!ctx) return; const H=360*.62;
+  scene(ctx,{x:6,y:6,w:348,h:H-12,hz:H-46},e); }
+
+// ---------- pryzmat ----------
+function drawWhite(cv){ const ctx=setup(cv); if(!ctx) return;
+  const P={x:168,y:112}, tri=new Path2D(); tri.moveTo(P.x,P.y-62); tri.lineTo(P.x+54,P.y+34); tri.lineTo(P.x-54,P.y+34); tri.closePath();
+  // biały promień
+  ctx.lineCap="round"; ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(20,128); ctx.lineTo(P.x-26,P.y+4); ctx.stroke();
+  ctx.strokeStyle="#FFFFFF"; ctx.lineWidth=6; ctx.stroke();
+  // wachlarz kolorów
+  const X1=268, ya=58, yb=170;
+  for(let l=700;l>=400;l-=6){ const y=lerp(ya,yb,(700-l)/300); ctx.beginPath(); ctx.moveTo(P.x+22,P.y+2); ctx.lineTo(X1,y); ctx.strokeStyle=rgb(wlRGB(l)); ctx.lineWidth=3; ctx.stroke(); }
+  emboss(ctx,tri,"rgba(232,236,241,.92)",4); ctx.strokeStyle="rgba(94,104,118,.45)"; ctx.lineWidth=1.2; ctx.stroke(tri);
+  text(ctx,"Rot",X1+8,ya,{size:12.5,color:C.ink}); text(ctx,"Violett",X1+8,yb,{size:12.5,color:C.ink});
+  text(ctx,"700 nm",X1+8,ya+16,{size:12,weight:500,color:C.sub}); text(ctx,"400 nm",X1+8,yb-16,{size:12,weight:500,color:C.sub});
+  text(ctx,"Weißes Licht",20,106,{size:12.5}); text(ctx,"Prisma",P.x,P.y+56,{size:12.5,align:"center"}); }
+
+// ---------- rozpraszanie: długość fali → siła ----------
+const SX0=30, SX1=330, SY=22, SH=26, XL=l=>SX0+(l-400)/300*(SX1-SX0);
+function drawWave(cv,l){ const ctx=setup(cv); if(!ctx) return; const col=wlRGB(l), s=rayleigh(l)/rayleigh(400);
+  // pasek widma z uchwytem
+  inset(ctx,SX0-14,SY-8,SX1-SX0+28,SH+16,14);
+  for(let x=SX0;x<=SX1;x++){ ctx.fillStyle=rgb(wlRGB(400+(x-SX0)/(SX1-SX0)*300)); ctx.fillRect(x,SY,1.5,SH); }
+  const hx=XL(l); emboss(ctx,rr(hx-9,SY-6,18,SH+12,7),C.shell,3); ctx.fillStyle=rgb(col); ctx.fill(rr(hx-4,SY+2,8,SH-4,3));
+  text(ctx,"400 nm",SX0,SY+SH+22,{size:12,color:C.sub}); text(ctx,"700 nm",SX1,SY+SH+22,{size:12,color:C.sub,align:"right"});
+  // promień i cząsteczki
+  const BY=176; ctx.lineCap="round"; ctx.strokeStyle=rgb(col); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(18,BY); ctx.lineTo(332,BY); ctx.stroke();
+  arrow(ctx,320,BY,342,BY,rgb(col),5);
+  const L=8+36*s;
+  for(const mx of [120,210,300]){ for(const a of [-140,-90,-40,40,90,140]){ const r=a*Math.PI/180;
+      ctx.globalAlpha=.35+.65*s; arrow(ctx,mx+9*Math.cos(r),BY+9*Math.sin(r),mx+(9+L)*Math.cos(r),BY+(9+L)*Math.sin(r),rgb(col),2); ctx.globalAlpha=1; }
+    ctx.beginPath(); ctx.arc(mx,BY,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); }
+  text(ctx,"Strahl",18,BY+18,{size:12.5,color:C.sub});
+  // siła rozpraszania
+  inset(ctx,12,250,336,80,16);
+  text(ctx,"STÄRKE DER STREUUNG",26,268,{size:12,weight:700,color:C.sub});
+  text(ctx,`×${fmt(rayleigh(l))} (Rot = ×1)`,334,268,{size:12.5,weight:700,align:"right",color:C.ink});
+  inset(ctx,26,284,308,18,9); ctx.fillStyle=rgb(col); ctx.fill(rr(28,286,Math.max(14,304*s),14,7));
+  text(ctx,"Nicht maßstäblich: Moleküle sind viel kleiner.",26,318,{size:12,weight:500,color:C.sub});
+  return band(l); }
+
+// ---------- niebo z powietrzem i bez ----------
+const SKY={x:10,y:10,w:340,h:268,hz:236}, SUN={x:58,y:56}, EYE={x:270,y:190};
+function drawSky(cv,noAir){ const ctx=setup(cv); if(!ctx) return; const blue=[70,130,220];
+  const clip=rr(SKY.x,SKY.y,SKY.w,SKY.h,16); ctx.save(); ctx.clip(clip);
+  if(noAir){ ctx.fillStyle="#15181D"; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  else { const g=ctx.createLinearGradient(0,SKY.y,0,SKY.hz); g.addColorStop(0,"#5E97DE"); g.addColorStop(1,"#B9D5F1"); ctx.fillStyle=g; ctx.fillRect(SKY.x,SKY.y,SKY.w,SKY.hz-SKY.y); }
+  ctx.fillStyle=noAir?"#9AA0A8":"#8E99A6"; ctx.fillRect(SKY.x,SKY.hz,SKY.w,SKY.h);
+  // Słońce
+  const rg=ctx.createRadialGradient(SUN.x,SUN.y,10,SUN.x,SUN.y,noAir?26:60); rg.addColorStop(0,"rgba(255,246,214,.8)"); rg.addColorStop(1,"rgba(255,246,214,0)");
+  ctx.fillStyle=rg; ctx.fillRect(SKY.x,SKY.y,200,140); ctx.beginPath(); ctx.arc(SUN.x,SUN.y,16,0,7); ctx.fillStyle="#FFF6D6"; ctx.fill();
+  // promień: widać go tylko, gdy jest co rozpraszać
+  const B1={x:350,y:150}, at=t=>({x:lerp(SUN.x,B1.x,t),y:lerp(SUN.y,B1.y,t)});
+  if(!noAir){ ctx.strokeStyle="rgba(255,250,232,.9)"; ctx.lineWidth=4; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(SUN.x+16,SUN.y+6); ctx.lineTo(B1.x,B1.y); ctx.stroke();
+    const ms=[.3,.55,.8].map(at);
+    ms.forEach((m,i)=>{ for(const a of [-140,-90,-40,70,120,160]){ const r=a*Math.PI/180; arrow(ctx,m.x+7*Math.cos(r),m.y+7*Math.sin(r),m.x+34*Math.cos(r),m.y+34*Math.sin(r),rgba(blue,.8),2.2); } });
+    // do oka
+    const m=ms[1], d=Math.hypot(EYE.x-m.x,EYE.y-m.y), ux=(EYE.x-m.x)/d, uy=(EYE.y-m.y)/d;
+    arrow(ctx,m.x+8*ux,m.y+8*uy,EYE.x-13*ux,EYE.y-13*uy,"#2F63B8",3);
+    ms.forEach(m=>{ ctx.beginPath(); ctx.arc(m.x,m.y,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill(); });
+  }
+  // obserwator
+  ctx.fillStyle=noAir?"#E8EAED":C.darkpart; ctx.beginPath(); ctx.arc(EYE.x,EYE.y,9,0,7); ctx.fill(); ctx.fill(rr(EYE.x-9,EYE.y+12,18,SKY.hz-EYE.y-8,7));
+  ctx.restore();
+  text(ctx,noAir?"OHNE LUFT: SCHWARZER HIMMEL":"MIT LUFT",SKY.x+SKY.w-12,SKY.y+18,{size:12,weight:700,align:"right",color:noAir?"#E8EAED":"#1F3B66"});
+  if(!noAir) text(ctx,"Gestreutes Blau",150,212,{size:12.5,align:"center",color:"#1F3B66"});
+  text(ctx,"Sonne",SUN.x+24,SUN.y-18,{size:12.5,color:noAir?"#E8EAED":C.ink}); }
+
+// ---------- fiolet kontra niebieski ----------
+const VIO=[150,80,230], BLU=[50,110,230];
+function drawViolet(cv,all){ const ctx=setup(cv); if(!ctx) return;
+  const sc=rayleigh(410)/rayleigh(410), sb=rayleigh(470)/rayleigh(410); // 1 i ok. 0,58
+  const rows=[["Streuung",sc,sb,true],["Sonnenlicht",.8,1,all],["Empf. Auge",.04,1,all]];
+  const tv=rows.reduce((p,r)=>p*(r[3]?r[1]:1),1), tb=rows.reduce((p,r)=>p*(r[3]?r[2]:1),1), m=Math.max(tv,tb);
+  rows.push(["Zusammen",tv/m,tb/m,true]);
+  // legenda
+  ctx.fillStyle=rgb(VIO); ctx.fill(rr(16,12,14,14,4)); text(ctx,"Violett (ca. 410 nm)",36,19,{size:12.5});
+  ctx.fillStyle=rgb(BLU); ctx.fill(rr(184,12,14,14,4)); text(ctx,"Blau (ca. 470 nm)",204,19,{size:12.5});
+  const X0=136, W=206;
+  rows.forEach((r,i)=>{ const y=56+i*64+(i==3?10:0), on=r[3];
+    if(i==3){ ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(16,y-22); ctx.lineTo(344,y-22); ctx.stroke(); }
+    text(ctx,r[0],16,y+12,{size:12.5,weight:i==3?800:600,color:on?C.ink:C.edge});
+    inset(ctx,X0,y,W,14,7); inset(ctx,X0,y+20,W,14,7);
+    if(on){ ctx.fillStyle=rgb(VIO); ctx.fill(rr(X0+2,y+2,Math.max(10,(W-4)*r[1]),10,5));
+      ctx.fillStyle=rgb(BLU); ctx.fill(rr(X0+2,y+22,Math.max(10,(W-4)*r[2]),10,5)); }
+    else text(ctx,"?",X0+W/2,y+17,{size:14,weight:700,align:"center",color:C.edge}); });
+}
+
+// ---------- zachód: wysokość Słońca → droga i kolory ----------
+const SR={x:10,y:10,w:340,h:256,hz:230};
+function drawSun(cv,e){ const ctx=setup(cv); if(!ctx) return;
+  scene(ctx,SR,e);
+  inset(ctx,10,280,340,124,16);
+  text(ctx,"WAS DIREKT VON DER SONNE ANKOMMT",24,298,{size:12,weight:700,color:C.sub});
+  [["Blau",460],["Grün",550],["Rot",640]].forEach(([lab,l],i)=>{ const y=318+i*28, t=trans(l,e);
+    text(ctx,lab,24,y+7,{size:12.5}); inset(ctx,112,y,224,14,7);
+    ctx.fillStyle=rgb(wlRGB(l)); ctx.fill(rr(114,y+2,Math.max(10,220*t),10,5)); });
+}
+function pathTxt(e){ const m=airMass(e); return m<9.5?`×${fmt(m)}`:`×${Math.round(m)}`; }
+
+// ---------- chmura: cząsteczka kontra kropla ----------
+function drawCloud(cv,drop){ const ctx=setup(cv); if(!ctx) return; const H=360*.72, P={x:186,y:118};
+  ctx.fillStyle="#27303B"; ctx.fill(rr(8,8,344,H-16,16));
+  const cols=[[230,70,60],[80,200,90],[70,120,240]];
+  // białe światło jako trzy kolory obok siebie
+  cols.forEach((c,i)=>{ ctx.strokeStyle=rgb(c); ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(24,P.y-5+i*5); ctx.lineTo(P.x-(drop?36:10),P.y-5+i*5); ctx.stroke(); });
+  text(ctx,"Weißes Licht",24,P.y-22,{size:12.5,color:"#E8EAED"});
+  const dirs=[-150,-105,-60,-20,20,60,105,150, 0];
+  if(drop){ ctx.beginPath(); ctx.arc(P.x,P.y,30,0,7); ctx.fillStyle="rgba(150,190,235,.35)"; ctx.fill(); ctx.strokeStyle="rgba(200,225,250,.8)"; ctx.lineWidth=1.5; ctx.stroke();
+    dirs.forEach(a=>{ const r=a*Math.PI/180, L=Math.abs(a)<25?68:Math.abs(a)<70?50:36; // więcej do przodu
+      arrow(ctx,P.x+34*Math.cos(r),P.y+34*Math.sin(r),P.x+(34+L)*Math.cos(r),P.y+(34+L)*Math.sin(r),"#F4F6F8",2.5); });
+    text(ctx,"Wassertropfen",P.x,P.y+H*.0+92,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"Alle Farben gleich: Weiß",180,H-26,{size:12.5,weight:700,align:"center",color:"#FFFFFF"}); }
+  else { dirs.forEach(a=>{ const r=a*Math.PI/180;
+      [[0,12],[1,26],[2,48]].forEach(([ci,L],k)=>{ const o=(k-1)*.09, rr2=r+o;
+        arrow(ctx,P.x+8*Math.cos(rr2),P.y+8*Math.sin(rr2),P.x+(8+L)*Math.cos(rr2),P.y+(8+L)*Math.sin(rr2),rgb(cols[ci]),2); }); });
+    ctx.beginPath(); ctx.arc(P.x,P.y,4,0,7); ctx.fillStyle="#E8EAED"; ctx.fill();
+    text(ctx,"Luftmolekül",P.x,P.y+70,{size:12.5,align:"center",color:"#E8EAED"});
+    text(ctx,"Am meisten Blau",180,H-26,{size:12.5,weight:700,align:"center",color:"#9CC0FF"}); }
+}
+
+// ---------- ekrany ----------
+// haczyk: statyczny; stuknięcie przełącza dzień/wieczór (jedno przejście, bez pętli)
+const HOOK_DAY=40, HOOK_EVE=1; let hookE=HOOK_DAY, hookRaf=0;
+const hookEve=K.toggle("tg-hook",["Abend zeigen","Tag zeigen"],on=>animHook(on?HOOK_EVE:HOOK_DAY));
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=document.getElementById("cv-hook");
+  if(K.reduced()||document.getElementById("s-hook").hidden){ hookE=target; drawHook(cv,hookE); return; }
+  const from=hookE, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1600,0,1); hookE=lerp(from,target,smooth(f)); drawHook(cv,hookE); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+K.hot("cv-hook",[{x:0,y:0,w:360,h:224,tap:()=>document.getElementById("tg-hook").click(),hides:["tg-hook"],hint:"Tippe auf den Himmel: Tag/Abend"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookE=hookEve()?HOOK_EVE:HOOK_DAY; drawHook(document.getElementById("cv-hook"),hookE); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+K.onShow["s-white"]=()=>drawWhite(document.getElementById("cv-white"));
+
+const TX_WAVE=[
+  "Violett: die kürzesten Wellen, die das Auge sieht. Sie werden am stärksten gestreut, etwa 6- bis 9-mal stärker als Rot.",
+  "Blau: wird etwa 4- bis 6-mal stärker gestreut als Rot. Viel von diesem Licht läuft zur Seite.",
+  "Blaugrün: wird etwa 4-mal stärker gestreut als Rot.",
+  "Grün: wird schwächer gestreut als Blau, aber immer noch etwa 2- bis 4-mal stärker als Rot.",
+  "Gelb: wird nur noch etwa 2-mal stärker gestreut als Rot.",
+  "Orange und Rot: lange Wellen. Sie werden am wenigsten gestreut, fast das ganze Licht läuft geradeaus weiter.",
+  "Orange und Rot: lange Wellen. Sie werden am wenigsten gestreut, fast das ganze Licht läuft geradeaus weiter."];
+let lastBand=-1; const slWave=document.getElementById("sl-wave");
+function updWave(){ const l=+slWave.value; document.getElementById("ro-wave").textContent=`${l} nm · ${BANDS[band(l)][1]}`;
+  const b=drawWave(document.getElementById("cv-wave"),l); const bb=band(l);
+  if(b!==undefined&&lastBand>=0&&bb!=lastBand) haptic("selection"); lastBand=bb;
+  document.getElementById("tx-wave").textContent=TX_WAVE[bb]; }
+K.hot("cv-wave",[{x:0,y:0,w:360,h:84,drag:{slider:"sl-wave",axis:"x"},hides:["sl-wave"],hint:"Schieb die Marke über die Farben"}]);
+K.bind("sl-wave",updWave); K.onShow["s-scatter"]=updWave;
+
+const airOff=K.toggle("tg-air",["Luft wegnehmen","Luft zurückholen"],off=>{
+  document.getElementById("tx-sky").textContent = off
+    ? "Ohne Luft streut nichts das Licht zur Seite. Die Sonne scheint hell, aber der Himmel ist schwarz. So sieht der Himmel ohne Atmosphäre aus, sogar am Tag."
+    : "Die blauen Pfeile sind zur Seite gestreutes Licht. Ein Teil davon trifft direkt ins Auge, von jeder Stelle des Himmels.";
+  drawSky(document.getElementById("cv-sky"),off); });
+K.hot("cv-sky",[{x:0,y:0,w:360,h:288,tap:()=>document.getElementById("tg-air").click(),hides:["tg-air"],hint:"Tippe auf den Himmel: Luft weg/da"}]);
+K.onShow["s-sky"]=()=>{ const off=airOff();
+  document.getElementById("tx-sky").textContent = off
+    ? "Ohne Luft streut nichts das Licht zur Seite. Die Sonne scheint hell, aber der Himmel ist schwarz. So sieht der Himmel ohne Atmosphäre aus, sogar am Tag."
+    : "Die blauen Pfeile sind zur Seite gestreutes Licht. Ein Teil davon trifft direkt ins Auge, von jeder Stelle des Himmels.";
+  drawSky(document.getElementById("cv-sky"),off); };
+
+const TXV=["Nur die Streuung: Violett gewinnt. Käme es allein darauf an, wäre der Himmel violett.",
+  "Die Sonne gibt weniger Violett, und das Auge nimmt es nur schwach wahr. Blau trägt viel mehr zum Farbeindruck bei, deshalb sehen wir den Himmel blau."];
+const eyeOn=K.toggle("tg-eye",["Sonne und Auge dazu","Nur die Streuung zeigen"],on=>{
+  document.getElementById("tx-violet").textContent=TXV[on?1:0]; drawViolet(document.getElementById("cv-violet"),on); });
+K.hot("cv-violet",[{x:0,y:0,w:360,h:303,tap:()=>document.getElementById("tg-eye").click(),hides:["tg-eye"],hint:"Tippe: Sonne und Auge an/aus"}]);
+K.onShow["s-violet"]=()=>{ document.getElementById("tx-violet").textContent=TXV[eyeOn()?1:0]; drawViolet(document.getElementById("cv-violet"),eyeOn()); };
+
+let lastSunPh=-1; const slSun=document.getElementById("sl-sun");
+function updSun(){ const e=+slSun.value, ph=e>=25?0:e>=8?1:e>=2?2:3;
+  document.getElementById("ro-sun").textContent=`Sonne ${e}° · Weg ${pathTxt(e)}`;
+  drawSun(document.getElementById("cv-sun"),e);
+  if(lastSunPh>=0&&ph!=lastSunPh) haptic("selection"); lastSunPh=ph;
+  document.getElementById("tx-sun").textContent=[
+    "Die Sonne steht hoch. Der Weg durch die Luft ist kurz, das Sonnenlicht kommt fast weiß an, und der Himmel ist blau.",
+    "Die Sonne steht tiefer. Der Weg durch die Luft ist deutlich länger. Unterwegs geht Blau verloren, und die Sonne wird gelblich.",
+    "Die Sonne steht tief. Blau ist kaum noch übrig, auch Grün nimmt ab. Sonne und Himmel am Horizont werden orange.",
+    "Die Sonne steht direkt am Horizont. Das Licht läuft durch mehrere Dutzend Mal so viel Luft wie bei Sonne über dir (genau am Horizont etwa 38-mal). Übrig bleibt vor allem Rot."][ph]; }
+K.hot("cv-sun",[{x:0,y:0,w:360,h:270,drag:{slider:"sl-sun",axis:"y",invert:true},hides:["sl-sun"],hint:"Schieb die Sonne hoch oder runter"}]);
+K.bind("sl-sun",updSun); K.onShow["s-sunset"]=updSun;
+
+const TXC=["Ein Luftmolekül ist viel kleiner als die Welle. Es streut blaues Licht am stärksten, rotes nur schwach.",
+  "Ein Tropfen ist so groß wie die Welle oder größer. Er streut alle Farben ungefähr gleich (am meisten nach vorn). Zusammen ergibt das Weiß."];
+const dropOn=K.toggle("tg-drop",["Wassertropfen zeigen","Luftmolekül zeigen"],on=>{
+  document.getElementById("tx-cloud").textContent=TXC[on?1:0]; drawCloud(document.getElementById("cv-cloud"),on); });
+K.hot("cv-cloud",[{x:0,y:0,w:360,h:260,tap:()=>document.getElementById("tg-drop").click(),hides:["tg-drop"],hint:"Tippe: Molekül oder Tropfen"}]);
+K.onShow["s-clouds"]=()=>{ document.getElementById("tx-cloud").textContent=TXC[dropOn()?1:0]; drawCloud(document.getElementById("cv-cloud"),dropOn()); };
+
+K.start();
+</script>
+</body></html>

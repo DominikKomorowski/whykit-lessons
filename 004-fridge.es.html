@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>La nevera</title>
+<script type="application/json" id="meta">{"number":4,"slug":"fridge","title":{"pl":"Lodówka","en":"Fridge","es":"La nevera"},"release_date":"2026-12-04","icon":"refrigerator.fill","category":"Cocina","tell":"Una nevera abierta no enfría la habitación. Al contrario, la calienta un poco."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #004 · Cocina</p>
+  <h1>¿De dónde saca el frío la nevera?</h1>
+  <p>En la nevera no hay un bloque de hielo ni una reserva de frío. Aun así, mantiene dentro unos 4 °C día y noche, aunque en la cocina haga mucho más calor.</p>
+  <p>Y algo más raro todavía: la rejilla trasera de la nevera está caliente.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Corte de una nevera: interior frío y rejilla caliente detrás"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>La comida de la nevera se enfría, o sea, pierde calor. ¿Qué pasa con ese calor?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt">Desaparece: la electricidad lo convierte en frío</button>
+    <button class="opt">Viaja por unos tubos y acaba en la cocina</button>
+    <button class="opt">Se queda dentro, tapado por el frío</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del circuito de tubos.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>La nevera no fabrica frío</h2>
+  <p>El frío es, simplemente, poco calor. La nevera no añade frío. Saca el calor de dentro y lo lleva fuera.</p>
+  <p>El calor pasa solo de lo más caliente a lo más frío. La cocina está más caliente, así que su calor se cuela sin parar en la nevera por las paredes y las juntas de la puerta.</p>
+  <p>Para sacarlo otra vez hay que empujarlo «cuesta arriba»: de lo frío a lo caliente. Solo no va. De eso se encarga el compresor, una bomba que funciona con electricidad. Le ayuda un líquido muy listo que se evapora y se condensa.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-evap" hidden>
+  <h2>Evaporarse roba calor</h2>
+  <p>Al salir de la piscina, la piel mojada se enfría. El agua se evapora, y para evaporarse necesita calor. Lo toma de la piel.</p>
+  <p>Por los tubos de la nevera circula un refrigerante: un líquido que se evapora con mucha facilidad. A menudo es isobutano. A la presión normal del aire (aprox. 1 bar) hierve ya a unos −12 °C.</p>
+  <p>La temperatura de ebullición depende de la presión. En la alta montaña la presión es menor, así que allí el agua hierve por debajo de 100 °C.</p>
+  <p>Con el isobutano pasa igual. A unos 0,6 bar hierve a unos −25 °C, y a unos 5,3 bar no hierve hasta unos 40 °C. Ese es todo el secreto de la nevera.</p>
+  <details><summary>Más a fondo: qué es el isobutano</summary><div>
+    <p>El isobutano es un gas parecido al de los mecheros. En las neveras se le llama R-600a. Se usa desde 1993 porque no daña la capa de ozono.</p>
+    <p>Es inflamable, por eso el circuito está sellado. No se debe perforar ni dañar.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-cycle" hidden>
+  <h2>El circuito en cuatro pasos</h2>
+  <p>El refrigerante circula por un circuito cerrado de tubos. Tiene dos lados: baja presión dentro de la nevera y alta presión fuera. Las fronteras son el compresor y el capilar (un tubo muy fino).</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El refrigerante recoge calor dentro y lo suelta en la cocina por la parte de atrás. Síguelo en el dibujo." data-no="Tu respuesta: «{typ}». El calor no desaparece ni se queda dentro. El refrigerante lo recoge dentro y lo suelta en la cocina por la parte de atrás. Síguelo en el dibujo."></div>
+  <div class="card"><canvas id="cv-cycle" data-h="1.1" aria-label="Corte de una nevera con el circuito: evaporador, compresor, condensador y capilar"></canvas></div>
+  <div class="center"><span class="readout" id="ro-cycle">Circuito: 0%</span></div>
+  <input type="range" id="sl-cycle" min="0" max="1000" value="0" aria-label="Posición de la porción de refrigerante en el circuito">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-cycle" style="margin-top:12px;min-height:6em">Desliza el dedo de lado por el dibujo: la porción de refrigerante dará toda la vuelta al circuito.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-door" hidden>
+  <h2>El termostato y la puerta abierta</h2>
+  <p>El termostato es un sensor de temperatura con interruptor. Enciende el compresor cuando dentro hace demasiado calor y lo apaga cuando ya está bastante frío. La temperatura recomendada en la nevera es de unos 4 °C.</p>
+  <p>La electricidad que gasta el compresor también acaba convertida en calor en la cocina. Así que el condensador suelta en la cocina más calor del que el evaporador recogió dentro.</p>
+  <p class="sub">Cambia la puerta y compara. Las cifras del dibujo son un ejemplo, no una medición.</p>
+  <div class="card"><canvas id="cv-door" data-h="1.0" aria-label="Nevera, gráfica de la temperatura interior y balance de calor de la cocina"></canvas></div>
+  <div class="center"><span class="readout" id="ro-door">Tiempo: 0 min</span></div>
+  <input type="range" id="sl-door" min="0" max="60" value="0" step="1" aria-label="Minutos de funcionamiento de la nevera">
+  <div class="scale"><span>0 min</span><span>30 min</span><span>60 min</span></div>
+  <button class="chip" id="tg-door" aria-pressed="false">Abrir la puerta</button>
+  <p class="sub" id="tx-door" style="margin-top:12px;min-height:6em">La puerta está cerrada. Desliza el dedo por la gráfica y mira cuándo trabaja el compresor.</p>
+  <details><summary>Más a fondo: el aire acondicionado usa el mismo truco</summary><div>
+    <p>Un aire acondicionado funciona como una nevera. El evaporador está en la habitación y el condensador, fuera del edificio.</p>
+    <p>Por eso su parte caliente está en el exterior. Si estuviera en la habitación, le devolvería el calor.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona la nevera. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Un hueco estrecho</h2>
+  <p>Han metido la nevera en un hueco de forma que la parte trasera queda pegada a la pared y detrás casi no circula el aire. ¿Qué pasará?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Enfriará mejor, porque está resguardada</button>
+    <button class="opt">Nada, porque el condensador no necesita aire</button>
+    <button class="opt">Soltará peor el calor y trabajará más tiempo</button>
+  </div>
+  <div class="fb" hidden data-ok="El condensador suelta el calor al aire. Si el aire no se mueve, se calienta a su alrededor y el calor sale más despacio. La nevera enfría peor y el compresor trabaja más rato." data-no="El condensador tiene que soltar el calor al aire de la cocina. Sin circulación, el aire de alrededor se calienta, así que la nevera enfría peor y el compresor trabaja más rato."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Calor y la nevera abierta</h2>
+  <p>Hace un calor horrible. Alguien cierra las ventanas y la puerta y deja la nevera abierta toda la noche para refrescar la habitación. ¿Qué pasará?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">La habitación se calentará un poco</button>
+    <button class="opt">La habitación se enfriará varios grados</button>
+    <button class="opt">La temperatura de la habitación no cambiará</button>
+  </div>
+  <div class="fb" hidden data-ok="El calor que sale de la habitación vuelve a ella por el condensador, y además se suma el calor de la electricidad. El balance es positivo, así que la habitación se calienta." data-no="La nevera solo mueve calor de la habitación a la misma habitación. Además, la electricidad del compresor también se convierte en calor, así que la habitación se calienta un poco."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>La presión junto al compresor</h2>
+  <p>En una revisión miden la presión en el tubo justo antes y justo después del compresor. ¿Qué verán?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La misma presión en los dos puntos</button>
+    <button class="opt">Más presión después del compresor</button>
+    <button class="opt">Más presión antes del compresor</button>
+  </div>
+  <div class="fb" hidden data-ok="El compresor comprime el vapor que llega del evaporador. Después de él la presión es alta (en nuestro ejemplo, unos 5,3 bar) y antes, baja (unos 0,6 bar)." data-no="El compresor comprime el vapor, así que después la presión es alta y antes, baja. Justo por eso el gas sale caliente del compresor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Una olla de sopa caliente</h2>
+  <p>Alguien mete en la nevera una olla grande de sopa todavía caliente. ¿Qué hará el termostato?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Apagará el compresor para que la sopa se enfríe sola</button>
+    <button class="opt">Nada, porque el termostato funciona con reloj</button>
+    <button class="opt">Encenderá el compresor, que trabajará más rato</button>
+  </div>
+  <div class="fb" hidden data-ok="La sopa calienta el interior, el termostato nota que hace demasiado calor y enciende el compresor. No lo apagará hasta que dentro vuelva a estar bastante frío." data-no="El termostato responde a la temperatura, no al reloj. La sopa caliente templa el interior, así que enciende el compresor y lo mantiene más tiempo en marcha."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Sin caída de presión</h2>
+  <p>Imagina que en el evaporador hay la misma presión alta que en el condensador (unos 5,3 bar). ¿Qué pasa con el frío?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El refrigerante herviría a unos 40 °C y no enfriaría</button>
+    <button class="opt">Enfriaría más, porque la presión es mayor</button>
+    <button class="opt">No cambia nada, solo importa el compresor</button>
+  </div>
+  <div class="fb" hidden data-ok="A unos 5,3 bar, el isobutano no hierve hasta unos 40 °C. Así que dentro de la nevera no podría evaporarse ni recoger calor. Por eso hace falta el capilar." data-no="La temperatura de ebullición depende de la presión. A unos 5,3 bar el refrigerante no hierve hasta unos 40 °C, así que en el interior frío no se evaporaría ni recogería calor."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Albert Einstein también inventó una nevera. Junto con su antiguo alumno Leó Szilárd patentó en Estados Unidos un frigorífico sin piezas móviles (patente de 1930).</p>
+  <p>La idea surgió por las noticias de Berlín sobre una familia envenenada por el gas de una nevera con fugas. Su aparato no tenía juntas que pudieran fallar.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. La nevera ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La nevera no fabrica frío. Saca el calor de dentro y lo lleva a la cocina, y el trabajo lo hace el compresor, que funciona con electricidad.</li>
+    <li>Un líquido que se evapora recoge calor. A baja presión el refrigerante hierve a una temperatura muy baja, y a alta presión, solo a una alta.</li>
+    <li>El circuito: evaporador (el líquido se evapora y recoge calor), compresor (comprime el vapor, que se calienta), condensador (suelta calor al aire de la cocina), capilar (la presión cae).</li>
+    <li>El termostato enciende el compresor cuando dentro hace demasiado calor. Una nevera abierta no enfría la habitación, sino que la calienta un poco.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Ciclo de compresión, la compresión sube la temperatura, el capilar como elemento de expansión: en.wikipedia.org/wiki/Vapor-compression_refrigeration</p>
+    <p>Partes de la nevera, termostato, unos 4 °C recomendados (FDA, 3–5 °C): en.wikipedia.org/wiki/Refrigerator</p>
+    <p>Isobutano (R-600a): ebullición a unos −12 °C, inflamabilidad, en neveras desde 1993: en.wikipedia.org/wiki/Isobutane</p>
+    <p>Presión y temperatura de ebullición del isobutano (unos 0,6 bar a −25 °C, unos 5,3 bar a 40 °C): refrigeranthq.com/r-600a-isobutane-refrigerant-pt-chart/</p>
+    <p>El capilar como elemento de expansión más sencillo y común en neveras: patents.google.com/patent/US5655387A/en</p>
+    <p>Presión del aire de aprox. 1 bar: en.wikipedia.org/wiki/Atmospheric_pressure; ebullición del agua en la montaña: en.wikipedia.org/wiki/Boiling_point</p>
+    <p>Una nevera abierta calienta la habitación: van.physics.illinois.edu/ask/listing/1790</p>
+    <p>Aire acondicionado, evaporador en la habitación y condensador fuera: explainthatstuff.com/airconditioner.html</p>
+    <p>La nevera de Einstein y Szilárd (patente US 1 781 541, 1930): en.wikipedia.org/wiki/Einstein_refrigerator</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,arrow,setup,haptic}=K;
+const HOT_DIM="rgba(224,122,60,.3)", COLD_DIM="rgba(90,139,200,.3)";
+const fmt=v=>v.toFixed(1).replace(".",",");
+
+// ---------- wspólne: przewód (linia łamana) ----------
+function pipe(ctx,pts,color,w){ ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.stroke(); }
+function polyAt(pts,u){ const seg=[]; let tot=0;
+  for(let i=1;i<pts.length;i++){ const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(l); tot+=l; }
+  let d=Math.max(0,Math.min(1,u))*tot;
+  for(let i=0;i<seg.length;i++){ if(d<=seg[i]||i==seg.length-1){ const k=seg[i]?Math.min(1,d/seg[i]):0;
+      return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k, pts[i][1]+(pts[i+1][1]-pts[i][1])*k]; } d-=seg[i]; } }
+
+// ---------- haczyk: lodówka w przekroju, ciepła kratka z tyłu ----------
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return;
+  text(ctx,"Cocina",52,108,{align:"center",color:C.sub});
+  emboss(ctx,rr(100,18,140,186,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(112,30,116,162,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [96,146]){ ctx.beginPath(); ctx.moveTo(114,y); ctx.lineTo(226,y); ctx.stroke(); }
+  emboss(ctx,rr(122,70,26,26,4),"#C9CFD6",2); emboss(ctx,rr(160,62,22,34,6),C.warm,2); emboss(ctx,rr(124,124,44,22,6),"#C9CFD6",2);
+  emboss(ctx,rr(180,118,32,28,6),C.warm,2); emboss(ctx,rr(130,170,80,16,4),"#C9CFD6",2);
+  text(ctx,"4 °C",192,44,{size:18,weight:700,color:C.cold,align:"center"});
+  // kratka z tyłu (skraplacz)
+  const cond=[]; for(let k=0;k<8;k++){ const y=180-k*20, x=k%2?246:262; cond.push([k%2?262:246,y],[x,y]); }
+  pipe(ctx,cond,C.metal,4);
+  // ciepło unoszące się od kratki
+  ctx.strokeStyle=C.hot; ctx.lineWidth=2; ctx.lineCap="round";
+  for(const [x0,o] of [[282,0],[304,2.1],[326,4.2]]){ ctx.beginPath();
+    for(let y=186;y>=28;y-=4){ const x=x0+4*Math.sin(y/16+ph+o); y==186?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.globalAlpha=.7; ctx.stroke(); ctx.globalAlpha=1; }
+  text(ctx,"Calor",304,204,{align:"center",color:C.hot,weight:700}); }
+
+// ---------- obieg czynnika ----------
+const EVAP=[[44,70],[160,70],[160,86],[44,86],[44,102],[160,102]];
+const SUCT=[[160,102],[204,102],[204,255]];
+const COMP=[[204,255],[248,255],[262,255],[262,230]];
+const COND=[[262,230]]; for(let k=0;k<8;k++){ const y=230-20*k, x=k%2?262:318; COND.push([x,y]); if(k<7) COND.push([x,y-20]); }
+const CAP=[[262,90],[262,33],[44,33],[44,70]];
+const P_LO=0.6, P_HI=5.3;
+const STAGES=[
+  {id:"evap",pts:EVAP,share:.30,name:"Evaporador (dentro)"},
+  {id:"suct",pts:SUCT,share:.10,name:"Tubo al compresor"},
+  {id:"comp",pts:COMP,share:.15,name:"Compresor"},
+  {id:"cond",pts:COND,share:.30,name:"Condensador (detrás)"},
+  {id:"cap", pts:CAP, share:.15,name:"Capilar"}];
+function stageAt(f){ let a=0; for(const s of STAGES){ if(f<a+s.share||s.id=="cap") return {s,u:Math.min(1,(f-a)/s.share)}; a+=s.share; } }
+// stan porcji: faza (0 ciecz, 1 para, pomiędzy: mieszanina), ciśnienie, temperatura (tekst), czy gorąca
+function parcel(id,u){
+  if(id=="evap") return {gas:Math.min(1,.15+u),stan:u<.85?"líq. + vapor":"vapor",p:P_LO,T:"aprox. −25 °C",hot:false};
+  if(id=="suct") return {gas:1,stan:"vapor",p:P_LO,T:"bajo 0 °C",hot:false};
+  if(id=="comp") return {gas:1,stan:"vapor",p:P_LO+(P_HI-P_LO)*u,T:u<.85?"sube ↑":"más de 40 °C",hot:u>.5};
+  if(id=="cond") return {gas:u<.2?1:u>.9?0:1-(u-.2)/.7,stan:u<.2?"vapor caliente":u>.9?"líquido":"vapor → líq.",p:P_HI,T:u<.2?"más de 40 °C":"aprox. 40 °C",hot:true};
+  return {gas:u<.3?0:.15,stan:u<.3?"líquido":"líq. + vapor",p:P_HI-(P_HI-P_LO)*u,T:u<.95?"baja ↓":"aprox. −25 °C",hot:u<.5}; }
+const TX={
+  evap:"Evaporador: a baja presión (aprox. 0,6 bar) el refrigerante hierve ya a unos −25 °C. Al evaporarse, recoge calor del aire y de la comida.",
+  suct:"El vapor frío va por el tubo hasta el compresor. Lleva consigo el calor recogido dentro de la nevera.",
+  comp:"El compresor comprime el vapor. La presión sube a unos 5,3 bar y el gas comprimido se pone caliente, más que el aire de la cocina.",
+  cond:"Condensador: el vapor caliente suelta calor al aire de la cocina y se vuelve líquido. Por eso la rejilla de atrás está caliente.",
+  cap:"El capilar frena mucho el paso. Después la presión cae, parte del líquido se evapora al instante y el refrigerante se enfría mucho. Vuelve al evaporador."};
+
+function drawCycle(cv,f){ const ctx=setup(cv); if(!ctx) return; const {s,u}=stageAt(f), st=parcel(s.id,u), on=id=>s.id==id;
+  // obudowa i wnętrze
+  emboss(ctx,rr(14,40,176,240,14),C.shell,6); ctx.fillStyle=C.cavity; ctx.fill(rr(28,54,148,212,8));
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,200); ctx.lineTo(174,200); ctx.stroke();
+  emboss(ctx,rr(38,176,30,24,4),"#C9CFD6",2); emboss(ctx,rr(84,170,28,30,6),C.warm,2); emboss(ctx,rr(134,182,36,18,5),"#C9CFD6",2);
+  text(ctx,"Dentro, unos 4 °C",102,236,{align:"center",color:C.sub,size:12});
+  // ciepło: z jedzenia do parownika, ze skraplacza do kuchni
+  const ev=on("evap"), cd=on("cond");
+  arrow(ctx,53,172,53,112,ev?C.hot:HOT_DIM); arrow(ctx,152,178,152,112,ev?C.hot:HOT_DIM);
+  for(const y of [130,160,190]) arrow(ctx,326,y,350,y,cd?C.hot:HOT_DIM);
+  // rurki
+  pipe(ctx,CAP,C.edge,2);
+  pipe(ctx,EVAP,C.cold,5); pipe(ctx,SUCT,C.cold,5);
+  pipe(ctx,COMP.slice(1),C.hot,5); pipe(ctx,COND,C.hot,5);
+  emboss(ctx,rr(196,236,52,38,14),C.darkpart,3);
+  // podpisy (aktywny na niebiesko)
+  const lab=(t,x,y,id,al="center")=>text(ctx,t,x,y,{align:al,weight:700,color:on(id)?C.accent:C.ink});
+  lab("Evaporador",102,124,"evap"); lab("Compresor",222,290,"comp"); lab("Condensador",300,250,"cond"); lab("Capilar",150,13,"cap");
+  text(ctx,"Cocina",344,13,{align:"right",color:C.sub});
+  // porcja czynnika
+  const [px,py]=polyAt(s.pts,u), col=st.hot?C.hot:C.cold;
+  ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.lineWidth=2.5; ctx.strokeStyle=col; ctx.stroke();
+  const liq=1-st.gas; if(liq>0){ ctx.save(); ctx.beginPath(); ctx.arc(px,py,9,0,7); ctx.clip(); ctx.fillStyle=col; ctx.fillRect(px-9,py+9-18*liq,18,18*liq); ctx.restore(); }
+  if(st.gas>.5){ ctx.fillStyle=col; for(const [dx,dy] of [[-3,-3],[3,-2],[0,3]]){ ctx.beginPath(); ctx.arc(px+dx,py+dy,1.4,0,7); ctx.fill(); } }
+  // panel stanu
+  const y0=302; inset(ctx,8,y0,344,86,16);
+  text(ctx,s.name.toUpperCase(),22,y0+17,{size:12.5,weight:700,color:C.accent});
+  const cols=[["Estado",st.stan,22],["Presión","≈ "+fmt(st.p)+" bar",140],["Temp.",st.T,250]];
+  for(const [h,v,x] of cols){ text(ctx,h,x,y0+42,{size:12,color:C.sub}); text(ctx,v,x,y0+64,{size:14,weight:700}); }
+  return s.id; }
+
+// ---------- termostat i drzwi: prosty model (przykład) ----------
+const DT=0.05, TMAX=60, T_KITCHEN=22;
+function simulate(open){ let T=4, on=false, Qin=0, W=0; const out=[];
+  for(let i=0;i<=TMAX/DT;i++){ out.push({T,on,Qin,W});
+    if(open) T+=(0.15*(T_KITCHEN-T)-(on?1.5:0))*DT; else T+=(on?-0.25:0.125)*DT;
+    if(T>=5) on=true; if(T<=3) on=false;
+    if(on){ Qin+=2*DT; W+=1*DT; } }
+  return out; }
+const SIM=[simulate(false),simulate(true)];
+const at=(open,t)=>SIM[open?1:0][Math.round(t/DT)];
+
+function drawDoor(cv,t,open){ const ctx=setup(cv); if(!ctx) return; const S=at(open,t), sim=SIM[open?1:0];
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=S.on?C.accent:C.edge; ctx.fill();
+  text(ctx,(S.on?"Compresor: en marcha":"Compresor: parado").toUpperCase(),30,14,{weight:700});
+  text(ctx,`DENTRO: ${Math.round(S.T)} °C`,342,14,{weight:700,align:"right"});
+  // lodówka z przodu
+  if(!open){ emboss(ctx,rr(30,40,80,134,10),C.shell,5); emboss(ctx,rr(38,80,5,40,2.5),C.darkpart,1.5); }
+  else { emboss(ctx,rr(30,40,80,134,10),C.shell,5); ctx.fillStyle=C.cavity; ctx.fill(rr(38,48,64,118,6));
+    ctx.strokeStyle=C.edge; ctx.lineWidth=2; for(const y of [90,130]){ ctx.beginPath(); ctx.moveTo(40,y); ctx.lineTo(100,y); ctx.stroke(); }
+    emboss(ctx,rr(46,70,18,20,3),"#C9CFD6",2); emboss(ctx,rr(70,110,22,20,4),C.warm,2);
+    const door=new Path2D(); door.moveTo(110,40); door.lineTo(132,52); door.lineTo(132,162); door.lineTo(110,174); door.closePath(); emboss(ctx,door,C.shell,3);
+    arrow(ctx,6,62,52,62,C.hot); arrow(ctx,52,152,6,152,C.cold); }
+  // wykres temperatury w środku
+  inset(ctx,142,34,210,146,14);
+  text(ctx,"Dentro de la nevera (ejemplo)",154,50,{size:12,color:C.sub});
+  const X0=178, X1=338, Y0=146, Y1=66, tx=v=>X0+(X1-X0)*v/TMAX, ty=v=>Y0-(Y0-Y1)*v/15;
+  ctx.fillStyle="rgba(90,139,200,.14)"; ctx.fillRect(X0,ty(5),X1-X0,ty(3)-ty(5));
+  for(const v of [0,5,10,15]){ text(ctx,v+"°",172,ty(v),{size:12,color:C.sub,align:"right"});
+    ctx.strokeStyle="rgba(94,104,118,.18)"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X0,ty(v)); ctx.lineTo(X1,ty(v)); ctx.stroke(); }
+  ctx.fillStyle=C.cavity; ctx.fillRect(X0,152,X1-X0,6);
+  const n=Math.round(t/DT);
+  ctx.fillStyle=C.accent; for(let i=0;i<n;i++) if(sim[i].on) ctx.fillRect(tx(i*DT),152,tx(DT)-tx(0)+.3,6);
+  if(n>0){ ctx.beginPath(); for(let i=0;i<=n;i++){ const x=tx(i*DT), y=ty(sim[i].T); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(tx(t),ty(S.T),4,0,7); ctx.fillStyle=C.accent; ctx.fill();
+  text(ctx,"0",X0,168,{size:12,color:C.sub,align:"center"}); text(ctx,"30",(X0+X1)/2,168,{size:12,color:C.sub,align:"center"});
+  text(ctx,"60 min",X1,168,{size:12,color:C.sub,align:"right"});
+  // bilans ciepła kuchni
+  const y0=192; inset(ctx,8,y0,344,160,16);
+  text(ctx,`BALANCE DE CALOR A LOS ${t} MIN`,22,y0+18,{weight:700,color:C.sub});
+  const BX=22, BW=316, k=BW/180, bar=(y,parts)=>{ ctx.fillStyle=C.cavity; ctx.fill(rr(BX,y,BW,12,6));
+    let x=BX; for(const [v,c] of parts){ const w=v*k; if(w>.5){ ctx.fillStyle=c; ctx.fill(rr(x,y,w,12,Math.min(6,w/2))); } x+=w; } };
+  text(ctx,"Calor sacado del interior",BX,y0+40); bar(y0+50,[[S.Qin,C.hot]]);
+  text(ctx,"Electricidad del compresor",BX,y0+78); bar(y0+88,[[S.W,C.accent]]);
+  text(ctx,"Calor cedido a la cocina",BX,y0+116); bar(y0+126,[[S.Qin,C.hot],[S.W,C.accent]]);
+  return S; }
+
+// ---------- ekrany ----------
+let hookRaf=0;
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,-(now-t0)/400); hookRaf=requestAnimationFrame(loop); };
+  if(K.reduced()) drawHook(cv,0); else hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+let lastStage=""; const slCycle=document.getElementById("sl-cycle");
+function updCycle(){ const v=+slCycle.value, f=Math.min(.999,v/1000);
+  document.getElementById("ro-cycle").textContent=`Circuito: ${Math.round(v/10)}%`;
+  const id=drawCycle(document.getElementById("cv-cycle"),f); if(!id) return;
+  if(lastStage&&id!=lastStage) haptic("selection"); lastStage=id;
+  document.getElementById("tx-cycle").textContent= v==0 ? "Desliza el dedo de lado por el dibujo: una porción de refrigerante dará toda la vuelta. El círculo muestra su estado: lleno es líquido; vacío con puntos, vapor." : TX[id]; }
+K.hot("cv-cycle",[{x:0,y:0,w:360,h:396,drag:{slider:"sl-cycle",axis:"x"},hides:["sl-cycle"],hint:"Desliza el dedo por el dibujo"}]);
+K.bind("sl-cycle",updCycle); K.onShow["s-cycle"]=updCycle;
+
+const slDoor=document.getElementById("sl-door"); let lastOn=null;
+const doorOpen=K.toggle("tg-door",["Abrir la puerta","Cerrar la puerta"],()=>{ lastOn=null; updDoor(); });
+function updDoor(){ const t=+slDoor.value, open=doorOpen();
+  document.getElementById("ro-door").textContent=`Tiempo: ${t} min`;
+  const S=drawDoor(document.getElementById("cv-door"),t,open); if(!S) return;
+  if(lastOn!==null&&S.on!=lastOn) haptic("selection"); lastOn=S.on;
+  document.getElementById("tx-door").textContent = !open
+    ? (t==0 ? "La puerta está cerrada. Desliza el dedo por la gráfica y mira cuándo trabaja el compresor (franja azul bajo la gráfica)."
+       : "El calor de la cocina entra poco a poco por las paredes. En este ejemplo, el termostato enciende el compresor a unos 5 °C y lo apaga a unos 3 °C. Por eso la nevera funciona a ratos.")
+    : (t==0 ? "La puerta está abierta. Desliza el dedo por la gráfica y mira el balance de calor de la cocina."
+       : "Entra aire caliente sin parar, así que el compresor no se apaga. El calor sacado de dentro vuelve a la cocina y se suma el de la electricidad. La cocina no se enfriará, sino que se calentará un poco."); }
+K.hot("cv-door",[{x:24,y:34,w:112,h:146,tap:()=>document.getElementById("tg-door").click(),hides:["tg-door"],hint:"Toca la puerta"},{x:142,y:34,w:212,h:146,drag:{slider:"sl-door",axis:"x"},hides:["sl-door"],hint:"Desliza el dedo por la gráfica"}]);
+K.bind("sl-door",updDoor); K.onShow["s-door"]=updDoor;
+
+K.start();
+</script>
+</body></html>

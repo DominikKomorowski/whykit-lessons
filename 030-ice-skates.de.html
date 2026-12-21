@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warum ist Eis rutschig?</title>
+<script type="application/json" id="meta">{"number":30,"slug":"ice-skates","title":{"pl":"Dlaczego lód jest śliski?","en":"Why is ice slippery?","de":"Warum ist Eis rutschig?"},"release_date":"2026-12-28","icon":"figure.skating","category":"Welt","tell":"Die Schulweisheit über rutschiges Eis erklärt das Schlittschuhlaufen bei Frost nicht."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #030 · Welt</p>
+  <h1>Warum ist Eis rutschig?</h1>
+  <p>Glas und Eis sind glatt und hart. Die Kufe eines Schlittschuhs (die Metallschiene unter dem Schuh) gleitet leicht übers Eis. Auf Glas ginge das viel schwerer.</p>
+  <p>Die Schulweisheit sagt: Das Gewicht des Läufers schmilzt das Eis unter der Kufe. Aber Schlittschuhe gleiten auch bei −25 °C, wo kein Druck das Eis schmelzen kann.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Ein Schlittschuh auf dem Eis"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Los</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Was hilft der Kufe, selbst bei strengem Frost übers Eis zu gleiten?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Ihr Druck schmilzt das Eis auch bei Frost, und Wasser schmiert die Kufe</button>
+    <button class="opt" data-i="1">Die Teilchen an der Eisoberfläche halten schwach und bewegen sich leicht</button>
+    <button class="opt" data-i="2">Eis ist glatter als jedes Glas, deshalb bremst nichts</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Eisoberfläche darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-press" hidden>
+  <h2>Die alte Theorie: Druck</h2>
+  <p>Unter hohem Druck schmilzt Eis schon etwas unter 0 °C. Daraus entstand die alte Theorie: Die Kufe drückt, das Eis darunter schmilzt, und das Wasser wirkt wie Schmiere.</p>
+  <p>Der Haken: Der Druck eines Läufers auf der dünnen Kufe (einige hundert Atmosphären, nach einer Rechnung von 1886 etwa 466) senkt den Schmelzpunkt nur um etwa 3,5 °C. Schlittschuh läuft man aber auch bei viel strengerem Frost.</p>
+  <div class="card"><canvas id="cv-press" data-h="0.78" aria-label="Eisthermometer und der Bereich, in dem der Druck allein das Eis schmelzen könnte"></canvas></div>
+  <div class="center"><span class="readout" id="ro-press">Eis: −10 °C</span></div>
+  <input type="range" id="sl-press" min="-30" max="0" step="1" value="-10" aria-label="Eistemperatur">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-press" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Breite des Bereichs in der Zeichnung dient nur der Anschauung.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-layer" hidden>
+  <h2>Die lockere Eisoberfläche</h2>
+  <p>Eis ist Wasser, das in einem regelmäßigen Gitter angeordnet ist. Jedes Wassermolekül darin ist mit vier Nachbarn verbunden.</p>
+  <p>Ganz oben gibt es weniger Nachbarn. Die Moleküle sind dort schwächer gebunden und schwingen stärker.</p>
+  <p>Nach Untersuchungen von 2018 rollen manche davon über die Oberfläche wie winzige Kugeln. Solche Kugeln können der Kufe das Gleiten erleichtern.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Ein wichtiger Grund ist die lockere Eisoberfläche. Sieh, wie sie sich mit der Temperatur verändert." data-no="Dein Tipp: „{typ}“. Leider nicht. Druck schmilzt Eis nur bei leichtem Frost, und Glätte reicht nicht: Glas ist auch glatt. Ein wichtiger Grund ist die lockere Eisoberfläche."></div>
+  <div class="card"><canvas id="cv-layer" data-h="0.86" aria-label="Querschnitt durch Eis: Molekülgitter, oben lockere, bewegliche Moleküle"></canvas></div>
+  <div class="center"><span class="readout" id="ro-layer">Eis: −10 °C</span></div>
+  <input type="range" id="sl-layer" min="-30" max="0" step="1" value="-10" aria-label="Eistemperatur">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-layer" style="margin-top:12px;min-height:5em"></p>
+  <details><summary>Mehr dazu: Woher diese „Haut“ kommt</summary><div>
+    <p>Das Phänomen heißt Oberflächenschmelzen. Die Oberfläche vieler fester Stoffe beginnt schon unterhalb ihres Schmelzpunkts, sich zu „lockern“. Eis tut das deutlich.</p>
+    <p>Heute untersucht man diese Schicht unter anderem mit Licht, das vom Eis zurückgeworfen wird, und mit Computersimulationen.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Auch Bewegung wärmt</h2>
+  <p>Wenn die Kufe gleitet, macht die Reibung aus einem Teil der Bewegung Wärme. Reib deine Hände, dann spürst du dasselbe.</p>
+  <p>Diese Wärme kann direkt unter der Kufe eine sehr dünne Eisschicht schmelzen. Je schneller du fährst, desto mehr Wärme entsteht pro Sekunde.</p>
+  <p>Die Forschung streitet noch, was mehr zählt: die lockere Eisoberfläche oder die Reibungswärme. Höchstwahrscheinlich wirken beide zusammen.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.66" aria-label="Kufe gleitet übers Eis, darunter Reibungswärme"></canvas></div>
+  <div class="center"><span class="readout" id="ro-heat">Tempo: 10 km/h</span></div>
+  <input type="range" id="sl-heat" min="0" max="40" step="1" value="10" aria-label="Tempo des Läufers">
+  <div class="scale"><span>steht</span><span>20 km/h</span><span>40 km/h</span></div>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Zeichnung dient nur der Anschauung: Die Schicht ist in Wirklichkeit viel dünner.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-best" hidden>
+  <h2>Die beste Temperatur</h2>
+  <p>Forschende aus den Niederlanden und Deutschland haben die Reibung auf Eis bei verschiedenen Temperaturen gemessen. Am kleinsten war sie bei etwa −7 °C. Ungefähr so hält man das Eis in Eisschnelllaufbahnen.</p>
+  <p>Bei strengem Frost bewegen sich die oberen Moleküle weniger, das Eis ist also weniger rutschig. Nahe 0 °C, kurz vor dem Schmelzen, wird es weich, und die Kufe schneidet tiefer ein.</p>
+  <div class="card"><canvas id="cv-best" data-h="0.82" aria-label="Diagramm: Reibung auf Eis je nach Temperatur, am kleinsten bei etwa minus 7 Grad"></canvas></div>
+  <div class="center"><span class="readout" id="ro-best">Eis: −7 °C</span></div>
+  <input type="range" id="sl-best" min="-30" max="0" step="1" value="-7" aria-label="Eistemperatur">
+  <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
+  <p class="sub" id="tx-best" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Form der Kurve ist vereinfacht. Sie zeigt nur, wo die Reibung am kleinsten ist.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zu rutschigem Eis. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Klirrende Kälte</h2>
+  <p>Auf dem zugefrorenen See sind es −25 °C, und die Leute laufen trotzdem Schlittschuh. Was sagt das über die alte Drucktheorie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Nichts, denn bei Frost ist der Kufendruck einfach größer</button>
+    <button class="opt">Dass sie stimmt, weil jeder Druck Eis bei jedem Frost schmilzt</button>
+    <button class="opt">Dass sie nicht reicht, weil Druck nur bei leichtem Frost schmilzt</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Druck senkt den Schmelzpunkt nur um ein paar Grad. Bei −25 °C schmilzt er allein kein Eis, und trotzdem gleitet die Kufe." data-no="Der Druck des Läufers hängt nicht vom Frost ab und senkt den Schmelzpunkt nur um ein paar Grad. Bei −25 °C schmilzt er allein kein Eis, die Theorie reicht also nicht."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Glas gegen Eis</h2>
+  <p>Poliertes Glas ist so glatt wie eine Eisfläche. Warum gleitet der Schlittschuh auf Eis, auf Glas aber viel schwerer?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Eis hat oben lockere, bewegliche Moleküle, Glas nicht</button>
+    <button class="opt">Glas ist immer wärmer und bremst deshalb das Metall stärker</button>
+    <button class="opt">Eis hat feine Rillen, in die die Kufe hineinpasst</button>
+  </div>
+  <div class="fb" hidden data-ok="Es kommt nicht auf die Glätte an, sondern auf die Oberfläche. Beim Eis sind die Wassermoleküle dort schwach gebunden und leicht beweglich." data-no="Beide Flächen sind glatt. Der Unterschied liegt ganz oben: Beim Eis sind die Wassermoleküle dort schwach gebunden und leicht beweglich."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Schnelle Fahrt</h2>
+  <p>Ein Läufer beschleunigt von 10 auf 30 km/h. Was passiert mit der Reibungswärme unter der Kufe?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Sie verschwindet, weil bei Tempo keine Zeit zum Wärmen bleibt</button>
+    <button class="opt">Sie steigt, weil die Kufe pro Sekunde ein längeres Stück fährt</button>
+    <button class="opt">Sie bleibt gleich, weil nur die Masse des Läufers zählt</button>
+  </div>
+  <div class="fb" hidden data-ok="Je schneller die Kufe gleitet, desto mehr Reibungswärme entsteht pro Sekunde. Diese Wärme kann eine dünne Eisschicht unter der Kufe schmelzen." data-no="Die Reibungswärme steigt mit dem Tempo: Pro Sekunde reibt die Kufe über ein längeres Stück Eis. Diese Wärme kann eine dünne Eisschicht unter der Kufe schmelzen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Zwei Eisbahnen</h2>
+  <p>Auf einer Eisbahn hat das Eis −7 °C, auf der anderen −30 °C. Wo läuft es sich am leichtesten?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Bei −30 °C, weil kälteres Eis härter und glatter ist</button>
+    <button class="opt">Bei −7 °C, weil bei strengem Frost oben weniger Bewegung ist</button>
+    <button class="opt">Gleich, weil die Eistemperatur die Reibung nicht ändert</button>
+  </div>
+  <div class="fb" hidden data-ok="Messungen zeigen die kleinste Reibung bei etwa −7 °C. Bei strengem Frost bewegen sich die oberen Moleküle weniger, und das Eis ist weniger rutschig." data-no="Die Temperatur zählt. Bei strengem Frost bewegen sich die oberen Moleküle weniger, das Eis ist also weniger rutschig. Am kleinsten war die Reibung bei etwa −7 °C."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Fast null Grad</h2>
+  <p>Auf der Freiluftbahn hat das Eis fast 0 °C. Die Läufer sagen, es laufe sich schwer. Warum?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Das Eis ist weich, und die Kufe schneidet tiefer ein</button>
+    <button class="opt">Bei 0 °C verliert die Eisoberfläche alle lockeren Moleküle</button>
+    <button class="opt">Wasser friert an der Kufe fest und bildet eine dicke Eisschicht</button>
+  </div>
+  <div class="fb" hidden data-ok="Nahe 0 °C wird Eis weich. Die Kufe sinkt tiefer ein und muss es beiseiteschieben, das bremst." data-no="Messungen von 2018 zeigen: Nahe 0 °C wird das Eis weich, die Kufe schneidet tiefer ein und muss es beiseiteschieben."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>1860 führte Michael Faraday zwei Stücke schmelzendes Eis in Wasser von 0 °C aneinander. Schon bei der leichtesten Berührung, ganz ohne Druck, klebten sie zusammen. Er schloss daraus, dass auf dem Eis eine dünne, wasserähnliche Schicht liegt, die an der Kontaktstelle gefriert. Dieselbe Idee taucht heute in der Forschung zu rutschigem Eis wieder auf.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, warum Eis rutschig ist."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Der Druck der Kufe senkt den Schmelzpunkt nur um ein paar Grad. Er erklärt also nicht, warum man bei strengem Frost laufen kann.</li>
+    <li>An der Eisoberfläche sind die Wassermoleküle schwächer gebunden und beweglich. Glas hat so eine Oberfläche nicht.</li>
+    <li>In Bewegung wärmt die Reibung das Eis und kann eine dünne Schicht unter der Kufe schmelzen. Je schneller, desto mehr Wärme. Was mehr zählt, wird noch erforscht.</li>
+    <li>Die kleinste Reibung wurde bei etwa −7 °C gemessen. Bei strengem Frost ist die Oberfläche weniger beweglich, nahe 0 °C schneidet die Kufe ins weiche Eis.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Die Drucktheorie und ihre Schwäche, die Rolle von Reibungswärme und Oberflächenschicht, der Streit um den wichtigsten Mechanismus: https://en.wikipedia.org/wiki/Ice#Friction_properties</p>
+    <p>Überblick über die Erklärungen für rutschiges Eis: 466 atm Druck senken den Schmelzpunkt um etwa 3,5 °C, Drucktheorie seit 1886, Reibungswärme, Oberflächenschicht, fast hundert Jahre Drucktheorie, Faradays Versuch von 1860: Eisstücke in Wasser von 0 °C kleben bei leichter Berührung zusammen: R. Rosenberg, „Why is ice slippery?“, Physics Today 58(12), 2005: https://aip.brightspotcdn.com/PTO.v58.i12.50_1.online.pdf</p>
+    <p>Kleinste Reibung bei etwa −7 °C wie auf Eisschnelllaufbahnen, Moleküle rollen über die Eisoberfläche, die Kufe schneidet nahe 0 °C ins weiche Eis (Team aus Amsterdam und Mainz): https://iop.uva.nl/content/news/2018/05/the-slipperiness-of-ice-explained.html; B. Weber u. a., J. Phys. Chem. Lett. 9, 2838 (2018): https://ir.amolf.nl/pub/10003/16396OA.pdf</p>
+    <p>Oberflächenschmelzen unterhalb des Schmelzpunkts: https://en.wikipedia.org/wiki/Premelting</p>
+    <p>Jedes Wassermolekül im Eis ist mit vier Nachbarn verbunden: https://en.wikipedia.org/wiki/Ice_Ih</p>
+    <p>Reibung von Stahl auf Eis etwa 0,03, von Glas auf Metall etwa 0,5–0,7 (Tabelle der Reibungszahlen): https://www.engineeringtoolbox.com/friction-coefficients-d_778.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+const ICE="#D7E8F5", ICE2="#BFD7EA", ICEL="#EEF6FC", BLADE="#8C939E", BOOT="#4A515C";
+const deg=v=>(v<0?"−":"")+Math.abs(v)+" °C";
+
+function iceSlab(ctx,x,y,w,h){ ctx.fillStyle=ICE; ctx.fill(rr(x,y,w,h,10)); ctx.fillStyle=ICEL; ctx.fill(rr(x,y,w,8,4));
+  ctx.strokeStyle="rgba(255,255,255,.7)"; ctx.lineWidth=1.5; for(let k=0;k<5;k++){ const sx=x+30+k*70; ctx.beginPath(); ctx.moveTo(sx,y+20); ctx.lineTo(sx+26,y+h-12); ctx.stroke(); } }
+// łyżwa: but + płoza, dół płozy w (x,y)
+function skate(ctx,x,y,s=1){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.fillStyle=BLADE; ctx.fill(rr(-70,-8,150,8,4));
+  ctx.fillStyle="#6E7580"; ctx.fillRect(-50,-26,8,18); ctx.fillRect(46,-26,8,18);
+  const b=new Path2D(); b.moveTo(-60,-26); b.lineTo(66,-26); b.quadraticCurveTo(72,-48,40,-54); b.lineTo(-10,-62); b.lineTo(-18,-112); b.lineTo(-58,-112); b.lineTo(-62,-40); b.closePath();
+  emboss(ctx,b,BOOT,4); ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=2;
+  for(let k=0;k<4;k++){ ctx.beginPath(); ctx.moveTo(-50,-96+k*12); ctx.lineTo(-24,-90+k*12); ctx.stroke(); }
+  ctx.restore(); }
+
+// ---------- haczyk ----------
+let hookP=0, hookRaf=0;
+function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const y=160;
+  iceSlab(ctx,8,y,344,54);
+  const x=lerp(96,248,smooth(p));
+  if(p>0.02){ ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(30,y+3); ctx.lineTo(x-60,y+3); ctx.stroke();
+    for(let k=0;k<3;k++){ const yy=y-40-k*20; ctx.beginPath(); ctx.moveTo(x-100-k*10,yy); ctx.lineTo(x-80-k*10,yy); ctx.strokeStyle=`rgba(94,104,118,${.5-k*.12})`; ctx.stroke(); } }
+  skate(ctx,x,y);
+  text(ctx,p>0.5?"Gleitet leicht":"Kufe auf Eis",180,30,{size:13,weight:700,align:"center",color:p>0.5?C.accent:C.sub}); }
+function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
+  if(K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }
+  const p0=hookP, t0=performance.now();
+  const step=now=>{ const f=clamp((now-t0)/1200,0,1); hookP=lerp(p0,target,f); drawHook(cv,hookP); if(f<1) hookRaf=requestAnimationFrame(step); };
+  hookRaf=requestAnimationFrame(step); }
+const hookOn=K.toggle("tg-hook",["Los","Von vorn"],on=>{ if(on&&!$("s-hook").hidden) haptic("light"); animHook(on?1:0); });
+K.hot("cv-hook",[{x:0,y:0,w:360,h:223,tap:()=>$("tg-hook").click(),hides:["tg-hook"],hint:"Tippe auf den Schlittschuh, damit er fährt"}]);
+K.onShow["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; drawHook($("cv-hook"),hookP); };
+K.onHide["s-hook"]=()=>{ cancelAnimationFrame(hookRaf); hookP=hookOn()?1:0; };
+
+// ---------- termometr: nacisk ----------
+const PZ=-4; // poglądowa granica strefy nacisku
+const TY=(v,t0,t1)=>lerp(t1,t0,(v+30)/30);
+function drawPress(cv,t){ const ctx=setup(cv); if(!ctx) return; const top=34, bot=246, X=70;
+  // skala
+  const Y=v=>TY(v,top,bot);
+  ctx.fillStyle="rgba(90,139,200,.22)"; ctx.fillRect(X-26,Y(0),52,Y(PZ)-Y(0));
+  inset(ctx,X-9,top-8,18,bot-top+16,9);
+  ctx.beginPath(); ctx.arc(X,bot+20,14,0,7); ctx.fillStyle="#4B86C8"; ctx.fill();
+  ctx.fillStyle="#4B86C8"; ctx.fill(rr(X-5,Y(t),10,bot-Y(t)+14,5));
+  for(const v of [0,-10,-20,-30]){ ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+12,Y(v)); ctx.lineTo(X+20,Y(v)); ctx.stroke(); text(ctx,deg(v),X+26,Y(v),{size:12,color:C.sub}); }
+  text(ctx,"↑ hier könnte Druck",X+26,Y(PZ)+14,{size:12,weight:700,color:C.accent}); text(ctx,"Eis schmelzen",X+38,Y(PZ)+28,{size:12,weight:700,color:C.accent});
+  // płoza i lód po prawej
+  const ok=t>=PZ, bx=252, by=196;
+  ctx.fillStyle=ICE; ctx.fill(rr(186,by,150,46,10)); ctx.fillStyle=ICEL; ctx.fill(rr(186,by,150,6,3));
+  if(ok){ ctx.fillStyle="rgba(75,134,200,.55)"; ctx.fill(rr(206,by-3,100,6,3)); }
+  skate(ctx,256,by-1,.66);
+  for(const dx of [-20,0,20]) arrow(ctx,bx+dx-14,by-150,bx+dx-14,by-122,C.darkpart,2);
+  text(ctx,"Druck",bx-14,by-162,{size:12.5,weight:700,align:"center",color:C.sub});
+  text(ctx,ok?"Wasser unter der Kufe":"Eis schmilzt nicht",261,by+70,{size:13,weight:800,align:"center",color:ok?C.accent:C.bad});
+}
+let lastP=-1;
+function updPress(){ const t=+$("sl-press").value, ok=t>=PZ?1:0;
+  $("ro-press").textContent="Eis: "+deg(t);
+  $("tx-press").textContent=ok?"Erst hier, knapp unter 0 °C, könnte der Druck des Läufers etwas Eis schmelzen. Bei strengerem Frost nicht mehr.":"Zu kalt. Der Druck allein schmilzt hier kein Eis, und trotzdem läuft man. Da muss noch etwas anderes wirken.";
+  if(lastP>=0&&ok!=lastP) haptic("selection"); lastP=ok; drawPress($("cv-press"),t); }
+K.hot("cv-press",[{x:0,y:0,w:360,h:281,drag:{slider:"sl-press",axis:"y",invert:true},hint:"Wisch nach oben: wärmer"}]);
+K.bind("sl-press",updPress); K.onShow["s-press"]=updPress;
+
+// ---------- siatka cząsteczek ----------
+let layRaf=0;
+function mob(t){ return clamp((t+30)/30,0,1); } // 0 przy −30, 1 przy 0
+function drawLayer(cv,t,ph){ const ctx=setup(cv); if(!ctx) return; const m=mob(t);
+  ctx.fillStyle=ICE; ctx.fill(rr(8,92,344,206,14));
+  text(ctx,"Luft",22,30,{size:12,color:C.sub}); text(ctx,"Eis",22,286,{size:12,color:C.sub});
+  const cols=11, dx=30, x0=30;
+  for(let r=0;r<6;r++){ const y=270-r*32; const top=r>=4;
+    for(let c=0;c<cols;c++){ const x=x0+c*dx+(r%2?15:0); if(x>340) continue;
+      let jx=0,jy=0; if(top){ const a=(r==5?1:.45)*(2+m*7); jx=a*Math.sin(ph*1.7+c*2.1+r); jy=a*Math.cos(ph*1.3+c*1.7); }
+      // wiązania do sąsiadów niżej
+      if(r>0&&!(r==5&&m>.55&&c%3==0)){ ctx.strokeStyle=r==5?"rgba(75,134,200,"+(0.6-.4*m)+")":"rgba(75,134,200,.5)"; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?0:-15),y+32); ctx.moveTo(x+jx,y+jy); ctx.lineTo(x+(r%2?30:15),y+32); ctx.stroke(); }
+      let rx=x+jx, ry=y+jy; if(r==5&&m>.55&&c%3==0){ rx+=Math.sin(ph*.6+c)*10*m; ry-=16*m; }
+      ctx.beginPath(); ctx.arc(rx,ry,8,0,7); ctx.fillStyle=top?(r==5?C.accent:"#7FA6D6"):"#5E7FA8"; ctx.fill();
+      ctx.beginPath(); ctx.arc(rx-2.5,ry-2.5,2.5,0,7); ctx.fillStyle="rgba(255,255,255,.55)"; ctx.fill(); } }
+  callout(ctx,"Lockere Oberfläche",250,40,282,104);
+  callout(ctx,"Starres Gitter",276,302,252,240);
+}
+function updLayer(){ const t=+$("sl-layer").value, m=mob(t);
+  $("ro-layer").textContent="Eis: "+deg(t);
+  $("tx-layer").textContent=m<.35?"Bei strengem Frost wechseln die oberen Moleküle selten den Platz.":m<.85?"Die Moleküle oben schwingen, manche rollen über die Oberfläche. Das kann der Kufe das Gleiten erleichtern.":"Nahe 0 °C ist die lockere Schicht am dicksten. Aber das Eis wird auch weich, dazu gleich mehr.";
+  drawLayer($("cv-layer"),t,performance.now()/400); }
+function loopLayer(){ cancelAnimationFrame(layRaf); if(K.reduced()){ updLayer(); return; }
+  const step=()=>{ if($("s-layer").hidden) return; drawLayer($("cv-layer"),+$("sl-layer").value,performance.now()/400); layRaf=requestAnimationFrame(step); }; layRaf=requestAnimationFrame(step); }
+K.hot("cv-layer",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-layer",axis:"x"},hint:"Wisch zur Seite: wärmer oder kälter"}]);
+K.bind("sl-layer",updLayer); K.onShow["s-layer"]=()=>{ updLayer(); loopLayer(); }; K.onHide["s-layer"]=()=>cancelAnimationFrame(layRaf);
+
+// ---------- ciepło z tarcia ----------
+let heatRaf=0, heatX=0;
+function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f=v/40;
+  iceSlab(ctx,8,y,344,60);
+  // smugi ruchu na lodzie
+  if(v>0){ ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=2; for(let k=0;k<6;k++){ const x=((k*64-ph*v*1.4)%384+384)%384-12; ctx.beginPath(); ctx.moveTo(x,y+24+(k%3)*10); ctx.lineTo(x+18,y+24+(k%3)*10); ctx.stroke(); } }
+  // warstewka
+  if(v>0){ ctx.fillStyle=`rgba(75,134,200,${.25+.6*f})`; ctx.fill(rr(110,y-2,150,3+7*f,3)); }
+  // ciepło
+  if(v>0){ ctx.save(); ctx.globalAlpha=.35+.65*f; for(let k=0;k<4;k++){ const x=130+k*36; ctx.strokeStyle="#E07A3C"; ctx.lineWidth=2.2; ctx.beginPath();
+      for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
+  skate(ctx,186,y-2,.95);
+  text(ctx,v==0?"steht: keine Reibungswärme":"Reibungswärme",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
+  if(v>0) callout(ctx,"dünne Wasserschicht",300,y+76,236,y+2);
+}
+function updHeat(){ const v=+$("sl-heat").value;
+  $("ro-heat").textContent=v==0?"Steht still":"Tempo: "+v+" km/h";
+  $("tx-heat").textContent=v==0?"Ohne Bewegung keine Reibungswärme. Es bleibt nur die lockere Eisoberfläche.":v<15?"Langsam: Die Reibung gibt etwas Wärme, die Schicht ist sehr dünn.":"Schnell: Pro Sekunde entsteht mehr Wärme, also kann die Schicht dicker sein.";
+  drawHeat($("cv-heat"),v,performance.now()/1000); }
+function loopHeat(){ cancelAnimationFrame(heatRaf); if(K.reduced()){ updHeat(); return; }
+  const step=()=>{ if($("s-heat").hidden) return; drawHeat($("cv-heat"),+$("sl-heat").value,performance.now()/1000); heatRaf=requestAnimationFrame(step); }; heatRaf=requestAnimationFrame(step); }
+K.hot("cv-heat",[{x:0,y:0,w:360,h:238,drag:{slider:"sl-heat",axis:"x"},hint:"Wisch nach rechts: schneller"}]);
+K.bind("sl-heat",updHeat); K.onShow["s-heat"]=()=>{ updHeat(); loopHeat(); }; K.onHide["s-heat"]=()=>cancelAnimationFrame(heatRaf);
+
+// ---------- wykres: tarcie a temperatura ----------
+const GX0=46, GX1=338, GY0=232, GY1=52;
+const fr=t=>{ const a=t+7; return a<0?0.25+0.25*Math.pow(-a/23,1.3):0.25+0.65*Math.pow(a/7,1.6); };
+const GX=t=>lerp(GX0,GX1,(t+30)/30), GY=f=>lerp(GY0,GY1,clamp(f,0,1));
+function drawBest(cv,t){ const ctx=setup(cv); if(!ctx) return;
+  inset(ctx,8,8,344,280,16);
+  text(ctx,"REIBUNG AUF EIS",22,32,{size:12.5,weight:700,color:C.sub});
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(GX0,GY1-6); ctx.lineTo(GX0,GY0); ctx.lineTo(GX1,GY0); ctx.stroke();
+  text(ctx,"mehr",GX0+6,GY1-2,{size:12,color:C.sub});
+  for(const v of [-30,-20,-10,0]) text(ctx,deg(v),GX(v),GY0+18,{size:12,align:"center",color:C.sub});
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.lineTo(GX1,GY0); ctx.lineTo(GX0,GY0); ctx.closePath(); ctx.fillStyle="rgba(90,139,200,.18)"; ctx.fill();
+  ctx.beginPath(); for(let v=-30;v<=0;v+=.25){ const x=GX(v), y=GY(fr(v)); v==-30?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(94,104,118,.5)"; ctx.beginPath(); ctx.moveTo(GX(-7),GY0); ctx.lineTo(GX(-7),GY(fr(-7))); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx,"am kleinsten: ca. −7 °C",GX(-7)-8,GY(fr(-7))+26,{size:12,weight:700,align:"right",color:C.ink});
+  text(ctx,"Eis kaum beweglich",GX(-22),GY(.86),{size:12,align:"center",color:C.sub});
+  text(ctx,"Kufe schneidet ein",GX(-2.5)-8,GY(.97)+2,{size:12,align:"right",color:C.sub});
+  const x=GX(t), y=GY(fr(t)); ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
+}
+let lastB=-1;
+function bestZone(t){ return t<=-14?0:t<=-3?1:2; }
+function updBest(){ const t=+$("sl-best").value, z=bestZone(t);
+  $("ro-best").textContent="Eis: "+deg(t);
+  $("tx-best").textContent=["Strenger Frost: Die oberen Moleküle bewegen sich wenig. Die Reibung steigt.","Um −7 °C: Hier ist die Reibung am kleinsten. Man läuft am leichtesten.","Nahe 0 °C: Das Eis wird weich, die Kufe sinkt tiefer ein und muss es beiseiteschieben."][z];
+  if(lastB>=0&&z!=lastB) haptic("selection"); lastB=z; drawBest($("cv-best"),t); }
+K.hot("cv-best",[{x:GX0-10,y:GY1-20,w:GX1-GX0+20,h:GY0-GY1+30,drag:{slider:"sl-best",axis:"x"},hint:"Zieh den Punkt zur Seite"}]);
+K.bind("sl-best",updBest); K.onShow["s-best"]=updBest;
+
+K.start();
+</script>
+</body></html>

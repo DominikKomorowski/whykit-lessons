@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Secador de pelo</title>
+<script type="application/json" id="meta">{"number":17,"slug":"hair-dryer","title":{"pl":"Suszarka do włosów","en":"Hair dryer","es":"Secador de pelo"},"release_date":"2026-12-17","icon":"wind","category":"Casa","tell":"El primer secador de pelo se calentaba con una estufa de gas."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #017 · Casa</p>
+  <h1>¿Por qué el secador deja de calentar él solo?</h1>
+  <p>Si la rejilla trasera del secador está tapada o llena de polvo, al cabo de un rato deja de salir aire caliente y sale fresco. A veces el secador se apaga del todo. Y nadie ha tocado ningún botón.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.6" aria-label="Secador en sección del que sale aire caliente"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>La rejilla trasera del secador está tapada. Al cabo de un rato deja de calentar. ¿Qué corta el calor?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Sin aire, el motor va más lento y le corta la corriente a la resistencia</button>
+    <button class="opt" data-i="1">La resistencia se sobrecalienta y un sensor de temperatura la apaga</button>
+    <button class="opt" data-i="2">Un sensor en la rejilla nota el obstáculo y corta la corriente</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la entrada tapada.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-parts" hidden>
+  <h2>Por dentro: ventilador y resistencia</h2>
+  <p>Detrás está la rejilla de entrada. Tras ella, un motorcito hace girar un ventilador. El ventilador aspira aire de la habitación y lo empuja hacia delante, por el tubo del secador.</p>
+  <p>En el tubo está la resistencia: un alambre enrollado, normalmente de nicrom (una aleación de níquel y cromo). La corriente lo calienta muchísimo. El alambre va montado sobre plaquitas de mica, un mineral que no conduce la corriente y aguanta altas temperaturas.</p>
+  <p>El aire pasa alrededor del alambre caliente, se lleva su calor y sale por la boquilla. Un secador doméstico suele tener unos 1600–2000 W.</p>
+  <div class="card"><canvas id="cv-parts" data-h="0.67" aria-label="Sección de un secador: rejilla, ventilador, motor, resistencia, bimetal, fusible y boquilla"></canvas></div>
+  <p class="sub">Detrás de la resistencia hay además dos guardianes de la temperatura: un bimetal y un fusible térmico. Enseguida volvemos a ellos.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-dry" hidden>
+  <h2>Por qué el aire caliente seca</h2>
+  <p>El pelo mojado se seca porque el agua se evapora: sus moléculas se separan de la superficie y escapan al aire. Cuanto más caliente está el agua, más rápido ocurre.</p>
+  <p>Igual de importante es que el aire se mueva. Junto al pelo mojado, el aire se vuelve húmedo enseguida, y en aire húmedo el agua se evapora más despacio.</p>
+  <p>El chorro de aire aparta esa capa húmeda y trae aire seco de la habitación. Por eso el pelo también se seca con aire frío, solo que más despacio.</p>
+  <details><summary>Más a fondo: evaporar roba calor</summary><div>
+    <p>Para que el agua se evapore hay que darle calor. Evaporar 1 g de agua pide más de 2 kJ. Es más de lo que cuesta calentar ese gramo desde casi helado hasta que hierve.</p>
+    <p>Si no recibe calor, el agua que se evapora se enfría y cada vez se evapora más despacio. El aire caliente del secador repone ese calor sin parar.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>A qué temperatura sale el aire</h2>
+  <p>La resistencia da cada segundo la misma cantidad de calor. Ese calor se reparte entre todo el aire que la atraviesa en ese segundo.</p>
+  <p>Mucho aire: cada litro se calienta un poco. Poco aire: el mismo calor va a una cantidad menor, así que cada litro sale más caliente.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.95" aria-label="Secador en sección con lectura del caudal y la temperatura del aire"></canvas></div>
+  <div class="center"><span class="readout" id="ro-fan">Caudal: 25 l/s</span></div>
+  <input type="range" id="sl-fan" min="12" max="25" value="25" step="1" aria-label="Fuerza del ventilador, caudal de aire">
+  <div class="scale"><span>12 l/s</span><span>25 l/s</span></div>
+  <button class="chip" id="tg-power" aria-pressed="false"></button>
+  <button class="chip" id="tg-cool" aria-pressed="false"></button>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Desliza el dedo de lado sobre el ventilador y cambiarás su fuerza. Toca el botón azul del mango: aire frío. Toca la resistencia: cambiarás su potencia.</p>
+  <p class="sub">Las cifras son un ejemplo sacado de un cálculo sencillo, no los datos de un secador concreto.</p>
+  <details><summary>Más a fondo: el cálculo</summary><div>
+    <p>Un litro de aire pesa unos 1,2 g. Para calentar 1 g de aire 1 °C hace falta aprox. 1 J. Una potencia de 2000 W son 2000 J cada segundo.</p>
+    <p>Con 25 litros por segundo calentamos unos 30 g de aire, así que cada gramo sube unos 2000 ÷ 30, casi 70 °C. El aire de la habitación (20 °C) sale, por tanto, a unos 85–90 °C. Con la mitad de caudal, la subida es el doble.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-block" hidden>
+  <h2>La entrada tapada</h2>
+  <p>Cuando algo tapa la rejilla de entrada, el ventilador mueve menos aire. La resistencia sigue dando el mismo calor, así que el aire a su alrededor se calienta cada vez más.</p>
+  <p>Junto a la resistencia hay un bimetal: una lámina de dos metales unidos que se dilatan de forma distinta con el calor. Cuando la lámina se calienta, se curva y separa los contactos. La corriente deja de llegar a la resistencia.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Míralo en el dibujo." data-no="Tu respuesta: «{typ}». Aquí ni el motor ni la rejilla miden nada. Quien apaga el calor es un sensor de temperatura junto a la resistencia. Míralo en el dibujo."></div>
+  <div class="card"><canvas id="cv-block" data-h="0.95" aria-label="Secador con la entrada tapada, bimetal y temperatura del aire"></canvas></div>
+  <div class="center"><span class="readout" id="ro-block">Entrada tapada: 0 %</span></div>
+  <input type="range" id="sl-block" min="0" max="100" value="0" step="1" aria-label="Cuánto está tapada la entrada de aire">
+  <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="sub" id="tx-block" style="margin-top:12px;min-height:6em">Arrastra la mano con el dedo hacia abajo por la rejilla: irá tapándola.</p>
+  <p>Al enfriarse, el bimetal recupera su forma, los contactos vuelven a tocarse y el secador calienta de nuevo. Según el modelo, mientras tanto sopla aire frío o se apaga por completo.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guard" hidden>
+  <h2>El segundo guardián y el aire frío</h2>
+  <p>El bimetal puede estropearse. Para ese caso está el fusible térmico: una pieza que se funde a una temperatura demasiado alta y corta para siempre el circuito de la resistencia.</p>
+  <p>Es una protección de un solo uso. No se arregla sola: la resistencia se queda sin corriente hasta que alguien cambie el fusible.</p>
+  <p>El botón de aire frío (a menudo marcado como «cool shot») le corta la corriente solo a la resistencia. El ventilador sigue soplando aire de la habitación.</p>
+  <details><summary>Más a fondo: por qué el fusible va detrás de la resistencia</summary><div>
+    <p>El aire atraviesa toda la resistencia y es detrás donde está más caliente. Un sensor en ese punto «nota» el sobrecalentamiento en cualquier parte de la resistencia.</p>
+    <p>Si estuviera delante o a la mitad, podría pasar por alto un punto caliente situado más adelante.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funciona un secador. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Poco aire, mucho calor</h2>
+  <p>Pones el ventilador al mínimo y dejas el calor al máximo. ¿Cómo será el aire que sale?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Más frío, porque pasa más despacio por la resistencia</button>
+    <button class="opt">Igual de caliente, porque la potencia no cambia</button>
+    <button class="opt">Más caliente, porque el mismo calor va a menos aire</button>
+  </div>
+  <div class="fb" hidden data-ok="La resistencia da cada segundo el mismo calor, pero pasa menos aire. Así, cada litro recibe más calor." data-no="La potencia de la resistencia no cambia, pero se reparte entre menos aire. Por eso cada litro sale más caliente."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Polvo en la rejilla</h2>
+  <p>La rejilla de entrada está llena de polvo y pelos. El secador deja de calentar una y otra vez, y a los pocos minutos vuelve a calentar. ¿Qué pasa?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">El bimetal se calienta, corta la resistencia y la enciende al enfriarse</button>
+    <button class="opt">El fusible térmico se funde y luego se arregla solo</button>
+    <button class="opt">El polvo frena el ventilador y el motor se para a cada rato</button>
+  </div>
+  <div class="fb" hidden data-ok="Entra poco aire, así que junto a la resistencia hace demasiado calor. El bimetal abre los contactos, se enfría y los vuelve a cerrar. Suele bastar con limpiar la rejilla." data-no="El fusible térmico solo actúa una vez. Es el bimetal el que corta la resistencia al sobrecalentarse y la enciende al enfriarse. El sobrecalentamiento viene del poco caudal de aire."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Sopla, pero no calienta</h2>
+  <p>El secador sopla, pero desde ayer no calienta nada, aunque ha tenido mucho tiempo para enfriarse y la rejilla está limpia. ¿Qué explicación encaja mejor?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">El bimetal sigue demasiado caliente y hay que esperar más</button>
+    <button class="opt">Ha saltado el fusible térmico de un solo uso</button>
+    <button class="opt">El aire frío de la habitación enfría demasiado la resistencia</button>
+  </div>
+  <div class="fb" hidden data-ok="El bimetal recupera solo su forma al enfriarse. Si el calor no vuelve, es posible que haya saltado el fusible térmico. Solo actúa una vez y hay que cambiarlo." data-no="Tras tanto tiempo, el bimetal ya habría recuperado su forma, y el aire de la habitación pasa siempre. Encaja el fusible térmico: solo actúa una vez y hay que cambiarlo."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Aire frío</h2>
+  <p>Pulsas el botón de aire frío. ¿Qué pasa dentro?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El ventilador empieza a girar al revés</button>
+    <button class="opt">La resistencia calienta menos y el ventilador va más rápido</button>
+    <button class="opt">La resistencia se queda sin corriente y el ventilador sigue soplando</button>
+  </div>
+  <div class="fb" hidden data-ok="El botón corta solo la resistencia. El ventilador sigue empujando aire, así que sale aire a la temperatura de la habitación." data-no="El ventilador funciona como siempre. El botón corta la corriente a la resistencia: el aire no se calienta y sale a la temperatura de la habitación."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Sin calor</h2>
+  <p>Alguien se seca el pelo solo con aire frío. ¿Llega a secarse?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sí, porque el aire en movimiento aparta la capa húmeda</button>
+    <button class="opt">No, porque el agua solo se evapora con aire caliente</button>
+    <button class="opt">Sí, porque el ventilador por sí solo calienta mucho el aire</button>
+  </div>
+  <div class="fb" hidden data-ok="El agua también se evapora a temperatura ambiente. El chorro aparta el aire húmedo y trae aire seco, así que el pelo se seca, solo que más despacio que con calor." data-no="El agua también se evapora a temperatura ambiente, solo que más despacio. El chorro aparta el aire húmedo y trae aire seco, y el ventilador apenas lo calienta."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>El primer secador de pelo lo construyó en 1888 el peluquero francés Alexandre Godefroy. No se podía sujetar con la mano: te sentabas bajo una gran campana y el calor llegaba por un tubo desde una estufa de gas.</p>
+  <p>Los secadores de mano de los años 20 del siglo XX tenían unos 100 W. Los de hoy llegan a 2000 W, unas veinte veces más.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. El secador ya no tiene secretos para ti."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>El ventilador aspira aire por la rejilla trasera y una resistencia de alambre (nicrom sobre plaquitas de mica) lo calienta.</li>
+    <li>El agua se evapora antes con calor, y el aire en movimiento aparta la capa húmeda. Por eso el aire frío también seca, solo que más despacio.</li>
+    <li>La misma potencia con menos aire da un aire más caliente. Una entrada tapada o con polvo sobrecalienta la zona de la resistencia.</li>
+    <li>El bimetal apaga la resistencia si se sobrecalienta y la enciende al enfriarse. El fusible térmico solo actúa una vez. El aire frío corta solo la resistencia.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Ventilador con motor, alambre de nicrom sobre aislantes de mica, botón de aire frío, potencia actual de hasta unos 2000 W y de unos 100 W en los años 20, Godefroy 1888: https://en.wikipedia.org/wiki/Hair_dryer</p>
+    <p>Ejemplo de secador doméstico de 1600 W: https://www.philips.pl/c-p/BHD308_10/3000-series-suszarka-do-wlosow</p>
+    <p>Nicrom: aleación de níquel y cromo para alambres calefactores: https://en.wikipedia.org/wiki/Nichrome</p>
+    <p>Mica: aislante eléctrico, resistente al calor, soporte del alambre en las resistencias: https://en.wikipedia.org/wiki/Mica</p>
+    <p>La evaporación es más rápida con calor y aire en movimiento, y más lenta con aire húmedo: https://en.wikipedia.org/wiki/Evaporation</p>
+    <p>Calor de vaporización del agua: aprox. 2,26 kJ por gramo: https://en.wikipedia.org/wiki/Latent_heat</p>
+    <p>Calor específico del aire: aprox. 1 J por gramo y grado: https://en.wikipedia.org/wiki/Table_of_specific_heat_capacities</p>
+    <p>Densidad del aire: aprox. 1,2 g por litro: https://en.wikipedia.org/wiki/Density_of_air</p>
+    <p>Bimetal: dos metales con distinta dilatación que se curva con el calor: https://en.wikipedia.org/wiki/Bimetallic_strip</p>
+    <p>El protector térmico se rearma al enfriarse; el fusible térmico es de un solo uso y se usa en secadores: https://en.wikipedia.org/wiki/Thermal_cutoff</p>
+    <p>Una entrada obstruida sube la temperatura; el fusible tras la resistencia es la reserva del bimetal: https://patents.google.com/patent/US9986810</p>
+    <p>Tras sobrecalentarse, el secador pasa a aire frío y hay que limpiar las entradas: https://help.na.panasonic.com/answers/why-does-my-hair-dryer-stop-emitting-hot-air-and-switch-to-cool-air</p>
+    <p>Tras sobrecalentarse, el secador se apaga del todo y hay que revisar las rejillas (manual de Philips BHD321): https://www.documents.philips.com/assets/20240703/80496ce9272e4d1bb3cab1a200889d12.pdf</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+
+// ---------- model: ile stopni zyskuje powietrze ----------
+const ROOM=20, TRIP=200, QMAX=25, PMAX=2000, JPL=1.2*1.005; // J na litr i stopień
+const rise=(P,q)=>q>0?P/(JPL*q):Infinity;
+const fmtQ=q=>String(Math.round(q*10)/10).replace(".",",");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mix(a,b,t){ const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)), pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  return `rgb(${pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(",")})`; }
+
+// ---------- geometria suszarki ----------
+const G={cy:96, top:56, bot:136, b1:48, b2:276, gr1:38, gr2:50, fanX:80, coil1:138, coil2:220, lanes:[80,96,112]};
+const handBottom=b=>60+b*72;
+
+// s: {t, q, P, T, block, tripped, cool, labels, panel, status}
+function drawDryer(cv,s){
+  const ctx=setup(cv); if(!ctx) return;
+  if(s.shift) ctx.translate(0,s.shift);
+  const heatOn=s.P>0, dTa=heatOn&&s.q>0?s.T-ROOM:0;
+  // statusy
+  if(s.status){ const dot=(x,y,f)=>{ ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fillStyle=f; ctx.fill(); };
+    dot(16,14,heatOn?C.hot:C.edge); text(ctx,heatOn?"RESISTENCIA: SÍ":"RESISTENCIA: NO",26,14,{weight:700});
+    const lab=s.tripped?"CONTACTOS: ABIERTOS":"CONTACTOS: CERRADOS"; text(ctx,lab,344,14,{weight:700,align:"right"});
+    const tw=ctx.measureText(lab).width; dot(344-tw-10,14,s.tripped?C.bad:C.ok); }
+  // rękojeść, dysza, korpus
+  const handle=new Path2D(); handle.moveTo(152,128); handle.lineTo(204,128); handle.lineTo(184,224); handle.quadraticCurveTo(164,232,146,224); handle.closePath();
+  emboss(ctx,handle,C.shell,5);
+  emboss(ctx,rr(178,142,14,9,4.5),s.cool?C.accent:"#C5CCD4",2);
+  emboss(ctx,rr(266,68,42,56,9),C.shell,5);
+  emboss(ctx,rr(G.b1,G.top,G.b2-G.b1,G.bot-G.top,16),C.shell,6);
+  ctx.fillStyle=C.cavity; ctx.fill(rr(56,64,212,64,12)); ctx.fill(rr(260,76,42,40,6));
+  // kratka wlotu
+  emboss(ctx,rr(G.gr1,60,G.gr2-G.gr1,72,4),C.metal,2);
+  ctx.fillStyle="#8E96A1"; for(let y=66;y<128;y+=8) ctx.fill(rr(G.gr1+3,y,G.gr2-G.gr1-6,3,1.5));
+  // powietrze: kropki płynące od wlotu do dyszy
+  const hb=handBottom(s.block||0);
+  if(s.q>0){ const sp=22, off=(s.t*s.q*5)%sp, hotT=clamp(dTa/120,0,1);
+    for(const ly of G.lanes) for(let x=10+off;x<354;x+=sp){
+      if(x<G.gr2 && s.block>0 && ly<hb+2) continue;
+      let a=.85; if(x>G.coil2&&hotT>0) a=.45+.5*hotT; if(x>306) a*=clamp(1-(x-306)/48,0,1); if(x<G.gr1) a*=.6;
+      ctx.beginPath(); ctx.arc(x,ly,2.4,0,7); ctx.globalAlpha=a;
+      ctx.fillStyle=x>G.coil2&&hotT>0?C.hot:C.cold; ctx.fill(); ctx.globalAlpha=1; } }
+  // silniczek i wentylator
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(96,G.cy); ctx.stroke();
+  emboss(ctx,rr(96,84,26,24,5),C.darkpart,2);
+  const rot=s.t*s.q*.6;
+  for(let i=0;i<3;i++){ const a=rot+i*2.094, y=G.cy+24*Math.sin(a), d=Math.cos(a);
+    ctx.beginPath(); ctx.moveTo(G.fanX,G.cy); ctx.lineTo(G.fanX+4*d,y); ctx.strokeStyle=d>0?"#9AA2AC":C.edge; ctx.lineWidth=6; ctx.lineCap="round"; ctx.stroke(); }
+  const hub=new Path2D(); hub.arc(G.fanX,G.cy,6.5,0,7); emboss(ctx,hub,C.metal,2);
+  // grzałka: płytka z miki i zwinięty drut
+  ctx.fillStyle=C.warm; ctx.fill(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2)); ctx.strokeStyle=C.edge; ctx.lineWidth=.8; ctx.stroke(rr(G.coil1-2,G.cy-3,G.coil2-G.coil1+4,6,2));
+  const glow=heatOn?clamp(.35+dTa/220,.35,1):0, n=12, st=(G.coil2-G.coil1)/n;
+  ctx.beginPath(); for(let i=0;i<=n;i++){ const x=G.coil1+i*st, y=i%2?118:74; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  ctx.strokeStyle=mix("#8E96A1",C.hot,glow); ctx.lineWidth=2.4; ctx.lineJoin="round"; ctx.stroke();
+  // bimetal: kotwica, pasek z dwóch metali, styki
+  emboss(ctx,rr(226,66,7,12,2),C.darkpart,1.5);
+  const ey=s.tripped?68:76;
+  for(const [col,dy] of [["#C98A4B",-1.3],["#8E96A1",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
+    ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.lineCap="butt"; ctx.stroke(); }
+  ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(257,81,2.6,0,7); ctx.fill();
+  ctx.fillStyle=s.tripped?C.bad:C.darkpart; ctx.beginPath(); ctx.arc(256,ey+.5,2.6,0,7); ctx.fill();
+  // bezpiecznik termiczny za grzałką
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(230,120); ctx.lineTo(260,120); ctx.stroke();
+  emboss(ctx,rr(237,116,16,8,4),C.metal,1.5);
+  // dłoń zasłaniająca wlot
+  if(s.block>0){ emboss(ctx,rr(8,56,30,hb-56+2,10),"#E3CDBF",4);
+    ctx.strokeStyle="rgba(94,104,118,.35)"; ctx.lineWidth=1; for(let y=70;y<hb-6;y+=14){ ctx.beginPath(); ctx.moveTo(14,y); ctx.lineTo(32,y); ctx.stroke(); } }
+  // podpisy
+  if(s.labels){
+    callout(ctx,"Ventilador",80,34,G.fanX,72); callout(ctx,"Resistencia",180,34,180,74);
+    callout(ctx,"Bimetal",256,34,244,70); callout(ctx,"Boquilla",322,34,300,72);
+    if(s.block>0) callout(ctx,"Mano",23,34,23,60);
+    callout(ctx,"Rejilla",44,162,44,134); callout(ctx,"Motor",104,186,109,108);
+    callout(ctx,"Fusible térmico",277,162,245,124); }
+  // panel z odczytami
+  if(s.panel){ const y0=240; inset(ctx,8,y0,344,96,16);
+    const cols=[[66,"CAUDAL",`${fmtQ(s.q)} l/s`,C.ink],[180,"DETRÁS",s.q>0?`${Math.round(s.T)} °C`:"sin flujo",heatOn?C.hot:C.ink],
+      [294,"RESISTENCIA",heatOn?`${s.P} W`:"apagada",heatOn?C.ink:(s.tripped?C.bad:C.sub)]];
+    for(const [x,cap,val,col] of cols){ text(ctx,cap,x,y0+18,{size:12,weight:700,color:C.sub,align:"center"}); text(ctx,val,x,y0+40,{size:16,weight:700,color:col,align:"center"}); }
+    const bx=22, bw=316, by=y0+60, TMAX=250;
+    ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,8,4));
+    const tt=s.q>0?clamp((s.T)/TMAX,0,1):0; if(tt>0){ ctx.fillStyle=heatOn?C.hot:C.cold; ctx.fill(rr(bx,by,Math.max(8,bw*tt),8,4)); }
+    const tx=bx+bw*TRIP/TMAX; ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tx,by-4); ctx.lineTo(tx,by+12); ctx.stroke();
+    text(ctx,"0 °C",bx,y0+82,{size:12,color:C.sub});
+    text(ctx,`límite del bimetal ${TRIP} °C (ejemplo)`,tx+40,y0+82,{size:12,color:C.sub,align:"right"}); }
+}
+
+// ---------- animacja wspólna ----------
+let raf=0, state=null, curCv=null;
+function stopAnim(){ cancelAnimationFrame(raf); raf=0; }
+function runAnim(cv,getState){ stopAnim(); curCv=cv; state=getState;
+  if(K.reduced()){ drawDryer(cv,{...getState(),t:0}); return; }
+  const t0=performance.now(); const loop=now=>{ drawDryer(cv,{...getState(),t:(now-t0)/1000}); raf=requestAnimationFrame(loop); }; raf=requestAnimationFrame(loop); }
+function redrawStill(){ if(K.reduced()&&curCv&&state) drawDryer(curCv,{...state(),t:0}); }
+
+// ---------- ekrany ----------
+const normal=()=>({q:QMAX,P:PMAX,T:ROOM+rise(PMAX,QMAX),block:0,tripped:false,cool:false});
+K.onShow["s-hook"]=()=>runAnim(document.getElementById("cv-hook"),()=>({...normal(),shift:-34}));
+K.onShow["s-parts"]=()=>runAnim(document.getElementById("cv-parts"),()=>({...normal(),labels:true}));
+for(const id of ["s-hook","s-parts","s-heat","s-block"]) K.onHide[id]=stopAnim;
+
+// suwak 1: wentylator, moc, zimny nadmuch
+const slFan=document.getElementById("sl-fan");
+const lowPower=K.toggle("tg-power",["Calor: 2000 W","Calor: 1000 W"],()=>updHeat());
+const coolOn=K.toggle("tg-cool",["Aire frío: no","Aire frío: sí"],()=>updHeat());
+function heatState(){ const q=+slFan.value, cool=coolOn(), P=cool?0:(lowPower()?1000:2000);
+  return {q,P,T:ROOM+rise(P,q),block:0,tripped:false,cool,labels:true,panel:true,status:true}; }
+function updHeat(){ const s=heatState(); document.getElementById("ro-fan").textContent=`Caudal: ${s.q} l/s`;
+  const r=Math.round(s.T-ROOM);
+  document.getElementById("tx-heat").textContent = s.cool
+    ? "Aire frío: la resistencia no recibe corriente y el ventilador sigue soplando. Sale aire a temperatura ambiente, unos 20 °C."
+    : `${s.P} W se reparten entre ${s.q} l de aire por segundo. Cada litro se calienta unos ${r} °C.` +
+      (s.q<=15?" Poco aire, así que sale muy caliente.":s.q>=23?" Mucho aire, así que cada litro recibe menos calor.":"");
+  redrawStill(); }
+// przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
+const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
+K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Toca el botón azul"},
+  {x:40,y:56,w:92,h:80,drag:{slider:"sl-fan",axis:"x"},hides:["sl-fan"],hint:"Desliza de lado el ventilador"},
+  {x:136,y:68,w:88,h:56,tap:()=>document.getElementById("tg-power").click(),hides:["tg-power"],hint:"Toca la resistencia: potencia"}]);
+K.bind("sl-fan",updHeat);
+K.onShow["s-heat"]=()=>{ updHeat(); runAnim(document.getElementById("cv-heat"),heatState); };
+
+// suwak 2: zasłanianie wlotu
+const slBlock=document.getElementById("sl-block"); let wasTripped=false;
+function blockState(){ const b=+slBlock.value/100, q=QMAX*(1-b), Tc=ROOM+rise(PMAX,q), tripped=Tc>=TRIP;
+  return {q,P:tripped?0:PMAX,T:tripped?ROOM:Tc,block:b,tripped,cool:false,labels:true,panel:true,status:true}; }
+function updBlock(){ const s=blockState(), pct=Math.round(s.block*100);
+  document.getElementById("ro-block").textContent=`Entrada tapada: ${pct} %`;
+  if(s.tripped!==wasTripped) haptic("selection"); wasTripped=s.tripped;
+  const qs=fmtQ(s.q);
+  document.getElementById("tx-block").textContent =
+      s.q<=0 ? "Entrada tapada del todo: no pasa aire y nada se lleva el calor del alambre. El bimetal se calienta rápido y apaga la resistencia."
+    : s.tripped ? `Con ${qs} l/s, el aire tras la resistencia pasaría el límite. El bimetal se ha curvado y ha separado los contactos, así que la resistencia no recibe corriente. El ventilador sigue soplando, ya con aire frío.`
+    : pct==0 ? `La entrada está libre. El ventilador mueve ${qs} l/s y el aire tras la resistencia está a unos ${Math.round(s.T)} °C.`
+    : `Por la resistencia ya solo pasan ${qs} l/s. El mismo calor va a menos aire, así que detrás hay unos ${Math.round(s.T)} °C.`;
+  redrawStill(); }
+K.hot("cv-block",[{x:0,y:46,w:60,h:100,drag:dragY("sl-block",60,132),hides:["sl-block"],hint:"Arrastra la mano abajo"}]);
+K.bind("sl-block",updBlock);
+K.onShow["s-block"]=()=>{ wasTripped=blockState().tripped; updBlock(); runAnim(document.getElementById("cv-block"),blockState); };
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>El cambio de la bicicleta</title>
+<script type="application/json" id="meta">{"number":10,"slug":"bike-derailleur","title":{"pl":"Przerzutka rowerowa","en":"Bike derailleur","es":"El cambio de la bicicleta"},"release_date":"2026-12-10","icon":"bicycle","category":"Transporte","tell":"Antes de 1937, un ciclista del Tour de Francia quitaba la rueda trasera para cambiar de marcha."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #010 · Transporte</p>
+  <h1>¿Para qué tiene marchas una bici?</h1>
+  <p>A tus piernas les gusta pedalear a un ritmo parecido todo el rato. Pero la bici unas veces sube cuestas y otras vuela por el llano. ¿Cómo se compagina?</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="La transmisión de la bici de lado: plato junto a los pedales, cadena, piñones detrás y cambio"></canvas></div>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>Haces clic en la maneta (la palanca del manillar) y la cadena pasa a otro piñón trasero. ¿Qué la lleva hasta allí?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Los piñones se mueven de lado bajo la cadena</button>
+    <button class="opt" data-i="1">El cambio (la pieza bajo los piñones) empuja la cadena de lado y los dientes la atrapan</button>
+    <button class="opt" data-i="2">La cadena se abre y se cierra en otro piñón</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del propio cambio.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-ratio" hidden>
+  <h2>Relación: dientes de delante entre los de detrás</h2>
+  <p>La cadena une el plato de los pedales con el piñón de la rueda trasera. Una vuelta de biela mueve la cadena tantos eslabones como dientes tiene el plato.</p>
+  <p>Con 40 dientes delante y 20 detrás, el piñón, y con él la rueda, da 2 vueltas. Ese número es la relación de transmisión: 40 : 20 = 2.</p>
+  <p class="sub">Nuestra bici tiene detrás 9 piñones, de 11 a 34 dientes. Una rueda con neumático 700×28C mide unos 2,14 m de perímetro.</p>
+  <div class="card"><canvas id="cv-ratio" data-h="1.08" aria-label="Transmisión con el piñón elegido, vueltas de la rueda y distancia por cada vuelta de biela"></canvas></div>
+  <div class="center"><span class="readout" id="ro-ratio">Detrás: 34 dientes</span></div>
+  <input type="range" id="sl-ratio" min="0" max="8" value="0" step="1" aria-label="Elección del piñón trasero">
+  <div class="scale"><span>34 dientes</span><span>20 dientes</span><span>11 dientes</span></div>
+  <p class="sub" id="tx-ratio" style="min-height:6em">Desliza el dedo arriba o abajo por los piñones traseros y mira cómo cambia la distancia por cada vuelta de biela.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-effort" hidden>
+  <h2>Suave o rápido, nunca las dos cosas</h2>
+  <p>Para subir una cuesta, tienes que meter en los pedales la misma energía en cualquier marcha. La marcha solo cambia cómo la repartes.</p>
+  <p>Con el piñón grande detrás (34 dientes), una vuelta de biela te lleva unos 2,5 m. Cada vuelta pide poca fuerza, pero hay que dar muchas. Es una marcha suave, buena para subir.</p>
+  <p>Con el piñón pequeño (11 dientes), una vuelta te lleva unos 7,8 m. Cada vuelta pide mucha fuerza, pero la bici va rápido. Es una marcha dura, buena en llano y en bajada.</p>
+  <details><summary>Más a fondo: el desarrollo</summary><div>
+    <p>La distancia por cada vuelta de biela se llama desarrollo. Se calcula así: perímetro de la rueda por relación de transmisión.</p>
+    <p>Con 40 dientes delante y 11 detrás: 2,136 m × 40 : 11 ≈ 7,77 m. Con 34 dientes detrás: 2,136 m × 40 : 34 ≈ 2,51 m.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-shift" hidden>
+  <h2>El cambio mueve las roldanas de lado</h2>
+  <p>Bajo los piñones cuelga el cambio. Su corazón es un paralelogramo: cuatro lados con articulaciones, en los que los opuestos quedan siempre paralelos. Así la pata con las dos roldanas se mueve de lado sin torcerse.</p>
+  <p>El cable de la maneta tira de la pata hacia los piñones grandes. Un muelle tira de ella de vuelta, hacia los pequeños.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El cambio guía de lado la cadena en marcha y los dientes la recogen solos. Compruébalo con el control deslizante." data-no="Tu respuesta: «{typ}». Los piñones no se mueven y la cadena no se abre. Es la pata del cambio la que desplaza de lado la cadena en marcha. Compruébalo con el control deslizante."></div>
+  <div class="card"><canvas id="cv-shift" data-h="0.86" aria-label="Vista desde atrás: piñones, paralelogramo del cambio y pata con las roldanas"></canvas></div>
+  <div class="center"><span class="readout" id="ro-shift">Tensión del cable: 0%</span></div>
+  <input type="range" id="sl-shift" min="0" max="800" value="0" aria-label="Tensión del cable del cambio">
+  <div class="scale"><span>suelto</span><span>50%</span><span>tenso</span></div>
+  <p class="sub" id="tx-shift" style="min-height:6em">Arrastra la pata hacia la izquierda: el cable tirará de ella hacia los piñones grandes.</p>
+  <details><summary>Más a fondo: rampas en los dientes</summary><div>
+    <p>En los lados de los piñones hay muescas y bordes inclinados, las llamadas rampas. Cuando la pata empuja la cadena a un piñón mayor, la rampa la recoge y por un momento la cadena apoya en los dos piñones a la vez. Sin rampas tendría que trepar por las puntas de los dientes.</p>
+    <p>La maneta funciona por clics. Cada clic tira del cable o lo suelta justo lo necesario para que la pata quede debajo del siguiente piñón.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-slack" hidden>
+  <h2>La pata tensa la cadena</h2>
+  <p>La cadena mide siempre lo mismo. Un piñón grande abarca más eslabones que uno pequeño. La cadena que sobra tiene que ir a alguna parte.</p>
+  <p>De eso se encarga la pata. Un muelle la gira hacia atrás y la cadena tira de ella hacia delante. La roldana de abajo, la tensora, mantiene la cadena firme en cualquier marcha.</p>
+  <div class="card"><canvas id="cv-slack" data-h="0.72" aria-label="La transmisión de lado: la pata del cambio gira cuando cambia el piñón"></canvas></div>
+  <div class="center"><span class="readout" id="ro-slack">Detrás: 34 dientes</span></div>
+  <input type="range" id="sl-slack" min="0" max="8" value="0" step="1" aria-label="Elección del piñón trasero">
+  <div class="scale"><span>34 dientes</span><span>20 dientes</span><span>11 dientes</span></div>
+  <button class="chip" id="tg-spring" aria-pressed="false">Quitar el muelle</button>
+  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Gira con el dedo la pata bajo los piñones y mira qué hace la cadena.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-pedal" hidden>
+  <h2>Cambia mientras pedaleas</h2>
+  <p>La pata solo coloca la cadena de lado. El cambio lo hace el movimiento: los siguientes eslabones llegan al nuevo piñón y los dientes los atrapan.</p>
+  <p>Con la bici parada, la cadena no se mueve, así que no hay nada que trasladar. La pata se desplaza, pero la cadena sigue en el piñón de antes. Saltará cuando arranques, muchas veces con ruido.</p>
+  <p>Por eso, antes de parar, por ejemplo en un semáforo, conviene poner una marcha más suave. Así cuesta menos arrancar.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre cómo funcionan las marchas y el cambio. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Cuesta empinada</h2>
+  <p>Tienes delante una cuesta empinada y las piernas ya duelen. ¿Qué piñón trasero eliges?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">El más pequeño, de 11 dientes</button>
+    <button class="opt">El del medio, de 20 dientes</button>
+    <button class="opt">El más grande, de 34 dientes</button>
+  </div>
+  <div class="fb" hidden data-ok="Un piñón grande detrás da una relación pequeña. Cada vuelta de biela pide menos fuerza, aunque la bici vaya más despacio." data-no="La marcha más suave la da el piñón trasero más grande. La relación es pequeña, así que cada vuelta de biela pide la mínima fuerza."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Cuenta los dientes</h2>
+  <p>Delante hay un plato de 40 dientes y detrás un piñón de 20. ¿Cuántas vueltas da la rueda trasera por cada vuelta de biela?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Dos vueltas</button>
+    <button class="opt">Media vuelta</button>
+    <button class="opt">Veinte vueltas</button>
+  </div>
+  <div class="fb" hidden data-ok="La relación son los dientes de delante entre los de detrás: 40 : 20 = 2. La cadena avanza 40 eslabones, que son dos vueltas completas del piñón de 20 dientes." data-no="La relación son los dientes de delante entre los de detrás: 40 : 20 = 2. Así que la rueda da dos vueltas."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Cable roto</h2>
+  <p>En un cambio normal, el muelle tira de la pata hacia los piñones pequeños. De pronto se rompe el cable. ¿En qué marcha te quedas?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">En la que llevabas puesta</button>
+    <button class="opt">En el piñón más pequeño, la más dura</button>
+    <button class="opt">En el piñón más grande, la más suave</button>
+  </div>
+  <div class="fb" hidden data-ok="El cable ya no sujeta la pata, así que el muelle la arrastra hasta el final, al piñón más pequeño. Es la marcha más dura." data-no="La pata se mantiene en su sitio solo por el equilibrio entre el cable y el muelle. Sin cable, el muelle la lleva al piñón más pequeño, la marcha más dura."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Clic en el semáforo</h2>
+  <p>Esperas en el semáforo y haces clic en la maneta sin pedalear. ¿Qué pasa con la cadena?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sigue en el piñón de antes</button>
+    <button class="opt">Salta enseguida al nuevo</button>
+    <button class="opt">Se cae de los piñones al suelo</button>
+  </div>
+  <div class="fb" hidden data-ok="La pata se mueve, pero la cadena está quieta. El cambio lo hace el movimiento de la cadena, así que ocurrirá al arrancar." data-no="La pata solo coloca la cadena de lado. Sin movimiento, la cadena no pasa al nuevo piñón y sigue en el anterior hasta que arranques."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>Muelle flojo</h2>
+  <p>El muelle que gira la pata casi ha dejado de funcionar. ¿Qué verás al poner el piñón trasero más pequeño?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">La cadena tensa como siempre</button>
+    <button class="opt">La cadena colgando floja por debajo</button>
+    <button class="opt">La cadena demasiado corta para rodear el piñón</button>
+  </div>
+  <div class="fb" hidden data-ok="Un piñón pequeño abarca pocos eslabones, así que sobra cadena. Sin muelle, la pata no la recoge y la cadena cuelga." data-no="Un piñón pequeño abarca pocos eslabones, así que hay cadena de más, no de menos. El muelle de la pata recoge lo que sobra. Sin él, la cadena cuelga."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En el Tour de Francia, el cambio no se permitió hasta 1937. Antes, para cambiar de marcha, el ciclista tenía que parar y quitar la rueda trasera.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya puedes atacar cualquier cuesta."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>La relación son los dientes de delante entre los de detrás. Indica cuántas vueltas da la rueda por cada vuelta de biela.</li>
+    <li>Piñón grande detrás, marcha suave: menos fuerza, pero más despacio. Piñón pequeño, marcha dura: más fuerza, pero más rápido.</li>
+    <li>El cable lleva la pata a los piñones grandes y el muelle a los pequeños. La pata se desplaza gracias al paralelogramo.</li>
+    <li>La pata tensa una cadena de longitud fija. La cadena solo salta si está en movimiento, así que cambia mientras pedaleas.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Relación de transmisión (dientes delante y detrás), desarrollo, marcha suave para subir: en.wikipedia.org/wiki/Bicycle_gearing</p>
+    <p>Partes del cambio (paralelogramo, cable, muelle, roldanas, tensado de la cadena), cambiar solo pedaleando, Tour de Francia 1937: en.wikipedia.org/wiki/Derailleur_gears</p>
+    <p>El muelle tira de la pata hacia un lado y el cable hacia el otro: sheldonbrown.com/gloss_l.html (entrada «Low Normal»)</p>
+    <p>Perímetro de rueda 700×28C (2136 mm): sheldonbrown.com/cyclecomputer-calibration.html</p>
+    <p>Cassette de 9 velocidades 11–34 (11-13-15-17-20-23-26-30-34): bike-components.de/en/Shimano/XT-CS-M770-9-speed-Cassette-p16322/</p>
+    <p>Rampas en los dientes, cadena en dos piñones a la vez: bike.shimano.com/en-NA/technologies/details/hg-cassette.html</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+// ---------- dane ----------
+const COGS=[34,30,26,23,20,17,15,13,11], FRONT=40, CIRC=2.136;
+const teeth=n=>{ const d=n%10, t=n%100; return n+" "+((d>=2&&d<=4&&!(t>=12&&t<=14))?"dientes":"dientes"); };
+const pl=(x,k=2)=>x.toFixed(k).replace(".",",");
+
+// ---------- napęd z boku: geometria ----------
+const S=0.62, RAD=n=>n*12.7/(2*Math.PI)*S;          // promień zębatki w px (podziałka łańcucha 12,7 mm)
+const RC={x:92,y:118}, FC={x:272,y:122}, RF=RAD(FRONT), CAGE=62, RP=7, CRANK=48;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function cagePts(n,th){ const r=RAD(n), J={x:RC.x+6,y:RC.y+r+16}; return {r,J,T:{x:J.x+CAGE*Math.sin(th),y:J.y+CAGE*Math.cos(th)}}; }
+function chainLen(n,th){ const {r,J,T}=cagePts(n,th);
+  return dist({x:FC.x,y:FC.y-RF},{x:RC.x,y:RC.y-r})+Math.PI*r+dist({x:RC.x,y:RC.y+r},J)+CAGE+dist(T,{x:FC.x,y:FC.y+RF}); }
+const L0=chainLen(34,50*Math.PI/180);               // łańcuch dobrany do największej zębatki
+function solveTh(n){ let lo=-1.5,hi=1.4; for(let i=0;i<40;i++){ const m=(lo+hi)/2; if(chainLen(n,m)>L0) lo=m; else hi=m; } return (lo+hi)/2; }
+
+function gearPath(cx,cy,N,r,rot){ const p=new Path2D(), w=2*Math.PI/N;
+  for(let i=0;i<N;i++){ const a=rot+i*w; const pts=[[r-1.4,a-.5*w],[r+2.6,a-.18*w],[r+2.6,a+.18*w],[r-1.4,a+.5*w]];
+    pts.forEach(([q,b],j)=>{ const x=cx+q*Math.cos(b), y=cy+q*Math.sin(b); (i==0&&j==0)?p.moveTo(x,y):p.lineTo(x,y); }); }
+  p.closePath(); return p; }
+
+// rysuje napęd w pasie 0..255; zwraca kąt wózka i zwis
+function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
+  const n=COGS[ci], free=solveTh(n), th=spring?free:Math.max(free,0), {r,J,T}=cagePts(n,th);
+  const slack=Math.max(0,L0-chainLen(n,th));
+  // rama: tylny widelec
+  ctx.save(); ctx.strokeStyle=C.edge; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x,RC.y); ctx.lineTo(FC.x-30,FC.y-6); ctx.stroke(); ctx.restore();
+  // kaseta: wszystkie zębatki, aktywna na niebiesko
+  COGS.forEach((m,i)=>{ const p=gearPath(RC.x,RC.y,m,RAD(m),phase*FRONT/n); ctx.fillStyle=i%2?"#C4C9D0":"#B3B9C2"; ctx.fill(p);
+    ctx.strokeStyle=i==ci?C.accent:"rgba(94,104,118,.35)"; ctx.lineWidth=i==ci?2:.7; ctx.stroke(p); });
+  ctx.beginPath(); ctx.arc(RC.x,RC.y,6,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // zębatka przednia
+  const ring=gearPath(FC.x,FC.y,FRONT,RF,phase); emboss(ctx,ring,C.metal,3);
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,RF-11,0,7); ctx.fillStyle=C.bg; ctx.fill();
+  ctx.beginPath(); ctx.arc(FC.x,FC.y,12,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  // łańcuch
+  const D={x:FC.x,y:FC.y+RF}, Tb={x:T.x,y:T.y+RP};
+  const ch=new Path2D(); ch.moveTo(FC.x,FC.y-RF); ch.lineTo(RC.x,RC.y-r); ch.arc(RC.x,RC.y,r,-Math.PI/2,Math.PI/2,true);
+  ch.lineTo(J.x+RP,J.y); ch.lineTo(T.x-RP,T.y); ch.arc(T.x,T.y,RP,Math.PI,Math.PI/2,true);
+  if(slack>0.5){ const s=dist(Tb,D), sag=Math.min(24,Math.sqrt(3*s*slack/8)); ch.quadraticCurveTo((Tb.x+D.x)/2,(Tb.y+D.y)/2+2*sag,D.x,D.y); }
+  else ch.lineTo(D.x,D.y);
+  ch.arc(FC.x,FC.y,RF,Math.PI/2,-Math.PI/2,true); ch.closePath();
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=4.5; ctx.lineJoin="round"; ctx.stroke(ch);
+  ctx.setLineDash([3,3.3]); ctx.lineDashOffset=-phase*RF; ctx.strokeStyle="#9AA2AD"; ctx.lineWidth=1.6; ctx.stroke(ch); ctx.restore();
+  // przerzutka: hak i wózek
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(RC.x+16,RC.y+8); ctx.lineTo(J.x+3,J.y-4); ctx.stroke(); ctx.beginPath(); ctx.arc(RC.x+16,RC.y+8,5,0,7); ctx.fillStyle=C.darkpart; ctx.fill();
+  ctx.strokeStyle="rgba(90,139,200,.45)"; ctx.lineWidth=17; ctx.beginPath(); ctx.moveTo(J.x,J.y); ctx.lineTo(T.x,T.y); ctx.stroke(); ctx.restore();
+  for(const P of [J,T]){ const g=gearPath(P.x,P.y,11,RP-1.5,phase*RF/RP); emboss(ctx,g,C.darkpart,1.5); ctx.beginPath(); ctx.arc(P.x,P.y,1.8,0,7); ctx.fillStyle=C.metal; ctx.fill(); }
+  // korba
+  const a=phase+Math.PI/3, px=FC.x+CRANK*Math.cos(a), py=FC.y+CRANK*Math.sin(a);
+  ctx.save(); ctx.strokeStyle=C.darkpart; ctx.lineWidth=9; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(FC.x,FC.y); ctx.lineTo(px,py); ctx.stroke(); ctx.restore();
+  emboss(ctx,rr(px-11,py-4,22,8,3),C.ink,1.5);
+  if(labels){ callout(ctx,"Detrás: "+teeth(n),92,16,RC.x,RC.y-RAD(34)-6);
+    callout(ctx,"Delante: "+teeth(FRONT),268,16,FC.x,FC.y-RF-5);
+    callout(ctx,"Pata del cambio",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
+  return {th,slack}; }
+
+// ---------- ekran: przełożenie ----------
+function drawRatio(cv,ci){ const ctx=setup(cv); if(!ctx) return; const n=COGS[ci], ratio=FRONT/n, dev=ratio*CIRC;
+  drawSide(ctx,ci);
+  const y0=262; inset(ctx,8,y0,344,118,16);
+  text(ctx,`1 pedalada = ${pl(ratio)} vueltas de rueda`.toUpperCase(),180,y0+20,{size:12.5,weight:700,align:"center"});
+  const bar=(label,y,frac,val)=>{ text(ctx,label,22,y,{size:12.5,weight:700,color:C.sub});
+    ctx.fillStyle=C.bg; ctx.fill(rr(86,y-7,186,14,7)); ctx.fillStyle=C.accent; ctx.fill(rr(86,y-7,Math.max(14,186*frac),14,7));
+    text(ctx,val,340,y,{size:13,weight:700,align:"right"}); };
+  bar("DISTANCIA",y0+56,dev/8,pl(dev)+" m");
+  const f=ratio/(FRONT/11);
+  bar("FUERZA",y0+90,f,f<.45?"poca":f<.75?"media":"mucha");
+  return {ratio,dev}; }
+
+// ---------- ekran: przerzutka od tyłu ----------
+const AX=110, CX0=96, DX=20, cogX=i=>CX0+i*DX, cogH=i=>RAD(COGS[i])*1.5*2;
+let chainCog=8;
+function drawShift(cv,p){ const ctx=setup(cv); if(!ctx) return;
+  const i0=Math.floor(p), i1=Math.min(8,i0+1), f=p-i0, cx=CX0+p*DX;
+  const bottom=AX+(cogH(i0)*(1-f)+cogH(i1)*f)/2, jy=bottom+21;
+  const near=Math.round(p); if(Math.abs(p-near)<.3) chainCog=near;
+  const aligned=Math.abs(cogX(chainCog)-cx)<6;
+  // status
+  ctx.beginPath(); ctx.arc(20,14,4.5,0,7); ctx.fillStyle=aligned?C.ok:C.bad; ctx.fill();
+  text(ctx,(aligned?"Cadena en: "+teeth(COGS[chainCog]):"Pata entre dos piñones").toUpperCase(),30,14,{size:12.5,weight:700});
+  // rama (hak) i oś
+  emboss(ctx,rr(290,66,24,100,8),C.shell,4);
+  ctx.strokeStyle=C.darkpart; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(70,AX); ctx.lineTo(302,AX); ctx.stroke();
+  // zębatki
+  COGS.forEach((m,i)=>{ const h=cogH(i), x=cogX(i); const on=i==chainCog;
+    ctx.fillStyle=on?C.accent:(i%2?"#C4C9D0":"#B3B9C2"); ctx.fill(rr(x-4,AX-h/2,8,h,3));
+    text(ctx,String(m),x,36,{size:12,weight:on?800:600,align:"center",color:on?C.accent:C.sub}); });
+  // łańcuch: z zębatki do kółka wózka
+  ctx.save(); ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(cogX(chainCog),AX-cogH(chainCog)/2); ctx.lineTo(cogX(chainCog),AX+cogH(chainCog)/2); ctx.lineTo(cx,jy-11); ctx.stroke(); ctx.restore();
+  // korpus stały i równoległobok
+  emboss(ctx,rr(282,150,34,42,8),C.metal,3);
+  const mx=cx+16, links=[[160,jy-8],[182,jy+14]];
+  ctx.save(); ctx.lineCap="round";
+  links.forEach(([fy,my])=>{ ctx.strokeStyle=C.darkpart; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(292,fy); ctx.lineTo(mx,my); ctx.stroke(); });
+  // sprężyna między ramionami (zygzak)
+  const sx0=mx+ (292-mx)*.3, sx1=mx+(292-mx)*.7; ctx.strokeStyle=C.sub; ctx.lineWidth=1.4; ctx.beginPath();
+  for(let k=0;k<=10;k++){ const t=k/10, x=sx0+(sx1-sx0)*t, ya=160+(jy-8-160)*((x-292)/(mx-292||1)), yb=182+(jy+14-182)*((x-292)/(mx-292||1)); const y=(k%2? ya+4: yb-4); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+  if(mx<270) ctx.stroke();
+  // linka: z pancerza do wózka
+  ctx.strokeStyle=C.ink; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(346,30); ctx.quadraticCurveTo(340,150,316,166); ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(316,166); ctx.lineTo(mx,jy+3); ctx.stroke();
+  ctx.restore();
+  for(const [fy,my] of links){ for(const [x,y] of [[292,fy],[mx,my]]){ ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fillStyle=C.metal; ctx.fill(); } }
+  // wózek z kółkami
+  emboss(ctx,rr(cx+4,jy-14,16,32,5),C.metal,2);
+  ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(cx-8,jy-14,16,68,7)); ctx.strokeStyle=C.accent; ctx.lineWidth=1.5; ctx.stroke(rr(cx-8,jy-14,16,68,7));
+  ctx.fillStyle=C.darkpart; ctx.fill(rr(cx-4,jy-11,8,22,3)); ctx.fill(rr(cx-4,jy+29,8,22,3));
+  ctx.strokeStyle="#3A424D"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,jy+11); ctx.lineTo(cx,jy+29); ctx.stroke();
+  // legenda
+  arrow(ctx,48,270,20,270,C.accent); text(ctx,"El cable tira hacia los grandes",58,270,{size:12.5});
+  arrow(ctx,20,294,48,294,C.sub); text(ctx,"El muelle, hacia los pequeños",58,294,{size:12.5});
+  return {aligned}; }
+
+// ---------- haczyk ----------
+let hookRaf=0;
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph}); }
+K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
+  const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
+  drawHook(cv,0); if(!K.reduced()) hookRaf=requestAnimationFrame(loop); };
+K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
+
+// ---------- przełożenie ----------
+let lastR=-1; const slR=document.getElementById("sl-ratio");
+function updRatio(){ const ci=+slR.value, n=COGS[ci]; document.getElementById("ro-ratio").textContent="Detrás: "+teeth(n);
+  const r=drawRatio(document.getElementById("cv-ratio"),ci); if(lastR>=0&&ci!=lastR) haptic("selection"); lastR=ci; if(!r) return;
+  document.getElementById("tx-ratio").textContent = ci<=2
+    ? `Marcha suave. Por cada vuelta de biela, la rueda da ${pl(r.ratio)} vueltas y la bici avanza ${pl(r.dev)} m. Pedaleas con poca fuerza, pero despacio.`
+    : ci>=6 ? `Marcha dura. Por cada vuelta de biela, la rueda da ${pl(r.ratio)} vueltas y la bici avanza ${pl(r.dev)} m. Vas rápido, pero cada vuelta pide mucha fuerza.`
+    : `Marcha intermedia. Por cada vuelta de biela, la rueda da ${pl(r.ratio)} vueltas y la bici avanza ${pl(r.dev)} m. Cuanto más pequeño el piñón trasero, más lejos, pero más duro.`; }
+K.hot("cv-ratio",[{x:40,y:60,w:110,h:110,drag:{slider:"sl-ratio",axis:"y"},hides:["sl-ratio"],hint:"Desliza por los piñones"}]);
+K.bind("sl-ratio",updRatio); K.onShow["s-ratio"]=updRatio;
+
+// ---------- przerzutka ----------
+const slS=document.getElementById("sl-shift"); let lastCog=-1;
+function updShift(){ const v=+slS.value, p=8-v/100; document.getElementById("ro-shift").textContent=`Tensión del cable: ${Math.round(v/8)}%`;
+  const r=drawShift(document.getElementById("cv-shift"),p); if(!r) return;
+  if(lastCog>=0&&chainCog!=lastCog) haptic("selection"); lastCog=chainCog;
+  document.getElementById("tx-shift").textContent = !r.aligned
+    ? "La pata está entre dos piñones. La cadena va torcida, roza y chasquea. Por eso la maneta va por clics: cada uno es un paso completo."
+    : v<20 ? "Cable suelto: el muelle mantiene la pata en el piñón más pequeño. Es la marcha más dura."
+    : v>780 ? "Cable tenso al máximo: la pata está bajo el piñón más grande. Es la marcha más suave."
+    : `La pata está bajo el piñón de ${COGS[chainCog]} dientes. La cadena ha pasado a él porque estaba en marcha y los dientes la han atrapado.`; }
+K.hot("cv-shift",[{x:80,y:128,w:206,h:126,drag:{slider:"sl-shift",axis:"x",invert:true},hides:["sl-shift"],hint:"Pata a la izquierda"}]);
+K.bind("sl-shift",updShift); K.onShow["s-shift"]=updShift;
+
+// ---------- napinanie ----------
+const slK=document.getElementById("sl-slack"); let lastK=-1;
+const springOff=K.toggle("tg-spring",["Quitar el muelle","Poner el muelle"],()=>updSlack());
+function updSlack(){ const ci=+slK.value, n=COGS[ci], off=springOff(); document.getElementById("ro-slack").textContent="Detrás: "+teeth(n);
+  const ctx=setup("cv-slack"); if(lastK>=0&&ci!=lastK) haptic("selection"); lastK=ci; if(!ctx) return;
+  const r=drawSide(ctx,ci,{spring:!off});
+  const deg=Math.round(r.th*180/Math.PI);
+  document.getElementById("tx-slack").textContent = off
+    ? (r.slack>1 ? "Sin muelle nadie recoge lo que sobra. En el piñón pequeño la cadena cuelga y puede salirse." : "En el piñón grande, la propia cadena tira de la pata hacia delante, por eso sigue tensa. Gira la pata hacia atrás con el dedo.")
+    : deg>=0 ? "El piñón grande se lleva mucha cadena. La pata gira hacia delante y le cede la reserva."
+    : "El piñón pequeño se lleva poca cadena. El muelle gira la pata hacia atrás y la roldana de abajo recoge lo que sobra."; }
+K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Desliza por los piñones"},{x:30,y:132,w:140,h:112,drag:{slider:"sl-slack",axis:"rot",cx:98,cy:163,a0:40,a1:140},tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Gira la pata, toca: muelle"}]);
+K.bind("sl-slack",updSlack); K.onShow["s-slack"]=updSlack;
+
+K.start();
+</script>
+</body></html>
