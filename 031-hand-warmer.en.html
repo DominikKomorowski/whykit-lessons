@@ -278,7 +278,7 @@ function drawCrystal(cv,s){ const ctx=setup(cv); if(!ctx) return; const f=clamp(
   ctx.beginPath(); for(let v=0;v<=100;v++){ const x=GX(v), y=GY(tempAt(v)); v?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle="rgba(224,122,60,.35)"; ctx.lineWidth=2; ctx.stroke();
   ctx.beginPath(); for(let v=0;v<=s;v++){ const x=GX(v), y=GY(tempAt(v)); v?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.strokeStyle=WARM; ctx.lineWidth=3; ctx.stroke();
   ctx.beginPath(); ctx.arc(GX(s),GY(tempAt(s)),6,0,7); ctx.fillStyle="#FFFFFF"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.stroke();
-  text(ctx,"czas →",gx1,gy0+18,{size:12,align:"right",color:C.sub});
+  text(ctx,"time →",gx1,gy0+18,{size:12,align:"right",color:C.sub});
   // podpisy
   if(s>5&&s<70){ for(const a of [0.4,1.2,2,2.8]) arrow(ctx,90+30*Math.cos(a),200+10*Math.sin(a)-6,90+44*Math.cos(a),200+16*Math.sin(a)-18,WARM,2); text(ctx,"heat",140,216,{size:12.5,weight:700,color:WARM}); }
   text(ctx,s<=5?"liquid":s<65?"crystals growing":"hard, white crystals",89,262,{size:13,weight:800,align:"center",color:s<=5?C.sub:C.ink});
@@ -298,7 +298,7 @@ function drawDisc(cv,p){ const ctx=setup(cv); if(!ctx) return;
   // mała blaszka po lewej
   disc(ctx,62,70,30,p>0); ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(76,62,10,0,7); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(84,56); ctx.lineTo(150,30); ctx.moveTo(84,70); ctx.lineTo(150,232); ctx.stroke();
-  text(ctx,"blaszka",62,122,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"metal disc",62,122,{size:12.5,align:"center",color:C.sub});
   // powiększenie
   inset(ctx,150,14,200,232,18);
   ctx.save(); ctx.clip(rr(150,14,200,232,18));
@@ -312,8 +312,8 @@ function drawDisc(cv,p){ const ctx=setup(cv); if(!ctx) return;
   ctx.save(); ctx.translate(250,ky); ctx.rotate(.4); ctx.fillStyle=CRY; ctx.strokeStyle="#8FA3BC"; ctx.lineWidth=1.5; ctx.fill(rr(-7,-7,14,14,2)); ctx.stroke(rr(-7,-7,14,14,2)); ctx.restore();
   if(p>.7){ const r=(p-.7)/.3*60; ctx.strokeStyle="rgba(90,139,200,.7)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(250,ky,12+r,0,7); ctx.stroke(); }
   ctx.restore();
-  text(ctx,"liquid",166,34,{size:12,color:C.sub});
-  callout(ctx,p>.5?"crystal in the liquid":"crystal in the crack",250,p>.5?40:236,250,p>.5?ky-10:ky+10);
+  text(ctx,"liquid",155,28,{size:12,color:C.sub});
+  callout(ctx,p>.5?"crystal in the liquid":"crystal in the crack",p>.5?256:250,p>.5?40:236,250,p>.5?ky-10:ky+10);
   text(ctx,"close-up (illustrative)",250,262,{size:12,align:"center",color:C.sub});
 }
 function animDisc(target){ cancelAnimationFrame(discRaf); const cv=$("cv-disc");

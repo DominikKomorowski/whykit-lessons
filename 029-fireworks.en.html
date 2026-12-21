@@ -394,7 +394,7 @@ function drawSound(cv,d){ const ctx=setup(cv); if(!ctx) return; const H=245, gy=
   for(const r of [30,44,58]){ ctx.beginPath(); ctx.arc(bx,by,r,Math.PI*.55,Math.PI*.95); ctx.stroke(); } ctx.setLineDash([]);
   burst(ctx,bx,by,22,GOLD,14);
   const lx=clamp(bx,70,290);
-  lab(ctx,"bang after approx. "+t.toFixed(1)+" s",lx,20,{align:"center",weight:700,color:"#FFFFFF"});
+  lab(ctx,"bang after ~"+t.toFixed(1)+" s",lx,20,{align:"center",weight:700,color:"#FFFFFF"});
   lab(ctx,"light: instant",RX0+18,gy-14,{color:"#F5D76E",weight:700});
   // ruler
   const ry=gy+22; ctx.strokeStyle=LIGHT; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(RX0,ry); ctx.lineTo(RX1,ry); ctx.stroke();

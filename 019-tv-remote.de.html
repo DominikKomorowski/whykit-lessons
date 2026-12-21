@@ -297,7 +297,7 @@ function part(F,t){ if(t<=0) return -1; if(t<9) return 0; if(t<13.5) return 1;
   for(let r=0;r<4;r++){ if(t<F.bits[r*8+7].e) return 2+r; } return t<F.T?6:7; }
 const PARTS=["START: LANGER BLITZ","PAUSE NACH DEM START","ADRESSE","ADRESSE UMGEKEHRT","BEFEHL","BEFEHL UMGEKEHRT","LETZTER BLITZ","PAKET KOMPLETT"];
 function drawCode(cv,t,btn){ const ctx=setup(cv); if(!ctx) return; const F=nec(ADDR,CMDS[btn]), p=part(F,t);
-  text(ctx,p<0?"PILOT CZEKA NA PRZYCISK":PARTS[p],16,12,{size:12.5,weight:700,color:p<0?C.sub:C.ink});
+  text(ctx,p<0?"FERNBEDIENUNG WARTET AUF TASTENDRUCK":PARTS[p],16,12,{size:12.5,weight:700,color:p<0?C.sub:C.ink});
   // cały ciąg
   inset(ctx,8,24,344,42,12); const OX=20, OW=320, OS=OW/69, ox=ms=>OX+ms*OS;
   ctx.strokeStyle=C.edge; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(OX,56); ctx.lineTo(OX+OW,56); ctx.stroke();

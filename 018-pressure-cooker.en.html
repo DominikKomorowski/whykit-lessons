@@ -331,7 +331,7 @@ function drawLid(cv,s,ph){ const ctx=setup(cv); if(!ctx) return; const st=lidSta
 // ---------- góry: garnek vs szybkowar ----------
 const M={base:300,top:50,hMax:5000};
 const my=h=>M.base-h/M.hMax*(M.base-M.top);
-const TH={y0:60,y1:270,t0:70,t1:130,xa:228,xb:312};
+const TH={y0:60,y1:270,t0:70,t1:130,xa:228,xb:307};
 const ty=t=>TH.y1-(t-TH.t0)/(TH.t1-TH.t0)*(TH.y1-TH.y0);
 function thermo(ctx,x,T,name){ inset(ctx,x-10,TH.y0-6,20,TH.y1-TH.y0+20,10);
   const b=new Path2D(); b.arc(x,TH.y1+22,15,0,7); emboss(ctx,b,C.hot,2);

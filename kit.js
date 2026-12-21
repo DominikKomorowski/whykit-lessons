@@ -35,7 +35,9 @@ function inset(ctx,x,y,w,h,r){ const p=rr(x,y,w,h,r); ctx.save(); ctx.fillStyle=
 function text(ctx,s,x,y,{size=12.5,weight=600,color=C.ink,align="left",mono=false}={}){
   ctx.font=`${weight} ${size}px ${mono?"ui-monospace,Menlo,monospace":"-apple-system,system-ui,sans-serif"}`;
   ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline="middle"; ctx.fillText(s,x,y); }
-function callout(ctx,label,px,py,qx,qy){ ctx.beginPath(); ctx.moveTo(px,py+(qy>py?7:-7)); ctx.lineTo(qx,qy);
+function callout(ctx,label,px,py,qx,qy){ ctx.beginPath(); ctx.font="600 12.5px -apple-system,system-ui,sans-serif";
+  const hw=ctx.measureText(label).width/2+4, side=Math.abs(qy-py)<10&&Math.abs(qx-px)>hw; // cel na wysokości podpisu: kreska z boku, nie przez litery
+  if(side) ctx.moveTo(px+(qx>px?hw:-hw),py); else ctx.moveTo(px,py+(qy>py?7:-7)); ctx.lineTo(qx,qy);
   ctx.strokeStyle="rgba(94,104,118,.6)"; ctx.lineWidth=1; ctx.stroke(); ctx.beginPath(); ctx.arc(qx,qy,2.5,0,7); ctx.fillStyle=C.ink; ctx.fill();
   text(ctx,label,px,py,{align:"center",size:12.5}); }
 function arrow(ctx,x1,y1,x2,y2,color=C.accent,w=2){ const a=Math.atan2(y2-y1,x2-x1); ctx.save(); ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=w; ctx.lineCap="round";

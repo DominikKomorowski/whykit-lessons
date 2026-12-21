@@ -339,7 +339,7 @@ function updSet(){ const S=+slSet.value, lv=Math.min(S,OV_CM), op=openness(lv,S)
   document.getElementById("ro-set").textContent=`Float shuts off at: ${S} cm`;
   if(ctx){ drawCistern(ctx,{level:lv,S,sLine:true});
     status(ctx,spill?"Water escapes via overflow":"Inflow closed",spill?C.bad:C.ok,`Water: ${lv} cm`);
-    text(ctx,"float",46,yOf(S)-8,{align:"center",color:C.accent,size:12}); text(ctx,`shuts off: ${S} cm`,46,yOf(S)+8,{align:"center",color:C.accent,size:12});
+    text(ctx,"float",46,yOf(S)-8,{align:"center",color:C.accent,size:12}); text(ctx,`off at: ${S} cm`,46,yOf(S)+8,{align:"center",color:C.accent,size:12});
     label2(ctx,"Overflow","24 cm",322,150,OVX+7,yOf(OV_CM)+4); }
   if(lastSpill!==null&&spill!=lastSpill) haptic("selection"); lastSpill=spill;
   document.getElementById("tx-set").textContent =

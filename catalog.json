@@ -1,5 +1,5 @@
 {
- "catalog_version": 49,
+ "catalog_version": 50,
  "lessons": [
   {
    "number": 1,
@@ -81,8 +81,8 @@
    },
    "cover": {
     "path": "covers/002.png",
-    "sha256": "36d611efacad33ad8d601cebdbcd15328d45b0465889157e18d8c6038cb093ed",
-    "bytes": 9309
+    "sha256": "a80e54d3f0c47706978ba2bdecf536adf6ad3ad5311653839babee24d302d919",
+    "bytes": 7491
    }
   },
   {
@@ -123,8 +123,8 @@
    },
    "cover": {
     "path": "covers/003.png",
-    "sha256": "744298fa1a1b1962295d79630b78bcca9e1200932fd22f772de1bf6025220d57",
-    "bytes": 19905
+    "sha256": "c4175fd9fb59e334933289faeac66e72050fc2c23356e5c6f3537be2b4b12766",
+    "bytes": 19266
    }
   },
   {
@@ -165,8 +165,8 @@
    },
    "cover": {
     "path": "covers/004.png",
-    "sha256": "c8c539190097bedb52eb94065521dc589f597eeae0cff61b18c874ed40990594",
-    "bytes": 13930
+    "sha256": "b457f56a6926d733e8a1b128b55f795987ed38403811c728bc299907bf2ee90c",
+    "bytes": 12458
    }
   },
   {
@@ -207,8 +207,8 @@
    },
    "cover": {
     "path": "covers/005.png",
-    "sha256": "ee12f717e6ff167730aec5c1c66faee79e76e2ce5df525c226906fb13a5454be",
-    "bytes": 16666
+    "sha256": "673f66cad11413de527ec759d37652c522cb2716a647ce5c03b0539e3d737f5a",
+    "bytes": 12544
    }
   },
   {
@@ -291,8 +291,8 @@
    },
    "cover": {
     "path": "covers/007.png",
-    "sha256": "a51d9d94eb6be389ef4e2d4b3bb03dc958aee3bb80dbdfc3d5b089009fb826f0",
-    "bytes": 21958
+    "sha256": "65385c8dcb372a96359df52aa037bdc2304dbd86c5605440c0a211e215bd29e9",
+    "bytes": 18038
    }
   },
   {
@@ -312,8 +312,8 @@
    "icon": "toilet.fill",
    "en": {
     "path": "008-toilet-cistern.en.html",
-    "sha256": "79fec8f732ce1e905db0dc594b8cc7cbcc50c263fbc158fefaaf5897201cc34b",
-    "bytes": 27043
+    "sha256": "3ff9655553c9d6179233852541cf73f83461f7c777fae36ed39602e8690a6265",
+    "bytes": 27040
    },
    "tell": {
     "pl": "W spłuczce woda sama zakręca sobie dopływ.",
@@ -333,8 +333,8 @@
    },
    "cover": {
     "path": "covers/008.png",
-    "sha256": "ecbb1c2d588445c672ce9be4e758493f04cd9478f0f37e7d39ace7b3d94b1191",
-    "bytes": 14938
+    "sha256": "958fc43d365582091883677a30e96c4dae3c0d036e24cc1711ce29b03607ff7a",
+    "bytes": 11080
    }
   },
   {
@@ -375,8 +375,8 @@
    },
    "cover": {
     "path": "covers/009.png",
-    "sha256": "4ca1c13b1b6725939d5665f07788d1581e51dea21060c2b9be89f714920093d7",
-    "bytes": 21311
+    "sha256": "54d354b513265ef63c9d4844ebe669d0454123f1c5cd1bdac4b09b92a426e409",
+    "bytes": 20516
    }
   },
   {
@@ -417,8 +417,8 @@
    },
    "cover": {
     "path": "covers/010.png",
-    "sha256": "80aacce046dcdefdd6a10c227e5ea248897d3200f76a5c21573541f8fa3b6b50",
-    "bytes": 36583
+    "sha256": "d681302aea633549bc0e9e2f67c181d7df0c5d45f4eb2b8d816aafc1ecabcfdb",
+    "bytes": 32225
    }
   },
   {
@@ -522,7 +522,7 @@
    "icon": "cup.and.saucer.fill",
    "en": {
     "path": "013-moka-pot.en.html",
-    "sha256": "3efe686d4555735469b48534626564d20d3d316b4c14d3e99784c329a6e5619d",
+    "sha256": "1609858cfa742cce6b1f6bd05d4507c54b454df332314392db9163126594df59",
     "bytes": 29046
    },
    "tell": {
@@ -669,8 +669,8 @@
    },
    "cover": {
     "path": "covers/016.png",
-    "sha256": "7d22dbb646b9a32ee126b95477a57fb329f674c9797fc8ba6cf18e549a62b2d1",
-    "bytes": 60038
+    "sha256": "c8f6be3d1675280e90dc4d3608ee878ec6d0db7f0c9acafedddbd14ff9d6fa47",
+    "bytes": 56410
    }
   },
   {
@@ -732,7 +732,7 @@
    "icon": "gauge.with.needle.fill",
    "en": {
     "path": "018-pressure-cooker.en.html",
-    "sha256": "6553507c493d10d8d6e19076022b0e8d4a19916915da570536b3475ac565c84c",
+    "sha256": "d73cd0560de4cf8293b936c7da020f8ebeffe45a9ddd426396d78592c395cab8",
     "bytes": 31488
    },
    "tell": {
@@ -753,8 +753,8 @@
    },
    "cover": {
     "path": "covers/018.png",
-    "sha256": "ac4e35ff4816ab6c1f215866c4a3ca94817b22b9675c436c6c5cb8eae6dc70ad",
-    "bytes": 14480
+    "sha256": "852a6279a266650ba9d413c03bef9036788f2439da29e59caf2321494f3b385b",
+    "bytes": 12281
    }
   },
   {
@@ -774,8 +774,8 @@
    "icon": "av.remote.fill",
    "en": {
     "path": "019-tv-remote.en.html",
-    "sha256": "49cd8a9b8ed228c027b6351d87bc63188b91ffac7e299960fbf2ff075c37ddbf",
-    "bytes": 32792
+    "sha256": "114098d94215bb6b3a7d62f836eb08b0e9997243bd9cf90b0b2dd6be21bd6e87",
+    "bytes": 32795
    },
    "tell": {
     "pl": "Wiele aparatów w telefonach widzi światło pilota. Ty nie.",
@@ -785,18 +785,18 @@
    },
    "de": {
     "path": "019-tv-remote.de.html",
-    "sha256": "01fcfd392fdd95ed0d7b473e151ca67e284a6d95dc8043060e438dfc5bec7796",
-    "bytes": 33477
+    "sha256": "cb7d8e048af12eca9c947b7f093e5cfdba4247b8a37f7757aad2b2ac54124782",
+    "bytes": 33490
    },
    "es": {
     "path": "019-tv-remote.es.html",
-    "sha256": "b9d0c3fc2747579970665b58aa4bf3e813ebf2e42670041e109a203713bb278f",
-    "bytes": 32627
+    "sha256": "e68e2befbe64072dd5a3af8b74d88d1d8c5fc5c632ddb98875a3688e7bf647df",
+    "bytes": 32634
    },
    "cover": {
     "path": "covers/019.png",
-    "sha256": "34586fec4c4b4f37cae3a6a496caabedcb627845c6daa4e8ce330080b5875072",
-    "bytes": 15455
+    "sha256": "4b5bfdb09b5b69d7612b8c47f4861a9925b4fc5c6f716fdcd4cc4bcc2475cac6",
+    "bytes": 9514
    }
   },
   {
@@ -858,7 +858,7 @@
    "icon": "smoke.fill",
    "en": {
     "path": "024-smoke-detector.en.html",
-    "sha256": "e8d80e21e5d953a92b23e2f4a50b6d30518a71b0f03378e9fab5aa62a4e8ea45",
+    "sha256": "a0876eda7c33aa3dc539c13f8a66a4c3618848323e7dd3e0ce8d5c0c0df9a045",
     "bytes": 37783
    },
    "tell": {
@@ -879,8 +879,8 @@
    },
    "cover": {
     "path": "covers/024.png",
-    "sha256": "a3c6539bc6bc33d74115f0c00ef027af5c8d86bc6177e4bbb88aa81cbb3167af",
-    "bytes": 16595
+    "sha256": "e7bde044b5391f82fcf166c8f41b0fd36f65b040773dff9b5cbb4ed968f460d2",
+    "bytes": 13671
    }
   },
   {
@@ -921,8 +921,8 @@
    },
    "cover": {
     "path": "covers/025.png",
-    "sha256": "ca35a2dde5219d1034dbd1e745edcf578719d46055bc881d85ae46103a39345a",
-    "bytes": 20475
+    "sha256": "d9f0b1e220f61226d4c3bae5ece39d68118ea7a914e6ae766c975c4c5abca1ed",
+    "bytes": 15968
    }
   },
   {
@@ -1005,8 +1005,8 @@
    },
    "cover": {
     "path": "covers/027.png",
-    "sha256": "02e78edea688481c1978b6913533a02ba5589b9be3f1ab7eb86aef034751e558",
-    "bytes": 23825
+    "sha256": "d4b9a64dc39e4b6abca34ef3d4edcb3ce8a8259875cedfd789067584d1f17e1b",
+    "bytes": 21814
    }
   },
   {
@@ -1047,8 +1047,8 @@
    },
    "cover": {
     "path": "covers/028.png",
-    "sha256": "135d707f89c9849b480b5db5f9d662940bd8817ce69250fbb621600b38d6b7f8",
-    "bytes": 16899
+    "sha256": "c7a378e4845c12f2405e6e9ee2daaf2886845126bb68e27c4805fb50b1ff4f22",
+    "bytes": 15408
    }
   },
   {
@@ -1131,8 +1131,8 @@
    },
    "cover": {
     "path": "covers/022.png",
-    "sha256": "e76bd1521df6f3ac62d07b5ca598fab1bc6eecf988e7f0b1991577a1638d7f3d",
-    "bytes": 20488
+    "sha256": "34afe12ccb8b21e0bb02a1066c51926e5aa58efc8e093aafd7273da8b499d6ca",
+    "bytes": 13282
    }
   },
   {
@@ -1173,8 +1173,8 @@
    },
    "cover": {
     "path": "covers/030.png",
-    "sha256": "7d08e9ade81913a1e3ad443c5674378b5c6ad6aa5f2388aa35e691e361567173",
-    "bytes": 10439
+    "sha256": "b49e980974c5ef52394607edd8aae06458a3454e947223e25ccceb4cc3d54d92",
+    "bytes": 8746
    }
   },
   {
@@ -1194,8 +1194,8 @@
    "icon": "flame.fill",
    "en": {
     "path": "031-hand-warmer.en.html",
-    "sha256": "5dd6b064d191acfd815050462d56586ce94925104b7afb6f2e84262cc9613731",
-    "bytes": 27057
+    "sha256": "c78c9093ce17ef20efca95802c21cdb66b36d68e23090051c85af372d5fff079",
+    "bytes": 27069
    },
    "tell": {
     "pl": "Woreczek z płynem robi się gorący po jednym zgięciu metalowej blaszki.",
@@ -1205,18 +1205,18 @@
    },
    "de": {
     "path": "031-hand-warmer.de.html",
-    "sha256": "a95c74d3b9b078b904134cea0bf8d573d33065ff682e328882a633207f71da9d",
-    "bytes": 28192
+    "sha256": "fc11711dc1d18fe97250688c6f164de7b029f8f2b8ba9ac8cd64b3f90e2672e5",
+    "bytes": 28195
    },
    "es": {
     "path": "031-hand-warmer.es.html",
-    "sha256": "2547bbdc7f2f5db3ad87daeb883c71d27d0adf9f779157bd5e5fa84a0f144842",
-    "bytes": 28043
+    "sha256": "ae3b57e57e78b7d8bea60b7f0e6336b72c4d595e17e25b470936f1fa18347848",
+    "bytes": 28045
    },
    "cover": {
     "path": "covers/031.png",
-    "sha256": "b250b4038cca14ab9b9d64eebd8d9ef1a4e25d3fc04cbfe5eb924d42d2a87061",
-    "bytes": 12340
+    "sha256": "df58bbfc10f7e7d08c47e7b531d3f7592149d9bb5c8a74876fd90bd9fdec65b2",
+    "bytes": 10142
    }
   },
   {
@@ -1257,8 +1257,8 @@
    },
    "cover": {
     "path": "covers/032.png",
-    "sha256": "4c8a1d10ed835aa594da5c201e129e15a53f84c7dba15551f230964b2bd2bb9d",
-    "bytes": 5104
+    "sha256": "67558dc3fd0cac1f00e017ba0b7ef0507a756d074d2d754e4980d16e07f1518b",
+    "bytes": 3566
    }
   },
   {
@@ -1278,8 +1278,8 @@
    "icon": "sparkles",
    "en": {
     "path": "029-fireworks.en.html",
-    "sha256": "4f82b48894af05b4358b68e31a06e427e9664dbefcd45678063a6960ff0d6285",
-    "bytes": 37708
+    "sha256": "cf5253da9c3fcd92fb83b8a5d345add3afb66cf7da7cb81e3753d83679bad154",
+    "bytes": 37701
    },
    "tell": {
     "pl": "Najtrudniejszy kolor fajerwerków do uzyskania to niebieski.",
@@ -1383,8 +1383,8 @@
    },
    "cover": {
     "path": "covers/034.png",
-    "sha256": "224a033df2f3af2128c7a2fa4602c21120fcee0b1918af8073e741fdfa6143f3",
-    "bytes": 10889
+    "sha256": "c4e25b78288e5c7ee3dce3efc5910673f7967c96395273949c8e273ab27be302",
+    "bytes": 9299
    }
   },
   {
@@ -1425,8 +1425,8 @@
    },
    "cover": {
     "path": "covers/023.png",
-    "sha256": "ea5a85c8830e5b309b7ef0c3cb4960c0a9f7792f7f9de6e9f4c22a61c1a221d3",
-    "bytes": 10097
+    "sha256": "0ed21d78491b4d823e72cf2a3dee300d83a404131a22f6f9011005ded4922dbd",
+    "bytes": 6577
    }
   },
   {
@@ -1467,8 +1467,8 @@
    },
    "cover": {
     "path": "covers/035.png",
-    "sha256": "fb00602bac2b6e8dd27cd93ad61fdae7ae59a1920887cc6ab1e27510e655659b",
-    "bytes": 18357
+    "sha256": "23758c20ebb2737cfa6a1f87dc7a0c1a6880f4772521387834b8125877c407ec",
+    "bytes": 14481
    }
   },
   {
@@ -1509,8 +1509,8 @@
    },
    "cover": {
     "path": "covers/036.png",
-    "sha256": "79ffae3a590e063e7ed6a5ff9e60eeb1c6e1c8c75568ebc52940f47e79a998e3",
-    "bytes": 5636
+    "sha256": "d618ff4d86525d60258300259e450af8e308471bff823ce5dacaf3d2d0dde6af",
+    "bytes": 5217
    }
   },
   {
@@ -1551,8 +1551,8 @@
    },
    "cover": {
     "path": "covers/037.png",
-    "sha256": "7ae5b7c6d7f0ffe22b7834d7a44d1b6b6fadcc2f78fc70d09c3fb256e9e6a13d",
-    "bytes": 7214
+    "sha256": "a3b57d3a7b68621a6155205f798541512c16f423f18fc638debd3057597def1e",
+    "bytes": 5358
    }
   },
   {
@@ -1593,8 +1593,8 @@
    },
    "cover": {
     "path": "covers/038.png",
-    "sha256": "502bc814c19ee08fef5dcc74e66e3932af40935eedbfd3788f4c1fc88ceea99e",
-    "bytes": 8851
+    "sha256": "54b05d0e07fd654426942c1a5f25a6bd19aae411da2b4dd9fa481d4b64aab6d8",
+    "bytes": 6881
    }
   },
   {
@@ -1635,8 +1635,8 @@
    },
    "cover": {
     "path": "covers/039.png",
-    "sha256": "fe55c2baf74ccbf179d3002ef5f4e8d69483d6e9ec1ea708f971e1056b3cec3b",
-    "bytes": 12650
+    "sha256": "59d3f40eb9f30a0e14798d5f98cbcfa57f8847336c6213cf05a8f181e6e7665b",
+    "bytes": 11012
    }
   },
   {
@@ -1677,8 +1677,8 @@
    },
    "cover": {
     "path": "covers/040.png",
-    "sha256": "b5c030c93bde050765024f1d3576fa014e9c4fc07b4d72d6ee4fdec95ea71253",
-    "bytes": 8541
+    "sha256": "455a7e31074a4e0319343d2a61ffd96b126115a15593a9abe513eb88a409030e",
+    "bytes": 8369
    }
   },
   {
@@ -1761,8 +1761,8 @@
    },
    "cover": {
     "path": "covers/042.png",
-    "sha256": "a1bac351ad6e9be03f011bd84c37bfc9f39a22b9362d4f7860db670321d4a438",
-    "bytes": 18339
+    "sha256": "697b06befd9198eefa01e252b662a8e2fc5f0dd845cb4f3b876f8c28662a806e",
+    "bytes": 16100
    }
   },
   {
@@ -1845,8 +1845,8 @@
    },
    "cover": {
     "path": "covers/044.png",
-    "sha256": "fe6b4d5b26f52898a2720eaa4d9e2921d4f8fa9c6a005a7439f957bf6dba4758",
-    "bytes": 16903
+    "sha256": "adbacd192080d9b5fb56b7cf117dbabbbab8741dc4f9f986329adf5b4712885a",
+    "bytes": 14759
    }
   },
   {
@@ -1887,8 +1887,8 @@
    },
    "cover": {
     "path": "covers/045.png",
-    "sha256": "56fbb9865167e2b7c62fd9627a381127c7da7af02319b98208402fedab8f2371",
-    "bytes": 8109
+    "sha256": "cfd6ec71df1f42aadc72d779ae00e2c9554df556cb71ed84b640a7dbf1689061",
+    "bytes": 7492
    }
   },
   {
@@ -1971,8 +1971,8 @@
    },
    "cover": {
     "path": "covers/047.png",
-    "sha256": "5063880a35305760f16d7393603322514b981b18672f08caded4e7223817190f",
-    "bytes": 11530
+    "sha256": "d7dacf5b6a3866ac91614d591b976df2dbf8ff157c1c714e53fee3efc8584fc5",
+    "bytes": 8778
    }
   },
   {
@@ -2021,8 +2021,8 @@
  "assets": [
   {
    "path": "kit.js",
-   "sha256": "55a145ff7616b29a47d2c99fa0caada152af27749dca8468b90c1ad19a386f2e",
-   "bytes": 31810
+   "sha256": "1f0379fcbacce8b0fbf02b545168c04501775301835777ba9224731c858bde8b",
+   "bytes": 32070
   },
   {
    "path": "kit.css",
