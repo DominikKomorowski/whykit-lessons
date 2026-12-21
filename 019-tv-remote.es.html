@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">La luz del mando parpadea muy rápido y a un ritmo fijo</button>
     <button class="opt" data-i="2">El mando brilla en un color que no está en la luz del sol</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del parpadeo del led.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -64,7 +64,7 @@
 
 <section id="s-code" hidden>
   <h2>Un código de pausas cortas y largas</h2>
-  <p>El parpadeo por sí solo únicamente dice: «soy el mando». Falta decir qué botón has pulsado. Para eso el mando envía ráfagas de parpadeo (destellos) con pausas entre ellas.</p>
+  <p>El parpadeo por sí solo únicamente dice: «soy el mando». Falta decir qué botón has pulsado. Para eso el mando envía destellos cortos (series de parpadeos muy rápidos) con pausas entre ellos. Todos juntos, para un solo botón, forman un paquete.</p>
   <p>En el popular código NEC cada destello dura unos 0,56 ms (milésimas de segundo). Lo que cuenta es la pausa que le sigue: corta (0,56 ms) es el bit 0, larga (1,69 ms) es el bit 1. Un bit es una cifra: 0 o 1.</p>
   <p>Primero va un destello largo de inicio (9 ms) y una pausa de 4,5 ms. Después, 32 bits: la dirección (el número del aparato), la orden (el número del botón) y copias invertidas de ambas (los mismos bits, pero con los ceros y unos cambiados).</p>
   <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="Secuencia de destellos y pausas de un botón y los bits leídos"></canvas></div>
@@ -84,7 +84,7 @@
 <section id="s-receiver" hidden>
   <h2>El receptor de la tele</h2>
   <p>Tras una ventanita en el marco de la tele hay un pequeño receptor. Su carcasa es de plástico oscuro, que actúa como filtro: deja pasar el infrarrojo y frena buena parte de la luz normal.</p>
-  <p>Dentro, un fotodiodo (un sensor de luz) convierte la luz en corriente. Un amplificador refuerza esa corriente débil y un filtro de 38 kHz solo deja pasar el parpadeo rápido. El demodulador, que recupera el código, convierte las ráfagas en impulsos simples: hay destello o no.</p>
+  <p>Dentro, un fotodiodo (un sensor de luz) convierte la luz en corriente. Un amplificador refuerza esa corriente débil y un filtro de 38 kHz solo deja pasar el parpadeo rápido. El demodulador, que recupera el código, convierte las series de parpadeos en impulsos simples: hay destello o no.</p>
   <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="La señal en tres puntos del receptor: antes del filtro, después del filtro y después del demodulador"></canvas></div>
   <p>El procesador de la tele mide las pausas, monta con ellas los bits y comprueba las copias. Solo entonces sube el volumen.</p>
   <details><summary>Más a fondo: el receptor se regula solo</summary><div>
@@ -260,7 +260,7 @@ function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-35
 const F0=38, Q=10;
 const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
 const status=h=>h>=0.7?0:h>=0.25?1:2;
-const ST=["RECEPTOR: OYE DE LEJOS","RECEPTOR: SOLO DE CERCA","RECEPTOR: NO OYE NADA"];
+const ST=["RECEPTOR: OYE DE LEJOS","RECEPTOR: OYE PEOR","RECEPTOR: CASI NO OYE"];
 function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
   text(ctx,"LED DEL MANDO (TRAMO DE 0,2 MS)",16,12,{size:12.5,weight:700,color:C.sub});
   inset(ctx,8,24,344,60,14);
@@ -372,8 +372,8 @@ K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
 
 let lastSt=-1; const slCar=document.getElementById("sl-carrier");
 const CAR_TX=["El receptor oye bien este parpadeo. El filtro lo deja pasar casi sin pérdidas, así que el mando funciona incluso desde el otro lado de la habitación.",
-  "El parpadeo es algo rápido o algo lento. El filtro solo deja pasar parte de la señal, así que el mando, como mucho, funcionará de cerca.",
-  "Demasiado lejos de 38 kHz. El filtro rechaza este parpadeo como si fuera ruido. Igual rechaza la luz fija del sol, que no parpadea nada."];
+  "El parpadeo es algo rápido o algo lento. El filtro solo deja pasar parte de la señal, así que el alcance del mando es menor.",
+  "Lejos de 38 kHz. El filtro rechaza la mayor parte de este parpadeo, como si fuera ruido. Igual rechaza la luz fija del sol, que no parpadea nada."];
 function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`Parpadeo del led: ${f%1?fmt(f):f} kHz`;
   const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
   if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }

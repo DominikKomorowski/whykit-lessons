@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">The liquid turns into crystals and gives off heat as it does</button>
     <button class="opt" data-i="2">The liquid reacts chemically with the metal disc and heats up</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the crystals.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -52,8 +52,8 @@
 <section id="s-crystal" hidden>
   <h2>Crystals give off heat</h2>
   <p>Dissolving the sodium acetate crystals took heat. When the crystals form again, the same heat comes back. Water gives off heat in the same way when it freezes.</p>
-  <p>Forming crystals is called crystallisation. The crystals grow from the disc and fill the pouch in a few seconds.</p>
-  <p>Sodium acetate crystals with water locked inside melt at about 58 °C. The mixture in the pouch sets and melts a bit lower, at about 54 °C. The liquid warms up to that temperature and stays there while the crystals grow. It can't get hotter, because at a higher temperature the crystals wouldn't grow.</p>
+  <p>Forming crystals is called crystallisation. The crystals start growing from the disc within a few seconds and then spread through the whole pouch.</p>
+  <p>The limit is about 54 °C: below it the crystals grow, above it they melt. So the liquid warms up to that temperature and stays there while the crystals grow. It can't get hotter, because then the crystals wouldn't grow.</p>
   <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The heat comes from the liquid as it crystallises. Move the slider and see how it goes." data-no="Your guess: “{typ}”. Not quite: bending gives too little friction, and the metal doesn't react with the liquid. The heat comes from the liquid turning into crystals."></div>
   <div class="card"><canvas id="cv-crystal" data-h="0.8" aria-label="Crystals grow from the disc while a thermometer shows the temperature rising"></canvas></div>
   <div class="center"><span class="readout" id="ro-crystal">Before the click · 20 °C</span></div>
@@ -82,6 +82,7 @@
   <input type="range" id="sl-reset" min="20" max="100" step="1" value="20" aria-label="Temperature of the water in the pot">
   <div class="scale"><span>20 °C</span><span>60 °C</span><span>100 °C</span></div>
   <p class="sub" id="tx-reset" style="margin-top:12px;min-height:5em"></p>
+  <p>There are also single-use warmers with iron powder. They heat up because iron rusts, and rusting needs oxygen from the air. That's why they wait in sealed foil.</p>
   <details><summary>Deeper: single-use warmers</summary><div>
     <p>Single-use warmers work differently. Inside are iron powder and salt, among other things. Once the packet is opened, oxygen from the air slowly oxidises the iron, which means the iron rusts. That gives off heat too. Until use, they wait in an airtight wrapper.</p>
     <p>Such a warmer heats up more slowly but keeps warm for several hours. You can't turn rust back into iron at home, so it works only once.</p>
@@ -182,7 +183,7 @@
   <details><summary>Sources</summary><div class="note">
     <p>Reusable sodium acetate warmers; single-use warmers with iron and salt, oxidation by oxygen from the air, heat for many hours: https://en.wikipedia.org/wiki/Hand_warmer</p>
     <p>The warmer heats to about 54 °C: https://www.sciencefocus.com/science/how-do-re-usable-hand-warmers-work</p>
-    <p>Bending the disc releases tiny crystals that act as seeds; crystallisation in a few seconds; recharging a few minutes in boiling water: https://en.wikipedia.org/wiki/Heating_pad</p>
+    <p>Bending the disc releases tiny crystals that act as seeds; crystallisation starts within a few seconds; recharging a few minutes in boiling water: https://en.wikipedia.org/wiki/Heating_pad</p>
     <p>Sodium acetate: the trihydrate melts at about 58 °C, supercooled solution in warmers, recharging in boiling water, additive E262: https://en.wikipedia.org/wiki/Sodium_acetate; sodium diacetate (E262) and salt and vinegar flavour: https://en.wikipedia.org/wiki/Sodium_diacetate</p>
     <p>Supercooling and crystallisation from a seed: https://en.wikipedia.org/wiki/Supercooling; https://en.wikipedia.org/wiki/Nucleation</p>
     <p>Crystallisation gives off heat (latent heat): https://en.wikipedia.org/wiki/Latent_heat; the mixture in the pouch sets at about 54 °C and melts again above it (BCIT demonstration): https://commons.bcit.ca/physics-resources/physics-demonstration-manual/thermodynamics-and-fluid-dynamics/dht26-latent-heat-of-fusion-in-supersaturated-sodium-acetate/</p>
@@ -200,7 +201,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
 const LIQ="#CFE3F2", LIQ2="#E3EFF8", CRY="#F7F8FA", FOIL="#B9C9D8", WARM="#E07A3C";
 // woreczek z płynem; f = wypełnienie kryształami 0..1 od punktu (dx,dy)
-function pouch(ctx,x,y,w,h,f,dx,dy,col){ const P=rr(x,y,w,h,26);
+function pouch(ctx,x,y,w,h,f,dx,dy,col,plain){ const P=rr(x,y,w,h,26);
   emboss(ctx,P,col||FOIL,5);
   ctx.save(); ctx.clip(rr(x+8,y+8,w-16,h-16,20));
   ctx.fillStyle=LIQ; ctx.fillRect(x,y,w,h);
@@ -209,7 +210,7 @@ function pouch(ctx,x,y,w,h,f,dx,dy,col){ const P=rr(x,y,w,h,26);
     ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.fillStyle=CRY; ctx.fill();
     // igły kryształów
     ctx.strokeStyle="rgba(160,175,195,.55)"; ctx.lineWidth=1.3;
-    for(let k=0;k<70;k++){ const a=k*2.399, r=(k%7+1)/8*R; if(r>R) continue; const cx=dx+r*Math.cos(a), cy=dy+r*Math.sin(a);
+    if(!plain) for(let k=0;k<70;k++){ const a=k*2.399, r=(k%7+1)/8*R; if(r>R) continue; const cx=dx+r*Math.cos(a), cy=dy+r*Math.sin(a);
       for(let j=0;j<3;j++){ const b=a+j*2.09; ctx.beginPath(); ctx.moveTo(cx-6*Math.cos(b),cy-6*Math.sin(b)); ctx.lineTo(cx+6*Math.cos(b),cy+6*Math.sin(b)); ctx.stroke(); } }
     ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.stroke(); }
   ctx.restore(); }
@@ -224,11 +225,11 @@ function thermo(ctx,x,y0,y1,t,tmin,tmax,label){ inset(ctx,x-8,y1-6,16,y0-y1+12,8
 // ---------- haczyk ----------
 let hookP=0, hookRaf=0;
 function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=smooth(p);
-  pouch(ctx,50,26,220,190,f,110,90);
+  pouch(ctx,50,26,220,190,f,110,90,0,true);
   disc(ctx,110,90,18,p>0);
   const t=Math.round(lerp(20,54,smooth(p*1.3)));
   thermo(ctx,316,190,56,t,0,70,t+" °C");
-  if(p==0) callout(ctx,"Disc",186,236,116,108); else text(ctx,p<1?"Crystals growing…":"Warm and hard",160,240,{size:13,weight:700,align:"center",color:WARM});
+  if(p==0) callout(ctx,"Disc",186,236,116,108); else text(ctx,p<1?"Something is happening…":"Warm and hard",160,240,{size:13,weight:700,align:"center",color:WARM});
 }
 function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
   if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }

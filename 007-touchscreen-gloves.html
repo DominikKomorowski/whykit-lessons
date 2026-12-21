@@ -31,14 +31,14 @@
     <button class="opt" data-i="1">Ma w opuszkach nitki, które przewodzą prąd</button>
     <button class="opt" data-i="2">Jej opuszki są szorstkie i mocniej trą o szkło</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy nitkach w opuszkach.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>Ekran szuka przewodnika</h2>
   <p>Krótkie przypomnienie z lekcji o ekranie dotykowym. Pod szkłem leży siatka przezroczystych elektrod, czyli pasków, które przewodzą prąd. Kontroler (mały układ elektroniczny) stale mierzy między nimi pole elektryczne.</p>
-  <p>Ciało przewodzi prąd. Palec przy szkle przejmuje część pola, a kontroler widzi ten spadek. Nacisku ekran nie mierzy.</p>
+  <p>Ciało przewodzi prąd. Palec przy szkle przejmuje część pola, a kontroler widzi ten spadek. Nacisku ta siatka nie mierzy.</p>
   <p>Dlatego zadziała też kiełbaska trzymana w dłoni. Jest wilgotna i słona, więc przewodzi prąd podobnie jak palec. Plastikowy długopis prądu nie przewodzi i pola prawie nie zmienia.</p>
   <button class="btn primary next">Dalej</button>
 </section>
@@ -51,7 +51,6 @@
   <div class="center"><span class="readout" id="ro-layer">Grubość: 0 mm</span></div>
   <input type="range" id="sl-layer" min="0" max="40" value="0" step="1" aria-label="Grubość rękawiczki">
   <div class="scale"><span>0 mm</span><span>2 mm</span><span>4 mm</span></div>
-  <button class="chip" id="tg-thread" aria-pressed="false"></button>
   <p class="sub" id="tx-layer" style="margin-top:12px;min-height:6em">Pociągnij palec na rysunku w górę, żeby założyć coraz grubszą rękawiczkę.</p>
   <p class="note">Liczby na rysunku są poglądowe.</p>
   <details><summary>Głębiej: czemu odległość tak szkodzi</summary><div>
@@ -65,7 +64,7 @@
   <h2>Nitki, które przewodzą</h2>
   <p>W opuszki rękawiczki dotykowej wplata się nitki, które przewodzą prąd. Często to nylon pokryty cienką warstwą srebra. Używa się też przędzy z miedzią albo z włóknem węglowym.</p>
   <p>Taka nitka od środka dotyka skóry, a z zewnątrz szkła. Tworzy przewodzący most. Dla ekranu opuszka staje się przedłużeniem palca.</p>
-  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Zobacz na suwaku, co robią te nitki." data-no="Twój typ: „{typ}”. Ekran nie mierzy nacisku ani tarcia, a cieńsza wełna nadal jest izolatorem. Decyduje przewodzący most od palca do szkła. Zobacz to na suwaku."></div>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Zobacz na suwaku, co robią te nitki." data-no="Twój typ: „{typ}”. Siatka dotykowa nie mierzy nacisku ani tarcia, a cieńsza wełna nadal jest izolatorem. Decyduje przewodzący most od palca do szkła. Zobacz to na suwaku."></div>
   <div class="card"><canvas id="cv-threads" data-h="0.82" aria-label="Powiększona opuszka rękawiczki: nitki zwykłe i przewodzące"></canvas></div>
   <div class="center"><span class="readout" id="ro-threads">Nitki przewodzące: 0%</span></div>
   <input type="range" id="sl-threads" min="0" max="100" value="0" step="5" aria-label="Udział nitek przewodzących w opuszce">
@@ -106,7 +105,7 @@
 <section id="s-q2" hidden class="quiz">
   <p class="tag">Pytanie 2 z 5</p>
   <h2>Zamiast rysika</h2>
-  <p>Nie masz rysika, a palce są w zwykłych rękawiczkach. Którą z tych rzeczy, trzymaną w dłoni, ekran wyczuje jak palec?</p>
+  <p>Nie masz rysika i nie chcesz dotykać ekranu palcem. Którą z tych rzeczy, trzymaną w gołej dłoni, ekran wyczuje jak palec?</p>
   <div class="q" data-correct="0">
     <button class="opt">Kiełbaskę prosto z lodówki</button>
     <button class="opt">Plastikową łyżeczkę</button>
@@ -123,9 +122,9 @@
   <div class="q" data-correct="1">
     <button class="opt">Ekran reaguje lepiej, bo opuszka jest cieńsza</button>
     <button class="opt">Sygnał słabnie i ekran może przestać reagować</button>
-    <button class="opt">Nic się nie zmienia, jeśli mocniej naciśniesz</button>
+    <button class="opt">Nic się nie zmienia, bo to wciąż ta sama rękawiczka</button>
   </div>
-  <div class="fb" hidden data-ok="Mniej nitek to mniej przewodzących mostów od palca do szkła. Sygnał słabnie i może spaść poniżej progu." data-no="Ekran nie mierzy nacisku. Mniej przewodzących nitek to słabszy most od palca do szkła, więc sygnał może spaść poniżej progu."></div>
+  <div class="fb" hidden data-ok="Mniej nitek to mniej przewodzących mostów od palca do szkła. Sygnał słabnie i może spaść poniżej progu." data-no="Liczy się nie sama rękawiczka, lecz przewodzące nitki. Mniej nitek to słabszy most od palca do szkła, więc sygnał może spaść poniżej progu."></div>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -166,7 +165,7 @@
   <div id="end-score" data-hi="Komplet. Zima Ci niestraszna."></div>
   <h3>Zapamiętaj</h3>
   <ul class="remember">
-    <li>Ekran dotykowy w telefonie reaguje na przewodnik połączony z ciałem: palec, rysik z przewodzącą końcówką, nawet kiełbaskę w dłoni. Plastik i guma nie działają, a nacisk nic nie daje.</li>
+    <li>Ekran dotykowy w telefonie reaguje na przewodnik połączony z ciałem: palec, rysik z przewodzącą końcówką, nawet kiełbaskę w dłoni. Plastik i guma nie działają. Siatka dotykowa nie mierzy siły nacisku.</li>
     <li>Wełna i poliester to izolatory. Odsuwają palec od szkła, więc sygnał słabnie. Im grubsza warstwa, tym słabszy sygnał.</li>
     <li>Rękawiczka dotykowa ma w opuszkach przewodzące nitki, np. posrebrzany nylon. Muszą łączyć skórę ze szkłem. Gdy się wytrą, sygnał słabnie.</li>
     <li>Większa czułość ekranu to niższy próg. Pomaga przy cienkich rękawiczkach, ale ekran częściej reaguje przypadkiem.</li>
@@ -286,17 +285,16 @@ K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=p
 K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
 
 let lastLayerOn=null; const slLayer=document.getElementById("sl-layer");
-const hasThread=K.toggle("tg-thread",["Wpleć nitki przewodzące","Usuń nitki przewodzące"],()=>updLayer());
+const hasThread=()=>false;
 function updLayer(){ const th=slLayer.value/10, thread=hasThread();
   const r=drawLayer(document.getElementById("cv-layer"),th,thread); if(!r) return;
   document.getElementById("ro-layer").textContent=`Grubość: ${th==0?"0":fmt(th)} mm`;
   if(lastLayerOn!==null&&r.on!==lastLayerOn) haptic("selection"); lastLayerOn=r.on;
   document.getElementById("tx-layer").textContent = th==0
     ? "Gołe palce: palec dotyka szkła i sygnał jest najsilniejszy. Pociągnij palec na rysunku w górę, żeby założyć rękawiczkę."
-    : thread ? "Nitki przewodzące idą przez tkaninę od palca do szkła. Grubość prawie przestaje mieć znaczenie: sygnał jest blisko tego przy gołym palcu."
     : r.on ? "Cienka warstwa osłabia sygnał, ale jeszcze przekracza próg. Dlatego bardzo cienkie rękawiczki czasem działają."
     : "Warstwa jest za gruba. Palec jest daleko od szkła i nic go z nim nie łączy. Sygnał nie dochodzi do progu, więc ekran nic nie widzi."; }
-K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},tap:()=>{ if(+slLayer.value>0||hasThread()) document.getElementById("tg-thread").click(); },hides:["sl-layer","tg-thread"],hint:"Pociągnij palec w górę"},{x:0,y:0,w:0,h:0,hint:"Stuknij rękawiczkę: nitki"}]);
+K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},hides:["sl-layer"],hint:"Pociągnij palec w górę"}]);
 K.bind("sl-layer",updLayer); K.onShow["s-layer"]=updLayer;
 
 let lastThrOn=null; const slThr=document.getElementById("sl-threads");

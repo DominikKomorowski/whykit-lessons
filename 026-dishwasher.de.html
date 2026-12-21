@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Ein kleiner Motor unter dem Arm, der seine Achse dreht</button>
     <button class="opt" data-i="2">Wasser, das schräg aus den Löchern im Arm spritzt</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Sprüharm darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -71,7 +71,7 @@
 
 <section id="s-clean" hidden>
   <h2>Enzyme statt Schrubben</h2>
-  <p>Spülmaschinenmittel ist stark alkalisch, also das Gegenteil einer Säure. Eine Säure ist zum Beispiel Essig. Solche Mittel lösen Fett gut.</p>
+  <p>Spülmaschinenmittel ist stark alkalisch. Alkalisch ist das Gegenteil von sauer, und sauer ist zum Beispiel Essig. Alkalische Mittel lösen Fett gut.</p>
   <p>Darin stecken auch Enzyme: Moleküle, die den Abbau anderer Moleküle beschleunigen. Protease zerschneidet Eiweiß, etwa vom Ei. Amylase zerschneidet Stärke, etwa von Nudeln. Kleine Stücke spült das Wasser leicht weg.</p>
   <p>Enzyme mögen Wärme, aber in Maßen. Mit steigender Temperatur arbeiten sie zuerst schneller, in zu heißem Wasser gehen sie kaputt. Mit enzymhaltigen Mitteln hat das Wasser meist etwa 50–55 °C.</p>
   <div class="card"><canvas id="cv-clean" data-h="0.98" aria-label="Teller mit Ei- und Nudelresten und ein Diagramm, wie Enzyme je nach Temperatur arbeiten"></canvas></div>
@@ -378,7 +378,7 @@ function updArm(){ const deg=+$("sl-arm").value, m=Math.abs(deg);
   const dirTx=deg>0?"im Uhrzeigersinn (von oben gesehen)":"gegen den Uhrzeigersinn (von oben gesehen)";
   $("tx-arm").textContent = spin==0 ? "Die Düsen zeigen gerade nach oben. Das Wasser drückt sie nur nach unten, nicht zur Seite, also steht der Arm."
     : spin==1 ? `Leichte Neigung: Das Wasser spritzt etwas zur Seite, und der Rückstoß schiebt die Düsen schwach in die Gegenrichtung. Der Arm dreht sich langsam, ${dirTx}.`
-    : `Starke Neigung: Mehr vom Strahl geht zur Seite, also schiebt der Rückstoß kräftiger. Der Arm dreht sich schnell, ${dirTx}.`;
+    : `Stärkere Neigung: Das Wasser fliegt mehr zur Seite, also schiebt der Rückstoß kräftiger. Der Arm dreht sich schnell, ${dirTx}.`;
   if(K.reduced()||$("s-arm").hidden) drawArm(); }
 K.hot("cv-arm",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-arm",axis:"x"},hides:["sl-arm"],hint:"Wisch zur Seite, um die Düsen zu neigen"}]);
 K.bind("sl-arm",updArm);
@@ -399,7 +399,7 @@ function drawClean(T){ const ctx=setup("cv-clean"); if(!ctx) return; const e=act
   ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.lineCap="round";
   for(const [x,y,a] of [[104,66,.4],[114,82,-.3],[82,122,.9],[50,86,1.4]]){ ctx.beginPath(); ctx.moveTo(x-10*Math.cos(a),y-10*Math.sin(a)); ctx.lineTo(x+10*Math.cos(a),y+10*Math.sin(a)); ctx.stroke(); }
   ctx.restore();
-  text(ctx,"Teller nach dem Spülen",86,170,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Nur die Arbeit der Enzyme",86,170,{size:12.5,align:"center",color:C.sub});
   // legenda
   ctx.fillStyle=EGG; ctx.fill(circ(184,48,6)); text(ctx,"Eiweiß (z. B. Ei)",196,48,{size:12.5,weight:700});
   text(ctx,"Protease zerschneidet es",196,66,{size:12.5,color:C.sub});
@@ -423,7 +423,7 @@ function updClean(){ const T=+$("sl-clean").value, e=act(T); $("ro-clean").textC
   $("tx-clean").textContent=[
     "Zu kühl. Die Enzyme arbeiten langsam, deshalb gehen Ei- und Nudelreste schlecht ab.",
     "Genau richtig warm. Die Enzyme zerschneiden Eiweiß und Stärke schnell in kleine Stücke, die das Wasser wegspült.",
-    "Sehr heiß. Die Enzyme gehen schneller kaputt und hören auf zu arbeiten, ihre Hilfe lässt also nach."][k]; }
+    "Sehr heiß. Die Enzyme gehen schneller kaputt und hören auf zu arbeiten, ihre Hilfe lässt also nach. Den Schmutz lösen dann vor allem das heiße Wasser und das alkalische Mittel."][k]; }
 K.hot("cv-clean",[{x:0,y:0,w:360,h:353,drag:{slider:"sl-clean",axis:"x"},hides:["sl-clean"],hint:"Wisch zur Seite: Wassertemperatur"}]);
 K.bind("sl-clean",updClean); K.onShow["s-clean"]=updClean;
 

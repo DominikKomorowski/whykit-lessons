@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">La corriente pasa por todas las bombillas, una tras otra, por un solo camino</button>
     <button class="opt" data-i="2">Las demás reciben demasiada corriente y también se funden</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella con el primer circuito.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -195,7 +195,7 @@
   <ul class="remember">
     <li>En serie, la corriente tiene un solo camino por todas las bombillas. El voltaje del enchufe se reparte: cuantas más bombillas, menos voltaje en cada una. Un filamento roto apaga toda la tira.</li>
     <li>En paralelo, cada bombilla tiene su camino y todo el voltaje. En una tira de grupos en serie unidos en paralelo, un corte apaga solo su grupo.</li>
-    <li>El puente une las patillas de la bombilla fundida y cierra el camino. Cuantas más apagadas, más voltaje en las encendidas y antes se gastan, así que conviene cambiarlas.</li>
+    <li>El puente une las patillas de la bombilla fundida y cierra el camino. Cuantas más apagadas, más voltaje en las encendidas y antes se gastan, así que conviene cambiarlas, siempre después de desenchufar.</li>
     <li>Un led deja pasar la corriente en un sentido. El controlador, al invertirla, enciende por turnos distintos diodos. El adaptador da un voltaje muy bajo, p. ej. 24 V, más seguro si algo se daña.</li>
   </ul>
   <details><summary>Fuentes</summary><div class="note">
@@ -452,7 +452,7 @@ const psuOn=K.toggle("tg-psu",["Ver luces con adaptador","Ver la tira antigua"],
 function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
   $("tx-safe").textContent = p
     ? "El adaptador baja el voltaje. En el cable y en los diodos solo hay 24 V, un voltaje muy bajo."
-    : "Tira antigua: en el cable y en los portalámparas está todo el voltaje del enchufe, 230 V."; }
+    : "Una tira antigua va conectada directamente al enchufe. Cada bombilla toma solo parte del voltaje, pero al tocar un cable o un portalámparas dañado puedes recibir hasta los 230 V enteros."; }
 K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Toca: tira antigua o adaptador"}]);
 K.onShow["s-safe"]=updSafe;
 

@@ -31,14 +31,14 @@
     <button class="opt" data-i="1">It has threads in the fingertips that conduct electricity</button>
     <button class="opt" data-i="2">Its fingertips are rough and rub harder on the glass</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we look at the threads in the fingertips.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>The screen looks for a conductor</h2>
   <p>A quick reminder from the touchscreen lesson. Under the glass lies a grid of transparent electrodes, strips that conduct electricity. The controller (a small chip) constantly measures the electric field between them.</p>
-  <p>Your body conducts electricity. A finger near the glass takes over part of the field, and the controller sees that drop. The screen doesn't measure pressure.</p>
+  <p>Your body conducts electricity. A finger near the glass takes over part of the field, and the controller sees that drop. This grid doesn't measure pressure.</p>
   <p>That's why a sausage held in your hand works too. It's moist and salty, so it conducts electricity much like a finger. A plastic pen doesn't conduct and barely changes the field.</p>
   <button class="btn primary next">Next</button>
 </section>
@@ -51,7 +51,6 @@
   <div class="center"><span class="readout" id="ro-layer">Thickness: 0 mm</span></div>
   <input type="range" id="sl-layer" min="0" max="40" value="0" step="1" aria-label="Glove thickness">
   <div class="scale"><span>0 mm</span><span>2 mm</span><span>4 mm</span></div>
-  <button class="chip" id="tg-thread" aria-pressed="false"></button>
   <p class="sub" id="tx-layer" style="margin-top:12px;min-height:6em">Pull the finger in the drawing upward to put on a thicker and thicker glove.</p>
   <p class="note">The numbers in the drawing are illustrative.</p>
   <details><summary>Deeper: why distance hurts so much</summary><div>
@@ -65,7 +64,7 @@
   <h2>Threads that conduct</h2>
   <p>Touchscreen gloves have conductive threads woven into the fingertips. Often it's nylon coated with a thin layer of silver. Yarn with copper or carbon fiber is used too.</p>
   <p>Such a thread touches your skin on the inside and the glass on the outside. It forms a conductive bridge. To the screen, the fingertip becomes an extension of your finger.</p>
-  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Use the slider to see what these threads do." data-no="Your guess: “{typ}”. The screen doesn't measure pressure or friction, and thinner wool is still an insulator. What matters is a conductive bridge from finger to glass. See it on the slider."></div>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Use the slider to see what these threads do." data-no="Your guess: “{typ}”. The touch grid doesn't measure pressure or friction, and thinner wool is still an insulator. What matters is a conductive bridge from finger to glass. See it on the slider."></div>
   <div class="card"><canvas id="cv-threads" data-h="0.82" aria-label="Magnified glove fingertip: regular and conductive threads"></canvas></div>
   <div class="center"><span class="readout" id="ro-threads">Conductive threads: 0%</span></div>
   <input type="range" id="sl-threads" min="0" max="100" value="0" step="5" aria-label="Share of conductive threads in the fingertip">
@@ -106,7 +105,7 @@
 <section id="s-q2" hidden class="quiz">
   <p class="tag">Question 2 of 5</p>
   <h2>Instead of a stylus</h2>
-  <p>You have no stylus, and your fingers are in regular gloves. Which of these, held in your hand, will the screen sense like a finger?</p>
+  <p>You have no stylus and you don't want to touch the screen with your finger. Which of these, held in your bare hand, will the screen sense like a finger?</p>
   <div class="q" data-correct="0">
     <button class="opt">A sausage straight from the fridge</button>
     <button class="opt">A plastic teaspoon</button>
@@ -123,9 +122,9 @@
   <div class="q" data-correct="1">
     <button class="opt">The screen responds better, because the fingertip is thinner</button>
     <button class="opt">The signal weakens and the screen may stop responding</button>
-    <button class="opt">Nothing changes if you press harder</button>
+    <button class="opt">Nothing changes, because it is still the same glove</button>
   </div>
-  <div class="fb" hidden data-ok="Fewer threads means fewer conductive bridges from finger to glass. The signal weakens and may drop below the threshold." data-no="The screen doesn't measure pressure. Fewer conductive threads means a weaker bridge from finger to glass, so the signal may drop below the threshold."></div>
+  <div class="fb" hidden data-ok="Fewer threads means fewer conductive bridges from finger to glass. The signal weakens and may drop below the threshold." data-no="What counts is not the glove itself but the conductive threads. Fewer threads means a weaker bridge from finger to glass, so the signal may drop below the threshold."></div>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -166,7 +165,7 @@
   <div id="end-score" data-hi="Perfect score. Winter doesn't scare you."></div>
   <h3>Remember</h3>
   <ul class="remember">
-    <li>A phone touchscreen responds to a conductor connected to your body: a finger, a stylus with a conductive tip, even a sausage in your hand. Plastic and rubber don't work, and pressure does nothing.</li>
+    <li>A phone touchscreen responds to a conductor connected to your body: a finger, a stylus with a conductive tip, even a sausage in your hand. Plastic and rubber don't work. The touch grid doesn't measure how hard you press.</li>
     <li>Wool and polyester are insulators. They push the finger away from the glass, so the signal weakens. The thicker the layer, the weaker the signal.</li>
     <li>A touchscreen glove has conductive threads in the fingertips, such as silver-plated nylon. They must connect skin to glass. When they wear out, the signal weakens.</li>
     <li>Higher screen sensitivity means a lower threshold. It helps with thin gloves, but the screen reacts by accident more often.</li>
@@ -286,17 +285,16 @@ K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=p
 K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
 
 let lastLayerOn=null; const slLayer=document.getElementById("sl-layer");
-const hasThread=K.toggle("tg-thread",["Weave in conductive threads","Remove conductive threads"],()=>updLayer());
+const hasThread=()=>false;
 function updLayer(){ const th=slLayer.value/10, thread=hasThread();
   const r=drawLayer(document.getElementById("cv-layer"),th,thread); if(!r) return;
   document.getElementById("ro-layer").textContent=`Thickness: ${th==0?"0":fmt(th)} mm`;
   if(lastLayerOn!==null&&r.on!==lastLayerOn) haptic("selection"); lastLayerOn=r.on;
   document.getElementById("tx-layer").textContent = th==0
     ? "Bare finger: it touches the glass and the signal is strongest. Pull the finger in the drawing upward to put on a glove."
-    : thread ? "Conductive threads run through the fabric from finger to glass. Thickness almost stops mattering: the signal is close to that of a bare finger."
     : r.on ? "A thin layer weakens the signal, but it still crosses the threshold. That's why very thin gloves sometimes work."
     : "The layer is too thick. The finger is far from the glass and nothing connects it to the glass. The signal doesn't reach the threshold, so the screen sees nothing."; }
-K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},tap:()=>{ if(+slLayer.value>0||hasThread()) document.getElementById("tg-thread").click(); },hides:["sl-layer","tg-thread"],hint:"Pull the finger up"},{x:0,y:0,w:0,h:0,hint:"Tap the glove: threads"}]);
+K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},hides:["sl-layer"],hint:"Pull the finger up"}]);
 K.bind("sl-layer",updLayer); K.onShow["s-layer"]=updLayer;
 
 let lastThrOn=null; const slThr=document.getElementById("sl-threads");

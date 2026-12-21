@@ -31,14 +31,14 @@
     <button class="opt" data-i="1">In den Kuppen stecken Fäden, die Strom leiten</button>
     <button class="opt" data-i="2">Seine Kuppen sind rau und reiben stärker am Glas</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Fäden in den Kuppen darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>Das Display sucht einen Leiter</h2>
   <p>Kurz zur Erinnerung aus der Lektion über den Touchscreen. Unter dem Glas liegt ein Gitter aus durchsichtigen Elektroden, also Streifen, die Strom leiten. Der Controller (ein kleiner Chip) misst ständig das elektrische Feld zwischen ihnen.</p>
-  <p>Der Körper leitet Strom. Ein Finger am Glas nimmt einen Teil des Feldes auf, und der Controller sieht diesen Rückgang. Druck misst das Display nicht.</p>
+  <p>Der Körper leitet Strom. Ein Finger am Glas nimmt einen Teil des Feldes auf, und der Controller sieht diesen Rückgang. Druck misst dieses Gitter nicht.</p>
   <p>Deshalb funktioniert auch ein Würstchen in der Hand. Es ist feucht und salzig, leitet also ähnlich wie ein Finger. Ein Plastikstift leitet keinen Strom und verändert das Feld fast nicht.</p>
   <button class="btn primary next">Weiter</button>
 </section>
@@ -51,7 +51,6 @@
   <div class="center"><span class="readout" id="ro-layer">Dicke: 0 mm</span></div>
   <input type="range" id="sl-layer" min="0" max="40" value="0" step="1" aria-label="Dicke des Handschuhs">
   <div class="scale"><span>0 mm</span><span>2 mm</span><span>4 mm</span></div>
-  <button class="chip" id="tg-thread" aria-pressed="false"></button>
   <p class="sub" id="tx-layer" style="margin-top:12px;min-height:6em">Zieh den Finger in der Zeichnung nach oben, um ihm einen immer dickeren Handschuh anzuziehen.</p>
   <p class="note">Die Zahlen in der Zeichnung dienen nur der Anschauung.</p>
   <details><summary>Mehr dazu: warum Abstand so schadet</summary><div>
@@ -65,7 +64,7 @@
   <h2>Fäden, die leiten</h2>
   <p>In die Kuppen eines Touch-Handschuhs werden leitende Fäden eingearbeitet. Oft ist es Nylon mit einer dünnen Silberschicht. Es gibt auch Garn mit Kupfer oder mit Kohlefasern.</p>
   <p>So ein Faden berührt innen die Haut und außen das Glas. Er bildet eine leitende Brücke. Für das Display wird die Kuppe zur Verlängerung des Fingers.</p>
-  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Schau am Regler, was diese Fäden bewirken." data-no="Dein Tipp: „{typ}“. Das Display misst weder Druck noch Reibung, und dünnere Wolle isoliert immer noch. Es zählt die leitende Brücke vom Finger zum Glas. Sieh es dir am Regler an."></div>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Schau am Regler, was diese Fäden bewirken." data-no="Dein Tipp: „{typ}“. Das Touch-Gitter misst weder Druck noch Reibung, und dünnere Wolle isoliert immer noch. Es zählt die leitende Brücke vom Finger zum Glas. Sieh es dir am Regler an."></div>
   <div class="card"><canvas id="cv-threads" data-h="0.82" aria-label="Vergrößerte Handschuhkuppe: normale und leitende Fäden"></canvas></div>
   <div class="center"><span class="readout" id="ro-threads">Leitende Fäden: 0%</span></div>
   <input type="range" id="sl-threads" min="0" max="100" value="0" step="5" aria-label="Anteil leitender Fäden in der Kuppe">
@@ -106,7 +105,7 @@
 <section id="s-q2" hidden class="quiz">
   <p class="tag">Frage 2 von 5</p>
   <h2>Statt eines Stifts</h2>
-  <p>Du hast keinen Eingabestift, und deine Finger stecken in normalen Handschuhen. Welches dieser Dinge in der Hand erkennt das Display wie einen Finger?</p>
+  <p>Du hast keinen Eingabestift und willst das Display nicht mit dem Finger berühren. Welches dieser Dinge, in der bloßen Hand gehalten, erkennt das Display wie einen Finger?</p>
   <div class="q" data-correct="0">
     <button class="opt">Ein Würstchen direkt aus dem Kühlschrank</button>
     <button class="opt">Einen Plastiklöffel</button>
@@ -123,9 +122,9 @@
   <div class="q" data-correct="1">
     <button class="opt">Das Display reagiert besser, weil die Kuppe dünner ist</button>
     <button class="opt">Das Signal wird schwächer, das Display reagiert vielleicht nicht mehr</button>
-    <button class="opt">Nichts ändert sich, wenn du fester drückst</button>
+    <button class="opt">Nichts ändert sich, denn es ist immer noch derselbe Handschuh</button>
   </div>
-  <div class="fb" hidden data-ok="Weniger Fäden bedeuten weniger leitende Brücken vom Finger zum Glas. Das Signal wird schwächer und kann unter die Schwelle fallen." data-no="Das Display misst keinen Druck. Weniger leitende Fäden bedeuten eine schwächere Brücke vom Finger zum Glas, also kann das Signal unter die Schwelle fallen."></div>
+  <div class="fb" hidden data-ok="Weniger Fäden bedeuten weniger leitende Brücken vom Finger zum Glas. Das Signal wird schwächer und kann unter die Schwelle fallen." data-no="Es zählt nicht der Handschuh selbst, sondern die leitenden Fäden. Weniger Fäden bedeuten eine schwächere Brücke vom Finger zum Glas, also kann das Signal unter die Schwelle fallen."></div>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -166,7 +165,7 @@
   <div id="end-score" data-hi="Alles richtig. Der Winter kann kommen."></div>
   <h3>Merk dir</h3>
   <ul class="remember">
-    <li>Der Touchscreen im Handy reagiert auf einen Leiter, der mit dem Körper verbunden ist: Finger, Stift mit leitender Spitze, sogar ein Würstchen in der Hand. Plastik und Gummi funktionieren nicht, und Druck bringt nichts.</li>
+    <li>Der Touchscreen im Handy reagiert auf einen Leiter, der mit dem Körper verbunden ist: Finger, Stift mit leitender Spitze, sogar ein Würstchen in der Hand. Plastik und Gummi funktionieren nicht. Wie fest du drückst, misst das Touch-Gitter nicht.</li>
     <li>Wolle und Polyester sind Isolatoren. Sie halten den Finger vom Glas fern, also wird das Signal schwächer. Je dicker die Schicht, desto schwächer das Signal.</li>
     <li>Ein Touch-Handschuh hat leitende Fäden in den Kuppen, etwa versilbertes Nylon. Sie müssen Haut und Glas verbinden. Scheuern sie ab, wird das Signal schwächer.</li>
     <li>Höhere Empfindlichkeit heißt niedrigere Schwelle. Sie hilft bei dünnen Handschuhen, aber das Display reagiert öfter versehentlich.</li>
@@ -286,17 +285,16 @@ K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=p
 K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
 
 let lastLayerOn=null; const slLayer=document.getElementById("sl-layer");
-const hasThread=K.toggle("tg-thread",["Leitende Fäden einweben","Leitende Fäden entfernen"],()=>updLayer());
+const hasThread=()=>false;
 function updLayer(){ const th=slLayer.value/10, thread=hasThread();
   const r=drawLayer(document.getElementById("cv-layer"),th,thread); if(!r) return;
   document.getElementById("ro-layer").textContent=`Dicke: ${th==0?"0":fmt(th)} mm`;
   if(lastLayerOn!==null&&r.on!==lastLayerOn) haptic("selection"); lastLayerOn=r.on;
   document.getElementById("tx-layer").textContent = th==0
     ? "Bloße Finger: Der Finger berührt das Glas, das Signal ist am stärksten. Zieh den Finger in der Zeichnung nach oben, um den Handschuh anzuziehen."
-    : thread ? "Leitende Fäden führen durch den Stoff vom Finger zum Glas. Die Dicke spielt kaum noch eine Rolle: Das Signal ist fast wie beim bloßen Finger."
     : r.on ? "Eine dünne Schicht schwächt das Signal, es liegt aber noch über der Schwelle. Deshalb funktionieren sehr dünne Handschuhe manchmal."
     : "Die Schicht ist zu dick. Der Finger ist weit vom Glas, und nichts verbindet ihn damit. Das Signal erreicht die Schwelle nicht, das Display sieht nichts."; }
-K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},tap:()=>{ if(+slLayer.value>0||hasThread()) document.getElementById("tg-thread").click(); },hides:["sl-layer","tg-thread"],hint:"Zieh den Finger nach oben"},{x:0,y:0,w:0,h:0,hint:"Handschuh antippen: Fäden"}]);
+K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},hides:["sl-layer"],hint:"Zieh den Finger nach oben"}]);
 K.bind("sl-layer",updLayer); K.onShow["s-layer"]=updLayer;
 
 let lastThrOn=null; const slThr=document.getElementById("sl-threads");

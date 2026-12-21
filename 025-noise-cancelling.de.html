@@ -76,7 +76,7 @@
   <p>Mikrofon, Chip und Lautsprecher brauchen einen kleinen Moment. In dieser Zeit läuft der Lärm weiter. Die umgedrehte Welle trifft also auf einen etwas späteren Moment des Lärms. Sie kommt ein kleines bisschen zu spät.</p>
   <p>Bei einem tiefen Brummen ist die Welle lang, und die Verspätung ist nur ein winziger Teil davon. Bei einem hohen Ton ist die Welle kurz, und dieselbe Verspätung macht einen großen Teil aus. Das Tal trifft den Berg nicht mehr, und ein Teil des Lärms bleibt.</p>
   <p>Wichtig ist auch, wie gleichmäßig der Lärm ist. Triebwerksdröhnen oder Straßenrauschen halten lange an und ändern sich kaum. So gleichmäßigen, tiefen Lärm filtert die Unterdrückung am besten weg.</p>
-  <p>Es gibt noch ein zweites Problem. Ein hoher Ton ändert sich schon innerhalb weniger Zentimeter. Der Lautsprecher sitzt etwas vom Trommelfell entfernt. Deshalb passen seine Welle und der Lärm im Ohr nicht genau zusammen.</p>
+  <p>Es gibt noch ein Problem. Die Welle eines hohen Tons ist kurz: Schon ein paar Zentimeter weiter wird aus dem Berg ein Tal. Die Elektronik sorgt an ihrem Mikrofon für Ruhe, das Trommelfell liegt aber ein Stück weiter. Dort löschen sich die Wellen vielleicht nicht mehr aus.</p>
   <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="Lärm, verspätete Welle aus dem Lautsprecher und ihre Summe bei der gewählten Frequenz"></canvas></div>
   <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
   <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Frequenz des Lärms">
@@ -93,7 +93,7 @@
   <h2>Den Rest erledigen die Polster</h2>
   <p>Hohe Töne hält ein ganz normales Hindernis auf: dichte Polster und eine harte Muschel. Das nennt man passive Isolierung, also Dämpfung ohne Strom und ohne Elektronik.</p>
   <p>Deshalb verbinden gute Kopfhörer beides. Die Elektronik filtert vor allem tiefes Brummen, die Polster vor allem hohe Töne.</p>
-  <p>Die Stimme liegt dazwischen: Die Elektronik lässt hier schon nach, und die Polster reichen noch nicht. Deshalb hört man Gespräche am besten.</p>
+  <p>Die Stimme liegt dazwischen: Die Elektronik dämpft sie schwächer als das Brummen, und die Polster halten sie meist nicht ganz auf. Deshalb hört man Gespräche oft weiterhin.</p>
   <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Schema: Die Elektronik dämpft tiefe Töne, die Polster hohe"></canvas></div>
   <p class="note">Schema ohne Maßstab. Die genauen Werte hängen vom Modell ab und davon, wie gut die Kopfhörer anliegen.</p>
   <h3>Der Transparenzmodus</h3>
@@ -157,7 +157,7 @@
     <button class="opt">Besseres Auslöschen vor allem beim tiefsten, gleichmäßigen Brummen</button>
     <button class="opt">Das Auslöschen reicht dann zu etwas höheren Tönen als bisher</button>
   </div>
-  <div class="fb" hidden data-ok="Eine kleinere Verspätung ist ein kleinerer Teil der kurzen Welle. Das Tal trifft den Berg besser, also reicht das Auslöschen weiter nach oben." data-no="Tiefes Brummen wird ohnehin gut ausgelöscht, und bei Stimmen bleibt das zweite Problem: Der Lautsprecher sitzt ein Stück vom Trommelfell entfernt. Eine kleinere Verspätung hilft den kurzen Wellen: Das Tal trifft den Berg besser, also reicht das Auslöschen weiter nach oben."></div>
+  <div class="fb" hidden data-ok="Eine kleinere Verspätung ist ein kleinerer Teil der kurzen Welle. Das Tal trifft den Berg besser, also reicht das Auslöschen weiter nach oben." data-no="Tiefes Brummen wird ohnehin gut ausgelöscht, und bei Stimmen bleibt das zweite Problem: Das Trommelfell liegt ein Stück weiter als das Mikrofon. Eine kleinere Verspätung hilft den kurzen Wellen: Das Tal trifft den Berg besser, also reicht das Auslöschen weiter nach oben."></div>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 

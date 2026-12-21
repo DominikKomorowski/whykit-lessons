@@ -31,13 +31,13 @@
     <button class="opt" data-i="1">Cuando una parte estaba doblada unos 90° respecto a la otra</button>
     <button class="opt" data-i="2">Cuando una parte estaba doblada unos 30° respecto a la otra</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del gancho de Judson.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
 <section id="s-howe" hidden>
   <h2>1851: una idea que nadie llevó puesta</h2>
-  <p>Elias Howe, inventor de la máquina de coser, obtuvo en 1851 una patente por una «mejora en los cierres para la ropa».</p>
+  <p>Elias Howe, creador de una de las primeras máquinas de coser con éxito, obtuvo en 1851 una patente por una «mejora en los cierres para la ropa».</p>
   <p>En los bordes de la prenda había nervios, es decir, listones estrechos. Sobre ellos corrían unas pinzas. Al tirar de un cordón subían o bajaban. Recordaba más a un fruncido con cordón que a la cremallera de hoy.</p>
   <div class="card"><canvas id="cv-howe" data-h="0.72" aria-label="El cierre de Howe: dos nervios, parejas de pinzas con enlaces y un cordón"></canvas></div>
   <p class="sub">Howe no intentó en serio venderlo, quizá porque ya ganaba dinero con la máquina de coser. En la práctica nadie lo llevó.</p>
@@ -49,6 +49,7 @@
   <p>Whitcomb Judson, de Chicago, patentó en 1893 el «clasp locker»: un cierre para botas que sustituía a los cordones largos.</p>
   <p>En un borde había ganchos y en el otro, ojales. El cursor tenía delante dos canales que se juntaban en uno. Al subirlo, metía los ganchos en los ojales uno tras otro.</p>
   <p>Gancho y ojal forman una pareja. Según la patente, las partes aguantan cuando los bordes de la bota tiran hacia los lados, en perpendicular al cierre. Solo se separan al doblarlas unos 90°.</p>
+  <p class="note">El dibujo está simplificado. La patente habla de pinzas metálicas con ganchos que se enganchan entre sí. De «ojales» hablan solo descripciones posteriores.</p>
   <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Tirar de los bordes hacia los lados, en perpendicular al cierre, solo aprieta el gancho contra el ojal. Compruébalo en el dibujo." data-no="Tu respuesta: «{typ}». Según la patente, las partes solo se separan al doblarlas unos 90°. Tirar de los bordes hacia los lados solo aprieta el gancho contra el ojal. Compruébalo en el dibujo."></div>
   <div class="card"><canvas id="cv-judson" data-h="0.8" aria-label="Gancho en el ojal de lado: se dobla la parte derecha hasta que el gancho se sale"></canvas></div>
   <div class="center"><span class="readout" id="ro-judson">Doblado: 0°</span></div>
@@ -66,6 +67,8 @@
   <p>En 1906 la empresa contrató a Gideon Sundbäck, un ingeniero sueco. En 1913 construyó un cierre sin ganchos y obtuvo su patente en 1917.</p>
   <p>Cada diente tiene un bulto por un lado y un hueco por el otro. El bulto de un diente de una fila entra en el hueco de un diente de la otra. Así toda la fila se mantiene unida.</p>
   <p>El bulto está metido en el hueco, así que el diente no tiene por dónde salirse, ni siquiera cuando la cremallera se dobla. Según la patente, aguanta incluso casi doblada por la mitad. El cursor con dos canales que se juntan lo dejó igual que Judson. Cambió lo que el cursor une.</p>
+  <div class="card"><canvas id="cv-tooth" data-h="0.5" aria-label="Cinco dientes de lado: el bulto de cada uno encaja en el hueco del siguiente"></canvas></div>
+  <p class="sub">Los dientes de lado, ampliados. Los grises son de un borde y los azules, del otro.</p>
   <div class="card"><canvas id="cv-run" data-h="0.6" aria-label="Comparación: cursor sobre los ganchos de Judson y sobre los dientes de Sundbäck"></canvas></div>
   <button class="chip" id="tg-kind" aria-pressed="false">Ganchos de Judson</button>
   <div class="center"><span class="readout" id="ro-run">Cerrado: 0 %</span></div>
@@ -207,6 +210,12 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
 const TAPE="#C9CED6", TAPE_EDGE="#AEB4BD";
 
+// ---------- ząbki z boku w powiększeniu ----------
+function drawTooth(cv){ const ctx=setup(cv); if(!ctx) return; const y=88, w=46;
+  for(let i=0;i<5;i++){ const x=66+i*w, up=i%2==0; ctx.fillStyle=TAPE; ctx.fill(rr(x+8,up?22:y+34,w-16,30,4));
+    const p=new Path2D(); const t=up?46:y-26, b=up?y+26:130; p.moveTo(x,t); p.lineTo(x+w-3,t); p.lineTo(x+w-3,y-10); p.arc(x+w-3,y,10,-Math.PI/2,Math.PI/2); p.lineTo(x+w-3,b); p.lineTo(x,b); p.lineTo(x,y+12); p.arc(x,y,12,Math.PI/2,-Math.PI/2,true); p.closePath();
+    ctx.fillStyle=up?C.metal:"#8FA6C2"; ctx.fill(p); ctx.strokeStyle="#6F7782"; ctx.lineWidth=1.2; ctx.stroke(p); }
+  callout(ctx,"Bulto",306,156,66+5*w+3,y+4); callout(ctx,"Hueco",52,160,68,y+4); }
 // ---------- łańcuch zamka: haczyki Judsona (kind 0) albo ząbki Sundbäcka (kind 1) ----------
 const X0=20, X1=340, SX0=52, SX1=316;
 const PJ=24, NJ=13, JX=i=>X0+12+i*PJ;          // pary haczyk–oczko
@@ -306,7 +315,7 @@ function drawJudson(cv,deg){ const ctx=setup(cv); if(!ctx) return; const a=deg*M
   if(deg<10){ arrow(ctx,64,P.y-34,22,P.y-34,C.accent); arrow(ctx,266,P.y-34,308,P.y-34,C.accent);
     text(ctx,"tirón transversal",165,P.y-34,{size:12.5,align:"center",color:C.sub}); }
   callout(ctx,"Ojal",70,P.y+64,P.x-6,P.y+11);
-  const [hx,hy]=rot(a,26*slip+120,-22*slip-8); callout(ctx,"Gancho",310,44,hx,hy); }
+  const [hx,hy]=rot(a,26*slip+16,-22*slip); callout(ctx,"Gancho",310,44,hx,hy); }
 
 // ---------- porównanie: suwak przez haczyki i ząbki ----------
 function drawRun(cv,kind,v){ const ctx=setup(cv); if(!ctx) return;
@@ -386,7 +395,7 @@ K.hot("cv-run",[
   {x:20,y:4,w:156,h:40,tap:()=>{ if(isSund()) tgKind.click(); },hides:["tg-kind"],hint:"Toca Judson o Sundbäck"},
   {x:184,y:4,w:156,h:40,tap:()=>{ if(!isSund()) tgKind.click(); }},
   {x:0,y:48,w:360,h:168,drag:{slider:"sl-run",axis:"x"},hides:["sl-run"],hint:"Arrastra el cursor a la derecha"}]);
-K.bind("sl-run",updRun); K.onShow["s-sundback"]=updRun;
+K.bind("sl-run",updRun); K.onShow["s-sundback"]=()=>{ drawTooth(document.getElementById("cv-tooth")); updRun(); };
 
 const slYear=document.getElementById("sl-year"); let lastEv=-1;
 function updTime(){ const y=+slYear.value; document.getElementById("ro-time").textContent=`Año: ${y}`;

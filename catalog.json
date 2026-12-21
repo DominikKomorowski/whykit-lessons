@@ -1,5 +1,5 @@
 {
- "catalog_version": 47,
+ "catalog_version": 48,
  "lessons": [
   {
    "number": 1,
@@ -13,13 +13,13 @@
    "release_date": "2026-12-01",
    "min_schema_version": 2,
    "path": "001-barcode-scanner.html",
-   "sha256": "52c7ff47e75394fd0b9a101d410636378063d77797d21a941c17491fc7ef3b23",
-   "bytes": 28330,
+   "sha256": "40c9accd826d55a2bbc312a1691c9b144e30268a695cfb766f8a3f0adf0ced0f",
+   "bytes": 28332,
    "icon": "barcode.viewfinder",
    "en": {
     "path": "001-barcode-scanner.en.html",
-    "sha256": "cb09f539bf530d5c88d38bd7c5292963f1894bcacfacb34c078bfbca143979fb",
-    "bytes": 28935
+    "sha256": "aaa432c0fc0ffc5fc21a8a098b8207d93c444d82b0516bfcb432c4b6755cbb23",
+    "bytes": 28932
    },
    "tell": {
     "pl": "Laserowy skaner przy kasie nie ogląda kodu jak aparat. To jak go czyta?",
@@ -29,13 +29,13 @@
    },
    "de": {
     "path": "001-barcode-scanner.de.html",
-    "sha256": "99e159eb03833581b4052ef1cccb80d5eb6817413da52e846a9b89bb34676995",
-    "bytes": 29731
+    "sha256": "e742a5215cecaf305a90aae386163d6c7737aeaccc09447c8663f6318f95504a",
+    "bytes": 29724
    },
    "es": {
     "path": "001-barcode-scanner.es.html",
-    "sha256": "1aa82aad66c886df2b7ca011dba44b8b2243832d67023450700763c362855f40",
-    "bytes": 29500
+    "sha256": "4e876ea3378d44cfe494eb761af4513362e0decbd2ff810e58fb9afe1839c442",
+    "bytes": 29489
    },
    "cover": {
     "path": "covers/001.png",
@@ -55,13 +55,13 @@
    "release_date": "2026-12-02",
    "min_schema_version": 2,
    "path": "002-induction-hob.html",
-   "sha256": "b2ada91930adcc4ce64b247da23474d95fcd40fcd5e58ebd02689946bf32cba8",
-   "bytes": 26722,
+   "sha256": "86bdcbf018bb165e987e771e3f8fc1be79b5b35085f9ac973332e46d4a99b38c",
+   "bytes": 26669,
    "icon": "cooktop.fill",
    "en": {
     "path": "002-induction-hob.en.html",
-    "sha256": "c02a05cdd15bb90803c136c0c6680bdb1d509e8149b097e015d52b17b22563d8",
-    "bytes": 27331
+    "sha256": "26f3a7ebc6767ac7f60bc562c3aae859aceefe148a57cea2db64592c1bb8acd1",
+    "bytes": 27254
    },
    "tell": {
     "pl": "Na indukcji to garnek grzeje szybę, a nie odwrotnie.",
@@ -71,13 +71,13 @@
    },
    "de": {
     "path": "002-induction-hob.de.html",
-    "sha256": "efac224189dd277f6b6aa8356f11caf0c93d4ca6464dcd99778d2f808b7e9659",
-    "bytes": 27833
+    "sha256": "0519696af1553c3b90f44e91ec0daa06f12704a7652ebecac1461deb1a5eeb52",
+    "bytes": 27782
    },
    "es": {
     "path": "002-induction-hob.es.html",
-    "sha256": "c2a4e93bfc28b5bde575ba3e34cdc4df5f61ba3cf7f59e22165f85704665f415",
-    "bytes": 28118
+    "sha256": "d59f861bd8fc0883b71160db67e3c2673a4954af97985b0f103e88af15d54bf9",
+    "bytes": 28058
    },
    "cover": {
     "path": "covers/002.png",
@@ -97,13 +97,13 @@
    "release_date": "2026-12-03",
    "min_schema_version": 2,
    "path": "003-microwave.html",
-   "sha256": "df737287ba5ee71a279a7d360b1949e8380e110c212d68f8477c6ebda6e8d2a5",
-   "bytes": 31485,
+   "sha256": "bba94caf19f986b1547c7e3e7e91da817f9cba80670e97dfe99cab2b21fd2cae",
+   "bytes": 31496,
    "icon": "microwave.fill",
    "en": {
     "path": "003-microwave.en.html",
-    "sha256": "296500d03cf99dfefbb77bb6dc07924aedf28cc004c0733f3d6e35fa59acac04",
-    "bytes": 31584
+    "sha256": "a803cd070ccfae7ec5613e597797d27c42a766c3552bdecfc8f59dfb937080ff",
+    "bytes": 31599
    },
    "tell": {
     "pl": "Mikrofale wnikają w jedzenie tylko na ok. 1 cm. To czemu środek jest ciepły?",
@@ -113,13 +113,13 @@
    },
    "de": {
     "path": "003-microwave.de.html",
-    "sha256": "80b161d31cc8cbc700aff9ef4c82e1abee02c3ec529811feeb9c7a4d2e8689cc",
-    "bytes": 32765
+    "sha256": "63bf87ef1308edc6d616f3624765c41f2afac3f67e60a0eeacffb715eaf892dd",
+    "bytes": 32782
    },
    "es": {
     "path": "003-microwave.es.html",
-    "sha256": "723503c8dbd1837c0b726340258c30cffebfc33f570f2638ad3c87b402abcb81",
-    "bytes": 32687
+    "sha256": "9338efa512ca338bc32c0571cda157a61e28ba199adddd2d7183657b3a6536a5",
+    "bytes": 32709
    },
    "cover": {
     "path": "covers/003.png",
@@ -139,13 +139,13 @@
    "release_date": "2026-12-04",
    "min_schema_version": 2,
    "path": "004-fridge.html",
-   "sha256": "0a6d53ebc9fb30c5b954bfb192a84a29f8f22fc4b507d74ef6da46ad018d4f4a",
-   "bytes": 26953,
+   "sha256": "0231c518a3b77d1c17b5f92128265924604fe1565339a76b0f385874d2166997",
+   "bytes": 26946,
    "icon": "refrigerator.fill",
    "en": {
     "path": "004-fridge.en.html",
-    "sha256": "af928f705fa0a352bc2a2ffc3521c5723e451cebffde45d172e67487691a4098",
-    "bytes": 27529
+    "sha256": "c52799d6f111949b96a59cde7ea54a6a914876845cbe49d5cd9947c6a8b77fe5",
+    "bytes": 27508
    },
    "tell": {
     "pl": "Otwarta lodówka nie ochłodzi pokoju – wręcz trochę go nagrzeje.",
@@ -155,13 +155,13 @@
    },
    "de": {
     "path": "004-fridge.de.html",
-    "sha256": "510e2616803967384834563b7728d7cab393be3903715a842e35d8cfea7d281b",
-    "bytes": 28142
+    "sha256": "714e0b60df6aeca842dbb6a68276c1bf62d0a3d625669f3caea0ae164c3b2c47",
+    "bytes": 28130
    },
    "es": {
     "path": "004-fridge.es.html",
-    "sha256": "28ed42cd5cc4d77e734d70d468cb573bf67f6d85fb693fe2a02ac8c0320ef71e",
-    "bytes": 27770
+    "sha256": "24564e2c64a89ce75d8be51bec6ae6eb6ddf7dd6d85d706aa0d88833ac38986f",
+    "bytes": 27752
    },
    "cover": {
     "path": "covers/004.png",
@@ -181,13 +181,13 @@
    "release_date": "2026-12-05",
    "min_schema_version": 2,
    "path": "005-thermos.html",
-   "sha256": "e37186c922f203c349048f984ea09cfa230ec87b539f8bd6c2d7cc9b4bf51297",
-   "bytes": 31294,
+   "sha256": "e91b939d5e559749f9a4c3c947d898818dde7eb01de4abe5108ffee6cc303dde",
+   "bytes": 31283,
    "icon": "waterbottle.fill",
    "en": {
     "path": "005-thermos.en.html",
-    "sha256": "527a3f69b2186517e84a1bdaeaf228dd0418d09e1cbdb5c1f0a676662ff368ef",
-    "bytes": 31079
+    "sha256": "2e547aa29a3583a2d6d3e92bca8704a6364be8dc06c36bc268b0586ed2e3e3bf",
+    "bytes": 31052
    },
    "tell": {
     "pl": "Termos najwięcej ciepła traci nie przez ścianki, tylko przez szyjkę i korek.",
@@ -197,13 +197,13 @@
    },
    "de": {
     "path": "005-thermos.de.html",
-    "sha256": "2660b179fd548d4834c6f65b607a1a90368a62228afeaf00546c3fd12cfd1c4e",
-    "bytes": 31889
+    "sha256": "b9f1132adc3e8b2c866600b8a41696f5aeb4bc2e233bf9266c08610fd5bb5b82",
+    "bytes": 31873
    },
    "es": {
     "path": "005-thermos.es.html",
-    "sha256": "9b01082ac449bcedf050f9b9eed36f6303d87122bb46c3e4c53f40b1b38db173",
-    "bytes": 31752
+    "sha256": "9b53b7f06cc7ba9fca559c80eb6c9c854c279a742557253232bd5e2ce0ec8504",
+    "bytes": 31731
    },
    "cover": {
     "path": "covers/005.png",
@@ -223,13 +223,13 @@
    "release_date": "2026-12-06",
    "min_schema_version": 2,
    "path": "006-touchscreen.html",
-   "sha256": "c59031539ff7db1469dcc5a62b6368e1bd6795aa95675ec52436e34225deb1f6",
-   "bytes": 25728,
+   "sha256": "d50fc78797976ed454f9247e2be5fb971014bf9fdec6ff05c6380c0d63d995e6",
+   "bytes": 26208,
    "icon": "hand.tap.fill",
    "en": {
     "path": "006-touchscreen.en.html",
-    "sha256": "0eff5da00a820eac831ac54f0c158aff8c2fc34ba427ce4cf8dae691651fcc8c",
-    "bytes": 26385
+    "sha256": "369317cace93321e8526bbe6cc1bca0ac2dbade733114ac52da8520a7caac310",
+    "bytes": 26817
    },
    "tell": {
     "pl": "Ekran dotykowy w twoim telefonie najpewniej nie wie, jak mocno go naciskasz.",
@@ -239,13 +239,13 @@
    },
    "de": {
     "path": "006-touchscreen.de.html",
-    "sha256": "bcefc2232594c74216f8681b4a89fe2ef4bd8bca3262855b26bd3f9407f9296b",
-    "bytes": 27119
+    "sha256": "19c06ac166157453dfd48e6073a5218f7182167098ba98fae99ea7c2e09bcbbb",
+    "bytes": 27574
    },
    "es": {
     "path": "006-touchscreen.es.html",
-    "sha256": "04856698094ea7115796bd8d906ca0ab1baa838e000c202b8220857774f0d407",
-    "bytes": 26560
+    "sha256": "424a08317e6d690683e886149cb17a732a9929faee042040d88e5ca80b37f02a",
+    "bytes": 27005
    },
    "cover": {
     "path": "covers/006.png",
@@ -265,13 +265,13 @@
    "release_date": "2026-12-07",
    "min_schema_version": 2,
    "path": "007-touchscreen-gloves.html",
-   "sha256": "34a70ecb6ee29253532375e42e0ee2de1655eb377eb0fc880b6fb72faba5a951",
-   "bytes": 22897,
+   "sha256": "32c845e4d37aa2ce2deb2e59f2e71321ae7e9d78ee0c9e716316deedd7ea6006",
+   "bytes": 22470,
    "icon": "hand.raised.fill",
    "en": {
     "path": "007-touchscreen-gloves.en.html",
-    "sha256": "57a3c1d94a5f0360c467a58028cbf1bd12f1ae07156e27434bc7cd367924cb1b",
-    "bytes": 23338
+    "sha256": "32ba5b08d52100e6027922ef6a654fb3586bbf6d9cf7ba3ca17e3529d6563605",
+    "bytes": 22915
    },
    "tell": {
     "pl": "Telefon obsłużysz kiełbaską w dłoni, ale kawałkiem plastiku już nie.",
@@ -281,13 +281,13 @@
    },
    "de": {
     "path": "007-touchscreen-gloves.de.html",
-    "sha256": "6d0fb791de68fbbcf5bed11c0c27238e060ae2833b112293c1d40991173e0f44",
-    "bytes": 23884
+    "sha256": "04350a5ce871d43713c41129f94875b7dcda568697a494585cb56c4c7eb85ed5",
+    "bytes": 23493
    },
    "es": {
     "path": "007-touchscreen-gloves.es.html",
-    "sha256": "f76ef129d29fa983e7f7930f2f0b87a3eee49d2648819952ae94f14d82cad0e8",
-    "bytes": 23397
+    "sha256": "6395e2398b24dab10f96ee1328715bdaec34a14b2e95c948e7ce9032fd02f1fc",
+    "bytes": 23015
    },
    "cover": {
     "path": "covers/007.png",
@@ -307,13 +307,13 @@
    "release_date": "2026-12-08",
    "min_schema_version": 2,
    "path": "008-toilet-cistern.html",
-   "sha256": "79b60bccedcd24deeca1e86e846a7e5a5c844dd897f083336b3a7b2f25b00951",
-   "bytes": 26555,
+   "sha256": "bd7daa39942afdbf8ea59b4f38444adca43cbe632faf2ad192c9f5705c0e379f",
+   "bytes": 26736,
    "icon": "toilet.fill",
    "en": {
     "path": "008-toilet-cistern.en.html",
-    "sha256": "71435f136bafb0fe556cd77df8db5fd83bc5a3853d2e75e14fdd938c1c1aa3a8",
-    "bytes": 26861
+    "sha256": "79fec8f732ce1e905db0dc594b8cc7cbcc50c263fbc158fefaaf5897201cc34b",
+    "bytes": 27043
    },
    "tell": {
     "pl": "W spłuczce woda sama zakręca sobie dopływ.",
@@ -323,13 +323,13 @@
    },
    "de": {
     "path": "008-toilet-cistern.de.html",
-    "sha256": "80174be315a38067e16785a82d9d0f069b181fc061cd27d18b20c9da50798a50",
-    "bytes": 27906
+    "sha256": "48a23678608cd251e071d949655964fe7c545485afac3e21a878e6b8ed7b191a",
+    "bytes": 28091
    },
    "es": {
     "path": "008-toilet-cistern.es.html",
-    "sha256": "6f21ac45e946cee45eb45d68d2d2af2be7ea2f0d21377876845264ae495ffcdf",
-    "bytes": 27433
+    "sha256": "36521d2d4453c198f53d5c742aeabff03cf4a0fcd954da2640c165eea3d76763",
+    "bytes": 27634
    },
    "cover": {
     "path": "covers/008.png",
@@ -349,13 +349,13 @@
    "release_date": "2026-12-09",
    "min_schema_version": 2,
    "path": "009-electric-kettle.html",
-   "sha256": "f463cd819083da39047da80c9e95c1e3c6ab895bb071741cf42eae0fe7f4d714",
-   "bytes": 27972,
+   "sha256": "69f11e07d69d151a9c742eaf211b380d9bf13ca2828e708820d91a0560dbcd02",
+   "bytes": 28038,
    "icon": "cup.and.heat.waves.fill",
    "en": {
     "path": "009-electric-kettle.en.html",
-    "sha256": "98bfc34d8bf025341ecf8a317e6ed80eb4ccf70ee3e335c54ddb93dfaedbfbe5",
-    "bytes": 28563
+    "sha256": "035c8206a26672ae9bf79c715d87c0eee00c4253336d8a6503b8c59c27f83cd6",
+    "bytes": 28615
    },
    "tell": {
     "pl": "Czajnik z otwartą pokrywą może się nie wyłączyć. Wiesz czemu?",
@@ -365,18 +365,18 @@
    },
    "de": {
     "path": "009-electric-kettle.de.html",
-    "sha256": "fd514f6a1ee2b39d34aa1607c164262b13e37c11e5712a05883b60ba1f1cbb2f",
-    "bytes": 29693
+    "sha256": "02499a172c00494fa04535c148a009902d7ab5b65f121adae991edd1e104eb72",
+    "bytes": 29751
    },
    "es": {
     "path": "009-electric-kettle.es.html",
-    "sha256": "630aa523099b4c4e63c4d27b1b8633419d3572bc3970dfb94601d8becb428713",
-    "bytes": 28872
+    "sha256": "84f82493b7d9738d680a5b1df9c407d3ec901dd7524c2c735b2ba91bdb4dc940",
+    "bytes": 28927
    },
    "cover": {
     "path": "covers/009.png",
-    "sha256": "2850cca64ea891f3069f7cacbd1ad9aaf9949ff2fc446c438dc11fc3d78c82b1",
-    "bytes": 22549
+    "sha256": "4ca1c13b1b6725939d5665f07788d1581e51dea21060c2b9be89f714920093d7",
+    "bytes": 21311
    }
   },
   {
@@ -391,13 +391,13 @@
    "release_date": "2026-12-10",
    "min_schema_version": 2,
    "path": "010-bike-derailleur.html",
-   "sha256": "e2b054cc1b18aeeb1f70a0b0539cfce2fb8a33e8be2de82f3c0be95acd5864ec",
-   "bytes": 26971,
+   "sha256": "a3aff43ac66c74234561d7d98ad418b200c6c057ff7cab2a44f9cfdc4571bbad",
+   "bytes": 27108,
    "icon": "bicycle",
    "en": {
     "path": "010-bike-derailleur.en.html",
-    "sha256": "3e5815190b0efad1b6c527bf6318e789aad4d341a4e8dc89d112b01dd034c2c0",
-    "bytes": 27130
+    "sha256": "5fffd0862a1baeed354a08a2a74cdf480126ec848b10a31fad15f2e0de6dd23b",
+    "bytes": 27227
    },
    "tell": {
     "pl": "Przed 1937 rokiem kolarz Tour de France, żeby zmienić bieg, zdejmował tylne koło.",
@@ -407,18 +407,18 @@
    },
    "de": {
     "path": "010-bike-derailleur.de.html",
-    "sha256": "6c27342235e100126e6c0ec7aa083a956256f8a4cdfac918f49d88a7e7065019",
-    "bytes": 27832
+    "sha256": "dc446c216a80d979736f56a977fd919020a09215749ade87d93fa112048af82d",
+    "bytes": 27943
    },
    "es": {
     "path": "010-bike-derailleur.es.html",
-    "sha256": "1b8fcb5e00f4678d90815afcf4594e4df8fc86914aa7146137f49c0b4b987b5f",
-    "bytes": 27659
+    "sha256": "5eff9170f9846a8a8614bb22cfe3db69f85f64a3199ac467520a19b27ad45804",
+    "bytes": 27785
    },
    "cover": {
     "path": "covers/010.png",
-    "sha256": "69c09d67279de0c80b39c36c2e5eac68acac74453244a27db5c9ff75358791e2",
-    "bytes": 39879
+    "sha256": "80aacce046dcdefdd6a10c227e5ea248897d3200f76a5c21573541f8fa3b6b50",
+    "bytes": 36583
    }
   },
   {
@@ -433,13 +433,13 @@
    "release_date": "2026-12-11",
    "min_schema_version": 2,
    "path": "011-zipper.html",
-   "sha256": "161ed9ba039abf4315e0b21b44a5ef65c115a266b67f858b4743ae803c279133",
-   "bytes": 26947,
+   "sha256": "56439af0b19fff0d4cc82e4e23fa2498b5a78e1d7db638de69dd556d6caedc79",
+   "bytes": 27003,
    "icon": "jacket.fill",
    "en": {
     "path": "011-zipper.en.html",
-    "sha256": "d24e79ab9d3bccc1826dbd02c5096b161a1c027f8b746549c325db994a292bab",
-    "bytes": 26828
+    "sha256": "6453bfe4831eaa41901bd838d3c531353319ee1cfb592bc66b225bbbdfeb93e8",
+    "bytes": 26891
    },
    "tell": {
     "pl": "Zamek błyskawiczny trzyma, gdy ciągniesz na boki. Puszcza dopiero zgięty.",
@@ -449,13 +449,13 @@
    },
    "de": {
     "path": "011-zipper.de.html",
-    "sha256": "15869c7b827922594094721b84644fa2d60f6ab9b181976c5ec8fa13fd3ebff0",
-    "bytes": 28421
+    "sha256": "18f610ade1efe92267fc888e6c4e0bc6d2d92cc1e3aed57ebf502b2a57eb63bf",
+    "bytes": 28504
    },
    "es": {
     "path": "011-zipper.es.html",
-    "sha256": "9a4219e2f38c89d92e95a1bc9de3d0f46349f0249a90d23adbbfc1e31f3b59a9",
-    "bytes": 27337
+    "sha256": "f041ac6919364bffe7f2a1a7e1c30e2d6015f9b6b398c4037836a1432ac0dd75",
+    "bytes": 27365
    },
    "cover": {
     "path": "covers/011.png",
@@ -475,13 +475,13 @@
    "release_date": "2026-12-12",
    "min_schema_version": 2,
    "path": "012-ballpoint-pen.html",
-   "sha256": "eb7541d4332383cd97d33a1fbc1c7b1816d6e11ae7d791226524b7bdd5f65a61",
-   "bytes": 25151,
+   "sha256": "bcbb671a011bc19f57ec7bbfbddc7fa5c65126cc387faad449084f76b615811c",
+   "bytes": 25175,
    "icon": "pencil.tip",
    "en": {
     "path": "012-ballpoint-pen.en.html",
-    "sha256": "0fb0d1a61a729dcd2ae86963f054cd526f1c01cdfafb236ee734c0bae2f667f8",
-    "bytes": 25123
+    "sha256": "1c3326ecbf438922b2179a1f4186a01c49452b589edd63c0131b948f76658fbd",
+    "bytes": 25152
    },
    "tell": {
     "pl": "Zwykły długopis działa dzięki grawitacji.",
@@ -491,13 +491,13 @@
    },
    "de": {
     "path": "012-ballpoint-pen.de.html",
-    "sha256": "200be3fdf2dae464db67374eb7e9dc2dca738e6dd21eb50524ac656b02bbf80b",
-    "bytes": 26016
+    "sha256": "26fe67223dfdbe491ef244a33018afcf5d9c2ba0908eb883db17f634278334e5",
+    "bytes": 26056
    },
    "es": {
     "path": "012-ballpoint-pen.es.html",
-    "sha256": "c3a65010daf144283293f6f85b6a9e196c170072d809c352563b7be8beb533d9",
-    "bytes": 25906
+    "sha256": "3011f2f22b5b2f4c16c48367969087fdf2e8c0bf4053a565c2380fff6f517f94",
+    "bytes": 25942
    },
    "cover": {
     "path": "covers/012.png",
@@ -517,13 +517,13 @@
    "release_date": "2026-12-13",
    "min_schema_version": 2,
    "path": "013-moka-pot.html",
-   "sha256": "b98e5624ce355a8d7394af1440b2634b4144ecec48b4ae46f1ba7db3851a4066",
-   "bytes": 28307,
+   "sha256": "10e08620f4d75134bc150215cee29003bd1b620bbb52a03b9860ce046a675a67",
+   "bytes": 28448,
    "icon": "cup.and.saucer.fill",
    "en": {
     "path": "013-moka-pot.en.html",
-    "sha256": "1e870b70f9c75230a4633e97b7b3f32c20f48ee998b65f0ef3bcc6de789aabb6",
-    "bytes": 28903
+    "sha256": "3efe686d4555735469b48534626564d20d3d316b4c14d3e99784c329a6e5619d",
+    "bytes": 29046
    },
    "tell": {
     "pl": "Prochy syna wynalazcy kawiarki spoczęły w dużej kawiarce.",
@@ -533,13 +533,13 @@
    },
    "de": {
     "path": "013-moka-pot.de.html",
-    "sha256": "f254cfa6e254148be1b222cf2319be56d4fbc1e6e505e653914b28e66d009b03",
-    "bytes": 29323
+    "sha256": "ecbfdd7cffdad86c011393773953eb73da4cdcddd723af3e252084662e3ee4f7",
+    "bytes": 29492
    },
    "es": {
     "path": "013-moka-pot.es.html",
-    "sha256": "5c70376a888775637964ce37cf0f1269465ec687ebeec8a6e66a05cbe52c3844",
-    "bytes": 28699
+    "sha256": "4decfd695eda6936455efe3caea77cb181c1389b0d8d77a3597eae2b1a848581",
+    "bytes": 28860
    },
    "cover": {
     "path": "covers/013.png",
@@ -559,13 +559,13 @@
    "release_date": "2026-12-14",
    "min_schema_version": 2,
    "path": "014-quartz-watch.html",
-   "sha256": "d6fe702be85b3af6c9d396e9f8660b5c3403f6bf8a43f6bf5d0024e86d9fae37",
-   "bytes": 32383,
+   "sha256": "3a05a5a6f9b8948f854513e3c9a2aad304b86c48a6231bf70e192b72b2ebf3ec",
+   "bytes": 32422,
    "icon": "watch.analog",
    "en": {
     "path": "014-quartz-watch.en.html",
-    "sha256": "1eba3a3afad54f794a93a837c940aa4d249d78b8fbc406f2589c86c65474403d",
-    "bytes": 32392
+    "sha256": "442f8494ab0d86579953e78d83b761133416839872c3c830c952058465626429",
+    "bytes": 32374
    },
    "tell": {
     "pl": "Kryształ w zegarku kwarcowym drga 32 768 razy na sekundę. Czemu akurat tyle?",
@@ -575,13 +575,13 @@
    },
    "de": {
     "path": "014-quartz-watch.de.html",
-    "sha256": "b0632235b0dbcdba8860a1499e112891fecd541fa02f8418ac708d9372ab2c12",
-    "bytes": 32808
+    "sha256": "045b1251206391b3b79ecc7e0f22a160e8dc1ec4ee592d6d7e7bc2d7b3d179c7",
+    "bytes": 32760
    },
    "es": {
     "path": "014-quartz-watch.es.html",
-    "sha256": "3c8d53c6eede92404a0d513bb786d799821ea3a7096304942dccd97620e58764",
-    "bytes": 32462
+    "sha256": "c6e7e2a5006526e83c516bb76ab2d3cd5973c10b31dead98f609daf69803d2f2",
+    "bytes": 32416
    },
    "cover": {
     "path": "covers/014.png",
@@ -601,13 +601,13 @@
    "release_date": "2026-12-15",
    "min_schema_version": 2,
    "path": "015-washing-machine-spin.html",
-   "sha256": "919b144cf00932ea3528cec4954b6f7263bba177bb0969f7102a229efe0e838d",
-   "bytes": 30078,
+   "sha256": "22a6bfc87051635e90bab90cdb1a40f3127948e16df50dbfb93a3faeedcaec6f",
+   "bytes": 30637,
    "icon": "washer.fill",
    "en": {
     "path": "015-washing-machine-spin.en.html",
-    "sha256": "05e4ab3cc3b887e2d80019720a882f522c6778880fb0b52595e743f741f3dc3a",
-    "bytes": 30492
+    "sha256": "e81b7cb12bfef5f3967688f34e43c8096b1015e555f3dad86c70012f6f597403",
+    "bytes": 30978
    },
    "tell": {
     "pl": "W pralce do zbiornika przykręcony jest ciężki blok betonu. Po co?",
@@ -617,13 +617,13 @@
    },
    "de": {
     "path": "015-washing-machine-spin.de.html",
-    "sha256": "46d6822a8635e44853076855eaee683b8faf246443494b1a78886bba49af0873",
-    "bytes": 31247
+    "sha256": "eee02731b544378fec3f41aa434c87c4afb42edba0c84304c5a567e13434c918",
+    "bytes": 31863
    },
    "es": {
     "path": "015-washing-machine-spin.es.html",
-    "sha256": "4e5cb6db42975ef713d4af88af437270b3e9cacad18a1e56615ea8822b2e9824",
-    "bytes": 30702
+    "sha256": "25e2d4e09c28d935152baf99f20a766d518511b94417b4f4c9edc0509861da68",
+    "bytes": 31230
    },
    "cover": {
     "path": "covers/015.png",
@@ -643,13 +643,13 @@
    "release_date": "2026-12-16",
    "min_schema_version": 2,
    "path": "016-led-bulb.html",
-   "sha256": "c41b406f7678920d1e6a57653b5b9cf93b1f87da2cfe861196540333e6453eba",
-   "bytes": 31288,
+   "sha256": "9a29a3b997d9fcc7d1d14291b590eebed5649c75a81fec18948be4264c667757",
+   "bytes": 31286,
    "icon": "lightbulb.led.fill",
    "en": {
     "path": "016-led-bulb.en.html",
-    "sha256": "690db018ca97c42cd4f7497b8e19eecc40798be54a1660a0711d8e236002a165",
-    "bytes": 30879
+    "sha256": "b98eb79b84a6053a99efc34d09ae8d94ed2906d32a3e8b7c141734c6c18a17ff",
+    "bytes": 30878
    },
    "tell": {
     "pl": "Zwykła żarówka to grzejnik, który przy okazji trochę świeci.",
@@ -659,13 +659,13 @@
    },
    "de": {
     "path": "016-led-bulb.de.html",
-    "sha256": "e76ee3f88b6c884aeae5f3854469d751c19ab5f1bbc0d17f307a326a85c8d326",
-    "bytes": 31472
+    "sha256": "1e89b274f4d3ed4605250c64b9c00c147571f3b99fe0f67499367efcffff1bf6",
+    "bytes": 31465
    },
    "es": {
     "path": "016-led-bulb.es.html",
-    "sha256": "be1562c5eaaf12a38abf5099dab10f514bb891e474543b98f5adec77ad7b9083",
-    "bytes": 31078
+    "sha256": "9a700359b584c084e3f40e8b1e40e0481cba4996267c814725e78e8ec901c9b7",
+    "bytes": 31072
    },
    "cover": {
     "path": "covers/016.png",
@@ -685,13 +685,13 @@
    "release_date": "2026-12-17",
    "min_schema_version": 2,
    "path": "017-hair-dryer.html",
-   "sha256": "a3ca7966f4ad7f6b1a1670ad91f3b5ffcc1032a804e8bba9c1bcdb32099ec4a0",
-   "bytes": 27015,
+   "sha256": "a3b07ab17c1a875efe2ad425e99528c0ba3dcce8c4f7579b68f6280a2da615bf",
+   "bytes": 26999,
    "icon": "wind",
    "en": {
     "path": "017-hair-dryer.en.html",
-    "sha256": "85113b84056035001b451201631a89d58c61d78260ca26ab6b7c9dc2f48c7f06",
-    "bytes": 26805
+    "sha256": "c60bff740fe1a0340eba6edf61e705a9f27f9c6a4a6d96624027ce25096e4e45",
+    "bytes": 26803
    },
    "tell": {
     "pl": "Pierwszą suszarkę do włosów grzał piec gazowy.",
@@ -701,18 +701,18 @@
    },
    "de": {
     "path": "017-hair-dryer.de.html",
-    "sha256": "50f148365a404adc2506be4de804f02a3b89f763c34845aaef8a50981eac8b38",
-    "bytes": 28001
+    "sha256": "89125869eb0837222d27223045ec8d752365a8b04e43edf7db1aeb4e645e5f6c",
+    "bytes": 27983
    },
    "es": {
     "path": "017-hair-dryer.es.html",
-    "sha256": "e21cff116ab81d9eca4e0e8495e0185266f511468178c69410621f4be3d99c83",
-    "bytes": 27708
+    "sha256": "adcf0a9b405e0a8f73565e0d67fc660d6968afbb32248ef2fdd24af764dedd52",
+    "bytes": 27700
    },
    "cover": {
     "path": "covers/017.png",
-    "sha256": "c35ad2bb70bfe8c15659bc878b2fa1bf22f9e1e69050a1c92433241043aebecc",
-    "bytes": 18391
+    "sha256": "a66405a13cdafc438cb85976f7631a0488591ae8e7de8b63b3d04d261a1cb6af",
+    "bytes": 18362
    }
   },
   {
@@ -727,13 +727,13 @@
    "release_date": "2026-12-18",
    "min_schema_version": 2,
    "path": "018-pressure-cooker.html",
-   "sha256": "b70f3b86209df06aee0e3273698883340b8306f3460ebe2a51658e863a4c9ec4",
-   "bytes": 31485,
+   "sha256": "efb8b5a06b90a7cb2a9a60f9cb608fd66f5ff9c2734f5c8c90e174184c75daeb",
+   "bytes": 31472,
    "icon": "gauge.with.needle.fill",
    "en": {
     "path": "018-pressure-cooker.en.html",
-    "sha256": "ad813bf3c42ed2d5d28abdbf11f48118dca9d30982f90c0c5c82cc523923fe5d",
-    "bytes": 31494
+    "sha256": "6553507c493d10d8d6e19076022b0e8d4a19916915da570536b3475ac565c84c",
+    "bytes": 31488
    },
    "tell": {
     "pl": "Woda w szybkowarze wrze dopiero w ok. 120 °C. Zgadniesz czemu?",
@@ -743,13 +743,13 @@
    },
    "de": {
     "path": "018-pressure-cooker.de.html",
-    "sha256": "bc058aba2c4dcc01766c40b7406e19ce2e86568d8ddf6f71c5f426c7326bfea9",
-    "bytes": 32000
+    "sha256": "2c2dec3065c2b9a5419b27b4aa5197221dc4fbcc2f4c0fed04d51e7908cba67e",
+    "bytes": 31987
    },
    "es": {
     "path": "018-pressure-cooker.es.html",
-    "sha256": "51ba6046a5ae7f8a7d9cc9893ef7fa4dfa09c7b52d6aa1dd01c46c1020527499",
-    "bytes": 31827
+    "sha256": "5f1d0759d1e5ad7d1e33122f2c02562cc170ef70cda84498a4e16ad8968792e9",
+    "bytes": 31809
    },
    "cover": {
     "path": "covers/018.png",
@@ -769,13 +769,13 @@
    "release_date": "2026-12-19",
    "min_schema_version": 2,
    "path": "019-tv-remote.html",
-   "sha256": "02698be9852c7981070ae42d131410155bebba0b97e039d294a2124dd619169c",
-   "bytes": 32405,
+   "sha256": "50d2fc6068d9d28d12f9d9b6ad1b4946e34421217b1e073317499084b8a2f0e1",
+   "bytes": 32490,
    "icon": "av.remote.fill",
    "en": {
     "path": "019-tv-remote.en.html",
-    "sha256": "cd636f1ae0090eaa1a1c1d2f03af077686e42b815528608ef9f89f9169ffbf83",
-    "bytes": 32745
+    "sha256": "49cd8a9b8ed228c027b6351d87bc63188b91ffac7e299960fbf2ff075c37ddbf",
+    "bytes": 32792
    },
    "tell": {
     "pl": "Wiele aparatów w telefonach widzi światło pilota. Ty nie.",
@@ -785,13 +785,13 @@
    },
    "de": {
     "path": "019-tv-remote.de.html",
-    "sha256": "39ec7fa648a741634df0f4cd4e3e505bc6e1055c545f04ab85fb2a5115d6dcce",
-    "bytes": 33409
+    "sha256": "01fcfd392fdd95ed0d7b473e151ca67e284a6d95dc8043060e438dfc5bec7796",
+    "bytes": 33477
    },
    "es": {
     "path": "019-tv-remote.es.html",
-    "sha256": "73b94fa98cbc4a9c0a8c6bf30ac2fcf20fd477164a92b6e4e7a496ac10b738a7",
-    "bytes": 32569
+    "sha256": "b9d0c3fc2747579970665b58aa4bf3e813ebf2e42670041e109a203713bb278f",
+    "bytes": 32627
    },
    "cover": {
     "path": "covers/019.png",
@@ -811,13 +811,13 @@
    "release_date": "2026-12-20",
    "min_schema_version": 2,
    "path": "020-toaster.html",
-   "sha256": "a5388226cf31ff58c773cfbc86f1793e1ad5ae5b84e267d94656eb77c4441f3d",
-   "bytes": 32138,
+   "sha256": "bdd786a5b3b525abfc208948f92b6f1da92ad9dac5df598aed45848b412c5846",
+   "bytes": 32151,
    "icon": "heater.vertical.fill",
    "en": {
     "path": "020-toaster.en.html",
-    "sha256": "e33a3c065cdb7837d71275472952e16ad254447d403bad75a0f2cd196fdb222f",
-    "bytes": 32469
+    "sha256": "03394671736495aaafd5c34f5ae7b69b8d5fd9d39b52ae442d48eca388542cdf",
+    "bytes": 32490
    },
    "tell": {
     "pl": "Druga partia tostów wychodzi ciemniejsza, bo zegar nie wie, że toster jest już gorący.",
@@ -827,13 +827,13 @@
    },
    "de": {
     "path": "020-toaster.de.html",
-    "sha256": "dbdeaa9afe0883923de19909b4386be14c3e45ce7d445c133d0bdb7df9feac50",
-    "bytes": 33290
+    "sha256": "6380c324b43dc691a5f4a1ea29cb6ed1100b3d87f4f6c2f695de49391c901b39",
+    "bytes": 33328
    },
    "es": {
     "path": "020-toaster.es.html",
-    "sha256": "48e304077a3f33c7aded6c16b4d14f74d92c706c355c79da53fa8c5c241c80a8",
-    "bytes": 32943
+    "sha256": "6320b0ee5e3b6811b3302612f45f5da99af8886a31cb7fb63e1d1549a23dbfcd",
+    "bytes": 32952
    },
    "cover": {
     "path": "covers/020.png",
@@ -853,13 +853,13 @@
    "release_date": "2026-12-21",
    "min_schema_version": 2,
    "path": "024-smoke-detector.html",
-   "sha256": "a817ed9a6b829cd1ecd40eec6302eab27ce2be431880831b0f522e702f2885b5",
-   "bytes": 37476,
+   "sha256": "fe19a817f5af79fd6370bdcd25a0acec451145b47b54081e765622e651f3fc3c",
+   "bytes": 37458,
    "icon": "smoke.fill",
    "en": {
     "path": "024-smoke-detector.en.html",
-    "sha256": "c3b3eed5fde4ba0c86296e849edae4d16f39f354ac545ea9a86e252317cc6d5d",
-    "bytes": 37808
+    "sha256": "e8d80e21e5d953a92b23e2f4a50b6d30518a71b0f03378e9fab5aa62a4e8ea45",
+    "bytes": 37783
    },
    "tell": {
     "pl": "Czujka dymu potrafi zapiszczeć od pary z prysznica, a do czadu się nie nadaje.",
@@ -869,13 +869,13 @@
    },
    "de": {
     "path": "024-smoke-detector.de.html",
-    "sha256": "9e87393988d0fd3703a505a204f880878a836c4bd5c84f253ab280ae1829e478",
-    "bytes": 38584
+    "sha256": "98fe723070e2845506b03fe91bce5429253739cb41babb4301a797e4f7af9b03",
+    "bytes": 38555
    },
    "es": {
     "path": "024-smoke-detector.es.html",
-    "sha256": "3ecd59cc26aa66b64f363ae37836183f22c7922db76bbb4bdadb3db357bd0f79",
-    "bytes": 38283
+    "sha256": "3d883706b56bcbb49d014fa3f5ac5435bbd8b673e895518c77b6938cce23845a",
+    "bytes": 38264
    },
    "cover": {
     "path": "covers/024.png",
@@ -895,13 +895,13 @@
    "release_date": "2026-12-22",
    "min_schema_version": 2,
    "path": "025-noise-cancelling.html",
-   "sha256": "31e228e66b5b3a60739a0fc57a0eabd6a23c82f7de19645bbb88d0ef328e04b8",
-   "bytes": 29058,
+   "sha256": "401a3f9ef1dcadc5a34b54a22a859ccf5f24c3aa8083b0d52d43c50c8e417a52",
+   "bytes": 29166,
    "icon": "headphones",
    "en": {
     "path": "025-noise-cancelling.en.html",
-    "sha256": "a89251d5ce402c84462f27716df2a3f57d4da4db67ed96bc341f191c4497335d",
-    "bytes": 28936
+    "sha256": "a96d068f212faf539f99366e2e850049a574f13ac8a9a8f1c741bfbeb6ee07dd",
+    "bytes": 29058
    },
    "tell": {
     "pl": "Słuchawki z redukcją szumów uciszają hałas, grając jeszcze jeden dźwięk.",
@@ -911,13 +911,13 @@
    },
    "de": {
     "path": "025-noise-cancelling.de.html",
-    "sha256": "affe10eb9c9cdc42931044fc979c837ec2c14168a2be10ac8162e75dfe8643ec",
-    "bytes": 30179
+    "sha256": "e81b49f1b8c85a6104877aa455bd12752c5b53e86622de4ab43042f81e60ed64",
+    "bytes": 30264
    },
    "es": {
     "path": "025-noise-cancelling.es.html",
-    "sha256": "1433b7bdbe2298d97fb90d23df9059e88b800a230b8a75772a30fc24937385aa",
-    "bytes": 29724
+    "sha256": "69fe5df588a54eaf8374e08e692db6806c94dc76392f95a24f0b6cd92167efee",
+    "bytes": 29852
    },
    "cover": {
     "path": "covers/025.png",
@@ -937,13 +937,13 @@
    "release_date": "2026-12-23",
    "min_schema_version": 2,
    "path": "026-dishwasher.html",
-   "sha256": "a82816b9cadb8ba6179297b90e172f99d0aed2a954e315167a06d1507bdcef8a",
-   "bytes": 42116,
+   "sha256": "d0acf604e170721f8baf85c6bb2f74f5e36504ac177b35b9e2d73e0efb5c40fa",
+   "bytes": 42186,
    "icon": "dishwasher.fill",
    "en": {
     "path": "026-dishwasher.en.html",
-    "sha256": "d015bbb71ea07c2b0761eded79ba1877ae11911e91a2c795ac74f0052a9fdfc1",
-    "bytes": 42657
+    "sha256": "3d53d8b5e190590a119767a09ad26dee39a7c132308d7d20b055b4efd69ddc6e",
+    "bytes": 42742
    },
    "tell": {
     "pl": "Zmywarka myje naczynia tą samą wodą, puszczaną w kółko.",
@@ -953,13 +953,13 @@
    },
    "de": {
     "path": "026-dishwasher.de.html",
-    "sha256": "7ea0d5488c426b905bded8dfb892bc55365e25b69347a22a37a6a7c62d7f1bb8",
-    "bytes": 44002
+    "sha256": "6f40a3bde207de280f269f7d3353adaa53c470f4cf161c5d703204cb808516fe",
+    "bytes": 44088
    },
    "es": {
     "path": "026-dishwasher.es.html",
-    "sha256": "b1124730025c9cc740451b9f301829d28a49f81337748c879b801d12a039f41c",
-    "bytes": 43625
+    "sha256": "1a3cbf2b1f200abf30d35e1e794b03d3d150c8688f50d4a6ada699c5edec75d5",
+    "bytes": 43690
    },
    "cover": {
     "path": "covers/026.png",
@@ -979,13 +979,13 @@
    "release_date": "2026-12-24",
    "min_schema_version": 2,
    "path": "027-fairy-lights.html",
-   "sha256": "004423536d60a0ebb873547ac7298e5cdc3262aec4b041d6eca68797ad018077",
-   "bytes": 38036,
+   "sha256": "0a9e6b1882e3c165d3292624e73727a24ae8d0a9f9dc361deb5ecbc7a4b508d7",
+   "bytes": 38159,
    "icon": "sparkles",
    "en": {
     "path": "027-fairy-lights.en.html",
-    "sha256": "e0d582a85a12bdf4003db3c1ba6365d4b1d35ee1e2a59ba33cbe25f2fff1da33",
-    "bytes": 37248
+    "sha256": "6a7441c57ee90d9b99a3e444e05585bd2c9e5ff536090d4e021d02d3a2bc1089",
+    "bytes": 37362
    },
    "tell": {
     "pl": "W lampkach połączonych szeregowo ciemne żarówki wykańczają te, które świecą.",
@@ -995,13 +995,13 @@
    },
    "de": {
     "path": "027-fairy-lights.de.html",
-    "sha256": "518777c8f81e5cef255a52072ffba1655bd0338024a10d1ac505f9a3a08fe082",
-    "bytes": 39009
+    "sha256": "3c9ba199c5a4cbe0a76c7b962511bab6dc725fc65ec0f6db96893e4f4bcd3781",
+    "bytes": 39165
    },
    "es": {
     "path": "027-fairy-lights.es.html",
-    "sha256": "9833aa2f8d8a13599a44da9fb60da585ac5ceb9e51ca59342a3c688f4da942f6",
-    "bytes": 37985
+    "sha256": "d0c42cb17e1c0d9878833a0b85bee2fb7910015e3ae7d8a7b0aa391a2d4a2dde",
+    "bytes": 38106
    },
    "cover": {
     "path": "covers/027.png",
@@ -1021,13 +1021,13 @@
    "release_date": "2026-12-25",
    "min_schema_version": 2,
    "path": "028-gingerbread.html",
-   "sha256": "9ea2e9975927c17ad88d99607a3d196e930c6ae6ca91f7969c06c64202d62d7a",
-   "bytes": 29879,
+   "sha256": "5df7c4c905e8a092c339ba2ff16bf8d23f20f08b7640440473fd5a4306421f83",
+   "bytes": 29921,
    "icon": "birthday.cake.fill",
    "en": {
     "path": "028-gingerbread.en.html",
-    "sha256": "4e2fa6ae95f4d409a4e894938a1388996f3a7ca88e7539e990c4a3135737888e",
-    "bytes": 30428
+    "sha256": "63c0c2a39756943e5cb259e03ac0160fdcd09517e870f9562a3e749d32f372f2",
+    "bytes": 30476
    },
    "tell": {
     "pl": "Po niemiecku amoniak spożywczy to „sól z rogu jelenia”. I to nie przypadek.",
@@ -1037,13 +1037,13 @@
    },
    "de": {
     "path": "028-gingerbread.de.html",
-    "sha256": "7706656d5744dd3ea8ccce003b082b60fff2abdfbf9441579f35b2b51427db66",
-    "bytes": 30751
+    "sha256": "4b63282b1a55d42211ad2b85b708f0679417189b88e0ae35607330881868aeff",
+    "bytes": 30817
    },
    "es": {
     "path": "028-gingerbread.es.html",
-    "sha256": "bafde4cbe45936377959af1cb56bc2753bc0d97a0cec13c26b3b89679f965ddd",
-    "bytes": 31061
+    "sha256": "a980996e30faef6dba3cfa11a0a6ba1ecfb654ce8fc7b0245da7c3755d2ebc5c",
+    "bytes": 31096
    },
    "cover": {
     "path": "covers/028.png",
@@ -1063,13 +1063,13 @@
    "release_date": "2026-12-26",
    "min_schema_version": 2,
    "path": "021-blue-sky.html",
-   "sha256": "16f82b3c87cdbf3efccaa200df96884ba5f312296608ffea88d12c633d745ed4",
-   "bytes": 37003,
+   "sha256": "b5e6ae2b9ff5e794b63305b6657587bd5e22426560d2cfa74592a3bb944bf735",
+   "bytes": 36996,
    "icon": "sun.max.fill",
    "en": {
     "path": "021-blue-sky.en.html",
-    "sha256": "18088052bd1ca6931acefc3de2a7f7de08e6945fbda1e9cd38482820853e451b",
-    "bytes": 35751
+    "sha256": "de89729700f592a866c3fd5c56c21e94c78143032fb2ae2ee1e47181cf868bc8",
+    "bytes": 35746
    },
    "tell": {
     "pl": "Na Marsie zachody Słońca bywają niebieskie.",
@@ -1079,13 +1079,13 @@
    },
    "de": {
     "path": "021-blue-sky.de.html",
-    "sha256": "ebc53603a961322d743a06ff58c5858b14775cf9df4068b039f53856d0fc4eb5",
-    "bytes": 36696
+    "sha256": "06d410ca60d8f21f3fef8857edb5123335919a41c0cd13fcc16fea44b615315e",
+    "bytes": 36681
    },
    "es": {
     "path": "021-blue-sky.es.html",
-    "sha256": "b568f686f18835baf383b7fd86ab0c492a35573c1cb86b8536ccd850b373c8e6",
-    "bytes": 36127
+    "sha256": "188ada1b3e4721a79ce48ef5c7dacadc32f215639530df28a978972e2b7f2f39",
+    "bytes": 36116
    },
    "cover": {
     "path": "covers/021.png",
@@ -1105,13 +1105,13 @@
    "release_date": "2026-12-27",
    "min_schema_version": 2,
    "path": "022-zipper-history.html",
-   "sha256": "a26a25e60fa5150733eb9aaa53e9168ab97d8ee759da2ba891745bb86f3ff412",
-   "bytes": 31995,
+   "sha256": "8ffd96ba638a51969175be75bd1fb427649213a5aaaf19d8ad5915ae38d8c3a7",
+   "bytes": 33243,
    "icon": "clock.arrow.circlepath",
    "en": {
     "path": "022-zipper-history.en.html",
-    "sha256": "b36086dbe2a99b06cd5e8f357cf33bf250c4ba4638daacd2030bf91bd930bda9",
-    "bytes": 31355
+    "sha256": "70925b789e0ec88bd7f9f6a78651730b76fa7db5eeb3dadf40ed692bb1002744",
+    "bytes": 32574
    },
    "tell": {
     "pl": "Angielska nazwa zamka błyskawicznego, „zipper”, wzięła się od kaloszy.",
@@ -1121,13 +1121,13 @@
    },
    "de": {
     "path": "022-zipper-history.de.html",
-    "sha256": "80eb2f38df996b4c88cdcbafd5c09333281d46aeb0701f8c13146638621ae6ff",
-    "bytes": 32632
+    "sha256": "de3ecf3e4c5047244d518a1c3a9ba31214783cec72873e378e52e3d99f4d8ee3",
+    "bytes": 33915
    },
    "es": {
     "path": "022-zipper-history.es.html",
-    "sha256": "53f8e7e428ed76c4f10789d5c847f5a9f36cf4a71e137308b610a4c446919f4f",
-    "bytes": 31938
+    "sha256": "8ee496d230e1d48290a61e0b000fdffc5f283092fd55ae26c813b9e71b3b851c",
+    "bytes": 33163
    },
    "cover": {
     "path": "covers/022.png",
@@ -1147,13 +1147,13 @@
    "release_date": "2026-12-28",
    "min_schema_version": 2,
    "path": "030-ice-skates.html",
-   "sha256": "2d65d196f5fbfed20d631a50df07340fe418b493ad4f703ed3afe41cac4366fc",
-   "bytes": 27177,
+   "sha256": "10ee8d246c2e711d7dc70b56a0a424b707af8ba10901634390719fab5a6d4b13",
+   "bytes": 27159,
    "icon": "figure.skating",
    "en": {
     "path": "030-ice-skates.en.html",
-    "sha256": "f694dbccc844f2e18a53ea7f51df479fcc9802393c4f665ae623116cdd0c09c4",
-    "bytes": 26619
+    "sha256": "4e6eadc5ccb3052e4bb2207d17a408ba03492cd81d50b6ba685171ba054b8286",
+    "bytes": 26606
    },
    "tell": {
     "pl": "Szkolne wyjaśnienie śliskiego lodu nie tłumaczy jazdy na łyżwach w mrozie.",
@@ -1163,13 +1163,13 @@
    },
    "de": {
     "path": "030-ice-skates.de.html",
-    "sha256": "fb149e1c86e6f5a1d86c3f8d0cc9a1e3a201721fb2f6513a4a60b3bcdbc2f2ad",
-    "bytes": 27608
+    "sha256": "24659623f5fee8bdf1903f4d30c71414c37ad81a9030c9ab867de1d9c309173d",
+    "bytes": 27571
    },
    "es": {
     "path": "030-ice-skates.es.html",
-    "sha256": "8dabdc402fbbdc7a468c9de41c002d1ea852188736e43d28f55acb4a79426e97",
-    "bytes": 27702
+    "sha256": "aaed9222ff667ebdb9a04ab413448513b3a540cb0fec01a89543d8dc1600daf2",
+    "bytes": 27656
    },
    "cover": {
     "path": "covers/030.png",
@@ -1189,13 +1189,13 @@
    "release_date": "2026-12-29",
    "min_schema_version": 2,
    "path": "031-hand-warmer.html",
-   "sha256": "9585416ed7bdc45239b416626c763275f16960534c8fae5c8c14654cba72976e",
-   "bytes": 27160,
+   "sha256": "88d296cd3dbdbf80ed9782d5ee9c0cbeabe42054c705e885e89202bcae7b71cc",
+   "bytes": 27286,
    "icon": "flame.fill",
    "en": {
     "path": "031-hand-warmer.en.html",
-    "sha256": "85a12c4aaded426ec5abac2fcc8c32ca9a20a7dbde321ee78bf0659b3b4cce98",
-    "bytes": 26900
+    "sha256": "5dd6b064d191acfd815050462d56586ce94925104b7afb6f2e84262cc9613731",
+    "bytes": 27057
    },
    "tell": {
     "pl": "Woreczek z płynem robi się gorący po jednym zgięciu metalowej blaszki.",
@@ -1205,13 +1205,13 @@
    },
    "de": {
     "path": "031-hand-warmer.de.html",
-    "sha256": "c1e3766ba78e3fa9a641d78e89296faf5da63230f7f87c4a528f9bd71f52e9d4",
-    "bytes": 28059
+    "sha256": "a95c74d3b9b078b904134cea0bf8d573d33065ff682e328882a633207f71da9d",
+    "bytes": 28192
    },
    "es": {
     "path": "031-hand-warmer.es.html",
-    "sha256": "cf29726d1f54e3b8a7e09ed47dc1ddad84f2366071306dd3262a26055b458c7e",
-    "bytes": 27849
+    "sha256": "2547bbdc7f2f5db3ad87daeb883c71d27d0adf9f779157bd5e5fa84a0f144842",
+    "bytes": 28043
    },
    "cover": {
     "path": "covers/031.png",
@@ -1231,13 +1231,13 @@
    "release_date": "2026-12-30",
    "min_schema_version": 2,
    "path": "032-snowflake.html",
-   "sha256": "a72771216002d526495a1b97e27b1f8a54acc9ceeeda316db19144be6e5712e1",
-   "bytes": 26382,
+   "sha256": "ef26507ae8ca3eee8a51aad55d828c9c9a377eac64458bfb887dd13ae9f0acca",
+   "bytes": 26557,
    "icon": "snowflake",
    "en": {
     "path": "032-snowflake.en.html",
-    "sha256": "33d0bde1e38ecdfe799eb68c97836dc815dacfa8177d3e02b12f0976775814e2",
-    "bytes": 25486
+    "sha256": "40da253f95dbf1c8f73bb98dcbcaf27933ff96ed613a1f5502370bbf8a879a99",
+    "bytes": 25644
    },
    "tell": {
     "pl": "Kształt płatka śniegu zdradza, jak zimno było w chmurze, w której urósł.",
@@ -1247,13 +1247,13 @@
    },
    "de": {
     "path": "032-snowflake.de.html",
-    "sha256": "01d668897dd58ce99e531674b0223fc381ba1346270aaeb38de65f2aed1deb1e",
-    "bytes": 26753
+    "sha256": "91bf5011b24e7d16bfa20398a2256ecbfdffe8f0e7a10f5e64d2844558248650",
+    "bytes": 26946
    },
    "es": {
     "path": "032-snowflake.es.html",
-    "sha256": "c2fbeca379bd5fd780a7471234aabcaa5b9f0bb2a5613bf584172a49a927864d",
-    "bytes": 26447
+    "sha256": "7e1834a51d885801d791279641e5f57c5cbe9d1c9e5437a28fe5c0718731c4ee",
+    "bytes": 26615
    },
    "cover": {
     "path": "covers/032.png",
@@ -1273,13 +1273,13 @@
    "release_date": "2026-12-31",
    "min_schema_version": 2,
    "path": "029-fireworks.html",
-   "sha256": "19661819878c04080767a3a04da03892cabad1017c9695138105126617531f0f",
-   "bytes": 38053,
+   "sha256": "896ef57331f7ba7515a4e8571fcdae3b2df38031749c76bf78688a442d990223",
+   "bytes": 38048,
    "icon": "sparkles",
    "en": {
     "path": "029-fireworks.en.html",
-    "sha256": "56ac6caaecd1896a92f8fb21a13c55c409a1979e75c102aad13af3f92e37f3a9",
-    "bytes": 37709
+    "sha256": "4f82b48894af05b4358b68e31a06e427e9664dbefcd45678063a6960ff0d6285",
+    "bytes": 37708
    },
    "tell": {
     "pl": "Najtrudniejszy kolor fajerwerków do uzyskania to niebieski.",
@@ -1289,13 +1289,13 @@
    },
    "de": {
     "path": "029-fireworks.de.html",
-    "sha256": "5eb378205b2f57db6deab1461b39ce47e879b34540d74381c6807704b3d371c5",
-    "bytes": 38639
+    "sha256": "a5f179ca57a1036afa05636daa9180f74609182dedfc95d1aff3aa4623b295ee",
+    "bytes": 38631
    },
    "es": {
     "path": "029-fireworks.es.html",
-    "sha256": "43ec6bd9721e94896f8ba81875fdbcf1fe83b7c524566a39c353f4fbf34a1f12",
-    "bytes": 38928
+    "sha256": "bb1c11437003837de72558769d93e2c0915dd3ce5f76c4b89270cf2e888b3097",
+    "bytes": 38920
    },
    "cover": {
     "path": "covers/029.png",
@@ -1315,13 +1315,13 @@
    "release_date": "2027-01-01",
    "min_schema_version": 2,
    "path": "033-phone-clock.html",
-   "sha256": "787a4f585af7839d9d62a55be66cc77ac11e1b2989b00590ba4207a86a55726b",
-   "bytes": 26826,
+   "sha256": "cd38288cd57d1ed0ae08a53dae96fa6ab773e6cef893a4ef6f9477c1f3bc13aa",
+   "bytes": 26813,
    "icon": "clock.fill",
    "en": {
     "path": "033-phone-clock.en.html",
-    "sha256": "8c61b3228387db23e0246cc4c40245ad705207b60d402a6929d211ca369c2702",
-    "bytes": 26836
+    "sha256": "b904d989244077684cdec0cec9f2c833f2ad6c25e7d267b480b717617954c33c",
+    "bytes": 26829
    },
    "tell": {
     "pl": "Zegar w telefonie co jakiś czas po cichu ustawia się według zegarów atomowych.",
@@ -1331,13 +1331,13 @@
    },
    "de": {
     "path": "033-phone-clock.de.html",
-    "sha256": "96c3a7ee4ed41270674a915ff029a05fa6ae32dab919139c5b542bfcf3d4b844",
-    "bytes": 27654
+    "sha256": "bde083b74c43792dca1e052b23409ba90690edde902804eabe771f368897a19d",
+    "bytes": 27643
    },
    "es": {
     "path": "033-phone-clock.es.html",
-    "sha256": "6f578900ed9ef00a1a0d36c25c3faa4c79b862b77bbd61672d744c74f07e3755",
-    "bytes": 27796
+    "sha256": "9bcaca40bfcf2382312cd5dab79897a14d32ee94915a072b9b18e239ff7d7e95",
+    "bytes": 27784
    },
    "cover": {
     "path": "covers/033.png",
@@ -1399,13 +1399,13 @@
    "release_date": "2027-01-03",
    "min_schema_version": 2,
    "path": "023-remembering-dates.html",
-   "sha256": "7dd9931dd34777002f7d7dfc62a4a1499acf80b40d19d4d785f10de279965fd5",
-   "bytes": 36065,
+   "sha256": "11315d9281920ad635b644a4499efd4b9cdb87f3fb66de70b960ee896d23586c",
+   "bytes": 36021,
    "icon": "brain.head.profile",
    "en": {
     "path": "023-remembering-dates.en.html",
-    "sha256": "652df7e8916aa5d56daa60979f26aedba88713c2f01ac4f50fd2e85a97b6fbbd",
-    "bytes": 35977
+    "sha256": "d990fe7968cf9ce3600ad0f1f4bce2ce0aff7ba9ca7fc129b6b3e822bc113e55",
+    "bytes": 35943
    },
    "tell": {
     "pl": "Ebbinghaus badał zapominanie na jednym człowieku: na sobie.",
@@ -1415,13 +1415,13 @@
    },
    "de": {
     "path": "023-remembering-dates.de.html",
-    "sha256": "56c7b2585a36de95bda67c95078ff7871b00474dbcb563e1d3b11e748bbc8aa6",
-    "bytes": 37101
+    "sha256": "f16074d28af19628df95261b01c09d4a0c3e85e515469e1e1b974d756f8b102f",
+    "bytes": 37091
    },
    "es": {
     "path": "023-remembering-dates.es.html",
-    "sha256": "1f048933b2f2e502b5cf09476d7720ce0774138dbc02fa6ad77325223f6a7531",
-    "bytes": 36310
+    "sha256": "686e6d988f7e749c127649c782a5a6c9bb8a61363ff5a2d6b1022554a0005f24",
+    "bytes": 36292
    },
    "cover": {
     "path": "covers/023.png",
@@ -1441,13 +1441,13 @@
    "release_date": "2027-01-04",
    "min_schema_version": 2,
    "path": "035-radiator-valve.html",
-   "sha256": "814b262d87208521c7473e7508e7424911e0fd51157794e61b644f707b2c6506",
-   "bytes": 24956,
+   "sha256": "f9178a753465e6e5b36546402a7df5e6c9e85092132c889954394bf1b0c6038b",
+   "bytes": 24942,
    "icon": "heater.vertical.fill",
    "en": {
     "path": "035-radiator-valve.en.html",
-    "sha256": "5c78a1991070e6fb420c4641280bbd909c8bf1695e582268b0bc12121228f34a",
-    "bytes": 24773
+    "sha256": "71501daa56da98df2f1c4456aa78db683336d5564d08517368701b780bf39b34",
+    "bytes": 24751
    },
    "tell": {
     "pl": "W zimnym pokoju kaloryfer ustawiony na 3 grzeje na początku tak samo mocno jak na 5.",
@@ -1457,13 +1457,13 @@
    },
    "de": {
     "path": "035-radiator-valve.de.html",
-    "sha256": "5fbf9516e9bac5a7bcaa6b05afdf5a7403708eae2c52a70257fccfe59ace4455",
-    "bytes": 25730
+    "sha256": "e9ce557bb7c68515defa747229ab6af20d44f8de400b260656a8bf23eef0292f",
+    "bytes": 25706
    },
    "es": {
     "path": "035-radiator-valve.es.html",
-    "sha256": "8dec017596625b3a1a17dabad09d9a4d68e3432a18a8797c0b8613c9a5aab6f1",
-    "bytes": 25627
+    "sha256": "ab4d501f1219ab024721e09b0c1f187bab49d698b2ee9998e99ebd0eb47cf79c",
+    "bytes": 25615
    },
    "cover": {
     "path": "covers/035.png",
@@ -1483,13 +1483,13 @@
    "release_date": "2027-01-05",
    "min_schema_version": 2,
    "path": "036-road-salt.html",
-   "sha256": "6e71949edd4bf4b3f0e46fa6817337a2528a03c502e55ed15719d0800e23adbd",
-   "bytes": 23985,
+   "sha256": "69192e9270c2f9d87b45e65046175fc63f592de9d5624a4b539a0b45d864fbd2",
+   "bytes": 23976,
    "icon": "snowflake",
    "en": {
     "path": "036-road-salt.en.html",
-    "sha256": "0ad188cb9132a232f1b86f2b2579efb159f8dbbf4d2e6f19cc6c55b9eb94c03a",
-    "bytes": 23958
+    "sha256": "b5f758afb2e1088d43690fe3ba25dbca83bf24473e2c42ab0d3b63402d16d569",
+    "bytes": 23953
    },
    "tell": {
     "pl": "Lód posypany solą topi się, ale sam robi się przy tym jeszcze zimniejszy.",
@@ -1499,13 +1499,13 @@
    },
    "de": {
     "path": "036-road-salt.de.html",
-    "sha256": "bfb2f492aa94b388e93e7c62e84d4ebe56442a3ae4e2d8d29abe619f52ceb87b",
-    "bytes": 24541
+    "sha256": "5ad507ebdc5cfe796efa69b778b0a1787f707ea1c3d78d07ec8033dbbe504cbd",
+    "bytes": 24532
    },
    "es": {
     "path": "036-road-salt.es.html",
-    "sha256": "d396017e151d597eb417ad494bd45fe162887eb181680d92498e6c956d7be929",
-    "bytes": 24523
+    "sha256": "feef84cd3c1c3a18d9d8a83aa169be894fcab81e4e8b8b7d35171749f8473c58",
+    "bytes": 24511
    },
    "cover": {
     "path": "covers/036.png",
@@ -1525,13 +1525,13 @@
    "release_date": "2027-01-06",
    "min_schema_version": 2,
    "path": "037-north-star.html",
-   "sha256": "0d4e564aa38d5328dc841f9a13ac96ff881249f24b2615802e145af17e577a07",
-   "bytes": 24136,
+   "sha256": "94ccd3a089704eb6d74570d651741c06243a614dd988be1d59d75e59b4e0804a",
+   "bytes": 24223,
    "icon": "star.fill",
    "en": {
     "path": "037-north-star.en.html",
-    "sha256": "eadfc071aa30ecacb6f0227f83caaf81ff0c000bc4418f0858d3a9002396566c",
-    "bytes": 23927
+    "sha256": "53285c276d1c378bf563a8001f650eaebe0ba9d1a8dffabffe031d88ee6a95b8",
+    "bytes": 24048
    },
    "tell": {
     "pl": "Za jakieś 12 tysięcy lat na północ będzie wskazywać inna gwiazda: Wega.",
@@ -1541,13 +1541,13 @@
    },
    "de": {
     "path": "037-north-star.de.html",
-    "sha256": "918cfe0c58ff303a0ff612cff2dae9ee424e56da6c8aae9c29308b1ce2d86425",
-    "bytes": 24494
+    "sha256": "1def4f9014811bd101b11e8e6c8a8508a1d4e985bec0460b13c472a17147ce9e",
+    "bytes": 24632
    },
    "es": {
     "path": "037-north-star.es.html",
-    "sha256": "43f52838bf3e50875ca1eadf72a13e4778a79329f08e5b2a006f162509cb00ee",
-    "bytes": 24307
+    "sha256": "9615c7fd15e7c939ab239f840b9601edb3b61d8586f215f22ac0c554318ba95c",
+    "bytes": 24423
    },
    "cover": {
     "path": "covers/037.png",
@@ -1567,13 +1567,13 @@
    "release_date": "2027-01-07",
    "min_schema_version": 2,
    "path": "038-lift-brake.html",
-   "sha256": "e85eac40af8704591135f3f26278d4f025ecf5c6840ef3b134f9921526619f08",
-   "bytes": 23913,
+   "sha256": "f7bd194ae2669f82673ac08a01fcce877c54a8eb1654c535d1fb8c202f98c4b9",
+   "bytes": 23911,
    "icon": "arrow.up.arrow.down",
    "en": {
     "path": "038-lift-brake.en.html",
-    "sha256": "ab1f8e37342fa6e07fc6c47799981571daa4ebce7189b5eaa6b7544edb4394f0",
-    "bytes": 23936
+    "sha256": "0ad31a88f751f249dfdd7ab93af7dbc41ffd0467b4446ba2acf596e8535c8a4f",
+    "bytes": 23932
    },
    "tell": {
     "pl": "Winda w bloku wisi zwykle na kilku linach, a każda z nich utrzymałaby ją sama.",
@@ -1583,13 +1583,13 @@
    },
    "de": {
     "path": "038-lift-brake.de.html",
-    "sha256": "c9371128eb8df4f946bc028cd17eaa46336e03237fd562a1d65822c39d02a646",
-    "bytes": 24685
+    "sha256": "4cb5bcd6b6e829a6cee88707469f97e5560a2157f13ea980537d4013d0d6ec20",
+    "bytes": 24677
    },
    "es": {
     "path": "038-lift-brake.es.html",
-    "sha256": "92a5766a56c12f8d0891ecd852e2e58de34713663fd70ce0516053875cd47bf5",
-    "bytes": 24558
+    "sha256": "cfd605785ff9f04b75f19b24816641ec2f5cdf6cb04cd378a1c2ce9265d2c8ec",
+    "bytes": 24548
    },
    "cover": {
     "path": "covers/038.png",
@@ -1609,13 +1609,13 @@
    "release_date": "2027-01-08",
    "min_schema_version": 2,
    "path": "039-onion-tears.html",
-   "sha256": "831433b2f7af212040a7994505ee3a7bdfa15140eef348982108023b1fc477f3",
-   "bytes": 23789,
+   "sha256": "ab8d770f202b964101abb55389afb407c6720cde7b2527227c863317826b22f4",
+   "bytes": 23777,
    "icon": "drop.fill",
    "en": {
     "path": "039-onion-tears.en.html",
-    "sha256": "93a57614435f5a74a85fd6c0f3060826aa9f831408161f4c05d68f2d8aeee523",
-    "bytes": 23834
+    "sha256": "3baf422bb81e0bdba019d31c47403e8f1efe5790f90bb6ca289f42f670335b53",
+    "bytes": 23823
    },
    "tell": {
     "pl": "Cała cebula nie szczypie w oczy. Drażniący gaz powstaje dopiero po przecięciu.",
@@ -1625,13 +1625,13 @@
    },
    "de": {
     "path": "039-onion-tears.de.html",
-    "sha256": "96aed41d67b9039c2d87bfde6d8c6d87cbe9be7ef3d9f8d3fc9e273530ee171e",
-    "bytes": 24655
+    "sha256": "de3b7507988e7b291ed763172c08e500a720d845d7b364d476d8a2ef6496bed3",
+    "bytes": 24640
    },
    "es": {
     "path": "039-onion-tears.es.html",
-    "sha256": "399e6419daa50ddb69a4e0182544ceb80706ceaa6e33e046cd26e428f7147260",
-    "bytes": 24241
+    "sha256": "3082f09802323ac5b1f201883939437740eb6c0910685f5db2aea0a3bd502777",
+    "bytes": 24215
    },
    "cover": {
     "path": "covers/039.png",
@@ -1903,13 +1903,13 @@
    "release_date": "2027-01-15",
    "min_schema_version": 2,
    "path": "046-plane-window.html",
-   "sha256": "130a646df5d39c712f91981ae0d1aeddf23c7812bd910298d38fe1898fe82407",
-   "bytes": 20360,
+   "sha256": "e0aeedffe7b78f99f13f603f8604dc692573ddd9f42a38d6b12c6c17ebf51f7f",
+   "bytes": 20505,
    "icon": "airplane",
    "en": {
     "path": "046-plane-window.en.html",
-    "sha256": "db0fb2b94ec2baad56d3615e156d35f66a836be808195514243ce972ef6ceaf5",
-    "bytes": 20271
+    "sha256": "3e336786a94eecf1f1def965e8e8435d193f94ace8fa315c9ed15774102ce8c4",
+    "bytes": 20404
    },
    "tell": {
     "pl": "Okno w samolocie pasażerskim ma zwykle trzy szyby, a dziurka jest tylko w środkowej.",
@@ -1919,13 +1919,13 @@
    },
    "de": {
     "path": "046-plane-window.de.html",
-    "sha256": "73b72f5beb44e5fb01ed97c3644498da005a2553812a789c3370e8270dad1b2b",
-    "bytes": 20732
+    "sha256": "cbd53aa7f1b65a25301fe21dc6ddfb8032095e2022afbb24a90be409fd076749",
+    "bytes": 20908
    },
    "es": {
     "path": "046-plane-window.es.html",
-    "sha256": "bf1d6e6b5a61477e1a680b9c9870f8493661e451b96497dac0faae37cb09340d",
-    "bytes": 20878
+    "sha256": "5e0ed7f4db301046f7612756720aee70c35e08c869d3890e92a2c804a06c3d00",
+    "bytes": 21068
    },
    "cover": {
     "path": "covers/046.png",
@@ -1987,13 +1987,13 @@
    "release_date": "2027-01-17",
    "min_schema_version": 2,
    "path": "048-traffic-map.html",
-   "sha256": "861d14f0ebece497eb8dd6af16d47fc61180b0497a85c7fd70dc8ea8de964a28",
-   "bytes": 21059,
+   "sha256": "ea3acdbcb0c1fa3a102266a197654b96290b2adb3653e6de36f9a84354a2538e",
+   "bytes": 21074,
    "icon": "car.fill",
    "en": {
     "path": "048-traffic-map.en.html",
-    "sha256": "91d7464d8137571d25bbf3b8b123d35a7e7780de4975049240ca1b4acde105ef",
-    "bytes": 21085
+    "sha256": "626e7d65664721c5c046d2302664f19f3eace2a8ef6d897853fd930550f90db1",
+    "bytes": 21126
    },
    "tell": {
     "pl": "O korkach donoszą mapie telefony kierowców, którzy właśnie w nich stoją.",
@@ -2003,13 +2003,13 @@
    },
    "de": {
     "path": "048-traffic-map.de.html",
-    "sha256": "234e72ef83f6828afc0215fb8f4c685f1ae343066b5addd9dc03f7f1891edf89",
-    "bytes": 21351
+    "sha256": "3f8c016054fae9a9aa1816fc0816a30c97634fb3b10309af3816dd229251d309",
+    "bytes": 21364
    },
    "es": {
     "path": "048-traffic-map.es.html",
-    "sha256": "bb5223bc53988b88d61fc63409640e1ffbd9e9d240bc97180a61f0466a58ccac",
-    "bytes": 21466
+    "sha256": "ad97db173d7ac34a218de6e1f783492d08e7b5f9c6566344806e780e5e709f42",
+    "bytes": 21490
    },
    "cover": {
     "path": "covers/048.png",

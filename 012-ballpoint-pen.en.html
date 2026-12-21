@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">The ball plugs the opening, and thick ink can’t squeeze past</button>
     <button class="opt" data-i="2">A sealed refill sucks the ink back inside</button>
   </div>
-  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it at the ball on the tip.</p>
+  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -162,7 +162,7 @@
 
 <section id="s-fact" hidden>
   <h2>One last fun fact</h2>
-  <p>The transparent BIC Cristal reached stores in 1950. By September 2006, one hundred billion of them had been sold.</p>
+  <p>The transparent BIC Cristal reached stores in 1950. In September 2006 it was announced that the hundred-billionth pen had been sold.</p>
   <button class="btn primary next">Next</button>
 </section>
 
@@ -310,7 +310,7 @@ function updGrav(){ const deg=+slGrav.value, press=pressed();
     ? "A pressurized refill is tightly sealed. Pressurized gas pushes the ink to the ball, so the pen writes at any angle, even upside down."
     : deg==0 ? "Gravity pulls the thick ink down the refill, straight to the ball. Rotate the pen with your finger, grabbing it by the tip with the ball."
     : deg<=60 ? "Gravity pulls the thick ink down the refill, straight to the ball. The ball always has ink to write with."
-    : deg<=95 ? "The ink still sits at the ball, so the pen writes. But gravity no longer helps it."
+    : deg<=95 ? "The ink still sits at the ball, so the pen writes. The closer to horizontal, the less gravity helps it."
     : deg<=130 ? "The tip is higher than the ink. The ball uses up the last bit of ink and no new ink arrives. Soon the line will start to break up."
     : "Gravity pulls the ink away from the ball. Once the ball uses up what it had on it, the pen stops writing. Just turn it tip-down again."; }
 K.hot("cv-grav",[{x:130,y:30,w:50,h:100,hides:["tg-press"],hint:"Tap the refill",tap:()=>document.getElementById("tg-press").click()},{x:186,y:30,w:150,h:262,hides:["sl-grav"],hint:"Rotate the pen",drag:{slider:"sl-grav",axis:"rot",cx:180,cy:165,a0:90,a1:-90}}]);

@@ -53,7 +53,7 @@
   <p>Speed alone isn't enough. 40 km/h on a narrow street is good going, but on a motorway it's a jam.</p>
   <p>So the map compares how fast cars are going now with how fast people drive there when the road is empty. The bigger the gap, the closer to red.</p>
   <div class="card"><canvas id="cv-color" data-h="0.84" aria-label="Motorway and street: the same speed gives different colours on the map"></canvas></div>
-  <div class="center"><span class="readout" id="ro-speed">Cars at: 40 km/h</span></div>
+  <div class="center"><span class="readout" id="ro-speed">Speed on the slider: 40 km/h</span></div>
   <input type="range" id="sl-speed" min="10" max="120" step="5" value="40" aria-label="Speed of the cars">
   <div class="scale"><span>10</span><span>65</span><span>120</span></div>
   <p class="sub" id="tx-speed" style="margin-top:12px;min-height:5em"></p>
@@ -101,9 +101,9 @@
   <div class="q" data-correct="1">
     <button class="opt">Because the map only shows a jam the next day</button>
     <button class="opt">Because there were no phones that could slow down</button>
-    <button class="opt">Because in the countryside the map only shows main roads</button>
+    <button class="opt">Because the map only shows jams longer than a kilometre</button>
   </div>
-  <div class="fb" hidden data-ok="Without moving phones, the map has no way of knowing. It has to wait until someone drives there or reports the obstacle." data-no="The map works live and shows small roads too, but it can't see obstacles. It sees phones slowing down, and there weren't any."></div>
+  <div class="fb" hidden data-ok="Without moving phones, the map has no way of knowing. It has to wait until someone drives there or reports the obstacle." data-no="The map works live, but it can't see the obstacles themselves. It sees phones slowing down, and there weren't any."></div>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -180,7 +180,7 @@
     <p>Phone data, patterns from the past and prediction: https://blog.google/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/; https://en.wikipedia.org/wiki/Google_Traffic</p>
     <p>Cars and phones as traffic sensors: https://en.wikipedia.org/wiki/Floating_car_data</p>
     <p>Colour and speed on an empty road: https://docs.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data; https://docs.tomtom.com/route-monitoring/documentation/user-guide/route-results/segment-information</p>
-    <p>The handcart with 99 phones in Berlin: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/google/2020/02/03/artist-fakes-google-maps-traffic-jam-with-99-phones/</p>
+    <p>The handcart with 99 phones in Berlin: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/news/artist-fakes-google-maps-traffic-jam-with-99-phones</p>
   </div></details>
   <button class="btn primary" id="finish">Back to Howbit</button>
 </section>
@@ -216,7 +216,7 @@ slide("s-phones","cv-phones","phones","Swipe right: more phones",(ctx,n)=>{ inse
 },n=>["Phones: "+n,n<1?"Without phones the map doesn't know what's happening here.":n<3?"One or two slow phones could be someone looking for a parking space.":n<6?"Several phones have slowed down at once. That means something.":"Almost everyone is going slowly. One faster car won't change that.",n<1?0:n<3?1:n<6?2:3]);
 const zone=(v,f)=>v/f>.75?0:v/f>.45?1:2, ZC=[G,Y,R], ZN=["flowing","slower","jam"];
 slide("s-color","cv-color","speed","Swipe sideways: change the speed",(ctx,v)=>{ inset(ctx,8,8,344,286,16); [["Motorway","if empty: 120",120,24],["Narrow street","if empty: 40",40,152]].forEach(([n,s,f,y])=>{ const w=Math.min(v,f), z=zone(w,f); ctx.fillStyle=MAP; ctx.fill(rr(24,y,312,112,10)); text(ctx,n,38,y+20,{size:14,weight:800}); text(ctx,s,322,y+20,{size:12.5,weight:700,align:"right",color:C.sub}); line(ctx,[[44,y+54],[316,y+54]],ROAD,24); line(ctx,[[44,y+54],[316,y+54]],ZC[z],14); text(ctx,"now "+w+" km/h",38,y+92,{size:13,weight:700}); text(ctx,ZN[z],322,y+92,{size:14,weight:800,align:"right",color:["#1F7A3E","#96650A",R][z]}); });
-},v=>["Cars at: "+v+" km/h",v<=15?"This slow means a jam on both roads.":v<=30?"A bit slower than usual on the narrow street, and a jam on the motorway.":v<=50?"Normal pace on the narrow street, but a jam on the motorway.":v<=90?"Still slower than usual on the motorway. On the street nobody goes above 40.":"Both are flowing. For the street, the drawing stops at 40 km/h.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
+},v=>["Speed on the slider: "+v+" km/h",v<=15?"This slow means a jam on both roads.":v<=30?"A bit slower than usual on the narrow street, and a jam on the motorway.":v<=50?"Normal pace on the narrow street, but a jam on the motorway.":v<=90?"Still slower than usual on the motorway. The street in our example is already at its usual 40 km/h.":"The motorway is flowing. The narrow street stays at its 40 km/h, so it's green too.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
 const TYP=[62,60,44,24,30,46,52,52,50,44,32,22,26,42,54,58,60,62], tv=h=>TYP[h-5], hh=h=>h+":00", mins=h=>Math.round(20/tv(h)*60);
 slide("s-hist","cv-hist","hour","Swipe sideways: change the time",(ctx,h)=>{ inset(ctx,8,8,344,293,16); text(ctx,"USUAL SPEED",24,30,{size:12.5,weight:700,color:C.sub}); for(let i=5;i<=22;i++){ const x=30+(i-5)*17.2, t=tv(i)*2.25; ctx.globalAlpha=i==h?1:.42; ctx.fillStyle=ZC[zone(tv(i),62)]; ctx.fill(rr(x,206-t,13,t,4)); ctx.globalAlpha=1; } [5,9,13,17,22].forEach(i=>text(ctx,String(i),36.5+(i-5)*17.2,222,{size:12,weight:700,align:"center",color:C.sub})); const x=36.5+(h-5)*17.2; ctx.fillStyle=C.ink; ctx.beginPath(); ctx.moveTo(x,206-tv(h)*2.25-5); ctx.lineTo(x-6,206-tv(h)*2.25-14); ctx.lineTo(x+6,206-tv(h)*2.25-14); ctx.fill();
   text(ctx,"20 km takes about "+mins(h)+" min",180,262,{size:17,weight:800,align:"center"});

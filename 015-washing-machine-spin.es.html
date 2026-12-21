@@ -28,10 +28,10 @@
   <p>La pared del tambor tiene muchos agujeritos. Al centrifugar, el agua se escapa por ellos y la ropa se queda dentro. ¿Qué lanza el agua hacia fuera?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">El aire que gira la succiona por los agujeros</button>
-    <button class="opt" data-i="1">El agua quiere seguir recta y nada la hace volver</button>
+    <button class="opt" data-i="1">El agua quiere seguir recta y nada la obliga a girar</button>
     <button class="opt" data-i="2">El tambor se calienta por el roce y el agua se evapora</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de las gotas en los agujeros.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -45,29 +45,29 @@
 
 <section id="s-spin" hidden>
   <h2>El agua quiere seguir recta</h2>
-  <p>Algo que se mueve sigue en línea recta mientras nada lo desvíe. Es la inercia. La ropa va en círculo solo porque la pared la empuja todo el rato hacia el centro. Por eso queda pegada a ella.</p>
-  <p>El agua de la ropa también quiere seguir recta. Sobre un agujero no hay pared que la desvíe. Así que la gota sale recta, en la dirección en la que iba justo en ese momento, y cae en la cuba.</p>
-  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Compruébalo en el dibujo: mira cómo salen las gotas." data-no="Tu respuesta: «{typ}». No es el aire ni el calor. Al agua la lanza su propia inercia: quiere seguir recta, y sobre el agujero nada la hace volver. Compruébalo en el dibujo."></div>
+  <p>Algo que se mueve sigue en línea recta mientras nada lo obligue a girar. Es la inercia. La ropa va en círculo solo porque la pared la empuja todo el rato hacia el centro. Por eso queda pegada a ella.</p>
+  <p>El agua de la ropa también quiere seguir recta. Sobre un agujero no hay pared que la obligue a girar. Así que la gota sale recta, en la dirección en la que iba justo en ese momento, y cae en la cuba.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Compruébalo en el dibujo: mira cómo salen las gotas." data-no="Tu respuesta: «{typ}». No es el aire ni el calor. Al agua la lanza su propia inercia: quiere seguir recta, y sobre el agujero nada la obliga a girar. Compruébalo en el dibujo."></div>
   <div class="card"><canvas id="cv-spin" data-h="1" aria-label="Corte del tambor y la cuba, las gotas salen por los agujeros"></canvas></div>
   <div class="center"><span class="readout" id="ro-spin">0 r. p. m. · tambor parado</span></div>
   <input type="range" id="sl-spin" min="0" max="1600" step="100" value="0" aria-label="Velocidad del tambor en revoluciones por minuto">
   <div class="scale"><span>0</span><span>800</span><span>1600 r. p. m.</span></div>
   <p class="sub" id="tx-spin" style="margin-top:12px;min-height:6em">El tambor está parado y la ropa mojada reposa en el fondo. Acelera el tambor: desliza el dedo hacia la derecha sobre él.</p>
-  <p class="sub">La aceleración se suele medir en g. 1 g es la de una piedra en caída libre. La pared de un tambor de alrededor de medio metro a 1400 r. p. m. tiene unos 550 g, más de 500 veces más.</p>
+  <p class="sub">Girar también es acelerar: el movimiento cambia de dirección sin parar. Se mide en g (no son gramos). 1 g es la aceleración de una piedra que cae. La pared de un tambor de aproximadamente medio metro de diámetro a 1400 r. p. m. tiene unos 550 g: aprieta la ropa como si pesara 550 veces más.</p>
   <details><summary>Más a fondo: ¿y la fuerza centrífuga?</summary><div>
     <p>Desde el punto de vista de la ropa, parece que algo la empuja lejos del centro. A esa fuerza aparente se la llama fuerza centrífuga.</p>
-    <p>Igual pasa en el coche: en una curva cerrada notas que algo te aplasta contra la puerta. En realidad tu cuerpo quiere seguir recto, y la puerta lo desvía junto con el coche.</p>
+    <p>Igual pasa en el coche: en una curva cerrada notas que algo te aplasta contra la puerta. En realidad tu cuerpo quiere seguir recto, y la puerta lo obliga a girar junto con el coche.</p>
   </div></details>
   <button class="btn primary next">Seguir</button>
 </section>
 
 <section id="s-dry" hidden>
   <h2>Más rápido, ropa más seca</h2>
-  <p>Cuanto más rápido gira el tambor, más fuerza hace la pared para desviar la ropa y con más facilidad sale el agua del tejido.</p>
+  <p>Cuanto más rápido gira el tambor, con más fuerza empuja la pared la ropa hacia dentro y con más facilidad sale el agua del tejido.</p>
   <p>La aceleración crece con el cuadrado de la velocidad. El doble de vueltas son cuatro veces más aceleración. Un tambor más grande también ayuda, pero menos: la aceleración solo crece en la misma proporción que el diámetro.</p>
-  <p>Según los datos de los fabricantes (6 kg de algodón), tras centrifugar a 1000 r. p. m. queda cerca del 55 % de agua, a 1400 el 49 % y a 1600 el 46 %. Centrifugando no se seca del todo: el agua que se agarra fuerte a las fibras solo se va con el secado.</p>
+  <p>Según los datos de los fabricantes (6 kg de algodón), tras centrifugar a 1000 r. p. m. quedan unos 0,55 kg de agua por cada kilo de ropa seca, a 1400 unos 0,49 kg y a 1600 unos 0,46 kg. Centrifugando no se seca del todo: el agua que se agarra fuerte a las fibras solo se va con el secado.</p>
   <details><summary>Más a fondo: clase de centrifugado y secadora</summary><div>
-    <p>La etiqueta europea de la lavadora indica la clase de centrifugado, de la A a la G. La clase A significa que queda menos del 45 % de agua; la B, del 45 al 54 %.</p>
+    <p>La etiqueta europea de la lavadora indica la clase de centrifugado, de la A a la G. La clase A significa que por cada kilo de ropa seca quedan menos de 0,45 kg de agua; la B, de 0,45 a 0,54 kg.</p>
     <p>La ropa más seca se seca antes. Una secadora de condensación, con 6 kg de algodón, gasta unos 3,6 kWh tras 1000 r. p. m. y unos 2,9 kWh tras 1600 r. p. m.</p>
   </div></details>
   <button class="btn primary next">Seguir</button>
@@ -76,7 +76,7 @@
 <section id="s-shake" hidden>
   <h2>Por qué salta la lavadora</h2>
   <p>Si la ropa está repartida por igual alrededor del tambor, cada parte tira en una dirección y los tirones se anulan.</p>
-  <p>Si se apelotona en un lado, la pared solo tiene que desviar ese bulto. Él tira del tambor hacia su lado y ese punto pesado gira con el tambor. Toda la cuba se balancea y sacude la carcasa.</p>
+  <p>Si se apelotona en un lado, la pared solo tiene que empujar hacia dentro ese bulto. Él tira del tambor hacia su lado y ese punto pesado gira con el tambor. Toda la cuba se balancea y sacude la carcasa.</p>
   <div class="card"><canvas id="cv-shake" data-h="1.06" aria-label="Lavadora en corte: la cuba sobre muelles y amortiguadores, un bulto de ropa en el tambor"></canvas></div>
   <div class="center"><span class="readout" id="ro-shake">0 r. p. m.</span></div>
   <input type="range" id="sl-shake" min="0" max="1400" step="100" value="0" aria-label="Velocidad del tambor en revoluciones por minuto">
@@ -85,7 +85,7 @@
   <p class="sub" id="tx-shake" style="margin-top:12px;min-height:6em">El tambor está parado. Un bulto de ropa mojada reposa en el fondo. Acelera el tambor: desliza el dedo hacia la derecha sobre él.</p>
   <details><summary>Más a fondo: de dónde salen esos kilos</summary><div>
     <p>Un bulto de 1 kg de ropa mojada pegado a la pared de un tambor de alrededor de medio metro tiene la misma aceleración que la pared. A 1400 r. p. m. son unos 550 g.</p>
-    <p>Para desviarlo, la pared tiene que tirar con la fuerza del peso de unos 550 kg. Con esa misma fuerza tira el bulto del tambor, en cada vuelta hacia un lado distinto.</p>
+    <p>Para obligarlo a girar, la pared tiene que tirar con la fuerza del peso de unos 550 kg. Con esa misma fuerza tira el bulto del tambor, y la dirección del tirón gira con él: en cada vuelta pasa por todos los lados.</p>
   </div></details>
   <button class="btn primary next">Seguir</button>
 </section>
@@ -129,7 +129,7 @@
     <button class="opt">Se junta en el centro del tambor, junto al eje</button>
     <button class="opt">Se evapora por el calor del roce con la pared</button>
   </div>
-  <div class="fb" hidden data-ok="El agua quiere seguir recta, pero la pared lisa la desvía junto con la ropa. No tiene por dónde salir, así que la ropa se queda mojada." data-no="El agua quiere seguir recta, es decir, hacia fuera, no hacia el centro. La pared lisa la desvía, así que se queda en la ropa junto a la pared."></div>
+  <div class="fb" hidden data-ok="El agua quiere seguir recta, pero la pared lisa la obliga a girar junto con la ropa. No tiene por dónde salir, así que la ropa se queda mojada." data-no="El agua quiere seguir recta, es decir, hacia fuera, no hacia el centro. La pared lisa la obliga a girar, así que se queda en la ropa junto a la pared."></div>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -168,7 +168,7 @@
     <button class="opt">Siguiendo el radio, recta desde el centro hacia fuera</button>
     <button class="opt">Seguirá en curva, con la pared que gira</button>
   </div>
-  <div class="fb" hidden data-ok="Ya nada la desvía, así que sale recta en la dirección en la que iba. Esa línea recta la saca del tambor hasta la cuba." data-no="Iba en curva solo porque la pared la desviaba. Sobre el agujero nada la desvía, así que sale recta, en la dirección en la que iba justo entonces."></div>
+  <div class="fb" hidden data-ok="Ya nada la obliga a girar, así que sale recta en la dirección en la que iba. Esa línea recta la saca del tambor hasta la cuba." data-no="Iba en curva solo porque la pared la obligaba a girar. Sobre el agujero nada la obliga, así que sale recta, en la dirección en la que iba justo entonces."></div>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -183,14 +183,14 @@
   <div id="end-score" data-hi="Pleno. El centrifugado ya no tiene secretos para ti."></div>
   <h3>Recuerda</h3>
   <ul class="remember">
-    <li>El tambor agujereado suele girar a 1000–1400 r. p. m. El agua quiere seguir recta (inercia). Sobre un agujero nada la desvía, así que sale recta hacia la cuba. Sin agujeros se quedaría en la ropa.</li>
+    <li>El tambor agujereado suele girar a 1000–1400 r. p. m. El agua quiere seguir recta (inercia). Sobre un agujero nada la obliga a girar, así que sale recta hacia la cuba. Sin agujeros se quedaría en la ropa.</li>
     <li>La aceleración crece con el cuadrado de la velocidad: el doble de rápido son cuatro veces más. A 1400 r. p. m. son unos 550 g.</li>
-    <li>Más revoluciones, ropa más seca: cerca del 55 % de agua a 1000 r. p. m. y del 46 % a 1600.</li>
+    <li>Más revoluciones, ropa más seca: por cada kilo de ropa seca quedan unos 0,55 kg de agua a 1000 r. p. m. y unos 0,46 kg a 1600.</li>
     <li>Un bulto de ropa tira del tambor y la lavadora tiembla. Los muelles, los amortiguadores y el pesado hormigón lo suavizan. La lavadora intenta repartir la ropa y, si no puede, va más lenta.</li>
   </ul>
   <details><summary>Fuentes</summary><div class="note">
     <p>Velocidades de centrifugado (normalmente 1000–1600; domésticas 1000–1400 r. p. m.), tambor agujereado en la cuba, hormigón de unos 25 kg, más aceleración saca más agua, anillos equilibradores con solución de cloruro de calcio: https://en.wikipedia.org/wiki/Washing_machine</p>
-    <p>Humedad de la ropa tras centrifugar (1000: aprox. 55 %, 1400: aprox. 49 %, 1600: aprox. 46 %; 6 kg de algodón) y energía de la secadora (aprox. 3,6 y 2,9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/</p>
+    <p>Humedad de la ropa tras centrifugar (1000: aprox. 55 %, 1400: aprox. 49 %, 1600: aprox. 46 %; 6 kg de algodón) y energía de la secadora (aprox. 3,6 y 2,9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/; https://www.netzwelt.de/news/261073-waesche-trocknet-wohnung-winter-waschmaschine-schleuderzahl-hochdrehen-solltet.html</p>
     <p>Clases de centrifugado A–G en la etiqueta de la UE (A menos del 45 %, B 45–54 %): https://www.legislation.gov.uk/eur/2019/2014/annexes/adopted</p>
     <p>Diámetro de tambor de ejemplo, alrededor de medio metro (lavadora de 8 kg): https://www.panasonic.com/my/support/product-archives/consumer/home-appliances/washers-dryer/front-load-washer/na-148vg4.specs.html</p>
     <p>Aceleración en el movimiento circular a = ω²·r (crece con el cuadrado de la velocidad y linealmente con el radio); de ahí unos 550 g, unos 130 km/h y unos 550 kg para un tambor de alrededor de medio metro a 1400 r. p. m.: https://en.wikipedia.org/wiki/Centripetal_force</p>
@@ -279,13 +279,13 @@ function drawSpin(cv,rpm,ph,tp){ const ctx=setup(cv); if(!ctx) return;
   callout(ctx,"Ropa",318,268,x,y);
   // panel: ile wody zostaje
   const y0=284; inset(ctx,8,y0,344,70,16);
-  text(ctx,"AGUA TRAS CENTRIFUGAR",22,y0+17,{weight:700,color:C.sub});
-  text(ctx,rpm==0?"gotea":m===null?"más del 55%":`aprox. ${m}%`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
+  text(ctx,"AGUA POR 1 KG DE ROPA SECA",22,y0+17,{weight:700,color:C.sub});
+  text(ctx,rpm==0?"gotea":m===null?"más de 0,55 kg":`aprox. 0,${m} kg`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
   const bx=22, bw=316, by=y0+31; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
   if(m===null){ ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(bx,by,bw,12,6)); if(rpm>0){ ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*.55,12,6)); } }
   else { ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*m/100,12,6)); }
-  text(ctx,"0%",bx,y0+57,{size:12,weight:600,color:C.sub});
-  text(ctx,"100%",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
+  text(ctx,"0 kg",bx,y0+57,{size:12,weight:600,color:C.sub});
+  text(ctx,"1 kg",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
 
 // ---------- drgania: pralka w przekroju ----------
 function spring(ctx,x1,y1,x2,y2){ const n=9, L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L;
@@ -375,7 +375,7 @@ function updSpin(){ const rpm=+slSpin.value, m=moist(rpm), g=gOf(rpm);
     ? "El tambor está parado y la ropa mojada reposa en el fondo. Acelera el tambor: desliza el dedo hacia la derecha sobre él."
     : m===null
     ? `La pared tiene una aceleración de unos ${fmtG(g)} g. La ropa se pega a ella por todo el contorno. Las gotas sobre los agujeros salen rectas a la cuba, pero en la ropa aún queda bastante agua.`
-    : `La pared tiene una aceleración de unos ${fmtG(g)} g. Nada desvía las gotas sobre los agujeros, así que van directas a la cuba. Queda un ${m}% de agua (6 kg de algodón, datos de fabricantes).`;
+    : `La pared tiene una aceleración de unos ${fmtG(g)} g. Nada obliga a girar a las gotas sobre los agujeros, así que van directas a la cuba. Por cada kilo de ropa seca quedan unos 0,${m} kg de agua (6 kg de algodón, datos de fabricantes).`;
   if(K.reduced()) drawSpinNow(.9,.5); }
 K.hot("cv-spin",[{x:60,y:34,w:240,h:240,hides:["sl-spin"],hint:"Haz girar el tambor",drag:{slider:"sl-spin",axis:"x"}}]);
 K.bind("sl-spin",updSpin);
@@ -395,7 +395,7 @@ function updShake(){ const rpm=+slShake.value, spread=isSpread(), F=spread?0:gOf
     ? "La ropa está repartida por igual. Los tirones de todos los lados se anulan, así que el tambor gira tranquilo incluso a mucha velocidad."
     : F<F_MAX/4
     ? "El bulto gira con el tambor y tira de él hacia su lado. Los muelles y amortiguadores suavizan el balanceo. Acelera y mira qué pasa."
-    : "El tirón crece con el cuadrado de la velocidad. Los amortiguadores no dan abasto y la carcasa tiembla. Una lavadora de verdad no lo permite: baja la velocidad o intenta repartir la ropa.";
+    : "El tirón crece con el cuadrado de la velocidad. Cada vez pasa con más fuerza a la carcasa. El movimiento del dibujo es solo orientativo. Una lavadora de verdad no lo permite: baja la velocidad o intenta repartir la ropa.";
   if(K.reduced()) drawShakeNow(.9); }
 K.hot("cv-shake",[{x:100,y:100,w:160,h:160,hides:["sl-shake"],hint:"Haz girar el tambor",drag:{slider:"sl-shake",axis:"x"},tap:()=>document.getElementById("tg-spread").click()},{x:100,y:100,w:160,h:160,hides:["tg-spread"],hint:"Toca la ropa"}]);
 K.bind("sl-shake",updShake);

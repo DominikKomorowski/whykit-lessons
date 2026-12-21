@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Recordarlo cada pocos días, sin mirar el papel</button>
     <button class="opt" data-i="2">Copiarlo a mano muchas veces seguidas</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de los repasos.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -297,7 +297,7 @@ function drawCurve(cv,k){ const ctx=setup(cv); if(!ctx) return;
 // ---------- model powtórek (umowny) ----------
 const S0=1.2, GAIN=5;
 function sim(rs){ let S=S0, tl=0; const ev=[{t:0,S}];
-  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.min(1,R/.25); tl=r; ev.push({t:r,S}); } return ev; }
+  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.max(.3,Math.min(1,R/.25)); tl=r; ev.push({t:r,S}); } return ev; }
 function ret(ev,t){ let e=ev[0]; for(const x of ev) if(x.t<=t) e=x; return Math.exp(-(t-e.t)/e.S); }
 function plotModel(ctx,rs,x0,x1,yt,yb,days){ const X=d=>x0+d/days*(x1-x0), Y=r=>yb-r*(yb-yt);
   const draw=(ev,col,w)=>{ ctx.beginPath(); let prev=-1;
@@ -335,10 +335,10 @@ function updSpacing(){ const days=SL_R.map(id=>+$(id).value), rs=[...days].sort(
   drawSpacing($("cv-spacing"),days);
   const ev=sim(rs), exam=ret(ev,30), later=ret(ev,60), gaps=[rs[0],rs[1]-rs[0],rs[2]-rs[1]];
   let t;
-  if(rs[0]>=20) t="Estudio de última hora. Para entonces la huella se ha debilitado mucho y hay que aprender casi de cero. En el examen queda algo, pero un mes después, poco.";
+  if(rs[0]>=20) t="Estudio de última hora. Para entonces la huella se ha debilitado mucho y hay que aprender casi de cero. Para comparar, pon los repasos en los días 3, 8 y 21.";
   else if(rs[2]<=6) t="Los repasos se amontonan en los primeros días. Cada uno cae sobre una huella fresca y añade poco. Antes del examen se debilitará. Sepáralos.";
-  else if(rs[0]>=6) t="El primer repaso llegó tarde. Para entonces la huella se había debilitado mucho y hay que rehacerla casi de cero. Prueba a hacerlo antes.";
   else if(exam>=.5&&later>=.3) t="Bien repartidos. Cada repaso llega cuando algo ya se ha escapado, así que refuerza más. Tras cada uno el recuerdo se debilita más despacio.";
+  else if(rs[0]>=6) t="El primer repaso llegó tarde y para entonces ya se había perdido mucho. Empieza antes y separa más los siguientes.";
     else if(exam<.2&&!gaps.some(g=>g<3)) t="Las pausas son demasiado largas. Antes del siguiente repaso la huella se debilitó mucho. Acorta los intervalos.";
   else t=gaps.some(g=>g==0)?"Dos repasos el mismo día aportan mucho menos que esos dos en días distintos. Sepáralos.":"Prueba a separar más los repasos en días distintos. Mira cómo se suaviza la curva.";
   $("tx-spacing").textContent=t;

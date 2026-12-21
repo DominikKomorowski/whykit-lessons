@@ -27,10 +27,10 @@
   <p>Der Code steht auf dem Kopf, der Laser liest ihn also rückwärts. Woher weiß der Scanner das?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">Er sucht ein Startzeichen, das es nur an einem Ende gibt</button>
-    <button class="opt" data-i="1">An der ersten Ziffer, denn von hinten sehen die Muster anders aus</button>
+    <button class="opt" data-i="1">Am ersten Muster nach dem Randzeichen, denn von hinten ist es anders</button>
     <button class="opt" data-i="2">Er liest beide Enden des Codes gleichzeitig</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Leserichtung darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" id="guess-next" disabled>Weiter</button>
 </section>
 
@@ -82,7 +82,7 @@
 </section>
 
 <section id="s-direction" hidden>
-  <h2>Die Ziffern verraten die Richtung</h2>
+  <h2>Das erste Muster verrät die Richtung</h2>
   <p>Jede Anordnung der linken Hälfte beginnt mit einem L-Muster. Das erste Muster nach dem linken Randzeichen hat also immer eine ungerade Zahl dunkler Module.</p>
   <p>Die Muster der rechten Hälfte sind immer gerade. Von hinten kommt zuerst die rechte Hälfte, also ist das erste Muster gerade. Dann weiß der Scanner, dass er rückwärts liest, und dreht die Reihenfolge um.</p>
   <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Prüf es an der Zeichnung nach." data-no="Dein Tipp: „{typ}“. Leider nicht. Beide Enden haben dasselbe Randzeichen, und der Scanner liest sie nacheinander mit nur einem Laser. Die Richtung verrät etwas anderes. Schauen wir es uns an der Zeichnung an."></div>

@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Prąd płynie przez wszystkie żarówki po kolei, jedną drogą</button>
     <button class="opt" data-i="2">Reszta żarówek dostaje za dużo prądu i też się przepala</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy pierwszym obwodzie.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -195,7 +195,7 @@
   <ul class="remember">
     <li>Szeregowo prąd ma jedną drogę przez wszystkie żarówki. Napięcie gniazdka dzieli się między nie: im więcej żarówek, tym mniej napięcia na każdej. Pęknięty żarnik gasi cały łańcuch.</li>
     <li>Równolegle każda żarówka ma własną drogę i pełne napięcie. W łańcuchu z grup szeregowych połączonych równolegle przerwa gasi tylko swoją grupę.</li>
-    <li>Bocznik łączy nóżki przepalonej żarówki i zamyka drogę prądu. Im więcej ciemnych, tym więcej napięcia na świecących i tym szybciej się zużywają, więc ciemne warto wymieniać.</li>
+    <li>Bocznik łączy nóżki przepalonej żarówki i zamyka drogę prądu. Im więcej ciemnych, tym więcej napięcia na świecących i tym szybciej się zużywają, więc ciemne warto wymieniać, zawsze po wyjęciu wtyczki.</li>
     <li>Dioda LED przepuszcza prąd w jedną stronę. Sterownik, odwracając prąd, zapala na zmianę różne diody. Zasilacz daje bardzo niskie napięcie, np. 24 V, bezpieczniejsze przy uszkodzeniu.</li>
   </ul>
   <details><summary>Źródła</summary><div class="note">
@@ -452,7 +452,7 @@ const psuOn=K.toggle("tg-psu",["Pokaż lampki z zasilaczem","Pokaż stary łańc
 function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
   $("tx-safe").textContent = p
     ? "Zasilacz obniża napięcie. W przewodzie i przy diodach jest tylko 24 V, czyli bardzo niskie napięcie."
-    : "Stary łańcuch: w przewodzie i w oprawkach jest pełne napięcie z gniazdka, 230 V."; }
+    : "Stary łańcuch jest podłączony prosto do gniazdka. Każda żarówka bierze tylko część napięcia, ale przy dotknięciu uszkodzonego przewodu lub oprawki można dostać nawet całe 230 V."; }
 K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Stuknij: stary łańcuch albo zasilacz"}]);
 K.onShow["s-safe"]=updSafe;
 

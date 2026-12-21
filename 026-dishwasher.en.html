@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">A small motor under the arm that turns its axle</button>
     <button class="opt" data-i="2">Water that shoots out at an angle from the holes in the arm</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it at the arm.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -71,7 +71,7 @@
 
 <section id="s-clean" hidden>
   <h2>Enzymes instead of scrubbing</h2>
-  <p>Dishwasher detergent is strongly alkaline, the opposite of an acid. Vinegar, for example, is an acid. Such products dissolve grease well.</p>
+  <p>Dishwasher detergent is strongly alkaline. An alkali is the opposite of an acid such as vinegar. Alkaline products dissolve grease well.</p>
   <p>It also contains enzymes: molecules that speed up the breakdown of other molecules. Protease cuts proteins, for example from egg. Amylase cuts starch, for example from pasta. Water easily rinses away the small pieces.</p>
   <p>Enzymes like warmth, but not too much. As the temperature rises they first work faster, and in water that is too hot they break down. With enzyme detergents the water is usually about 50–55 °C.</p>
   <div class="card"><canvas id="cv-clean" data-h="0.98" aria-label="A plate with leftover egg and pasta, and a chart of enzyme activity by temperature"></canvas></div>
@@ -378,7 +378,7 @@ function updArm(){ const deg=+$("sl-arm").value, m=Math.abs(deg);
   const dirTx=deg>0?"clockwise (seen from above)":"counterclockwise (seen from above)";
   $("tx-arm").textContent = spin==0 ? "The nozzles point straight up. The water pushes them only down, not sideways, so the arm stays still."
     : spin==1 ? `Slight tilt: the water goes a little sideways, and the recoil pushes the nozzles weakly the other way. The arm spins slowly, ${dirTx}.`
-    : `Strong tilt: more of the jet goes sideways, so the recoil pushes harder. The arm spins fast, ${dirTx}.`;
+    : `More tilt: the water flies more sideways, so the recoil pushes harder. The arm spins fast, ${dirTx}.`;
   if(K.reduced()||$("s-arm").hidden) drawArm(); }
 K.hot("cv-arm",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-arm",axis:"x"},hides:["sl-arm"],hint:"Drag sideways to tilt the nozzles"}]);
 K.bind("sl-arm",updArm);
@@ -399,7 +399,7 @@ function drawClean(T){ const ctx=setup("cv-clean"); if(!ctx) return; const e=act
   ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.lineCap="round";
   for(const [x,y,a] of [[104,66,.4],[114,82,-.3],[82,122,.9],[50,86,1.4]]){ ctx.beginPath(); ctx.moveTo(x-10*Math.cos(a),y-10*Math.sin(a)); ctx.lineTo(x+10*Math.cos(a),y+10*Math.sin(a)); ctx.stroke(); }
   ctx.restore();
-  text(ctx,"Plate after washing",86,170,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"The enzymes' work alone",86,170,{size:12.5,align:"center",color:C.sub});
   // legenda
   ctx.fillStyle=EGG; ctx.fill(circ(184,48,6)); text(ctx,"Protein (e.g. egg)",196,48,{size:12.5,weight:700});
   text(ctx,"protease cuts it",196,66,{size:12.5,color:C.sub});
@@ -423,7 +423,7 @@ function updClean(){ const T=+$("sl-clean").value, e=act(T); $("ro-clean").textC
   $("tx-clean").textContent=[
     "Too cold. Enzymes work slowly, so the leftover egg and pasta come off poorly.",
     "Just warm enough. Enzymes quickly cut proteins and starch into small pieces that the water rinses away.",
-    "Very hot. Enzymes break down faster and stop working, so their help fades."][k]; }
+    "Very hot. Enzymes break down faster and stop working, so their help fades. Then it is mainly the hot water and the alkaline detergent that dissolve the dirt."][k]; }
 K.hot("cv-clean",[{x:0,y:0,w:360,h:353,drag:{slider:"sl-clean",axis:"x"},hides:["sl-clean"],hint:"Drag sideways: water temperature"}]);
 K.bind("sl-clean",updClean); K.onShow["s-clean"]=updClean;
 

@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">En el propio fondo de la olla, por el que pasa corriente</button>
     <button class="opt" data-i="2">En el cristal, que se calienta por debajo</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de las corrientes en el fondo de la olla.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -278,7 +278,7 @@ function drawEddy(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=p/100, gy
 // ---------- stal czy aluminium ----------
 function drawPan(cv,alu){ const ctx=setup(cv); if(!ctx) return; const gy=166, cy=202, by=150;
   status(ctx, alu?"La placa no calienta":"Fondo caliente", alu?C.bad:C.ok);
-  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,alu?[22,40,62]:[18,30,44]);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,[18,30,44]);
   pot(ctx,80,280,50,by,alu?"#D7DBE0":mix(C.metal,C.hot,.75),{bubbles:alu?0:6,hot:alu?0:.9});
   const mag=alu?rr(300,gy-12,24,12,3):rr(280,96,12,24,3); emboss(ctx,mag,C.red,2);
   callout(ctx,"Imán",alu?312:318,alu?110:62,alu?312:290,alu?gy-12:96);
@@ -331,7 +331,7 @@ K.bind("sl-eddy",updEddy); K.onShow["s-eddy"]=updEddy;
 const isAlu=K.toggle("tg-pan",["Cambiar por aluminio","Cambiar por acero"],()=>updPan());
 function updPan(){ const alu=isAlu(); drawPan(document.getElementById("cv-pan"),alu);
   document.getElementById("tx-pan").textContent = alu
-    ? "Olla de aluminio: el imán se cae. El campo atraviesa el fondo, la corriente pasa fácilmente y da poco calor. La placa entenderá que no hay nada que calentar."
+    ? "Olla de aluminio: el imán se cae. La corriente pasa fácilmente por el fondo, así que da poco calor. La placa entenderá que no hay nada que calentar."
     : "Olla de acero: el imán se pega. El campo se concentra en la superficie del fondo y las corrientes de esa capa fina lo calientan rápido."; }
 K.hot("cv-pan",[{x:62,y:44,w:268,h:120,tap:()=>document.getElementById("tg-pan").click(),hides:["tg-pan"],hint:"Toca la olla para cambiarla"}]);
 K.onShow["s-pan"]=updPan;

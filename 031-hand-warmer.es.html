@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">El líquido se convierte en cristales y al hacerlo suelta calor</button>
     <button class="opt" data-i="2">El líquido reacciona químicamente con el metal y se calienta</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de los cristales.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -52,8 +52,8 @@
 <section id="s-crystal" hidden>
   <h2>Los cristales sueltan calor</h2>
   <p>Para disolver los cristales de acetato de sodio hubo que darles calor. Cuando los cristales vuelven a formarse, ese mismo calor regresa. Del mismo modo, el agua suelta calor al congelarse.</p>
-  <p>La formación de cristales se llama cristalización. Los cristales crecen desde la chapita y en pocos segundos llenan la bolsita.</p>
-  <p>Los cristales de acetato de sodio con agua atrapada dentro se funden a unos 58 °C. La mezcla de la bolsita solidifica y se funde un poco más abajo, a unos 54 °C. Hasta ahí se calienta el líquido y así se mantiene mientras crecen los cristales. Más no puede, porque a mayor temperatura los cristales no crecerían.</p>
+  <p>La formación de cristales se llama cristalización. Los cristales empiezan a crecer desde la chapita en pocos segundos y luego se extienden por toda la bolsita.</p>
+  <p>El límite está en unos 54 °C: por debajo los cristales crecen y por encima se funden. Así que el líquido se calienta hasta esa temperatura y la mantiene mientras crecen los cristales. Más caliente no puede estar, porque entonces los cristales no crecerían.</p>
   <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El calor lo da el líquido que cristaliza. Mueve el control y mira cómo ocurre." data-no="Tu respuesta: «{typ}». No es eso: al doblarla hay muy poco roce y el metal no reacciona con el líquido. El calor lo da el líquido que se convierte en cristales."></div>
   <div class="card"><canvas id="cv-crystal" data-h="0.8" aria-label="Los cristales crecen desde la chapita y el termómetro muestra cómo sube la temperatura"></canvas></div>
   <div class="center"><span class="readout" id="ro-crystal">Antes del clic · 20 °C</span></div>
@@ -82,6 +82,7 @@
   <input type="range" id="sl-reset" min="20" max="100" step="1" value="20" aria-label="Temperatura del agua de la olla">
   <div class="scale"><span>20 °C</span><span>60 °C</span><span>100 °C</span></div>
   <p class="sub" id="tx-reset" style="margin-top:12px;min-height:5em"></p>
+  <p>También hay calentadores de un solo uso con polvo de hierro. Dan calor porque el hierro se oxida, y para eso necesita el oxígeno del aire. Por eso esperan en un envoltorio hermético.</p>
   <details><summary>Más a fondo: calentadores de un solo uso</summary><div>
     <p>Los calentadores de un solo uso funcionan de otra manera. Dentro llevan, entre otras cosas, polvo de hierro y sal. Al abrir el envase, el oxígeno del aire va oxidando poco a poco el hierro, como cuando se forma herrumbre. Eso también suelta calor.</p>
     <p>Ese calentador tarda más en calentarse, pero a cambio dura varias horas. En casa no puedes volver a convertir el óxido en hierro, así que solo sirve una vez.</p>
@@ -182,7 +183,7 @@
   <details><summary>Fuentes</summary><div class="note">
     <p>Calentadores reutilizables con acetato de sodio; de un solo uso con hierro y sal, oxidación con el oxígeno del aire, calientan muchas horas: https://en.wikipedia.org/wiki/Hand_warmer</p>
     <p>El calentador alcanza unos 54 °C: https://www.sciencefocus.com/science/how-do-re-usable-hand-warmers-work</p>
-    <p>Al doblar la chapita se liberan cristalitos que actúan de semillas; cristalización en segundos; recarga de unos minutos en agua hirviendo: https://en.wikipedia.org/wiki/Heating_pad</p>
+    <p>Al doblar la chapita se liberan cristalitos que actúan de semillas; la cristalización empieza en segundos; recarga de unos minutos en agua hirviendo: https://en.wikipedia.org/wiki/Heating_pad</p>
     <p>Acetato de sodio: el trihidrato se funde a unos 58 °C, disolución sobreenfriada en calentadores, recarga en agua hirviendo, aditivo E262: https://en.wikipedia.org/wiki/Sodium_acetate; diacetato de sodio (E262) y el sabor a sal y vinagre: https://en.wikipedia.org/wiki/Sodium_diacetate</p>
     <p>Sobreenfriamiento y cristalización a partir de un germen: https://en.wikipedia.org/wiki/Supercooling; https://en.wikipedia.org/wiki/Nucleation</p>
     <p>La cristalización suelta calor (calor de cambio de estado): https://en.wikipedia.org/wiki/Latent_heat; la mezcla de la bolsita solidifica a unos 54 °C y por encima vuelve a fundirse (demostración del BCIT): https://commons.bcit.ca/physics-resources/physics-demonstration-manual/thermodynamics-and-fluid-dynamics/dht26-latent-heat-of-fusion-in-supersaturated-sodium-acetate/</p>
@@ -200,7 +201,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
 const LIQ="#CFE3F2", LIQ2="#E3EFF8", CRY="#F7F8FA", FOIL="#B9C9D8", WARM="#E07A3C";
 // woreczek z płynem; f = wypełnienie kryształami 0..1 od punktu (dx,dy)
-function pouch(ctx,x,y,w,h,f,dx,dy,col){ const P=rr(x,y,w,h,26);
+function pouch(ctx,x,y,w,h,f,dx,dy,col,plain){ const P=rr(x,y,w,h,26);
   emboss(ctx,P,col||FOIL,5);
   ctx.save(); ctx.clip(rr(x+8,y+8,w-16,h-16,20));
   ctx.fillStyle=LIQ; ctx.fillRect(x,y,w,h);
@@ -209,7 +210,7 @@ function pouch(ctx,x,y,w,h,f,dx,dy,col){ const P=rr(x,y,w,h,26);
     ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.fillStyle=CRY; ctx.fill();
     // igły kryształów
     ctx.strokeStyle="rgba(160,175,195,.55)"; ctx.lineWidth=1.3;
-    for(let k=0;k<70;k++){ const a=k*2.399, r=(k%7+1)/8*R; if(r>R) continue; const cx=dx+r*Math.cos(a), cy=dy+r*Math.sin(a);
+    if(!plain) for(let k=0;k<70;k++){ const a=k*2.399, r=(k%7+1)/8*R; if(r>R) continue; const cx=dx+r*Math.cos(a), cy=dy+r*Math.sin(a);
       for(let j=0;j<3;j++){ const b=a+j*2.09; ctx.beginPath(); ctx.moveTo(cx-6*Math.cos(b),cy-6*Math.sin(b)); ctx.lineTo(cx+6*Math.cos(b),cy+6*Math.sin(b)); ctx.stroke(); } }
     ctx.strokeStyle="rgba(90,139,200,.6)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(dx,dy,R,0,7); ctx.stroke(); }
   ctx.restore(); }
@@ -224,11 +225,11 @@ function thermo(ctx,x,y0,y1,t,tmin,tmax,label){ inset(ctx,x-8,y1-6,16,y0-y1+12,8
 // ---------- haczyk ----------
 let hookP=0, hookRaf=0;
 function drawHook(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=smooth(p);
-  pouch(ctx,50,26,220,190,f,110,90);
+  pouch(ctx,50,26,220,190,f,110,90,0,true);
   disc(ctx,110,90,18,p>0);
   const t=Math.round(lerp(20,54,smooth(p*1.3)));
   thermo(ctx,316,190,56,t,0,70,t+" °C");
-  if(p==0) callout(ctx,"Chapita",186,236,116,108); else text(ctx,p<1?"Crecen cristales…":"Caliente y duro",160,240,{size:13,weight:700,align:"center",color:WARM});
+  if(p==0) callout(ctx,"Chapita",186,236,116,108); else text(ctx,p<1?"Algo está pasando…":"Caliente y duro",160,240,{size:13,weight:700,align:"center",color:WARM});
 }
 function animHook(target){ cancelAnimationFrame(hookRaf); const cv=$("cv-hook");
   if(target==0||K.reduced()||$("s-hook").hidden){ hookP=target; drawHook(cv,hookP); return; }

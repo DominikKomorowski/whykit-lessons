@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Un motor pequeño bajo el brazo que hace girar su eje</button>
     <button class="opt" data-i="2">El agua que sale inclinada por los agujeros del brazo</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del brazo.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -71,7 +71,7 @@
 
 <section id="s-clean" hidden>
   <h2>Enzimas en vez de frotar</h2>
-  <p>El detergente de lavavajillas es muy alcalino, es decir, lo contrario de un ácido. Un ácido es, por ejemplo, el vinagre. Estos productos disuelven bien la grasa.</p>
+  <p>El detergente de lavavajillas es muy alcalino. Lo alcalino es lo contrario de un ácido como el vinagre. Los productos alcalinos disuelven bien la grasa.</p>
   <p>También lleva enzimas: moléculas que aceleran la descomposición de otras. La proteasa corta las proteínas, como las del huevo. La amilasa corta el almidón, como el de la pasta. El agua arrastra fácilmente los trocitos.</p>
   <p>A las enzimas les gusta el calor, pero sin pasarse. Al subir la temperatura, primero trabajan más deprisa; en agua demasiado caliente se estropean. Con detergentes con enzimas, el agua suele estar a unos 50–55 °C.</p>
   <div class="card"><canvas id="cv-clean" data-h="0.98" aria-label="Plato con restos de huevo y pasta y gráfico del trabajo de las enzimas según la temperatura"></canvas></div>
@@ -378,7 +378,7 @@ function updArm(){ const deg=+$("sl-arm").value, m=Math.abs(deg);
   const dirTx=deg>0?"como las agujas del reloj (visto desde arriba)":"al revés que las agujas del reloj (visto desde arriba)";
   $("tx-arm").textContent = spin==0 ? "Las boquillas apuntan hacia arriba. El agua solo las empuja hacia abajo, no de lado, así que el brazo no gira."
     : spin==1 ? `Poca inclinación: el agua sale un poco de lado y el retroceso empuja flojo las boquillas en sentido contrario. El brazo gira despacio, ${dirTx}.`
-    : `Mucha inclinación: más chorro sale de lado, así que el retroceso empuja más fuerte. El brazo gira rápido, ${dirTx}.`;
+    : `Más inclinación: el agua sale más de lado, así que el retroceso empuja más fuerte. El brazo gira rápido, ${dirTx}.`;
   if(K.reduced()||$("s-arm").hidden) drawArm(); }
 K.hot("cv-arm",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-arm",axis:"x"},hides:["sl-arm"],hint:"Desliza a un lado para inclinar las boquillas"}]);
 K.bind("sl-arm",updArm);
@@ -399,7 +399,7 @@ function drawClean(T){ const ctx=setup("cv-clean"); if(!ctx) return; const e=act
   ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.lineCap="round";
   for(const [x,y,a] of [[104,66,.4],[114,82,-.3],[82,122,.9],[50,86,1.4]]){ ctx.beginPath(); ctx.moveTo(x-10*Math.cos(a),y-10*Math.sin(a)); ctx.lineTo(x+10*Math.cos(a),y+10*Math.sin(a)); ctx.stroke(); }
   ctx.restore();
-  text(ctx,"El plato tras el lavado",86,170,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Solo las enzimas",86,170,{size:12.5,align:"center",color:C.sub});
   // legenda
   ctx.fillStyle=EGG; ctx.fill(circ(184,48,6)); text(ctx,"Proteína (p. ej. huevo)",196,48,{size:12.5,weight:700});
   text(ctx,"la corta la proteasa",196,66,{size:12.5,color:C.sub});
@@ -423,7 +423,7 @@ function updClean(){ const T=+$("sl-clean").value, e=act(T); $("ro-clean").textC
   $("tx-clean").textContent=[
     "Demasiado fría. Las enzimas trabajan despacio, así que los restos de huevo y pasta salen mal.",
     "Calor en su punto. Las enzimas cortan deprisa proteínas y almidón en trocitos que el agua arrastra.",
-    "Muy caliente. Las enzimas se estropean antes y dejan de actuar, así que ayudan menos."][k]; }
+    "Muy caliente. Las enzimas se estropean antes y dejan de actuar, así que ayudan menos. Entonces la suciedad la disuelven sobre todo el agua caliente y el detergente alcalino."][k]; }
 K.hot("cv-clean",[{x:0,y:0,w:360,h:353,drag:{slider:"sl-clean",axis:"x"},hides:["sl-clean"],hint:"Desliza a un lado: temperatura del agua"}]);
 K.bind("sl-clean",updClean); K.onShow["s-clean"]=updClean;
 

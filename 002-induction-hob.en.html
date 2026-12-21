@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">In the bottom of the pot itself, where current flows</button>
     <button class="opt" data-i="2">In the glass, which heats up from underneath</button>
   </div>
-  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it when we get to the currents in the pot’s base.</p>
+  <p class="note guess-note" hidden>I’ll remember your guess. We’ll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -278,7 +278,7 @@ function drawEddy(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=p/100, gy
 // ---------- stal czy aluminium ----------
 function drawPan(cv,alu){ const ctx=setup(cv); if(!ctx) return; const gy=166, cy=202, by=150;
   status(ctx, alu?"Cooktop not heating":"Base is heating", alu?C.bad:C.ok);
-  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,alu?[22,40,62]:[18,30,44]);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,[18,30,44]);
   pot(ctx,80,280,50,by,alu?"#D7DBE0":mix(C.metal,C.hot,.75),{bubbles:alu?0:6,hot:alu?0:.9});
   const mag=alu?rr(300,gy-12,24,12,3):rr(280,96,12,24,3); emboss(ctx,mag,C.red,2);
   callout(ctx,"Magnet",alu?312:318,alu?110:62,alu?312:290,alu?gy-12:96);
@@ -331,7 +331,7 @@ K.bind("sl-eddy",updEddy); K.onShow["s-eddy"]=updEddy;
 const isAlu=K.toggle("tg-pan",["Switch to aluminum","Switch to steel"],()=>updPan());
 function updPan(){ const alu=isAlu(); drawPan(document.getElementById("cv-pan"),alu);
   document.getElementById("tx-pan").textContent = alu
-    ? "Aluminum pot: the magnet falls off. The field passes through the base, current flows in it easily and produces little heat. The cooktop decides there’s nothing to heat."
+    ? "Aluminum pot: the magnet falls off. Current flows easily in the base, so it produces little heat. The cooktop decides there’s nothing to heat."
     : "Steel pot: the magnet sticks. The field concentrates at the surface of the base, and eddy currents in a thin layer heat it quickly."; }
 K.hot("cv-pan",[{x:62,y:44,w:268,h:120,tap:()=>document.getElementById("tg-pan").click(),hides:["tg-pan"],hint:"Tap the pot to swap it"}]);
 K.onShow["s-pan"]=updPan;

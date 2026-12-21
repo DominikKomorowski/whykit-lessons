@@ -31,7 +31,7 @@
     <button class="opt">Ein Stück Kristall, das in festem Takt schwingt</button>
     <button class="opt">Ein kleiner Motor, der gleichmäßig dreht</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Schwingungen des Kristalls darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -333,7 +333,7 @@ function updDiv(){ const n=+document.getElementById("sl-div").value, f=F0/Math.p
   if(n!=lastDiv) haptic(n==15?"success":"selection"); lastDiv=n;
   document.getElementById("tx-div").textContent = n==0
     ? "Ohne Teilen: 32 768 Impulse pro Sekunde. So schnell kann kein Zeiger springen. Tippe auf ein Flipflop, um das Teilen einzuschalten."
-    : n<15 ? `Nach ${n} ${n==1?"Teilung":"Teilungen"} bleiben ${fmtN(f)} ${f==2?"Impulse":"Impulse"} pro Sekunde. Jedes Flipflop lässt jeden zweiten Impuls durch.`
+    : n<15 ? `Nach ${n} ${n==1?"Teilung":"Teilungen"} bleiben ${fmtN(f)} Impulse pro Sekunde. Jedes Flipflop lässt jeden zweiten Impuls durch.`
     : "Fünfzehn Teilungen: genau 1 Impuls pro Sekunde. Dieser Impuls bewegt den Motor des Zeigers."; }
 K.hot("cv-div",Array.from({length:15},(_,i)=>({hides:i==0?["sl-div"]:[],hint:i==0?"Tippe auf Flipflops":undefined,x:DV.x0+(i%5)*DV.dx-3,y:DV.y0+Math.floor(i/5)*DV.dy-5,w:DV.dx,h:DV.dy,tap:()=>{ const sl=document.getElementById("sl-div"), k=i+1; sl.value=+sl.value==k?k-1:k; sl.dispatchEvent(new Event("input")); }})));
 K.bind("sl-div",updDiv); K.onShow["s-divide"]=updDiv;

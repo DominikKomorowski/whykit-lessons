@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">It flies through space together with the Earth</button>
     <button class="opt" data-i="2">It's so far away that you can't see it move</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the Earth's axis.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -54,7 +54,7 @@
   <h2>Its height shows where you are</h2>
   <p>At the North Pole the North Star shines straight overhead. The further south you go, the lower it sits. At the equator it's right by the horizon, and south of the equator you usually can't see it at all.</p>
   <p>Its height above the horizon is almost exactly your latitude. That's the number that says how far you are from the equator: 0° at the equator, 90° at the pole. Sailors of old measured it just like that.</p>
-  <p>The North Star is enormously far away. So from anywhere you look at it in the same direction: the yellow arrow is always parallel to the Earth's axis.</p>
+  <p>The North Star is enormously far away, so the yellow arrow always points to it the same way: in the same direction as the Earth's axis. What changes is your horizon (the green line), because you're standing on a globe.</p>
   <div class="card"><canvas id="cv-lat" data-h="0.82" aria-label="An observer on Earth and the angle at which they see the North Star"></canvas></div>
   <div class="center"><span class="readout" id="ro-lat">Latitude: 52°</span></div>
   <input type="range" id="sl-lat" min="0" max="90" step="1" value="52" aria-label="Latitude">
@@ -66,7 +66,7 @@
 <section id="s-find" hidden>
   <h2>How to find it</h2>
   <p>Surprisingly, the North Star isn't the brightest. Nearly fifty stars outshine it. You need to know where to look.</p>
-  <p>Find the Plough: seven bright stars shaped like a saucepan. Take the two stars on the side of the pan opposite the handle. Draw a line from the lower one through the upper one and carry on, out of the open top of the pan. After about five times that distance you'll reach the North Star.</p>
+  <p>Find the Plough: seven bright stars shaped like a saucepan. Take the two stars on the side of the pan opposite the handle. Draw a line from the lower one through the upper one and carry on, out of the open top of the pan. After about five times that distance you'll reach the North Star. Once you've found it, you're looking north.</p>
   <div class="card"><canvas id="cv-find" data-h="0.86" aria-label="The Plough and a line from two of its stars to the North Star"></canvas></div>
   <button class="chip" id="tg-find" aria-pressed="false">Show the way</button>
   <p class="note">The Plough circles the North Star too, so it can appear turned round. The line trick always works the same way.</p>
@@ -174,7 +174,7 @@
   <h3>Remember</h3>
   <ul class="remember">
     <li>The stars move across the sky because the Earth turns.</li>
-    <li>The North Star is almost in line with the Earth's axis, so it stays put.</li>
+    <li>The North Star is almost in line with the Earth's axis, so it stays put and shows you north.</li>
     <li>Its height above the horizon is roughly your latitude. South of the equator you usually can't see it.</li>
     <li>It isn't the brightest. Two stars of the Plough lead you to it.</li>
     <li>The Earth's axis slowly wobbles (one circle takes about 26,000 years), so one day another star will mark north.</li>
@@ -264,7 +264,7 @@ slide("s-wobble","cv-wobble","wobble","Swipe sideways: millennia pass",(ctx,y)=>
   const a=ang(y); ctx.strokeStyle=GOLD; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)); ctx.stroke(); dot(ctx,cx+R*Math.cos(a),cy+R*Math.sin(a),6,"#FFFFFF");
   for(const [n,yy,d] of OB){ const b=ang(yy), x=cx+(R+d)*Math.cos(b), z=cy+(R+d)*Math.sin(b), nr=near(n,y); star(ctx,x,z,nr?11:8,nr?GOLD:STAR); const tx=n=="North Star"?[x+16,z-10,"left"]:n=="Thuban"?[x+12,z-14,"left"]:[x-16,z,"right"]; text(ctx,n,tx[0],tx[1],{size:13,weight:800,align:tx[2],color:nr?GOLD:STAR}); }
   dot(ctx,cx,cy,4,C.accent); ctx.restore(); text(ctx,"Earth's axis aims here",338,312,{size:12,align:"right",color:"#FFFFFF"}); dot(ctx,206,312,5,"#FFFFFF");
-},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 BC":-y+" BC"):String(y); return ["Year "+yr,!n?"The axis points between these stars. None of them marks north as well as the North Star does today.":n[0]=="North Star"?"In these centuries the axis aims close to the North Star. It will be closest around 2100.":n[0]=="Thuban"?(y==-2500?"Around then, Egyptians were starting to build pyramids. ":"")+"Thuban, a fainter star than the North Star, marked north.":"Vega, one of the brightest stars in the sky, will mark north. But it won't be as close to the axis as the North Star is today.",n?n[0]:"-"]; });
+},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 BC":-y+" BC"):String(y); return ["Year "+yr,!n?"The axis points between these stars. None of them marks north as well as the North Star does today.":n[0]=="North Star"?"In these centuries the axis aims close to the North Star. It will be closest around 2100.":n[0]=="Thuban"?(y==-2500?"Egypt's oldest pyramids were already standing by then. ":"")+"Thuban, a fainter star than the North Star, marked north.":"Vega, one of the brightest stars in the sky, will mark north. But it won't be as close to the axis as the North Star is today.",n?n[0]:"-"]; });
 
 K.start();
 </script>

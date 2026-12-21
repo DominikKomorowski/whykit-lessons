@@ -51,7 +51,7 @@
 <section id="s-panes" hidden>
   <h2>Tres cristales, no uno</h2>
   <p>La ventanilla parece de un solo cristal, pero suele tener tres. El exterior es el principal y es el que aguanta la presión. El del medio es de reserva.</p>
-  <p>El tercero, del lado del asiento, es fino. Protege a los otros de arañazos y de dedos curiosos. El agujero está en el cristal del medio.</p>
+  <p>El tercero, del lado del asiento, es fino. No es hermético, así que el aire de la cabina pasa detrás de él. Protege a los otros de arañazos y de dedos curiosos. El agujero está en el cristal del medio.</p>
   <div class="card"><canvas id="cv-panes" data-h="0.86" aria-label="Ventanilla en corte: tres cristales, con el agujero en el del medio"></canvas></div>
   <div class="center"><span class="readout" id="ro-pane">Cristal exterior</span></div>
   <input type="range" id="sl-pane" min="1" max="3" step="1" value="1" aria-label="Qué cristal">
@@ -63,9 +63,9 @@
 <section id="s-load" hidden>
   <h2>El agujero decide qué cristal aguanta</h2>
   <p>Por el agujero, el aire de la cabina pasa al hueco entre el cristal del medio y el exterior. A los dos lados del cristal del medio hay entonces la misma presión, así que nada lo empuja.</p>
-  <p>Todo el empuje lo soporta el cristal exterior. El del medio descansa y espera. Si el exterior se raja, el del medio aguanta la presión él solo.</p>
+  <p>Todo el empuje lo soporta el cristal exterior. El del medio descansa y espera. Si el exterior se raja, el del medio asume la presión.</p>
   <p>El aire no se escapa del avión por el agujero, porque el cristal exterior está entero y bien sellado.</p>
-  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El agujero iguala la presión entre los cristales. Así todo el empuje lo soporta el cristal exterior." data-no="Tu respuesta: «{typ}». No es eso. El agujero no comunica la cabina con el exterior, y los cristales soportan el frío sin él. Se trata de a qué cristal empuja el aire."></div>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El agujero iguala la presión entre los cristales. Así todo el empuje lo soporta el cristal exterior." data-no="Tu respuesta: «{typ}». No es eso. El agujero no comunica la cabina con el exterior, y con el frío el cristal se encoge igual con agujero o sin él. Se trata de a qué cristal empuja el aire."></div>
   <div class="card"><canvas id="cv-load" data-h="0.86" aria-label="Corte de la ventanilla sin y con agujero: las flechas muestran qué cristal soporta el empuje"></canvas></div>
   <button class="chip" id="tg-load" aria-pressed="false">Haz un agujero</button>
   <button class="btn primary next">Seguir</button>
@@ -78,7 +78,7 @@
   <div class="card"><canvas id="cv-fog" data-h="0.8" aria-label="Vista por la ventanilla: empañada sin agujero y clara con agujero"></canvas></div>
   <button class="chip" id="tg-fog" aria-pressed="false">Añade agujero</button>
   <details><summary>Más a fondo: ¿por qué estas ventanillas son redondeadas?</summary><div>
-  <p>En las esquinas afiladas la fuerza se concentra en un punto y el metal se agrieta antes. Se aprendió en los años 50, tras los accidentes de uno de los primeros aviones a reacción. Los bordes redondeados reparten mejor la fuerza.</p>
+  <p>En las esquinas de cualquier abertura del fuselaje la fuerza se concentra y el metal se agrieta antes. Lo mostraron en los años 50 los accidentes del reactor Comet: el fuselaje se rompió en la esquina de una abertura cuadrada para la antena, no en una ventanilla de pasajeros. Los bordes redondeados reparten mejor la fuerza.</p>
   </div></details>
   <button class="btn primary next">Seguir</button>
 </section>
@@ -177,7 +177,7 @@
     <p>Escarcha en el agujero: https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433; https://thepointsguy.com/news/what-are-airplane-windows-made-of/</p>
     <p>Presión en la cabina y altitud de cabina: https://en.wikipedia.org/wiki/Cabin_pressurization</p>
     <p>Presión y temperatura a distintas alturas: https://en.wikipedia.org/wiki/International_Standard_Atmosphere</p>
-    <p>Ventanillas redondeadas y grietas en las esquinas: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
+    <p>Comet: grieta en la abertura de la antena, no en una ventanilla: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
   </div></details>
   <button class="btn primary" id="finish">Volver a Howbit</button>
 </section>

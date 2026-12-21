@@ -26,11 +26,11 @@
   <h2>Was meinst du?</h2>
   <p>Du klickst am Schalthebel am Lenker und die Kette wandert hinten auf ein anderes Ritzel. Was bringt sie dorthin?</p>
   <div id="q-guess" data-correct="1">
-    <button class="opt" data-i="0">Die Ritzel verschieben sich seitlich unter der Kette</button>
-    <button class="opt" data-i="1">Das Schaltwerk (unter den Ritzeln) drückt die Kette zur Seite, die Zähne greifen sie</button>
-    <button class="opt" data-i="2">Die Kette öffnet sich und schließt sich auf einem anderen Ritzel</button>
+    <button class="opt" data-i="0">Die Ritzel schieben sich seitlich unter die Kette</button>
+    <button class="opt" data-i="1">Etwas darunter drückt die Kette zur Seite</button>
+    <button class="opt" data-i="2">Die Kette öffnet sich und schließt sich woanders wieder</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Schaltwerk selbst darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -63,6 +63,7 @@
   <h2>Das Schaltwerk schiebt den Käfig seitlich</h2>
   <p>Unter den Ritzeln hängt das Schaltwerk. Sein Herzstück ist ein Parallelogramm: vier Seiten mit Gelenken, bei denen die gegenüberliegenden immer parallel bleiben. So wandert der Käfig mit seinen zwei Röllchen zur Seite, ohne zu kippen.</p>
   <p>Der Zug vom Schalthebel zieht den Käfig zu den großen Ritzeln. Eine Feder zieht ihn zurück zu den kleinen.</p>
+  <p class="sub">Hier schaust du von hinten auf das Fahrrad: Jeder Balken ist ein Ritzel, von der Kante gesehen.</p>
   <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Das Schaltwerk führt die laufende Kette zur Seite, die Zähne übernehmen sie von selbst. Probier es mit dem Regler." data-no="Dein Tipp: „{typ}“. Die Ritzel bleiben, wo sie sind, und die Kette öffnet sich nicht. Der Käfig schiebt die laufende Kette zur Seite. Probier es mit dem Regler."></div>
   <div class="card"><canvas id="cv-shift" data-h="0.86" aria-label="Blick von hinten: Ritzel, Parallelogramm des Schaltwerks und Käfig mit Röllchen"></canvas></div>
   <div class="center"><span class="readout" id="ro-shift">Zugspannung: 0%</span></div>
@@ -79,13 +80,13 @@
 <section id="s-slack" hidden>
   <h2>Der Käfig spannt die Kette</h2>
   <p>Die Kette ist immer gleich lang. Ein großes Ritzel hinten braucht mehr Glieder als ein kleines. Die übrige Kette muss irgendwohin.</p>
-  <p>Darum kümmert sich der Käfig. Eine Feder dreht ihn nach hinten, die Kette zieht ihn nach vorne. Das untere Röllchen, die Spannrolle, hält die Kette in jedem Gang straff.</p>
+  <p>Darum kümmert sich der Käfig. Eine zweite, eigene Feder dreht ihn nach hinten, die Kette zieht ihn nach vorne. Das untere Röllchen, die Spannrolle, hält die Kette in jedem Gang straff.</p>
   <div class="card"><canvas id="cv-slack" data-h="0.72" aria-label="Antrieb von der Seite: Der Käfig des Schaltwerks dreht sich, wenn das Ritzel wechselt"></canvas></div>
   <div class="center"><span class="readout" id="ro-slack">Hinten: 34 Zähne</span></div>
   <input type="range" id="sl-slack" min="0" max="8" value="0" step="1" aria-label="Wahl des hinteren Ritzels">
   <div class="scale"><span>34 Zähne</span><span>20 Zähne</span><span>11 Zähne</span></div>
   <button class="chip" id="tg-spring" aria-pressed="false">Feder ausschalten</button>
-  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Dreh den Käfig unter den Ritzeln mit dem Finger und sieh, was die Kette macht.</p>
+  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Wisch mit dem Finger über die Ritzel und sieh, was Käfig und Kette machen.</p>
   <button class="btn primary next">Weiter</button>
 </section>
 
@@ -188,7 +189,7 @@
   </ul>
   <details><summary>Quellen</summary><div class="note">
     <p>Übersetzung (Zähne vorne und hinten), Entfaltung, leichter Gang bergauf: en.wikipedia.org/wiki/Bicycle_gearing</p>
-    <p>Aufbau des Schaltwerks (Parallelogramm, Zug, Feder, Röllchen im Käfig, Kettenspannung), Schalten nur beim Treten, Tour de France 1937: en.wikipedia.org/wiki/Derailleur_gears</p>
+    <p>Aufbau des Schaltwerks (Parallelogramm, Zug, Feder, Röllchen im Käfig, Kettenspannung), Schalten nur beim Treten, Tour de France 1937: en.wikipedia.org/wiki/Derailleur_gears; https://www.parktool.com/en-us/blog/repair-help/how-a-rear-derailleur-works</p>
     <p>Die Feder zieht den Käfig in die eine Richtung, der Zug in die andere: sheldonbrown.com/gloss_l.html (Stichwort „Low Normal“)</p>
     <p>Radumfang 700×28C (2136 mm): sheldonbrown.com/cyclecomputer-calibration.html</p>
     <p>9-fach-Kassette 11–34 (11-13-15-17-20-23-26-30-34): bike-components.de/en/Shimano/XT-CS-M770-9-speed-Cassette-p16322/</p>
@@ -222,7 +223,7 @@ function gearPath(cx,cy,N,r,rot){ const p=new Path2D(), w=2*Math.PI/N;
   p.closePath(); return p; }
 
 // rysuje napęd w pasie 0..255; zwraca kąt wózka i zwis
-function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
+function drawSide(ctx,ci,{phase=0,spring=true,labels=true,plain=false}={}){
   const n=COGS[ci], free=solveTh(n), th=spring?free:Math.max(free,0), {r,J,T}=cagePts(n,th);
   const slack=Math.max(0,L0-chainLen(n,th));
   // rama: tylny widelec
@@ -254,7 +255,7 @@ function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
   emboss(ctx,rr(px-11,py-4,22,8,3),C.ink,1.5);
   if(labels){ callout(ctx,"Hinten: "+teeth(n),92,16,RC.x,RC.y-RAD(34)-6);
     callout(ctx,"Vorne: "+teeth(FRONT),268,16,FC.x,FC.y-RF-5);
-    callout(ctx,"Käfig",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
+    if(!plain) callout(ctx,"Käfig",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
   return {th,slack}; }
 
 // ---------- ekran: przełożenie ----------
@@ -317,7 +318,7 @@ function drawShift(cv,p){ const ctx=setup(cv); if(!ctx) return;
 
 // ---------- haczyk ----------
 let hookRaf=0;
-function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph}); }
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph,plain:true}); }
 K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
   const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
   drawHook(cv,0); if(!K.reduced()) hookRaf=requestAnimationFrame(loop); };
@@ -355,10 +356,10 @@ function updSlack(){ const ci=+slK.value, n=COGS[ci], off=springOff(); document.
   const r=drawSide(ctx,ci,{spring:!off});
   const deg=Math.round(r.th*180/Math.PI);
   document.getElementById("tx-slack").textContent = off
-    ? (r.slack>1 ? "Ohne Feder nimmt niemand die übrige Kette auf. Beim kleinen Ritzel hängt sie durch und kann abspringen." : "Beim großen Ritzel zieht die Kette selbst den Käfig nach vorne, darum ist sie noch straff. Dreh den Käfig mit dem Finger nach hinten.")
+    ? (r.slack>1 ? "Ohne Feder nimmt niemand die übrige Kette auf. Beim kleinen Ritzel hängt sie durch und kann abspringen." : "Beim großen Ritzel zieht die Kette selbst den Käfig nach vorne, darum ist sie noch straff. Wähl ein kleineres Ritzel und sieh, was passiert.")
     : deg>=0 ? "Das große Ritzel braucht viel Kette. Der Käfig dreht sich nach vorne und gibt die Reserve ab."
     : "Das kleine Ritzel braucht wenig Kette. Die Feder dreht den Käfig nach hinten, und das untere Röllchen nimmt den Rest auf."; }
-K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Wisch über die Ritzel"},{x:30,y:132,w:140,h:112,drag:{slider:"sl-slack",axis:"rot",cx:98,cy:163,a0:40,a1:140},tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Dreh den Käfig, tippe: Feder"}]);
+K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Wisch über die Ritzel"},{x:30,y:132,w:140,h:112,tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Tippe auf den Käfig: Feder"}]);
 K.bind("sl-slack",updSlack); K.onShow["s-slack"]=updSlack;
 
 K.start();

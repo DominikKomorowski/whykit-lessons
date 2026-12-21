@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Viaja por el espacio junto con la Tierra</button>
     <button class="opt" data-i="2">Está tan lejos que no se ve cómo se mueve</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del eje de la Tierra.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -54,7 +54,7 @@
   <h2>Su altura delata dónde estás</h2>
   <p>En el Polo Norte la Polar brilla justo encima. Cuanto más al sur, más baja está. En el ecuador queda a ras del horizonte, y más allá normalmente ya no se ve.</p>
   <p>Su altura sobre el horizonte es casi exactamente la latitud. Es el número que dice a qué distancia estás del ecuador: 0° en el ecuador, 90° en el polo. Así la medían los antiguos navegantes.</p>
-  <p>La Polar está lejísimos. Por eso desde cualquier lugar la miras en la misma dirección: la flecha amarilla siempre es paralela al eje de la Tierra.</p>
+  <p>La Polar está lejísimos, así que la flecha amarilla apunta hacia ella siempre igual: en la misma dirección que el eje terrestre. Lo que cambia es tu horizonte (la línea verde), porque estás sobre una esfera.</p>
   <div class="card"><canvas id="cv-lat" data-h="0.82" aria-label="Un observador en la Tierra y el ángulo con el que ve la Estrella Polar"></canvas></div>
   <div class="center"><span class="readout" id="ro-lat">Latitud: 52°</span></div>
   <input type="range" id="sl-lat" min="0" max="90" step="1" value="52" aria-label="Latitud">
@@ -66,7 +66,7 @@
 <section id="s-find" hidden>
   <h2>Cómo encontrarla</h2>
   <p>Aunque mucha gente lo cree, la Polar no es la más brillante. Casi cincuenta estrellas brillan más. Hay que saber dónde mirar.</p>
-  <p>Busca el Carro de la Osa Mayor: siete estrellas brillantes en forma de cazo. Toma las dos estrellas del lado del cazo opuesto al mango. Traza una línea desde la de abajo hasta la de arriba y sigue, hacia donde el cazo está abierto. Tras unas cinco veces esa distancia llegarás a la Polar.</p>
+  <p>Busca el Carro de la Osa Mayor: siete estrellas brillantes en forma de cazo. Toma las dos estrellas del lado del cazo opuesto al mango. Traza una línea desde la de abajo hasta la de arriba y sigue, hacia donde el cazo está abierto. Tras unas cinco veces esa distancia llegarás a la Polar. Cuando la encuentres, estarás mirando al norte.</p>
   <div class="card"><canvas id="cv-find" data-h="0.86" aria-label="El Carro de la Osa Mayor y una línea desde dos de sus estrellas hasta la Polar"></canvas></div>
   <button class="chip" id="tg-find" aria-pressed="false">Ver camino</button>
   <p class="note">La Osa Mayor también gira alrededor de la Polar, así que a veces se ve girada. El truco de la línea funciona siempre igual.</p>
@@ -174,7 +174,7 @@
   <h3>Recuerda</h3>
   <ul class="remember">
     <li>Las estrellas se mueven por el cielo porque la Tierra gira.</li>
-    <li>La Polar está casi en la prolongación del eje terrestre, por eso no se mueve.</li>
+    <li>La Polar está casi en la prolongación del eje terrestre, por eso no se mueve y señala el norte.</li>
     <li>Su altura sobre el horizonte es más o menos la latitud. Al sur del ecuador normalmente no se ve.</li>
     <li>No es la más brillante. Dos estrellas de la Osa Mayor llevan hasta ella.</li>
     <li>El eje de la Tierra se tambalea despacio (un círculo dura unos 26.000 años), así que algún día otra estrella señalará el norte.</li>
@@ -264,7 +264,7 @@ slide("s-wobble","cv-wobble","wobble","Desliza de lado: pasan milenios",(ctx,y)=
   const a=ang(y); ctx.strokeStyle=GOLD; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)); ctx.stroke(); dot(ctx,cx+R*Math.cos(a),cy+R*Math.sin(a),6,"#FFFFFF");
   for(const [n,yy,d] of OB){ const b=ang(yy), x=cx+(R+d)*Math.cos(b), z=cy+(R+d)*Math.sin(b), nr=near(n,y); star(ctx,x,z,nr?11:8,nr?GOLD:STAR); const tx=n=="Polar"?[x+16,z-10,"left"]:n=="Thuban"?[x+12,z-14,"left"]:[x-16,z,"right"]; text(ctx,n,tx[0],tx[1],{size:13,weight:800,align:tx[2],color:nr?GOLD:STAR}); }
   dot(ctx,cx,cy,4,C.accent); ctx.restore(); text(ctx,"aquí apunta el eje",338,312,{size:12,align:"right",color:"#FFFFFF"}); dot(ctx,206,312,5,"#FFFFFF");
-},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 a. C.":-y+" a. C."):String(y); return ["Año "+yr,!n?"El eje apunta entre estas estrellas. Ninguna señala entonces el norte tan bien como hoy la Polar.":n[0]=="Polar"?"En estos siglos el eje apunta cerca de la Polar. Lo más cerca será hacia el año 2100.":n[0]=="Thuban"?(y==-2500?"Por entonces en Egipto empezaban a construir pirámides. ":"")+"El norte lo señalaba Thuban, una estrella más débil que la Polar.":"El norte lo señalará Vega, una de las estrellas más brillantes. Pero no estará tan cerca del eje como hoy la Polar.",n?n[0]:"-"]; });
+},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 a. C.":-y+" a. C."):String(y); return ["Año "+yr,!n?"El eje apunta entre estas estrellas. Ninguna señala entonces el norte tan bien como hoy la Polar.":n[0]=="Polar"?"En estos siglos el eje apunta cerca de la Polar. Lo más cerca será hacia el año 2100.":n[0]=="Thuban"?(y==-2500?"Las pirámides más antiguas de Egipto ya estaban en pie. ":"")+"El norte lo señalaba Thuban, una estrella más débil que la Polar.":"El norte lo señalará Vega, una de las estrellas más brillantes. Pero no estará tan cerca del eje como hoy la Polar.",n?n[0]:"-"]; });
 
 K.start();
 </script>

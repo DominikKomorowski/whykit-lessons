@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Eine Kugel verschließt die Öffnung, und die zähe Tinte kommt nicht durch</button>
     <button class="opt" data-i="2">Die dichte Mine saugt die Tinte nach innen zurück</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Kugel in der Spitze darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -162,7 +162,7 @@
 
 <section id="s-fact" hidden>
   <h2>Zum Schluss ein Fun Fact</h2>
-  <p>Der durchsichtige BIC Cristal kam 1950 in die Läden. Im September 2006 wurde das hundertmilliardste Stück verkauft.</p>
+  <p>Der durchsichtige BIC Cristal kam 1950 in die Läden. Im September 2006 wurde bekannt gegeben, dass das hundertmilliardste Stück verkauft war.</p>
   <button class="btn primary next">Weiter</button>
 </section>
 
@@ -310,7 +310,7 @@ function updGrav(){ const deg=+slGrav.value, press=pressed();
     ? "Die Druckmine ist dicht verschlossen. Gas unter Druck schiebt die Tinte zur Kugel, also schreibt der Kuli in jeder Lage, auch kopfüber."
     : deg==0 ? "Die Schwerkraft zieht die zähe Tinte in der Mine nach unten, direkt zur Kugel. Dreh den Kuli mit dem Finger, indem du ihn an der Spitze mit der Kugel anfasst."
     : deg<=60 ? "Die Schwerkraft zieht die zähe Tinte in der Mine nach unten, direkt zur Kugel. Die Kugel hat immer etwas zum Schreiben."
-    : deg<=95 ? "Die Tinte liegt noch an der Kugel, also schreibt der Kuli. Aber die Schwerkraft hilft ihm nicht mehr."
+    : deg<=95 ? "Die Tinte liegt noch an der Kugel, also schreibt der Kuli. Je näher er der Waagerechten kommt, desto weniger hilft ihm die Schwerkraft."
     : deg<=130 ? "Die Spitze liegt höher als die Tinte. Die Kugel verbraucht den Rest, und nichts fließt nach. Gleich reißt die Linie ab."
     : "Die Schwerkraft zieht die Tinte von der Kugel weg. Hat die Kugel verbraucht, was an ihr klebte, schreibt der Kuli nicht mehr. Dreh ihn einfach mit der Spitze nach unten."; }
 K.hot("cv-grav",[{x:130,y:30,w:50,h:100,hides:["tg-press"],hint:"Tippe auf die Mine",tap:()=>document.getElementById("tg-press").click()},{x:186,y:30,w:150,h:262,hides:["sl-grav"],hint:"Dreh den Kuli",drag:{slider:"sl-grav",axis:"rot",cx:180,cy:165,a0:90,a1:-90}}]);

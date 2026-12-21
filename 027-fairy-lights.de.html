@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Der Strom fließt nacheinander durch alle Lämpchen, auf einem einzigen Weg</button>
     <button class="opt" data-i="2">Die anderen Lämpchen bekommen zu viel Strom und brennen mit durch</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim ersten Stromkreis darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -195,7 +195,7 @@
   <ul class="remember">
     <li>In Reihe hat der Strom einen Weg durch alle Lämpchen. Die Netzspannung teilt sich auf: je mehr Lämpchen, desto weniger Spannung an jedem. Ein gerissener Faden macht die ganze Kette dunkel.</li>
     <li>Parallel hat jedes Lämpchen seinen eigenen Weg und die volle Spannung. Bei Reihengruppen, die parallel geschaltet sind, macht eine Unterbrechung nur die eigene Gruppe dunkel.</li>
-    <li>Die Brücke verbindet die Beinchen eines durchgebrannten Lämpchens und schließt den Stromweg. Je mehr dunkel sind, desto mehr Spannung liegt an den leuchtenden und desto schneller verschleißen sie. Dunkle also besser tauschen.</li>
+    <li>Die Brücke verbindet die Beinchen eines durchgebrannten Lämpchens und schließt den Stromweg. Je mehr dunkel sind, desto mehr Spannung liegt an den leuchtenden und desto schneller verschleißen sie. Dunkle also besser tauschen, immer erst nach dem Ziehen des Steckers.</li>
     <li>Eine LED lässt Strom nur in eine Richtung durch. Das Steuergerät dreht den Strom um und lässt so abwechselnd verschiedene Dioden leuchten. Ein Netzteil liefert Kleinspannung, z. B. 24 V, die bei Schäden sicherer ist.</li>
   </ul>
   <details><summary>Quellen</summary><div class="note">
@@ -452,7 +452,7 @@ const psuOn=K.toggle("tg-psu",["Kette mit Netzteil zeigen","Alte Kette zeigen"],
 function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
   $("tx-safe").textContent = p
     ? "Das Netzteil senkt die Spannung. Im Kabel und an den Dioden sind es nur 24 V, also Kleinspannung."
-    : "Alte Kette: Im Kabel und in den Fassungen liegt die volle Netzspannung an, 230 V."; }
+    : "Eine alte Kette hängt direkt an der Steckdose. Jedes Lämpchen nimmt nur einen Teil der Spannung, aber wer ein beschädigtes Kabel oder eine beschädigte Fassung berührt, kann sogar die vollen 230 V abbekommen."; }
 K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Tippe: alte Kette oder Netzteil"}]);
 K.onShow["s-safe"]=updSafe;
 

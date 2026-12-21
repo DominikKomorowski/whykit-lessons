@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Er fliegt zusammen mit der Erde durchs All</button>
     <button class="opt" data-i="2">Er ist so weit weg, dass man keine Bewegung sieht</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Bei der Erdachse kommen wir darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -54,7 +54,7 @@
   <h2>Seine Höhe verrät, wo du bist</h2>
   <p>Am Nordpol leuchtet der Polarstern genau über dir. Je weiter südlich, desto tiefer steht er. Am Äquator liegt er knapp am Horizont, und südlich davon sieht man ihn meist nicht mehr.</p>
   <p>Seine Höhe über dem Horizont ist fast genau der Breitengrad. Diese Zahl sagt, wie weit du vom Äquator entfernt bist: 0° am Äquator, 90° am Pol. Genau so haben Seefahrer früher ihren Breitengrad bestimmt.</p>
-  <p>Der Polarstern ist ungeheuer weit weg. Deshalb siehst du ihn von überall in derselben Richtung: Der gelbe Pfeil ist immer parallel zur Erdachse.</p>
+  <p>Der Polarstern ist unvorstellbar weit weg, deshalb zeigt der gelbe Pfeil zu ihm immer gleich: in dieselbe Richtung wie die Erdachse. Was sich ändert, ist dein Horizont (die grüne Linie), denn du stehst auf einer Kugel.</p>
   <div class="card"><canvas id="cv-lat" data-h="0.82" aria-label="Ein Beobachter auf der Erde und der Winkel, unter dem er den Polarstern sieht"></canvas></div>
   <div class="center"><span class="readout" id="ro-lat">Breite: 52°</span></div>
   <input type="range" id="sl-lat" min="0" max="90" step="1" value="52" aria-label="Geografische Breite">
@@ -66,7 +66,7 @@
 <section id="s-find" hidden>
   <h2>So findest du ihn</h2>
   <p>Anders als viele denken, ist der Polarstern nicht der hellste. Fast fünfzig Sterne leuchten stärker. Man muss wissen, wohin man schaut.</p>
-  <p>Such den Großen Wagen: sieben helle Sterne in Form eines Topfs mit Stiel. Nimm die zwei Sterne an der Topfwand gegenüber dem Stiel. Zieh eine Linie vom unteren durch den oberen und weiter, dorthin, wo der Topf offen ist. Nach etwa fünf solchen Abständen triffst du den Polarstern.</p>
+  <p>Such den Großen Wagen: sieben helle Sterne in Form eines Topfs mit Stiel. Nimm die zwei Sterne an der Topfwand gegenüber dem Stiel. Zieh eine Linie vom unteren durch den oberen und weiter, dorthin, wo der Topf offen ist. Nach etwa fünf solchen Abständen triffst du den Polarstern. Hast du ihn gefunden, blickst du nach Norden.</p>
   <div class="card"><canvas id="cv-find" data-h="0.86" aria-label="Der Große Wagen und eine Linie von zwei seiner Sterne zum Polarstern"></canvas></div>
   <button class="chip" id="tg-find" aria-pressed="false">Weg zeigen</button>
   <p class="note">Auch der Große Wagen kreist um den Polarstern, steht also manchmal gedreht. Der Trick mit der Linie klappt immer gleich.</p>
@@ -174,7 +174,7 @@
   <h3>Merk dir</h3>
   <ul class="remember">
     <li>Die Sterne wandern über den Himmel, weil sich die Erde dreht.</li>
-    <li>Der Polarstern liegt fast in der Verlängerung der Erdachse, deshalb bleibt er stehen.</li>
+    <li>Der Polarstern liegt fast in der Verlängerung der Erdachse, deshalb bleibt er stehen und zeigt nach Norden.</li>
     <li>Seine Höhe über dem Horizont ist ungefähr der Breitengrad. Südlich des Äquators sieht man ihn meist nicht.</li>
     <li>Er ist nicht der hellste. Zwei Sterne des Großen Wagens führen zu ihm.</li>
     <li>Die Erdachse taumelt langsam (ein Kreis dauert etwa 26.000 Jahre), also zeigt einmal ein anderer Stern nach Norden.</li>
@@ -264,7 +264,7 @@ slide("s-wobble","cv-wobble","wobble","Wisch zur Seite: Jahrtausende",(ctx,y)=>{
   const a=ang(y); ctx.strokeStyle=GOLD; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)); ctx.stroke(); dot(ctx,cx+R*Math.cos(a),cy+R*Math.sin(a),6,"#FFFFFF");
   for(const [n,yy,d] of OB){ const b=ang(yy), x=cx+(R+d)*Math.cos(b), z=cy+(R+d)*Math.sin(b), nr=near(n,y); star(ctx,x,z,nr?11:8,nr?GOLD:STAR); const tx=n=="Polarstern"?[x+16,z-10,"left"]:n=="Thuban"?[x+12,z-14,"left"]:[x-16,z,"right"]; text(ctx,n,tx[0],tx[1],{size:13,weight:800,align:tx[2],color:nr?GOLD:STAR}); }
   dot(ctx,cx,cy,4,C.accent); ctx.restore(); text(ctx,"Ziel der Erdachse",338,312,{size:12,align:"right",color:"#FFFFFF"}); dot(ctx,206,312,5,"#FFFFFF");
-},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 v. Chr.":-y+" v. Chr."):String(y); return ["Jahr "+yr,!n?"Die Achse zeigt zwischen diese Sterne. Keiner zeigt dann Norden so gut an wie heute der Polarstern.":n[0]=="Polarstern"?"In diesen Jahrhunderten zielt die Achse nahe am Polarstern vorbei. Am nächsten kommt sie ihm um 2100.":n[0]=="Thuban"?(y==-2500?"Damals begann man in Ägypten, Pyramiden zu bauen. ":"")+"Nach Norden zeigte Thuban, ein schwächerer Stern als der Polarstern.":"Nach Norden zeigt dann die Wega, einer der hellsten Sterne. So nah an der Achse wie heute der Polarstern ist sie aber nicht.",n?n[0]:"-"]; });
+},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 v. Chr.":-y+" v. Chr."):String(y); return ["Jahr "+yr,!n?"Die Achse zeigt zwischen diese Sterne. Keiner zeigt dann Norden so gut an wie heute der Polarstern.":n[0]=="Polarstern"?"In diesen Jahrhunderten zielt die Achse nahe am Polarstern vorbei. Am nächsten kommt sie ihm um 2100.":n[0]=="Thuban"?(y==-2500?"Die ältesten Pyramiden Ägyptens standen damals schon. ":"")+"Nach Norden zeigte Thuban, ein schwächerer Stern als der Polarstern.":"Nach Norden zeigt dann die Wega, einer der hellsten Sterne. So nah an der Achse wie heute der Polarstern ist sie aber nicht.",n?n[0]:"-"]; });
 
 K.start();
 </script>

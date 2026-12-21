@@ -31,7 +31,7 @@
     <button class="opt">Un trocito de cristal que vibra a un ritmo fijo</button>
     <button class="opt">Un motorcito que gira a velocidad constante</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de las vibraciones del cristal.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -333,7 +333,7 @@ function updDiv(){ const n=+document.getElementById("sl-div").value, f=F0/Math.p
   if(n!=lastDiv) haptic(n==15?"success":"selection"); lastDiv=n;
   document.getElementById("tx-div").textContent = n==0
     ? "Sin dividir: 32 768 pulsos por segundo. La aguja no puede saltar tan rápido. Toca un biestable para activar las divisiones."
-    : n<15 ? `Tras ${n} ${n==1?"división":"divisiones"} quedan ${fmtN(f)} ${f==2?"pulsos":"pulsos"} por segundo. Cada biestable deja pasar uno de cada dos.`
+    : n<15 ? `Tras ${n} ${n==1?"división":"divisiones"} quedan ${fmtN(f)} pulsos por segundo. Cada biestable deja pasar uno de cada dos.`
     : "Quince divisiones: exactamente 1 pulso por segundo. Ese pulso mueve el motor de la aguja."; }
 K.hot("cv-div",Array.from({length:15},(_,i)=>({hides:i==0?["sl-div"]:[],hint:i==0?"Toca los biestables":undefined,x:DV.x0+(i%5)*DV.dx-3,y:DV.y0+Math.floor(i/5)*DV.dy-5,w:DV.dx,h:DV.dy,tap:()=>{ const sl=document.getElementById("sl-div"), k=i+1; sl.value=+sl.value==k?k-1:k; sl.dispatchEvent(new Event("input")); }})));
 K.bind("sl-div",updDiv); K.onShow["s-divide"]=updDiv;

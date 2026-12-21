@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Leci w kosmosie razem z Ziemią</button>
     <button class="opt" data-i="2">Jest tak daleko, że nie widać jej ruchu</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy osi Ziemi.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -54,7 +54,7 @@
   <h2>Wysokość zdradza, gdzie jesteś</h2>
   <p>Na biegunie północnym Polarna świeci prosto nad głową. Im dalej na południe, tym niżej wisi. Na równiku leży tuż przy horyzoncie, a za równikiem zwykle już jej nie widać.</p>
   <p>Jej wysokość nad horyzontem to prawie dokładnie szerokość geograficzna. To liczba, która mówi, jak daleko jesteś od równika: 0° na równiku, 90° na biegunie. Dawni żeglarze mierzyli ją właśnie tak.</p>
-  <p>Polarna jest ogromnie daleko. Dlatego z każdego miejsca patrzysz na nią w tym samym kierunku: żółta strzałka zawsze jest równoległa do osi Ziemi.</p>
+  <p>Polarna jest ogromnie daleko, więc żółta strzałka do niej zawsze celuje tak samo: w tę samą stronę co oś Ziemi. Zmienia się Twój horyzont (zielona kreska), bo stoisz na kuli.</p>
   <div class="card"><canvas id="cv-lat" data-h="0.82" aria-label="Obserwator na Ziemi i kąt, pod jakim widzi Gwiazdę Polarną"></canvas></div>
   <div class="center"><span class="readout" id="ro-lat">Szerokość: 52°</span></div>
   <input type="range" id="sl-lat" min="0" max="90" step="1" value="52" aria-label="Szerokość geograficzna">
@@ -66,7 +66,7 @@
 <section id="s-find" hidden>
   <h2>Jak ją znaleźć</h2>
   <p>Wbrew pozorom Polarna nie jest najjaśniejsza. Prawie pięćdziesiąt gwiazd świeci mocniej. Trzeba wiedzieć, gdzie patrzeć.</p>
-  <p>Znajdź Wielki Wóz: siedem jasnych gwiazd w kształcie garnka z rączką. Weź dwie gwiazdy ze ścianki garnka naprzeciw rączki. Poprowadź linię od dolnej przez górną i dalej, tam gdzie garnek jest otwarty. Po około pięciu takich odcinkach trafisz na Polarną.</p>
+  <p>Znajdź Wielki Wóz: siedem jasnych gwiazd w kształcie garnka z rączką. Weź dwie gwiazdy ze ścianki garnka naprzeciw rączki. Poprowadź linię od dolnej przez górną i dalej, tam gdzie garnek jest otwarty. Po około pięciu takich odcinkach trafisz na Polarną. Gdy ją znajdziesz, patrzysz na północ.</p>
   <div class="card"><canvas id="cv-find" data-h="0.86" aria-label="Wielki Wóz i linia od dwóch jego gwiazd do Gwiazdy Polarnej"></canvas></div>
   <button class="chip" id="tg-find" aria-pressed="false">Pokaż drogę</button>
   <p class="note">Wielki Wóz też krąży wokół Polarnej, więc bywa obrócony. Sposób z linią działa zawsze tak samo.</p>
@@ -174,7 +174,7 @@
   <h3>Zapamiętaj</h3>
   <ul class="remember">
     <li>Gwiazdy wędrują po niebie, bo obraca się Ziemia.</li>
-    <li>Polarna leży prawie na przedłużeniu osi Ziemi, więc zostaje w miejscu.</li>
+    <li>Polarna leży prawie na przedłużeniu osi Ziemi, więc zostaje w miejscu i pokazuje północ.</li>
     <li>Jej wysokość nad horyzontem to mniej więcej szerokość geograficzna. Za równikiem zwykle jej nie widać.</li>
     <li>Nie jest najjaśniejsza. Prowadzą do niej dwie gwiazdy Wielkiego Wozu.</li>
     <li>Oś Ziemi powoli się chwieje (koło trwa ok. 26 tysięcy lat), więc kiedyś północ wskaże inna gwiazda.</li>
@@ -264,7 +264,7 @@ slide("s-wobble","cv-wobble","wobble","Przesuń palcem w bok: mijają tysiące l
   const a=ang(y); ctx.strokeStyle=GOLD; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)); ctx.stroke(); dot(ctx,cx+R*Math.cos(a),cy+R*Math.sin(a),6,"#FFFFFF");
   for(const [n,yy,d] of OB){ const b=ang(yy), x=cx+(R+d)*Math.cos(b), z=cy+(R+d)*Math.sin(b), nr=near(n,y); star(ctx,x,z,nr?11:8,nr?GOLD:STAR); const tx=n=="Polarna"?[x+16,z-10,"left"]:n=="Thuban"?[x+12,z-14,"left"]:[x-16,z,"right"]; text(ctx,n,tx[0],tx[1],{size:13,weight:800,align:tx[2],color:nr?GOLD:STAR}); }
   dot(ctx,cx,cy,4,C.accent); ctx.restore(); text(ctx,"tu wskazuje oś Ziemi",338,312,{size:12,align:"right",color:"#FFFFFF"}); dot(ctx,206,312,5,"#FFFFFF");
-},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 p.n.e.":-y+" p.n.e."):String(y); return ["Rok "+yr,!n?"Oś wskazuje miejsce między tymi gwiazdami. Żadna z nich nie pokazuje wtedy północy tak dobrze jak dziś Polarna.":n[0]=="Polarna"?"W tych wiekach oś celuje blisko Polarnej. Najbliżej będzie około 2100 roku.":n[0]=="Thuban"?(y==-2500?"W tym czasie w Egipcie zaczynano budować piramidy. ":"")+"Północ wskazywał Thuban, gwiazda słabsza od Polarnej.":"Północ wskaże Wega, jedna z najjaśniejszych gwiazd nieba. Nie będzie jednak tak blisko osi jak dziś Polarna.",n?n[0]:"-"]; });
+},y=>{ const n=OB.find(o=>near(o[0],y)), yr=y<=0?(y==0?"1 p.n.e.":-y+" p.n.e."):String(y); return ["Rok "+yr,!n?"Oś wskazuje miejsce między tymi gwiazdami. Żadna z nich nie pokazuje wtedy północy tak dobrze jak dziś Polarna.":n[0]=="Polarna"?"W tych wiekach oś celuje blisko Polarnej. Najbliżej będzie około 2100 roku.":n[0]=="Thuban"?(y==-2500?"Najstarsze piramidy w Egipcie już wtedy stały. ":"")+"Północ wskazywał Thuban, gwiazda słabsza od Polarnej.":"Północ wskaże Wega, jedna z najjaśniejszych gwiazd nieba. Nie będzie jednak tak blisko osi jak dziś Polarna.",n?n[0]:"-"]; });
 
 K.start();
 </script>

@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">The heater overheats and a heat sensor switches it off</button>
     <button class="opt" data-i="2">A sensor in the grille detects the obstruction and cuts the power</button>
   </div>
-  <p class="note guess-note" hidden>I will remember your guess. We will come back to it when we cover the inlet.</p>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -66,7 +66,7 @@
   <div class="scale"><span>12 L/s</span><span>25 L/s</span></div>
   <button class="chip" id="tg-power" aria-pressed="false"></button>
   <button class="chip" id="tg-cool" aria-pressed="false"></button>
-  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Drag sideways across the fan to change its strength. Tap the blue button on the handle for a cold blast. Tap the heater to change its power.</p>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Drag sideways across the fan to change its strength. Tap the small button on the handle for a cold blast. Tap the heater to change its power.</p>
   <p class="sub">The numbers are an example from a simple calculation, not data for a specific dryer.</p>
   <details><summary>Deeper: the calculation</summary><div>
     <p>A liter of air weighs about 1.2 g. Heating 1 g of air by 1 °C takes about 1 J. A power of 2000 W is 2000 J every second.</p>
@@ -269,7 +269,7 @@ function drawDryer(cv,s){
   // bimetal: kotwica, pasek z dwóch metali, styki
   emboss(ctx,rr(226,66,7,12,2),C.darkpart,1.5);
   const ey=s.tripped?68:76;
-  for(const [col,dy] of [["#C98A4B",-1.3],["#8E96A1",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
+  for(const [col,dy] of [["#8E96A1",-1.3],["#C98A4B",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
     ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.lineCap="butt"; ctx.stroke(); }
   ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(257,81,2.6,0,7); ctx.fill();
   ctx.fillStyle=s.tripped?C.bad:C.darkpart; ctx.beginPath(); ctx.arc(256,ey+.5,2.6,0,7); ctx.fill();
@@ -328,7 +328,7 @@ function updHeat(){ const s=heatState(); document.getElementById("ro-fan").textC
   redrawStill(); }
 // przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
 const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
-K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Tap the blue button"},
+K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Tap the button on the handle"},
   {x:40,y:56,w:92,h:80,drag:{slider:"sl-fan",axis:"x"},hides:["sl-fan"],hint:"Drag the fan sideways"},
   {x:136,y:68,w:88,h:56,tap:()=>document.getElementById("tg-power").click(),hides:["tg-power"],hint:"Tap the heater to change its power"}]);
 K.bind("sl-fan",updHeat);

@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">A spring under the tank senses the weight of the water</button>
     <button class="opt" data-i="2">Something floating on the water rises and closes it</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we get to the float.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -53,7 +53,7 @@
   <div class="scale"><span>0 cm</span><span>10 cm</span><span>21 cm</span></div>
   <p class="sub" id="tx-float" style="margin-top:12px;min-height:6em">Drag the water up with your finger to add more.</p>
   <details><summary>Deeper: feedback</summary><div>
-    <p>The higher the water, the weaker the inflow. The result of the action slows the action itself. This is called feedback. A thermostat works on the same principle when it switches off the heating once it gets warm.</p>
+    <p>The higher the water, the weaker the inflow. The result of the action slows the action itself. This way of working is feedback. A thermostat works on the same principle when it switches off the heating once it gets warm.</p>
     <p>The float valve in its modern form was described in 1790 by the Mexican scholar José Antonio de Alzate y Ramírez. In 1797 the Englishman Edmund Cartwright patented it for steam engines.</p>
   </div></details>
   <button class="btn primary next">Next</button>
@@ -67,7 +67,7 @@
   <div class="card"><canvas id="cv-flush" data-h="0.96" aria-label="Flushing and refilling the tank"></canvas></div>
   <div class="center"><span class="readout" id="ro-flush">Drained: 0.0 L</span></div>
   <input type="range" id="sl-flush" min="0" max="100" value="0" step="1" aria-label="Time since the button was pressed">
-  <div class="scale"><span>press</span><span>flush</span><span>full</span></div>
+  <div class="scale"><span>press</span><span>filling</span><span>full</span></div>
   <button class="chip" id="tg-big" aria-pressed="false">Switch to the big button</button>
   <p class="sub" id="tx-flush" style="margin-top:12px;min-height:6em">Press the small button on the lid with your finger, then slide your finger to the right across the drawing.</p>
   <details><summary>Deeper: the siphon cistern</summary><div>
@@ -313,13 +313,14 @@ K.bind("sl-float",updFloat); K.onShow["s-float"]=updFloat;
 const slFlush=document.getElementById("sl-flush"); let flushPhase=-1;
 const isBig=K.toggle("tg-big",["Switch to the big button","Switch to the small button"],()=>{ flushPhase=-1; updFlush(); });
 function flushState(t,big){ // t: 0..1
-  const D=big?16:8, td=big?0.5:0.25, low=S_DEF-D, rate=D/td;   // ten sam przepływ przy spuszczaniu i dolewaniu
+  const D=big?16:8, td=big?0.1:0.05, low=S_DEF-D, rate=16/0.88;   // spust kilka sekund, napełnianie ok. 10 razy dłużej
   if(t<=0) return {level:S_DEF,lift:0,out:0,inn:0,phase:0};
   if(t<td){ const k=t/td; return {level:S_DEF-D*k,lift:22,out:D*k*L_PER_CM,inn:0,phase:1}; }
   const lv=Math.min(S_DEF,low+rate*(t-td)); return {level:lv,lift:0,out:D*L_PER_CM,inn:(lv-low)*L_PER_CM,phase:lv>=S_DEF?3:2}; }
 function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big), ctx=setup("cv-flush");
   document.getElementById("ro-flush").textContent = s.phase<2 ? `Drained: ${fmt(s.out)} L` : `Drained: ${fmt(s.out)} L · refilled: ${fmt(s.inn)} L`;
   if(ctx){ const r=drawCistern(ctx,{level:s.level,S:S_DEF,lift:s.lift,pressed:s.phase==1,big});
+    text(ctx,"small",OVX-4,TY-34,{size:12,weight:700,align:"right",color:big?C.sub:C.accent}); text(ctx,"big",OVX+4,TY-34,{size:12,weight:700,color:big?C.accent:C.sub});
     status(ctx,s.phase==1?(big?"Big button":"Small button"):r.op>0?"Filling":"Full",s.phase==3||s.phase==0?C.ok:C.accent,`Water: ${Math.round(s.level)} cm`); }
   if(flushPhase>=0&&s.phase!=flushPhase) haptic(s.phase==3?"success":"selection"); flushPhase=s.phase;
   const n=big?"6":"3";
@@ -328,7 +329,7 @@ function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big)
     : s.phase==1 ? `The flush valve is lifted and water drops into the bowl. The float is already sinking and opening the inflow, but the drain empties much faster.`
     : s.phase==2 ? `The flush valve dropped after about ${n} liters. Now only the fill valve is working, and the float slowly rises back up.`
     : `The water is back at 21 cm and the float has shut off the inflow. As much was added as drained: about ${n} liters.`; }
-function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=10; slFlush.dispatchEvent(new Event("input")); }
+function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=big?4:2; slFlush.dispatchEvent(new Event("input")); }
 K.hot("cv-flush",[{x:OVX-36,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(false)},hides:["tg-big"],hint:"Press the button on the lid"},{x:OVX,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(true)}}]);
 K.bind("sl-flush",updFlush); K.onShow["s-flush"]=updFlush;
 

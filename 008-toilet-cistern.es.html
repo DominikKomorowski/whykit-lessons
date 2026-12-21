@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">Un muelle bajo la cisterna nota el peso del agua</button>
     <button class="opt" data-i="2">Algo que flota en el agua sube con ella y la cierra</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del flotador.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -53,7 +53,7 @@
   <div class="scale"><span>0 cm</span><span>10 cm</span><span>21 cm</span></div>
   <p class="sub" id="tx-float" style="margin-top:12px;min-height:6em">Arrastra el agua hacia arriba con el dedo para añadir más.</p>
   <details><summary>Más a fondo: la retroalimentación</summary><div>
-    <p>Cuanto más alta está el agua, más débil es la entrada. El efecto se frena a sí mismo. Eso se llama retroalimentación. Con el mismo principio, un termostato apaga la calefacción cuando ya hace calor.</p>
+    <p>Cuanto más alta está el agua, más débil es la entrada. El efecto se frena a sí mismo. Esta forma de funcionar se llama retroalimentación. Con el mismo principio, un termostato apaga la calefacción cuando ya hace calor.</p>
     <p>La válvula de flotador en su forma actual la describió en 1790 el científico mexicano José Antonio de Alzate y Ramírez. En 1797 el inglés Edmund Cartwright la patentó para máquinas de vapor.</p>
   </div></details>
   <button class="btn primary next">Seguir</button>
@@ -67,7 +67,7 @@
   <div class="card"><canvas id="cv-flush" data-h="0.96" aria-label="Descarga y nuevo llenado de la cisterna"></canvas></div>
   <div class="center"><span class="readout" id="ro-flush">Ha salido: 0,0 l</span></div>
   <input type="range" id="sl-flush" min="0" max="100" value="0" step="1" aria-label="Tiempo desde que se pulsa el botón">
-  <div class="scale"><span>pulsar</span><span>descarga</span><span>llena</span></div>
+  <div class="scale"><span>pulsar</span><span>llenado</span><span>llena</span></div>
   <button class="chip" id="tg-big" aria-pressed="false">Cambiar al botón grande</button>
   <p class="sub" id="tx-flush" style="margin-top:12px;min-height:6em">Pulsa con el dedo el botón pequeño de la tapa y luego desliza hacia la derecha por el dibujo.</p>
   <details><summary>Más a fondo: la cisterna de sifón</summary><div>
@@ -313,13 +313,14 @@ K.bind("sl-float",updFloat); K.onShow["s-float"]=updFloat;
 const slFlush=document.getElementById("sl-flush"); let flushPhase=-1;
 const isBig=K.toggle("tg-big",["Cambiar al botón grande","Cambiar al botón pequeño"],()=>{ flushPhase=-1; updFlush(); });
 function flushState(t,big){ // t: 0..1
-  const D=big?16:8, td=big?0.5:0.25, low=S_DEF-D, rate=D/td;   // ten sam przepływ przy spuszczaniu i dolewaniu
+  const D=big?16:8, td=big?0.1:0.05, low=S_DEF-D, rate=16/0.88;   // spust kilka sekund, napełnianie ok. 10 razy dłużej
   if(t<=0) return {level:S_DEF,lift:0,out:0,inn:0,phase:0};
   if(t<td){ const k=t/td; return {level:S_DEF-D*k,lift:22,out:D*k*L_PER_CM,inn:0,phase:1}; }
   const lv=Math.min(S_DEF,low+rate*(t-td)); return {level:lv,lift:0,out:D*L_PER_CM,inn:(lv-low)*L_PER_CM,phase:lv>=S_DEF?3:2}; }
 function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big), ctx=setup("cv-flush");
   document.getElementById("ro-flush").textContent = s.phase<2 ? `Ha salido: ${fmt(s.out)} l` : `Ha salido: ${fmt(s.out)} l · ha entrado: ${fmt(s.inn)} l`;
   if(ctx){ const r=drawCistern(ctx,{level:s.level,S:S_DEF,lift:s.lift,pressed:s.phase==1,big});
+    text(ctx,"pequeño",OVX-4,TY-34,{size:12,weight:700,align:"right",color:big?C.sub:C.accent}); text(ctx,"grande",OVX+4,TY-34,{size:12,weight:700,color:big?C.accent:C.sub});
     status(ctx,s.phase==1?(big?"Botón grande":"Botón pequeño"):r.op>0?"Llenado":"Llena",s.phase==3||s.phase==0?C.ok:C.accent,`Agua: ${Math.round(s.level)} cm`); }
   if(flushPhase>=0&&s.phase!=flushPhase) haptic(s.phase==3?"success":"selection"); flushPhase=s.phase;
   const n=big?"6":"3";
@@ -328,7 +329,7 @@ function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big)
     : s.phase==1 ? `La válvula de descarga está levantada y el agua cae a la taza. El flotador ya baja y abre la entrada, pero la salida es mucho más rápida.`
     : s.phase==2 ? `La válvula de descarga se ha cerrado tras unos ${n} litros. Ahora solo trabaja la válvula de llenado y el flotador vuelve a subir poco a poco.`
     : `El agua ha vuelto a 21 cm y el flotador ha cerrado la entrada. Ha entrado lo mismo que salió: unos ${n} litros.`; }
-function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=10; slFlush.dispatchEvent(new Event("input")); }
+function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=big?4:2; slFlush.dispatchEvent(new Event("input")); }
 K.hot("cv-flush",[{x:OVX-36,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(false)},hides:["tg-big"],hint:"Pulsa el botón de la tapa"},{x:OVX,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(true)}}]);
 K.bind("sl-flush",updFlush); K.onShow["s-flush"]=updFlush;
 

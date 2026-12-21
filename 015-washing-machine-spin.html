@@ -28,10 +28,10 @@
   <p>Bęben ma w ściance mnóstwo małych otworków. Przy wirowaniu woda ucieka przez nie, a ubrania zostają w środku. Co wyrzuca wodę na zewnątrz?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">Wirujące powietrze wysysa ją przez otworki</button>
-    <button class="opt" data-i="1">Woda chce lecieć prosto, a nic jej nie zawraca</button>
+    <button class="opt" data-i="1">Woda chce lecieć prosto, a nic jej nie każe skręcić</button>
     <button class="opt" data-i="2">Bęben grzeje się od tarcia i woda paruje</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy kroplach w otworkach.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -45,29 +45,29 @@
 
 <section id="s-spin" hidden>
   <h2>Woda chce lecieć prosto</h2>
-  <p>Rzecz w ruchu leci prosto, dopóki coś jej nie zawróci. To bezwładność. Ubrania w bębnie jadą w kółko tylko dlatego, że ścianka ciągle pcha je do środka. Dlatego są do niej przyciśnięte.</p>
-  <p>Woda w ubraniu też chce lecieć prosto. Nad otworkiem nie ma ścianki, która by ją zawróciła. Kropla wylatuje więc prosto przed siebie, w kierunku, w którym właśnie jechała, i trafia do zbiornika.</p>
-  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sprawdź to na rysunku: patrz, jak lecą krople." data-no="Twój typ: „{typ}”. To nie powietrze ani ciepło. Wodę wyrzuca jej własna bezwładność: chce lecieć prosto, a nad otworkiem nic jej nie zawraca. Sprawdź na rysunku."></div>
+  <p>Rzecz w ruchu leci prosto, dopóki coś nie zmusi jej do skrętu. To bezwładność. Ubrania w bębnie jadą w kółko tylko dlatego, że ścianka ciągle pcha je do środka. Dlatego są do niej przyciśnięte.</p>
+  <p>Woda w ubraniu też chce lecieć prosto. Nad otworkiem nie ma ścianki, która zmusiłaby ją do skrętu. Kropla wylatuje więc prosto przed siebie, w kierunku, w którym właśnie jechała, i trafia do zbiornika.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sprawdź to na rysunku: patrz, jak lecą krople." data-no="Twój typ: „{typ}”. To nie powietrze ani ciepło. Wodę wyrzuca jej własna bezwładność: chce lecieć prosto, a nad otworkiem nic jej nie każe skręcać. Sprawdź na rysunku."></div>
   <div class="card"><canvas id="cv-spin" data-h="1" aria-label="Przekrój bębna i zbiornika, krople wylatują przez otworki"></canvas></div>
   <div class="center"><span class="readout" id="ro-spin">0 obr./min · bęben stoi</span></div>
   <input type="range" id="sl-spin" min="0" max="1600" step="100" value="0" aria-label="Prędkość bębna w obrotach na minutę">
   <div class="scale"><span>0</span><span>800</span><span>1600 obr./min</span></div>
   <p class="sub" id="tx-spin" style="margin-top:12px;min-height:6em">Bęben stoi, a mokre pranie leży na dnie. Rozpędź bęben: przesuń po nim palcem w prawo.</p>
-  <p class="sub">Przyspieszenie liczy się często w g. 1 g ma kamień, który spada swobodnie. Ścianka bębna o średnicy około pół metra przy 1400 obr./min ma ok. 550 g, czyli ponad 500 razy więcej.</p>
+  <p class="sub">Skręcanie to też przyspieszenie: prędkość cały czas zmienia kierunek. Mierzy się je w g (to nie gramy). 1 g to przyspieszenie spadającego kamienia. Ścianka bębna o średnicy około pół metra przy 1400 obr./min ma ok. 550 g: dociska ubranie tak, jakby ważyło 550 razy więcej.</p>
   <details><summary>Głębiej: a co z siłą odśrodkową?</summary><div>
     <p>Z punktu widzenia ubrania wygląda to tak, jakby coś odpychało je od środka. Tę pozorną siłę nazywa się siłą odśrodkową.</p>
-    <p>Tak samo w ostrym zakręcie samochodu czujesz, że coś wciska Cię w drzwi. Naprawdę to Twoje ciało chce jechać prosto, a drzwi zawracają je razem z autem.</p>
+    <p>Tak samo w ostrym zakręcie samochodu czujesz, że coś wciska Cię w drzwi. Naprawdę to Twoje ciało chce jechać prosto, a drzwi zmuszają je do skrętu razem z autem.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
 </section>
 
 <section id="s-dry" hidden>
   <h2>Szybciej znaczy suchsze pranie</h2>
-  <p>Im szybciej kręci się bęben, tym mocniej ścianka musi zawracać pranie i tym łatwiej woda wyrywa się z tkaniny.</p>
+  <p>Im szybciej kręci się bęben, tym mocniej ścianka musi pchać pranie do środka i tym łatwiej woda wyrywa się z tkaniny.</p>
   <p>Przyspieszenie rośnie z kwadratem prędkości. Dwa razy szybszy obrót to cztery razy większe przyspieszenie. Większy bęben też pomaga, ale słabiej: przyspieszenie rośnie tylko tyle razy, ile razy większa jest średnica.</p>
-  <p>Według danych producentów (6 kg bawełny) po wirowaniu przy 1000 obr./min zostaje ok. 55% wody, przy 1400 ok. 49%, a przy 1600 ok. 46%. Do sucha wirowanie nie wyciśnie: wodę, która mocno trzyma się włókien, usunie dopiero suszenie.</p>
+  <p>Według danych producentów (6 kg bawełny) po wirowaniu przy 1000 obr./min na każdy kilogram suchych ubrań zostaje ok. 0,55 kg wody, przy 1400 ok. 0,49 kg, a przy 1600 ok. 0,46 kg. Do sucha wirowanie nie wyciśnie: wodę, która mocno trzyma się włókien, usunie dopiero suszenie.</p>
   <details><summary>Głębiej: klasa wirowania i suszarka</summary><div>
-    <p>Na unijnej etykiecie pralki jest klasa wirowania od A do G. Klasa A oznacza, że zostaje mniej niż 45% wody, klasa B od 45 do 54%.</p>
+    <p>Na unijnej etykiecie pralki jest klasa wirowania od A do G. Klasa A oznacza, że na 1 kg suchego prania zostaje mniej niż 0,45 kg wody, a klasa B, że od 0,45 do 0,54 kg.</p>
     <p>Suchsze pranie szybciej schnie. W suszarce kondensacyjnej 6 kg bawełny po 1000 obr./min potrzebuje ok. 3,6 kWh, a po 1600 obr./min ok. 2,9 kWh.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
@@ -76,7 +76,7 @@
 <section id="s-shake" hidden>
   <h2>Dlaczego pralka skacze</h2>
   <p>Gdy pranie leży równo dookoła bębna, każda część ciągnie w inną stronę i te szarpnięcia się znoszą.</p>
-  <p>Gdy zbije się w kłębek po jednej stronie, ścianka musi zawracać tylko ten kłębek. On ciągnie bęben w swoją stronę, a ten ciężki punkt krąży razem z bębnem. Cały zbiornik się kołysze i trzęsie obudową.</p>
+  <p>Gdy zbije się w kłębek po jednej stronie, ścianka musi pchać do środka tylko ten kłębek. On ciągnie bęben w swoją stronę, a ten ciężki punkt krąży razem z bębnem. Cały zbiornik się kołysze i trzęsie obudową.</p>
   <div class="card"><canvas id="cv-shake" data-h="1.06" aria-label="Pralka w przekroju: zbiornik na sprężynach i amortyzatorach, kłębek prania w bębnie"></canvas></div>
   <div class="center"><span class="readout" id="ro-shake">0 obr./min</span></div>
   <input type="range" id="sl-shake" min="0" max="1400" step="100" value="0" aria-label="Prędkość bębna w obrotach na minutę">
@@ -85,7 +85,7 @@
   <p class="sub" id="tx-shake" style="margin-top:12px;min-height:6em">Bęben stoi. Kłębek mokrego prania leży na dnie. Rozpędź bęben: przesuń po nim palcem w prawo.</p>
   <details><summary>Głębiej: skąd te kilogramy</summary><div>
     <p>Kłębek 1 kg mokrego prania przy ściance bębna o średnicy około pół metra ma przyspieszenie takie jak ścianka. Przy 1400 obr./min to ok. 550 g.</p>
-    <p>Żeby go zawracać, ścianka musi ciągnąć z siłą, jaką ma ciężar ok. 550 kg. Tyle samo kłębek szarpie bęben, za każdym obrotem w inną stronę.</p>
+    <p>Żeby kazać mu skręcać, ścianka musi ciągnąć z siłą, jaką ma ciężar ok. 550 kg. Tyle samo kłębek szarpie bęben, a kierunek szarpnięcia krąży razem z nim: w każdym obrocie obiega wszystkie strony.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
 </section>
@@ -129,7 +129,7 @@
     <button class="opt">Zbierze się na środku bębna, przy osi</button>
     <button class="opt">Wyparuje od ciepła z tarcia o ściankę</button>
   </div>
-  <div class="fb" hidden data-ok="Woda chce lecieć prosto, ale pełna ścianka zawraca ją razem z praniem. Nie ma którędy uciec, więc pranie zostaje mokre." data-no="Woda chce lecieć prosto, czyli na zewnątrz, nie do środka. Pełna ścianka ją zawraca, więc woda zostaje w praniu przy ściance."></div>
+  <div class="fb" hidden data-ok="Woda chce lecieć prosto, ale pełna ścianka każe jej skręcać razem z praniem. Nie ma którędy uciec, więc pranie zostaje mokre." data-no="Woda chce lecieć prosto, czyli na zewnątrz, nie do środka. Pełna ścianka każe jej skręcać, więc woda zostaje w praniu przy ściance."></div>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -168,7 +168,7 @@
     <button class="opt">Wzdłuż promienia, prosto od środka bębna</button>
     <button class="opt">Po łuku dalej, razem z obracającą się ścianką</button>
   </div>
-  <div class="fb" hidden data-ok="Nic jej już nie zawraca, więc leci prosto w kierunku, w którym jechała. Ta prosta wyprowadza ją poza bęben, do zbiornika." data-no="Po łuku jechała tylko dlatego, że ścianka ją zawracała. Nad otworkiem nic jej nie zawraca, więc leci prosto przed siebie, w kierunku, w którym właśnie jechała."></div>
+  <div class="fb" hidden data-ok="Nic już nie każe jej skręcać, więc leci prosto w kierunku, w którym jechała. Ta prosta wyprowadza ją poza bęben, do zbiornika." data-no="Po łuku jechała tylko dlatego, że ścianka kazała jej skręcać. Nad otworkiem nic jej nie każe skręcać, więc leci prosto przed siebie, w kierunku, w którym właśnie jechała."></div>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -183,14 +183,14 @@
   <div id="end-score" data-hi="Komplet. Wirowanie nie ma przed Tobą tajemnic."></div>
   <h3>Zapamiętaj</h3>
   <ul class="remember">
-    <li>Bęben z otworkami kręci się zwykle 1000–1400 obr./min. Woda chce lecieć prosto (bezwładność). Nad otworkiem nic jej nie zawraca, więc leci prosto przed siebie do zbiornika. Bez otworków zostałaby w praniu.</li>
+    <li>Bęben z otworkami kręci się zwykle 1000–1400 obr./min. Woda chce lecieć prosto (bezwładność). Nad otworkiem nic jej nie każe skręcać, więc leci prosto przed siebie do zbiornika. Bez otworków zostałaby w praniu.</li>
     <li>Przyspieszenie rośnie z kwadratem prędkości: dwa razy szybciej to cztery razy więcej. Przy 1400 obr./min to ok. 550 g.</li>
-    <li>Więcej obrotów to suchsze pranie: ok. 55% wody przy 1000 obr./min, ok. 46% przy 1600.</li>
+    <li>Więcej obrotów to suchsze pranie: na 1 kg suchych ubrań zostaje ok. 0,55 kg wody przy 1000 obr./min, a ok. 0,46 kg przy 1600.</li>
     <li>Kłębek prania szarpie bęben i pralka się trzęsie. Sprężyny, amortyzatory i ciężki beton to łagodzą. Pralka próbuje rozłożyć pranie, a gdy się nie uda, zwalnia.</li>
   </ul>
   <details><summary>Źródła</summary><div class="note">
     <p>Prędkości wirowania (zwykle 1000–1600, domowe 1000–1400 obr./min), bęben z otworkami w zbiorniku, beton ok. 25 kg, większe przyspieszenie usuwa więcej wody, pierścienie wyważające z roztworem chlorku wapnia: https://en.wikipedia.org/wiki/Washing_machine</p>
-    <p>Wilgotność prania po wirowaniu (1000: ok. 55%, 1400: ok. 49%, 1600: ok. 46%; 6 kg bawełny) i energia suszarki (ok. 3,6 i ok. 2,9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/</p>
+    <p>Wilgotność prania po wirowaniu (1000: ok. 55%, 1400: ok. 49%, 1600: ok. 46%; 6 kg bawełny) i energia suszarki (ok. 3,6 i ok. 2,9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/; https://www.netzwelt.de/news/261073-waesche-trocknet-wohnung-winter-waschmaschine-schleuderzahl-hochdrehen-solltet.html</p>
     <p>Klasy wirowania A–G na etykiecie UE (A poniżej 45%, B 45–54%): https://www.legislation.gov.uk/eur/2019/2014/annexes/adopted</p>
     <p>Przykładowa średnica bębna ok. pół metra (pralka 8 kg): https://www.panasonic.com/my/support/product-archives/consumer/home-appliances/washers-dryer/front-load-washer/na-148vg4.specs.html</p>
     <p>Przyspieszenie przy ruchu po okręgu a = ω²·r (rośnie z kwadratem prędkości, liniowo z promieniem); z tego: ok. 550 g, ok. 130 km/h i ok. 550 kg dla bębna o średnicy około pół metra przy 1400 obr./min: https://en.wikipedia.org/wiki/Centripetal_force</p>
@@ -279,13 +279,13 @@ function drawSpin(cv,rpm,ph,tp){ const ctx=setup(cv); if(!ctx) return;
   callout(ctx,"Pranie",318,268,x,y);
   // panel: ile wody zostaje
   const y0=284; inset(ctx,8,y0,344,70,16);
-  text(ctx,"WODA W PRANIU PO WIROWANIU",22,y0+17,{weight:700,color:C.sub});
-  text(ctx,rpm==0?"ocieka":m===null?"ponad 55%":`ok. ${m}%`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
+  text(ctx,"WODA NA 1 KG SUCHEGO PRANIA",22,y0+17,{weight:700,color:C.sub});
+  text(ctx,rpm==0?"ocieka":m===null?"ponad 0,55 kg":`ok. 0,${m} kg`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
   const bx=22, bw=316, by=y0+31; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
   if(m===null){ ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(bx,by,bw,12,6)); if(rpm>0){ ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*.55,12,6)); } }
   else { ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*m/100,12,6)); }
-  text(ctx,"0%",bx,y0+57,{size:12,weight:600,color:C.sub});
-  text(ctx,"100%",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
+  text(ctx,"0 kg",bx,y0+57,{size:12,weight:600,color:C.sub});
+  text(ctx,"1 kg",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
 
 // ---------- drgania: pralka w przekroju ----------
 function spring(ctx,x1,y1,x2,y2){ const n=9, L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L;
@@ -375,7 +375,7 @@ function updSpin(){ const rpm=+slSpin.value, m=moist(rpm), g=gOf(rpm);
     ? "Bęben stoi, a mokre pranie leży na dnie. Rozpędź bęben: przesuń po nim palcem w prawo."
     : m===null
     ? `Ścianka ma przyspieszenie ok. ${fmtG(g)} g. Pranie przylega do niej dookoła. Krople nad otworkami lecą prosto przed siebie do zbiornika, ale w praniu zostaje jeszcze sporo wody.`
-    : `Ścianka ma przyspieszenie ok. ${fmtG(g)} g. Kropli nad otworkiem nic nie zawraca, więc lecą prosto do zbiornika. Zostaje ok. ${m}% wody (6 kg bawełny, dane producentów).`;
+    : `Ścianka ma przyspieszenie ok. ${fmtG(g)} g. Kropli nad otworkiem nic nie każe skręcać, więc lecą prosto do zbiornika. Na 1 kg suchych ubrań zostaje ok. 0,${m} kg wody (6 kg bawełny, dane producentów).`;
   if(K.reduced()) drawSpinNow(.9,.5); }
 K.hot("cv-spin",[{x:60,y:34,w:240,h:240,hides:["sl-spin"],hint:"Rozkręć bęben palcem",drag:{slider:"sl-spin",axis:"x"}}]);
 K.bind("sl-spin",updSpin);
@@ -395,7 +395,7 @@ function updShake(){ const rpm=+slShake.value, spread=isSpread(), F=spread?0:gOf
     ? "Pranie leży równo dookoła. Szarpnięcia z każdej strony się znoszą, więc bęben kręci się spokojnie nawet przy dużej prędkości."
     : F<F_MAX/4
     ? "Kłębek krąży z bębnem i ciągnie go w swoją stronę. Sprężyny i amortyzatory łagodzą to kołysanie. Przyspiesz i zobacz, co się stanie."
-    : "Szarpnięcie rośnie z kwadratem prędkości. Amortyzatory nie nadążają i obudowa się trzęsie. Prawdziwa pralka nie dopuści do tego: zwolni albo spróbuje rozłożyć pranie.";
+    : "Szarpnięcie rośnie z kwadratem prędkości. Coraz mocniej przenosi się na obudowę. Ruch na rysunku jest umowny. Prawdziwa pralka nie dopuści do tego: zwolni albo spróbuje rozłożyć pranie.";
   if(K.reduced()) drawShakeNow(.9); }
 K.hot("cv-shake",[{x:100,y:100,w:160,h:160,hides:["sl-shake"],hint:"Rozkręć bęben palcem",drag:{slider:"sl-shake",axis:"x"},tap:()=>document.getElementById("tg-spread").click()},{x:100,y:100,w:160,h:160,hides:["tg-spread"],hint:"Stuknij pranie"}]);
 K.bind("sl-shake",updShake);

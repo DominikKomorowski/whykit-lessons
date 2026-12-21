@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Recalling it every few days, without looking at the page</button>
     <button class="opt" data-i="2">Copying it out by hand many times in a row</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we get to reviews.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -297,7 +297,7 @@ function drawCurve(cv,k){ const ctx=setup(cv); if(!ctx) return;
 // ---------- model powtórek (umowny) ----------
 const S0=1.2, GAIN=5;
 function sim(rs){ let S=S0, tl=0; const ev=[{t:0,S}];
-  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.min(1,R/.25); tl=r; ev.push({t:r,S}); } return ev; }
+  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.max(.3,Math.min(1,R/.25)); tl=r; ev.push({t:r,S}); } return ev; }
 function ret(ev,t){ let e=ev[0]; for(const x of ev) if(x.t<=t) e=x; return Math.exp(-(t-e.t)/e.S); }
 function plotModel(ctx,rs,x0,x1,yt,yb,days){ const X=d=>x0+d/days*(x1-x0), Y=r=>yb-r*(yb-yt);
   const draw=(ev,col,w)=>{ ctx.beginPath(); let prev=-1;
@@ -335,10 +335,10 @@ function updSpacing(){ const days=SL_R.map(id=>+$(id).value), rs=[...days].sort(
   drawSpacing($("cv-spacing"),days);
   const ev=sim(rs), exam=ret(ev,30), later=ret(ev,60), gaps=[rs[0],rs[1]-rs[0],rs[2]-rs[1]];
   let t;
-  if(rs[0]>=20) t="Last-minute cramming. By then the memory has faded a lot and you almost have to learn from scratch. Something remains at the test, but a month later very little.";
+  if(rs[0]>=20) t="Last-minute cramming. By then the memory has faded a lot and you almost have to learn from scratch. To compare, set the reviews to days 3, 8 and 21.";
   else if(rs[2]<=6) t="The reviews are bunched in the first days. Each hits a fresh memory, so it adds little. By the test the memory will have faded. Spread them out.";
-  else if(rs[0]>=6) t="The first review came late. By then the memory had faded a lot and has to be rebuilt almost from scratch. Try making the first one earlier.";
   else if(exam>=.5&&later>=.3) t="Well spaced. Each review comes after something has slipped away, so it strengthens the memory more. After each one, memory fades more slowly.";
+  else if(rs[0]>=6) t="The first review came late, and by then a lot had slipped away. Start earlier and space the next ones further apart.";
     else if(exam<.2&&!gaps.some(g=>g<3)) t="The gaps are too long. Before the next review came, the memory had faded a lot. Shorten the gaps.";
   else t=gaps.some(g=>g==0)?"Two reviews on the same day give much less than the same two on different days. Spread them out.":"Try spreading the reviews over more different days. Watch the curve get gentler.";
   $("tx-spacing").textContent=t;

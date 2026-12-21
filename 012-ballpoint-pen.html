@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Kulka zatyka otwór, a gęsty tusz się nie przeciska</button>
     <button class="opt" data-i="2">Szczelny wkład zasysa tusz z powrotem do środka</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy kulce na końcówce.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -162,7 +162,7 @@
 
 <section id="s-fact" hidden>
   <h2>Na koniec ciekawostka</h2>
-  <p>Przezroczysty BIC Cristal trafił do sklepów w 1950 roku. We wrześniu 2006 roku sprzedano jego sto miliardów sztuk.</p>
+  <p>Przezroczysty BIC Cristal trafił do sklepów w 1950 roku. We wrześniu 2006 roku ogłoszono, że sprzedano już stumiliardową sztukę.</p>
   <button class="btn primary next">Dalej</button>
 </section>
 
@@ -310,7 +310,7 @@ function updGrav(){ const deg=+slGrav.value, press=pressed();
     ? "Wkład ciśnieniowy jest szczelnie zamknięty. Gaz pod ciśnieniem pcha tusz do kulki, więc długopis pisze pod każdym kątem, także do góry nogami."
     : deg==0 ? "Grawitacja ściąga gęsty tusz w dół wkładu, prosto do kulki. Obracaj długopis palcem, chwytając go za końcówkę z kulką."
     : deg<=60 ? "Grawitacja ściąga gęsty tusz w dół wkładu, prosto do kulki. Kulka cały czas ma czym pisać."
-    : deg<=95 ? "Tusz nadal leży przy kulce, więc długopis pisze. Ale grawitacja już mu nie pomaga."
+    : deg<=95 ? "Tusz nadal leży przy kulce, więc długopis pisze. Im bliżej poziomu, tym słabiej pomaga mu grawitacja."
     : deg<=130 ? "Końcówka jest wyżej niż tusz. Kulka zużywa resztkę tuszu, a nowy nie dopływa. Za chwilę linia zacznie się przerywać."
     : "Grawitacja odciąga tusz od kulki. Gdy kulka zużyje to, co miała na sobie, długopis przestaje pisać. Wystarczy obrócić go końcówką w dół."; }
 K.hot("cv-grav",[{x:130,y:30,w:50,h:100,hides:["tg-press"],hint:"Stuknij wkład",tap:()=>document.getElementById("tg-press").click()},{x:186,y:30,w:150,h:262,hides:["sl-grav"],hint:"Przekręć długopis",drag:{slider:"sl-grav",axis:"rot",cx:180,cy:165,a0:90,a1:-90}}]);

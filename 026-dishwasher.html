@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Mały silnik pod ramieniem, który obraca jego oś</button>
     <button class="opt" data-i="2">Woda, która wylatuje ukośnie z dziurek w ramieniu</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy ramieniu.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -71,7 +71,7 @@
 
 <section id="s-clean" hidden>
   <h2>Enzymy zamiast szorowania</h2>
-  <p>Detergent do zmywarki jest mocno zasadowy, czyli odwrotny do kwasu. Kwasem jest np. ocet. Takie środki dobrze rozpuszczają tłuszcz.</p>
+  <p>Detergent do zmywarki jest mocno zasadowy. Zasada to przeciwieństwo kwasu, takiego jak ocet. Zasadowe środki dobrze rozpuszczają tłuszcz.</p>
   <p>Są w nim też enzymy: cząsteczki, które przyspieszają rozkład innych cząsteczek. Proteaza tnie białka, np. z jajka. Amylaza tnie skrobię, np. z makaronu. Małe kawałki woda łatwo spłukuje.</p>
   <p>Enzymy lubią ciepło, ale z umiarem. Wraz z temperaturą najpierw pracują szybciej, a w zbyt gorącej wodzie się psują. Przy detergentach z enzymami woda ma zwykle ok. 50–55 °C.</p>
   <div class="card"><canvas id="cv-clean" data-h="0.98" aria-label="Talerz z resztkami jajka i makaronu oraz wykres pracy enzymów zależnie od temperatury"></canvas></div>
@@ -378,7 +378,7 @@ function updArm(){ const deg=+$("sl-arm").value, m=Math.abs(deg);
   const dirTx=deg>0?"zgodnie z ruchem wskazówek zegara (patrząc z góry)":"przeciwnie do ruchu wskazówek zegara (patrząc z góry)";
   $("tx-arm").textContent = spin==0 ? "Dysze celują prosto w górę. Woda pcha je tylko w dół, nie w bok, więc ramię stoi."
     : spin==1 ? `Lekkie pochylenie: woda leci trochę w bok, a odrzut słabo pcha dysze w przeciwną stronę. Ramię kręci się powoli, ${dirTx}.`
-    : `Mocne pochylenie: większa część strumienia leci w bok, więc odrzut pcha mocniej. Ramię kręci się szybko, ${dirTx}.`;
+    : `Mocniejsze pochylenie: woda leci bardziej w bok, więc odrzut pcha mocniej. Ramię kręci się szybko, ${dirTx}.`;
   if(K.reduced()||$("s-arm").hidden) drawArm(); }
 K.hot("cv-arm",[{x:0,y:0,w:360,h:310,drag:{slider:"sl-arm",axis:"x"},hides:["sl-arm"],hint:"Przesuń palcem w bok, żeby pochylić dysze"}]);
 K.bind("sl-arm",updArm);
@@ -399,7 +399,7 @@ function drawClean(T){ const ctx=setup("cv-clean"); if(!ctx) return; const e=act
   ctx.strokeStyle=STARCH; ctx.lineWidth=5; ctx.lineCap="round";
   for(const [x,y,a] of [[104,66,.4],[114,82,-.3],[82,122,.9],[50,86,1.4]]){ ctx.beginPath(); ctx.moveTo(x-10*Math.cos(a),y-10*Math.sin(a)); ctx.lineTo(x+10*Math.cos(a),y+10*Math.sin(a)); ctx.stroke(); }
   ctx.restore();
-  text(ctx,"Talerz po myciu",86,170,{size:12.5,align:"center",color:C.sub});
+  text(ctx,"Praca samych enzymów",86,170,{size:12.5,align:"center",color:C.sub});
   // legenda
   ctx.fillStyle=EGG; ctx.fill(circ(184,48,6)); text(ctx,"Białko (np. jajko)",196,48,{size:12.5,weight:700});
   text(ctx,"tnie je proteaza",196,66,{size:12.5,color:C.sub});
@@ -423,7 +423,7 @@ function updClean(){ const T=+$("sl-clean").value, e=act(T); $("ro-clean").textC
   $("tx-clean").textContent=[
     "Za chłodno. Enzymy pracują wolno, więc resztki jajka i makaronu schodzą słabo.",
     "Ciepło w sam raz. Enzymy szybko tną białka i skrobię na małe kawałki, które woda spłukuje.",
-    "Bardzo gorąco. Enzymy szybciej się psują i przestają działać, więc ich pomoc słabnie."][k]; }
+    "Bardzo gorąco. Enzymy szybciej się psują i przestają działać, więc ich pomoc słabnie. Brud rozpuszczają wtedy głównie gorąca woda i zasadowy detergent."][k]; }
 K.hot("cv-clean",[{x:0,y:0,w:360,h:353,drag:{slider:"sl-clean",axis:"x"},hides:["sl-clean"],hint:"Przesuń palcem w bok: temperatura wody"}]);
 K.bind("sl-clean",updClean); K.onShow["s-clean"]=updClean;
 

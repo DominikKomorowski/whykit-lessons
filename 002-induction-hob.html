@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">W samym dnie garnka, w którym płynie prąd</button>
     <button class="opt" data-i="2">W szybie, która nagrzewa się od spodu</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy prądach w dnie garnka.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -278,7 +278,7 @@ function drawEddy(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=p/100, gy
 // ---------- stal czy aluminium ----------
 function drawPan(cv,alu){ const ctx=setup(cv); if(!ctx) return; const gy=166, cy=202, by=150;
   status(ctx, alu?"Płyta nie grzeje":"Dno się grzeje", alu?C.bad:C.ok);
-  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,alu?[22,40,62]:[18,30,44]);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,[18,30,44]);
   pot(ctx,80,280,50,by,alu?"#D7DBE0":mix(C.metal,C.hot,.75),{bubbles:alu?0:6,hot:alu?0:.9});
   const mag=alu?rr(300,gy-12,24,12,3):rr(280,96,12,24,3); emboss(ctx,mag,C.red,2);
   callout(ctx,"Magnes",alu?312:318,alu?110:62,alu?312:290,alu?gy-12:96);
@@ -331,7 +331,7 @@ K.bind("sl-eddy",updEddy); K.onShow["s-eddy"]=updEddy;
 const isAlu=K.toggle("tg-pan",["Zamień na aluminiowy","Zamień na stalowy"],()=>updPan());
 function updPan(){ const alu=isAlu(); drawPan(document.getElementById("cv-pan"),alu);
   document.getElementById("tx-pan").textContent = alu
-    ? "Garnek z aluminium: magnes odpada. Pole przechodzi przez dno, prąd płynie w nim łatwo i daje mało ciepła. Płyta uzna, że nie ma czego grzać."
+    ? "Garnek z aluminium: magnes odpada. Prąd płynie w dnie łatwo, więc daje mało ciepła. Płyta uzna, że nie ma czego grzać."
     : "Garnek stalowy: magnes się trzyma. Pole skupia się przy powierzchni dna, a prądy wirowe w cienkiej warstwie szybko je grzeją."; }
 K.hot("cv-pan",[{x:62,y:44,w:268,h:120,tap:()=>document.getElementById("tg-pan").click(),hides:["tg-pan"],hint:"Stuknij garnek, żeby go zamienić"}]);
 K.onShow["s-pan"]=updPan;

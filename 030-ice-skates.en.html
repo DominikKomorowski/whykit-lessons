@@ -18,7 +18,7 @@
   <p class="tag">Lesson #030 · World</p>
   <h1>Why is ice slippery?</h1>
   <p>Glass and ice are both smooth and hard. A skate blade (the metal edge under the boot) glides easily on ice. On glass it would go much harder.</p>
-  <p>The school rule says the skater's weight melts the ice under the blade. Yet skates glide even at −25 °C, where pressure can't melt ice.</p>
+  <p>You often hear that the skater's weight melts the ice under the blade. Is that enough when it is −25 °C and the skates still glide?</p>
   <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="A skate on a sheet of ice"></canvas></div>
   <button class="chip" id="tg-hook" aria-pressed="false">Go</button>
   <button class="btn primary next">Next</button>
@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Molecules on the ice surface are weakly held and move easily</button>
     <button class="opt" data-i="2">Ice is smoother than any glass, so nothing slows the blade</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the ice surface.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -304,7 +304,7 @@ function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f
       for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
   skate(ctx,186,y-2,.95);
   text(ctx,v==0?"still: no frictional heat":"frictional heat",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
-  if(v>0) callout(ctx,"thin layer of water",300,y+76,236,y+2);
+  if(v>0) callout(ctx,"thin layer of water",262,y+50,236,y+2);
 }
 function updHeat(){ const v=+$("sl-heat").value;
   $("ro-heat").textContent=v==0?"Standing still":"Speed: "+v+" km/h";

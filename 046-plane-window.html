@@ -51,7 +51,7 @@
 <section id="s-panes" hidden>
   <h2>Trzy szyby, a nie jedna</h2>
   <p>Okno, które wygląda na jedną szybę, ma ich zwykle trzy. Zewnętrzna jest główna i to ona trzyma ciśnienie. Środkowa jest zapasowa.</p>
-  <p>Trzecia, od strony fotela, jest cienka. Chroni pozostałe przed zadrapaniem i przed ciekawskimi palcami. Dziurka jest w szybie środkowej.</p>
+  <p>Trzecia, od strony fotela, jest cienka. Nie jest szczelna, więc powietrze z kabiny przedostaje się za nią. Chroni pozostałe przed zadrapaniem i przed ciekawskimi palcami. Dziurka jest w szybie środkowej.</p>
   <div class="card"><canvas id="cv-panes" data-h="0.86" aria-label="Okno w przekroju: trzy szyby, dziurka w środkowej"></canvas></div>
   <div class="center"><span class="readout" id="ro-pane">Szyba zewnętrzna</span></div>
   <input type="range" id="sl-pane" min="1" max="3" step="1" value="1" aria-label="Która szyba">
@@ -63,9 +63,9 @@
 <section id="s-load" hidden>
   <h2>Dziurka wybiera, kto dźwiga</h2>
   <p>Przez dziurkę powietrze z kabiny wchodzi do szczeliny między szybą środkową a zewnętrzną. Po obu stronach szyby środkowej ciśnienie jest wtedy takie samo, więc nic jej nie pcha.</p>
-  <p>Cały nacisk bierze szyba zewnętrzna. Środkowa odpoczywa i czeka. Jeśli zewnętrzna pęknie, środkowa utrzyma ciśnienie sama.</p>
+  <p>Cały nacisk bierze szyba zewnętrzna. Środkowa odpoczywa i czeka. Jeśli zewnętrzna pęknie, ciśnienie przejmie środkowa.</p>
   <p>Powietrze nie ucieka przez dziurkę z samolotu, bo szyba zewnętrzna jest cała i szczelna.</p>
-  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Dziurka wyrównuje ciśnienie między szybami. Dzięki temu cały nacisk bierze szyba zewnętrzna." data-no="Twój typ: „{typ}”. To nie to. Dziurka nie łączy kabiny ze światem na zewnątrz, a szyby radzą sobie z mrozem bez niej. Chodzi o to, na którą szybę napiera powietrze."></div>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Dziurka wyrównuje ciśnienie między szybami. Dzięki temu cały nacisk bierze szyba zewnętrzna." data-no="Twój typ: „{typ}”. To nie to. Dziurka nie łączy kabiny ze światem na zewnątrz, a szyba kurczy się na mrozie tak samo z dziurką i bez niej. Chodzi o to, na którą szybę napiera powietrze."></div>
   <div class="card"><canvas id="cv-load" data-h="0.86" aria-label="Przekrój okna bez dziurki i z dziurką: strzałki pokazują, która szyba dźwiga nacisk"></canvas></div>
   <button class="chip" id="tg-load" aria-pressed="false">Zrób dziurkę</button>
   <button class="btn primary next">Dalej</button>
@@ -73,12 +73,12 @@
 
 <section id="s-fog" hidden>
   <h2>Drugie zadanie: czysty widok</h2>
-  <p>Szyba zewnętrzna jest lodowata. W powietrzu między szybami jest trochę pary wodnej, która na zimnym szkle zamienia się w mgiełkę albo szron.</p>
+  <p>Szyba zewnętrzna jest lodowata. W powietrzu między szybami jest trochę pary wodnej, która na zimnej szybie zamienia się w mgiełkę albo szron.</p>
   <p>Przez dziurkę powietrze w szczelinie może się wymieniać z powietrzem w kabinie. Dzięki temu okno mniej paruje. Czasem trochę wilgoci z kabiny zamarza przy dziurce w małe kryształki lodu. To normalne.</p>
   <div class="card"><canvas id="cv-fog" data-h="0.8" aria-label="Widok z okna: zaparowane bez dziurki i czyste z dziurką"></canvas></div>
   <button class="chip" id="tg-fog" aria-pressed="false">Dodaj dziurkę</button>
   <details><summary>Głębiej: czemu te okna są zaokrąglone?</summary><div>
-  <p>W ostrych rogach okna siła skupia się w jednym miejscu i metal szybciej pęka. W latach 50. przekonano się o tym po katastrofach jednego z pierwszych samolotów odrzutowych. Zaokrąglone brzegi rozkładają siłę równiej.</p>
+  <p>W rogach każdego otworu w kadłubie siła się skupia i metal szybciej pęka. W latach 50. pokazały to katastrofy odrzutowca Comet: kadłub pękł przy rogu kwadratowego otworu na antenę, a nie przy oknie pasażera. Zaokrąglone brzegi rozkładają siłę równiej.</p>
   </div></details>
   <button class="btn primary next">Dalej</button>
 </section>
@@ -177,7 +177,7 @@
     <p>Szron przy dziurce: https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433; https://thepointsguy.com/news/what-are-airplane-windows-made-of/</p>
     <p>Ciśnienie w kabinie i wysokość kabinowa: https://en.wikipedia.org/wiki/Cabin_pressurization</p>
     <p>Ciśnienie i temperatura na różnych wysokościach: https://en.wikipedia.org/wiki/International_Standard_Atmosphere</p>
-    <p>Zaokrąglone okna i pęknięcia w narożnikach: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
+    <p>Comet: pęknięcie przy otworze na antenę, a nie przy oknie: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
   </div></details>
   <button class="btn primary" id="finish">Wróć do Howbit</button>
 </section>

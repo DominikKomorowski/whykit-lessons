@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">La resistencia se sobrecalienta y un sensor de temperatura la apaga</button>
     <button class="opt" data-i="2">Un sensor en la rejilla nota el obstáculo y corta la corriente</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la entrada tapada.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -66,7 +66,7 @@
   <div class="scale"><span>12 l/s</span><span>25 l/s</span></div>
   <button class="chip" id="tg-power" aria-pressed="false"></button>
   <button class="chip" id="tg-cool" aria-pressed="false"></button>
-  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Desliza el dedo de lado sobre el ventilador y cambiarás su fuerza. Toca el botón azul del mango: aire frío. Toca la resistencia: cambiarás su potencia.</p>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Desliza el dedo de lado sobre el ventilador y cambiarás su fuerza. Toca el botón pequeño del mango: aire frío. Toca la resistencia: cambiarás su potencia.</p>
   <p class="sub">Las cifras son un ejemplo sacado de un cálculo sencillo, no los datos de un secador concreto.</p>
   <details><summary>Más a fondo: el cálculo</summary><div>
     <p>Un litro de aire pesa unos 1,2 g. Para calentar 1 g de aire 1 °C hace falta aprox. 1 J. Una potencia de 2000 W son 2000 J cada segundo.</p>
@@ -269,7 +269,7 @@ function drawDryer(cv,s){
   // bimetal: kotwica, pasek z dwóch metali, styki
   emboss(ctx,rr(226,66,7,12,2),C.darkpart,1.5);
   const ey=s.tripped?68:76;
-  for(const [col,dy] of [["#C98A4B",-1.3],["#8E96A1",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
+  for(const [col,dy] of [["#8E96A1",-1.3],["#C98A4B",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
     ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.lineCap="butt"; ctx.stroke(); }
   ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(257,81,2.6,0,7); ctx.fill();
   ctx.fillStyle=s.tripped?C.bad:C.darkpart; ctx.beginPath(); ctx.arc(256,ey+.5,2.6,0,7); ctx.fill();
@@ -328,7 +328,7 @@ function updHeat(){ const s=heatState(); document.getElementById("ro-fan").textC
   redrawStill(); }
 // przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
 const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
-K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Toca el botón azul"},
+K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Toca el botón del mango"},
   {x:40,y:56,w:92,h:80,drag:{slider:"sl-fan",axis:"x"},hides:["sl-fan"],hint:"Desliza de lado el ventilador"},
   {x:136,y:68,w:88,h:56,tap:()=>document.getElementById("tg-power").click(),hides:["tg-power"],hint:"Toca la resistencia: potencia"}]);
 K.bind("sl-fan",updHeat);

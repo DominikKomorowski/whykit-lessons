@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">The current flows through all the bulbs one after another, on a single path</button>
     <button class="opt" data-i="2">The other bulbs get too much current and burn out too</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it at the first circuit.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -195,7 +195,7 @@
   <ul class="remember">
     <li>In series the current has one path through all the bulbs. The socket voltage is shared between them: the more bulbs, the less voltage on each. One broken filament puts out the whole string.</li>
     <li>In parallel each bulb has its own path and the full voltage. In a string of series groups connected in parallel, a break puts out only its own group.</li>
-    <li>A shunt connects the legs of a burnt-out bulb and closes the path for the current. The more dark bulbs, the more voltage on the lit ones and the faster they wear out, so dark bulbs are worth replacing.</li>
+    <li>A shunt connects the legs of a burnt-out bulb and closes the path for the current. The more dark bulbs, the more voltage on the lit ones and the faster they wear out, so dark bulbs are worth replacing, always after unplugging the string.</li>
     <li>An LED passes current in one direction. A controller, by reversing the current, lights different LEDs in turn. A power supply gives a very low voltage, e.g. 24 V, which is safer if something gets damaged.</li>
   </ul>
   <details><summary>Sources</summary><div class="note">
@@ -452,7 +452,7 @@ const psuOn=K.toggle("tg-psu",["Show lights with a power supply","Show the old s
 function updSafe(){ const p=psuOn(); drawSafe($("cv-safe"),p);
   $("tx-safe").textContent = p
     ? "The power supply lowers the voltage. The wire and the LEDs carry only 24 V, a very low voltage."
-    : "Old string: the wire and the sockets carry the full voltage from the wall socket, 230 V."; }
+    : "An old string is connected straight to the wall socket. Each bulb takes only part of the voltage, but touching a damaged wire or bulb holder can give you up to the full 230 V."; }
 K.hot("cv-safe",[{x:0,y:0,w:360,h:216,tap:()=>$("tg-psu").click(),hides:["tg-psu"],hint:"Tap: old string or power supply"}]);
 K.onShow["s-safe"]=updSafe;
 

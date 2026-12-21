@@ -53,7 +53,7 @@
   <p>La velocidad sola no basta. 40 km/h en una calle estrecha está bien, pero en una autopista es un atasco.</p>
   <p>Por eso el mapa compara lo rápido que van ahora los coches con lo rápido que se circula por allí cuando está vacío. Cuanto mayor es la diferencia, más rojo.</p>
   <div class="card"><canvas id="cv-color" data-h="0.84" aria-label="Autopista y calle: la misma velocidad da colores distintos en el mapa"></canvas></div>
-  <div class="center"><span class="readout" id="ro-speed">Van a: 40 km/h</span></div>
+  <div class="center"><span class="readout" id="ro-speed">Velocidad elegida: 40 km/h</span></div>
   <input type="range" id="sl-speed" min="10" max="120" step="5" value="40" aria-label="Velocidad de los coches">
   <div class="scale"><span>10</span><span>65</span><span>120</span></div>
   <p class="sub" id="tx-speed" style="margin-top:12px;min-height:5em"></p>
@@ -101,9 +101,9 @@
   <div class="q" data-correct="1">
     <button class="opt">Porque el mapa no muestra el atasco hasta el día siguiente</button>
     <button class="opt">Porque no había móviles que pudieran frenar</button>
-    <button class="opt">Porque en el campo el mapa solo muestra carreteras principales</button>
+    <button class="opt">Porque el mapa solo muestra atascos de más de un kilómetro</button>
   </div>
-  <div class="fb" hidden data-ok="Sin móviles en marcha, el mapa no tiene cómo saberlo. Debe esperar a que alguien pase o avise del obstáculo." data-no="El mapa funciona en directo y muestra también carreteras pequeñas, pero no ve los obstáculos. Ve móviles que frenan, y aquí no había ninguno."></div>
+  <div class="fb" hidden data-ok="Sin móviles en marcha, el mapa no tiene cómo saberlo. Debe esperar a que alguien pase o avise del obstáculo." data-no="El mapa funciona en directo, pero no ve los obstáculos en sí. Ve móviles que frenan, y aquí no había ninguno."></div>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -180,7 +180,7 @@
     <p>Datos de los móviles, patrones del pasado y predicción: https://blog.google/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/; https://en.wikipedia.org/wiki/Google_Traffic</p>
     <p>Coches y móviles como sensores de tráfico: https://en.wikipedia.org/wiki/Floating_car_data</p>
     <p>El color y la velocidad con la carretera vacía: https://docs.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data; https://docs.tomtom.com/route-monitoring/documentation/user-guide/route-results/segment-information</p>
-    <p>El carrito con 99 móviles en Berlín: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/google/2020/02/03/artist-fakes-google-maps-traffic-jam-with-99-phones/</p>
+    <p>El carrito con 99 móviles en Berlín: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/news/artist-fakes-google-maps-traffic-jam-with-99-phones</p>
   </div></details>
   <button class="btn primary" id="finish">Volver a Howbit</button>
 </section>
@@ -216,7 +216,7 @@ slide("s-phones","cv-phones","phones","Desliza a la derecha: más móviles",(ctx
 },n=>["Móviles: "+n,n<1?"Sin móviles, el mapa no sabe qué pasa aquí.":n<3?"Uno o dos móviles lentos pueden ser de alguien que busca aparcamiento.":n<6?"Varios móviles han frenado a la vez. Eso ya significa algo.":"Casi todos van despacio. Un coche más rápido no lo cambia.",n<1?0:n<3?1:n<6?2:3]);
 const zone=(v,f)=>v/f>.75?0:v/f>.45?1:2, ZC=[G,Y,R], ZN=["fluido","lento","atasco"];
 slide("s-color","cv-color","speed","Desliza de lado: cambia la velocidad",(ctx,v)=>{ inset(ctx,8,8,344,286,16); [["Autopista","vacía: 120",120,24],["Calle estrecha","vacía: 40",40,152]].forEach(([n,s,f,y])=>{ const w=Math.min(v,f), z=zone(w,f); ctx.fillStyle=MAP; ctx.fill(rr(24,y,312,112,10)); text(ctx,n,38,y+20,{size:14,weight:800}); text(ctx,s,322,y+20,{size:12.5,weight:700,align:"right",color:C.sub}); line(ctx,[[44,y+54],[316,y+54]],ROAD,24); line(ctx,[[44,y+54],[316,y+54]],ZC[z],14); text(ctx,"ahora "+w+" km/h",38,y+92,{size:13,weight:700}); text(ctx,ZN[z],322,y+92,{size:14,weight:800,align:"right",color:["#1F7A3E","#96650A",R][z]}); });
-},v=>["Van a: "+v+" km/h",v<=15?"Ir tan despacio es atasco en las dos.":v<=30?"En la calle estrecha, algo más lento de lo normal; en la autopista, atasco.":v<=50?"En la calle estrecha es lo normal; en la autopista, atasco.":v<=90?"En la autopista se sigue yendo más despacio de lo normal. En la calle no se pasa de 40.":"En las dos se circula bien. En la calle, el dibujo se queda en 40 km/h.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
+},v=>["Velocidad elegida: "+v+" km/h",v<=15?"Ir tan despacio es atasco en las dos.":v<=30?"En la calle estrecha, algo más lento de lo normal; en la autopista, atasco.":v<=50?"En la calle estrecha es lo normal; en la autopista, atasco.":v<=90?"En la autopista se sigue yendo más despacio de lo normal. La calle del ejemplo ya va a sus 40 km/h habituales.":"La autopista va fluida. La calle estrecha se queda en sus 40 km/h, así que también está verde.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
 const TYP=[62,60,44,24,30,46,52,52,50,44,32,22,26,42,54,58,60,62], tv=h=>TYP[h-5], hh=h=>h+":00", mins=h=>Math.round(20/tv(h)*60);
 slide("s-hist","cv-hist","hour","Desliza de lado: cambia la hora",(ctx,h)=>{ inset(ctx,8,8,344,293,16); text(ctx,"VELOCIDAD HABITUAL",24,30,{size:12.5,weight:700,color:C.sub}); for(let i=5;i<=22;i++){ const x=30+(i-5)*17.2, t=tv(i)*2.25; ctx.globalAlpha=i==h?1:.42; ctx.fillStyle=ZC[zone(tv(i),62)]; ctx.fill(rr(x,206-t,13,t,4)); ctx.globalAlpha=1; } [5,9,13,17,22].forEach(i=>text(ctx,String(i),36.5+(i-5)*17.2,222,{size:12,weight:700,align:"center",color:C.sub})); const x=36.5+(h-5)*17.2; ctx.fillStyle=C.ink; ctx.beginPath(); ctx.moveTo(x,206-tv(h)*2.25-5); ctx.lineTo(x-6,206-tv(h)*2.25-14); ctx.lineTo(x+6,206-tv(h)*2.25-14); ctx.fill();
   text(ctx,"20 km: unos "+mins(h)+" min",180,262,{size:17,weight:800,align:"center"});

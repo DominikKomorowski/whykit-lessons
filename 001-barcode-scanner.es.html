@@ -27,10 +27,10 @@
   <p>El código está boca abajo, así que el láser lo lee al revés. ¿Cómo lo sabe el lector?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">Busca una señal de «inicio» que solo está en un extremo</button>
-    <button class="opt" data-i="1">Por la primera cifra, porque al revés los patrones son distintos</button>
+    <button class="opt" data-i="1">Por el primer patrón tras el borde, porque por detrás es distinto</button>
     <button class="opt" data-i="2">Lee los dos extremos del código a la vez</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del sentido de lectura.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" id="guess-next" disabled>Seguir</button>
 </section>
 
@@ -82,7 +82,7 @@
 </section>
 
 <section id="s-direction" hidden>
-  <h2>Las cifras delatan el sentido</h2>
+  <h2>El primer patrón delata el sentido</h2>
   <p>Todas las combinaciones de la mitad izquierda empiezan con un patrón L. Por eso, el primer patrón tras la guarda izquierda siempre tiene un número impar de módulos oscuros.</p>
   <p>Los patrones de la mitad derecha son siempre pares. Leyendo al revés, lo primero es la mitad derecha, así que el primer patrón sale par. Entonces el lector sabe que va hacia atrás y da la vuelta al orden.</p>
   <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Compruébalo en el dibujo." data-no="Tu respuesta: «{typ}». No es eso. Los dos extremos tienen el mismo patrón de guarda y el lector los lee uno tras otro con un solo láser. Lo que delata el sentido es otra cosa. Vamos a verlo en el dibujo."></div>

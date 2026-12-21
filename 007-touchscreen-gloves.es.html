@@ -31,14 +31,14 @@
     <button class="opt" data-i="1">Tiene en las puntas hilos que conducen la corriente</button>
     <button class="opt" data-i="2">Sus puntas son ásperas y rozan más el cristal</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de los hilos de las puntas.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>La pantalla busca un conductor</h2>
   <p>Un repaso rápido de la lección sobre la pantalla táctil. Bajo el cristal hay una malla de electrodos transparentes, es decir, tiras que conducen la corriente. El controlador (un pequeño chip) mide sin parar el campo eléctrico entre ellas.</p>
-  <p>El cuerpo conduce la corriente. Un dedo junto al cristal se queda con parte del campo, y el controlador ve esa bajada. La pantalla no mide la presión.</p>
+  <p>El cuerpo conduce la corriente. Un dedo junto al cristal se queda con parte del campo, y el controlador ve esa bajada. Esta malla no mide la presión.</p>
   <p>Por eso funciona también una salchicha en la mano. Es húmeda y salada, así que conduce parecido a un dedo. Un boli de plástico no conduce y casi no altera el campo.</p>
   <button class="btn primary next">Seguir</button>
 </section>
@@ -51,7 +51,6 @@
   <div class="center"><span class="readout" id="ro-layer">Grosor: 0 mm</span></div>
   <input type="range" id="sl-layer" min="0" max="40" value="0" step="1" aria-label="Grosor del guante">
   <div class="scale"><span>0 mm</span><span>2 mm</span><span>4 mm</span></div>
-  <button class="chip" id="tg-thread" aria-pressed="false"></button>
   <p class="sub" id="tx-layer" style="margin-top:12px;min-height:6em">Arrastra hacia arriba el dedo del dibujo para ponerle un guante cada vez más grueso.</p>
   <p class="note">Las cifras del dibujo son orientativas.</p>
   <details><summary>Más a fondo: por qué perjudica tanto la distancia</summary><div>
@@ -65,7 +64,7 @@
   <h2>Hilos que conducen</h2>
   <p>En las puntas de un guante táctil se tejen hilos que conducen la corriente. A menudo son de nailon recubierto de una capa fina de plata. También se usa hilo con cobre o con fibra de carbono.</p>
   <p>Un hilo así toca la piel por dentro y el cristal por fuera. Forma un puente conductor. Para la pantalla, la punta del guante es una prolongación del dedo.</p>
-  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Mira con el control deslizante qué hacen esos hilos." data-no="Tu respuesta: «{typ}». La pantalla no mide la presión ni el roce, y una lana más fina sigue siendo aislante. Lo decisivo es el puente conductor del dedo al cristal. Míralo con el control deslizante."></div>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Mira con el control deslizante qué hacen esos hilos." data-no="Tu respuesta: «{typ}». La malla táctil no mide la presión ni el roce, y una lana más fina sigue siendo aislante. Lo decisivo es el puente conductor del dedo al cristal. Míralo con el control deslizante."></div>
   <div class="card"><canvas id="cv-threads" data-h="0.82" aria-label="Punta de guante ampliada: hilos normales y conductores"></canvas></div>
   <div class="center"><span class="readout" id="ro-threads">Hilos conductores: 0%</span></div>
   <input type="range" id="sl-threads" min="0" max="100" value="0" step="5" aria-label="Proporción de hilos conductores en la punta">
@@ -106,7 +105,7 @@
 <section id="s-q2" hidden class="quiz">
   <p class="tag">Pregunta 2 de 5</p>
   <h2>En vez de un lápiz</h2>
-  <p>No tienes lápiz táctil y llevas guantes normales. ¿Cuál de estas cosas, en la mano, notará la pantalla como un dedo?</p>
+  <p>No tienes lápiz táctil y no quieres tocar la pantalla con el dedo. ¿Cuál de estas cosas, sujeta con la mano desnuda, notará la pantalla como un dedo?</p>
   <div class="q" data-correct="0">
     <button class="opt">Una salchicha recién sacada de la nevera</button>
     <button class="opt">Una cucharilla de plástico</button>
@@ -123,9 +122,9 @@
   <div class="q" data-correct="1">
     <button class="opt">La pantalla responde mejor, porque la punta es más fina</button>
     <button class="opt">La señal se debilita y la pantalla puede dejar de responder</button>
-    <button class="opt">No cambia nada si aprietas más</button>
+    <button class="opt">No cambia nada, porque sigue siendo el mismo guante</button>
   </div>
-  <div class="fb" hidden data-ok="Menos hilos son menos puentes conductores del dedo al cristal. La señal se debilita y puede caer por debajo del umbral." data-no="La pantalla no mide la presión. Menos hilos conductores dan un puente más débil del dedo al cristal, así que la señal puede caer por debajo del umbral."></div>
+  <div class="fb" hidden data-ok="Menos hilos son menos puentes conductores del dedo al cristal. La señal se debilita y puede caer por debajo del umbral." data-no="Lo que cuenta no es el guante en sí, sino los hilos conductores. Menos hilos dan un puente más débil del dedo al cristal, así que la señal puede caer por debajo del umbral."></div>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -166,7 +165,7 @@
   <div id="end-score" data-hi="Pleno. Ya puede venir el invierno."></div>
   <h3>Recuerda</h3>
   <ul class="remember">
-    <li>La pantalla táctil del móvil responde a un conductor unido al cuerpo: el dedo, un lápiz con punta conductora, incluso una salchicha en la mano. El plástico y la goma no sirven, y apretar no ayuda.</li>
+    <li>La pantalla táctil del móvil responde a un conductor unido al cuerpo: el dedo, un lápiz con punta conductora, incluso una salchicha en la mano. El plástico y la goma no sirven. La malla táctil no mide con cuánta fuerza aprietas.</li>
     <li>La lana y el poliéster son aislantes. Separan el dedo del cristal y la señal se debilita. Cuanto más gruesa la capa, más débil la señal.</li>
     <li>El guante táctil lleva en las puntas hilos conductores, como nailon recubierto de plata. Tienen que unir la piel con el cristal. Cuando se gastan, la señal se debilita.</li>
     <li>Más sensibilidad es un umbral más bajo. Ayuda con guantes finos, pero la pantalla reacciona más veces sin querer.</li>
@@ -286,17 +285,16 @@ K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"); const t0=p
 K.onHide["s-hook"]=()=>cancelAnimationFrame(hookRaf);
 
 let lastLayerOn=null; const slLayer=document.getElementById("sl-layer");
-const hasThread=K.toggle("tg-thread",["Tejer hilos conductores","Quitar hilos conductores"],()=>updLayer());
+const hasThread=()=>false;
 function updLayer(){ const th=slLayer.value/10, thread=hasThread();
   const r=drawLayer(document.getElementById("cv-layer"),th,thread); if(!r) return;
   document.getElementById("ro-layer").textContent=`Grosor: ${th==0?"0":fmt(th)} mm`;
   if(lastLayerOn!==null&&r.on!==lastLayerOn) haptic("selection"); lastLayerOn=r.on;
   document.getElementById("tx-layer").textContent = th==0
     ? "Dedos desnudos: el dedo toca el cristal y la señal es máxima. Arrastra hacia arriba el dedo del dibujo para ponerle el guante."
-    : thread ? "Los hilos conductores atraviesan la tela, desde el dedo hasta el cristal. El grosor casi deja de importar: la señal es parecida a la del dedo desnudo."
     : r.on ? "Una capa fina debilita la señal, pero aún supera el umbral. Por eso a veces funcionan los guantes muy finos."
     : "La capa es demasiado gruesa. El dedo está lejos del cristal y nada lo une a él. La señal no llega al umbral y la pantalla no ve nada."; }
-K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},tap:()=>{ if(+slLayer.value>0||hasThread()) document.getElementById("tg-thread").click(); },hides:["sl-layer","tg-thread"],hint:"Sube el dedo"},{x:0,y:0,w:0,h:0,hint:"Toca el guante: hilos"}]);
+K.hot("cv-layer",[{x:56,y:40,w:248,h:GY-40,drag:{slider:"sl-layer",axis:"y",invert:true},hides:["sl-layer"],hint:"Sube el dedo"}]);
 K.bind("sl-layer",updLayer); K.onShow["s-layer"]=updLayer;
 
 let lastThrOn=null; const slThr=document.getElementById("sl-threads");

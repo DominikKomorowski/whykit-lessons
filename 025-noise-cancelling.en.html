@@ -76,7 +76,7 @@
   <p>The microphone, circuit and speaker need a tiny bit of time. Meanwhile the noise keeps travelling, so the inverted wave lands on a slightly later moment of the noise. It is a little late.</p>
   <p>With a low hum the wave is long, and the delay is only a small fraction of it. With a high tone the wave is short, so the same delay is a large part of it. The trough no longer lands on the crest, and some of the noise is left.</p>
   <p>It also matters whether the noise is steady. An engine hum or road noise lasts a long time and hardly changes. Noise cancelling removes this kind of steady, low noise best.</p>
-  <p>There is a second problem. A high sound changes every few centimeters. The speaker sits a bit away from the eardrum, so its wave and the noise don't line up exactly in the ear.</p>
+  <p>There is a second problem. The wave of a high sound is short: just a few centimeters further on, a crest turns into a trough. The system keeps things quiet at its own microphone, and the eardrum is a little further on. There the waves may no longer cancel.</p>
   <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="The noise, the delayed speaker wave and their sum for the chosen frequency"></canvas></div>
   <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
   <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Noise frequency">
@@ -93,7 +93,7 @@
   <h2>The cushions do the rest</h2>
   <p>High sounds are stopped by a plain barrier: tight cushions and a hard shell. This is passive isolation, meaning damping without power and without electronics.</p>
   <p>That is why good headphones combine the two. The electronics mainly remove the low hum, and the cushions mainly block high sounds.</p>
-  <p>Voices sit in the middle: the electronics are already fading, and the cushions are not enough yet. That is why conversation is the easiest thing to hear.</p>
+  <p>Voices sit in the middle: the electronics work on them less well than on hum, and the cushions usually do not stop them completely. That is why you can often still hear conversation.</p>
   <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Diagram: electronics damp low sounds, cushions damp high ones"></canvas></div>
   <p class="note">Diagram not to scale. Exact values depend on the model and on how well the headphones fit.</p>
   <h3>Transparency mode</h3>
@@ -157,7 +157,7 @@
     <button class="opt">Better cancelling mainly of the lowest, steadiest hum</button>
     <button class="opt">Cancelling will reach somewhat higher sounds than before</button>
   </div>
-  <div class="fb" hidden data-ok="A smaller delay is a smaller part of a short wave. The trough lands better on the crest, so the cancelling reaches higher." data-no="Low hum is cancelled well anyway, and with voices the second problem remains: the speaker sits farther from the eardrum. A smaller delay helps short waves: the trough lands better on the crest, so the cancelling reaches higher."></div>
+  <div class="fb" hidden data-ok="A smaller delay is a smaller part of a short wave. The trough lands better on the crest, so the cancelling reaches higher." data-no="Low hum is cancelled well anyway, and with voices the second problem remains: the eardrum is a little further on than the microphone. A smaller delay helps short waves: the trough lands better on the crest, so the cancelling reaches higher."></div>
   <button class="btn primary next" disabled>Next</button>
 </section>
 

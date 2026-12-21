@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Sich alle paar Tage daran erinnern, ohne Zettel</button>
     <button class="opt" data-i="2">Es oft hintereinander mit der Hand abschreiben</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Wiederholungen darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -297,7 +297,7 @@ function drawCurve(cv,k){ const ctx=setup(cv); if(!ctx) return;
 // ---------- model powtórek (umowny) ----------
 const S0=1.2, GAIN=5;
 function sim(rs){ let S=S0, tl=0; const ev=[{t:0,S}];
-  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.min(1,R/.25); tl=r; ev.push({t:r,S}); } return ev; }
+  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.max(.3,Math.min(1,R/.25)); tl=r; ev.push({t:r,S}); } return ev; }
 function ret(ev,t){ let e=ev[0]; for(const x of ev) if(x.t<=t) e=x; return Math.exp(-(t-e.t)/e.S); }
 function plotModel(ctx,rs,x0,x1,yt,yb,days){ const X=d=>x0+d/days*(x1-x0), Y=r=>yb-r*(yb-yt);
   const draw=(ev,col,w)=>{ ctx.beginPath(); let prev=-1;
@@ -335,10 +335,10 @@ function updSpacing(){ const days=SL_R.map(id=>+$(id).value), rs=[...days].sort(
   drawSpacing($("cv-spacing"),days);
   const ev=sim(rs), exam=ret(ev,30), later=ret(ev,60), gaps=[rs[0],rs[1]-rs[0],rs[2]-rs[1]];
   let t;
-  if(rs[0]>=20) t="Lernen in letzter Minute. Bis dahin ist die Spur stark verblasst, und man muss fast neu lernen. Beim Test bleibt etwas, einen Monat später aber wenig.";
+  if(rs[0]>=20) t="Lernen in letzter Minute. Bis dahin ist die Spur stark verblasst, und man muss fast neu lernen. Stell zum Vergleich die Wiederholungen auf Tag 3, 8 und 21.";
   else if(rs[2]<=6) t="Die Wiederholungen drängen sich in den ersten Tagen. Jede trifft auf eine frische Spur und bringt wenig. Bis zum Test verblasst sie. Zieh sie auseinander.";
-  else if(rs[0]>=6) t="Die erste Wiederholung kam spät. Bis dahin war die Spur stark verblasst und muss fast neu aufgebaut werden. Versuch die erste früher.";
   else if(exam>=.5&&later>=.3) t="Gut verteilt. Jede Wiederholung kommt, wenn schon etwas entglitten ist, und stärkt die Spur mehr. Danach verblasst die Erinnerung langsamer.";
+  else if(rs[0]>=6) t="Die erste Wiederholung kam spät, und bis dahin war viel verloren. Fang früher an und leg die nächsten weiter auseinander.";
     else if(exam<.2&&!gaps.some(g=>g<3)) t="Die Pausen sind zu lang. Bis zur nächsten Wiederholung ist die Spur stark verblasst. Verkürz die Abstände.";
   else t=gaps.some(g=>g==0)?"Zwei Wiederholungen am selben Tag bringen viel weniger als dieselben an zwei Tagen. Zieh sie auseinander.":"Verteil die Wiederholungen mehr auf verschiedene Tage. Sieh, wie die Kurve flacher wird.";
   $("tx-spacing").textContent=t;

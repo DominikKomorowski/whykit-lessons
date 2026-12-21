@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Wie der Finger das elektrische Feld unter dem Glas verändert</button>
     <button class="opt" data-i="2">Den Schatten des Fingers, mit kleinen Lichtsensoren</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Messung unter dem Glas darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -40,15 +40,16 @@
   <p>Unter der Scheibe liegen dünne Streifen, die Strom leiten. Das sind Elektroden. Meist bestehen sie aus Indiumzinnoxid (kurz ITO). Dieses Material leitet Strom und ist dabei durchsichtig, es verdeckt also das Bild nicht.</p>
   <p>Die einen Streifen laufen waagerecht (Zeilen), die anderen senkrecht (Spalten). Wo sie sich kreuzen, entsteht ein Messpunkt.</p>
   <div class="card"><canvas id="cv-grid" data-h="0.8" aria-label="Gitter aus Zeilen und Spalten unter dem Glas, Zeile für Zeile geprüft"></canvas></div>
-  <p>Ein kleiner Chip, der Controller, prüft die Punkte Zeile für Zeile, viele Male pro Sekunde. Das iPhone X macht das zum Beispiel 120-mal pro Sekunde.</p>
+  <p>Ein kleiner Chip, der Controller, prüft die Punkte Zeile für Zeile, viele Male pro Sekunde. Das iPhone X macht das zum Beispiel 120-mal pro Sekunde. Druck misst dieses Gitter nicht: Manche Handys, auch das iPhone X, hatten dafür eigene Sensoren.</p>
   <button class="btn primary next">Weiter</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>Der Finger zapft das Feld an</h2>
-  <p>Der Controller schickt schnelle Spannungsimpulse auf eine Zeile. Das elektrische Feld überträgt einen Teil davon auf die Spalte. Wie viel ankommt, hängt von der Kapazität ab: also davon, wie stark sich die beiden Elektroden durch das Feld „spüren“.</p>
+  <p>Der Controller schickt schnelle Spannungsimpulse auf eine Zeile. Ein elektrisches Feld ist eine unsichtbare Wirkung, die ein geladener Streifen auf seine Umgebung ausübt, auch durch Glas. Dadurch gelangt ein Teil des Impulses auf die Spalte, obwohl sich die Streifen nicht berühren. Je mehr hinüberkommt, desto größer ist die sogenannte Kapazität.</p>
   <p>Der Körper enthält viel Wasser und leitet Strom. Ein Finger nah am Glas nimmt einen Teil des Feldes auf, also kommt weniger in der Spalte an. Die Kapazität an diesem Punkt sinkt. Diesen Rückgang erkennt der Controller.</p>
-  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Beweg den Finger in der Zeichnung und schau, wie er das Feld anzapft." data-no="Dein Tipp: „{typ}“. Das Display misst keinen Druck und schaut den Finger nicht an. Es misst, wie der Finger das elektrische Feld zwischen den Elektroden verändert. Sieh es dir in der Zeichnung an."></div>
+  <p class="sub">Die blauen Bögen in der Zeichnung sind das Feld. Die grauen, gestrichelten Bögen zeigen den Teil, den der Finger aufgenommen hat.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Beweg den Finger in der Zeichnung und schau, wie er das Feld anzapft." data-no="Dein Tipp: „{typ}“. Das Touch-Gitter misst keinen Druck und schaut den Finger nicht an. Es misst, wie der Finger das elektrische Feld zwischen den Elektroden verändert. Sieh es dir in der Zeichnung an."></div>
   <div class="card"><canvas id="cv-field" data-h="1.0" aria-label="Schnitt durch das Display: Feld zwischen Zeile und Spalte, Finger über dem Glas"></canvas></div>
   <div class="center"><span class="readout" id="ro-field">Finger 6 mm über dem Glas</span></div>
   <input type="range" id="sl-field" min="0" max="10" step="0.5" value="6" aria-label="Abstand des Fingers zum Glas">
@@ -103,7 +104,7 @@
     <button class="opt">Es reagiert, weil der Druck stark ist</button>
     <button class="opt">Es reagiert, aber an der falschen Stelle</button>
   </div>
-  <div class="fb" hidden data-ok="Das Display misst keinen Druck. Plastik leitet keinen Strom, also ändert sich das Feld zwischen den Elektroden fast nicht." data-no="Das Display misst nicht den Druck, sondern die Veränderung des Feldes. Plastik leitet keinen Strom und zapft das Feld nicht an, also sieht der Controller nichts."></div>
+  <div class="fb" hidden data-ok="Das Touch-Gitter misst keinen Druck. Plastik leitet keinen Strom, also ändert sich das Feld zwischen den Elektroden fast nicht." data-no="Das Touch-Gitter misst nicht den Druck, sondern die Veränderung des Feldes. Plastik leitet keinen Strom und zapft das Feld nicht an, also sieht der Controller nichts."></div>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -172,7 +173,7 @@
   <h3>Merk dir</h3>
   <ul class="remember">
     <li>Unter dem Glas liegt ein durchsichtiges Elektrodengitter (z. B. aus ITO): Zeilen und Spalten. Der Controller misst jede Kreuzung viele Male pro Sekunde.</li>
-    <li>Der Finger leitet Strom und nimmt einen Teil des Feldes auf, deshalb sinkt die Kapazität an den Punkten in der Nähe. Das Display misst keinen Druck, und Plastik zapft das Feld nicht an.</li>
+    <li>Der Finger leitet Strom und nimmt einen Teil des Feldes auf, deshalb sinkt die Kapazität an den Punkten in der Nähe. Das Touch-Gitter misst keinen Druck, und Plastik zapft das Feld nicht an.</li>
     <li>Das Feld reicht ein wenig über das Glas hinaus. Ein Finger knapp über dem Display ergibt eine schwache Änderung, als Berührung zählt erst, was über der Schwelle liegt.</li>
     <li>Der Berührungsort wird aus mehreren Nachbarpunkten berechnet, genauer als der Gitterabstand. Zwei Finger sind zwei Hügel auf der Karte.</li>
     <li>Auch Wasser leitet Strom, deshalb können Tropfen eine Berührung vortäuschen.</li>
@@ -181,6 +182,7 @@
     <p>Aufbau des kapazitiven Displays, ITO, Gitter aus Zeilen und Spalten, Finger verändert Feld und Kapazität, Multitouch, Erkennen des Fingers knapp über dem Glas, leitende Stifte, Johnson 1965 und CERN 1973: en.wikipedia.org/wiki/Touchscreen</p>
     <p>ITO als durchsichtiger Leiter: en.wikipedia.org/wiki/Indium_tin_oxide</p>
     <p>120 Berührungsmessungen pro Sekunde beim iPhone X: macworld.com/article/3235709/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html</p>
+    <p>Eigene Drucksensoren in manchen Handys, u. a. im iPhone X: https://en.wikipedia.org/wiki/Force_Touch</p>
     <p>Position aus mehreren Nachbarpunkten berechnet, genauer als der Elektrodenabstand: Patent US20100097329A1 (patents.google.com/patent/US20100097329A1)</p>
     <p>Elektrodenabstand etwa 5–7 mm, halbe Breite der Fingerkuppe: Patent US9116582B2 (patents.google.com/patent/US9116582B2); Texas Instruments, CapTIvate trackpad electrode design (e2e.ti.com)</p>
     <p>Wasser und Touchscreen, zwei Messverfahren: popsci.com/why-does-drop-water-confuse-my-touchscreen; aip.org/inside-science/why-does-water-confuse-my-touch-screen</p>

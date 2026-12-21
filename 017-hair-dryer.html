@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">Grzałka się przegrzewa, a czujnik ciepła ją wyłącza</button>
     <button class="opt" data-i="2">Czujnik w kratce wyczuwa przeszkodę i odcina prąd</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy zasłanianiu wlotu.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -66,7 +66,7 @@
   <div class="scale"><span>12 l/s</span><span>25 l/s</span></div>
   <button class="chip" id="tg-power" aria-pressed="false"></button>
   <button class="chip" id="tg-cool" aria-pressed="false"></button>
-  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Przeciągnij palcem w bok po wentylatorze: zmienisz jego siłę. Stuknij niebieski przycisk na rączce: zimny nadmuch. Stuknij grzałkę: zmienisz jej moc.</p>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:6em">Przeciągnij palcem w bok po wentylatorze: zmienisz jego siłę. Stuknij mały przycisk na rączce: zimny nadmuch. Stuknij grzałkę: zmienisz jej moc.</p>
   <p class="sub">Liczby to przykład z prostego rachunku, nie dane konkretnej suszarki.</p>
   <details><summary>Głębiej: rachunek</summary><div>
     <p>Litr powietrza waży ok. 1,2 g. Żeby ogrzać 1 g powietrza o 1 °C, trzeba ok. 1 J. Moc 2000 W to 2000 J co sekundę.</p>
@@ -269,7 +269,7 @@ function drawDryer(cv,s){
   // bimetal: kotwica, pasek z dwóch metali, styki
   emboss(ctx,rr(226,66,7,12,2),C.darkpart,1.5);
   const ey=s.tripped?68:76;
-  for(const [col,dy] of [["#C98A4B",-1.3],["#8E96A1",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
+  for(const [col,dy] of [["#8E96A1",-1.3],["#C98A4B",1.3]]){ ctx.beginPath(); ctx.moveTo(233,72+dy); ctx.quadraticCurveTo(248,72+dy+(s.tripped?-1:1),256,ey+dy);
     ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.lineCap="butt"; ctx.stroke(); }
   ctx.fillStyle=C.darkpart; ctx.beginPath(); ctx.arc(257,81,2.6,0,7); ctx.fill();
   ctx.fillStyle=s.tripped?C.bad:C.darkpart; ctx.beginPath(); ctx.arc(256,ey+.5,2.6,0,7); ctx.fill();
@@ -328,7 +328,7 @@ function updHeat(){ const s=heatState(); document.getElementById("ro-fan").textC
   redrawStill(); }
 // przeciąganie w pionie 1:1 z palcem (oś „rot” kitu z bardzo dalekim środkiem po lewej); y0 = położenie przy min suwaka, y1 = przy max
 const dragY=(slider,y0,y1)=>({slider,axis:"rot",cx:-1e5,cy:y0,a0:0,a1:Math.atan2(y1-y0,1e5)*180/Math.PI});
-K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Stuknij niebieski przycisk"},
+K.hot("cv-heat",[{x:168,y:132,w:36,h:30,tap:()=>document.getElementById("tg-cool").click(),hides:["tg-cool"],hint:"Stuknij przycisk na rączce"},
   {x:40,y:56,w:92,h:80,drag:{slider:"sl-fan",axis:"x"},hides:["sl-fan"],hint:"Przeciągnij wentylator w bok"},
   {x:136,y:68,w:88,h:56,tap:()=>document.getElementById("tg-power").click(),hides:["tg-power"],hint:"Stuknij grzałkę, żeby zmienić moc"}]);
 K.bind("sl-fan",updHeat);

@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Ihr Licht blinkt sehr schnell in einem festen Takt</button>
     <button class="opt" data-i="2">Sie leuchtet in einer Farbe, die es im Sonnenlicht nicht gibt</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Blinken der LED darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -64,7 +64,7 @@
 
 <section id="s-code" hidden>
   <h2>Ein Code aus kurzen und langen Pausen</h2>
-  <p>Das Blinken allein sagt nur: „Hier ist die Fernbedienung.“ Sie muss noch mitteilen, welche Taste du gedrückt hast. Dafür sendet sie Blinkpakete (Blitze) mit Pausen dazwischen.</p>
+  <p>Das Blinken allein sagt nur: „Hier ist die Fernbedienung.“ Sie muss noch mitteilen, welche Taste du gedrückt hast. Dafür sendet sie kurze Blitze (Serien sehr schnellen Blinkens) mit Pausen dazwischen. Alle zusammen, für eine Taste, sind ein Paket.</p>
   <p>Beim verbreiteten NEC-Code dauert jeder Blitz etwa 0,56 ms (Tausendstelsekunden). Entscheidend ist die Pause danach: kurz (0,56 ms) ist Bit 0, lang (1,69 ms) ist Bit 1. Ein Bit ist eine Ziffer: 0 oder 1.</p>
   <p>Zuerst kommen ein langer Startblitz (9 ms) und eine Pause von 4,5 ms. Dann 32 Bits: die Adresse, also die Nummer des Geräts, der Befehl, also die Nummer der Taste, und umgekehrte Kopien von beiden (dieselben Bits, aber Nullen und Einsen vertauscht).</p>
   <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="Folge aus Blitzen und Pausen für eine Taste und die ausgelesenen Bits"></canvas></div>
@@ -84,7 +84,7 @@
 <section id="s-receiver" hidden>
   <h2>Der Empfänger im Fernseher</h2>
   <p>Hinter einem kleinen Fenster im Rahmen des Fernsehers sitzt ein kleiner Empfänger. Sein Gehäuse ist aus dunklem Kunststoff, der wie ein Filter wirkt: Er lässt Infrarot durch und hält viel vom normalen Licht zurück.</p>
-  <p>Innen macht eine Fotodiode (ein Lichtsensor) aus Licht Strom. Ein Verstärker hebt diesen schwachen Strom an, und ein 38-kHz-Filter lässt nur schnelles Blinken durch. Der Demodulator, der den Code zurückgewinnt, macht aus den Blinkpaketen einfache Impulse: Blitz oder kein Blitz.</p>
+  <p>Innen macht eine Fotodiode (ein Lichtsensor) aus Licht Strom. Ein Verstärker hebt diesen schwachen Strom an, und ein 38-kHz-Filter lässt nur schnelles Blinken durch. Der Demodulator, der den Code zurückgewinnt, macht aus den Blinkserien einfache Impulse: Blitz oder kein Blitz.</p>
   <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="Das Signal an drei Stellen des Empfängers: vor dem Filter, nach dem Filter und nach dem Demodulator"></canvas></div>
   <p>Der Prozessor des Fernsehers misst die Pausen, setzt daraus die Bits zusammen und prüft die Kopien. Erst dann macht er lauter.</p>
   <details><summary>Mehr dazu: Der Empfänger regelt sich selbst</summary><div>
@@ -260,7 +260,7 @@ function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-35
 const F0=38, Q=10;
 const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
 const status=h=>h>=0.7?0:h>=0.25?1:2;
-const ST=["EMPFÄNGER: HÖRT VON WEITEM","EMPFÄNGER: NUR VON NAHEM","EMPFÄNGER: HÖRT NICHTS"];
+const ST=["EMPFÄNGER: HÖRT VON WEITEM","EMPFÄNGER: HÖRT SCHWÄCHER","EMPFÄNGER: HÖRT FAST NICHTS"];
 function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
   text(ctx,"LED DER FERNBED. (AUSSCHNITT 0,2 MS)",16,12,{size:12.5,weight:700,color:C.sub});
   inset(ctx,8,24,344,60,14);
@@ -372,8 +372,8 @@ K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
 
 let lastSt=-1; const slCar=document.getElementById("sl-carrier");
 const CAR_TX=["Der Empfänger hört dieses Blinken gut. Der Filter lässt es fast ohne Verlust durch, also wirkt die Fernbedienung sogar vom anderen Ende des Zimmers.",
-  "Das Blinken ist etwas zu schnell oder zu langsam. Der Filter lässt nur einen Teil durch, also wirkt die Fernbedienung höchstens aus der Nähe.",
-  "Zu weit weg von 38 kHz. Der Filter verwirft dieses Blinken wie Rauschen. Genauso verwirft er das gleichmäßige Sonnenlicht, das gar nicht blinkt."];
+  "Das Blinken ist etwas zu schnell oder zu langsam. Der Filter lässt nur einen Teil des Signals durch, also ist die Reichweite kleiner.",
+  "Weit weg von 38 kHz. Der Filter verwirft das meiste von diesem Blinken wie Rauschen. Genauso verwirft er das gleichmäßige Sonnenlicht, das gar nicht blinkt."];
 function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`LED-Blinken: ${f%1?fmt(f):f} kHz`;
   const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
   if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }

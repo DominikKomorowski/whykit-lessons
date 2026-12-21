@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">How your finger changes the electric field under the glass</button>
     <button class="opt" data-i="2">Your finger's shadow, seen by tiny light sensors</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we measure under the glass.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -40,15 +40,16 @@
   <p>Under the glass lie thin strips that conduct electricity. These are electrodes. They're usually made of indium tin oxide (ITO for short). This material conducts electricity and is also transparent, so it doesn't block the picture.</p>
   <p>Some strips run horizontally (rows), others vertically (columns). Where they cross, you get a measuring point.</p>
   <div class="card"><canvas id="cv-grid" data-h="0.8" aria-label="A grid of rows and columns under the glass, scanned row by row"></canvas></div>
-  <p>A small chip, the controller, checks the points row by row, many times per second. The iPhone X, for example, does it 120 times per second.</p>
+  <p>A small chip, the controller, checks the points row by row, many times per second. The iPhone X, for example, does it 120 times per second. This grid doesn't measure pressure: some phones, including the iPhone X, had separate sensors for that.</p>
   <button class="btn primary next">Next</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>Your finger steals some of the field</h2>
-  <p>The controller sends quick voltage pulses along a row. The electric field carries some of them over to a column. How much arrives depends on capacitance: how strongly the two electrodes “feel” each other through the field.</p>
+  <p>The controller sends quick voltage pulses along a row. An electric field is an invisible influence that a charged strip has on everything around it, even through glass. Thanks to it, part of the pulse passes to the column although the strips don't touch. The more gets through, the greater the so-called capacitance.</p>
   <p>Your body contains a lot of water and conducts electricity. A finger close to the glass takes over part of the field, so less reaches the column. The capacitance at that point drops. The controller detects that drop.</p>
-  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Move the finger on the drawing to see how it steals the field." data-no="Your guess: “{typ}”. The screen doesn't measure pressure and doesn't look at your finger. It measures how your finger changes the electric field between the electrodes. See it on the drawing."></div>
+  <p class="sub">The blue arcs in the drawing are the field. The gray dashed arcs show the part taken over by the finger.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. Move the finger on the drawing to see how it steals the field." data-no="Your guess: “{typ}”. The touch grid doesn't measure pressure and doesn't look at your finger. It measures how your finger changes the electric field between the electrodes. See it on the drawing."></div>
   <div class="card"><canvas id="cv-field" data-h="1.0" aria-label="Cross-section of the screen: the field between a row and a column, and a finger above the glass"></canvas></div>
   <div class="center"><span class="readout" id="ro-field">Finger 6 mm above the glass</span></div>
   <input type="range" id="sl-field" min="0" max="10" step="0.5" value="6" aria-label="Distance of the finger from the glass">
@@ -103,7 +104,7 @@
     <button class="opt">React, because the pressure is strong</button>
     <button class="opt">React, but in the wrong place</button>
   </div>
-  <div class="fb" hidden data-ok="The screen doesn't measure pressure. Plastic doesn't conduct electricity, so the field between the electrodes barely changes." data-no="The screen doesn't measure pressure, only changes in the field. Plastic doesn't conduct electricity and doesn't steal the field, so the controller sees nothing."></div>
+  <div class="fb" hidden data-ok="The touch grid doesn't measure pressure. Plastic doesn't conduct electricity, so the field between the electrodes barely changes." data-no="The touch grid doesn't measure pressure, only changes in the field. Plastic doesn't conduct electricity and doesn't steal the field, so the controller sees nothing."></div>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -172,7 +173,7 @@
   <h3>Remember</h3>
   <ul class="remember">
     <li>Under the glass is a transparent grid of electrodes (e.g., made of ITO): rows and columns. The controller measures each crossing many times per second.</li>
-    <li>A finger conducts electricity and takes over part of the field, so capacitance at nearby points drops. The screen doesn't measure pressure, and plastic doesn't steal the field.</li>
+    <li>A finger conducts electricity and takes over part of the field, so capacitance at nearby points drops. The touch grid doesn't measure pressure, and plastic doesn't steal the field.</li>
     <li>The field reaches a little above the glass. A finger just above the screen gives a weak change, and it only counts as a touch above the threshold.</li>
     <li>The touch location is computed from several neighboring points, more precisely than the grid spacing. Two fingers are two bumps on the map.</li>
     <li>Water conducts electricity too, so drops can fake a touch.</li>
@@ -181,6 +182,7 @@
     <p>Capacitive screen construction, ITO, grid of rows and columns, a finger changing the field and capacitance, multi-touch, detecting a finger just above the glass, conductive styluses, Johnson 1965 and CERN 1973: en.wikipedia.org/wiki/Touchscreen</p>
     <p>ITO as a transparent conductor: en.wikipedia.org/wiki/Indium_tin_oxide</p>
     <p>120 touch scans per second in the iPhone X: macworld.com/article/3235709/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html</p>
+    <p>Separate force sensors in some phones, including the iPhone X: https://en.wikipedia.org/wiki/Force_Touch</p>
     <p>Position computed from several neighboring points, more precisely than the electrode spacing: patent US20100097329A1 (patents.google.com/patent/US20100097329A1)</p>
     <p>Electrode spacing about 5–7 mm, half the width of a fingertip: patent US9116582B2 (patents.google.com/patent/US9116582B2); Texas Instruments, CapTIvate trackpad electrode design (e2e.ti.com)</p>
     <p>Water and touchscreens, two ways of measuring: popsci.com/why-does-drop-water-confuse-my-touchscreen; aip.org/inside-science/why-does-water-confuse-my-touch-screen</p>

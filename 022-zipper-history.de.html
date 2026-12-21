@@ -31,13 +31,13 @@
     <button class="opt" data-i="1">Wenn ein Teil um etwa 90° vom anderen weggebogen war</button>
     <button class="opt" data-i="2">Wenn ein Teil um etwa 30° vom anderen weggebogen war</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei Judsons Haken darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
 <section id="s-howe" hidden>
   <h2>1851: eine Idee, die niemand trug</h2>
-  <p>Elias Howe, der Erfinder der Nähmaschine, bekam 1851 ein Patent auf eine „Verbesserung an Kleidungsverschlüssen“.</p>
+  <p>Elias Howe, der eine der ersten erfolgreichen Nähmaschinen baute, bekam 1851 ein Patent auf eine „Verbesserung an Kleidungsverschlüssen“.</p>
   <p>An den Rändern des Kleidungsstücks saßen Rippen, also schmale Leisten. Darauf fuhren kleine Klammern. Zog man an einer Schnur, glitten sie hinauf oder hinunter. Das erinnerte eher an einen Kordelzug als an den heutigen Reißverschluss.</p>
   <div class="card"><canvas id="cv-howe" data-h="0.72" aria-label="Howes Verschluss: zwei Rippen, Klammerpaare mit Verbindern und eine Schnur"></canvas></div>
   <p class="sub">Howe versuchte nicht ernsthaft, den Verschluss zu verkaufen, vielleicht weil er schon an der Nähmaschine verdiente. Praktisch trug ihn niemand.</p>
@@ -49,6 +49,7 @@
   <p>Whitcomb Judson aus Chicago ließ sich 1893 den „Clasp Locker“ patentieren: einen Verschluss für Schuhe, der lange Schnürsenkel ersetzen sollte.</p>
   <p>Auf der einen Seite saßen Haken, auf der anderen Ösen. Der Schieber hatte vorne zwei Kanäle, die zu einem zusammenliefen. Schob man ihn nach oben, führte er die Haken nacheinander in die Ösen.</p>
   <p>Haken und Öse bilden zusammen ein Paar. Laut Patent halten die Teile, wenn die Ränder des Schuhs seitlich gezogen werden, quer zum Verschluss. Sie lösen sich erst, wenn man sie um etwa 90° wegbiegt.</p>
+  <p class="note">Die Zeichnung ist vereinfacht. Das Patent spricht von Metallklammern mit Haken, die ineinandergreifen. Von „Ösen“ ist erst in späteren Beschreibungen die Rede.</p>
   <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Zieht man die Ränder seitlich, quer zum Verschluss, drückt das den Haken nur fester in die Öse. Sieh es dir in der Zeichnung an." data-no="Dein Tipp: „{typ}“. Laut Patent lösen sich die Teile erst, wenn man sie um etwa 90° wegbiegt. Zieht man die Ränder seitlich, drückt das den Haken nur fester in die Öse. Sieh es dir in der Zeichnung an."></div>
   <div class="card"><canvas id="cv-judson" data-h="0.8" aria-label="Haken in der Öse von der Seite: Biegen des rechten Teils, bis der Haken herausfällt"></canvas></div>
   <div class="center"><span class="readout" id="ro-judson">Biegung: 0°</span></div>
@@ -66,6 +67,8 @@
   <p>1906 stellte die Firma Gideon Sundbäck ein, einen Ingenieur aus Schweden. 1913 baute er einen Verschluss ohne Haken, das Patent dafür bekam er 1917.</p>
   <p>Jedes Zähnchen hat auf einer Seite eine Erhebung und auf der anderen eine Vertiefung. Die Erhebung eines Zähnchens der einen Reihe greift in die Vertiefung eines Zähnchens der anderen. So hält die ganze Reihe zusammen.</p>
   <p>Die Erhebung sitzt in der Vertiefung, also kann das Zähnchen nirgends herausrutschen, auch wenn sich der Verschluss biegt. Laut Patent hält er sogar fast in der Mitte gefaltet. Den Schieber mit zwei zusammenlaufenden Kanälen übernahm Sundbäck von Judson. Geändert hat er, was der Schieber verbindet.</p>
+  <div class="card"><canvas id="cv-tooth" data-h="0.5" aria-label="Fünf Zähnchen von der Seite: Die Erhebung jedes Zähnchens sitzt in der Vertiefung des nächsten"></canvas></div>
+  <p class="sub">Die Zähnchen von der Seite, vergrößert. Die grauen gehören zur einen Kante, die blauen zur anderen.</p>
   <div class="card"><canvas id="cv-run" data-h="0.6" aria-label="Vergleich: Schieber über Judsons Haken und über Sundbäcks Zähnchen"></canvas></div>
   <button class="chip" id="tg-kind" aria-pressed="false">Judsons Haken</button>
   <div class="center"><span class="readout" id="ro-run">Zu: 0 %</span></div>
@@ -207,6 +210,12 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
 const TAPE="#C9CED6", TAPE_EDGE="#AEB4BD";
 
+// ---------- ząbki z boku w powiększeniu ----------
+function drawTooth(cv){ const ctx=setup(cv); if(!ctx) return; const y=88, w=46;
+  for(let i=0;i<5;i++){ const x=66+i*w, up=i%2==0; ctx.fillStyle=TAPE; ctx.fill(rr(x+8,up?22:y+34,w-16,30,4));
+    const p=new Path2D(); const t=up?46:y-26, b=up?y+26:130; p.moveTo(x,t); p.lineTo(x+w-3,t); p.lineTo(x+w-3,y-10); p.arc(x+w-3,y,10,-Math.PI/2,Math.PI/2); p.lineTo(x+w-3,b); p.lineTo(x,b); p.lineTo(x,y+12); p.arc(x,y,12,Math.PI/2,-Math.PI/2,true); p.closePath();
+    ctx.fillStyle=up?C.metal:"#8FA6C2"; ctx.fill(p); ctx.strokeStyle="#6F7782"; ctx.lineWidth=1.2; ctx.stroke(p); }
+  callout(ctx,"Erhebung",306,156,66+5*w+3,y+4); callout(ctx,"Vertiefung",52,160,68,y+4); }
 // ---------- łańcuch zamka: haczyki Judsona (kind 0) albo ząbki Sundbäcka (kind 1) ----------
 const X0=20, X1=340, SX0=52, SX1=316;
 const PJ=24, NJ=13, JX=i=>X0+12+i*PJ;          // pary haczyk–oczko
@@ -306,7 +315,7 @@ function drawJudson(cv,deg){ const ctx=setup(cv); if(!ctx) return; const a=deg*M
   if(deg<10){ arrow(ctx,64,P.y-34,22,P.y-34,C.accent); arrow(ctx,266,P.y-34,308,P.y-34,C.accent);
     text(ctx,"Zug quer zum Verschluss",165,P.y-34,{size:12.5,align:"center",color:C.sub}); }
   callout(ctx,"Öse",70,P.y+64,P.x-6,P.y+11);
-  const [hx,hy]=rot(a,26*slip+120,-22*slip-8); callout(ctx,"Haken",310,44,hx,hy); }
+  const [hx,hy]=rot(a,26*slip+16,-22*slip); callout(ctx,"Haken",310,44,hx,hy); }
 
 // ---------- porównanie: suwak przez haczyki i ząbki ----------
 function drawRun(cv,kind,v){ const ctx=setup(cv); if(!ctx) return;
@@ -386,7 +395,7 @@ K.hot("cv-run",[
   {x:20,y:4,w:156,h:40,tap:()=>{ if(isSund()) tgKind.click(); },hides:["tg-kind"],hint:"Tippe auf Judson oder Sundbäck"},
   {x:184,y:4,w:156,h:40,tap:()=>{ if(!isSund()) tgKind.click(); }},
   {x:0,y:48,w:360,h:168,drag:{slider:"sl-run",axis:"x"},hides:["sl-run"],hint:"Zieh den Schieber nach rechts"}]);
-K.bind("sl-run",updRun); K.onShow["s-sundback"]=updRun;
+K.bind("sl-run",updRun); K.onShow["s-sundback"]=()=>{ drawTooth(document.getElementById("cv-tooth")); updRun(); };
 
 const slYear=document.getElementById("sl-year"); let lastEv=-1;
 function updTime(){ const y=+slYear.value; document.getElementById("ro-time").textContent=`Jahr: ${y}`;

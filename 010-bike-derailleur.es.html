@@ -26,11 +26,11 @@
   <h2>¿Tú qué crees?</h2>
   <p>Haces clic en la maneta (la palanca del manillar) y la cadena pasa a otro piñón trasero. ¿Qué la lleva hasta allí?</p>
   <div id="q-guess" data-correct="1">
-    <button class="opt" data-i="0">Los piñones se mueven de lado bajo la cadena</button>
-    <button class="opt" data-i="1">El cambio (la pieza bajo los piñones) empuja la cadena de lado y los dientes la atrapan</button>
-    <button class="opt" data-i="2">La cadena se abre y se cierra en otro piñón</button>
+    <button class="opt" data-i="0">Los piñones se mueven de lado hasta ponerse bajo la cadena</button>
+    <button class="opt" data-i="1">Algo por debajo empuja la cadena de lado</button>
+    <button class="opt" data-i="2">La cadena se abre y se cierra en otro sitio</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar del propio cambio.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -63,6 +63,7 @@
   <h2>El cambio mueve las roldanas de lado</h2>
   <p>Bajo los piñones cuelga el cambio. Su corazón es un paralelogramo: cuatro lados con articulaciones, en los que los opuestos quedan siempre paralelos. Así la pata con las dos roldanas se mueve de lado sin torcerse.</p>
   <p>El cable de la maneta tira de la pata hacia los piñones grandes. Un muelle tira de ella de vuelta, hacia los pequeños.</p>
+  <p class="sub">En este dibujo miras la bici desde atrás: cada barra es un piñón visto de canto.</p>
   <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El cambio guía de lado la cadena en marcha y los dientes la recogen solos. Compruébalo con el control deslizante." data-no="Tu respuesta: «{typ}». Los piñones no se mueven y la cadena no se abre. Es la pata del cambio la que desplaza de lado la cadena en marcha. Compruébalo con el control deslizante."></div>
   <div class="card"><canvas id="cv-shift" data-h="0.86" aria-label="Vista desde atrás: piñones, paralelogramo del cambio y pata con las roldanas"></canvas></div>
   <div class="center"><span class="readout" id="ro-shift">Tensión del cable: 0%</span></div>
@@ -79,13 +80,13 @@
 <section id="s-slack" hidden>
   <h2>La pata tensa la cadena</h2>
   <p>La cadena mide siempre lo mismo. Un piñón grande abarca más eslabones que uno pequeño. La cadena que sobra tiene que ir a alguna parte.</p>
-  <p>De eso se encarga la pata. Un muelle la gira hacia atrás y la cadena tira de ella hacia delante. La roldana de abajo, la tensora, mantiene la cadena firme en cualquier marcha.</p>
+  <p>De eso se encarga la pata. Un segundo muelle, aparte, la gira hacia atrás y la cadena tira de ella hacia delante. La roldana de abajo, la tensora, mantiene la cadena firme en cualquier marcha.</p>
   <div class="card"><canvas id="cv-slack" data-h="0.72" aria-label="La transmisión de lado: la pata del cambio gira cuando cambia el piñón"></canvas></div>
   <div class="center"><span class="readout" id="ro-slack">Detrás: 34 dientes</span></div>
   <input type="range" id="sl-slack" min="0" max="8" value="0" step="1" aria-label="Elección del piñón trasero">
   <div class="scale"><span>34 dientes</span><span>20 dientes</span><span>11 dientes</span></div>
   <button class="chip" id="tg-spring" aria-pressed="false">Quitar el muelle</button>
-  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Gira con el dedo la pata bajo los piñones y mira qué hace la cadena.</p>
+  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Desliza el dedo por los piñones y mira qué hacen la pata y la cadena.</p>
   <button class="btn primary next">Seguir</button>
 </section>
 
@@ -188,7 +189,7 @@
   </ul>
   <details><summary>Fuentes</summary><div class="note">
     <p>Relación de transmisión (dientes delante y detrás), desarrollo, marcha suave para subir: en.wikipedia.org/wiki/Bicycle_gearing</p>
-    <p>Partes del cambio (paralelogramo, cable, muelle, roldanas, tensado de la cadena), cambiar solo pedaleando, Tour de Francia 1937: en.wikipedia.org/wiki/Derailleur_gears</p>
+    <p>Partes del cambio (paralelogramo, cable, muelle, roldanas, tensado de la cadena), cambiar solo pedaleando, Tour de Francia 1937: en.wikipedia.org/wiki/Derailleur_gears; https://www.parktool.com/en-us/blog/repair-help/how-a-rear-derailleur-works</p>
     <p>El muelle tira de la pata hacia un lado y el cable hacia el otro: sheldonbrown.com/gloss_l.html (entrada «Low Normal»)</p>
     <p>Perímetro de rueda 700×28C (2136 mm): sheldonbrown.com/cyclecomputer-calibration.html</p>
     <p>Cassette de 9 velocidades 11–34 (11-13-15-17-20-23-26-30-34): bike-components.de/en/Shimano/XT-CS-M770-9-speed-Cassette-p16322/</p>
@@ -222,7 +223,7 @@ function gearPath(cx,cy,N,r,rot){ const p=new Path2D(), w=2*Math.PI/N;
   p.closePath(); return p; }
 
 // rysuje napęd w pasie 0..255; zwraca kąt wózka i zwis
-function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
+function drawSide(ctx,ci,{phase=0,spring=true,labels=true,plain=false}={}){
   const n=COGS[ci], free=solveTh(n), th=spring?free:Math.max(free,0), {r,J,T}=cagePts(n,th);
   const slack=Math.max(0,L0-chainLen(n,th));
   // rama: tylny widelec
@@ -254,7 +255,7 @@ function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
   emboss(ctx,rr(px-11,py-4,22,8,3),C.ink,1.5);
   if(labels){ callout(ctx,"Detrás: "+teeth(n),92,16,RC.x,RC.y-RAD(34)-6);
     callout(ctx,"Delante: "+teeth(FRONT),268,16,FC.x,FC.y-RF-5);
-    callout(ctx,"Pata del cambio",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
+    if(!plain) callout(ctx,"Pata del cambio",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
   return {th,slack}; }
 
 // ---------- ekran: przełożenie ----------
@@ -317,7 +318,7 @@ function drawShift(cv,p){ const ctx=setup(cv); if(!ctx) return;
 
 // ---------- haczyk ----------
 let hookRaf=0;
-function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph}); }
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph,plain:true}); }
 K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
   const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
   drawHook(cv,0); if(!K.reduced()) hookRaf=requestAnimationFrame(loop); };
@@ -355,10 +356,10 @@ function updSlack(){ const ci=+slK.value, n=COGS[ci], off=springOff(); document.
   const r=drawSide(ctx,ci,{spring:!off});
   const deg=Math.round(r.th*180/Math.PI);
   document.getElementById("tx-slack").textContent = off
-    ? (r.slack>1 ? "Sin muelle nadie recoge lo que sobra. En el piñón pequeño la cadena cuelga y puede salirse." : "En el piñón grande, la propia cadena tira de la pata hacia delante, por eso sigue tensa. Gira la pata hacia atrás con el dedo.")
+    ? (r.slack>1 ? "Sin muelle nadie recoge lo que sobra. En el piñón pequeño la cadena cuelga y puede salirse." : "En el piñón grande, la propia cadena tira de la pata hacia delante, por eso sigue tensa. Elige un piñón más pequeño y mira qué pasa.")
     : deg>=0 ? "El piñón grande se lleva mucha cadena. La pata gira hacia delante y le cede la reserva."
     : "El piñón pequeño se lleva poca cadena. El muelle gira la pata hacia atrás y la roldana de abajo recoge lo que sobra."; }
-K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Desliza por los piñones"},{x:30,y:132,w:140,h:112,drag:{slider:"sl-slack",axis:"rot",cx:98,cy:163,a0:40,a1:140},tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Gira la pata, toca: muelle"}]);
+K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Desliza por los piñones"},{x:30,y:132,w:140,h:112,tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Toca la pata: muelle"}]);
 K.bind("sl-slack",updSlack); K.onShow["s-slack"]=updSlack;
 
 K.start();

@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Światło pilota miga bardzo szybko w stałym rytmie</button>
     <button class="opt" data-i="2">Pilot świeci barwą, której nie ma w słońcu</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy miganiu diody.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -64,7 +64,7 @@
 
 <section id="s-code" hidden>
   <h2>Kod z krótkich i długich przerw</h2>
-  <p>Samo miganie mówi tylko: „to pilot”. Trzeba jeszcze powiedzieć, który przycisk wciśnięto. Pilot nadaje więc paczki migania (błyski) i przerwy między nimi.</p>
+  <p>Samo miganie mówi tylko: „to pilot”. Trzeba jeszcze powiedzieć, który przycisk wciśnięto. Pilot nadaje więc krótkie błyski (serie bardzo szybkich mignięć) i przerwy między nimi. Wszystkie razem, dla jednego przycisku, to paczka.</p>
   <p>W popularnym kodzie NEC każdy błysk trwa ok. 0,56 ms (tysięcznej części sekundy). Znaczenie ma przerwa po nim: krótka (0,56 ms) to bit 0, długa (1,69 ms) to bit 1. Bit to jedna cyfra: 0 albo 1.</p>
   <p>Na początku idzie długi błysk startowy (9 ms) i przerwa 4,5 ms. Potem 32 bity: adres, czyli numer urządzenia, komenda, czyli numer przycisku, i odwrócone kopie obu (te same bity, ale zera zamienione na jedynki i odwrotnie).</p>
   <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="Ciąg błysków i przerw dla jednego przycisku oraz odczytane bity"></canvas></div>
@@ -84,7 +84,7 @@
 <section id="s-receiver" hidden>
   <h2>Odbiornik w telewizorze</h2>
   <p>Za okienkiem na ramce telewizora siedzi mały odbiornik. Jego obudowa jest z ciemnego tworzywa, które działa jak filtr: przepuszcza podczerwień, a zatrzymuje dużą część zwykłego światła.</p>
-  <p>W środku fotodioda (czujnik światła) zamienia światło na prąd. Wzmacniacz podkręca ten słaby prąd, a filtr 38 kHz przepuszcza tylko szybkie miganie. Demodulator (układ odzyskujący kod) zamienia paczki migania w proste impulsy: jest błysk albo go nie ma.</p>
+  <p>W środku fotodioda (czujnik światła) zamienia światło na prąd. Wzmacniacz podkręca ten słaby prąd, a filtr 38 kHz przepuszcza tylko szybkie miganie. Demodulator (układ odzyskujący kod) zamienia serie mignięć w proste impulsy: jest błysk albo go nie ma.</p>
   <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="Sygnał w trzech miejscach odbiornika: przed filtrem, po filtrze i po demodulatorze"></canvas></div>
   <p>Procesor telewizora mierzy przerwy, składa z nich bity i sprawdza kopie. Dopiero wtedy podgłaśnia.</p>
   <details><summary>Głębiej: odbiornik sam ustawia czułość</summary><div>
@@ -260,7 +260,7 @@ function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-35
 const F0=38, Q=10;
 const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
 const status=h=>h>=0.7?0:h>=0.25?1:2;
-const ST=["ODBIORNIK: SŁYSZY Z DALEKA","ODBIORNIK: TYLKO Z BLISKA","ODBIORNIK: NIE SŁYSZY"];
+const ST=["ODBIORNIK: SŁYSZY Z DALEKA","ODBIORNIK: SŁYSZY SŁABIEJ","ODBIORNIK: PRAWIE NIE SŁYSZY"];
 function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
   text(ctx,"DIODA PILOTA (WYCINEK 0,2 MS)",16,12,{size:12.5,weight:700,color:C.sub});
   inset(ctx,8,24,344,60,14);
@@ -372,8 +372,8 @@ K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
 
 let lastSt=-1; const slCar=document.getElementById("sl-carrier");
 const CAR_TX=["Odbiornik słyszy to miganie dobrze. Filtr przepuszcza je prawie bez strat, więc pilot działa nawet z drugiego końca pokoju.",
-  "Miganie jest trochę za szybkie albo za wolne. Filtr przepuszcza tylko część sygnału, więc pilot zadziała najwyżej z bliska.",
-  "Za daleko od 38 kHz. Filtr odrzuca to miganie, jakby to był szum. Tak samo odrzuca równe światło słońca, które w ogóle nie miga."];
+  "Miganie jest trochę za szybkie albo za wolne. Filtr przepuszcza tylko część sygnału, więc zasięg pilota jest mniejszy.",
+  "Daleko od 38 kHz. Filtr odrzuca większość tego migania, jakby to był szum. Tak samo odrzuca równe światło słońca, które w ogóle nie miga."];
 function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`Miganie diody: ${f%1?fmt(f):f} kHz`;
   const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
   if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }

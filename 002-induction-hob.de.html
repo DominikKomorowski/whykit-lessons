@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">Direkt im Topfboden, in dem Strom fließt</button>
     <button class="opt" data-i="2">Im Glas, das von unten heiß wird</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Strömen im Topfboden darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -278,7 +278,7 @@ function drawEddy(cv,p){ const ctx=setup(cv); if(!ctx) return; const f=p/100, gy
 // ---------- stal czy aluminium ----------
 function drawPan(cv,alu){ const ctx=setup(cv); if(!ctx) return; const gy=166, cy=202, by=150;
   status(ctx, alu?"Kochfeld heizt nicht":"Boden wird heiß", alu?C.bad:C.ok);
-  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,alu?[22,40,62]:[18,30,44]);
+  hob(ctx,gy,74); coil(ctx,cy,.8); loops(ctx,cy,.8,[18,30,44]);
   pot(ctx,80,280,50,by,alu?"#D7DBE0":mix(C.metal,C.hot,.75),{bubbles:alu?0:6,hot:alu?0:.9});
   const mag=alu?rr(300,gy-12,24,12,3):rr(280,96,12,24,3); emboss(ctx,mag,C.red,2);
   callout(ctx,"Magnet",alu?312:318,alu?110:62,alu?312:290,alu?gy-12:96);
@@ -331,7 +331,7 @@ K.bind("sl-eddy",updEddy); K.onShow["s-eddy"]=updEddy;
 const isAlu=K.toggle("tg-pan",["Alutopf nehmen","Stahltopf nehmen"],()=>updPan());
 function updPan(){ const alu=isAlu(); drawPan(document.getElementById("cv-pan"),alu);
   document.getElementById("tx-pan").textContent = alu
-    ? "Alutopf: Der Magnet fällt ab. Das Feld geht durch den Boden, der Strom fließt darin leicht und erzeugt wenig Wärme. Das Kochfeld meint, es gebe nichts zu heizen."
+    ? "Alutopf: Der Magnet fällt ab. Der Strom fließt leicht durch den Boden und erzeugt deshalb wenig Wärme. Das Kochfeld meint, es gebe nichts zu heizen."
     : "Stahltopf: Der Magnet haftet. Das Feld konzentriert sich an der Oberfläche des Bodens, und die Wirbelströme in der dünnen Schicht heizen ihn schnell auf."; }
 K.hot("cv-pan",[{x:62,y:44,w:268,h:120,tap:()=>document.getElementById("tg-pan").click(),hides:["tg-pan"],hint:"Tippe auf den Topf zum Tauschen"}]);
 K.onShow["s-pan"]=updPan;

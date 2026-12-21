@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Jak palec zmienia pole elektryczne pod szkłem</button>
     <button class="opt" data-i="2">Cień palca, małymi czujnikami światła</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy pomiarze pod szkłem.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -40,15 +40,16 @@
   <p>Pod szybką leżą cienkie paski, które przewodzą prąd. To elektrody. Robi się je zwykle z tlenku indu i cyny (w skrócie ITO). Ten materiał przewodzi prąd, a przy tym jest przezroczysty, więc nie zasłania obrazu.</p>
   <p>Jedne paski biegną poziomo (rzędy), drugie pionowo (kolumny). Tam, gdzie się krzyżują, powstaje punkt pomiaru.</p>
   <div class="card"><canvas id="cv-grid" data-h="0.8" aria-label="Siatka rzędów i kolumn pod szkłem, sprawdzana rząd po rzędzie"></canvas></div>
-  <p>Mały układ elektroniczny, kontroler, sprawdza punkty rząd po rzędzie, wiele razy na sekundę. Na przykład iPhone X robi to 120 razy na sekundę.</p>
+  <p>Mały układ elektroniczny, kontroler, sprawdza punkty rząd po rzędzie, wiele razy na sekundę. Na przykład iPhone X robi to 120 razy na sekundę. Nacisku ta siatka nie mierzy: niektóre telefony, w tym iPhone X, miały do tego osobne czujniki.</p>
   <button class="btn primary next">Dalej</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>Palec podbiera pole</h2>
-  <p>Kontroler wysyła na rząd szybkie impulsy napięcia. Pole elektryczne przenosi część z nich na kolumnę. Ile dociera, zależy od pojemności: tego, jak mocno te dwie elektrody „czują się” przez pole.</p>
+  <p>Kontroler wysyła na rząd szybkie impulsy napięcia. Pole elektryczne to niewidzialny wpływ, który naładowany pasek wywiera wokół siebie, także przez szkło. Dzięki niemu część impulsu przechodzi na kolumnę, choć paski się nie stykają. Im więcej przechodzi, tym większa jest tak zwana pojemność.</p>
   <p>Ciało zawiera dużo wody i przewodzi prąd. Palec blisko szkła przejmuje część pola, więc do kolumny dociera mniej. Pojemność w tym punkcie spada. Ten spadek kontroler wykrywa.</p>
-  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Przesuń palec na rysunku i zobacz, jak podbiera pole." data-no="Twój typ: „{typ}”. Ekran nie mierzy nacisku i nie patrzy na palec. Mierzy, jak palec zmienia pole elektryczne między elektrodami. Zobacz to na rysunku."></div>
+  <p class="sub">Niebieskie łuki na rysunku to pole. Szare, przerywane łuki pokazują część, którą przejął palec.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Przesuń palec na rysunku i zobacz, jak podbiera pole." data-no="Twój typ: „{typ}”. Siatka dotykowa nie mierzy nacisku i nie patrzy na palec. Mierzy, jak palec zmienia pole elektryczne między elektrodami. Zobacz to na rysunku."></div>
   <div class="card"><canvas id="cv-field" data-h="1.0" aria-label="Przekrój ekranu: pole między rzędem a kolumną i palec nad szkłem"></canvas></div>
   <div class="center"><span class="readout" id="ro-field">Palec 6 mm nad szkłem</span></div>
   <input type="range" id="sl-field" min="0" max="10" step="0.5" value="6" aria-label="Odległość palca od szkła">
@@ -103,7 +104,7 @@
     <button class="opt">Zareaguje, bo nacisk jest mocny</button>
     <button class="opt">Zareaguje, ale w złym miejscu</button>
   </div>
-  <div class="fb" hidden data-ok="Ekran nie mierzy nacisku. Plastik nie przewodzi prądu, więc pole między elektrodami prawie się nie zmienia." data-no="Ekran nie mierzy nacisku, tylko zmianę pola. Plastik nie przewodzi prądu i pola nie podbiera, więc kontroler nic nie widzi."></div>
+  <div class="fb" hidden data-ok="Siatka dotykowa nie mierzy nacisku. Plastik nie przewodzi prądu, więc pole między elektrodami prawie się nie zmienia." data-no="Siatka dotykowa nie mierzy nacisku, tylko zmianę pola. Plastik nie przewodzi prądu i pola nie podbiera, więc kontroler nic nie widzi."></div>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -172,7 +173,7 @@
   <h3>Zapamiętaj</h3>
   <ul class="remember">
     <li>Pod szkłem jest przezroczysta siatka elektrod (np. z ITO): rzędy i kolumny. Kontroler mierzy każde skrzyżowanie wiele razy na sekundę.</li>
-    <li>Palec przewodzi prąd i przejmuje część pola, więc pojemność w pobliskich punktach spada. Ekran nie mierzy nacisku, a plastik pola nie podbiera.</li>
+    <li>Palec przewodzi prąd i przejmuje część pola, więc pojemność w pobliskich punktach spada. Siatka dotykowa nie mierzy nacisku, a plastik pola nie podbiera.</li>
     <li>Pole sięga trochę ponad szkło. Palec tuż nad ekranem daje słabą zmianę, a dotyk liczy się dopiero powyżej progu.</li>
     <li>Miejsce dotyku liczy się z kilku sąsiednich punktów, dokładniej niż odstęp siatki. Dwa palce to dwie górki na mapie.</li>
     <li>Woda też przewodzi prąd, dlatego krople mogą udawać dotyk.</li>
@@ -181,6 +182,7 @@
     <p>Budowa ekranu pojemnościowego, ITO, siatka rzędów i kolumn, palec zmienia pole i pojemność, wielodotyk, wykrywanie palca tuż nad szkłem, przewodzące rysiki, Johnson 1965 i CERN 1973: en.wikipedia.org/wiki/Touchscreen</p>
     <p>ITO jako przezroczysty przewodnik: en.wikipedia.org/wiki/Indium_tin_oxide</p>
     <p>120 pomiarów dotyku na sekundę w iPhone X: macworld.com/article/3235709/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html</p>
+    <p>Osobne czujniki siły nacisku w niektórych telefonach, m.in. iPhone X: https://en.wikipedia.org/wiki/Force_Touch</p>
     <p>Położenie liczone z kilku sąsiednich punktów, dokładniej niż odstęp elektrod: patent US20100097329A1 (patents.google.com/patent/US20100097329A1)</p>
     <p>Odstęp elektrod ok. 5–7 mm, połowa szerokości opuszki: patent US9116582B2 (patents.google.com/patent/US9116582B2); Texas Instruments, CapTIvate trackpad electrode design (e2e.ti.com)</p>
     <p>Woda a ekran dotykowy, dwa sposoby pomiaru: popsci.com/why-does-drop-water-confuse-my-touchscreen; aip.org/inside-science/why-does-water-confuse-my-touch-screen</p>

@@ -28,10 +28,10 @@
   <p>Die Trommelwand hat viele kleine Löcher. Beim Schleudern entweicht das Wasser dort, die Wäsche bleibt drin. Was schleudert das Wasser hinaus?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">Die wirbelnde Luft saugt es durch die Löcher</button>
-    <button class="opt" data-i="1">Das Wasser will geradeaus fliegen, und nichts lenkt es zurück</button>
+    <button class="opt" data-i="1">Das Wasser will geradeaus fliegen, und nichts zwingt es in die Kurve</button>
     <button class="opt" data-i="2">Die Trommel wird durch Reibung heiß und das Wasser verdunstet</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei den Tropfen an den Löchern darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -45,29 +45,29 @@
 
 <section id="s-spin" hidden>
   <h2>Das Wasser will geradeaus</h2>
-  <p>Etwas, das sich bewegt, fliegt geradeaus, solange es nichts ablenkt. Das ist die Trägheit. Die Wäsche fährt nur deshalb im Kreis, weil die Wand sie ständig zur Mitte drückt. Darum klebt sie an der Wand.</p>
-  <p>Auch das Wasser in der Wäsche will geradeaus. Über einem Loch gibt es keine Wand, die es umlenkt. Der Tropfen fliegt also geradeaus weiter, in die Richtung, in die er gerade unterwegs war, und landet im Bottich.</p>
-  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Prüf es in der Zeichnung: Achte darauf, wie die Tropfen fliegen." data-no="Dein Tipp: „{typ}“. Es ist weder die Luft noch die Wärme. Das Wasser wird von seiner eigenen Trägheit hinausbefördert: Es will geradeaus, und über dem Loch lenkt es nichts zurück. Prüf es in der Zeichnung."></div>
+  <p>Etwas, das sich bewegt, fliegt geradeaus, solange es nichts in eine Kurve zwingt. Das ist die Trägheit. Die Wäsche fährt nur deshalb im Kreis, weil die Wand sie ständig zur Mitte drückt. Darum wird sie an die Wand gepresst.</p>
+  <p>Auch das Wasser in der Wäsche will geradeaus. Über einem Loch gibt es keine Wand, die es in die Kurve zwingt. Der Tropfen fliegt also geradeaus weiter, in die Richtung, in die er gerade unterwegs war, und landet im Bottich.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Prüf es in der Zeichnung: Achte darauf, wie die Tropfen fliegen." data-no="Dein Tipp: „{typ}“. Es ist weder die Luft noch die Wärme. Das Wasser wird von seiner eigenen Trägheit hinausbefördert: Es will geradeaus, und über dem Loch zwingt es nichts in die Kurve. Prüf es in der Zeichnung."></div>
   <div class="card"><canvas id="cv-spin" data-h="1" aria-label="Querschnitt von Trommel und Bottich, Tropfen fliegen durch die Löcher"></canvas></div>
   <div class="center"><span class="readout" id="ro-spin">0 U/min · Trommel steht</span></div>
   <input type="range" id="sl-spin" min="0" max="1600" step="100" value="0" aria-label="Drehzahl der Trommel in Umdrehungen pro Minute">
   <div class="scale"><span>0</span><span>800</span><span>1600 U/min</span></div>
   <p class="sub" id="tx-spin" style="margin-top:12px;min-height:6em">Die Trommel steht, die nasse Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber.</p>
-  <p class="sub">Beschleunigung misst man oft in g. 1 g hat ein Stein im freien Fall. Die Wand einer Trommel mit etwa einem halben Meter Durchmesser hat bei 1400 U/min rund 550 g, also über 500-mal so viel.</p>
+  <p class="sub">Auch eine Kurve ist eine Beschleunigung: Die Bewegung ändert ständig ihre Richtung. Man misst sie in g (nicht Gramm). 1 g ist die Beschleunigung eines fallenden Steins. Die Wand einer Trommel mit etwa einem halben Meter Durchmesser hat bei 1400 U/min etwa 550 g: Sie drückt auf die Wäsche, als wäre diese 550-mal so schwer.</p>
   <details><summary>Mehr dazu: und die Fliehkraft?</summary><div>
     <p>Aus Sicht der Wäsche sieht es so aus, als würde etwas sie von der Mitte wegdrücken. Diese Scheinkraft nennt man Fliehkraft.</p>
-    <p>Genauso spürst du in einer scharfen Autokurve, dass dich etwas gegen die Tür drückt. In Wahrheit will dein Körper geradeaus, und die Tür lenkt ihn zusammen mit dem Auto um.</p>
+    <p>Genauso spürst du in einer scharfen Autokurve, dass dich etwas gegen die Tür drückt. In Wahrheit will dein Körper geradeaus, und die Tür zwingt ihn, zusammen mit dem Auto abzubiegen.</p>
   </div></details>
   <button class="btn primary next">Weiter</button>
 </section>
 
 <section id="s-dry" hidden>
   <h2>Schneller heißt trockener</h2>
-  <p>Je schneller sich die Trommel dreht, desto stärker muss die Wand die Wäsche umlenken und desto leichter löst sich das Wasser aus dem Stoff.</p>
+  <p>Je schneller sich die Trommel dreht, desto stärker muss die Wand die Wäsche nach innen drücken und desto leichter löst sich das Wasser aus dem Stoff.</p>
   <p>Die Beschleunigung wächst mit dem Quadrat der Drehzahl. Doppelt so schnell heißt viermal so viel Beschleunigung. Eine größere Trommel hilft auch, aber weniger: Die Beschleunigung wächst nur so stark wie der Durchmesser.</p>
-  <p>Laut Herstellerangaben (6 kg Baumwolle) bleiben nach dem Schleudern bei 1000 U/min etwa 55 % Wasser in der Wäsche, bei 1400 etwa 49 % und bei 1600 etwa 46 %. Ganz trocken schleudert keine Maschine: Wasser, das fest an den Fasern hängt, verschwindet erst beim Trocknen.</p>
+  <p>Laut Herstellerangaben (6 kg Baumwolle) bleiben nach dem Schleudern bei 1000 U/min pro Kilogramm trockener Wäsche etwa 0,55 kg Wasser zurück, bei 1400 etwa 0,49 kg und bei 1600 etwa 0,46 kg. Ganz trocken schleudert keine Maschine: Wasser, das fest an den Fasern hängt, verschwindet erst beim Trocknen.</p>
   <details><summary>Mehr dazu: Schleuderklasse und Trockner</summary><div>
-    <p>Auf dem EU-Label der Waschmaschine steht die Schleudereffizienzklasse von A bis G. Klasse A heißt, dass weniger als 45 % Wasser bleiben, Klasse B 45 bis 54 %.</p>
+    <p>Auf dem EU-Label der Waschmaschine steht die Schleudereffizienzklasse von A bis G. Klasse A heißt, dass pro 1 kg trockener Wäsche weniger als 0,45 kg Wasser bleiben, Klasse B 0,45 bis 0,54 kg.</p>
     <p>Trockenere Wäsche trocknet schneller. Ein Kondensationstrockner braucht für 6 kg Baumwolle nach 1000 U/min etwa 3,6 kWh, nach 1600 U/min etwa 2,9 kWh.</p>
   </div></details>
   <button class="btn primary next">Weiter</button>
@@ -76,7 +76,7 @@
 <section id="s-shake" hidden>
   <h2>Warum die Maschine hüpft</h2>
   <p>Liegt die Wäsche gleichmäßig rundum in der Trommel, zieht jeder Teil in eine andere Richtung, und die Rucke heben sich auf.</p>
-  <p>Ballt sie sich auf einer Seite zusammen, muss die Wand nur diesen Klumpen umlenken. Er zieht die Trommel zu sich, und diese schwere Stelle kreist mit. Der ganze Bottich schaukelt und rüttelt am Gehäuse.</p>
+  <p>Ballt sie sich auf einer Seite zusammen, muss die Wand nur diesen Klumpen nach innen drücken. Er zieht die Trommel zu sich, und diese schwere Stelle kreist mit. Der ganze Bottich schaukelt und rüttelt am Gehäuse.</p>
   <div class="card"><canvas id="cv-shake" data-h="1.06" aria-label="Waschmaschine im Querschnitt: Bottich auf Federn und Stoßdämpfern, Wäscheklumpen in der Trommel"></canvas></div>
   <div class="center"><span class="readout" id="ro-shake">0 U/min</span></div>
   <input type="range" id="sl-shake" min="0" max="1400" step="100" value="0" aria-label="Drehzahl der Trommel in Umdrehungen pro Minute">
@@ -85,7 +85,7 @@
   <p class="sub" id="tx-shake" style="margin-top:12px;min-height:6em">Die Trommel steht. Ein Klumpen nasser Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber.</p>
   <details><summary>Mehr dazu: woher die Kilos kommen</summary><div>
     <p>Ein Klumpen von 1 kg nasser Wäsche an der Wand einer Trommel mit etwa einem halben Meter Durchmesser hat dieselbe Beschleunigung wie die Wand. Bei 1400 U/min sind das etwa 550 g.</p>
-    <p>Um ihn umzulenken, muss die Wand mit einer Kraft ziehen, die dem Gewicht von etwa 550 kg entspricht. Genauso stark zerrt der Klumpen an der Trommel, bei jeder Umdrehung in eine andere Richtung.</p>
+    <p>Um ihn in die Kurve zu zwingen, muss die Wand mit einer Kraft ziehen, die dem Gewicht von etwa 550 kg entspricht. Genauso stark zerrt der Klumpen an der Trommel, und die Richtung des Rucks wandert mit ihm: Bei jeder Umdrehung kommt jede Seite einmal dran.</p>
   </div></details>
   <button class="btn primary next">Weiter</button>
 </section>
@@ -129,7 +129,7 @@
     <button class="opt">Es sammelt sich in der Mitte der Trommel, an der Achse</button>
     <button class="opt">Es verdunstet durch die Reibungswärme an der Wand</button>
   </div>
-  <div class="fb" hidden data-ok="Das Wasser will geradeaus, aber die geschlossene Wand lenkt es zusammen mit der Wäsche um. Es kann nirgends hinaus, also bleibt die Wäsche nass." data-no="Das Wasser will geradeaus, also nach außen, nicht zur Mitte. Die geschlossene Wand lenkt es um, also bleibt es in der Wäsche an der Wand."></div>
+  <div class="fb" hidden data-ok="Das Wasser will geradeaus, aber die geschlossene Wand zwingt es zusammen mit der Wäsche in die Kurve. Es kann nirgends hinaus, also bleibt die Wäsche nass." data-no="Das Wasser will geradeaus, also nach außen, nicht zur Mitte. Die geschlossene Wand zwingt es in die Kurve, also bleibt es in der Wäsche an der Wand."></div>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -168,7 +168,7 @@
     <button class="opt">Entlang dem Radius, gerade von der Trommelmitte weg</button>
     <button class="opt">Im Bogen weiter, mit der sich drehenden Wand</button>
   </div>
-  <div class="fb" hidden data-ok="Nichts lenkt ihn mehr um, also fliegt er geradeaus in die Richtung, in die er unterwegs war. Diese Gerade führt ihn aus der Trommel in den Bottich." data-no="Im Bogen fuhr er nur, weil die Wand ihn umlenkte. Über dem Loch lenkt ihn nichts um, also fliegt er geradeaus, in die Richtung, in die er gerade unterwegs war."></div>
+  <div class="fb" hidden data-ok="Nichts zwingt ihn mehr in die Kurve, also fliegt er geradeaus in die Richtung, in die er unterwegs war. Diese Gerade führt ihn aus der Trommel in den Bottich." data-no="Im Bogen fuhr er nur, weil die Wand ihn in die Kurve zwang. Über dem Loch zwingt ihn nichts mehr dazu, also fliegt er geradeaus, in die Richtung, in die er gerade unterwegs war."></div>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -183,14 +183,14 @@
   <div id="end-score" data-hi="Alles richtig. Das Schleudern hat keine Geheimnisse mehr vor dir."></div>
   <h3>Merk dir</h3>
   <ul class="remember">
-    <li>Die Lochtrommel dreht meist mit 1000–1400 U/min. Das Wasser will geradeaus (Trägheit). Über einem Loch lenkt es nichts um, also fliegt es geradeaus in den Bottich. Ohne Löcher bliebe es in der Wäsche.</li>
+    <li>Die Lochtrommel dreht meist mit 1000–1400 U/min. Das Wasser will geradeaus (Trägheit). Über einem Loch zwingt es nichts in die Kurve, also fliegt es geradeaus in den Bottich. Ohne Löcher bliebe es in der Wäsche.</li>
     <li>Die Beschleunigung wächst mit dem Quadrat der Drehzahl: doppelt so schnell heißt viermal so viel. Bei 1400 U/min sind es etwa 550 g.</li>
-    <li>Mehr Umdrehungen heißen trockenere Wäsche: etwa 55 % Wasser bei 1000 U/min, etwa 46 % bei 1600.</li>
+    <li>Mehr Umdrehungen heißen trockenere Wäsche: Pro 1 kg trockener Wäsche bleiben bei 1000 U/min etwa 0,55 kg Wasser, bei 1600 etwa 0,46 kg.</li>
     <li>Ein Wäscheklumpen zerrt an der Trommel und die Maschine rüttelt. Federn, Stoßdämpfer und schwerer Beton mildern das. Die Maschine versucht, die Wäsche zu verteilen, und dreht sonst langsamer.</li>
   </ul>
   <details><summary>Quellen</summary><div class="note">
     <p>Schleuderdrehzahlen (meist 1000–1600, im Haushalt 1000–1400 U/min), Lochtrommel im Bottich, Beton etwa 25 kg, höhere Beschleunigung entfernt mehr Wasser, Ausgleichsringe mit Calciumchloridlösung: https://en.wikipedia.org/wiki/Washing_machine</p>
-    <p>Restfeuchte nach dem Schleudern (1000: ca. 55 %, 1400: ca. 49 %, 1600: ca. 46 %; 6 kg Baumwolle) und Energie des Trockners (ca. 3,6 und ca. 2,9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/</p>
+    <p>Restfeuchte nach dem Schleudern (1000: ca. 55 %, 1400: ca. 49 %, 1600: ca. 46 %; 6 kg Baumwolle) und Energie des Trockners (ca. 3,6 und ca. 2,9 kWh): https://www.whitegoodshelp.co.uk/washing-machine-spin-speed-efficiency/; https://www.netzwelt.de/news/261073-waesche-trocknet-wohnung-winter-waschmaschine-schleuderzahl-hochdrehen-solltet.html</p>
     <p>Schleuderklassen A–G auf dem EU-Label (A unter 45 %, B 45–54 %): https://www.legislation.gov.uk/eur/2019/2014/annexes/adopted</p>
     <p>Beispiel für den Trommeldurchmesser, etwa ein halber Meter (8-kg-Maschine): https://www.panasonic.com/my/support/product-archives/consumer/home-appliances/washers-dryer/front-load-washer/na-148vg4.specs.html</p>
     <p>Beschleunigung bei der Kreisbewegung a = ω²·r (wächst mit dem Quadrat der Drehzahl, linear mit dem Radius); daraus etwa 550 g, etwa 130 km/h und etwa 550 kg für eine Trommel mit rund einem halben Meter Durchmesser bei 1400 U/min: https://en.wikipedia.org/wiki/Centripetal_force</p>
@@ -279,13 +279,13 @@ function drawSpin(cv,rpm,ph,tp){ const ctx=setup(cv); if(!ctx) return;
   callout(ctx,"Wäsche",318,268,x,y);
   // panel: ile wody zostaje
   const y0=284; inset(ctx,8,y0,344,70,16);
-  text(ctx,"RESTWASSER NACH DEM SCHLEUDERN",22,y0+17,{weight:700,color:C.sub});
-  text(ctx,rpm==0?"tropft":m===null?"über 55%":`ca. ${m}%`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
+  text(ctx,"WASSER JE KG TROCKENWÄSCHE",22,y0+17,{weight:700,color:C.sub});
+  text(ctx,rpm==0?"tropft":m===null?"über 0,55 kg":`ca. 0,${m} kg`,338,y0+17,{weight:700,align:"right",color:m===null?C.sub:C.accent});
   const bx=22, bw=316, by=y0+31; ctx.fillStyle=C.cavity; ctx.fill(rr(bx,by,bw,12,6));
   if(m===null){ ctx.fillStyle="rgba(90,139,200,.3)"; ctx.fill(rr(bx,by,bw,12,6)); if(rpm>0){ ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*.55,12,6)); } }
   else { ctx.fillStyle=C.accent; ctx.fill(rr(bx,by,bw*m/100,12,6)); }
-  text(ctx,"0%",bx,y0+57,{size:12,weight:600,color:C.sub});
-  text(ctx,"100%",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
+  text(ctx,"0 kg",bx,y0+57,{size:12,weight:600,color:C.sub});
+  text(ctx,"1 kg",bx+bw,y0+57,{size:12,weight:600,color:C.sub,align:"right"}); }
 
 // ---------- drgania: pralka w przekroju ----------
 function spring(ctx,x1,y1,x2,y2){ const n=9, L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L;
@@ -375,7 +375,7 @@ function updSpin(){ const rpm=+slSpin.value, m=moist(rpm), g=gOf(rpm);
     ? "Die Trommel steht, die nasse Wäsche liegt unten. Bring die Trommel auf Touren: Wisch mit dem Finger nach rechts darüber."
     : m===null
     ? `Die Wand hat eine Beschleunigung von etwa ${fmtG(g)} g. Die Wäsche liegt rundum an ihr an. Tropfen über den Löchern fliegen geradeaus in den Bottich, aber in der Wäsche bleibt noch viel Wasser.`
-    : `Die Wand hat eine Beschleunigung von etwa ${fmtG(g)} g. Nichts lenkt die Tropfen über den Löchern um, also fliegen sie direkt in den Bottich. Es bleiben etwa ${m}% Wasser (6 kg Baumwolle, Herstellerangaben).`;
+    : `Die Wand hat eine Beschleunigung von etwa ${fmtG(g)} g. Nichts zwingt die Tropfen über den Löchern in die Kurve, also fliegen sie direkt in den Bottich. Pro 1 kg trockener Wäsche bleiben etwa 0,${m} kg Wasser (6 kg Baumwolle, Herstellerangaben).`;
   if(K.reduced()) drawSpinNow(.9,.5); }
 K.hot("cv-spin",[{x:60,y:34,w:240,h:240,hides:["sl-spin"],hint:"Dreh die Trommel an",drag:{slider:"sl-spin",axis:"x"}}]);
 K.bind("sl-spin",updSpin);
@@ -395,7 +395,7 @@ function updShake(){ const rpm=+slShake.value, spread=isSpread(), F=spread?0:gOf
     ? "Die Wäsche liegt gleichmäßig rundum. Die Rucke von allen Seiten heben sich auf, also dreht die Trommel auch bei hoher Drehzahl ruhig."
     : F<F_MAX/4
     ? "Der Klumpen kreist mit der Trommel und zieht sie zu sich. Federn und Stoßdämpfer mildern das Schaukeln. Dreh schneller und sieh, was passiert."
-    : "Der Ruck wächst mit dem Quadrat der Drehzahl. Die Stoßdämpfer kommen nicht mehr mit, und das Gehäuse rüttelt. Eine echte Maschine lässt das nicht zu: Sie dreht langsamer oder versucht, die Wäsche zu verteilen.";
+    : "Der Ruck wächst mit dem Quadrat der Drehzahl. Er überträgt sich immer stärker auf das Gehäuse. Die Bewegung in der Zeichnung ist nur angedeutet. Eine echte Maschine lässt das nicht zu: Sie dreht langsamer oder versucht, die Wäsche zu verteilen.";
   if(K.reduced()) drawShakeNow(.9); }
 K.hot("cv-shake",[{x:100,y:100,w:160,h:160,hides:["sl-shake"],hint:"Dreh die Trommel an",drag:{slider:"sl-shake",axis:"x"},tap:()=>document.getElementById("tg-spread").click()},{x:100,y:100,w:160,h:160,hides:["tg-spread"],hint:"Wäsche antippen"}]);
 K.bind("sl-shake",updShake);

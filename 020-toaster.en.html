@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">It counts time, then releases the latch holding the slice</button>
     <button class="opt" data-i="2">It waits until the wires cool down and stop holding it</button>
   </div>
-  <p class="note guess-note" hidden>I will remember your guess. We will come back to it at the dial.</p>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -333,7 +333,7 @@ function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=
 }
 
 // ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
-const tRel=n=>130+13*(n-1), THR=.8, TAX=300;
+const tRel=n=>185+6*(n-1), THR=.8, TAX=300;
 function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
   // pokrętło
   const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);
@@ -421,7 +421,7 @@ function updTimer(){ const n=+slTimer.value, tr=tRel(n);
   document.getElementById("tx-timer").textContent = n<=2
     ? "Low resistance: the capacitor charges quickly and the curve reaches the threshold early. The slice will come out pale."
     : n>=6 ? "High resistance: the capacitor charges slowly. The threshold comes late, so the slice toasts for a long time and comes out dark."
-    : "Medium resistance: the charging curve reaches the threshold about halfway. At that moment the circuit cuts the electromagnet's current."; }
+    : "Medium resistance: the capacitor charges at a medium pace. When it reaches the threshold, the circuit cuts the electromagnet's current and the slice pops up."; }
 K.hot("cv-timer",[{x:22,y:20,w:100,h:104,drag:{slider:"sl-timer",axis:"rot",cx:70,cy:72,a0:135,a1:405},hides:["sl-timer"],hint:"Turn the dial"}]);
 K.bind("sl-timer",updTimer); K.onShow["s-timer"]=updTimer;
 

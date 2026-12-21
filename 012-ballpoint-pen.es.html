@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Una bolita tapa la abertura y la tinta espesa no puede pasar</button>
     <button class="opt" data-i="2">El depósito hermético succiona la tinta hacia dentro</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la bolita de la punta.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -162,7 +162,7 @@
 
 <section id="s-fact" hidden>
   <h2>Para terminar, una curiosidad</h2>
-  <p>El BIC Cristal transparente llegó a las tiendas en 1950. En septiembre de 2006 se vendió la unidad número cien mil millones.</p>
+  <p>El BIC Cristal transparente llegó a las tiendas en 1950. En septiembre de 2006 se anunció que ya se había vendido la unidad número cien mil millones.</p>
   <button class="btn primary next">Seguir</button>
 </section>
 
@@ -310,7 +310,7 @@ function updGrav(){ const deg=+slGrav.value, press=pressed();
     ? "La carga a presión está cerrada herméticamente. El gas empuja la tinta hacia la bolita, así que el boli escribe en cualquier postura, incluso boca abajo."
     : deg==0 ? "La gravedad tira de la tinta espesa hacia abajo por la carga, directa a la bolita. Gira el boli con el dedo, agarrándolo por la punta de la bolita."
     : deg<=60 ? "La gravedad tira de la tinta espesa hacia abajo por la carga, directa a la bolita. La bolita siempre tiene con qué escribir."
-    : deg<=95 ? "La tinta sigue junto a la bolita, así que el boli escribe. Pero la gravedad ya no le ayuda."
+    : deg<=95 ? "La tinta sigue junto a la bolita, así que el boli escribe. Cuanto más cerca de la horizontal, menos le ayuda la gravedad."
     : deg<=130 ? "La punta está más alta que la tinta. La bolita gasta el resto y no llega más. Enseguida la línea empezará a cortarse."
     : "La gravedad aleja la tinta de la bolita. Cuando la bolita gasta lo que llevaba, el boli deja de escribir. Basta con poner la punta hacia abajo."; }
 K.hot("cv-grav",[{x:130,y:30,w:50,h:100,hides:["tg-press"],hint:"Toca la carga",tap:()=>document.getElementById("tg-press").click()},{x:186,y:30,w:150,h:262,hides:["sl-grav"],hint:"Gira el boli",drag:{slider:"sl-grav",axis:"rot",cx:180,cy:165,a0:90,a1:-90}}]);

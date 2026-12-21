@@ -31,7 +31,7 @@
     <button class="opt">Kawałek kryształu, który drga w stałym rytmie</button>
     <button class="opt">Silniczek, który kręci się ze stałą prędkością</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy drganiach kryształu.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -333,7 +333,7 @@ function updDiv(){ const n=+document.getElementById("sl-div").value, f=F0/Math.p
   if(n!=lastDiv) haptic(n==15?"success":"selection"); lastDiv=n;
   document.getElementById("tx-div").textContent = n==0
     ? "Bez dzielenia: 32 768 impulsów na sekundę. Wskazówka nie może skakać tak szybko. Stuknij palcem przerzutnik, żeby włączyć podziały."
-    : n<15 ? `Po ${n} ${n==1?"podziale":"podziałach"} zostaje ${fmtN(f)} ${f==2?"impulsy":"impulsów"} na sekundę. Każdy przerzutnik przepuszcza co drugi impuls.`
+    : n<15 ? `Po ${n} ${n==1?"podziale":"podziałach"} ${f%10>1&&f%10<5&&(f%100<12||f%100>14)?"zostają "+fmtN(f)+" impulsy":"zostaje "+fmtN(f)+" impulsów"} na sekundę. Każdy przerzutnik przepuszcza co drugi impuls.`
     : "Piętnaście podziałów: dokładnie 1 impuls na sekundę. Ten impuls rusza silniczek wskazówki."; }
 K.hot("cv-div",Array.from({length:15},(_,i)=>({hides:i==0?["sl-div"]:[],hint:i==0?"Stuknij przerzutniki":undefined,x:DV.x0+(i%5)*DV.dx-3,y:DV.y0+Math.floor(i/5)*DV.dy-5,w:DV.dx,h:DV.dy,tap:()=>{ const sl=document.getElementById("sl-div"), k=i+1; sl.value=+sl.value==k?k-1:k; sl.dispatchEvent(new Event("input")); }})));
 K.bind("sl-div",updDiv); K.onShow["s-divide"]=updDiv;

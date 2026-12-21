@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">Der Dampf des kochenden Wassers, der den Schalter auslöst</button>
     <button class="opt" data-i="2">Eine Uhr, die die Heizzeit herunterzählt</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Weg des Dampfes darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -228,6 +228,7 @@ function drawKettle(ctx,oy,s){
     const x=l+hs(i+50)*(r-l), rad=2+Math.floor(hs(i+90)*3);
     ctx.beginPath(); ctx.arc(x,y,rad,0,7); ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=1.4; ctx.stroke(); }
   ctx.restore();
+  if(!s.plain){ // haczyk nie zdradza drogi pary
   // rurka na parę: od góry wnętrza przez ściankę w dół uchwytu do wyłącznika
   const tube=new Path2D(); tube.moveTo(KB.rt-14,TUBE.y0); tube.lineTo(TUBE.x,TUBE.y0); tube.lineTo(TUBE.x,TUBE.y1); tube.lineTo(DISC.x-4,TUBE.y1);
   ctx.lineCap="round"; ctx.lineJoin="round";
@@ -239,7 +240,7 @@ function drawKettle(ctx,oy,s){
   const hot=s.ts>=85||!s.on, bul=hot?-5:4;
   ctx.beginPath(); ctx.moveTo(DISC.x,DISC.y); ctx.quadraticCurveTo(DISC.x+11,DISC.y+bul*2,DISC.x+22,DISC.y);
   ctx.strokeStyle=hot?C.accent:STEEL; ctx.lineWidth=3; ctx.stroke();
-  emboss(ctx,rr(294,s.on?212:218,14,14,4),s.on?C.accent:C.edge,2);
+  } emboss(ctx,rr(294,s.on?212:218,14,14,4),s.on?C.accent:C.edge,2);
   // pokrywa
   ctx.save(); ctx.translate(HINGE.x,HINGE.y); if(s.lidOpen) ctx.rotate(.55);
   emboss(ctx,rr(-114,-6,118,11,5),C.shell,3); emboss(ctx,rr(-68,-14,24,10,4),"#C9CFD6",2); ctx.restore();
@@ -253,14 +254,14 @@ function drawKettle(ctx,oy,s){
       ctx.beginPath(); ctx.moveTo(x0,KB.wl-4);
       for(let y=KB.wl-4;y>=top;y-=4) ctx.lineTo(x0+4*Math.sin((y+s.ph*30+i*9)/9),y);
       ctx.strokeStyle=`rgba(255,255,255,${.95*a})`; ctx.lineWidth=3; ctx.stroke(); }
-    if(!s.lidOpen&&a>.3) arrow(ctx,190,KB.top+20,KB.rt-16,TUBE.y0,C.accent,2);
+    if(!s.plain&&!s.lidOpen&&a>.3) arrow(ctx,190,KB.top+20,KB.rt-16,TUBE.y0,C.accent,2);
     if(s.lidOpen&&a>.3) arrow(ctx,112,KB.top-4,112,KB.top-34,"rgba(94,104,118,.7)",2); }
   ctx.restore(); }
 
 // ---------- haczyk: animacja gotowania i „pstryk” ----------
 function drawHook(cv,t){ const ctx=setup(cv); if(!ctx) return; const c=t%7;
   const on=c<4.2, bub=on?clamp((c-1)/2.4,0,1):clamp(1-(c-4.2)/1.5,0,1), steam=on?clamp((c-2.6)/1,0,1):clamp(1-(c-4.2)/2,0,1);
-  drawKettle(ctx,14,{tw:on?20+80*clamp(c/3.4,0,1):100,steam,bub,on,lidOpen:false,ts:on?0:90,ph:t});
+  drawKettle(ctx,14,{plain:true,tw:on?20+80*clamp(c/3.4,0,1):100,steam,bub,on,lidOpen:false,ts:on?0:90,ph:t});
   if(!on&&c<5.6) text(ctx,"KLACK!",300,62,{size:15,weight:800,align:"center",color:C.accent}); }
 
 // ---------- części ----------

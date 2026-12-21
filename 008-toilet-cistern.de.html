@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">Eine Feder unter dem Kasten spürt das Gewicht des Wassers</button>
     <button class="opt" data-i="2">Etwas, das auf dem Wasser schwimmt, steigt mit und schließt ihn</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Schwimmer darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -53,7 +53,7 @@
   <div class="scale"><span>0 cm</span><span>10 cm</span><span>21 cm</span></div>
   <p class="sub" id="tx-float" style="margin-top:12px;min-height:6em">Zieh das Wasser mit dem Finger nach oben, um nachzufüllen.</p>
   <details><summary>Mehr dazu: die Rückkopplung</summary><div>
-    <p>Je höher das Wasser steht, desto schwächer wird der Zulauf. Die Wirkung bremst sich selbst. So etwas nennt man Rückkopplung. Nach demselben Prinzip schaltet ein Thermostat die Heizung ab, wenn es warm genug ist.</p>
+    <p>Je höher das Wasser steht, desto schwächer wird der Zulauf. Die Wirkung bremst sich selbst. Diese Arbeitsweise heißt Rückkopplung. Nach demselben Prinzip schaltet ein Thermostat die Heizung ab, wenn es warm genug ist.</p>
     <p>Das Schwimmerventil in seiner heutigen Form beschrieb 1790 der mexikanische Gelehrte José Antonio de Alzate y Ramírez. 1797 ließ es der Engländer Edmund Cartwright für Dampfmaschinen patentieren.</p>
   </div></details>
   <button class="btn primary next">Weiter</button>
@@ -67,7 +67,7 @@
   <div class="card"><canvas id="cv-flush" data-h="0.96" aria-label="Spülen und erneutes Füllen des Kastens"></canvas></div>
   <div class="center"><span class="readout" id="ro-flush">Abgeflossen: 0,0 l</span></div>
   <input type="range" id="sl-flush" min="0" max="100" value="0" step="1" aria-label="Zeit seit dem Knopfdruck">
-  <div class="scale"><span>Drücken</span><span>Spülung</span><span>voll</span></div>
+  <div class="scale"><span>Drücken</span><span>Füllen</span><span>voll</span></div>
   <button class="chip" id="tg-big" aria-pressed="false">Zum großen Knopf wechseln</button>
   <p class="sub" id="tx-flush" style="margin-top:12px;min-height:6em">Drück mit dem Finger den kleinen Knopf auf dem Deckel und wisch dann auf der Zeichnung nach rechts.</p>
   <details><summary>Mehr dazu: Spülkasten mit Siphon</summary><div>
@@ -313,13 +313,14 @@ K.bind("sl-float",updFloat); K.onShow["s-float"]=updFloat;
 const slFlush=document.getElementById("sl-flush"); let flushPhase=-1;
 const isBig=K.toggle("tg-big",["Zum großen Knopf wechseln","Zum kleinen Knopf wechseln"],()=>{ flushPhase=-1; updFlush(); });
 function flushState(t,big){ // t: 0..1
-  const D=big?16:8, td=big?0.5:0.25, low=S_DEF-D, rate=D/td;   // ten sam przepływ przy spuszczaniu i dolewaniu
+  const D=big?16:8, td=big?0.1:0.05, low=S_DEF-D, rate=16/0.88;   // spust kilka sekund, napełnianie ok. 10 razy dłużej
   if(t<=0) return {level:S_DEF,lift:0,out:0,inn:0,phase:0};
   if(t<td){ const k=t/td; return {level:S_DEF-D*k,lift:22,out:D*k*L_PER_CM,inn:0,phase:1}; }
   const lv=Math.min(S_DEF,low+rate*(t-td)); return {level:lv,lift:0,out:D*L_PER_CM,inn:(lv-low)*L_PER_CM,phase:lv>=S_DEF?3:2}; }
 function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big), ctx=setup("cv-flush");
   document.getElementById("ro-flush").textContent = s.phase<2 ? `Abgeflossen: ${fmt(s.out)} l` : `Abgeflossen: ${fmt(s.out)} l · nachgefüllt: ${fmt(s.inn)} l`;
   if(ctx){ const r=drawCistern(ctx,{level:s.level,S:S_DEF,lift:s.lift,pressed:s.phase==1,big});
+    text(ctx,"klein",OVX-4,TY-34,{size:12,weight:700,align:"right",color:big?C.sub:C.accent}); text(ctx,"groß",OVX+4,TY-34,{size:12,weight:700,color:big?C.accent:C.sub});
     status(ctx,s.phase==1?(big?"Großer Knopf":"Kleiner Knopf"):r.op>0?"Füllen":"Voll",s.phase==3||s.phase==0?C.ok:C.accent,`Wasser: ${Math.round(s.level)} cm`); }
   if(flushPhase>=0&&s.phase!=flushPhase) haptic(s.phase==3?"success":"selection"); flushPhase=s.phase;
   const n=big?"6":"3";
@@ -328,7 +329,7 @@ function updFlush(){ const t=slFlush.value/100, big=isBig(), s=flushState(t,big)
     : s.phase==1 ? `Das Ablaufventil ist angehoben, das Wasser stürzt ins Becken. Der Schwimmer sinkt schon und öffnet den Zulauf, aber der Ablauf ist viel schneller.`
     : s.phase==2 ? `Das Ablaufventil ist nach etwa ${n} Litern zugefallen. Jetzt arbeitet nur noch das Füllventil, und der Schwimmer steigt langsam wieder.`
     : `Das Wasser ist zurück auf 21 cm, der Schwimmer hat den Zulauf geschlossen. Nachgelaufen ist so viel, wie abgeflossen ist: etwa ${n} Liter.`; }
-function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=10; slFlush.dispatchEvent(new Event("input")); }
+function pressFlush(big){ if(isBig()!=big) document.getElementById("tg-big").click(); slFlush.value=big?4:2; slFlush.dispatchEvent(new Event("input")); }
 K.hot("cv-flush",[{x:OVX-36,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(false)},hides:["tg-big"],hint:"Drück den Knopf auf dem Deckel"},{x:OVX,y:TY-40,w:36,h:34,pull:{axis:"y",dist:8,fn:()=>pressFlush(true)}}]);
 K.bind("sl-flush",updFlush); K.onShow["s-flush"]=updFlush;
 

@@ -17,7 +17,7 @@
 <section id="s-hook">
   <p class="tag">Lesson #032 · World</p>
   <h1>Why does a snowflake have six arms?</h1>
-  <p>Snowflakes come in many patterns: some look like fern leaves, others like flat plates. But almost every patterned snowflake has exactly six arms. Not five, not eight.</p>
+  <p>Snowflakes come in many patterns: some look like fern leaves, others like flat plates. Most are irregular or broken. But when you find a pretty star, it usually has six arms. Not five, not eight.</p>
   <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="A snowflake growing against the sky"></canvas></div>
   <button class="chip" id="tg-hook" aria-pressed="false">Grow a snowflake</button>
   <button class="btn primary next">Next</button>
@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Wind in the cloud breaks the flake into six parts</button>
     <button class="opt" data-i="2">Six tiny crystals stick together into a star</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the ice lattice.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -39,7 +39,7 @@
   <h2>Hexagons in ice</h2>
   <p>A snowflake is born in a cloud. A tiny droplet of water freezes on a speck of dust. Then the crystal grows, because water vapour from the air settles on it directly as ice.</p>
   <p>In ice, water molecules join into a lattice of hexagonal rings. The crystal grows the way it is arranged inside: as a hexagon too. So the simplest snow crystal is a hexagonal plate.</p>
-  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The six arms come from the ice lattice. Zoom out and see how tiny hexagons give the flake its shape." data-no="Your guess: “{typ}”. Not quite. A snowflake doesn't form by breaking or sticking together. It grows as one crystal, and the six arms come from the ice lattice."></div>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The six arms come from the ice lattice. Zoom out and see how tiny hexagons give the flake its shape." data-no="Your guess: “{typ}”. Not quite. A star doesn't form by breaking or sticking together. It grows as one crystal, and the six arms come from the ice lattice. Only finished flakes can stick together, into big clumps."></div>
   <div class="card"><canvas id="cv-hex" data-h="0.86" aria-label="Lattice of water molecules in ice and the hexagonal crystal plate"></canvas></div>
   <div class="center"><span class="readout" id="ro-hex">View: molecules</span></div>
   <input type="range" id="sl-hex" min="0" max="100" step="1" value="0" aria-label="Zoom out: from molecules to crystal">
@@ -65,7 +65,7 @@
   <h2>Shape depends on the cold</h2>
   <p>Japanese physicist Ukichiro Nakaya grew snow crystals in a laboratory. He found that the shape depends mainly on temperature, and how much it branches depends on humidity.</p>
   <p>Just below freezing, plates grow; at about −5 °C, columns and needles; and in stronger cold, plates again. Large branched stars grow around −15 °C when the air is very moist. Move the slider and see.</p>
-  <div class="card"><canvas id="cv-temp" data-h="0.8" aria-label="Temperature bar and crystal shape at the chosen temperature"></canvas></div>
+  <div class="card"><canvas id="cv-temp" data-h="0.86" aria-label="Temperature bar and crystal shape at the chosen temperature"></canvas></div>
   <div class="center"><span class="readout" id="ro-temp">Cloud: −15 °C</span></div>
   <input type="range" id="sl-temp" min="-30" max="0" step="1" value="-15" aria-label="Temperature in the cloud">
   <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
@@ -236,7 +236,7 @@ function drawHex(cv,z){ const ctx=setup(cv); if(!ctx) return; const f=z/100, s=l
       ctx.beginPath(); ctx.arc(ox,oy,R*.26,0,7); ctx.fillStyle="#E05A4F"; ctx.fill(); } } }
   if(f>.5){ const P=hexPath(cx,cy,lim,0); ctx.fillStyle=`rgba(244,248,252,${smooth((f-.5)*2)*.8})`; ctx.fill(P); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(P); }
   ctx.restore();
-  if(f<.35){ callout(ctx,"water molecule",270,30,cx+dx/2+R*Math.cos(Math.PI/6)*0,cy-R); callout(ctx,"hexagonal ring",90,286,cx,cy+4); }
+  if(f<.35){ ctx.fillStyle=C.bg; ctx.fill(rr(212,20,116,20,6)); ctx.fill(rr(10,276,160,20,6)); callout(ctx,"water molecule",270,30,cx+dx/2+R*Math.cos(Math.PI/6)*0,cy-R/2); callout(ctx,"hexagonal ring",90,286,cx,cy+4); }
   else if(f>.8) text(ctx,"hexagonal plate",cx,286,{size:13,weight:800,align:"center",color:C.accent});
 }
 function updHex(){ const z=+$("sl-hex").value, ph=z<35?0:z<=80?1:2;
@@ -293,7 +293,7 @@ function updTemp(){ const t=+$("sl-temp").value, z=zone(t);
   $("ro-temp").textContent="Cloud: "+(t?"−":"")+Math.abs(t)+" °C";
   $("tx-temp").textContent=["Just below zero: thin hexagonal plates grow.","At about −5 °C crystals grow lengthwise, into columns and needles. No stars here.","Moderate cold: flat plates again, sometimes with short arms.","At about −15 °C with high humidity, large branched stars grow, like the ones on cards.","Very cold: mostly small columns and plates grow."][z];
   if(lastT>=0&&z!=lastT) haptic("selection"); lastT=z; drawTemp($("cv-temp"),t); }
-K.hot("cv-temp",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-temp",axis:"x"},hint:"Slide sideways: change the temperature"}]);
+K.hot("cv-temp",[{x:0,y:0,w:360,h:309,drag:{slider:"sl-temp",axis:"x"},hint:"Slide sideways: change the temperature"}]);
 K.bind("sl-temp",updTemp); K.onShow["s-temp"]=updTemp;
 
 // ---------- dwa płatki ----------

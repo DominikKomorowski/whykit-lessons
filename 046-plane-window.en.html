@@ -51,7 +51,7 @@
 <section id="s-panes" hidden>
   <h2>Three panes, not one</h2>
   <p>A window that looks like a single pane usually has three. The outer one is the main one, and it holds the pressure. The middle one is a spare.</p>
-  <p>The third one, on the seat side, is thin. It protects the others from scratches and curious fingers. The hole is in the middle pane.</p>
+  <p>The third one, on the seat side, is thin. It isn't airtight, so cabin air gets behind it. It protects the others from scratches and curious fingers. The hole is in the middle pane.</p>
   <div class="card"><canvas id="cv-panes" data-h="0.86" aria-label="A window in cross-section: three panes, with a hole in the middle one"></canvas></div>
   <div class="center"><span class="readout" id="ro-pane">Outer pane</span></div>
   <input type="range" id="sl-pane" min="1" max="3" step="1" value="1" aria-label="Which pane">
@@ -63,9 +63,9 @@
 <section id="s-load" hidden>
   <h2>The hole decides who does the work</h2>
   <p>Cabin air passes through the hole into the gap between the middle and outer panes. So the pressure is the same on both sides of the middle pane, and nothing pushes on it.</p>
-  <p>The outer pane takes all the load. The middle one rests and waits. If the outer one cracks, the middle one can hold the pressure by itself.</p>
+  <p>The outer pane takes all the load. The middle one rests and waits. If the outer one cracks, the middle one takes over the pressure.</p>
   <p>Air doesn't escape from the plane through the hole, because the outer pane is whole and airtight.</p>
-  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The hole evens out the pressure between the panes, so the outer pane takes all the load." data-no="Your guess: “{typ}”. Not quite. The hole doesn't connect the cabin to the outside world, and the panes cope with the cold without it. It's about which pane the air pushes on."></div>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The hole evens out the pressure between the panes, so the outer pane takes all the load." data-no="Your guess: “{typ}”. Not quite. The hole doesn't connect the cabin to the outside world, and a pane shrinks in the cold just the same with or without it. It's about which pane the air pushes on."></div>
   <div class="card"><canvas id="cv-load" data-h="0.86" aria-label="Cross-section of the window without and with the hole: arrows show which pane takes the load"></canvas></div>
   <button class="chip" id="tg-load" aria-pressed="false">Make a hole</button>
   <button class="btn primary next">Next</button>
@@ -73,12 +73,12 @@
 
 <section id="s-fog" hidden>
   <h2>The second job: a clear view</h2>
-  <p>The outer pane is freezing cold. The air between the panes contains a little water vapour, which turns into mist or frost on cold glass.</p>
+  <p>The outer pane is freezing cold. The air between the panes contains a little water vapour, which turns into mist or frost on the cold pane.</p>
   <p>The hole lets the air in the gap swap with the air in the cabin, so the window mists up less. Sometimes a bit of moisture from the cabin freezes around the hole into tiny ice crystals. That's normal.</p>
   <div class="card"><canvas id="cv-fog" data-h="0.8" aria-label="View from the window: misted up without the hole and clear with it"></canvas></div>
   <button class="chip" id="tg-fog" aria-pressed="false">Add the hole</button>
   <details><summary>Going deeper: why are these windows rounded?</summary><div>
-  <p>At the sharp corners of a window the force builds up in one spot and the metal cracks sooner. This was learned in the 1950s, after disasters involving one of the first jet airliners. Rounded edges spread the force more evenly.</p>
+  <p>At the corners of any opening in the fuselage the force concentrates and the metal cracks sooner. Crashes of the Comet jet in the 1950s showed this: the fuselage cracked at the corner of a square antenna opening, not at a passenger window. Rounded edges spread the force more evenly.</p>
   </div></details>
   <button class="btn primary next">Next</button>
 </section>
@@ -177,7 +177,7 @@
     <p>Frost by the hole: https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433; https://thepointsguy.com/news/what-are-airplane-windows-made-of/</p>
     <p>Cabin pressure and cabin altitude: https://en.wikipedia.org/wiki/Cabin_pressurization</p>
     <p>Pressure and temperature at different heights: https://en.wikipedia.org/wiki/International_Standard_Atmosphere</p>
-    <p>Rounded windows and cracks at the corners: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
+    <p>Comet: a crack at the antenna opening, not at a window: https://en.wikipedia.org/wiki/De_Havilland_Comet</p>
   </div></details>
   <button class="btn primary" id="finish">Back to Howbit</button>
 </section>

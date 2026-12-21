@@ -18,7 +18,7 @@
   <p class="tag">Lekcja #030 · Świat</p>
   <h1>Dlaczego lód jest śliski?</h1>
   <p>Szyba i lód są gładkie i twarde. Płoza łyżwy (metalowe ostrze pod butem) sunie po lodzie lekko. Po szybie szłoby jej dużo ciężej.</p>
-  <p>Szkolna zasada mówi, że ciężar łyżwiarza topi lód pod ostrzem. A łyżwy suną też przy −25 °C, gdzie nacisk nie może stopić lodu.</p>
+  <p>Często słyszy się, że to ciężar łyżwiarza topi lód pod ostrzem. Czy to wystarczy, gdy jest −25 °C, a łyżwy dalej suną?</p>
   <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Łyżwa na tafli lodu"></canvas></div>
   <button class="chip" id="tg-hook" aria-pressed="false">Ruszaj</button>
   <button class="btn primary next">Dalej</button>
@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Cząsteczki na wierzchu lodu trzymają się słabo i łatwo się ruszają</button>
     <button class="opt" data-i="2">Lód jest gładszy niż każda szyba, więc nic go nie hamuje</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy wierzchu lodu.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -304,7 +304,7 @@ function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f
       for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
   skate(ctx,186,y-2,.95);
   text(ctx,v==0?"stoi: brak ciepła z tarcia":"ciepło z tarcia",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
-  if(v>0) callout(ctx,"cienka warstewka wody",300,y+76,236,y+2);
+  if(v>0) callout(ctx,"cienka warstewka wody",262,y+50,236,y+2);
 }
 function updHeat(){ const v=+$("sl-heat").value;
   $("ro-heat").textContent=v==0?"Stoi w miejscu":"Prędkość: "+v+" km/h";

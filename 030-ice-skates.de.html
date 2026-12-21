@@ -18,7 +18,7 @@
   <p class="tag">Lektion #030 · Welt</p>
   <h1>Warum ist Eis rutschig?</h1>
   <p>Glas und Eis sind glatt und hart. Die Kufe eines Schlittschuhs (die Metallschiene unter dem Schuh) gleitet leicht übers Eis. Auf Glas ginge das viel schwerer.</p>
-  <p>Die Schulweisheit sagt: Das Gewicht des Läufers schmilzt das Eis unter der Kufe. Aber Schlittschuhe gleiten auch bei −25 °C, wo kein Druck das Eis schmelzen kann.</p>
+  <p>Oft hört man, dass das Gewicht des Läufers das Eis unter der Kufe schmilzt. Reicht das, wenn die Schlittschuhe auch bei −25 °C noch gleiten?</p>
   <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Ein Schlittschuh auf dem Eis"></canvas></div>
   <button class="chip" id="tg-hook" aria-pressed="false">Los</button>
   <button class="btn primary next">Weiter</button>
@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Die Teilchen an der Eisoberfläche halten schwach und bewegen sich leicht</button>
     <button class="opt" data-i="2">Eis ist glatter als jedes Glas, deshalb bremst nichts</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen bei der Eisoberfläche darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -304,7 +304,7 @@ function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f
       for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
   skate(ctx,186,y-2,.95);
   text(ctx,v==0?"steht: keine Reibungswärme":"Reibungswärme",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
-  if(v>0) callout(ctx,"dünne Wasserschicht",300,y+76,236,y+2);
+  if(v>0) callout(ctx,"dünne Wasserschicht",262,y+50,236,y+2);
 }
 function updHeat(){ const v=+$("sl-heat").value;
   $("ro-heat").textContent=v==0?"Steht still":"Tempo: "+v+" km/h";

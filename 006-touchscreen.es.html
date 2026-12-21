@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Cómo cambia el dedo el campo eléctrico bajo el cristal</button>
     <button class="opt" data-i="2">La sombra del dedo, con pequeños sensores de luz</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la medición bajo el cristal.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -40,15 +40,16 @@
   <p>Debajo del cristal hay tiras finas que conducen la corriente. Son electrodos. Suelen ser de óxido de indio y estaño (ITO). Este material conduce la corriente y además es transparente, así que no tapa la imagen.</p>
   <p>Unas tiras van en horizontal (filas) y otras en vertical (columnas). Donde se cruzan hay un punto de medida.</p>
   <div class="card"><canvas id="cv-grid" data-h="0.8" aria-label="Malla de filas y columnas bajo el cristal, revisada fila a fila"></canvas></div>
-  <p>Un pequeño chip, el controlador, revisa los puntos fila por fila muchas veces por segundo. El iPhone X, por ejemplo, lo hace 120 veces por segundo.</p>
+  <p>Un pequeño chip, el controlador, revisa los puntos fila por fila muchas veces por segundo. El iPhone X, por ejemplo, lo hace 120 veces por segundo. Esta malla no mide la presión: algunos móviles, como el iPhone X, tenían para eso sensores aparte.</p>
   <button class="btn primary next">Seguir</button>
 </section>
 
 <section id="s-field" hidden>
   <h2>El dedo roba parte del campo</h2>
-  <p>El controlador envía a una fila rápidos pulsos de voltaje. El campo eléctrico traslada una parte a la columna. Cuánto llega depende de la capacidad: de lo mucho que esos dos electrodos «se notan» a través del campo.</p>
+  <p>El controlador envía a una fila impulsos rápidos de tensión. Un campo eléctrico es una influencia invisible que una tira cargada ejerce a su alrededor, también a través del vidrio. Gracias a él, parte del impulso pasa a la columna aunque las tiras no se toquen. Cuanto más pasa, mayor es la llamada capacidad.</p>
   <p>El cuerpo tiene mucha agua y conduce la corriente. Un dedo cerca del cristal se queda con parte del campo, así que a la columna llega menos. La capacidad en ese punto baja. Esa bajada es la que detecta el controlador.</p>
-  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Mueve el dedo en el dibujo y mira cómo roba campo." data-no="Tu respuesta: «{typ}». La pantalla no mide la presión ni mira el dedo. Mide cómo cambia el dedo el campo eléctrico entre los electrodos. Míralo en el dibujo."></div>
+  <p class="sub">Los arcos azules del dibujo son el campo. Los arcos grises discontinuos muestran la parte que se ha llevado el dedo.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Mueve el dedo en el dibujo y mira cómo roba campo." data-no="Tu respuesta: «{typ}». La malla táctil no mide la presión ni mira el dedo. Mide cómo cambia el dedo el campo eléctrico entre los electrodos. Míralo en el dibujo."></div>
   <div class="card"><canvas id="cv-field" data-h="1.0" aria-label="Corte de la pantalla: campo entre una fila y una columna, y un dedo sobre el cristal"></canvas></div>
   <div class="center"><span class="readout" id="ro-field">Dedo a 6 mm del cristal</span></div>
   <input type="range" id="sl-field" min="0" max="10" step="0.5" value="6" aria-label="Distancia del dedo al cristal">
@@ -103,7 +104,7 @@
     <button class="opt">Responderá, porque aprietas fuerte</button>
     <button class="opt">Responderá, pero en otro sitio</button>
   </div>
-  <div class="fb" hidden data-ok="La pantalla no mide la presión. El plástico no conduce la corriente, así que el campo entre los electrodos casi no cambia." data-no="La pantalla no mide la presión, sino el cambio del campo. El plástico no conduce la corriente ni roba campo, así que el controlador no ve nada."></div>
+  <div class="fb" hidden data-ok="La malla táctil no mide la presión. El plástico no conduce la corriente, así que el campo entre los electrodos casi no cambia." data-no="La malla táctil no mide la presión, sino el cambio del campo. El plástico no conduce la corriente ni roba campo, así que el controlador no ve nada."></div>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -172,7 +173,7 @@
   <h3>Recuerda</h3>
   <ul class="remember">
     <li>Bajo el cristal hay una malla transparente de electrodos (por ejemplo, de ITO): filas y columnas. El controlador mide cada cruce muchas veces por segundo.</li>
-    <li>El dedo conduce la corriente y se queda con parte del campo, así que la capacidad en los puntos cercanos baja. La pantalla no mide la presión, y el plástico no roba campo.</li>
+    <li>El dedo conduce la corriente y se queda con parte del campo, así que la capacidad en los puntos cercanos baja. La malla táctil no mide la presión, y el plástico no roba campo.</li>
     <li>El campo sobresale un poco del cristal. Un dedo casi en la pantalla da un cambio débil, y solo cuenta como toque por encima del umbral.</li>
     <li>El lugar del toque se calcula con varios puntos vecinos, con más precisión que la separación de la malla. Dos dedos son dos montículos en el mapa.</li>
     <li>El agua también conduce la corriente, por eso las gotas pueden hacerse pasar por toques.</li>
@@ -181,6 +182,7 @@
     <p>Partes de la pantalla capacitiva, ITO, malla de filas y columnas, el dedo cambia campo y capacidad, multitáctil, detección del dedo sobre el cristal, lápices conductores, Johnson 1965 y CERN 1973: en.wikipedia.org/wiki/Touchscreen</p>
     <p>ITO como conductor transparente: en.wikipedia.org/wiki/Indium_tin_oxide</p>
     <p>120 lecturas táctiles por segundo en el iPhone X: macworld.com/article/3235709/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html</p>
+    <p>Sensores de fuerza aparte en algunos móviles, como el iPhone X: https://en.wikipedia.org/wiki/Force_Touch</p>
     <p>Posición calculada con varios puntos vecinos, más precisa que la separación de electrodos: patente US20100097329A1 (patents.google.com/patent/US20100097329A1)</p>
     <p>Separación de electrodos de unos 5–7 mm, media anchura de la yema: patente US9116582B2 (patents.google.com/patent/US9116582B2); Texas Instruments, CapTIvate trackpad electrode design (e2e.ti.com)</p>
     <p>El agua y la pantalla táctil, dos formas de medir: popsci.com/why-does-drop-water-confuse-my-touchscreen; aip.org/inside-science/why-does-water-confuse-my-touch-screen</p>

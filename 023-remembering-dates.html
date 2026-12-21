@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Przypominanie sobie tego co kilka dni, bez kartki</button>
     <button class="opt" data-i="2">Przepisywanie tego ręcznie wiele razy pod rząd</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy powtórkach.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -297,7 +297,7 @@ function drawCurve(cv,k){ const ctx=setup(cv); if(!ctx) return;
 // ---------- model powtórek (umowny) ----------
 const S0=1.2, GAIN=5;
 function sim(rs){ let S=S0, tl=0; const ev=[{t:0,S}];
-  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.min(1,R/.25); tl=r; ev.push({t:r,S}); } return ev; }
+  for(const r of rs){ const R=Math.exp(-(r-tl)/S); S*=1+GAIN*(1-R)*Math.max(.3,Math.min(1,R/.25)); tl=r; ev.push({t:r,S}); } return ev; }
 function ret(ev,t){ let e=ev[0]; for(const x of ev) if(x.t<=t) e=x; return Math.exp(-(t-e.t)/e.S); }
 function plotModel(ctx,rs,x0,x1,yt,yb,days){ const X=d=>x0+d/days*(x1-x0), Y=r=>yb-r*(yb-yt);
   const draw=(ev,col,w)=>{ ctx.beginPath(); let prev=-1;
@@ -335,10 +335,10 @@ function updSpacing(){ const days=SL_R.map(id=>+$(id).value), rs=[...days].sort(
   drawSpacing($("cv-spacing"),days);
   const ev=sim(rs), exam=ret(ev,30), later=ret(ev,60), gaps=[rs[0],rs[1]-rs[0],rs[2]-rs[1]];
   let t;
-  if(rs[0]>=20) t="Nauka na ostatnią chwilę. Do tego czasu ślad mocno osłabł i trzeba uczyć się prawie od nowa. Na sprawdzianie coś zostaje, ale miesiąc później już niewiele.";
+  if(rs[0]>=20) t="Nauka na ostatnią chwilę. Do tego czasu ślad mocno osłabł i trzeba uczyć się prawie od nowa. Dla porównania ustaw powtórki na dni 3, 8 i 21.";
   else if(rs[2]<=6) t="Powtórki są zbite w pierwszych dniach. Każda trafia na świeży ślad, więc niewiele dodaje. Do sprawdzianu ślad zdąży osłabnąć. Rozsuń je.";
-  else if(rs[0]>=6) t="Pierwsza powtórka przyszła późno. Do tego czasu ślad mocno osłabł i trzeba go budować prawie od nowa. Spróbuj zrobić pierwszą wcześniej.";
   else if(exam>=.5&&later>=.3) t="Dobrze rozłożone. Każda powtórka przychodzi, gdy coś już uciekło, więc mocniej wzmacnia ślad. Po każdej pamięć słabnie wolniej.";
+  else if(rs[0]>=6) t="Pierwsza powtórka przyszła późno i do tego czasu dużo uciekło. Zacznij wcześniej, a następne rozsuń dalej.";
     else if(exam<.2&&!gaps.some(g=>g<3)) t="Przerwy są za długie. Zanim przyszła kolejna powtórka, ślad zdążył mocno osłabnąć. Skróć odstępy.";
   else t=gaps.some(g=>g==0)?"Dwie powtórki tego samego dnia dają dużo mniej niż te same dwie w różne dni. Rozsuń je.":"Spróbuj rozsunąć powtórki bardziej na różne dni. Patrz, jak krzywa robi się łagodniejsza.";
   $("tx-spacing").textContent=t;

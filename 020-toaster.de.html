@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">Er zählt die Zeit ab und lässt dann die Raste mit der Scheibe los</button>
     <button class="opt" data-i="2">Er wartet, bis die Drähte abkühlen und nicht mehr festhalten</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Drehregler darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -333,7 +333,7 @@ function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=
 }
 
 // ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
-const tRel=n=>130+13*(n-1), THR=.8, TAX=300;
+const tRel=n=>185+6*(n-1), THR=.8, TAX=300;
 function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
   // pokrętło
   const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);
@@ -421,7 +421,7 @@ function updTimer(){ const n=+slTimer.value, tr=tRel(n);
   document.getElementById("tx-timer").textContent = n<=2
     ? "Wenig Widerstand: Der Kondensator lädt schnell, und die Kurve erreicht die Schwelle früh. Die Scheibe wird hell."
     : n>=6 ? "Viel Widerstand: Der Kondensator lädt langsam. Die Schwelle kommt spät, also toastet die Scheibe lange und wird dunkel."
-    : "Mittlerer Widerstand: Die Ladekurve erreicht die Schwelle auf halbem Weg. In diesem Moment schaltet die Elektronik den Magnetstrom ab."; }
+    : "Mittlerer Widerstand: Der Kondensator lädt sich in mittlerem Tempo. Erreicht er die Schwelle, schaltet die Elektronik den Strom des Elektromagneten ab, und die Scheibe springt hoch."; }
 K.hot("cv-timer",[{x:22,y:20,w:100,h:104,drag:{slider:"sl-timer",axis:"rot",cx:70,cy:72,a0:135,a1:405},hides:["sl-timer"],hint:"Dreh den Regler"}]);
 K.bind("sl-timer",updTimer); K.onShow["s-timer"]=updTimer;
 

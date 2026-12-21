@@ -53,7 +53,7 @@
   <p>Sama prędkość nie wystarczy. 40 km/h na wąskiej ulicy to dobry wynik, a na autostradzie to korek.</p>
   <p>Dlatego mapa porównuje: jak szybko auta jadą teraz i jak szybko jeździ się tędy, gdy jest pusto. Im większa różnica, tym bliżej czerwonego.</p>
   <div class="card"><canvas id="cv-color" data-h="0.84" aria-label="Autostrada i ulica: ta sama prędkość daje na mapie różne kolory"></canvas></div>
-  <div class="center"><span class="readout" id="ro-speed">Auta jadą: 40 km/h</span></div>
+  <div class="center"><span class="readout" id="ro-speed">Prędkość na suwaku: 40 km/h</span></div>
   <input type="range" id="sl-speed" min="10" max="120" step="5" value="40" aria-label="Prędkość samochodów">
   <div class="scale"><span>10</span><span>65</span><span>120</span></div>
   <p class="sub" id="tx-speed" style="margin-top:12px;min-height:5em"></p>
@@ -101,9 +101,9 @@
   <div class="q" data-correct="1">
     <button class="opt">Bo mapa pokazuje korek dopiero następnego dnia</button>
     <button class="opt">Bo nie było telefonów, które mogłyby zwolnić</button>
-    <button class="opt">Bo na wsi mapa pokazuje tylko główne drogi</button>
+    <button class="opt">Bo mapa pokazuje tylko korki dłuższe niż kilometr</button>
   </div>
-  <div class="fb" hidden data-ok="Bez jadących telefonów mapa nie ma skąd wiedzieć. Musi poczekać, aż ktoś tam pojedzie albo zgłosi przeszkodę." data-no="Mapa działa na bieżąco i pokazuje też małe drogi, ale nie widzi samych przeszkód. Widzi zwalniające telefony, a tu żadnego nie było."></div>
+  <div class="fb" hidden data-ok="Bez jadących telefonów mapa nie ma skąd wiedzieć. Musi poczekać, aż ktoś tam pojedzie albo zgłosi przeszkodę." data-no="Mapa działa na bieżąco, ale nie widzi samych przeszkód. Widzi zwalniające telefony, a tu żadnego nie było."></div>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -180,7 +180,7 @@
     <p>Dane z telefonów, wzory z przeszłości i przewidywanie: https://blog.google/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/; https://en.wikipedia.org/wiki/Google_Traffic</p>
     <p>Samochody i telefony jako czujniki ruchu: https://en.wikipedia.org/wiki/Floating_car_data</p>
     <p>Kolor a prędkość na pustej drodze: https://docs.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data; https://docs.tomtom.com/route-monitoring/documentation/user-guide/route-results/segment-information</p>
-    <p>Wózek z 99 telefonami w Berlinie: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/google/2020/02/03/artist-fakes-google-maps-traffic-jam-with-99-phones/</p>
+    <p>Wózek z 99 telefonami w Berlinie: https://9to5google.com/2020/02/04/google-maps-hack-virtual-traffic-jam/; https://thenextweb.com/news/artist-fakes-google-maps-traffic-jam-with-99-phones</p>
   </div></details>
   <button class="btn primary" id="finish">Wróć do Howbit</button>
 </section>
@@ -216,7 +216,7 @@ slide("s-phones","cv-phones","phones","Przesuń palcem w prawo: więcej telefon�
 },n=>["Telefony: "+n,n<1?"Bez telefonów mapa nie wie, co się tu dzieje.":n<3?"Jeden czy dwa wolne telefony to może być ktoś, kto szuka miejsca do parkowania.":n<6?"Kilka telefonów zwolniło naraz. To już coś znaczy.":"Prawie wszyscy jadą wolno. Jedno szybsze auto tego nie zmieni.",n<1?0:n<3?1:n<6?2:3]);
 const zone=(v,f)=>v/f>.75?0:v/f>.45?1:2, ZC=[G,Y,R], ZN=["płynnie","wolniej","korek"];
 slide("s-color","cv-color","speed","Przesuń palcem w bok: zmień prędkość",(ctx,v)=>{ inset(ctx,8,8,344,286,16); [["Autostrada","gdy pusto: 120",120,24],["Wąska ulica","gdy pusto: 40",40,152]].forEach(([n,s,f,y])=>{ const w=Math.min(v,f), z=zone(w,f); ctx.fillStyle=MAP; ctx.fill(rr(24,y,312,112,10)); text(ctx,n,38,y+20,{size:14,weight:800}); text(ctx,s,322,y+20,{size:12.5,weight:700,align:"right",color:C.sub}); line(ctx,[[44,y+54],[316,y+54]],ROAD,24); line(ctx,[[44,y+54],[316,y+54]],ZC[z],14); text(ctx,"teraz "+w+" km/h",38,y+92,{size:13,weight:700}); text(ctx,ZN[z],322,y+92,{size:14,weight:800,align:"right",color:["#1F7A3E","#96650A",R][z]}); });
-},v=>["Auta jadą: "+v+" km/h",v<=15?"Tak wolno to korek na obu drogach.":v<=30?"Na wąskiej ulicy trochę wolniej niż zwykle, a na autostradzie korek.":v<=50?"Na wąskiej ulicy to zwykłe tempo, a na autostradzie korek.":v<=90?"Na autostradzie wciąż wolniej niż zwykle. Na ulicy szybciej niż 40 się nie jeździ.":"Na obu jedzie się płynnie. Na ulicy rysunek zatrzymuje się na 40 km/h.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
+},v=>["Prędkość na suwaku: "+v+" km/h",v<=15?"Tak wolno to korek na obu drogach.":v<=30?"Na wąskiej ulicy trochę wolniej niż zwykle, a na autostradzie korek.":v<=50?"Na wąskiej ulicy to zwykłe tempo, a na autostradzie korek.":v<=90?"Na autostradzie wciąż wolniej niż zwykle. Ulica z przykładu ma już swoje zwykłe 40 km/h.":"Autostrada jedzie płynnie. Wąska ulica zostaje przy swoich 40 km/h, więc też jest zielona.",v<=15?0:v<=30?1:v<=50?2:v<=90?3:4]);
 const TYP=[62,60,44,24,30,46,52,52,50,44,32,22,26,42,54,58,60,62], tv=h=>TYP[h-5], hh=h=>h+":00", mins=h=>Math.round(20/tv(h)*60);
 slide("s-hist","cv-hist","hour","Przesuń palcem w bok: zmień godzinę",(ctx,h)=>{ inset(ctx,8,8,344,293,16); text(ctx,"ZWYKŁA PRĘDKOŚĆ",24,30,{size:12.5,weight:700,color:C.sub}); for(let i=5;i<=22;i++){ const x=30+(i-5)*17.2, t=tv(i)*2.25; ctx.globalAlpha=i==h?1:.42; ctx.fillStyle=ZC[zone(tv(i),62)]; ctx.fill(rr(x,206-t,13,t,4)); ctx.globalAlpha=1; } [5,9,13,17,22].forEach(i=>text(ctx,String(i),36.5+(i-5)*17.2,222,{size:12,weight:700,align:"center",color:C.sub})); const x=36.5+(h-5)*17.2; ctx.fillStyle=C.ink; ctx.beginPath(); ctx.moveTo(x,206-tv(h)*2.25-5); ctx.lineTo(x-6,206-tv(h)*2.25-14); ctx.lineTo(x+6,206-tv(h)*2.25-14); ctx.fill();
   text(ctx,"20 km zajmie ok. "+mins(h)+" min",180,262,{size:17,weight:800,align:"center"});

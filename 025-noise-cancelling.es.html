@@ -76,7 +76,7 @@
   <p>El micrófono, el chip y el altavoz necesitan un instante. Mientras tanto, el ruido sigue avanzando. Así, la onda invertida llega a un momento un poco posterior del ruido. Va con un retraso mínimo.</p>
   <p>En un zumbido grave la onda es larga y ese retraso es solo una fracción diminuta. En un tono agudo la onda es corta, y el mismo retraso es una buena parte de ella. El valle ya no coincide con la cresta y parte del ruido se queda.</p>
   <p>También importa que el ruido sea constante. El zumbido de un motor o el rumor de la carretera duran mucho y casi no cambian. Ese ruido grave y constante es el que mejor elimina la cancelación.</p>
-  <p>Hay otro problema. Un sonido agudo cambia cada pocos centímetros. El altavoz está algo separado del tímpano, así que su onda y el ruido no coinciden del todo dentro del oído.</p>
+  <p>Hay otro problema. La onda de un sonido agudo es corta: a pocos centímetros, la cresta ya se ha convertido en valle. El sistema cuida el silencio junto a su micrófono, pero el tímpano está un poco más allá. Allí las ondas quizá ya no se anulen.</p>
   <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="Ruido, onda retrasada del altavoz y su suma para la frecuencia elegida"></canvas></div>
   <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
   <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Frecuencia del ruido">
@@ -93,7 +93,7 @@
   <h2>Las almohadillas hacen el resto</h2>
   <p>Los sonidos agudos se frenan con un obstáculo normal y corriente: unas almohadillas que ajusten bien y una copa dura. Es el aislamiento pasivo: atenúa sin corriente y sin electrónica.</p>
   <p>Por eso los buenos auriculares combinan las dos cosas. La electrónica elimina sobre todo el zumbido grave, y las almohadillas, sobre todo los sonidos agudos.</p>
-  <p>La voz queda en medio: la electrónica ya pierde fuerza y las almohadillas aún no bastan. Por eso las conversaciones son lo que mejor se oye.</p>
+  <p>La voz queda en medio: la electrónica actúa sobre ella menos que sobre el zumbido, y las almohadillas no suelen pararla del todo. Por eso muchas veces se siguen oyendo las conversaciones.</p>
   <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Esquema: la electrónica atenúa los graves; las almohadillas, los agudos"></canvas></div>
   <p class="note">Esquema sin escala. Los valores exactos dependen del modelo y de cómo ajusten los auriculares.</p>
   <h3>El modo transparencia</h3>
@@ -157,7 +157,7 @@
     <button class="opt">Se anula mejor sobre todo el zumbido más grave y constante</button>
     <button class="opt">La anulación llegará a sonidos algo más agudos que hasta ahora</button>
   </div>
-  <div class="fb" hidden data-ok="Un retraso menor es una parte menor de la onda corta. El valle coincide mejor con la cresta, así que la anulación llega a tonos más altos." data-no="El zumbido grave ya se anula bien, y con las voces queda el otro problema: el altavoz está algo separado del tímpano. Un retraso menor ayuda a las ondas cortas: el valle coincide mejor con la cresta y la anulación llega a tonos más altos."></div>
+  <div class="fb" hidden data-ok="Un retraso menor es una parte menor de la onda corta. El valle coincide mejor con la cresta, así que la anulación llega a tonos más altos." data-no="El zumbido grave ya se anula bien, y con las voces queda el otro problema: el tímpano está un poco más allá del micrófono. Un retraso menor ayuda a las ondas cortas: el valle coincide mejor con la cresta y la anulación llega a tonos más altos."></div>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 

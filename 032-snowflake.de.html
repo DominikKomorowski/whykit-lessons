@@ -17,7 +17,7 @@
 <section id="s-hook">
   <p class="tag">Lektion #032 · Welt</p>
   <h1>Warum hat eine Schneeflocke sechs Arme?</h1>
-  <p>Schneeflocken haben verschiedene Muster: Manche sehen aus wie Farnblätter, andere wie flache Plättchen. Aber fast alle gemusterten Flocken haben genau sechs Arme. Nicht fünf, nicht acht.</p>
+  <p>Schneeflocken haben verschiedene Muster: Manche sehen aus wie Farnblätter, andere wie flache Plättchen. Die meisten sind unregelmäßig oder zerbrochen. Aber wenn du einen schönen Stern findest, hat er meist sechs Arme. Nicht fünf, nicht acht.</p>
   <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Eine Schneeflocke, die vor dem Himmel wächst"></canvas></div>
   <button class="chip" id="tg-hook" aria-pressed="false">Flocke züchten</button>
   <button class="btn primary next">Weiter</button>
@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">Der Wind in der Wolke bricht die Flocke in sechs Teile</button>
     <button class="opt" data-i="2">Sechs kleine Kristalle kleben zu einem Stern zusammen</button>
   </div>
-  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen beim Eisgitter darauf zurück.</p>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Gleich kommen wir darauf zurück.</p>
   <button class="btn primary next" disabled>Weiter</button>
 </section>
 
@@ -39,7 +39,7 @@
   <h2>Sechsecke im Eis</h2>
   <p>Eine Schneeflocke entsteht in der Wolke. An einem Staubteilchen gefriert ein winziges Wassertröpfchen. Dann wächst das Kriställchen, weil sich Wasserdampf aus der Luft direkt als Eis anlagert.</p>
   <p>Im Eis verbinden sich die Wassermoleküle zu einem Gitter aus sechseckigen Ringen. Der Kristall wächst so, wie er innen aufgebaut ist: ebenfalls sechseckig. Der einfachste Schneekristall ist also ein sechseckiges Plättchen.</p>
-  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die sechs Arme kommen vom Eisgitter. Zoom heraus und sieh, wie aus winzigen Sechsecken die Form der Flocke wird." data-no="Dein Tipp: „{typ}“. Leider nicht. Eine Schneeflocke entsteht weder durch Zerbrechen noch durch Zusammenkleben. Sie wächst als ein Kristall, und die sechs Arme kommen vom Eisgitter."></div>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Die sechs Arme kommen vom Eisgitter. Zoom heraus und sieh, wie aus winzigen Sechsecken die Form der Flocke wird." data-no="Dein Tipp: „{typ}“. Leider nicht. Ein Stern entsteht weder durch Zerbrechen noch durch Zusammenkleben. Er wächst als ein Kristall, und die sechs Arme kommen vom Eisgitter. Zusammenkleben können erst fertige Flocken, zu großen Büscheln."></div>
   <div class="card"><canvas id="cv-hex" data-h="0.86" aria-label="Gitter aus Wassermolekülen im Eis und ein sechseckiges Kristallplättchen"></canvas></div>
   <div class="center"><span class="readout" id="ro-hex">Ansicht: Moleküle</span></div>
   <input type="range" id="sl-hex" min="0" max="100" step="1" value="0" aria-label="Herauszoomen: von den Molekülen zum Kriställchen">
@@ -65,7 +65,7 @@
   <h2>Die Form hängt von der Kälte ab</h2>
   <p>Der japanische Physiker Ukichiro Nakaya züchtete Schneekristalle im Labor. Er fand heraus, dass die Form vor allem von der Temperatur abhängt und die Verzweigung von der Luftfeuchtigkeit.</p>
   <p>Bei leichtem Frost wachsen Plättchen, bei etwa −5 °C Säulchen und Nadeln, bei stärkerem Frost wieder Plättchen. Große Sterne mit Zweigen wachsen um −15 °C, wenn die Luft sehr feucht ist. Verschieb den Regler und prüf es.</p>
-  <div class="card"><canvas id="cv-temp" data-h="0.8" aria-label="Temperaturleiste und die Kristallform bei der gewählten Temperatur"></canvas></div>
+  <div class="card"><canvas id="cv-temp" data-h="0.86" aria-label="Temperaturleiste und die Kristallform bei der gewählten Temperatur"></canvas></div>
   <div class="center"><span class="readout" id="ro-temp">Wolke: −15 °C</span></div>
   <input type="range" id="sl-temp" min="-30" max="0" step="1" value="-15" aria-label="Temperatur in der Wolke">
   <div class="scale"><span>−30 °C</span><span>−15 °C</span><span>0 °C</span></div>
@@ -236,7 +236,7 @@ function drawHex(cv,z){ const ctx=setup(cv); if(!ctx) return; const f=z/100, s=l
       ctx.beginPath(); ctx.arc(ox,oy,R*.26,0,7); ctx.fillStyle="#E05A4F"; ctx.fill(); } } }
   if(f>.5){ const P=hexPath(cx,cy,lim,0); ctx.fillStyle=`rgba(244,248,252,${smooth((f-.5)*2)*.8})`; ctx.fill(P); ctx.strokeStyle=C.accent; ctx.lineWidth=3; ctx.stroke(P); }
   ctx.restore();
-  if(f<.35){ callout(ctx,"Wassermolekül",270,30,cx+dx/2+R*Math.cos(Math.PI/6)*0,cy-R); callout(ctx,"sechseckiger Ring",90,286,cx,cy+4); }
+  if(f<.35){ ctx.fillStyle=C.bg; ctx.fill(rr(212,20,116,20,6)); ctx.fill(rr(10,276,160,20,6)); callout(ctx,"Wassermolekül",270,30,cx+dx/2+R*Math.cos(Math.PI/6)*0,cy-R/2); callout(ctx,"sechseckiger Ring",90,286,cx,cy+4); }
   else if(f>.8) text(ctx,"sechseckiges Plättchen",cx,286,{size:13,weight:800,align:"center",color:C.accent});
 }
 function updHex(){ const z=+$("sl-hex").value, ph=z<35?0:z<=80?1:2;
@@ -293,7 +293,7 @@ function updTemp(){ const t=+$("sl-temp").value, z=zone(t);
   $("ro-temp").textContent="Wolke: "+(t?"−":"")+Math.abs(t)+" °C";
   $("tx-temp").textContent=["Knapp unter null: Es wachsen dünne sechseckige Plättchen.","Bei etwa −5 °C wachsen die Kristalle in die Länge, zu Säulchen und Nadeln. Sterne gibt es hier nicht.","Mittlerer Frost: wieder flache Plättchen, manchmal mit kurzen Armen.","Bei etwa −15 °C und hoher Feuchte wachsen große Sterne mit Zweigen, wie auf Postkarten.","Sehr kalt: Es wachsen vor allem kleine Säulchen und Plättchen."][z];
   if(lastT>=0&&z!=lastT) haptic("selection"); lastT=z; drawTemp($("cv-temp"),t); }
-K.hot("cv-temp",[{x:0,y:0,w:360,h:288,drag:{slider:"sl-temp",axis:"x"},hint:"Wisch zur Seite: Temperatur ändern"}]);
+K.hot("cv-temp",[{x:0,y:0,w:360,h:309,drag:{slider:"sl-temp",axis:"x"},hint:"Wisch zur Seite: Temperatur ändern"}]);
 K.bind("sl-temp",updTemp); K.onShow["s-temp"]=updTemp;
 
 // ---------- dwa płatki ----------

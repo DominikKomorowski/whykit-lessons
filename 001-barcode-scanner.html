@@ -27,10 +27,10 @@
   <p>Kod leży do góry nogami, więc laser czyta go od tyłu. Skąd skaner to wie?</p>
   <div id="q-guess" data-correct="1">
     <button class="opt" data-i="0">Szuka znaku „start”, który jest tylko na jednym końcu</button>
-    <button class="opt" data-i="1">Po pierwszej cyfrze, bo z tyłu kodu wzory są inne</button>
+    <button class="opt" data-i="1">Po pierwszym wzorze za brzegiem kodu, bo od tyłu jest inny</button>
     <button class="opt" data-i="2">Czyta oba końce kodu naraz</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy kierunku czytania.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" id="guess-next" disabled>Dalej</button>
 </section>
 
@@ -82,7 +82,7 @@
 </section>
 
 <section id="s-direction" hidden>
-  <h2>Kierunek zdradzają cyfry</h2>
+  <h2>Kierunek zdradza pierwszy wzór</h2>
   <p>Każdy układ lewej połowy zaczyna się od wzoru L. Pierwszy wzór zaraz za lewym pasem ochronnym ma więc zawsze nieparzystą liczbę ciemnych modułów.</p>
   <p>Wzory prawej połowy są zawsze parzyste. Od tyłu pierwsza jest prawa połowa, więc pierwszy wzór wychodzi parzysty. Wtedy skaner wie, że czyta od tyłu, i odwraca kolejność.</p>
   <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Sprawdź to na rysunku." data-no="Twój typ: „{typ}”. Oba końce kodu mają taki sam pas ochronny i skaner czyta je po kolei jednym laserem. Kierunek zdradza coś innego. Sprawdźmy to na rysunku."></div>

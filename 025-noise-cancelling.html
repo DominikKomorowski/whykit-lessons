@@ -76,7 +76,7 @@
   <p>Mikrofon, układ i głośnik potrzebują odrobiny czasu. W tym czasie hałas biegnie dalej, więc odwrócona fala trafia już w nieco późniejszy moment hałasu. Jest minimalnie spóźniona.</p>
   <p>Przy niskim buczeniu fala jest długa i to spóźnienie to tylko jej drobny ułamek. Przy wysokim tonie fala jest krótka, więc to samo spóźnienie jest jej dużą częścią. Dolina nie trafia już w grzbiet i część hałasu zostaje.</p>
   <p>Liczy się też, czy hałas jest równy. Buczenie silnika czy szum drogi trwa długo i prawie się nie zmienia. Taki równy, niski hałas redukcja szumów wycina najlepiej.</p>
-  <p>Jest też drugi kłopot. Wysoki dźwięk zmienia się co kilka centymetrów. Głośnik stoi trochę dalej od bębenka ucha, więc jego fala i hałas nie zgadzają się dokładnie w uchu.</p>
+  <p>Jest też drugi kłopot. Fala wysokiego dźwięku jest krótka: już kilka centymetrów dalej grzbiet przechodzi w dolinę. Układ pilnuje ciszy przy swoim mikrofonie, a bębenek ucha jest kawałek dalej. Tam fale mogą się już nie znosić.</p>
   <div class="card"><canvas id="cv-delay" data-h="0.8" aria-label="Hałas, spóźniona fala z głośnika i ich suma dla wybranej częstotliwości"></canvas></div>
   <div class="center"><span class="readout" id="ro-delay">100 Hz</span></div>
   <input type="range" id="sl-delay" min="0" max="8" step="1" value="1" aria-label="Częstotliwość hałasu">
@@ -93,7 +93,7 @@
   <h2>Poduszki robią resztę</h2>
   <p>Wysokie dźwięki zatrzymuje zwykła przeszkoda: szczelne poduszki i twarda muszla. To izolacja pasywna, czyli tłumienie bez prądu i bez elektroniki.</p>
   <p>Dlatego dobre słuchawki łączą jedno z drugim. Elektronika wycina głównie niskie buczenie, a poduszki głównie wysokie dźwięki.</p>
-  <p>Głos leży pośrodku: elektronika już słabnie, a poduszki jeszcze nie wystarczają. Dlatego rozmowę słychać najlepiej.</p>
+  <p>Głos leży pośrodku: elektronika działa na niego słabiej niż na buczenie, a poduszki zwykle nie zatrzymują go całego. Dlatego rozmowę często dalej słychać.</p>
   <div class="card"><canvas id="cv-passive" data-h="0.62" aria-label="Schemat: elektronika tłumi niskie dźwięki, poduszki wysokie"></canvas></div>
   <p class="note">Schemat bez skali. Dokładne wartości zależą od modelu i od tego, jak słuchawki przylegają.</p>
   <h3>Tryb przezroczysty</h3>
@@ -157,7 +157,7 @@
     <button class="opt">Lepsze wygaszanie głównie najniższego, równego buczenia</button>
     <button class="opt">Wygaszanie sięgnie trochę wyższych dźwięków niż dotąd</button>
   </div>
-  <div class="fb" hidden data-ok="Mniejsze spóźnienie to mniejsza część krótkiej fali. Dolina lepiej trafia w grzbiet, więc wygaszanie sięga wyżej." data-no="Niskie buczenie i tak wygasza się dobrze, a przy głosach zostaje drugi kłopot: głośnik stoi dalej od bębenka. Mniejsze spóźnienie pomaga krótkim falom: dolina lepiej trafia w grzbiet, więc wygaszanie sięga wyżej."></div>
+  <div class="fb" hidden data-ok="Mniejsze spóźnienie to mniejsza część krótkiej fali. Dolina lepiej trafia w grzbiet, więc wygaszanie sięga wyżej." data-no="Niskie buczenie i tak wygasza się dobrze, a przy głosach zostaje drugi kłopot: bębenek jest kawałek dalej niż mikrofon. Mniejsze spóźnienie pomaga krótkim falom: dolina lepiej trafia w grzbiet, więc wygaszanie sięga wyżej."></div>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 

@@ -30,7 +30,7 @@
     <button class="opt" data-i="1">Odlicza czas, a potem puszcza zaczep z kromką</button>
     <button class="opt" data-i="2">Czeka, aż druty ostygną i przestaną trzymać</button>
   </div>
-  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy pokrętle.</p>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
   <button class="btn primary next" disabled>Dalej</button>
 </section>
 
@@ -333,7 +333,7 @@ function drawLatch(cv,up,power){ const ctx=setup(cv); if(!ctx) return; const cy=
 }
 
 // ---------- pokrętło: opór → ładowanie kondensatora → czas ----------
-const tRel=n=>130+13*(n-1), THR=.8, TAX=300;
+const tRel=n=>185+6*(n-1), THR=.8, TAX=300;
 function drawTimer(cv,n){ const ctx=setup(cv); if(!ctx) return; const tr=tRel(n), tau=tr/Math.log(1/(1-THR));
   // pokrętło
   const kx=70, ky=72; emboss(ctx,(()=>{const p=new Path2D(); p.arc(kx,ky,34,0,7); return p;})(),C.shell,5);
@@ -421,7 +421,7 @@ function updTimer(){ const n=+slTimer.value, tr=tRel(n);
   document.getElementById("tx-timer").textContent = n<=2
     ? "Mały opór: kondensator ładuje się szybko i krzywa wcześnie dochodzi do progu. Kromka wyjdzie jasna."
     : n>=6 ? "Duży opór: kondensator ładuje się powoli. Próg przychodzi późno, więc kromka długo się opieka i wyjdzie ciemna."
-    : "Średni opór: krzywa ładowania dochodzi do progu w połowie drogi. W tej chwili układ odcina prąd elektromagnesu."; }
+    : "Średni opór: kondensator ładuje się w średnim tempie. Gdy dojdzie do progu, układ odcina prąd elektromagnesu i kromka wyskakuje."; }
 K.hot("cv-timer",[{x:22,y:20,w:100,h:104,drag:{slider:"sl-timer",axis:"rot",cx:70,cy:72,a0:135,a1:405},hides:["sl-timer"],hint:"Przekręć pokrętło"}]);
 K.bind("sl-timer",updTimer); K.onShow["s-timer"]=updTimer;
 

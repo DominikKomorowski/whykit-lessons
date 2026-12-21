@@ -26,11 +26,11 @@
   <h2>What do you think?</h2>
   <p>You click the shifter (the lever by the handlebars) and the chain moves to a different sprocket at the back. What moves it there?</p>
   <div id="q-guess" data-correct="1">
-    <button class="opt" data-i="0">The sprockets slide sideways under the chain</button>
-    <button class="opt" data-i="1">The derailleur (the part under the sprockets) pushes the chain sideways, and the teeth catch it</button>
-    <button class="opt" data-i="2">The chain unclips and clips onto another sprocket</button>
+    <button class="opt" data-i="0">The sprockets move sideways to meet the chain</button>
+    <button class="opt" data-i="1">Something underneath pushes the chain sideways</button>
+    <button class="opt" data-i="2">The chain unclips and clips back on somewhere else</button>
   </div>
-  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it when we look at the derailleur itself.</p>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -63,6 +63,7 @@
   <h2>The derailleur moves the cage sideways</h2>
   <p>The derailleur hangs under the sprockets. Its heart is a parallelogram: four sides on hinges, where opposite sides always stay parallel. That way the cage with its two small wheels moves sideways without tilting.</p>
   <p>The cable from the shifter pulls the cage toward the big sprockets. A spring pulls it back toward the small ones.</p>
+  <p class="sub">In this drawing you are looking from behind the bike: each bar is one sprocket seen edge-on.</p>
   <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Correct. The derailleur guides the moving chain sideways, and the teeth pick it up by themselves. Check it with the slider." data-no="Your guess: “{typ}”. The sprockets stay in place and the chain doesn't unclip. It's the cage that pushes the moving chain sideways. Check it with the slider."></div>
   <div class="card"><canvas id="cv-shift" data-h="0.86" aria-label="View from behind: sprockets, the derailleur parallelogram and the cage with its wheels"></canvas></div>
   <div class="center"><span class="readout" id="ro-shift">Cable tension: 0%</span></div>
@@ -79,13 +80,13 @@
 <section id="s-slack" hidden>
   <h2>The cage keeps the chain taut</h2>
   <p>The chain has a fixed length. A big sprocket at the back wraps more links than a small one. The extra chain has to go somewhere.</p>
-  <p>The cage takes it up. A spring turns it backward, and the chain pulls it forward. The lower wheel, the tensioner, keeps the chain straight in every gear.</p>
+  <p>The cage takes it up. A second, separate spring turns it backward, and the chain pulls it forward. The lower wheel, the tensioner, keeps the chain straight in every gear.</p>
   <div class="card"><canvas id="cv-slack" data-h="0.72" aria-label="Drivetrain from the side: the derailleur cage swings as the sprocket changes"></canvas></div>
   <div class="center"><span class="readout" id="ro-slack">Rear: 34 teeth</span></div>
   <input type="range" id="sl-slack" min="0" max="8" value="0" step="1" aria-label="Choice of rear sprocket">
   <div class="scale"><span>34 teeth</span><span>20 teeth</span><span>11 teeth</span></div>
   <button class="chip" id="tg-spring" aria-pressed="false">Turn the spring off</button>
-  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Rotate the cage under the sprockets with your finger and watch what the chain does.</p>
+  <p class="sub" id="tx-slack" style="margin-top:12px;min-height:6em">Slide your finger over the sprockets and watch what the cage and the chain do.</p>
   <button class="btn primary next">Next</button>
 </section>
 
@@ -188,7 +189,7 @@
   </ul>
   <details><summary>Sources</summary><div class="note">
     <p>Gear ratio (front and rear teeth), development, low gear for climbing: en.wikipedia.org/wiki/Bicycle_gearing</p>
-    <p>Derailleur construction (parallelogram, cable, spring, cage wheels, chain tensioning), shifting only while pedaling, Tour de France 1937: en.wikipedia.org/wiki/Derailleur_gears</p>
+    <p>Derailleur construction (parallelogram, cable, spring, cage wheels, chain tensioning), shifting only while pedaling, Tour de France 1937: en.wikipedia.org/wiki/Derailleur_gears; https://www.parktool.com/en-us/blog/repair-help/how-a-rear-derailleur-works</p>
     <p>The spring pulls the cage one way, the cable the other: sheldonbrown.com/gloss_l.html (entry “Low Normal”)</p>
     <p>Wheel circumference 700×28C (2136 mm): sheldonbrown.com/cyclecomputer-calibration.html</p>
     <p>9-speed cassette 11–34 (11-13-15-17-20-23-26-30-34): bike-components.de/en/Shimano/XT-CS-M770-9-speed-Cassette-p16322/</p>
@@ -222,7 +223,7 @@ function gearPath(cx,cy,N,r,rot){ const p=new Path2D(), w=2*Math.PI/N;
   p.closePath(); return p; }
 
 // rysuje napęd w pasie 0..255; zwraca kąt wózka i zwis
-function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
+function drawSide(ctx,ci,{phase=0,spring=true,labels=true,plain=false}={}){
   const n=COGS[ci], free=solveTh(n), th=spring?free:Math.max(free,0), {r,J,T}=cagePts(n,th);
   const slack=Math.max(0,L0-chainLen(n,th));
   // rama: tylny widelec
@@ -254,7 +255,7 @@ function drawSide(ctx,ci,{phase=0,spring=true,labels=true}={}){
   emboss(ctx,rr(px-11,py-4,22,8,3),C.ink,1.5);
   if(labels){ callout(ctx,"Rear: "+teeth(n),92,16,RC.x,RC.y-RAD(34)-6);
     callout(ctx,"Front: "+teeth(FRONT),268,16,FC.x,FC.y-RF-5);
-    callout(ctx,"Derailleur cage",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
+    if(!plain) callout(ctx,"Derailleur cage",226,246,(J.x+T.x)/2+6,(J.y+T.y)/2); }
   return {th,slack}; }
 
 // ---------- ekran: przełożenie ----------
@@ -317,7 +318,7 @@ function drawShift(cv,p){ const ctx=setup(cv); if(!ctx) return;
 
 // ---------- haczyk ----------
 let hookRaf=0;
-function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph}); }
+function drawHook(cv,ph){ const ctx=setup(cv); if(!ctx) return; drawSide(ctx,3,{phase:ph,plain:true}); }
 K.onShow["s-hook"]=()=>{ const cv=document.getElementById("cv-hook"), t0=performance.now();
   const loop=now=>{ drawHook(cv,(now-t0)/1400); hookRaf=requestAnimationFrame(loop); };
   drawHook(cv,0); if(!K.reduced()) hookRaf=requestAnimationFrame(loop); };
@@ -355,10 +356,10 @@ function updSlack(){ const ci=+slK.value, n=COGS[ci], off=springOff(); document.
   const r=drawSide(ctx,ci,{spring:!off});
   const deg=Math.round(r.th*180/Math.PI);
   document.getElementById("tx-slack").textContent = off
-    ? (r.slack>1 ? "Without the spring, nothing takes up the slack. On a small sprocket the chain hangs and may fall off." : "On a big sprocket the chain itself pulls the cage forward, so it's still taut. Rotate the cage backward with your finger.")
+    ? (r.slack>1 ? "Without the spring, nothing takes up the slack. On a small sprocket the chain hangs and may fall off." : "On a big sprocket the chain itself pulls the cage forward, so it's still taut. Pick a smaller sprocket and see what happens.")
     : deg>=0 ? "A big sprocket takes a lot of chain. The cage swings forward and gives it the slack."
     : "A small sprocket takes little chain. The spring swings the cage backward, and the lower wheel takes up the slack."; }
-K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Slide over the sprockets"},{x:30,y:132,w:140,h:112,drag:{slider:"sl-slack",axis:"rot",cx:98,cy:163,a0:40,a1:140},tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Rotate the cage, tap: spring"}]);
+K.hot("cv-slack",[{x:40,y:60,w:110,h:72,drag:{slider:"sl-slack",axis:"y"},hides:["sl-slack"],hint:"Slide over the sprockets"},{x:30,y:132,w:140,h:112,tap:()=>document.getElementById("tg-spring").click(),hides:["tg-spring"],hint:"Tap the cage: spring"}]);
 K.bind("sl-slack",updSlack); K.onShow["s-slack"]=updSlack;
 
 K.start();

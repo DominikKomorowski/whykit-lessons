@@ -18,7 +18,7 @@
   <p class="tag">Lección #030 · Mundo</p>
   <h1>¿Por qué resbala el hielo?</h1>
   <p>El cristal y el hielo son lisos y duros. La cuchilla de un patín (la lámina de metal bajo la bota) se desliza con facilidad por el hielo. Sobre un cristal le costaría mucho más.</p>
-  <p>La explicación del colegio dice que el peso del patinador derrite el hielo bajo la cuchilla. Pero los patines se deslizan también a −25 °C, donde la presión no puede derretirlo.</p>
+  <p>A menudo se oye que el peso del patinador derrite el hielo bajo la cuchilla. ¿Basta con eso cuando hace −25 °C y los patines siguen deslizándose?</p>
   <div class="card"><canvas id="cv-hook" data-h="0.62" aria-label="Un patín sobre el hielo"></canvas></div>
   <button class="chip" id="tg-hook" aria-pressed="false">Arrancar</button>
   <button class="btn primary next">Seguir</button>
@@ -32,7 +32,7 @@
     <button class="opt" data-i="1">Las moléculas de la superficie se sujetan poco y se mueven fácil</button>
     <button class="opt" data-i="2">El hielo es más liso que cualquier cristal y nada la frena</button>
   </div>
-  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella al hablar de la superficie.</p>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella en un momento.</p>
   <button class="btn primary next" disabled>Seguir</button>
 </section>
 
@@ -304,7 +304,7 @@ function drawHeat(cv,v,ph){ const ctx=setup(cv); if(!ctx) return; const y=170, f
       for(let j=0;j<=24;j++){ const yy=y-14-j*1.6*(0.6+f); const xx=x+4*Math.sin(j/4+ph*3+k); j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); } ctx.restore(); }
   skate(ctx,186,y-2,.95);
   text(ctx,v==0?"parado: sin calor de roce":"calor de roce",186,30,{size:13,weight:700,align:"center",color:v==0?C.sub:"#C8642A"});
-  if(v>0) callout(ctx,"fina capa de agua",300,y+76,236,y+2);
+  if(v>0) callout(ctx,"fina capa de agua",262,y+50,236,y+2);
 }
 function updHeat(){ const v=+$("sl-heat").value;
   $("ro-heat").textContent=v==0?"Parado":"Velocidad: "+v+" km/h";

@@ -31,7 +31,7 @@
     <button class="opt" data-i="1">The remote's light blinks very fast in a steady rhythm</button>
     <button class="opt" data-i="2">The remote shines in a color that the sun does not have</button>
   </div>
-  <p class="note guess-note" hidden>I will remember your guess. We will come back to it when we look at the blinking diode.</p>
+  <p class="note guess-note" hidden>I will remember your guess. We will come back to it in a moment.</p>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -64,7 +64,7 @@
 
 <section id="s-code" hidden>
   <h2>A code of short and long gaps</h2>
-  <p>Blinking alone only says: “this is a remote”. It also has to say which button was pressed. So the remote sends bursts of blinking (flashes) and gaps between them.</p>
+  <p>Blinking alone only says: “this is a remote”. It also has to say which button was pressed. So the remote sends short flashes (bursts of very fast blinks) and gaps between them. All of them together, for one button, make a packet.</p>
   <p>In the popular NEC code each flash lasts about 0.56 ms (a thousandth of a second). What matters is the gap after it: a short one (0.56 ms) is bit 0, a long one (1.69 ms) is bit 1. A bit is a single digit: 0 or 1.</p>
   <p>First comes a long start flash (9 ms) and a 4.5 ms gap. Then 32 bits: the address, which is the device number, the command, which is the button number, and inverted copies of both (the same bits, but with zeros swapped for ones and vice versa).</p>
   <div class="card"><canvas id="cv-code" data-h="0.9" aria-label="A series of flashes and gaps for one button and the bits read from it"></canvas></div>
@@ -74,8 +74,8 @@
   <button class="chip" id="tg-btn" aria-pressed="false"></button>
   <p class="sub" id="tx-code" style="margin-top:12px;min-height:6em">Drag the line on the top bar to the right: you will see what the remote sends after a button is pressed.</p>
   <details><summary>Deeper: why inverted copies</summary><div>
-    <p>An inverted copy is the same bits the other way round: where there was a 0, there is a 1, and vice versa. The receiver compares the original with the copy. When they do not match because something disturbed the signal, it discards the burst.</p>
-    <p>As a bonus, every burst lasts the same time, about 68 ms, because there are always equal numbers of zeros and ones in total. When you hold the button, the remote does not repeat the whole burst, but sends a short “still holding” signal every 110 ms.</p>
+    <p>An inverted copy is the same bits the other way round: where there was a 0, there is a 1, and vice versa. The receiver compares the original with the copy. When they do not match because something disturbed the signal, it discards the packet.</p>
+    <p>As a bonus, every packet lasts the same time, about 68 ms, because there are always equal numbers of zeros and ones in total. When you hold the button, the remote does not repeat the whole packet, but sends a short “still holding” signal every 110 ms.</p>
     <p>Each 0.56 ms flash is about 21 blinks of the diode at 38 kHz.</p>
   </div></details>
   <button class="btn primary next">Next</button>
@@ -84,7 +84,7 @@
 <section id="s-receiver" hidden>
   <h2>The receiver in the TV</h2>
   <p>Behind the little window on the TV frame sits a small receiver. Its housing is made of dark plastic that acts as a filter: it lets infrared through and blocks much of the ordinary light.</p>
-  <p>Inside, a photodiode (a light sensor) turns light into current. An amplifier boosts that weak current, and a 38 kHz filter lets through only the fast blinking. A demodulator (a circuit that recovers the code) turns bursts of blinking into simple pulses: either there is a flash or there is not.</p>
+  <p>Inside, a photodiode (a light sensor) turns light into current. An amplifier boosts that weak current, and a 38 kHz filter lets through only the fast blinking. A demodulator (a circuit that recovers the code) turns the bursts of blinks into simple pulses: either there is a flash or there is not.</p>
   <div class="card"><canvas id="cv-rx" data-h="0.6" aria-label="The signal at three points in the receiver: before the filter, after the filter and after the demodulator"></canvas></div>
   <p>The TV's processor measures the gaps, assembles bits from them and checks the copies. Only then does it turn the volume up.</p>
   <details><summary>Deeper: the receiver sets its own sensitivity</summary><div>
@@ -156,7 +156,7 @@
   <p>You are sitting sideways to the TV and aiming the remote at a bright ceiling. The TV still turns up the volume. How did the signal reach it?</p>
   <div class="q" data-correct="2">
     <button class="opt">The receiver picks up the remote from every direction, like a radio</button>
-    <button class="opt">The remote sent a second burst straight at the TV by itself</button>
+    <button class="opt">The remote sent a second packet straight at the TV by itself</button>
     <button class="opt">The ceiling scattered the light and some of it reached the receiver</button>
   </div>
   <div class="fb" hidden data-ok="Infrared bounces like ordinary light. A bright ceiling scatters it sideways, and the sensitive receiver picks up even the part that reached it." data-no="An infrared remote does not work like a radio and does not aim itself. The bright ceiling scattered its light, and the sensitive receiver caught the part that reached it."></div>
@@ -165,14 +165,14 @@
 
 <section id="s-q5" hidden class="quiz">
   <p class="tag">Question 5 of 5</p>
-  <h2>A disturbed burst</h2>
+  <h2>A disturbed packet</h2>
   <p>A lamp disturbed the signal. The receiver got the command and its copy, but the copy is not the inverse of the command. What will the TV do?</p>
   <div class="q" data-correct="1">
-    <button class="opt">It will carry out the command from the first part of the burst</button>
-    <button class="opt">It will discard the burst and wait for the next one</button>
+    <button class="opt">It will carry out the command from the first part of the packet</button>
+    <button class="opt">It will discard the packet and wait for the next one</button>
     <button class="opt">It will pick whichever of the two has more ones</button>
   </div>
-  <div class="fb" hidden data-ok="The copy has to be an exact inverse. When it does not match, there is no way to know which part is wrong, so the burst goes in the bin. You just press the button again." data-no="The receiver does not guess. When the copy is not the inverse, there is no way to know which part is wrong, so the whole burst is discarded."></div>
+  <div class="fb" hidden data-ok="The copy has to be an exact inverse. When it does not match, there is no way to know which part is wrong, so the packet goes in the bin. You just press the button again." data-no="The receiver does not guess. When the copy is not the inverse, there is no way to know which part is wrong, so the whole packet is discarded."></div>
   <button class="btn primary next" disabled>Next</button>
 </section>
 
@@ -190,13 +190,13 @@
   <ul class="remember">
     <li>A remote shines infrared of about 940 nm. The eye cannot see it, but many phone cameras can.</li>
     <li>The diode most often blinks at 38 kHz. The filter in the receiver lets through only such blinking, so neither the sun, which shines steadily, nor lamps, which flicker at a different rhythm, fool it.</li>
-    <li>The code is flashes and gaps. In the NEC code a short gap is 0 and a long one is 1. The address and command travel together with inverted copies, and the receiver discards a burst with a mismatched copy.</li>
+    <li>The code is flashes and gaps. In the NEC code a short gap is 0 and a long one is 1. The address and command travel together with inverted copies, and the receiver discards a packet with a mismatched copy.</li>
     <li>Infrared bounces off bright walls and ceilings, but does not pass through a wall. You do not have to aim radio remotes, for example Bluetooth ones.</li>
   </ul>
   <details><summary>Sources</summary><div class="note">
     <p>940 nm diode, infrared visible in a camera, reflection like ordinary light, radio remotes (Bluetooth, RF4CE), 1956 Zenith ultrasonic remote: en.wikipedia.org/wiki/Remote_control</p>
     <p>Carrier frequencies (33–40 kHz, 50–60 kHz), NEC 38 kHz, RC-5 and RC-6 36 kHz, data in gap lengths: en.wikipedia.org/wiki/Consumer_IR</p>
-    <p>NEC code: 0.56 ms flash (about 21 blinks), bit 0 = 1.125 ms, bit 1 = 2.25 ms, start 9 ms + 4.5 ms, inverted copies, repeat every 110 ms, constant burst time: sbprojects.net/knowledge/ir/nec.php</p>
+    <p>NEC code: 0.56 ms flash (about 21 blinks), bit 0 = 1.125 ms, bit 1 = 2.25 ms, start 9 ms + 4.5 ms, inverted copies, repeat every 110 ms, constant packet time: sbprojects.net/knowledge/ir/nec.php</p>
     <p>Receiver: infrared filter in the housing, photodiode, amplifier, band-pass filter, demodulator, automatic sensitivity, immunity to lamps, bandwidth f0/10, range 30 m: vishay.com/docs/82491/tsop382.pdf</p>
     <p>Checking a remote with a phone camera, infrared filter in some cameras: sony.co.in/electronics/support/televisions-projectors-lcd-tvs/kd-65x7002e/articles/00025283</p>
     <p>Range of visible light about 380–750 nm: en.wikipedia.org/wiki/Visible_spectrum</p>
@@ -260,7 +260,7 @@ function drawIR(cv){ const ctx=setup(cv); if(!ctx) return; const X=nm=>20+(nm-35
 const F0=38, Q=10;
 const resp=f=>1/Math.sqrt(1+Q*Q*Math.pow(f/F0-F0/f,2));
 const status=h=>h>=0.7?0:h>=0.25?1:2;
-const ST=["RECEIVER: HEARS FROM FAR","RECEIVER: ONLY FROM CLOSE","RECEIVER: HEARS NOTHING"];
+const ST=["RECEIVER: HEARS FROM FAR","RECEIVER: HEARS LESS","RECEIVER: BARELY HEARS"];
 function drawCarrier(cv,f){ const ctx=setup(cv); if(!ctx) return; const h=resp(f), s=status(h);
   text(ctx,"REMOTE DIODE (0.2 MS SLICE)",16,12,{size:12.5,weight:700,color:C.sub});
   inset(ctx,8,24,344,60,14);
@@ -372,8 +372,8 @@ K.onShow["s-ir"]=()=>drawIR(document.getElementById("cv-ir"));
 
 let lastSt=-1; const slCar=document.getElementById("sl-carrier");
 const CAR_TX=["The receiver hears this blinking well. The filter lets it through almost without loss, so the remote works even from the other end of the room.",
-  "The blinking is a bit too fast or too slow. The filter lets through only part of the signal, so the remote will work at best from close up.",
-  "Too far from 38 kHz. The filter rejects this blinking as if it were noise. It rejects the steady light of the sun in the same way, since it does not blink at all."];
+  "The blinking is a bit too fast or too slow. The filter lets through only part of the signal, so the remote’s range is shorter.",
+  "Far from 38 kHz. The filter rejects most of this blinking as if it were noise. It rejects the steady light of the sun in the same way, since it does not blink at all."];
 function updCarrier(){ const f=+slCar.value; document.getElementById("ro-carrier").textContent=`Diode blinking: ${f%1?fmt(f):f} kHz`;
   const s=drawCarrier(document.getElementById("cv-carrier"),f); if(s===undefined) return;
   if(lastSt>=0&&s!=lastSt) haptic("selection"); lastSt=s; document.getElementById("tx-carrier").textContent=CAR_TX[s]; }
@@ -387,9 +387,9 @@ const CODE_TX=["Start: a long 9 ms flash. It wakes the receiver and says: a cod
   "Address: the device number. Thanks to it, the TV remote does not control, say, a stereo. A short gap after a flash is 0, a long one is 1.",
   "Inverted copy of the address: every 0 becomes a 1 and vice versa. The receiver will compare it with the original.",
   "Command: the button number. Switch the button under the drawing: for “Volume up” and “Volume down” only the first bit differs.",
-  "Inverted copy of the command. If something disturbs it and it does not match, the receiver discards the burst.",
-  "A last short flash closes the burst: only after it do we know how long the last gap was.",
-  "The whole burst lasted about 68 ms. Both copies match, so the TV carries out the command."];
+  "Inverted copy of the command. If something disturbs it and it does not match, the receiver discards the packet.",
+  "A last short flash closes the packet: only after it do we know how long the last gap was.",
+  "The whole packet lasted about 68 ms. Both copies match, so the TV carries out the command."];
 function updCode(){ const t=slCode.value/10, b=btnB()?1:0;
   document.getElementById("ro-code").textContent=`${NAMES[b]} · ${fmt(t)} ms`;
   const r=drawCode(document.getElementById("cv-code"),t,b); if(!r) return;
