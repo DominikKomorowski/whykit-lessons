@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>How does a bank card work without a battery?</title>
+<script type="application/json" id="meta">{"number":40,"slug":"contactless-card","title":{"pl":"Skąd karta bez baterii ma prąd?","en":"How does a bank card work without a battery?"},"release_date":"2027-01-09","icon":"creditcard.fill","category":"Electronics","tell":"A bank card has a tiny computer inside. It gets power from the terminal for a fraction of a second."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #040 · Electronics</p>
+  <h1>How does a bank card work without a battery?</h1>
+  <p>You tap your card, hear a beep and your shopping is paid for. Inside the card is a tiny computer doing secret sums. So where does it get its power? There's certainly no socket in it.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="A card above a terminal: when it comes close, a green light comes on"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Tap the card</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Where does the card get the power to pay?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">From a store of power it picks up at a cash machine</button>
+    <button class="opt" data-i="1">From a magnetic field made by the terminal</button>
+    <button class="opt" data-i="2">From the warmth of the hand holding the card</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the coil.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-coil" hidden>
+  <h2>Power through the air</h2>
+  <p>Hidden in the card's plastic is a coil: a few loops of thin wire running around the edges. There's a second coil in the terminal.</p>
+  <p>The current in the terminal changes direction millions of times a second. This creates a magnetic field around it that changes just as fast. When that field passes through the card's coil, a current flows in it and the chip wakes up.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The terminal makes a magnetic field, and the coil in the card turns it into electricity." data-no="Your guess: “{typ}”. Not quite. The card has no battery or stored power, and the warmth of your hand is nowhere near enough. The power is made in the card's coil when it's in the terminal's magnetic field."></div>
+  <div class="card"><canvas id="cv-coil" data-h="0.86" aria-label="A card in the terminal's magnetic field: the closer it is, the more of the field the coil catches"></canvas></div>
+  <div class="center"><span class="readout" id="ro-coil">Distance: 10 cm</span></div>
+  <input type="range" id="sl-coil" min="0" max="12" step="1" value="10" aria-label="Distance between the card and the terminal">
+  <div class="scale"><span>0 cm</span><span>6 cm</span><span>12 cm</span></div>
+  <p class="sub" id="tx-coil" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Illustration only. Cards are designed to work up to about 4 cm from the terminal.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-talk" hidden>
+  <h2>The card talks without transmitting</h2>
+  <p>The card has no transmitter of its own. It talks in another way: it draws a bit more power from the field, then a bit less.</p>
+  <p>The terminal feels these changes in its own coil. It's like someone holding the other end of a rope in the dark and signalling with tugs. The tugs add up to ones and zeros.</p>
+  <div class="card"><canvas id="cv-talk" data-h="0.8" aria-label="The card loads the field more, then less, and the terminal reads this as ones and zeros"></canvas></div>
+  <button class="chip" id="tg-talk" aria-pressed="false">Let the card reply</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-code" hidden>
+  <h2>A code that works only once</h2>
+  <p>At the terminal, the card number alone isn't enough to pay. For every payment the chip also works out a one-off code. It uses the amount, the payment number and a key, a secret password stored in the card.</p>
+  <p>The bank knows the same key, so it can check the result. The key never leaves the card. Anyone who overhears one code can't buy anything with it, because the next payment needs a different one.</p>
+  <div class="card"><canvas id="cv-code" data-h="0.8" aria-label="Payment after payment: the chip works out a different code every time"></canvas></div>
+  <div class="center"><span class="readout" id="ro-code">Payment no. 1</span></div>
+  <input type="range" id="sl-code" min="1" max="6" step="1" value="1" aria-label="Which payment it is">
+  <div class="scale"><span>1</span><span>6</span></div>
+  <p class="sub" id="tx-code" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The codes and amounts in the drawing are made up.</p>
+  <details><summary>Dig deeper: why do you sometimes need your PIN?</summary><div>
+  <p>The card doesn't know who's holding it. So for larger amounts you're usually asked for your PIN. You may also be asked now and then after a few small payments, so a thief can't keep paying for ever.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-two" hidden>
+  <h2>Two cards at once</h2>
+  <p>The terminal powers every card in its field. If there are two in your wallet, both wake up and both reply.</p>
+  <p>Then the replies get mixed up. The terminal should ask for just one card. But sometimes it rejects both, or takes the money from the one you didn't mean to use. So it's better to take one card out than to tap your whole wallet.</p>
+  <div class="card"><canvas id="cv-two" data-h="0.72" aria-label="One card at the terminal works, two at once give an error message"></canvas></div>
+  <button class="chip" id="tg-two" aria-pressed="false">Add a second card</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 quick questions about contactless cards. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>An old card in a drawer</h2>
+  <p>A card has sat unused for two years. Does it need charging before you pay with it?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Yes, you need to put it in a cash machine for a moment</button>
+    <button class="opt">Yes, you need to hold it on a terminal for an hour</button>
+    <button class="opt">No, because it only gets power at the terminal</button>
+  </div>
+  <div class="fb" hidden data-ok="A card doesn't store power. The terminal's field powers it, right at the moment you pay." data-no="There's nothing to charge, because the card has no battery. Current only flows in it at the terminal."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A card a metre from the terminal</h2>
+  <p>You're in a queue, a metre from the terminal. Could it take money from your card by accident?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">No, because the field there is too weak to wake it</button>
+    <button class="opt">Yes, because the terminal transmits across the whole shop</button>
+    <button class="opt">Yes, but only if the card isn't in a wallet</button>
+  </div>
+  <div class="fb" hidden data-ok="The field fades quickly with distance. A metre away, the chip doesn't get enough power to start." data-no="The terminal's field works over a few centimetres. A metre away, the card's coil doesn't catch enough of it, so the chip stays asleep."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>An overheard code</h2>
+  <p>Someone has recorded a card talking to a terminal and wants to pay again with the same code. Will it work?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Yes, because the bank sees a correct card number</button>
+    <button class="opt">No, because the code only fitted that one payment</button>
+    <button class="opt">Yes, if they pay the same amount</button>
+  </div>
+  <div class="fb" hidden data-ok="Every payment has its own code. The bank rejects a replay, because the payment number doesn't match." data-no="The code is also built from the payment number. The second time round it's no longer valid, even for the same amount."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A snip with scissors</h2>
+  <p>Someone has cut the corner off a card and cut through the coil, but the chip is intact. Will contactless payment still work?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Yes, because the chip is all it needs</button>
+    <button class="opt">Yes, just from a shorter distance</button>
+    <button class="opt">No, because a cut coil won't give any power</button>
+  </div>
+  <div class="fb" hidden data-ok="A cut wire is a broken circuit. The chip won't get any power from the field." data-no="A chip can't work without power, and the coil is what supplies it. A cut coil is a broken circuit."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A fat wallet</h2>
+  <p>You tap a wallet with two cards in it and the terminal shows an error. Why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The leather of the wallet blocks the magnetic field</button>
+    <button class="opt">Both cards reply and it's unclear which one to choose</button>
+    <button class="opt">Two cards use up all the power in the shop</button>
+  </div>
+  <div class="fb" hidden data-ok="The field wakes both cards at once. The terminal should ask for just one instead of guessing." data-no="Leather doesn't block the field, and there's no shortage of power. The problem is that two cards reply at the same time."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The chips that vets put into dogs and cats work in a similar way. They're the size of a grain of rice, have no battery and only wake up near a reader. They can work for the animal's whole life.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. That beep at the till has no more secrets."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>The card has a coil and a tiny computer, but no battery.</li>
+    <li>The terminal's changing magnetic field creates a current in the card's coil.</li>
+    <li>The card replies by drawing more, then less, power from the field.</li>
+    <li>For every payment the chip works out a different, one-off code.</li>
+    <li>It only works over a few centimetres, and two cards at once confuse the terminal.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Powering the card from the reader's field, 13.56 MHz, range up to about 4 cm, replying by changing the load: https://en.wikipedia.org/wiki/Near-field_communication; https://en.wikipedia.org/wiki/ISO/IEC_14443; https://en.wikipedia.org/wiki/Load_modulation</p>
+    <p>Contactless card, coil and chip, payments: https://en.wikipedia.org/wiki/Contactless_payment; https://en.wikipedia.org/wiki/Contactless_smart_card</p>
+    <p>A one-off payment code worked out from the amount, a counter and a key: https://en.wikipedia.org/wiki/EMV; https://arxiv.org/abs/1209.2531</p>
+    <p>PIN for larger amounts and every few payments: https://www.ukfinance.org.uk/policy-and-guidance/guidance/contactless-cards-information</p>
+    <p>Two cards at once: https://en.wikipedia.org/wiki/Contactless_smart_card</p>
+    <p>Chips for pets: https://en.wikipedia.org/wiki/Microchip_implant_(animal); https://www.petmd.com/dog/general-health/dog-microchips-common-questions-and-answers</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const CARD="#3F6FA8", GOLD="#E3B341", COP="#D98C4A";
+function card(ctx,x,y,w,h,{col=CARD,live=0,coil=false}={}){ emboss(ctx,rr(x,y,w,h,9),col,4); if(coil){ ctx.strokeStyle=live?"#FFD27A":COP; ctx.lineWidth=1.6; for(let i=0;i<3;i++) ctx.stroke(rr(x+6+i*4,y+6+i*4,w-12-i*8,h-12-i*8,6)); }
+  ctx.fillStyle=live?"#FFE08A":GOLD; ctx.fill(rr(x+w*.18,y+h*.36,w*.16,h*.26,3)); }
+function terminal(ctx,x,y,w,h,lab,col){ emboss(ctx,rr(x,y,w,h,12),"#4A535F",4); ctx.fillStyle="#E8F0EA"; ctx.fill(rr(x+12,y+12,w-24,h*.34,6)); text(ctx,lab,x+w/2,y+12+h*.17,{size:13,weight:800,align:"center",color:col}); ctx.fillStyle="#6B7583"; for(let r=0;r<2;r++) for(let c=0;c<4;c++) ctx.fill(rr(x+16+c*(w-32)/4,y+h*.54+r*h*.2,(w-32)/4-6,h*.13,4)); }
+function waves(ctx,x,y,n,a,col=C.accent){ ctx.strokeStyle=col; ctx.lineWidth=2; for(let i=0;i<n;i++){ ctx.globalAlpha=a*(1-i/(n+1)); ctx.beginPath(); ctx.ellipse(x,y,54+i*22,14+i*13,0,Math.PI,2*Math.PI); ctx.stroke(); } ctx.globalAlpha=1; }
+
+flip("s-hook","cv-hook","tg-hook",["Tap the card","Take it away"],"Tap to bring the card close",700,(ctx,p)=>{ inset(ctx,8,8,344,243,16); terminal(ctx,104,118,152,122,p>.95?"OK":"£24.90",p>.95?C.ok:C.ink); if(p>.95) waves(ctx,180,116,3,.8,C.ok); card(ctx,120,lerp(18,44,smooth(p)),120,72,{live:p>.95}); });
+
+slide("s-coil","cv-coil","coil","Swipe left: bring the card closer",(ctx,d)=>{ inset(ctx,8,8,344,293,16); const f=Math.pow(1/(1+Math.pow(d/3.2,2)),1.5), y=196-d*11.5, on=d<=4;
+  waves(ctx,180,244,6,.9); terminal(ctx,84,244,192,46,"","#000"); ctx.fillStyle="#4A535F"; ctx.fill(rr(92,250,176,34,8)); text(ctx,"terminal",180,267,{size:13,weight:800,align:"center",color:"#FFFFFF"}); ctx.strokeStyle=COP; ctx.lineWidth=2.5; ctx.beginPath(); ctx.ellipse(180,245,70,6,0,0,7); ctx.stroke();
+  card(ctx,120,y-34,120,70,{live:on,coil:true}); text(ctx,on?"chip is on":"chip asleep",196,y,{size:11.5,weight:800,align:"center",color:"#FFFFFF"});
+  text(ctx,"card power",22,30,{size:12,weight:700,color:C.sub}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(22,42,84,12,6)); ctx.fillStyle=on?C.ok:C.hot; ctx.fill(rr(22,42,Math.max(12,84*f),12,6)); ctx.strokeStyle=C.sub; ctx.lineWidth=1; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(268,y); ctx.lineTo(286,y); ctx.moveTo(278,y); ctx.lineTo(278,240); ctx.stroke(); ctx.setLineDash([]); text(ctx,d+" cm",288,(y+240)/2,{size:13,weight:800});
+},d=>{ const z=d<=1?0:d<=4?1:2; return ["Distance: "+d+" cm",["The coil catches lots of the field. Power to spare.","There's enough power to wake the chip.","Too far. The field is weak and the chip usually won't wake."][z],z]; });
+
+const BITS=[1,0,1,1,0,0,1,0];
+flip("s-talk","cv-talk","tg-talk",["Let the card reply","Silence"],"Tap to make the card reply",2600,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const k=Math.min(8,Math.floor(p*8.01)), b=p>0&&k<8?BITS[k]:0, live=p>0&&k<8;
+  card(ctx,24,30,112,68,{live:1,coil:true}); emboss(ctx,rr(224,26,112,76,10),"#4A535F",4); text(ctx,"terminal",280,64,{size:13,weight:800,align:"center",color:"#FFFFFF"}); text(ctx,"card",80,112,{size:12.5,weight:700,align:"center",color:C.sub});
+  fat(ctx,218,62,144,62,C.accent,live?(b?9:3):5); text(ctx,"power",181,36,{size:12,weight:700,align:"center",color:C.accent}); if(live) text(ctx,b?"card draws more":"card draws less",206,116,{size:12.5,weight:800,align:"center",color:C.hot});
+  text(ctx,"WHAT THE TERMINAL FEELS",24,140,{size:12,weight:700,color:C.sub}); ctx.strokeStyle=C.sub; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(24,222); ctx.lineTo(336,222); ctx.stroke();
+  ctx.strokeStyle=C.hot; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(24,212); if(p<=0) ctx.lineTo(336,212); for(let i=0;i<k;i++){ const y=BITS[i]?164:212, x=24+i*39; ctx.lineTo(x,y); ctx.lineTo(x+39,y); } ctx.stroke();
+  for(let i=0;i<k;i++) text(ctx,String(BITS[i]),43.5+i*39,242,{size:15,weight:800,align:"center"}); if(p<=0) text(ctx,"card is silent",180,244,{size:13,weight:700,align:"center",color:C.sub}); });
+
+const PAY=[["£12.50","7F3A"],["£4.20","C81E"],["£12.50","05B9"],["£31.00","E647"],["£8.99","2DC0"],["£12.50","9A15"]];
+slide("s-code","cv-code","code","Swipe right: pay again",(ctx,n)=>{ inset(ctx,8,8,344,272,16); const [kw,kod]=PAY[n-1];
+  [["amount",kw],["payment number",String(n)],["secret key","•••••"]].forEach(([a,b],i)=>{ const y=24+i*46; emboss(ctx,rr(22,y,138,38,8),"#F4F5F7",3); text(ctx,a,32,y+12,{size:11.5,color:C.sub}); text(ctx,b,32,y+27,{size:13.5,weight:800}); ctx.strokeStyle=C.sub; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(163,y+19); ctx.lineTo(180,89); ctx.stroke(); }); fat(ctx,178,89,198,89,C.sub,2.5);
+  emboss(ctx,rr(200,64,56,50,8),GOLD,4); text(ctx,"chip",228,89,{size:13,weight:800,align:"center"}); fat(ctx,260,89,282,89,C.accent,3); emboss(ctx,rr(284,68,58,42,8),C.accent,3); text(ctx,kod,313,89,{size:15,weight:800,align:"center",color:"#FFFFFF"});
+  text(ctx,"EARLIER CODES",22,186,{size:12,weight:700,color:C.sub}); for(let i=0;i<n-1;i++){ const x=22+i*64; ctx.fillStyle="#C9CED6"; ctx.fill(rr(x,202,56,34,7)); text(ctx,PAY[i][1],x+28,219,{size:13,weight:700,align:"center",color:C.sub}); ctx.strokeStyle=C.bad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x+8,219); ctx.lineTo(x+48,219); ctx.stroke(); } if(n>1) text(ctx,"no longer valid",22,256,{size:12.5,weight:700,color:C.bad}); else text(ctx,"none yet",22,219,{size:12.5,color:C.sub});
+},n=>["Payment no. "+n,n==1?"The chip has worked out the first code. The bank does the same and compares.":n==3||n==6?"Same amount as before, yet a totally different code. The payment number changed.":"A new payment, a new code. The old ones are useless now.",n]);
+
+flip("s-two","cv-two","tg-two",["Add a second card","Remove second card"],"Tap to add a second card",600,(ctx,p)=>{ inset(ctx,8,8,344,243,16); const two=p>.95; terminal(ctx,104,130,152,112,two?"One card only!":"OK",two?C.bad:C.ok); waves(ctx,180,128,3,.8,two?C.bad:C.accent); card(ctx,lerp(120,92,p),40,112,66,{live:1}); if(p>0){ ctx.globalAlpha=Math.min(1,p*2); card(ctx,lerp(240,156,smooth(p)),lerp(20,52,p),112,66,{live:two,col:"#7A5BA6"}); ctx.globalAlpha=1; } });
+
+K.start();
+</script>
+</body></html>

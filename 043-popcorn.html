@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego popcorn strzela?</title>
+<script type="application/json" id="meta">{"number":43,"slug":"popcorn","title":{"pl":"Dlaczego popcorn strzela?","en":"Why does popcorn pop?"},"release_date":"2027-01-12","icon":"popcorn.fill","category":"Kuchnia","tell":"Ziarno popcornu strzela, bo ma w środku kroplę wody zamkniętą w bardzo szczelnej łupinie."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #043 · Kuchnia</p>
+  <h1>Dlaczego popcorn strzela?</h1>
+  <p>Twarde ziarenko leży na gorącym dnie garnka. Przez chwilę nic. A potem jeden strzał i na jego miejscu podskakuje biała, puszysta chmurka, wiele razy większa od ziarna.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Ziarno kukurydzy w garnku, po stuknięciu strzela i zmienia się w puszysty popcorn"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Podgrzej ziarno</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Co rozsadza ziarno od środka?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Powietrze, które wpada przez pory łupiny</button>
+    <button class="opt" data-i="1">Para z wody uwięzionej w ziarnie</button>
+    <button class="opt" data-i="2">Olej, który wsiąka do środka i się rozpycha</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-inside" hidden>
+  <h2>Mały szybkowar</h2>
+  <p>Ziarno popcornu ma trzy ważne części: twardą i szczelną łupinę, skrobię oraz odrobinę wody. Skrobia to ten sam biały składnik, który jest w mące i ziemniakach. Woda to ok. 14% masy ziarna.</p>
+  <p>Gdy ziarno się grzeje, woda chce zamienić się w parę. Nie ma jednak dokąd uciec, więc ciśnienie rośnie, tak jak w szybkowarze.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. W ziarnie jest odrobina wody. Zamienia się w parę, a szczelna łupina jej nie wypuszcza." data-no="Twój typ: „{typ}”. To nie to. Łupina jest szczelna: powietrze i olej nie dostają się do środka. Rozsadza je para z odrobiny wody, która siedzi w środku."></div>
+  <div class="card"><canvas id="cv-inside" data-h="0.8" aria-label="Przekrój ziarna: łupina, skrobia i woda"></canvas></div>
+  <button class="chip" id="tg-inside" aria-pressed="false">Przekrój ziarno</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Strzał przy 180 °C</h2>
+  <p>W środku robi się coraz goręcej, a skrobia mięknie i robi się z niej gęsta masa. Łupina wciąż trzyma.</p>
+  <p>Przy ok. 180 °C ciśnienie jest już mniej więcej dziewięć razy większe niż w powietrzu wokół nas. Łupina pęka i wszystko dzieje się w ułamku sekundy.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.96" aria-label="Ziarno, termometr i miernik ciśnienia: przy ok. 180 °C łupina pęka"></canvas></div>
+  <div class="center"><span class="readout" id="ro-heat">Ziarno: 20 °C</span></div>
+  <input type="range" id="sl-heat" min="20" max="200" step="5" value="20" aria-label="Temperatura ziarna">
+  <div class="scale"><span>20 °C</span><span>110 °C</span><span>200 °C</span></div>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek poglądowy. Ziarna różnią się między sobą, więc nie wszystkie strzelają naraz.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-foam" hidden>
+  <h2>Pianka, która zastyga w locie</h2>
+  <p>Gdy łupina pęka, ciśnienie nagle spada. Para nagle się rozszerza i nadmuchuje miękką skrobię w tysiące małych pęcherzyków.</p>
+  <p>Pianka od razu stygnie i twardnieje. Dlatego popcorn jest lekki i zajmuje kilkadziesiąt razy więcej miejsca niż ziarno.</p>
+  <p>Popcorn chrupie, dopóki jest suchy. Para ze strzałów powinna więc mieć którędy uciec z garnka.</p>
+  <div class="card"><canvas id="cv-foam" data-h="0.8" aria-label="Miękka skrobia pod ciśnieniem i ta sama skrobia nadmuchana w piankę"></canvas></div>
+  <button class="chip" id="tg-foam" aria-pressed="false">Rozerwij łupinę</button>
+  <details><summary>Głębiej: skąd ten dźwięk?</summary><div>
+  <p>Badacze nagrali ziarno szybką kamerą i mikrofonem naraz. „Pop” słychać nie wtedy, gdy łupina pęka, tylko chwilę później, gdy para nagle ucieka z pęcherzyków. Podobnie strzela korek od szampana.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-water" hidden>
+  <h2>Za suche, za mokre</h2>
+  <p>Dobre ziarno ma ok. 13–14% wody. Gdy wody jest mniej, brakuje pary i ziarno zostaje na dnie. Gdy jest jej dużo więcej, popcorn wychodzi zbity i twardszy.</p>
+  <p>Ziarna trzymaj w zamkniętym słoiku, żeby nie wyschły. Ziarno może też zawieść, gdy łupina jest pęknięta: para ucieka przez szczelinę, więc strzela słabo albo wcale.</p>
+  <div class="card"><canvas id="cv-water" data-h="0.86" aria-label="Garnek ziaren: przy różnej ilości wody strzela ich mniej lub więcej"></canvas></div>
+  <div class="center"><span class="readout" id="ro-water">Woda: 14%</span></div>
+  <input type="range" id="sl-water" min="6" max="22" step="1" value="14" aria-label="Ile wody jest w ziarnie">
+  <div class="scale"><span>6%</span><span>14%</span><span>22%</span></div>
+  <p class="sub" id="tx-water" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek pokazuje zasadę. Dokładna liczba strzałów zależy od odmiany i garnka.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o popcorn. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Otwarta torebka</h2>
+  <p>Ziarna leżały rok w otwartej torebce przy kaloryferze. Większość nie strzela. Dlaczego?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Wyschły i mają za mało wody na parę</button>
+    <button class="opt">Łupiny zmiękły i przepuszczają tłuszcz</button>
+    <button class="opt">Skrobia zdążyła zamienić się w cukier</button>
+  </div>
+  <div class="fb" hidden data-ok="Bez wody nie ma pary, a bez pary nie ma ciśnienia." data-no="Suche powietrze zabrało z ziaren wodę. To ona, jako para, miała rozsadzić łupinę."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Nacięte ziarno</h2>
+  <p>Ktoś naciął łupinę ziarna nożem i wrzucił je do gorącego garnka. Co się stanie?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Strzeli wcześniej i mocniej niż inne</button>
+    <button class="opt">Strzeli tak samo, bo liczy się tylko temperatura</button>
+    <button class="opt">Strzeli słabo albo wcale, bo para ucieknie nacięciem</button>
+  </div>
+  <div class="fb" hidden data-ok="Para wychodzi szczeliną na bieżąco. Ciśnienie rośnie za słabo, więc strzału nie ma albo jest marny." data-no="Do strzału potrzeba ciśnienia. Przez nacięcie część pary ucieka, zanim ciśnienie zdąży urosnąć."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Ogień za mały</h2>
+  <p>Garnek stoi na bardzo małym ogniu i ziarna mają tylko 120 °C. Strzałów nie ma. Dlaczego?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Bo para powstaje dopiero przy 180 °C</button>
+    <button class="opt">Bo ciśnienie jest jeszcze za małe, by rozerwać łupinę</button>
+    <button class="opt">Bo łupina zaczyna się topić dopiero przy 180 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="Łupina wytrzymuje dużo. Dopiero przy ok. 180 °C ciśnienie jest dość duże, żeby ją rozerwać." data-no="Para powstaje już od ok. 100 °C. Ciśnienie jest jednak za małe, żeby rozerwać łupinę. To dzieje się zwykle przy ok. 180 °C."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Biała chmurka</h2>
+  <p>Z czego jest zrobiona biała, puszysta część popcornu?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Z białka, które ścina się jak w jajku</button>
+    <button class="opt">Ze skrobi nadmuchanej parą i zastygłej</button>
+    <button class="opt">Z rozciągniętej łupiny ziarna</button>
+  </div>
+  <div class="fb" hidden data-ok="Miękka skrobia zamienia się w piankę i zaraz twardnieje." data-no="Białka jest w ziarnie dużo mniej niż skrobi, a łupina zostaje w strzępach. Biała pianka to głównie zastygła skrobia."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Pokrywka</h2>
+  <p>Dlaczego dobrze jest lekko uchylić pokrywkę, gdy ziarna już strzelają?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Żeby ciśnienie w garnku nie wyrzuciło pokrywki</button>
+    <button class="opt">Żeby wpadło chłodne powietrze, od którego popcorn puchnie</button>
+    <button class="opt">Żeby para wyszła i popcorn nie zwilgotniał</button>
+  </div>
+  <div class="fb" hidden data-ok="Każdy strzał wypuszcza parę. Gdy zostanie w garnku, gotowy popcorn nasiąka i traci chrupkość." data-no="Zwykła pokrywka nie jest szczelna. Chodzi o parę ze strzałów: jeśli zostanie w garnku, popcorn zmięknie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Popcorn jest bardzo stary. W Peru znaleziono resztki prażonej kukurydzy sprzed ok. 6700 lat. Wtedy nie było tam jeszcze nawet glinianych garnków.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz każdy strzał w garnku ma sens."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>W ziarnie jest odrobina wody, skrobia i bardzo szczelna łupina.</li>
+    <li>Woda zamienia się w parę, a ciśnienie rośnie jak w szybkowarze.</li>
+    <li>Przy ok. 180 °C łupina pęka, a para nadmuchuje miękką skrobię w piankę.</li>
+    <li>Za suche albo pęknięte ziarna strzelają słabo lub wcale, bo nie zbiera się w nich dość ciśnienia.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Budowa ziarna, 14% wody, 180 °C, ciśnienie ok. 930 kPa, pianka ze skrobi, ziarna, które nie strzelają: https://en.wikipedia.org/wiki/Popcorn</p>
+    <p>Temperatura strzału i dźwięk nagrany szybką kamerą (Virot i Ponomarenko, 2015): https://royalsocietypublishing.org/doi/10.1098/rsif.2014.1247; https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/</p>
+    <p>Pęknięta łupina i strzał: https://www.scientificamerican.com/article/explore-the-pop-in-popcorn</p>
+    <p>Najstarszy popcorn z Peru, ok. 6700 lat: https://www.smithsonianmag.com/smithsonian-institution/ancient-popcorn-unearthed-in-peru-81304339/; https://insider.si.edu/2012/01/ancient-popcorn-discovered-in-peru/</p>
+    <p>Uchylona pokrywka: https://www.popcorn.org/All-About-Popcorn/FAQs</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const HULL="#D98A1F", STARCH="#F7E7B4", WAT="#5A9BD8", FLUFF="#FFF6DC";
+let seed=9; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; }; const RN=Array.from({length:90},()=>[rnd(),rnd(),rnd()]);
+function kernelPath(x,y,s){ const k=new Path2D(); k.moveTo(x,y+s*1.15); k.bezierCurveTo(x-s*.55,y+s*.9,x-s*1.1,y+s*.1,x-s*.9,y-s*.55); k.bezierCurveTo(x-s*.6,y-s*1.05,x+s*.6,y-s*1.05,x+s*.9,y-s*.55); k.bezierCurveTo(x+s*1.1,y+s*.1,x+s*.55,y+s*.9,x,y+s*1.15); k.closePath(); return k; }
+function kernel(ctx,x,y,s,col=HULL){ emboss(ctx,kernelPath(x,y,s),col,Math.max(1.5,s*.08)); ctx.fillStyle="rgba(255,255,255,.35)"; ctx.beginPath(); ctx.ellipse(x-s*.35,y-s*.4,s*.18,s*.28,.4,0,7); ctx.fill(); }
+const PUFF=[[0,-.55,.62],[-.62,-.2,.55],[.62,-.25,.56],[-.35,.42,.52],[.4,.4,.5],[0,.02,.66]];
+function fluff(ctx,x,y,s){ ctx.save(); ctx.shadowColor="rgba(120,90,30,.35)"; ctx.shadowBlur=5; ctx.shadowOffsetY=2; for(const [a,b,r] of PUFF){ ctx.beginPath(); ctx.arc(x+a*s,y+b*s,r*s,0,7); ctx.fillStyle=FLUFF; ctx.fill(); } ctx.restore(); ctx.strokeStyle="rgba(200,165,90,.55)"; ctx.lineWidth=1.3; for(const [a,b,r] of PUFF){ ctx.beginPath(); ctx.arc(x+a*s,y+b*s,r*s*.62,.3,2.3); ctx.stroke(); } ctx.fillStyle=HULL; ctx.beginPath(); ctx.ellipse(x+s*.1,y+s*.72,s*.26,s*.12,.2,0,7); ctx.fill(); }
+
+flip("s-hook","cv-hook","tg-hook",["Podgrzej ziarno","Od początku"],"Stuknij, żeby podgrzać ziarno",1700,(ctx,p)=>{ inset(ctx,8,8,344,243,16); emboss(ctx,rr(70,196,220,16,6),"#6B7583",3); ctx.fillStyle="#6B7583"; ctx.fill(rr(70,120,10,84,4)); ctx.fill(rr(280,120,10,84,4)); if(p>0) for(let i=0;i<7;i++){ const x=100+i*27,h=12+6*Math.sin(i*2+p*30); ctx.fillStyle="#E0762F"; ctx.beginPath(); ctx.moveTo(x-7,238); ctx.quadraticCurveTo(x,238-h*2,x+7,238); ctx.fill(); }
+  if(p<.62) kernel(ctx,180+(p>.3?Math.sin(p*160)*2:0),178,15); else { const t=clamp((p-.62)/.38,0,1), y=178-Math.sin(t*Math.PI*.8)*92; fluff(ctx,180,y-12,lerp(16,34,Math.min(1,t*4))); if(t<.6) text(ctx,"POP!",256,70,{size:22,weight:800,align:"center",color:C.hot}); } });
+
+function cut(ctx,x,y,s,{hot=0,crack=false}={}){ const k=kernelPath(x,y,s); ctx.fillStyle=HULL; ctx.fill(k); ctx.save(); ctx.clip(k); const inn=kernelPath(x,y,s*.88); ctx.fillStyle=STARCH; ctx.fill(inn); if(hot>0){ ctx.fillStyle=`rgba(226,120,50,${.34*hot})`; ctx.fill(inn); } ctx.restore(); }
+flip("s-inside","cv-inside","tg-inside",["Przekrój ziarno","Złóż ziarno"],"Stuknij, żeby zajrzeć do środka",600,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const x=136,y=132,s=88; if(p<=0){ kernel(ctx,x,y,s); return; } ctx.globalAlpha=1; cut(ctx,x,y,s); for(let i=0;i<34;i++){ const [a,b]=RN[i], px=x+(a-.5)*s*1.35, py=y-s*.62+b*s*1.3; if(Math.abs(px-x)>s*.72*(1-Math.max(0,(py-y)/s)*.8)) continue; ctx.beginPath(); ctx.arc(px,py,3.2,0,7); ctx.fillStyle=WAT; ctx.fill(); }
+  if(p<1){ ctx.globalAlpha=1-p; kernel(ctx,x,y,s); ctx.globalAlpha=1; } else { callout(ctx,"łupina",290,58,x+s*.86,y-s*.5); callout(ctx,"skrobia",290,128,x+s*.5,y+4); text(ctx,"woda (ok. 14%)",282,206,{size:12.5,weight:700,align:"center"}); ctx.beginPath(); ctx.arc(226,206,5,0,7); ctx.fillStyle=WAT; ctx.fill(); } });
+
+// ciśnienie pary nasyconej w barach (przybliżone), do 180 °C
+const pres=t=>t<100?1:Math.min(9.5,Math.pow(t/100,3.9));
+slide("s-heat","cv-heat","heat","Przesuń palcem w prawo: podgrzej ziarno",(ctx,t)=>{ inset(ctx,8,8,344,329,16); const pop=t>=180, h=clamp((t-60)/120,0,1), x=128, y=150; const P=pop?1:pres(t);
+  if(pop){ fluff(ctx,x,y,66); for(let i=0;i<10;i++){ const a=i*.628+.2; ctx.strokeStyle="rgba(150,165,185,.8)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x+88*Math.cos(a),y+88*Math.sin(a)); ctx.lineTo(x+102*Math.cos(a),y+102*Math.sin(a)); ctx.stroke(); } }
+  else { cut(ctx,x,y,68,{hot:h}); const n=Math.round(22*h); for(let i=0;i<30;i++){ const [a,b]=RN[i+30], px=x+(a-.5)*82, py=y-40+b*70; ctx.beginPath(); if(i<n){ ctx.arc(px,py,2.5+3.5*h,0,7); ctx.strokeStyle="#8FA8C4"; ctx.lineWidth=1.6; ctx.stroke(); } else { ctx.arc(px,py,3,0,7); ctx.fillStyle=WAT; ctx.fill(); } }
+    if(t>100){ const L=8+h*20; for(const a of [-2.6,-1.57,-.54,.54,2.6]) fat(ctx,x+40*Math.cos(a),y+40*Math.sin(a),x+(40+L)*Math.cos(a),y+(40+L)*Math.sin(a),C.bad,1.5+h*2.5); } }
+  text(ctx,"ciśnienie",290,46,{size:12,weight:700,align:"center",color:C.sub}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(278,62,24,184,8)); const hh=Math.max(14,184*P/10); ctx.fillStyle=pop?C.sub:P>7?C.bad:P>3?C.hot:C.accent; ctx.fill(rr(278,246-hh,24,hh,8)); text(ctx,pop?"spadło":"×"+P.toFixed(1).replace(".",",").replace(",0",""),290,264,{size:14,weight:800,align:"center"});
+  text(ctx,pop?"POP!":t<100?"cisza":t<150?"woda zmienia się w parę":"skrobia jest miękka",180,308,{size:14,weight:800,align:"center",color:pop?C.hot:C.ink});
+},t=>{ const z=t<100?0:t<150?1:t<180?2:3; return ["Ziarno: "+t+" °C",["Woda siedzi w skrobi i nic się nie dzieje.","Woda zamienia się w parę, ale łupina jej nie wypuszcza. Ciśnienie rośnie.","Skrobia zmiękła, a ciśnienie jest kilka razy większe niż na zewnątrz. Łupina ledwo trzyma.","Łupina pękła. Para się rozprężyła i nadmuchała skrobię."][z],z]; });
+
+flip("s-foam","cv-foam","tg-foam",["Rozerwij łupinę","Od początku"],"Stuknij, żeby rozerwać łupinę",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p), R=lerp(46,106,q); ctx.fillStyle=STARCH; const b=new Path2D(); b.arc(180,132,R,0,7); emboss(ctx,b,p>0?FLUFF:STARCH,4); ctx.save(); ctx.clip(b);
+  for(let i=0;i<70;i++){ const [a,c,d]=RN[i], rr0=Math.sqrt(a)*.92, an=c*6.283, r=lerp(1.6,6+d*9,q); ctx.beginPath(); ctx.arc(180+rr0*R*Math.cos(an),132+rr0*R*Math.sin(an),r,0,7); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill(); ctx.strokeStyle="rgba(200,160,80,.8)"; ctx.lineWidth=1.2; ctx.stroke(); } ctx.restore(); if(p<.15){ ctx.strokeStyle=HULL; ctx.lineWidth=7; ctx.beginPath(); ctx.arc(180,132,49,0,7); ctx.stroke(); } else { ctx.strokeStyle=HULL; ctx.lineWidth=7; for(const a of [.4,2.2,4.1]){ ctx.beginPath(); ctx.arc(180,132,R+4,a,a+.35); ctx.stroke(); } }
+  text(ctx,p<.15?"miękka skrobia, wielkie ciśnienie":p<1?"para dmucha pęcherzyki…":"pianka zastygła",180,260,{size:13.5,weight:800,align:"center"}); });
+
+const share=w=>w<=14?clamp((w-6)/7,0,1)**1.3:clamp(1-(w-14)/16,.4,1);
+slide("s-water","cv-water","water","Przesuń palcem w bok: zmień ilość wody",(ctx,w)=>{ inset(ctx,8,8,344,293,16); const n=Math.round(19*share(w)), sz=w>14?lerp(15,10,(w-14)/8):lerp(11,15,clamp((w-8)/6,0,1)); emboss(ctx,rr(28,238,304,14,6),"#6B7583",3); ctx.fillStyle="#6B7583"; ctx.fill(rr(28,60,9,186,4)); ctx.fill(rr(323,60,9,186,4));
+  for(let i=0;i<20;i++){ const x=58+(i%7)*38+(Math.floor(i/7)%2)*14, y=222-Math.floor(i/7)*46; ((i*7)%20)<n?fluff(ctx,x,y-6,sz):kernel(ctx,x,y+4,9); }
+  text(ctx,w<13?"za sucho":w<=15?"w sam raz":"za mokro",180,34,{size:15,weight:800,align:"center",color:w<13||w>15?C.bad:C.ok}); text(ctx,"strzeliło "+n+" z 20",180,276,{size:13,weight:800,align:"center"});
+},w=>{ const z=w<13?0:w<=15?1:2; return ["Woda: "+w+"%",["Pary jest za mało. Wiele ziaren zostaje na dnie.","Pary jest dość, żeby rozerwać łupinę i dobrze nadmuchać skrobię.","Popcorn wychodzi mniejszy, zbity i twardszy."][z],z]; });
+
+K.start();
+</script>
+</body></html>

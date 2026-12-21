@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why does your recorded voice sound wrong?</title>
+<script type="application/json" id="meta">{"number":42,"slug":"own-voice","title":{"pl":"Dlaczego własny głos z nagrania brzmi obco?","en":"Why does your recorded voice sound wrong?"},"release_date":"2027-01-11","icon":"waveform","category":"Mind","tell":"You hear your voice differently from everyone else, because some of the sound reaches your ears through your bones."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #042 · Mind</p>
+  <h1>Why does your recorded voice sound wrong?</h1>
+  <p>You play back your own voice message and want to delete it. “Do I really sound like that?” Your friends don't notice anything odd. To them it's simply you.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="A person with a phone and two speech bubbles: you hear a strange voice, your friends hear a normal one"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">What do others hear?</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>Where does this difference come from?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">When you speak, you also hear yourself from the inside</button>
+    <button class="opt" data-i="1">A phone's microphone always makes voices higher</button>
+    <button class="opt" data-i="2">When you record yourself, you speak differently from usual</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it in a moment.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-paths" hidden>
+  <h2>Two routes to your ear</h2>
+  <p>When you speak, your vocal cords vibrate. The sound comes out of your mouth and returns to your ears through the air. That's how others hear you too.</p>
+  <p>There's a second route as well. Vibrations from your throat pass into your skull bones, and the bones move your inner ear. That's a part hidden deep inside, which turns vibrations into signals for your brain. Only you hear this route.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. Some of the sound reaches your ear through the bones of your head. The recording doesn't have that part." data-no="Your guess: “{typ}”. Not quite. The microphone doesn't raise your voice, and you hear the difference even when you speak perfectly normally. It comes from the sound that reaches your ear through your head's bones, which the recording lacks."></div>
+  <div class="card"><canvas id="cv-paths" data-h="0.86" aria-label="A head seen from the side: sound reaches the ear through the air and through the bones"></canvas></div>
+  <button class="chip" id="tg-paths" aria-pressed="false">Show the bone route</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-mix" hidden>
+  <h2>Bones add low notes</h2>
+  <p>The bone route carries low notes better. So inside your own head your voice sounds fuller and deeper.</p>
+  <p>A recording only holds what went through the air. It has fewer low notes, so your voice seems higher and thinner. Your vocal cords vibrate just as fast. The only change is how much of the low notes you hear.</p>
+  <div class="card"><canvas id="cv-mix" data-h="0.86" aria-label="Bars for low, middle and high notes: the more sound from the bones, the taller the low bars"></canvas></div>
+  <div class="center"><span class="readout" id="ro-mix">Extra from bone: 100%</span></div>
+  <input type="range" id="sl-mix" min="0" max="100" step="5" value="100" aria-label="How much sound comes through the bones">
+  <div class="scale"><span>recording</span><span>half the extra</span><span>live</span></div>
+  <p class="sub" id="tx-mix" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Illustration only. The proportions differ a bit from person to person.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-test" hidden>
+  <h2>Try it yourself</h2>
+  <p>Plug your ears with your fingers and say something quietly. The air route is almost shut, yet you can still hear your voice. It's deep and booming, because it arrives mainly through the bones.</p>
+  <p>Now hold your hands flat just in front of your ears, like two little walls, and keep talking. The sound from your mouth has to get round them, so your voice will sound different from a moment ago.</p>
+  <p>Some headphones use the bone route too. They rest on the bone in front of the ear, so your ears stay open.</p>
+  <div class="card"><canvas id="cv-test" data-h="0.78" aria-label="A head with open and plugged ears, and how much sound arrives by each route"></canvas></div>
+  <button class="chip" id="tg-test" aria-pressed="false">Plug your ears</button>
+  <details><summary>Dig deeper: when bone helps you hear</summary><div>
+  <p>Some hearing aids work in a similar way. They bypass the ear canal and vibrate the bone behind the ear, which passes the vibrations on to the inner ear.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-used" hidden>
+  <h2>Your brain likes what it knows</h2>
+  <p>You've heard your voice from the inside every day since childhood. The recording doesn't match that pattern, so your brain reports that something's off.</p>
+  <p>Your friends have it the other way round. They only know the air version, so the recording sounds normal to them. If you record yourself often, you may get used to it over time.</p>
+  <div class="card"><canvas id="cv-used" data-h="0.72" aria-label="Comparison: what your brain knows, what your friends know and what's on the recording"></canvas></div>
+  <div class="center"><span class="readout" id="ro-used">You're listening</span></div>
+  <input type="range" id="sl-used" min="1" max="3" step="1" value="1" aria-label="Who's listening to the recording">
+  <div class="scale"><span>you</span><span>friends</span><span>you after many recordings</span></div>
+  <p class="sub" id="tx-used" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 quick questions about your own voice. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>A message for Gran</h2>
+  <p>You record a message. To you it sounds strange, but Gran says you sound the same as ever. Who knows better how you sound to others?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">You, because you know your voice best</button>
+    <button class="opt">Gran, because she always hears you through the air</button>
+    <button class="opt">You, because Gran only hears the phone version</button>
+  </div>
+  <div class="fb" hidden data-ok="A recording picks up sound from the air, just like Gran's ears. That's why it sounds normal to her." data-no="Gran only hears you through the air, and that's what's on the recording. You have an extra bone version in your head."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>Plugged ears</h2>
+  <p>You plug your ears with your fingers and speak. Why can you still hear yourself?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Your fingers let all the sound from your mouth through</button>
+    <button class="opt">Your brain plays your voice back from memory</button>
+    <button class="opt">Vibrations reach your ear through the bones of your head</button>
+  </div>
+  <div class="fb" hidden data-ok="The inner ear picks up vibrations of the skull even when the air route is blocked." data-no="Your fingers muffle the sound from the air. That leaves the bone route, which leads straight to the inner ear."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A thin voice</h2>
+  <p>The recording seems higher than the voice you know. What has really changed?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Some of the low notes from your bones are missing</button>
+    <button class="opt">The phone sped the recording up</button>
+    <button class="opt">Your vocal cords tense up more when you record</button>
+  </div>
+  <div class="fb" hidden data-ok="The pitch of your voice is the same, but there are fewer low notes. So it all seems thinner." data-no="The recording isn't faster, and your vocal cords vibrate just the same. Only the low notes your bones add are missing."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>A friend's voice</h2>
+  <p>You record a friend and play it back. To you it sounds normal, but your friend winces. Why?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Your friend's hearing is worse than yours</button>
+    <button class="opt">The phone records other people's voices better</button>
+    <button class="opt">Only your friend knows that voice through the bones</button>
+  </div>
+  <div class="fb" hidden data-ok="You always hear your friend through the air. Your friend compares the recording with the version heard from the inside." data-no="It isn't about hearing or the phone. Everyone hears only their own voice through bone, and compares the recording with that."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A cyclist</h2>
+  <p>A cyclist wants to hear music and cars at the same time. Which headphones will help?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Small earbuds, because they take up little room in the ear</button>
+    <button class="opt">Ones that sit on the bone by the ear, as they leave ears open</button>
+    <button class="opt">Big over-ear ones, because they have larger speakers</button>
+  </div>
+  <div class="fb" hidden data-ok="The sound goes through the bone and the ears stay open. You can hear both music and cars." data-no="Both of these cover the ear. Bone conduction headphones leave it open."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>In a 2013 study, people rated how attractive various recorded voices were. Each of them also came across their own, but nobody told them. People rated their own voice higher than others rated it.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you know why the recording sounds strange."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>When you speak, sound reaches your ear by two routes: through the air and through your bones.</li>
+    <li>Bones add low notes, so from the inside your voice sounds fuller.</li>
+    <li>A recording only has the air route, which is what others hear.</li>
+    <li>A recording surprises you because it doesn't match the version you've known since childhood.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>Why your recorded voice sounds different, the two routes of sound, low notes: https://en.wikipedia.org/wiki/Voice_confrontation; https://en.wikipedia.org/wiki/Bone_conduction</p>
+    <p>An explanation for everyone: https://www.scientificamerican.com/article/why-does-my-voice-sound-different/; https://theconversation.com/why-do-we-hate-the-sound-of-our-own-voices-158376</p>
+    <p>2013 study (Hughes and Harrison): https://pubmed.ncbi.nlm.nih.gov/24386714/</p>
+    <p>Your voice with plugged ears: https://en.wikipedia.org/wiki/Occlusion_effect</p>
+    <p>Getting used to your own recordings: https://vimeo.com/blog/post/sound-of-my-voice</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKIN="#E8BE9C", BONE="#F6EFDD", LOW="#D9773B", MID="#5A8BC8", HI="#7A5BA6";
+// głowa z boku, twarzą w prawo; (x,y) = środek głowy, r = promień
+function head(ctx,x,y,r,bone){ const h=new Path2D(); h.moveTo(x-r*.35,y+r*1.55); h.lineTo(x-r*.42,y+r*.86); h.bezierCurveTo(x-r*1.3,y+r*.45,x-r*1.15,y-r*1.1,x,y-r*1.05); h.bezierCurveTo(x+r*.75,y-r*1.02,x+r*.98,y-r*.5,x+r*.92,y-r*.12); h.lineTo(x+r*1.12,y+r*.22); h.lineTo(x+r*.93,y+r*.32); h.lineTo(x+r*.97,y+r*.5); h.lineTo(x+r*.86,y+r*.6); h.lineTo(x+r*.95,y+r*.72); h.bezierCurveTo(x+r*.9,y+r*1.05,x+r*.6,y+r*1.05,x+r*.3,y+r*.98); h.lineTo(x+r*.36,y+r*1.55); h.closePath(); emboss(ctx,h,SKIN,4);
+  if(bone>0){ ctx.save(); ctx.globalAlpha=bone; ctx.clip(h); ctx.strokeStyle=BONE; ctx.lineWidth=r*.17; ctx.beginPath(); ctx.arc(x-r*.04,y-r*.1,r*.8,Math.PI*.62,Math.PI*1.98); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x-r*.3,y+r*.62); ctx.lineTo(x+r*.62,y+r*.78); ctx.stroke(); ctx.restore(); }
+  ctx.beginPath(); ctx.arc(x+r*.62,y-r*.2,r*.07,0,7); ctx.fillStyle=C.ink; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+r*.7,y+r*.6); ctx.lineTo(x+r*.9,y+r*.6); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x-r*.12,y+r*.05,r*.15,r*.24,.1,0,7); ctx.fillStyle="#D79F78"; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=2; ctx.stroke(); }
+function wave(ctx,x,y,w,amp,n,col,lw=3){ ctx.beginPath(); for(let i=0;i<=80;i++){ const t=i/80, yy=y+Math.sin(t*n*6.283)*amp*Math.sin(t*Math.PI); i?ctx.lineTo(x+w*t,yy):ctx.moveTo(x,yy); } ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.stroke(); }
+
+flip("s-hook","cv-hook","tg-hook",["What do others hear?","What do you hear?"],"Tap to see what others hear",500,(ctx,p)=>{ inset(ctx,8,8,344,236,16); head(ctx,92,104,56,0); const o=p>.5; emboss(ctx,rr(166,60,26,46,5),"#4A535F",3); ctx.fillStyle="#BFD7F2"; ctx.fill(rr(169,65,20,34,2)); emboss(ctx,rr(208,34,132,132,14),"#F4F5F7",4); wave(ctx,222,84,104,20,o?4:7,o?C.ok:C.bad); text(ctx,o?"“that's just you”":"“that's not me!”",274,132,{size:13.5,weight:800,align:"center",color:o?C.ok:C.bad}); text(ctx,o?"friends listening":"you're listening",274,196,{size:12,weight:700,align:"center",color:C.sub}); });
+
+flip("s-paths","cv-paths","tg-paths",["Show the bone route","Hide the bone route"],"Tap to see the second route",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const x=150,y=132,r=88; head(ctx,x,y,r,smooth(p));
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(x+r*.92,y+r*.6,14+i*13,-.7,.7); ctx.stroke(); }
+  ctx.setLineDash([7,6]); ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(x+r*1.3,y+r*.35); ctx.bezierCurveTo(x+r*1.9,y-r*1.1,x+r*.4,y-r*2.1,x-r*.1,y-r*.35); ctx.stroke(); ctx.setLineDash([]); fat(ctx,x-r*.06,y-r*.5,x-r*.12,y-r*.2,C.accent,3.5);
+  if(p>0){ const gx=x+r*.12, gy=y+r*1.12, q=smooth(p); ctx.strokeStyle=LOW; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(gx,gy); ctx.quadraticCurveTo(x-r*.55,y+r*.85,lerp(gx,x-r*.24,q),lerp(gy,y+r*.38,q)); ctx.stroke(); if(p>=1) fat(ctx,x-r*.3,y+r*.5,x-r*.15,y+r*.24,LOW,4); }
+  ctx.beginPath(); ctx.arc(x+r*.12,y+r*1.14,8,0,7); ctx.fillStyle=C.bad; ctx.fill(); callout(ctx,"vocal cords",250,256,x+r*.12+9,y+r*1.14); ctx.fillStyle=C.accent; ctx.fillRect(20,24,18,5); text(ctx,"through air",44,27,{size:12.5,weight:700}); if(p>0){ ctx.fillStyle=LOW; ctx.fillRect(20,284,18,5); text(ctx,"through bone",44,287,{size:12.5,weight:700}); } });
+
+slide("s-mix","cv-mix","mix","Swipe left: take away bone sound",(ctx,v)=>{ inset(ctx,8,8,344,293,16); const b=v/100, base=236; text(ctx,"LOUDNESS OF NOTES",22,28,{size:12.5,weight:700,color:C.sub});
+  [["low",70,92,LOW],["middle",96,40,MID],["high",64,8,HI]].forEach(([n,air,bone,col],i)=>{ const x=52+i*98; ctx.fillStyle=MID; ctx.fill(rr(x,base-air,60,air,4)); const h=bone*b; if(h>1){ ctx.fillStyle=LOW; ctx.fill(rr(x,base-air-h-2,60,h,4)); } text(ctx,n,x+30,base+17,{size:13,weight:800,align:"center"}); });
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(34,base); ctx.lineTo(326,base); ctx.stroke(); ctx.fillStyle=MID; ctx.fill(rr(34,274,12,12,3)); text(ctx,"from air",52,280,{size:12}); ctx.fillStyle=LOW; ctx.fill(rr(170,274,12,12,3)); text(ctx,"from bone",188,280,{size:12});
+},v=>{ const z=v<=10?0:v<90?1:2; return ["Extra from bone: "+v+"%",["That's the recording. Only air sound is left and the voice seems thinner.","The less bone sound, the weaker the low notes. Middle and high change less.","That's how you hear yourself speaking. Bones mainly add low notes."][z],z]; });
+
+flip("s-test","cv-test","tg-test",["Plug your ears","Unplug your ears"],"Tap to plug your ears",500,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p); head(ctx,104,112,66,1); if(p>0){ ctx.globalAlpha=q; const hx=lerp(30,82,q); ctx.lineCap="round"; ctx.strokeStyle="#D79F78"; ctx.lineWidth=18; ctx.beginPath(); ctx.moveTo(hx-46,168); ctx.lineTo(hx+12,116); ctx.stroke(); ctx.lineCap="butt"; ctx.globalAlpha=1; }
+  text(ctx,"WHAT YOU HEAR",212,46,{size:12,weight:700,color:C.sub}); [["from air",lerp(112,14,q),C.accent],["from bone",92,LOW]].forEach(([n,w,c],i)=>{ const y=72+i*58; text(ctx,n,212,y,{size:13,weight:700}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(212,y+12,118,16,8)); ctx.fillStyle=c; ctx.fill(rr(212,y+12,Math.max(14,w),16,8)); }); text(ctx,p>.5?"a deep, booming voice":"your usual voice",271,206,{size:12.5,weight:800,align:"center"}); });
+
+const US=[["you","Bone + air",false],["friends","air only",true],["you after many recordings","both versions",true]];
+slide("s-used","cv-used","used","Swipe right: change listener",(ctx,k)=>{ inset(ctx,8,8,344,243,16); const [w,z,ok]=US[k-1]; const box=(x,t,s,bone,air)=>{ emboss(ctx,rr(x,34,146,126,12),"#F4F5F7",4); text(ctx,t,x+73,54,{size:12.5,weight:800,align:"center"}); if(air) wave(ctx,x+16,bone?88:102,114,13,7,C.accent); if(bone) wave(ctx,x+16,air?122:102,114,13,3,LOW,4); text(ctx,s,x+73,149,{size:11.5,align:"center",color:C.sub}); };
+  box(24,"known version",["bone and air","air only","both versions"][k-1],k!=2,true); box(190,"recording","air only",false,true); text(ctx,"→",180,97,{size:16,weight:800,align:"center",color:C.sub}); text(ctx,ok?"a match":"no match",180,196,{size:16,weight:800,align:"center",color:ok?C.ok:C.bad}); text(ctx,["brain: “that's not me”","brain: “I know that voice”","brain: “yes, that's me too”"][k-1],180,222,{size:12.5,weight:700,align:"center",color:C.sub});
+},k=>[["You're listening","Friends listening","You're listening, after many recordings"][k-1],["You know yourself with bone sound. The recording lacks it, so something's off.","Friends have always heard you through the air. The recording sounds like you.","A second version of your voice can become familiar and less surprising."][k-1],k]);
+
+K.start();
+</script>
+</body></html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego własny głos z nagrania brzmi obco?</title>
+<script type="application/json" id="meta">{"number":42,"slug":"own-voice","title":{"pl":"Dlaczego własny głos z nagrania brzmi obco?","en":"Why does your recorded voice sound wrong?"},"release_date":"2027-01-11","icon":"waveform","category":"Głowa","tell":"Twój głos słyszysz inaczej niż wszyscy inni, bo część dźwięku dochodzi do twoich uszu przez kości."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #042 · Głowa</p>
+  <h1>Dlaczego własny głos z nagrania brzmi obco?</h1>
+  <p>Odsłuchujesz własną wiadomość głosową i masz ochotę ją skasować. „Czy ja naprawdę tak brzmię?” Znajomi nie słyszą nic dziwnego. Dla nich to po prostu ty.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Osoba z telefonem i dwa dymki: ty słyszysz obcy głos, znajomi słyszą zwykły"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Co słyszą inni?</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Skąd bierze się ta różnica?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">Mówiąc, słyszysz siebie także od środka</button>
+    <button class="opt" data-i="1">Mikrofon w telefonie zawsze podwyższa głos</button>
+    <button class="opt" data-i="2">Nagrywając się, mówisz inaczej niż zwykle</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego za chwilę.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-paths" hidden>
+  <h2>Dwie drogi do ucha</h2>
+  <p>Gdy mówisz, struny głosowe drgają. Dźwięk wychodzi ustami i wraca do uszu przez powietrze. Tak samo słyszą cię inni.</p>
+  <p>Jest też druga droga. Drgania z gardła przechodzą na kości czaszki, a kości poruszają ucho wewnętrzne. To głęboko ukryta część ucha, która zamienia drgania na sygnały dla mózgu. Tę drogę słyszysz tylko ty.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. Część dźwięku idzie do ucha przez kości głowy. Na nagraniu tej części nie ma." data-no="Twój typ: „{typ}”. To nie to. Mikrofon nie podwyższa głosu, a różnicę słychać, nawet gdy mówisz zupełnie zwyczajnie. Różnicę robi dźwięk, który idzie do ucha przez kości głowy, bo na nagraniu go nie ma."></div>
+  <div class="card"><canvas id="cv-paths" data-h="0.86" aria-label="Głowa z boku: dźwięk idzie do ucha przez powietrze i przez kości"></canvas></div>
+  <button class="chip" id="tg-paths" aria-pressed="false">Pokaż drogę przez kości</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-mix" hidden>
+  <h2>Kości dodają niskich tonów</h2>
+  <p>Droga przez kości lepiej przenosi niskie tony. Dlatego we własnej głowie twój głos brzmi pełniej i niżej.</p>
+  <p>Nagranie zawiera tylko to, co poszło przez powietrze. Niskich tonów jest mniej, więc głos wydaje się wyższy i cieńszy. Struny głosowe drgają tak samo szybko. Zmieniło się tylko to, ile słychać niskich tonów.</p>
+  <div class="card"><canvas id="cv-mix" data-h="0.86" aria-label="Słupki niskich, średnich i wysokich tonów: im więcej dźwięku z kości, tym wyższe słupki niskich"></canvas></div>
+  <div class="center"><span class="readout" id="ro-mix">Dodatek z kości: 100%</span></div>
+  <input type="range" id="sl-mix" min="0" max="100" step="5" value="100" aria-label="Ile dźwięku dochodzi przez kości">
+  <div class="scale"><span>nagranie</span><span>połowa dodatku</span><span>na żywo</span></div>
+  <p class="sub" id="tx-mix" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek poglądowy. U każdego proporcje są trochę inne.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-test" hidden>
+  <h2>Sprawdź to na sobie</h2>
+  <p>Zatkaj uszy palcami i powiedz coś cicho. Droga przez powietrze jest prawie zamknięta, a głos i tak słychać. Jest niski i dudniący, bo dochodzi głównie przez kości.</p>
+  <p>Teraz przyłóż dłonie płasko przed uszami, jak dwie ścianki, i mów dalej. Dźwięk z ust musi je ominąć, więc własny głos zabrzmi inaczej niż przed chwilą.</p>
+  <p>Z drogi przez kości korzystają też niektóre słuchawki. Dotykają kości przed uchem, więc uszy zostają odkryte.</p>
+  <div class="card"><canvas id="cv-test" data-h="0.78" aria-label="Głowa z odkrytymi i zatkanymi uszami oraz to, ile dźwięku dochodzi każdą drogą"></canvas></div>
+  <button class="chip" id="tg-test" aria-pressed="false">Zatkaj uszy</button>
+  <details><summary>Głębiej: kiedy kość pomaga słyszeć</summary><div>
+  <p>Niektóre aparaty słuchowe działają podobnie. Omijają przewód słuchowy i wprawiają w drgania kość za uchem, a ona przekazuje je do ucha wewnętrznego.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-used" hidden>
+  <h2>Mózg lubi to, co zna</h2>
+  <p>Swój głos od środka słyszysz codziennie od dziecka. Nagranie nie pasuje do tego wzorca, więc mózg zgłasza, że coś jest nie tak.</p>
+  <p>Znajomi mają odwrotnie. Znają tylko wersję z powietrza, więc nagranie brzmi dla nich normalnie. Kto często się nagrywa, może się z czasem przyzwyczaić.</p>
+  <div class="card"><canvas id="cv-used" data-h="0.72" aria-label="Porównanie: co zna twój mózg, co znają znajomi i co jest na nagraniu"></canvas></div>
+  <div class="center"><span class="readout" id="ro-used">Słuchasz ty</span></div>
+  <input type="range" id="sl-used" min="1" max="3" step="1" value="1" aria-label="Kto słucha nagrania">
+  <div class="scale"><span>ty</span><span>znajomi</span><span>ty po wielu nagraniach</span></div>
+  <p class="sub" id="tx-used" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o własny głos. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Wiadomość do babci</h2>
+  <p>Nagrywasz wiadomość. Dla ciebie brzmi obco, a babcia mówi, że brzmisz jak zawsze. Kto lepiej wie, jak brzmisz dla innych?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Ty, bo znasz swój głos najlepiej</button>
+    <button class="opt">Babcia, bo zawsze słyszy cię przez powietrze</button>
+    <button class="opt">Ty, bo babcia słyszy tylko wersję z telefonu</button>
+  </div>
+  <div class="fb" hidden data-ok="Nagranie łapie dźwięk z powietrza, tak jak uszy babci. Dlatego brzmi dla niej zwyczajnie." data-no="Babcia słyszy cię tylko przez powietrze i to samo jest na nagraniu. Ty masz w głowie dodatkową wersję przez kości."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Zatkane uszy</h2>
+  <p>Zatykasz uszy palcami i mówisz. Dlaczego dalej się słyszysz?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Palce przepuszczają cały dźwięk z ust</button>
+    <button class="opt">Mózg odtwarza głos z pamięci</button>
+    <button class="opt">Drgania idą do ucha przez kości głowy</button>
+  </div>
+  <div class="fb" hidden data-ok="Ucho wewnętrzne odbiera drgania czaszki, nawet gdy droga przez powietrze jest zatkana." data-no="Palce tłumią dźwięk z powietrza. Zostaje droga przez kości, która prowadzi wprost do ucha wewnętrznego."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Cienki głos</h2>
+  <p>Nagranie wydaje się wyższe niż głos, który znasz. Co się naprawdę zmieniło?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Zabrakło części niskich tonów z kości</button>
+    <button class="opt">Telefon przyspieszył nagranie</button>
+    <button class="opt">Struny głosowe przy nagrywaniu bardziej się napinają</button>
+  </div>
+  <div class="fb" hidden data-ok="Wysokość głosu jest ta sama, ale niskich tonów jest mniej. Całość wydaje się przez to cieńsza." data-no="Nagranie nie jest szybsze, a struny głosowe drgają tak samo. Brakuje tylko niskich tonów, które dodają kości."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Głos kolegi</h2>
+  <p>Nagrywasz kolegę i odtwarzasz. Tobie brzmi zwyczajnie, a kolega się krzywi. Dlaczego?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Kolega ma gorszy słuch od ciebie</button>
+    <button class="opt">Telefon lepiej nagrywa obce głosy</button>
+    <button class="opt">Tylko kolega zna swój głos przez kości</button>
+  </div>
+  <div class="fb" hidden data-ok="Ty zawsze słyszysz kolegę przez powietrze. On porównuje nagranie z wersją, którą zna od środka." data-no="Nie chodzi o słuch ani o telefon. Każdy słyszy przez kości tylko własny głos i do niego porównuje nagranie."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Rowerzysta</h2>
+  <p>Rowerzysta chce słyszeć muzykę i samochody jednocześnie. Które słuchawki pomogą?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Małe douszne, bo zajmują w uchu mało miejsca</button>
+    <button class="opt">Takie na kość przed uchem, bo nie zasłaniają uszu</button>
+    <button class="opt">Duże nauszne, bo mają większe głośniki</button>
+  </div>
+  <div class="fb" hidden data-ok="Dźwięk idzie przez kość, a uszy zostają otwarte. Słychać i muzykę, i samochody." data-no="Jedne i drugie zasłaniają ucho. Słuchawki na kość zostawiają je odkryte."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>W badaniu z 2013 r. ludzie oceniali, jak atrakcyjne są różne nagrane głosy. Każdy trafiał też na swój własny, ale nikt mu o tym nie powiedział. Swój głos ludzie oceniali wyżej, niż oceniali go inni.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Już wiesz, czemu nagranie brzmi obco."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Gdy mówisz, dźwięk idzie do ucha dwiema drogami: przez powietrze i przez kości.</li>
+    <li>Kości dodają niskich tonów, więc od środka głos brzmi pełniej.</li>
+    <li>Na nagraniu jest tylko droga przez powietrze, czyli to, co słyszą inni.</li>
+    <li>Nagranie dziwi, bo nie pasuje do wersji, którą znasz od dziecka.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Dlaczego własny głos z nagrania brzmi inaczej, dwie drogi dźwięku, niskie tony: https://en.wikipedia.org/wiki/Voice_confrontation; https://en.wikipedia.org/wiki/Bone_conduction</p>
+    <p>Wyjaśnienie dla każdego: https://www.scientificamerican.com/article/why-does-my-voice-sound-different/; https://theconversation.com/why-do-we-hate-the-sound-of-our-own-voices-158376</p>
+    <p>Badanie z 2013 r. (Hughes i Harrison): https://pubmed.ncbi.nlm.nih.gov/24386714/</p>
+    <p>Głos przy zatkanych uszach: https://en.wikipedia.org/wiki/Occlusion_effect</p>
+    <p>Przyzwyczajanie się do własnych nagrań: https://vimeo.com/blog/post/sound-of-my-voice</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKIN="#E8BE9C", BONE="#F6EFDD", LOW="#D9773B", MID="#5A8BC8", HI="#7A5BA6";
+// głowa z boku, twarzą w prawo; (x,y) = środek głowy, r = promień
+function head(ctx,x,y,r,bone){ const h=new Path2D(); h.moveTo(x-r*.35,y+r*1.55); h.lineTo(x-r*.42,y+r*.86); h.bezierCurveTo(x-r*1.3,y+r*.45,x-r*1.15,y-r*1.1,x,y-r*1.05); h.bezierCurveTo(x+r*.75,y-r*1.02,x+r*.98,y-r*.5,x+r*.92,y-r*.12); h.lineTo(x+r*1.12,y+r*.22); h.lineTo(x+r*.93,y+r*.32); h.lineTo(x+r*.97,y+r*.5); h.lineTo(x+r*.86,y+r*.6); h.lineTo(x+r*.95,y+r*.72); h.bezierCurveTo(x+r*.9,y+r*1.05,x+r*.6,y+r*1.05,x+r*.3,y+r*.98); h.lineTo(x+r*.36,y+r*1.55); h.closePath(); emboss(ctx,h,SKIN,4);
+  if(bone>0){ ctx.save(); ctx.globalAlpha=bone; ctx.clip(h); ctx.strokeStyle=BONE; ctx.lineWidth=r*.17; ctx.beginPath(); ctx.arc(x-r*.04,y-r*.1,r*.8,Math.PI*.62,Math.PI*1.98); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x-r*.3,y+r*.62); ctx.lineTo(x+r*.62,y+r*.78); ctx.stroke(); ctx.restore(); }
+  ctx.beginPath(); ctx.arc(x+r*.62,y-r*.2,r*.07,0,7); ctx.fillStyle=C.ink; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+r*.7,y+r*.6); ctx.lineTo(x+r*.9,y+r*.6); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x-r*.12,y+r*.05,r*.15,r*.24,.1,0,7); ctx.fillStyle="#D79F78"; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=2; ctx.stroke(); }
+function wave(ctx,x,y,w,amp,n,col,lw=3){ ctx.beginPath(); for(let i=0;i<=80;i++){ const t=i/80, yy=y+Math.sin(t*n*6.283)*amp*Math.sin(t*Math.PI); i?ctx.lineTo(x+w*t,yy):ctx.moveTo(x,yy); } ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.stroke(); }
+
+flip("s-hook","cv-hook","tg-hook",["Co słyszą inni?","Co słyszysz ty?"],"Stuknij, żeby zobaczyć, co słyszą inni",500,(ctx,p)=>{ inset(ctx,8,8,344,236,16); head(ctx,92,104,56,0); const o=p>.5; emboss(ctx,rr(166,60,26,46,5),"#4A535F",3); ctx.fillStyle="#BFD7F2"; ctx.fill(rr(169,65,20,34,2)); emboss(ctx,rr(208,34,132,132,14),"#F4F5F7",4); wave(ctx,222,84,104,20,o?4:7,o?C.ok:C.bad); text(ctx,o?"„to przecież ty”":"„to nie ja!”",274,132,{size:13.5,weight:800,align:"center",color:o?C.ok:C.bad}); text(ctx,o?"słuchają znajomi":"słuchasz ty",274,196,{size:12,weight:700,align:"center",color:C.sub}); });
+
+flip("s-paths","cv-paths","tg-paths",["Pokaż drogę przez kości","Schowaj drogę przez kości"],"Stuknij, żeby zobaczyć drugą drogę",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const x=150,y=132,r=88; head(ctx,x,y,r,smooth(p));
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(x+r*.92,y+r*.6,14+i*13,-.7,.7); ctx.stroke(); }
+  ctx.setLineDash([7,6]); ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(x+r*1.3,y+r*.35); ctx.bezierCurveTo(x+r*1.9,y-r*1.1,x+r*.4,y-r*2.1,x-r*.1,y-r*.35); ctx.stroke(); ctx.setLineDash([]); fat(ctx,x-r*.06,y-r*.5,x-r*.12,y-r*.2,C.accent,3.5);
+  if(p>0){ const gx=x+r*.12, gy=y+r*1.12, q=smooth(p); ctx.strokeStyle=LOW; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(gx,gy); ctx.quadraticCurveTo(x-r*.55,y+r*.85,lerp(gx,x-r*.24,q),lerp(gy,y+r*.38,q)); ctx.stroke(); if(p>=1) fat(ctx,x-r*.3,y+r*.5,x-r*.15,y+r*.24,LOW,4); }
+  ctx.beginPath(); ctx.arc(x+r*.12,y+r*1.14,8,0,7); ctx.fillStyle=C.bad; ctx.fill(); callout(ctx,"struny głosowe",250,256,x+r*.12+9,y+r*1.14); ctx.fillStyle=C.accent; ctx.fillRect(20,24,18,5); text(ctx,"przez powietrze",44,27,{size:12.5,weight:700}); if(p>0){ ctx.fillStyle=LOW; ctx.fillRect(20,284,18,5); text(ctx,"przez kości",44,287,{size:12.5,weight:700}); } });
+
+slide("s-mix","cv-mix","mix","Przesuń palcem w lewo: zabierz dźwięk z kości",(ctx,v)=>{ inset(ctx,8,8,344,293,16); const b=v/100, base=236; text(ctx,"GŁOŚNOŚĆ TONÓW",22,28,{size:12.5,weight:700,color:C.sub});
+  [["niskie",70,92,LOW],["średnie",96,40,MID],["wysokie",64,8,HI]].forEach(([n,air,bone,col],i)=>{ const x=52+i*98; ctx.fillStyle=MID; ctx.fill(rr(x,base-air,60,air,4)); const h=bone*b; if(h>1){ ctx.fillStyle=LOW; ctx.fill(rr(x,base-air-h-2,60,h,4)); } text(ctx,n,x+30,base+17,{size:13,weight:800,align:"center"}); });
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(34,base); ctx.lineTo(326,base); ctx.stroke(); ctx.fillStyle=MID; ctx.fill(rr(34,274,12,12,3)); text(ctx,"z powietrza",52,280,{size:12}); ctx.fillStyle=LOW; ctx.fill(rr(170,274,12,12,3)); text(ctx,"z kości",188,280,{size:12});
+},v=>{ const z=v<=10?0:v<90?1:2; return ["Dodatek z kości: "+v+"%",["Tak brzmi nagranie. Został sam dźwięk z powietrza i głos wydaje się cieńszy.","Im mniej dźwięku z kości, tym słabsze niskie tony. Średnie i wysokie zmieniają się mniej.","Tak słyszysz siebie, gdy mówisz. Kości dodają głównie niskich tonów."][z],z]; });
+
+flip("s-test","cv-test","tg-test",["Zatkaj uszy","Odetkaj uszy"],"Stuknij, żeby zatkać uszy",500,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p); head(ctx,104,112,66,1); if(p>0){ ctx.globalAlpha=q; const hx=lerp(30,82,q); ctx.lineCap="round"; ctx.strokeStyle="#D79F78"; ctx.lineWidth=18; ctx.beginPath(); ctx.moveTo(hx-46,168); ctx.lineTo(hx+12,116); ctx.stroke(); ctx.lineCap="butt"; ctx.globalAlpha=1; }
+  text(ctx,"CO SŁYSZYSZ",212,46,{size:12,weight:700,color:C.sub}); [["z powietrza",lerp(112,14,q),C.accent],["z kości",92,LOW]].forEach(([n,w,c],i)=>{ const y=72+i*58; text(ctx,n,212,y,{size:13,weight:700}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(212,y+12,118,16,8)); ctx.fillStyle=c; ctx.fill(rr(212,y+12,Math.max(14,w),16,8)); }); text(ctx,p>.5?"głos niski i dudniący":"głos taki jak zawsze",271,206,{size:12.5,weight:800,align:"center"}); });
+
+const US=[["ty","Kości + powietrze",false],["znajomi","samo powietrze",true],["ty po wielu nagraniach","obie wersje",true]];
+slide("s-used","cv-used","used","Przesuń palcem w prawo: zmień słuchacza",(ctx,k)=>{ inset(ctx,8,8,344,243,16); const [w,z,ok]=US[k-1]; const box=(x,t,s,bone,air)=>{ emboss(ctx,rr(x,34,146,126,12),"#F4F5F7",4); text(ctx,t,x+73,54,{size:12.5,weight:800,align:"center"}); if(air) wave(ctx,x+16,bone?88:102,114,13,7,C.accent); if(bone) wave(ctx,x+16,air?122:102,114,13,3,LOW,4); text(ctx,s,x+73,149,{size:11.5,align:"center",color:C.sub}); };
+  box(24,"znana wersja",["kości i powietrze","samo powietrze","obie wersje"][k-1],k!=2,true); box(190,"nagranie","samo powietrze",false,true); text(ctx,"→",180,97,{size:16,weight:800,align:"center",color:C.sub}); text(ctx,ok?"pasuje":"nie pasuje",180,196,{size:16,weight:800,align:"center",color:ok?C.ok:C.bad}); text(ctx,["mózg: „to nie ja”","mózg: „znam ten głos”","mózg: „tak, to też ja”"][k-1],180,222,{size:12.5,weight:700,align:"center",color:C.sub});
+},k=>[["Słuchasz ty","Słuchają znajomi","Słuchasz ty, po wielu nagraniach"][k-1],["Znasz siebie z dźwiękiem z kości. Na nagraniu go brakuje, więc coś się nie zgadza.","Znajomi zawsze słyszeli cię przez powietrze. Nagranie brzmi tak jak ty.","Druga wersja głosu może stać się znajoma i mniej dziwić."][k-1],k]);
+
+K.start();
+</script>
+</body></html>

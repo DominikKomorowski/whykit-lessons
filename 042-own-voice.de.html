@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warum klingt deine Stimme in Aufnahmen fremd?</title>
+<script type="application/json" id="meta">{"number":42,"slug":"own-voice","title":{"pl":"Dlaczego własny głos z nagrania brzmi obco?","en":"Why does your recorded voice sound wrong?","de":"Warum klingt deine Stimme in Aufnahmen fremd?"},"release_date":"2027-01-11","icon":"waveform","category":"Kopf","tell":"Deine Stimme hörst du anders als alle anderen, weil ein Teil des Schalls durch die Knochen zu deinen Ohren kommt."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #042 · Kopf</p>
+  <h1>Warum klingt deine Stimme in Aufnahmen fremd?</h1>
+  <p>Du hörst deine eigene Sprachnachricht an und willst sie sofort löschen. „Klinge ich wirklich so?“ Deine Freunde merken nichts Besonderes. Für sie bist das einfach du.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Person mit Handy und zwei Sprechblasen: Du hörst eine fremde Stimme, deine Freunde eine normale"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Was hören andere?</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Woher kommt dieser Unterschied?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">Beim Sprechen hörst du dich auch von innen</button>
+    <button class="opt" data-i="1">Das Mikrofon im Handy macht Stimmen immer höher</button>
+    <button class="opt" data-i="2">Bei Aufnahmen sprichst du anders als sonst</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen gleich darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-paths" hidden>
+  <h2>Zwei Wege zum Ohr</h2>
+  <p>Wenn du sprichst, schwingen deine Stimmbänder. Der Schall kommt aus dem Mund und durch die Luft zurück zu deinen Ohren. So hören dich auch die anderen.</p>
+  <p>Es gibt noch einen zweiten Weg. Die Schwingungen aus dem Hals gehen auf die Schädelknochen über, und die Knochen bewegen das Innenohr. Dieser Teil liegt tief im Kopf und macht aus Schwingungen Signale fürs Gehirn. Diesen Weg hörst nur du.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Ein Teil des Schalls gelangt durch die Kopfknochen ins Ohr. In der Aufnahme fehlt dieser Teil." data-no="Dein Tipp: „{typ}“. Leider nicht. Das Mikrofon macht die Stimme nicht höher, und den Unterschied hörst du auch, wenn du ganz normal sprichst. Er kommt vom Schall, der durch die Kopfknochen ins Ohr geht. Der fehlt in der Aufnahme."></div>
+  <div class="card"><canvas id="cv-paths" data-h="0.86" aria-label="Kopf von der Seite: Schall gelangt durch die Luft und durch die Knochen ins Ohr"></canvas></div>
+  <button class="chip" id="tg-paths" aria-pressed="false">Weg durch die Knochen zeigen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-mix" hidden>
+  <h2>Knochen bringen mehr Tiefen</h2>
+  <p>Der Weg durch die Knochen überträgt tiefe Töne besser. Darum klingt deine Stimme im eigenen Kopf voller und tiefer.</p>
+  <p>Die Aufnahme enthält nur, was durch die Luft ging. Sie hat weniger Tiefen, deshalb wirkt die Stimme höher und dünner. Die Stimmbänder schwingen genauso schnell. Du hörst nur weniger tiefe Töne.</p>
+  <div class="card"><canvas id="cv-mix" data-h="0.86" aria-label="Balken für tiefe, mittlere und hohe Töne: Je mehr Schall aus den Knochen, desto höher der Balken der Tiefen"></canvas></div>
+  <div class="center"><span class="readout" id="ro-mix">Knochenanteil: 100%</span></div>
+  <input type="range" id="sl-mix" min="0" max="100" step="5" value="100" aria-label="Wie viel Schall durch die Knochen kommt">
+  <div class="scale"><span>Aufnahme</span><span>halber Anteil</span><span>live</span></div>
+  <p class="sub" id="tx-mix" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Schematische Darstellung. Bei jedem sind die Anteile etwas anders.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-test" hidden>
+  <h2>Probier es selbst aus</h2>
+  <p>Halt dir die Ohren mit den Fingern zu und sag leise etwas. Der Weg durch die Luft ist fast zu, trotzdem hörst du dich. Die Stimme klingt tief und dröhnend, weil sie vor allem durch die Knochen kommt.</p>
+  <p>Halt jetzt die Hände flach vor die Ohren, wie zwei kleine Wände, und sprich weiter. Der Schall aus dem Mund muss um sie herum, also klingt deine Stimme anders als eben.</p>
+  <p>Auch manche Kopfhörer nutzen den Weg durch die Knochen. Sie liegen auf dem Knochen vor dem Ohr, die Ohren bleiben frei.</p>
+  <div class="card"><canvas id="cv-test" data-h="0.78" aria-label="Kopf mit offenen und zugehaltenen Ohren und wie viel Schall auf jedem Weg ankommt"></canvas></div>
+  <button class="chip" id="tg-test" aria-pressed="false">Ohren zuhalten</button>
+  <details><summary>Mehr dazu: wenn der Knochen beim Hören hilft</summary><div>
+  <p>Manche Hörgeräte arbeiten ähnlich. Sie umgehen den Gehörgang und versetzen den Knochen hinter dem Ohr in Schwingung. Er leitet sie ans Innenohr weiter.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-used" hidden>
+  <h2>Das Gehirn mag Vertrautes</h2>
+  <p>Deine Stimme von innen hörst du seit der Kindheit jeden Tag. Die Aufnahme passt nicht zu diesem Muster, also meldet das Gehirn: Da stimmt was nicht.</p>
+  <p>Bei deinen Freunden ist es umgekehrt. Sie kennen nur die Version aus der Luft, für sie klingt die Aufnahme normal. Wer sich oft aufnimmt, kann sich mit der Zeit daran gewöhnen.</p>
+  <div class="card"><canvas id="cv-used" data-h="0.72" aria-label="Vergleich: was dein Gehirn kennt, was deine Freunde kennen und was auf der Aufnahme ist"></canvas></div>
+  <div class="center"><span class="readout" id="ro-used">Du hörst zu</span></div>
+  <input type="range" id="sl-used" min="1" max="3" step="1" value="1" aria-label="Wer die Aufnahme hört">
+  <div class="scale"><span>du</span><span>Freunde</span><span>du nach vielen Aufnahmen</span></div>
+  <p class="sub" id="tx-used" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zur eigenen Stimme. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Nachricht an Oma</h2>
+  <p>Du nimmst eine Nachricht auf. Für dich klingt sie fremd, aber Oma sagt, du klingst wie immer. Wer weiß besser, wie du für andere klingst?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Du, weil du deine Stimme am besten kennst</button>
+    <button class="opt">Oma, weil sie dich immer durch die Luft hört</button>
+    <button class="opt">Du, weil Oma nur die Handyversion hört</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Aufnahme fängt den Schall aus der Luft ein, genau wie Omas Ohren. Darum klingt sie für Oma normal." data-no="Oma hört dich nur durch die Luft, und genau das ist auf der Aufnahme. Du hast im Kopf zusätzlich die Version durch die Knochen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Zugehaltene Ohren</h2>
+  <p>Du hältst dir die Ohren zu und sprichst. Warum hörst du dich trotzdem?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Die Finger lassen den ganzen Schall aus dem Mund durch</button>
+    <button class="opt">Das Gehirn spielt die Stimme aus dem Gedächtnis ab</button>
+    <button class="opt">Schwingungen gelangen durch die Kopfknochen ins Ohr</button>
+  </div>
+  <div class="fb" hidden data-ok="Das Innenohr nimmt die Schwingungen des Schädels auf, auch wenn der Weg durch die Luft versperrt ist." data-no="Die Finger dämpfen den Schall aus der Luft. Es bleibt der Weg durch die Knochen, direkt ins Innenohr."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Dünne Stimme</h2>
+  <p>Die Aufnahme klingt höher als die Stimme, die du kennst. Was hat sich wirklich geändert?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Ein Teil der tiefen Töne aus den Knochen fehlt</button>
+    <button class="opt">Das Handy hat die Aufnahme beschleunigt</button>
+    <button class="opt">Die Stimmbänder sind beim Aufnehmen angespannter</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Tonhöhe ist gleich, aber es gibt weniger Tiefen. Dadurch wirkt alles dünner." data-no="Die Aufnahme läuft nicht schneller, und die Stimmbänder schwingen gleich. Es fehlen nur die tiefen Töne aus den Knochen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Die Stimme eines Freundes</h2>
+  <p>Du nimmst einen Freund auf und spielst es ab. Für dich klingt er normal, er aber verzieht das Gesicht. Warum?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Er hört schlechter als du</button>
+    <button class="opt">Das Handy nimmt fremde Stimmen besser auf</button>
+    <button class="opt">Nur er kennt seine Stimme durch die Knochen</button>
+  </div>
+  <div class="fb" hidden data-ok="Du hörst deinen Freund immer durch die Luft. Er vergleicht die Aufnahme mit der Version, die er von innen kennt." data-no="Es liegt weder am Gehör noch am Handy. Jeder hört nur die eigene Stimme durch die Knochen und vergleicht die Aufnahme damit."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Radfahren</h2>
+  <p>Beim Radfahren willst du Musik und Autos zugleich hören. Welche Kopfhörer helfen?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Kleine In-Ears, weil sie wenig Platz im Ohr brauchen</button>
+    <button class="opt">Knochen-Kopfhörer vor dem Ohr, sie lassen die Ohren frei</button>
+    <button class="opt">Große Over-Ears, weil sie größere Lautsprecher haben</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Schall geht durch den Knochen, die Ohren bleiben offen. So hörst du Musik und Autos." data-no="Beide verdecken das Ohr. Knochenleitungs-Kopfhörer lassen es frei."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>In einer Studie von 2013 bewerteten Menschen, wie attraktiv verschiedene aufgenommene Stimmen sind. Jeder hörte auch die eigene, ohne es gesagt zu bekommen. Die eigene Stimme bewerteten sie höher, als andere es taten.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt weißt du, warum die Aufnahme fremd klingt."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Wenn du sprichst, erreicht der Schall dein Ohr auf zwei Wegen: durch die Luft und durch die Knochen.</li>
+    <li>Die Knochen bringen mehr Tiefen, darum klingt die Stimme von innen voller.</li>
+    <li>Auf der Aufnahme ist nur der Weg durch die Luft, also das, was andere hören.</li>
+    <li>Die Aufnahme überrascht, weil sie nicht zu der Version passt, die du seit der Kindheit kennst.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Warum die eigene Stimme auf Aufnahmen anders klingt, zwei Wege des Schalls, tiefe Töne: https://en.wikipedia.org/wiki/Voice_confrontation; https://en.wikipedia.org/wiki/Bone_conduction</p>
+    <p>Eine Erklärung für alle: https://www.scientificamerican.com/article/why-does-my-voice-sound-different/; https://theconversation.com/why-do-we-hate-the-sound-of-our-own-voices-158376</p>
+    <p>Studie von 2013 (Hughes und Harrison): https://pubmed.ncbi.nlm.nih.gov/24386714/</p>
+    <p>Die Stimme bei zugehaltenen Ohren: https://en.wikipedia.org/wiki/Occlusion_effect</p>
+    <p>Gewöhnung an die eigenen Aufnahmen: https://vimeo.com/blog/post/sound-of-my-voice</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKIN="#E8BE9C", BONE="#F6EFDD", LOW="#D9773B", MID="#5A8BC8", HI="#7A5BA6";
+// głowa z boku, twarzą w prawo; (x,y) = środek głowy, r = promień
+function head(ctx,x,y,r,bone){ const h=new Path2D(); h.moveTo(x-r*.35,y+r*1.55); h.lineTo(x-r*.42,y+r*.86); h.bezierCurveTo(x-r*1.3,y+r*.45,x-r*1.15,y-r*1.1,x,y-r*1.05); h.bezierCurveTo(x+r*.75,y-r*1.02,x+r*.98,y-r*.5,x+r*.92,y-r*.12); h.lineTo(x+r*1.12,y+r*.22); h.lineTo(x+r*.93,y+r*.32); h.lineTo(x+r*.97,y+r*.5); h.lineTo(x+r*.86,y+r*.6); h.lineTo(x+r*.95,y+r*.72); h.bezierCurveTo(x+r*.9,y+r*1.05,x+r*.6,y+r*1.05,x+r*.3,y+r*.98); h.lineTo(x+r*.36,y+r*1.55); h.closePath(); emboss(ctx,h,SKIN,4);
+  if(bone>0){ ctx.save(); ctx.globalAlpha=bone; ctx.clip(h); ctx.strokeStyle=BONE; ctx.lineWidth=r*.17; ctx.beginPath(); ctx.arc(x-r*.04,y-r*.1,r*.8,Math.PI*.62,Math.PI*1.98); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x-r*.3,y+r*.62); ctx.lineTo(x+r*.62,y+r*.78); ctx.stroke(); ctx.restore(); }
+  ctx.beginPath(); ctx.arc(x+r*.62,y-r*.2,r*.07,0,7); ctx.fillStyle=C.ink; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+r*.7,y+r*.6); ctx.lineTo(x+r*.9,y+r*.6); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x-r*.12,y+r*.05,r*.15,r*.24,.1,0,7); ctx.fillStyle="#D79F78"; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=2; ctx.stroke(); }
+function wave(ctx,x,y,w,amp,n,col,lw=3){ ctx.beginPath(); for(let i=0;i<=80;i++){ const t=i/80, yy=y+Math.sin(t*n*6.283)*amp*Math.sin(t*Math.PI); i?ctx.lineTo(x+w*t,yy):ctx.moveTo(x,yy); } ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.stroke(); }
+
+flip("s-hook","cv-hook","tg-hook",["Was hören andere?","Was hörst du?"],"Tippe: Was hören andere?",500,(ctx,p)=>{ inset(ctx,8,8,344,236,16); head(ctx,92,104,56,0); const o=p>.5; emboss(ctx,rr(166,60,26,46,5),"#4A535F",3); ctx.fillStyle="#BFD7F2"; ctx.fill(rr(169,65,20,34,2)); emboss(ctx,rr(208,34,132,132,14),"#F4F5F7",4); wave(ctx,222,84,104,20,o?4:7,o?C.ok:C.bad); text(ctx,o?"„das bist doch du“":"„das bin ich nicht!“",274,132,{size:13.5,weight:800,align:"center",color:o?C.ok:C.bad}); text(ctx,o?"Freunde hören":"du hörst",274,196,{size:12,weight:700,align:"center",color:C.sub}); });
+
+flip("s-paths","cv-paths","tg-paths",["Knochenweg zeigen","Knochenweg ausblenden"],"Tippe für den zweiten Weg",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const x=150,y=132,r=88; head(ctx,x,y,r,smooth(p));
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(x+r*.92,y+r*.6,14+i*13,-.7,.7); ctx.stroke(); }
+  ctx.setLineDash([7,6]); ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(x+r*1.3,y+r*.35); ctx.bezierCurveTo(x+r*1.9,y-r*1.1,x+r*.4,y-r*2.1,x-r*.1,y-r*.35); ctx.stroke(); ctx.setLineDash([]); fat(ctx,x-r*.06,y-r*.5,x-r*.12,y-r*.2,C.accent,3.5);
+  if(p>0){ const gx=x+r*.12, gy=y+r*1.12, q=smooth(p); ctx.strokeStyle=LOW; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(gx,gy); ctx.quadraticCurveTo(x-r*.55,y+r*.85,lerp(gx,x-r*.24,q),lerp(gy,y+r*.38,q)); ctx.stroke(); if(p>=1) fat(ctx,x-r*.3,y+r*.5,x-r*.15,y+r*.24,LOW,4); }
+  ctx.beginPath(); ctx.arc(x+r*.12,y+r*1.14,8,0,7); ctx.fillStyle=C.bad; ctx.fill(); callout(ctx,"Stimmbänder",250,256,x+r*.12+9,y+r*1.14); ctx.fillStyle=C.accent; ctx.fillRect(20,24,18,5); text(ctx,"durch die Luft",44,27,{size:12.5,weight:700}); if(p>0){ ctx.fillStyle=LOW; ctx.fillRect(20,284,18,5); text(ctx,"durch Knochen",44,287,{size:12.5,weight:700}); } });
+
+slide("s-mix","cv-mix","mix","Wisch nach links: Knochenschall weg",(ctx,v)=>{ inset(ctx,8,8,344,293,16); const b=v/100, base=236; text(ctx,"LAUTSTÄRKE DER TÖNE",22,28,{size:12.5,weight:700,color:C.sub});
+  [["tief",70,92,LOW],["mittel",96,40,MID],["hoch",64,8,HI]].forEach(([n,air,bone,col],i)=>{ const x=52+i*98; ctx.fillStyle=MID; ctx.fill(rr(x,base-air,60,air,4)); const h=bone*b; if(h>1){ ctx.fillStyle=LOW; ctx.fill(rr(x,base-air-h-2,60,h,4)); } text(ctx,n,x+30,base+17,{size:13,weight:800,align:"center"}); });
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(34,base); ctx.lineTo(326,base); ctx.stroke(); ctx.fillStyle=MID; ctx.fill(rr(34,274,12,12,3)); text(ctx,"aus der Luft",52,280,{size:12}); ctx.fillStyle=LOW; ctx.fill(rr(170,274,12,12,3)); text(ctx,"aus Knochen",188,280,{size:12});
+},v=>{ const z=v<=10?0:v<90?1:2; return ["Knochenanteil: "+v+"%",["So klingt die Aufnahme. Nur Luftschall bleibt, die Stimme wirkt dünner.","Je weniger Knochenschall, desto schwächer die Tiefen. Der Rest ändert sich weniger.","So hörst du dich beim Sprechen. Die Knochen bringen vor allem Tiefen."][z],z]; });
+
+flip("s-test","cv-test","tg-test",["Ohren zuhalten","Ohren öffnen"],"Tippe: Ohren zuhalten",500,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p); head(ctx,104,112,66,1); if(p>0){ ctx.globalAlpha=q; const hx=lerp(30,82,q); ctx.lineCap="round"; ctx.strokeStyle="#D79F78"; ctx.lineWidth=18; ctx.beginPath(); ctx.moveTo(hx-46,168); ctx.lineTo(hx+12,116); ctx.stroke(); ctx.lineCap="butt"; ctx.globalAlpha=1; }
+  text(ctx,"DU HÖRST",212,46,{size:12,weight:700,color:C.sub}); [["aus der Luft",lerp(112,14,q),C.accent],["aus Knochen",92,LOW]].forEach(([n,w,c],i)=>{ const y=72+i*58; text(ctx,n,212,y,{size:13,weight:700}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(212,y+12,118,16,8)); ctx.fillStyle=c; ctx.fill(rr(212,y+12,Math.max(14,w),16,8)); }); text(ctx,p>.5?"tief und dröhnend":"Stimme wie immer",271,206,{size:12.5,weight:800,align:"center"}); });
+
+const US=[["du","Knochen + Luft",false],["Freunde","nur Luft",true],["du nach vielen Aufnahmen","beide Versionen",true]];
+slide("s-used","cv-used","used","Wisch nach rechts: Zuhörer wechseln",(ctx,k)=>{ inset(ctx,8,8,344,243,16); const [w,z,ok]=US[k-1]; const box=(x,t,s,bone,air)=>{ emboss(ctx,rr(x,34,146,126,12),"#F4F5F7",4); text(ctx,t,x+73,54,{size:12.5,weight:800,align:"center"}); if(air) wave(ctx,x+16,bone?88:102,114,13,7,C.accent); if(bone) wave(ctx,x+16,air?122:102,114,13,3,LOW,4); text(ctx,s,x+73,149,{size:11.5,align:"center",color:C.sub}); };
+  box(24,"vertraut",["Knochen und Luft","nur Luft","beide Versionen"][k-1],k!=2,true); box(190,"Aufnahme","nur Luft",false,true); text(ctx,"→",180,97,{size:16,weight:800,align:"center",color:C.sub}); text(ctx,ok?"passt":"passt nicht",180,196,{size:16,weight:800,align:"center",color:ok?C.ok:C.bad}); text(ctx,["Gehirn: „nicht ich“","Gehirn: „die kenne ich“","Gehirn: „ja, auch ich“"][k-1],180,222,{size:12.5,weight:700,align:"center",color:C.sub});
+},k=>[["Du hörst zu","Freunde hören zu","Du hörst, nach vielen Aufnahmen"][k-1],["Du kennst dich mit Knochenschall. Er fehlt in der Aufnahme, also passt etwas nicht.","Freunde hörten dich immer durch die Luft. Die Aufnahme klingt wie du.","Die zweite Version kann vertraut werden und weniger überraschen."][k-1],k]);
+
+K.start();
+</script>
+</body></html>

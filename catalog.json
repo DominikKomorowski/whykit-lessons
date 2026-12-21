@@ -1,5 +1,5 @@
 {
- "catalog_version": 45,
+ "catalog_version": 46,
  "lessons": [
   {
    "number": 1,
@@ -1637,6 +1637,174 @@
     "path": "covers/039.png",
     "sha256": "fe55c2baf74ccbf179d3002ef5f4e8d69483d6e9ec1ea708f971e1056b3cec3b",
     "bytes": 12650
+   }
+  },
+  {
+   "number": 40,
+   "slug": "contactless-card",
+   "title": {
+    "pl": "Skąd karta bez baterii ma prąd?",
+    "en": "How does a bank card work without a battery?",
+    "de": "Woher hat eine Karte ohne Batterie Strom?",
+    "es": "¿Cómo funciona una tarjeta sin batería?"
+   },
+   "release_date": "2027-01-09",
+   "min_schema_version": 2,
+   "path": "040-contactless-card.html",
+   "sha256": "be20ffb6f99619391224d80f1d54b9beaabd6f9a86b9116866ea8269acd721f2",
+   "bytes": 21039,
+   "icon": "creditcard.fill",
+   "en": {
+    "path": "040-contactless-card.en.html",
+    "sha256": "821250a52c17f9549bdedc397fc21b7d847299af347999bf615ad28e743e98da",
+    "bytes": 21253
+   },
+   "tell": {
+    "pl": "Karta płatnicza ma w środku mały komputer. Prąd dostaje na ułamek sekundy od terminala.",
+    "en": "A bank card has a tiny computer inside. It gets power from the terminal for a fraction of a second.",
+    "de": "In einer Bankkarte steckt ein kleiner Computer. Strom bekommt er für den Bruchteil einer Sekunde vom Terminal.",
+    "es": "Una tarjeta bancaria lleva dentro un pequeño ordenador. El datáfono le da electricidad durante una fracción de segundo."
+   },
+   "de": {
+    "path": "040-contactless-card.de.html",
+    "sha256": "3c2d3e819665fa32fe00b492caf5f12a1c821034272de37f3e2a012611ff01da",
+    "bytes": 21950
+   },
+   "es": {
+    "path": "040-contactless-card.es.html",
+    "sha256": "082283312300e2698e1f48405bbea34d78aeb6bd41d49a327e025ae0f8fa7fa4",
+    "bytes": 21721
+   },
+   "cover": {
+    "path": "covers/040.png",
+    "sha256": "b5c030c93bde050765024f1d3576fa014e9c4fc07b4d72d6ee4fdec95ea71253",
+    "bytes": 8541
+   }
+  },
+  {
+   "number": 41,
+   "slug": "qr-code",
+   "title": {
+    "pl": "Dlaczego porysowany kod QR dalej działa?",
+    "en": "Why does a scratched QR code still work?",
+    "de": "Warum geht ein zerkratzter QR-Code noch?",
+    "es": "¿Por qué aún funciona un código QR arañado?"
+   },
+   "release_date": "2027-01-10",
+   "min_schema_version": 2,
+   "path": "041-qr-code.html",
+   "sha256": "97fed0eedf2de39eeb2228503cbe6bba750e9ca0bcda116e2ca58f79ebd9883b",
+   "bytes": 20212,
+   "icon": "qrcode",
+   "en": {
+    "path": "041-qr-code.en.html",
+    "sha256": "69d137c865a7ee5b26c071ca8194c94c5439e249bad2fc54302e0a5ae870000d",
+    "bytes": 20568
+   },
+   "tell": {
+    "pl": "Kod QR z największym zapasem da się odczytać, nawet gdy zniszczone jest około 30% jego danych.",
+    "en": "A QR code with the most spare data can still be read even when about 30% of its data is destroyed.",
+    "de": "Ein QR-Code mit der größten Reserve lässt sich noch lesen, selbst wenn etwa 30 % seiner Daten zerstört sind.",
+    "es": "Un código QR con la máxima reserva se puede leer aunque esté destruido cerca del 30 % de sus datos."
+   },
+   "de": {
+    "path": "041-qr-code.de.html",
+    "sha256": "d533aa414efe6ee6b5048941c2cc9e8c50c97e6d30ec1d6c8296597c30a8aec7",
+    "bytes": 21023
+   },
+   "es": {
+    "path": "041-qr-code.es.html",
+    "sha256": "e5089bb77c7b4b07ae8b50e2ae2641148bd339671a2bd87f8fc99b0fe9a017f5",
+    "bytes": 21062
+   },
+   "cover": {
+    "path": "covers/041.png",
+    "sha256": "91461788e1bf91f3e053e9ae6d71b26aed13bd142c3e60064f0af1949a57254e",
+    "bytes": 7275
+   }
+  },
+  {
+   "number": 42,
+   "slug": "own-voice",
+   "title": {
+    "pl": "Dlaczego własny głos z nagrania brzmi obco?",
+    "en": "Why does your recorded voice sound wrong?",
+    "de": "Warum klingt deine Stimme in Aufnahmen fremd?",
+    "es": "¿Por qué tu voz grabada te suena rara?"
+   },
+   "release_date": "2027-01-11",
+   "min_schema_version": 2,
+   "path": "042-own-voice.html",
+   "sha256": "2228238cbd7dc1feafddc00843ebc3058716f496e2bfd2b4c278293091905875",
+   "bytes": 21542,
+   "icon": "waveform",
+   "en": {
+    "path": "042-own-voice.en.html",
+    "sha256": "4bfb01c3ef27995e5d66c6c20bf8272a6415f7dfdc0a9ea6d8b0387478e13ef0",
+    "bytes": 21717
+   },
+   "tell": {
+    "pl": "Twój głos słyszysz inaczej niż wszyscy inni, bo część dźwięku dochodzi do twoich uszu przez kości.",
+    "en": "You hear your voice differently from everyone else, because some of the sound reaches your ears through your bones.",
+    "de": "Deine Stimme hörst du anders als alle anderen, weil ein Teil des Schalls durch die Knochen zu deinen Ohren kommt.",
+    "es": "Oyes tu voz de forma distinta a los demás, porque parte del sonido llega a tus oídos a través de los huesos."
+   },
+   "de": {
+    "path": "042-own-voice.de.html",
+    "sha256": "cd68d8fdca48a053fac8c5a416d1c440e6cf8985dc5a222181a9774e3e95e760",
+    "bytes": 21940
+   },
+   "es": {
+    "path": "042-own-voice.es.html",
+    "sha256": "7a4c7141870f2bbe7016ba9419c8eb352d71de74fee57602cd006c653eee73c2",
+    "bytes": 21830
+   },
+   "cover": {
+    "path": "covers/042.png",
+    "sha256": "a1bac351ad6e9be03f011bd84c37bfc9f39a22b9362d4f7860db670321d4a438",
+    "bytes": 18339
+   }
+  },
+  {
+   "number": 43,
+   "slug": "popcorn",
+   "title": {
+    "pl": "Dlaczego popcorn strzela?",
+    "en": "Why does popcorn pop?",
+    "de": "Warum ploppt Popcorn?",
+    "es": "¿Por qué estallan las palomitas?"
+   },
+   "release_date": "2027-01-12",
+   "min_schema_version": 2,
+   "path": "043-popcorn.html",
+   "sha256": "db1d1517253fa50e2b590db91a194efc0b3a0413b0f11081259f78754fc6bdc4",
+   "bytes": 21646,
+   "icon": "popcorn.fill",
+   "en": {
+    "path": "043-popcorn.en.html",
+    "sha256": "6cd6adab5cb14013a945cd3047db39d3ee99ee4a832d763f3f69af83bd83e951",
+    "bytes": 21471
+   },
+   "tell": {
+    "pl": "Ziarno popcornu strzela, bo ma w środku kroplę wody zamkniętą w bardzo szczelnej łupinie.",
+    "en": "A popcorn kernel pops because it has a drop of water sealed inside an airtight hull.",
+    "de": "Ein Popcornkorn platzt, weil in ihm ein Tröpfchen Wasser in einer sehr dichten Schale eingeschlossen ist.",
+    "es": "El grano de maíz estalla porque lleva dentro una gota de agua encerrada en una cáscara muy hermética."
+   },
+   "de": {
+    "path": "043-popcorn.de.html",
+    "sha256": "dc5cc76dd4dd47977b17d324f329797f9e79063f79bf43c4877bfeb10eb8cb7c",
+    "bytes": 22055
+   },
+   "es": {
+    "path": "043-popcorn.es.html",
+    "sha256": "59040b73c357b11c863263187bc14310cf3078e3554a48152f5bd5c2d88a7acb",
+    "bytes": 22152
+   },
+   "cover": {
+    "path": "covers/043.png",
+    "sha256": "5e21d0b1f986275c46a643e177833c9cfa29a55fb3c3148872adcdf88af0c7aa",
+    "bytes": 5663
    }
   }
  ],

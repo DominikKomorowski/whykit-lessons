@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Why does a scratched QR code still work?</title>
+<script type="application/json" id="meta">{"number":41,"slug":"qr-code","title":{"pl":"Dlaczego porysowany kod QR dalej działa?","en":"Why does a scratched QR code still work?"},"release_date":"2027-01-10","icon":"qrcode","category":"Electronics","tell":"A QR code with the most spare data can still be read even when about 30% of its data is destroyed."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Close lesson">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Previous screen">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lesson #041 · Electronics</p>
+  <h1>Why does a scratched QR code still work?</h1>
+  <p>There's a QR code on a poster. It's scratched, has a stain in the middle and, to top it off, it's upside down. Your phone usually still reads it in a flash.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.8" aria-label="A QR code, and after a tap the same code turned round and stained"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Damage the code</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>What do you think?</h2>
+  <p>How does a phone read a code with a piece missing?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">It looks up the whole code on the internet</button>
+    <button class="opt" data-i="1">It guesses the missing squares from their neighbours</button>
+    <button class="opt" data-i="2">It works out the missing data from spare data in the code</button>
+  </div>
+  <p class="note guess-note" hidden>I'll remember your guess. We'll come back to it with the damaged code.</p>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-corners" hidden>
+  <h2>Three squares show which way is up</h2>
+  <p>Three corners of the code hold large squares. The phone looks for these first, because they look the same from every side.</p>
+  <p>The fourth corner has no such square. That's how the phone knows which way the code is turned. It then straightens the picture in its memory and only then starts reading.</p>
+  <div class="card"><canvas id="cv-corners" data-h="0.9" aria-label="A QR code turning around its centre, with the three large corner squares highlighted"></canvas></div>
+  <div class="center"><span class="readout" id="ro-corners">Turn: 0°</span></div>
+  <input type="range" id="sl-corners" min="0" max="360" step="15" value="0" aria-label="How far the code is turned, in degrees">
+  <div class="scale"><span>0°</span><span>180°</span><span>360°</span></div>
+  <p class="sub" id="tx-corners" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-bits" hidden>
+  <h2>Dark and light squares</h2>
+  <p>The rest of the code is a grid of little squares. Dark means one, light means zero. Eight of them are enough to store one letter.</p>
+  <p>A barcode stores data in one direction only. A QR code does it both across and down, so it holds far more, such as a whole web address.</p>
+  <div class="card"><canvas id="cv-bits" data-h="0.86" aria-label="Part of a QR code; after a tap, ones and zeros appear on the squares"></canvas></div>
+  <button class="chip" id="tg-bits" aria-pressed="false">Show ones and zeros</button>
+  <details><summary>Dig deeper: why are some squares flipped?</summary><div>
+  <p>A large patch of one colour confuses the camera. So the program that makes the code flips some squares using one of eight patterns. It notes the pattern's number next to the three big squares, so the phone can undo it.</p>
+  </div></details>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-damage" hidden>
+  <h2>Spare data for stains and scratches</h2>
+  <p>Besides the data itself, the code stores spare data: extra numbers calculated from it. When something is missing, the phone works it out from the rest.</p>
+  <p>A total on a receipt works in a similar way. If one price is smudged, you take the others away from the total and you know it.</p>
+  <p>The more spare data, the more can be destroyed. Whoever makes the code picks one of four levels. They can recover about 7%, 15%, 25% or 30% of the data.</p>
+  <div class="well guess-back" hidden data-ok="Your guess: “{typ}”. Right. The code holds spare data, which the phone uses to rebuild the missing parts." data-no="Your guess: “{typ}”. Not quite. The phone reads just the picture, without the internet, and it doesn't guess. The code holds spare data, from which it works out what's missing."></div>
+  <div class="card"><canvas id="cv-damage" data-h="1.02" aria-label="A QR code with a growing stain, and four levels of spare data that give up one after another"></canvas></div>
+  <div class="center"><span class="readout" id="ro-damage">Data destroyed: 0%</span></div>
+  <input type="range" id="sl-damage" min="0" max="40" step="1" value="0" aria-label="How much of the code's data is destroyed">
+  <div class="scale"><span>0%</span><span>20%</span><span>40%</span></div>
+  <p class="sub" id="tx-damage" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">The drawing is simplified. The code counts losses in blocks of 8 squares. If a stain even clips a block, the whole block is lost. The large corner squares must be visible too.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-link" hidden>
+  <h2>A code is often just an address</h2>
+  <p>Often the code holds nothing but an ordinary web address. The code doesn't know whether that site is safe. A scammer can stick their own code over the real one, on a parking meter for example.</p>
+  <p>So before you open the page, read the address your phone shows.</p>
+  <div class="card"><canvas id="cv-link" data-h="0.78" aria-label="A sticker with a fake code on a parking meter, and the addresses the phone shows"></canvas></div>
+  <button class="chip" id="tg-link" aria-pressed="false">Check the sticker</button>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Test yourself</h2>
+  <p>5 quick questions about QR codes. It takes about 2 minutes.</p>
+  <p class="sub">It's optional. You can skip straight to the fun fact.</p>
+  <button class="btn primary" id="quiz-start">Start</button>
+  <button class="btn" id="quiz-skip">Skip</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Question 1 of 5</p>
+  <h2>An upside-down code</h2>
+  <p>A waiter has put the card with the code down the wrong way round. Do you need to turn it?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">No, because the corner squares show which way is up</button>
+    <button class="opt">Yes, because a phone only reads a code from top to bottom</button>
+    <button class="opt">No, because the code looks the same from every side</button>
+  </div>
+  <div class="fb" hidden data-ok="Three squares and one corner without one show which way up the code is. The phone straightens it itself." data-no="The code doesn't look the same from every side. Three corners have squares and the fourth doesn't, so the phone knows which way is up."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Question 2 of 5</p>
+  <h2>A logo in the middle</h2>
+  <p>A company has stuck its logo in the middle of a code and the code still works. Why?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Because the middle of a code is always empty</button>
+    <button class="opt">Because the phone knows the company's logo</button>
+    <button class="opt">Because the covered data can be worked out from spare data</button>
+  </div>
+  <div class="fb" hidden data-ok="A logo covers some data, just like a stain. If there's enough spare data to make up for the loss, the code works." data-no="There's data in the middle of the code too. The logo covers it, and the phone rebuilds it from the spare data."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Question 3 of 5</p>
+  <h2>A smeared corner</h2>
+  <p>The stain is small, but it has covered almost all of a big corner square. The code doesn't work. Why?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">The square held the whole web address</button>
+    <button class="opt">The phone can't find the code and line it up</button>
+    <button class="opt">A small stain always destroys the spare data</button>
+  </div>
+  <div class="fb" hidden data-ok="The squares are there to find and line up the code. Without one of them, the phone may not even start reading." data-no="The big squares hold no data. They're markers the phone uses to find and line up the code."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Question 4 of 5</p>
+  <h2>Two posters</h2>
+  <p>One code has a little spare data, the other has a lot. Both lead to the same page. What can you see on the codes?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">The code with lots of spare data usually has more squares</button>
+    <button class="opt">The code with lots of spare data has more corner squares</button>
+    <button class="opt">Both codes must look exactly the same</button>
+  </div>
+  <div class="fb" hidden data-ok="Spare data has to be stored somewhere too, so the more there is, the more squares the code usually has." data-no="There are always three big squares. Spare data takes up room, so the code usually has more little squares."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Question 5 of 5</p>
+  <h2>A code on a parking meter</h2>
+  <p>Someone has stuck a code over another code on a parking meter. What should you do?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Scan it, because a phone won't open a bad site</button>
+    <button class="opt">Don't pay through it; use coins or an app instead</button>
+    <button class="opt">Scan it and pay if the site looks familiar</button>
+  </div>
+  <div class="fb" hidden data-ok="A sticker over a code is a common sign of a scam. The code itself doesn't check where it leads." data-no="A phone will open a bad site too, and a fake one can look real. If there's a sticker over the code, pay another way."></div>
+  <button class="btn primary next" disabled>Next</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>One last fun fact</h2>
+  <p>The QR code was invented in 1994 in Japan to count car parts in a factory faster. Its creator, Masahiro Hara, got the idea for the grid while playing go, a game with black and white stones.</p>
+  <button class="btn primary next">Next</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Done</h2>
+  <div id="end-score" data-hi="Full marks. Now you see more than dots in a code."></div>
+  <h3>Remember</h3>
+  <ul class="remember">
+    <li>Three corner squares tell the phone where the code is and which way up it is.</li>
+    <li>Dark and light squares are ones and zeros.</li>
+    <li>Spare data lets the phone work out what's damaged, even with about 30% of the data destroyed.</li>
+    <li>A covered big square does more harm than a stain in the middle.</li>
+    <li>The code doesn't check the site, so read the address before you open it.</li>
+  </ul>
+  <details><summary>Sources</summary><div class="note">
+    <p>How the code is built, corner squares, spare data levels (7, 15, 25, 30%), eight patterns, history: https://en.wikipedia.org/wiki/QR_code; https://www.qrcode.com/en/about/error_correction.html; https://www.thonky.com/qr-code-tutorial/mask-patterns</p>
+    <p>How missing data is worked out: https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction</p>
+    <p>Factory beginnings and the game of go: https://en.wikipedia.org/wiki/Masahiro_Hara; https://www.qrcode.com/en/history/</p>
+    <p>Stickers with fake codes on parking meters: https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information</p>
+  </div></details>
+  <button class="btn primary" id="finish">Back to Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+// prawdziwy kod QR (wersja 1, zapas H) z napisem HOWBIT
+const QR=["111111101100001111111","100000100001001000001","101110100100101011101","101110101011101011101","101110100011001011101","100000100001001000001","111111101010101111111","000000000111100000000","001011101001010001001","011001000011010001100","001001110111011011011","010110001111001000000","101010100110110011101","000000001011011100001","111111100001010100001","100000101111111110101","101110101110010101101","101110100010111101010","101110101111110011101","100000100100011100111","111111100011100010101"];
+const N=21, inEye=(r,c)=>(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);
+function qr(ctx,x,y,s,{eyes=C.ink,hide=null}={}){ ctx.fillStyle="#FFFFFF"; ctx.fill(rr(x-s*2,y-s*2,s*(N+4),s*(N+4),6)); for(let r=0;r<N;r++) for(let c=0;c<N;c++) if(QR[r][c]=="1"){ ctx.fillStyle=inEye(r,c)?eyes:C.ink; ctx.fillRect(x+c*s,y+r*s,s+.35,s+.35); } }
+// pola z danymi od środka na zewnątrz (bez dużych kwadratów): kolejność rosnącej plamy
+const DATA=[]; for(let r=0;r<N;r++) for(let c=0;c<N;c++) if(!(r<9&&c<9)&&!(r<9&&c>12)&&!(r>12&&c<9)) DATA.push([r,c,Math.hypot(r-13.5,c-13)+.9*Math.sin(r*1.7)*Math.cos(c*2.1)]); DATA.sort((a,b)=>a[2]-b[2]);
+
+flip("s-hook","cv-hook","tg-hook",["Damage the code","Start over"],"Tap to damage the code",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p); ctx.save(); ctx.translate(180,132); ctx.rotate(q*Math.PI*1.06); ctx.scale(.86,.86); qr(ctx,-94.5,-94.5,9); if(p>.3){ ctx.globalAlpha=clamp((p-.3)*2.5,0,1); ctx.fillStyle="#B4562F"; ctx.beginPath(); ctx.ellipse(20,24,32,22,.5,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(52,8,9,0,7); ctx.fill(); ctx.globalAlpha=1; } ctx.restore(); if(p>=1) text(ctx,"still works",338,268,{size:13,weight:800,align:"right",color:C.ok}); });
+
+slide("s-corners","cv-corners","corners","Swipe sideways: turn the code",(ctx,a)=>{ inset(ctx,8,8,344,308,16); ctx.save(); ctx.translate(180,150); ctx.rotate(a*Math.PI/180); qr(ctx,-73.5,-73.5,7,{eyes:C.accent}); ctx.strokeStyle=C.hot; ctx.lineWidth=2.5; ctx.setLineDash([5,4]); ctx.stroke(rr(24,24,50,50,6)); ctx.setLineDash([]); fat(ctx,0,-88,0,-118,C.ok,4); ctx.restore();
+  const t=a*Math.PI/180, x=180+132*Math.sin(t), y=150-132*Math.cos(t); text(ctx,"top",x,y,{size:12.5,weight:800,align:"center",color:C.ok}); text(ctx,"no square here",338,302,{size:12,weight:700,align:"right",color:C.hot}); ctx.strokeStyle=C.hot; ctx.lineWidth=2.5; ctx.setLineDash([4,3]); ctx.stroke(rr(202,296,12,12,3)); ctx.setLineDash([]);
+},a=>{ const z=a%360==0?0:Math.round(a/90)%4; return ["Turn: "+a+"°",a%360==0?"The code is upright. The square is missing bottom right.":a==180?"The code is upside down. The bare corner is now top left, so the phone knows to flip it.":"The squares look alike, and the bare corner shows which way is up.",z]; });
+
+flip("s-bits","cv-bits","tg-bits",["Show ones and zeros","Hide the digits"],"Tap to see ones and zeros",500,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const s=30; ctx.fillStyle="#FFFFFF"; ctx.fill(rr(24,24,312,252,6)); for(let r=0;r<8;r++) for(let c=0;c<10;c++){ const b=QR[r+9][c+9]=="1", x=30+c*s, y=30+r*s; ctx.fillStyle=b?C.ink:"#F4F5F7"; ctx.fillRect(x,y,s,s); ctx.strokeStyle="#D5D9DF"; ctx.lineWidth=.7; ctx.strokeRect(x,y,s,s); if(p>0){ ctx.globalAlpha=p; text(ctx,b?"1":"0",x+15,y+15,{size:15,weight:800,align:"center",color:b?"#FFFFFF":C.sub}); ctx.globalAlpha=1; } } if(p>0){ ctx.globalAlpha=p; ctx.strokeStyle=C.hot; ctx.lineWidth=3; ctx.strokeRect(30+4*s,30+2*s,2*s,4*s); ctx.globalAlpha=1; text(ctx,"8 squares: one letter's worth",180,289,{size:12.5,weight:800,align:"center",color:C.hot}); } });
+
+const LV=[7,15,25,30];
+slide("s-damage","cv-damage","damage","Swipe right: the stain grows",(ctx,v)=>{ inset(ctx,8,8,344,351,16); const s=9.6,x=79,y=36; qr(ctx,x,y,s); const n=Math.round(DATA.length*v/100*.75); ctx.fillStyle="#B4562F"; for(let i=0;i<n;i++) ctx.fill(rr(x+DATA[i][1]*s-1,y+DATA[i][0]*s-1,s+2.4,s+2.4,3));
+  text(ctx,"SPARE DATA",22,282,{size:12,weight:700,color:C.sub}); LV.forEach((l,i)=>{ const ok=v<=l, bx=22+i*81; emboss(ctx,rr(bx,296,73,46,8),ok?"#E3F1E8":"#F6DEDA",3); text(ctx,"≈ "+l+"%",bx+36.5,310,{size:13,weight:800,align:"center"}); text(ctx,ok?"works":"fails",bx+36.5,328,{size:12,weight:700,align:"center",color:ok?C.ok:C.bad}); });
+},v=>{ const k=LV.filter(l=>v<=l).length; return ["Data destroyed: "+v+"%",v==0?"The whole code is readable. The spare data is there for a rainy day.":k==4?"Small losses. Even the code with the least spare data will cope.":k>0?k==1?"Losses are mounting. Only the code with the most spare data will still cope.":"Losses are mounting. Only codes with more spare data will still cope.":"Too much is lost. No level of spare data is enough now.",k]; });
+
+flip("s-link","cv-link","tg-link",["Check the sticker","Start over"],"Tap to check the sticker",700,(ctx,p)=>{ inset(ctx,8,8,344,265,16); emboss(ctx,rr(24,22,132,236,12),"#5C7A99",4); text(ctx,"PARKING",90,44,{size:14,weight:800,align:"center",color:"#FFFFFF"}); qr(ctx,53,74,3.5); const q=smooth(p); ctx.save(); ctx.translate(92+q*4,112+q*92); ctx.rotate(.09+q*.2); qr(ctx,-36.75,-36.75,3.5,{eyes:p>.5?C.bad:C.ink}); ctx.restore();
+  const box=(y,a,b,ok)=>{ emboss(ctx,rr(172,y,166,58,10),"#F4F5F7",3); text(ctx,a,184,y+19,{size:12,weight:700,color:ok?C.ok:C.bad}); text(ctx,b,184,y+39,{size:13,weight:800}); }; if(p>.5){ box(72,"real code","parking.example",true); box(176,"sticker","parklng.example",false); text(ctx,"“l” instead of “i”",184,247,{size:12.5,weight:700,color:C.bad}); } else { emboss(ctx,rr(172,100,166,58,10),"#F4F5F7",3); text(ctx,"your phone shows",184,119,{size:12,color:C.sub}); text(ctx,"parklng.example",184,139,{size:13,weight:800}); } });
+
+K.start();
+</script>
+</body></html>

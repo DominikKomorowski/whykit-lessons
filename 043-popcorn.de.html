@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warum ploppt Popcorn?</title>
+<script type="application/json" id="meta">{"number":43,"slug":"popcorn","title":{"pl":"Dlaczego popcorn strzela?","en":"Why does popcorn pop?","de":"Warum ploppt Popcorn?"},"release_date":"2027-01-12","icon":"popcorn.fill","category":"Küche","tell":"Ein Popcornkorn platzt, weil in ihm ein Tröpfchen Wasser in einer sehr dichten Schale eingeschlossen ist."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Lektion schließen">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Vorheriger Bildschirm">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lektion #043 · Küche</p>
+  <h1>Warum ploppt Popcorn?</h1>
+  <p>Ein hartes Körnchen liegt auf dem heißen Topfboden. Erst passiert nichts. Dann ein Knall, und an seiner Stelle hüpft eine weiße, fluffige Wolke, viele Male größer als das Korn.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Maiskorn im Topf, nach dem Antippen ploppt es und wird zu fluffigem Popcorn"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Korn erhitzen</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Was meinst du?</h2>
+  <p>Was sprengt das Korn von innen?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">Luft, die durch Poren in der Schale eindringt</button>
+    <button class="opt" data-i="1">Dampf aus Wasser, das im Korn gefangen ist</button>
+    <button class="opt" data-i="2">Öl, das hineinzieht und von innen drückt</button>
+  </div>
+  <p class="note guess-note" hidden>Ich merke mir deinen Tipp. Wir kommen gleich darauf zurück.</p>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-inside" hidden>
+  <h2>Ein kleiner Schnellkochtopf</h2>
+  <p>Ein Popcornkorn hat drei wichtige Teile: eine harte, dichte Schale, Stärke und ein bisschen Wasser. Stärke ist derselbe weiße Stoff, der in Mehl und Kartoffeln steckt. Wasser macht etwa 14 % des Korngewichts aus.</p>
+  <p>Wird das Korn heiß, will das Wasser zu Dampf werden. Er kann aber nirgendwohin, also steigt der Druck, wie im Schnellkochtopf.</p>
+  <div class="well guess-back" hidden data-ok="Dein Tipp: „{typ}“. Richtig. Im Korn steckt ein bisschen Wasser. Es wird zu Dampf, und die dichte Schale lässt ihn nicht raus." data-no="Dein Tipp: „{typ}“. Leider nicht. Die Schale ist dicht: Luft und Öl kommen nicht hinein. Gesprengt wird sie vom Dampf aus dem bisschen Wasser im Inneren."></div>
+  <div class="card"><canvas id="cv-inside" data-h="0.8" aria-label="Querschnitt durch ein Korn: Schale, Stärke und Wasser"></canvas></div>
+  <button class="chip" id="tg-inside" aria-pressed="false">Korn aufschneiden</button>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Knall bei 180 °C</h2>
+  <p>Innen wird es immer heißer, die Stärke wird weich und zu einer zähen Masse. Die Schale hält noch.</p>
+  <p>Bei etwa 180 °C ist der Druck rund neunmal so hoch wie in der Luft um uns herum. Die Schale reißt, und alles geschieht im Bruchteil einer Sekunde.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.96" aria-label="Korn, Thermometer und Druckmesser: Bei etwa 180 °C reißt die Schale"></canvas></div>
+  <div class="center"><span class="readout" id="ro-heat">Korn: 20 °C</span></div>
+  <input type="range" id="sl-heat" min="20" max="200" step="5" value="20" aria-label="Temperatur des Korns">
+  <div class="scale"><span>20 °C</span><span>110 °C</span><span>200 °C</span></div>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Schematische Darstellung. Körner sind verschieden, deshalb platzen nicht alle gleichzeitig.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-foam" hidden>
+  <h2>Schaum, der im Flug erstarrt</h2>
+  <p>Reißt die Schale, fällt der Druck schlagartig. Der Dampf dehnt sich plötzlich aus und bläht die weiche Stärke zu Tausenden winziger Bläschen auf.</p>
+  <p>Der Schaum kühlt sofort ab und wird fest. Darum ist Popcorn leicht und braucht einige Dutzend Mal mehr Platz als das Korn.</p>
+  <p>Popcorn bleibt knusprig, solange es trocken ist. Der Dampf vom Ploppen sollte also aus dem Topf entweichen können.</p>
+  <div class="card"><canvas id="cv-foam" data-h="0.8" aria-label="Weiche Stärke unter Druck und dieselbe Stärke, zu Schaum aufgebläht"></canvas></div>
+  <button class="chip" id="tg-foam" aria-pressed="false">Schale sprengen</button>
+  <details><summary>Mehr dazu: Woher kommt das Geräusch?</summary><div>
+  <p>Forschende haben ein Korn gleichzeitig mit Hochgeschwindigkeitskamera und Mikrofon aufgenommen. Das „Plopp“ hört man nicht, wenn die Schale reißt, sondern kurz danach, wenn der Dampf plötzlich aus den Bläschen entweicht. So ähnlich knallt auch ein Sektkorken.</p>
+  </div></details>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-water" hidden>
+  <h2>Zu trocken, zu feucht</h2>
+  <p>Ein gutes Korn hat etwa 13–14 % Wasser. Ist es weniger, fehlt Dampf und das Korn bleibt am Boden liegen. Ist es viel mehr, wird das Popcorn kompakt und härter.</p>
+  <p>Bewahre die Körner in einem verschlossenen Glas auf, damit sie nicht austrocknen. Ein Korn kann auch versagen, wenn die Schale gerissen ist: Der Dampf entweicht durch den Spalt, und das Korn ploppt nur schwach oder gar nicht.</p>
+  <div class="card"><canvas id="cv-water" data-h="0.86" aria-label="Topf mit Körnern: Je nach Wassergehalt platzen mehr oder weniger"></canvas></div>
+  <div class="center"><span class="readout" id="ro-water">Wasser: 14%</span></div>
+  <input type="range" id="sl-water" min="6" max="22" step="1" value="14" aria-label="Wie viel Wasser im Korn ist">
+  <div class="scale"><span>6%</span><span>14%</span><span>22%</span></div>
+  <p class="sub" id="tx-water" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Die Zeichnung zeigt das Prinzip. Wie viele Körner genau platzen, hängt von Sorte und Topf ab.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Teste dich</h2>
+  <p>5 kurze Fragen zu Popcorn. Das dauert etwa 2 Minuten.</p>
+  <p class="sub">Das ist freiwillig. Du kannst auch gleich zum Fun Fact springen.</p>
+  <button class="btn primary" id="quiz-start">Los geht’s</button>
+  <button class="btn" id="quiz-skip">Überspringen</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Frage 1 von 5</p>
+  <h2>Offene Tüte</h2>
+  <p>Körner lagen ein Jahr in einer offenen Tüte neben der Heizung. Die meisten ploppen nicht. Warum?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Sie sind ausgetrocknet, für Dampf fehlt Wasser</button>
+    <button class="opt">Die Schalen sind weich geworden und lassen Fett durch</button>
+    <button class="opt">Die Stärke hat sich inzwischen in Zucker verwandelt</button>
+  </div>
+  <div class="fb" hidden data-ok="Ohne Wasser kein Dampf, und ohne Dampf kein Druck." data-no="Die trockene Luft hat den Körnern das Wasser entzogen. Als Dampf hätte es die Schale sprengen sollen."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Frage 2 von 5</p>
+  <h2>Angeritztes Korn</h2>
+  <p>Jemand hat die Schale eines Korns mit dem Messer angeritzt und es in den heißen Topf geworfen. Was passiert?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Es platzt früher und heftiger als die anderen</button>
+    <button class="opt">Es platzt genauso, denn nur die Temperatur zählt</button>
+    <button class="opt">Es ploppt schwach oder gar nicht, weil Dampf entweicht</button>
+  </div>
+  <div class="fb" hidden data-ok="Der Dampf entweicht laufend durch den Spalt. Der Druck steigt zu wenig, also gibt es keinen oder nur einen müden Plopp." data-no="Zum Platzen braucht es Druck. Durch den Schnitt entweicht ein Teil des Dampfs, bevor sich genug Druck aufbauen kann."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Frage 3 von 5</p>
+  <h2>Zu kleine Flamme</h2>
+  <p>Der Topf steht auf sehr kleiner Stufe, die Körner erreichen nur 120 °C. Nichts ploppt. Warum?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Weil Dampf erst bei 180 °C entsteht</button>
+    <button class="opt">Weil der Druck noch zu klein ist, um die Schale zu sprengen</button>
+    <button class="opt">Weil die Schale erst bei 180 °C zu schmelzen beginnt</button>
+  </div>
+  <div class="fb" hidden data-ok="Die Schale hält viel aus. Erst bei etwa 180 °C ist der Druck groß genug, um sie zu sprengen." data-no="Dampf entsteht schon ab etwa 100 °C. Der Druck reicht aber noch nicht, um die Schale zu sprengen. Das passiert meist bei etwa 180 °C."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Frage 4 von 5</p>
+  <h2>Weiße Wolke</h2>
+  <p>Woraus besteht der weiße, fluffige Teil des Popcorns?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Aus Eiweiß, das wie beim Ei gerinnt</button>
+    <button class="opt">Aus Stärke, vom Dampf aufgebläht und erstarrt</button>
+    <button class="opt">Aus der gedehnten Schale des Korns</button>
+  </div>
+  <div class="fb" hidden data-ok="Die weiche Stärke wird zu Schaum und erstarrt gleich darauf." data-no="Im Korn steckt viel weniger Eiweiß als Stärke, und die Schale bleibt in Fetzen zurück. Der weiße Schaum ist vor allem erstarrte Stärke."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Frage 5 von 5</p>
+  <h2>Der Deckel</h2>
+  <p>Warum sollte man den Deckel leicht öffnen, wenn die Körner schon ploppen?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Damit der Druck im Topf den Deckel nicht wegschleudert</button>
+    <button class="opt">Damit kühle Luft hineinkommt und das Popcorn aufgeht</button>
+    <button class="opt">Damit der Dampf rauskann und das Popcorn nicht weich wird</button>
+  </div>
+  <div class="fb" hidden data-ok="Jeder Plopp setzt Dampf frei. Bleibt er im Topf, saugt ihn das fertige Popcorn auf und ist nicht mehr knusprig." data-no="Ein normaler Deckel ist nicht dicht. Es geht um den Dampf vom Ploppen: Bleibt er im Topf, wird das Popcorn weich."></div>
+  <button class="btn primary next" disabled>Weiter</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Zum Schluss ein Fun Fact</h2>
+  <p>Popcorn ist uralt. In Peru wurden Reste von gepufftem Mais gefunden, die etwa 6700 Jahre alt sind. Damals gab es dort noch nicht einmal Tontöpfe.</p>
+  <button class="btn primary next">Weiter</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Geschafft</h2>
+  <div id="end-score" data-hi="Alles richtig. Jetzt ergibt jeder Knall im Topf Sinn."></div>
+  <h3>Merk dir</h3>
+  <ul class="remember">
+    <li>Im Korn stecken ein bisschen Wasser, Stärke und eine sehr dichte Schale.</li>
+    <li>Das Wasser wird zu Dampf, und der Druck steigt wie im Schnellkochtopf.</li>
+    <li>Bei etwa 180 °C reißt die Schale, und der Dampf bläht die weiche Stärke zu Schaum auf.</li>
+    <li>Zu trockene oder gerissene Körner ploppen schwach oder gar nicht, weil sich nicht genug Druck aufbaut.</li>
+  </ul>
+  <details><summary>Quellen</summary><div class="note">
+    <p>Aufbau des Korns, 14 % Wasser, 180 °C, Druck etwa 930 kPa, Stärkeschaum, Körner, die nicht platzen: https://en.wikipedia.org/wiki/Popcorn</p>
+    <p>Platztemperatur und mit Hochgeschwindigkeitskamera aufgenommenes Geräusch (Virot und Ponomarenko, 2015): https://royalsocietypublishing.org/doi/10.1098/rsif.2014.1247; https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/</p>
+    <p>Gerissene Schale und Ploppen: https://www.scientificamerican.com/article/explore-the-pop-in-popcorn</p>
+    <p>Das älteste Popcorn aus Peru, etwa 6700 Jahre alt: https://www.smithsonianmag.com/smithsonian-institution/ancient-popcorn-unearthed-in-peru-81304339/; https://insider.si.edu/2012/01/ancient-popcorn-discovered-in-peru/</p>
+    <p>Leicht geöffneter Deckel: https://www.popcorn.org/All-About-Popcorn/FAQs</p>
+  </div></details>
+  <button class="btn primary" id="finish">Zurück zu Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const HULL="#D98A1F", STARCH="#F7E7B4", WAT="#5A9BD8", FLUFF="#FFF6DC";
+let seed=9; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; }; const RN=Array.from({length:90},()=>[rnd(),rnd(),rnd()]);
+function kernelPath(x,y,s){ const k=new Path2D(); k.moveTo(x,y+s*1.15); k.bezierCurveTo(x-s*.55,y+s*.9,x-s*1.1,y+s*.1,x-s*.9,y-s*.55); k.bezierCurveTo(x-s*.6,y-s*1.05,x+s*.6,y-s*1.05,x+s*.9,y-s*.55); k.bezierCurveTo(x+s*1.1,y+s*.1,x+s*.55,y+s*.9,x,y+s*1.15); k.closePath(); return k; }
+function kernel(ctx,x,y,s,col=HULL){ emboss(ctx,kernelPath(x,y,s),col,Math.max(1.5,s*.08)); ctx.fillStyle="rgba(255,255,255,.35)"; ctx.beginPath(); ctx.ellipse(x-s*.35,y-s*.4,s*.18,s*.28,.4,0,7); ctx.fill(); }
+const PUFF=[[0,-.55,.62],[-.62,-.2,.55],[.62,-.25,.56],[-.35,.42,.52],[.4,.4,.5],[0,.02,.66]];
+function fluff(ctx,x,y,s){ ctx.save(); ctx.shadowColor="rgba(120,90,30,.35)"; ctx.shadowBlur=5; ctx.shadowOffsetY=2; for(const [a,b,r] of PUFF){ ctx.beginPath(); ctx.arc(x+a*s,y+b*s,r*s,0,7); ctx.fillStyle=FLUFF; ctx.fill(); } ctx.restore(); ctx.strokeStyle="rgba(200,165,90,.55)"; ctx.lineWidth=1.3; for(const [a,b,r] of PUFF){ ctx.beginPath(); ctx.arc(x+a*s,y+b*s,r*s*.62,.3,2.3); ctx.stroke(); } ctx.fillStyle=HULL; ctx.beginPath(); ctx.ellipse(x+s*.1,y+s*.72,s*.26,s*.12,.2,0,7); ctx.fill(); }
+
+flip("s-hook","cv-hook","tg-hook",["Korn erhitzen","Von vorn"],"Tippe, um das Korn zu erhitzen",1700,(ctx,p)=>{ inset(ctx,8,8,344,243,16); emboss(ctx,rr(70,196,220,16,6),"#6B7583",3); ctx.fillStyle="#6B7583"; ctx.fill(rr(70,120,10,84,4)); ctx.fill(rr(280,120,10,84,4)); if(p>0) for(let i=0;i<7;i++){ const x=100+i*27,h=12+6*Math.sin(i*2+p*30); ctx.fillStyle="#E0762F"; ctx.beginPath(); ctx.moveTo(x-7,238); ctx.quadraticCurveTo(x,238-h*2,x+7,238); ctx.fill(); }
+  if(p<.62) kernel(ctx,180+(p>.3?Math.sin(p*160)*2:0),178,15); else { const t=clamp((p-.62)/.38,0,1), y=178-Math.sin(t*Math.PI*.8)*92; fluff(ctx,180,y-12,lerp(16,34,Math.min(1,t*4))); if(t<.6) text(ctx,"PLOPP!",256,70,{size:22,weight:800,align:"center",color:C.hot}); } });
+
+function cut(ctx,x,y,s,{hot=0,crack=false}={}){ const k=kernelPath(x,y,s); ctx.fillStyle=HULL; ctx.fill(k); ctx.save(); ctx.clip(k); const inn=kernelPath(x,y,s*.88); ctx.fillStyle=STARCH; ctx.fill(inn); if(hot>0){ ctx.fillStyle=`rgba(226,120,50,${.34*hot})`; ctx.fill(inn); } ctx.restore(); }
+flip("s-inside","cv-inside","tg-inside",["Aufschneiden","Schließen"],"Tippe, um hineinzuschauen",600,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const x=136,y=132,s=88; if(p<=0){ kernel(ctx,x,y,s); return; } ctx.globalAlpha=1; cut(ctx,x,y,s); for(let i=0;i<34;i++){ const [a,b]=RN[i], px=x+(a-.5)*s*1.35, py=y-s*.62+b*s*1.3; if(Math.abs(px-x)>s*.72*(1-Math.max(0,(py-y)/s)*.8)) continue; ctx.beginPath(); ctx.arc(px,py,3.2,0,7); ctx.fillStyle=WAT; ctx.fill(); }
+  if(p<1){ ctx.globalAlpha=1-p; kernel(ctx,x,y,s); ctx.globalAlpha=1; } else { callout(ctx,"Schale",290,58,x+s*.86,y-s*.5); callout(ctx,"Stärke",290,128,x+s*.5,y+4); text(ctx,"Wasser (≈14%)",282,206,{size:12.5,weight:700,align:"center"}); ctx.beginPath(); ctx.arc(226,206,5,0,7); ctx.fillStyle=WAT; ctx.fill(); } });
+
+// ciśnienie pary nasyconej w barach (przybliżone), do 180 °C
+const pres=t=>t<100?1:Math.min(9.5,Math.pow(t/100,3.9));
+slide("s-heat","cv-heat","heat","Wisch nach rechts: Korn erhitzen",(ctx,t)=>{ inset(ctx,8,8,344,329,16); const pop=t>=180, h=clamp((t-60)/120,0,1), x=128, y=150; const P=pop?1:pres(t);
+  if(pop){ fluff(ctx,x,y,66); for(let i=0;i<10;i++){ const a=i*.628+.2; ctx.strokeStyle="rgba(150,165,185,.8)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x+88*Math.cos(a),y+88*Math.sin(a)); ctx.lineTo(x+102*Math.cos(a),y+102*Math.sin(a)); ctx.stroke(); } }
+  else { cut(ctx,x,y,68,{hot:h}); const n=Math.round(22*h); for(let i=0;i<30;i++){ const [a,b]=RN[i+30], px=x+(a-.5)*82, py=y-40+b*70; ctx.beginPath(); if(i<n){ ctx.arc(px,py,2.5+3.5*h,0,7); ctx.strokeStyle="#8FA8C4"; ctx.lineWidth=1.6; ctx.stroke(); } else { ctx.arc(px,py,3,0,7); ctx.fillStyle=WAT; ctx.fill(); } }
+    if(t>100){ const L=8+h*20; for(const a of [-2.6,-1.57,-.54,.54,2.6]) fat(ctx,x+40*Math.cos(a),y+40*Math.sin(a),x+(40+L)*Math.cos(a),y+(40+L)*Math.sin(a),C.bad,1.5+h*2.5); } }
+  text(ctx,"Druck",290,46,{size:12,weight:700,align:"center",color:C.sub}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(278,62,24,184,8)); const hh=Math.max(14,184*P/10); ctx.fillStyle=pop?C.sub:P>7?C.bad:P>3?C.hot:C.accent; ctx.fill(rr(278,246-hh,24,hh,8)); text(ctx,pop?"gefallen":"×"+P.toFixed(1).replace(".",",").replace(",0",""),290,264,{size:14,weight:800,align:"center"});
+  text(ctx,pop?"PLOPP!":t<100?"Stille":t<150?"Wasser wird zu Dampf":"Stärke ist weich",180,308,{size:14,weight:800,align:"center",color:pop?C.hot:C.ink});
+},t=>{ const z=t<100?0:t<150?1:t<180?2:3; return ["Korn: "+t+" °C",["Das Wasser sitzt in der Stärke, nichts passiert.","Das Wasser wird zu Dampf, doch die Schale lässt ihn nicht raus. Der Druck steigt.","Die Stärke ist weich, der Druck mehrmals so hoch wie außen. Die Schale hält kaum noch.","Die Schale ist gerissen. Der Dampf hat die Stärke aufgebläht."][z],z]; });
+
+flip("s-foam","cv-foam","tg-foam",["Schale sprengen","Von vorn"],"Tippe, um die Schale zu sprengen",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p), R=lerp(46,106,q); ctx.fillStyle=STARCH; const b=new Path2D(); b.arc(180,132,R,0,7); emboss(ctx,b,p>0?FLUFF:STARCH,4); ctx.save(); ctx.clip(b);
+  for(let i=0;i<70;i++){ const [a,c,d]=RN[i], rr0=Math.sqrt(a)*.92, an=c*6.283, r=lerp(1.6,6+d*9,q); ctx.beginPath(); ctx.arc(180+rr0*R*Math.cos(an),132+rr0*R*Math.sin(an),r,0,7); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill(); ctx.strokeStyle="rgba(200,160,80,.8)"; ctx.lineWidth=1.2; ctx.stroke(); } ctx.restore(); if(p<.15){ ctx.strokeStyle=HULL; ctx.lineWidth=7; ctx.beginPath(); ctx.arc(180,132,49,0,7); ctx.stroke(); } else { ctx.strokeStyle=HULL; ctx.lineWidth=7; for(const a of [.4,2.2,4.1]){ ctx.beginPath(); ctx.arc(180,132,R+4,a,a+.35); ctx.stroke(); } }
+  text(ctx,p<.15?"weiche Stärke, hoher Druck":p<1?"Dampf bläst Bläschen…":"Schaum ist fest",180,260,{size:13.5,weight:800,align:"center"}); });
+
+const share=w=>w<=14?clamp((w-6)/7,0,1)**1.3:clamp(1-(w-14)/16,.4,1);
+slide("s-water","cv-water","water","Wisch seitwärts: Wassermenge ändern",(ctx,w)=>{ inset(ctx,8,8,344,293,16); const n=Math.round(19*share(w)), sz=w>14?lerp(15,10,(w-14)/8):lerp(11,15,clamp((w-8)/6,0,1)); emboss(ctx,rr(28,238,304,14,6),"#6B7583",3); ctx.fillStyle="#6B7583"; ctx.fill(rr(28,60,9,186,4)); ctx.fill(rr(323,60,9,186,4));
+  for(let i=0;i<20;i++){ const x=58+(i%7)*38+(Math.floor(i/7)%2)*14, y=222-Math.floor(i/7)*46; ((i*7)%20)<n?fluff(ctx,x,y-6,sz):kernel(ctx,x,y+4,9); }
+  text(ctx,w<13?"zu trocken":w<=15?"genau richtig":"zu feucht",180,34,{size:15,weight:800,align:"center",color:w<13||w>15?C.bad:C.ok}); text(ctx,"geploppt: "+n+" von 20",180,276,{size:13,weight:800,align:"center"});
+},w=>{ const z=w<13?0:w<=15?1:2; return ["Wasser: "+w+"%",["Zu wenig Dampf. Viele Körner bleiben am Boden.","Genug Dampf, um die Schale zu sprengen und die Stärke schön aufzublähen.","Das Popcorn wird kleiner, kompakt und härter."][z],z]; });
+
+K.start();
+</script>
+</body></html>

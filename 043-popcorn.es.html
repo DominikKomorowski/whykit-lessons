@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Por qué estallan las palomitas?</title>
+<script type="application/json" id="meta">{"number":43,"slug":"popcorn","title":{"pl":"Dlaczego popcorn strzela?","en":"Why does popcorn pop?","es":"¿Por qué estallan las palomitas?"},"release_date":"2027-01-12","icon":"popcorn.fill","category":"Cocina","tell":"El grano de maíz estalla porque lleva dentro una gota de agua encerrada en una cáscara muy hermética."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #043 · Cocina</p>
+  <h1>¿Por qué estallan las palomitas?</h1>
+  <p>Un granito duro descansa en el fondo caliente de la olla. Durante un rato, nada. De pronto, un estallido, y en su lugar salta una nube blanca y esponjosa, muchas veces más grande que el grano.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.72" aria-label="Un grano de maíz en la olla; al tocarlo estalla y se convierte en una palomita esponjosa"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Calienta el grano</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿Qué revienta el grano desde dentro?</p>
+  <div id="q-guess" data-correct="1">
+    <button class="opt" data-i="0">El aire que entra por los poros de la cáscara</button>
+    <button class="opt" data-i="1">El vapor del agua atrapada en el grano</button>
+    <button class="opt" data-i="2">El aceite que se cuela dentro y empuja</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella enseguida.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-inside" hidden>
+  <h2>Una mini olla a presión</h2>
+  <p>El grano tiene tres partes importantes: una cáscara dura y hermética, almidón y un poco de agua. El almidón es la misma sustancia blanca que hay en la harina y las patatas. El agua es en torno al 14 % del peso del grano.</p>
+  <p>Al calentarse el grano, el agua quiere convertirse en vapor. Pero no tiene por dónde escapar, así que la presión sube, como en una olla a presión.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. El grano tiene un poco de agua. Se convierte en vapor y la cáscara hermética no lo deja salir." data-no="Tu respuesta: «{typ}». No es eso. La cáscara es hermética: ni el aire ni el aceite entran. La revienta el vapor del poquito de agua que hay dentro."></div>
+  <div class="card"><canvas id="cv-inside" data-h="0.8" aria-label="Corte de un grano: cáscara, almidón y agua"></canvas></div>
+  <button class="chip" id="tg-inside" aria-pressed="false">Corta el grano</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-heat" hidden>
+  <h2>Estalla a 180 °C</h2>
+  <p>Dentro hace cada vez más calor y el almidón se ablanda hasta formar una masa espesa. La cáscara aún aguanta.</p>
+  <p>A unos 180 °C la presión ya es unas nueve veces mayor que la del aire que nos rodea. La cáscara se rompe y todo ocurre en una fracción de segundo.</p>
+  <div class="card"><canvas id="cv-heat" data-h="0.96" aria-label="Grano, termómetro y medidor de presión: a unos 180 °C la cáscara se rompe"></canvas></div>
+  <div class="center"><span class="readout" id="ro-heat">Grano: 20 °C</span></div>
+  <input type="range" id="sl-heat" min="20" max="200" step="5" value="20" aria-label="Temperatura del grano">
+  <div class="scale"><span>20 °C</span><span>110 °C</span><span>200 °C</span></div>
+  <p class="sub" id="tx-heat" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Dibujo orientativo. Los granos no son iguales, así que no estallan todos a la vez.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-foam" hidden>
+  <h2>Una espuma que se endurece en el aire</h2>
+  <p>Cuando la cáscara se rompe, la presión cae de golpe. El vapor se expande al instante e hincha el almidón blando en miles de burbujitas.</p>
+  <p>La espuma se enfría y se endurece enseguida. Por eso las palomitas son ligeras y ocupan decenas de veces más que el grano.</p>
+  <p>Las palomitas crujen mientras están secas. Así que el vapor de los estallidos debe poder salir de la olla.</p>
+  <div class="card"><canvas id="cv-foam" data-h="0.8" aria-label="Almidón blando a presión y ese mismo almidón hinchado como espuma"></canvas></div>
+  <button class="chip" id="tg-foam" aria-pressed="false">Revienta la cáscara</button>
+  <details><summary>Más a fondo: ¿de dónde sale el ruido?</summary><div>
+  <p>Unos investigadores grabaron un grano con una cámara rápida y un micrófono a la vez. El «pop» no se oye cuando se rompe la cáscara, sino un instante después, cuando el vapor escapa de golpe de las burbujas. Algo parecido pasa con el corcho del cava.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-water" hidden>
+  <h2>Muy secos, muy húmedos</h2>
+  <p>Un buen grano tiene en torno al 13–14 % de agua. Con menos, falta vapor y el grano se queda en el fondo. Con mucha más, las palomitas salen apelmazadas y más duras.</p>
+  <p>Guarda los granos en un tarro cerrado para que no se sequen. Un grano también puede fallar si tiene la cáscara rajada: el vapor se escapa por la grieta y estalla flojo o ni estalla.</p>
+  <div class="card"><canvas id="cv-water" data-h="0.86" aria-label="Olla con granos: según el agua que tengan, estallan más o menos"></canvas></div>
+  <div class="center"><span class="readout" id="ro-water">Agua: 14%</span></div>
+  <input type="range" id="sl-water" min="6" max="22" step="1" value="14" aria-label="Cuánta agua hay en el grano">
+  <div class="scale"><span>6%</span><span>14%</span><span>22%</span></div>
+  <p class="sub" id="tx-water" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">El dibujo muestra la idea. El número exacto de estallidos depende de la variedad y de la olla.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre las palomitas. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Una bolsa abierta</h2>
+  <p>Unos granos pasaron un año en una bolsa abierta junto al radiador. La mayoría no estalla. ¿Por qué?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Se han secado y les falta agua para hacer vapor</button>
+    <button class="opt">Las cáscaras se han ablandado y dejan pasar la grasa</button>
+    <button class="opt">El almidón ha tenido tiempo de convertirse en azúcar</button>
+  </div>
+  <div class="fb" hidden data-ok="Sin agua no hay vapor, y sin vapor no hay presión." data-no="El aire seco se llevó el agua de los granos. Era ella, convertida en vapor, la que debía reventar la cáscara."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Un grano con un corte</h2>
+  <p>Alguien ha hecho un corte en la cáscara con un cuchillo y ha echado el grano a la olla caliente. ¿Qué pasará?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Estallará antes y más fuerte que los demás</button>
+    <button class="opt">Estallará igual, porque solo cuenta la temperatura</button>
+    <button class="opt">Estallará flojo o nada, porque el vapor se escapará</button>
+  </div>
+  <div class="fb" hidden data-ok="El vapor sale por la grieta según se forma. La presión sube poco, así que no hay estallido o es muy flojo." data-no="Para estallar hace falta presión. Por el corte se escapa parte del vapor antes de que la presión suba."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Fuego muy bajo</h2>
+  <p>La olla está a fuego muy bajo y los granos solo llegan a 120 °C. No estalla ninguno. ¿Por qué?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Porque el vapor solo se forma a 180 °C</button>
+    <button class="opt">Porque la presión aún no basta para romper la cáscara</button>
+    <button class="opt">Porque la cáscara empieza a derretirse a 180 °C</button>
+  </div>
+  <div class="fb" hidden data-ok="La cáscara aguanta mucho. Solo a unos 180 °C la presión es suficiente para romperla." data-no="El vapor se forma desde unos 100 °C. Pero la presión aún no basta para romper la cáscara. Eso suele pasar a unos 180 °C."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>Una nube blanca</h2>
+  <p>¿De qué está hecha la parte blanca y esponjosa de la palomita?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">De proteína que cuaja, como en un huevo</button>
+    <button class="opt">De almidón hinchado por el vapor y solidificado</button>
+    <button class="opt">De la cáscara estirada del grano</button>
+  </div>
+  <div class="fb" hidden data-ok="El almidón blando se convierte en espuma y enseguida se endurece." data-no="En el grano hay mucha menos proteína que almidón, y la cáscara queda en pedazos. La espuma blanca es sobre todo almidón solidificado."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>La tapa</h2>
+  <p>¿Por qué conviene dejar la tapa un poco abierta cuando los granos ya están estallando?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Para que la presión de la olla no lance la tapa</button>
+    <button class="opt">Para que entre aire frío y las palomitas se hinchen</button>
+    <button class="opt">Para que salga el vapor y las palomitas no se ablanden</button>
+  </div>
+  <div class="fb" hidden data-ok="Cada estallido suelta vapor. Si se queda en la olla, las palomitas lo absorben y dejan de crujir." data-no="Una tapa normal no es hermética. La cuestión es el vapor de los estallidos: si se queda en la olla, las palomitas se ablandan."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>Las palomitas son antiquísimas. En Perú se han hallado restos de palomitas de hace unos 6700 años. Entonces allí ni siquiera había aún ollas de barro.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ahora cada estallido en la olla tiene sentido."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>En el grano hay un poco de agua, almidón y una cáscara muy hermética.</li>
+    <li>El agua se convierte en vapor y la presión sube como en una olla a presión.</li>
+    <li>A unos 180 °C la cáscara se rompe y el vapor hincha el almidón blando hasta hacerlo espuma.</li>
+    <li>Los granos muy secos o rajados estallan flojo o nada, porque no acumulan suficiente presión.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Estructura del grano, 14 % de agua, 180 °C, presión de unos 930 kPa, espuma de almidón, granos que no estallan: https://en.wikipedia.org/wiki/Popcorn</p>
+    <p>Temperatura del estallido y sonido grabado con cámara rápida (Virot y Ponomarenko, 2015): https://royalsocietypublishing.org/doi/10.1098/rsif.2014.1247; https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/</p>
+    <p>Cáscara rajada y estallido: https://www.scientificamerican.com/article/explore-the-pop-in-popcorn</p>
+    <p>Las palomitas más antiguas, de Perú, de hace unos 6700 años: https://www.smithsonianmag.com/smithsonian-institution/ancient-popcorn-unearthed-in-peru-81304339/; https://insider.si.edu/2012/01/ancient-popcorn-discovered-in-peru/</p>
+    <p>La tapa entreabierta: https://www.popcorn.org/All-About-Popcorn/FAQs</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const HULL="#D98A1F", STARCH="#F7E7B4", WAT="#5A9BD8", FLUFF="#FFF6DC";
+let seed=9; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; }; const RN=Array.from({length:90},()=>[rnd(),rnd(),rnd()]);
+function kernelPath(x,y,s){ const k=new Path2D(); k.moveTo(x,y+s*1.15); k.bezierCurveTo(x-s*.55,y+s*.9,x-s*1.1,y+s*.1,x-s*.9,y-s*.55); k.bezierCurveTo(x-s*.6,y-s*1.05,x+s*.6,y-s*1.05,x+s*.9,y-s*.55); k.bezierCurveTo(x+s*1.1,y+s*.1,x+s*.55,y+s*.9,x,y+s*1.15); k.closePath(); return k; }
+function kernel(ctx,x,y,s,col=HULL){ emboss(ctx,kernelPath(x,y,s),col,Math.max(1.5,s*.08)); ctx.fillStyle="rgba(255,255,255,.35)"; ctx.beginPath(); ctx.ellipse(x-s*.35,y-s*.4,s*.18,s*.28,.4,0,7); ctx.fill(); }
+const PUFF=[[0,-.55,.62],[-.62,-.2,.55],[.62,-.25,.56],[-.35,.42,.52],[.4,.4,.5],[0,.02,.66]];
+function fluff(ctx,x,y,s){ ctx.save(); ctx.shadowColor="rgba(120,90,30,.35)"; ctx.shadowBlur=5; ctx.shadowOffsetY=2; for(const [a,b,r] of PUFF){ ctx.beginPath(); ctx.arc(x+a*s,y+b*s,r*s,0,7); ctx.fillStyle=FLUFF; ctx.fill(); } ctx.restore(); ctx.strokeStyle="rgba(200,165,90,.55)"; ctx.lineWidth=1.3; for(const [a,b,r] of PUFF){ ctx.beginPath(); ctx.arc(x+a*s,y+b*s,r*s*.62,.3,2.3); ctx.stroke(); } ctx.fillStyle=HULL; ctx.beginPath(); ctx.ellipse(x+s*.1,y+s*.72,s*.26,s*.12,.2,0,7); ctx.fill(); }
+
+flip("s-hook","cv-hook","tg-hook",["Calienta el grano","Desde el principio"],"Toca para calentar el grano",1700,(ctx,p)=>{ inset(ctx,8,8,344,243,16); emboss(ctx,rr(70,196,220,16,6),"#6B7583",3); ctx.fillStyle="#6B7583"; ctx.fill(rr(70,120,10,84,4)); ctx.fill(rr(280,120,10,84,4)); if(p>0) for(let i=0;i<7;i++){ const x=100+i*27,h=12+6*Math.sin(i*2+p*30); ctx.fillStyle="#E0762F"; ctx.beginPath(); ctx.moveTo(x-7,238); ctx.quadraticCurveTo(x,238-h*2,x+7,238); ctx.fill(); }
+  if(p<.62) kernel(ctx,180+(p>.3?Math.sin(p*160)*2:0),178,15); else { const t=clamp((p-.62)/.38,0,1), y=178-Math.sin(t*Math.PI*.8)*92; fluff(ctx,180,y-12,lerp(16,34,Math.min(1,t*4))); if(t<.6) text(ctx,"¡POP!",256,70,{size:22,weight:800,align:"center",color:C.hot}); } });
+
+function cut(ctx,x,y,s,{hot=0,crack=false}={}){ const k=kernelPath(x,y,s); ctx.fillStyle=HULL; ctx.fill(k); ctx.save(); ctx.clip(k); const inn=kernelPath(x,y,s*.88); ctx.fillStyle=STARCH; ctx.fill(inn); if(hot>0){ ctx.fillStyle=`rgba(226,120,50,${.34*hot})`; ctx.fill(inn); } ctx.restore(); }
+flip("s-inside","cv-inside","tg-inside",["Corta el grano","Cierra el grano"],"Toca para ver el interior",600,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const x=136,y=132,s=88; if(p<=0){ kernel(ctx,x,y,s); return; } ctx.globalAlpha=1; cut(ctx,x,y,s); for(let i=0;i<34;i++){ const [a,b]=RN[i], px=x+(a-.5)*s*1.35, py=y-s*.62+b*s*1.3; if(Math.abs(px-x)>s*.72*(1-Math.max(0,(py-y)/s)*.8)) continue; ctx.beginPath(); ctx.arc(px,py,3.2,0,7); ctx.fillStyle=WAT; ctx.fill(); }
+  if(p<1){ ctx.globalAlpha=1-p; kernel(ctx,x,y,s); ctx.globalAlpha=1; } else { callout(ctx,"cáscara",290,58,x+s*.86,y-s*.5); callout(ctx,"almidón",290,128,x+s*.5,y+4); text(ctx,"agua (≈14%)",282,206,{size:12.5,weight:700,align:"center"}); ctx.beginPath(); ctx.arc(226,206,5,0,7); ctx.fillStyle=WAT; ctx.fill(); } });
+
+// ciśnienie pary nasyconej w barach (przybliżone), do 180 °C
+const pres=t=>t<100?1:Math.min(9.5,Math.pow(t/100,3.9));
+slide("s-heat","cv-heat","heat","Desliza a la derecha: calienta",(ctx,t)=>{ inset(ctx,8,8,344,329,16); const pop=t>=180, h=clamp((t-60)/120,0,1), x=128, y=150; const P=pop?1:pres(t);
+  if(pop){ fluff(ctx,x,y,66); for(let i=0;i<10;i++){ const a=i*.628+.2; ctx.strokeStyle="rgba(150,165,185,.8)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x+88*Math.cos(a),y+88*Math.sin(a)); ctx.lineTo(x+102*Math.cos(a),y+102*Math.sin(a)); ctx.stroke(); } }
+  else { cut(ctx,x,y,68,{hot:h}); const n=Math.round(22*h); for(let i=0;i<30;i++){ const [a,b]=RN[i+30], px=x+(a-.5)*82, py=y-40+b*70; ctx.beginPath(); if(i<n){ ctx.arc(px,py,2.5+3.5*h,0,7); ctx.strokeStyle="#8FA8C4"; ctx.lineWidth=1.6; ctx.stroke(); } else { ctx.arc(px,py,3,0,7); ctx.fillStyle=WAT; ctx.fill(); } }
+    if(t>100){ const L=8+h*20; for(const a of [-2.6,-1.57,-.54,.54,2.6]) fat(ctx,x+40*Math.cos(a),y+40*Math.sin(a),x+(40+L)*Math.cos(a),y+(40+L)*Math.sin(a),C.bad,1.5+h*2.5); } }
+  text(ctx,"presión",290,46,{size:12,weight:700,align:"center",color:C.sub}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(278,62,24,184,8)); const hh=Math.max(14,184*P/10); ctx.fillStyle=pop?C.sub:P>7?C.bad:P>3?C.hot:C.accent; ctx.fill(rr(278,246-hh,24,hh,8)); text(ctx,pop?"cayó":"×"+P.toFixed(1).replace(".",",").replace(",0",""),290,264,{size:14,weight:800,align:"center"});
+  text(ctx,pop?"¡POP!":t<100?"silencio":t<150?"el agua se hace vapor":"almidón blando",180,308,{size:14,weight:800,align:"center",color:pop?C.hot:C.ink});
+},t=>{ const z=t<100?0:t<150?1:t<180?2:3; return ["Grano: "+t+" °C",["El agua sigue en el almidón y no pasa nada.","El agua se hace vapor, pero la cáscara no lo deja salir. La presión sube.","El almidón está blando y la presión es varias veces la de fuera. La cáscara casi no aguanta.","La cáscara se ha roto. El vapor se ha expandido e hinchado el almidón."][z],z]; });
+
+flip("s-foam","cv-foam","tg-foam",["Revienta la cáscara","Desde el principio"],"Toca para reventar la cáscara",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p), R=lerp(46,106,q); ctx.fillStyle=STARCH; const b=new Path2D(); b.arc(180,132,R,0,7); emboss(ctx,b,p>0?FLUFF:STARCH,4); ctx.save(); ctx.clip(b);
+  for(let i=0;i<70;i++){ const [a,c,d]=RN[i], rr0=Math.sqrt(a)*.92, an=c*6.283, r=lerp(1.6,6+d*9,q); ctx.beginPath(); ctx.arc(180+rr0*R*Math.cos(an),132+rr0*R*Math.sin(an),r,0,7); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.fill(); ctx.strokeStyle="rgba(200,160,80,.8)"; ctx.lineWidth=1.2; ctx.stroke(); } ctx.restore(); if(p<.15){ ctx.strokeStyle=HULL; ctx.lineWidth=7; ctx.beginPath(); ctx.arc(180,132,49,0,7); ctx.stroke(); } else { ctx.strokeStyle=HULL; ctx.lineWidth=7; for(const a of [.4,2.2,4.1]){ ctx.beginPath(); ctx.arc(180,132,R+4,a,a+.35); ctx.stroke(); } }
+  text(ctx,p<.15?"almidón blando, gran presión":p<1?"el vapor hace burbujas…":"espuma sólida",180,260,{size:13.5,weight:800,align:"center"}); });
+
+const share=w=>w<=14?clamp((w-6)/7,0,1)**1.3:clamp(1-(w-14)/16,.4,1);
+slide("s-water","cv-water","water","Desliza de lado: cambia el agua",(ctx,w)=>{ inset(ctx,8,8,344,293,16); const n=Math.round(19*share(w)), sz=w>14?lerp(15,10,(w-14)/8):lerp(11,15,clamp((w-8)/6,0,1)); emboss(ctx,rr(28,238,304,14,6),"#6B7583",3); ctx.fillStyle="#6B7583"; ctx.fill(rr(28,60,9,186,4)); ctx.fill(rr(323,60,9,186,4));
+  for(let i=0;i<20;i++){ const x=58+(i%7)*38+(Math.floor(i/7)%2)*14, y=222-Math.floor(i/7)*46; ((i*7)%20)<n?fluff(ctx,x,y-6,sz):kernel(ctx,x,y+4,9); }
+  text(ctx,w<13?"muy seco":w<=15?"en su punto":"muy húmedo",180,34,{size:15,weight:800,align:"center",color:w<13||w>15?C.bad:C.ok}); text(ctx,"estallaron "+n+" de 20",180,276,{size:13,weight:800,align:"center"});
+},w=>{ const z=w<13?0:w<=15?1:2; return ["Agua: "+w+"%",["Falta vapor. Muchos granos se quedan en el fondo.","Hay vapor suficiente para romper la cáscara e hinchar bien el almidón.","Las palomitas salen más pequeñas, apelmazadas y más duras."][z],z]; });
+
+K.start();
+</script>
+</body></html>

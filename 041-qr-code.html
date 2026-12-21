@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dlaczego porysowany kod QR dalej działa?</title>
+<script type="application/json" id="meta">{"number":41,"slug":"qr-code","title":{"pl":"Dlaczego porysowany kod QR dalej działa?","en":"Why does a scratched QR code still work?"},"release_date":"2027-01-10","icon":"qrcode","category":"Elektronika","tell":"Kod QR z największym zapasem da się odczytać, nawet gdy zniszczone jest około 30% jego danych."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Zamknij lekcję">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Poprzedni ekran">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lekcja #041 · Elektronika</p>
+  <h1>Dlaczego porysowany kod QR dalej działa?</h1>
+  <p>Na plakacie wisi kod QR. Porysowany, z plamą na środku, a do tego do góry nogami. Telefon zwykle i tak czyta go w mgnieniu oka.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.8" aria-label="Kod QR, a po stuknięciu ten sam kod obrócony i z plamą"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">Zniszcz kod</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>Jak myślisz?</h2>
+  <p>Jak telefon czyta kod, w którym brakuje kawałka?</p>
+  <div id="q-guess" data-correct="2">
+    <button class="opt" data-i="0">Szuka całego kodu w internecie</button>
+    <button class="opt" data-i="1">Zgaduje brakujące pola z ich sąsiadów</button>
+    <button class="opt" data-i="2">Wylicza brakujące dane z zapasu w kodzie</button>
+  </div>
+  <p class="note guess-note" hidden>Zapamiętam Twój typ. Wrócimy do niego przy uszkodzonym kodzie.</p>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-corners" hidden>
+  <h2>Trzy kwadraty mówią, gdzie góra</h2>
+  <p>W trzech rogach kodu siedzą duże kwadraty. Telefon najpierw szuka właśnie ich, bo wyglądają tak samo z każdej strony.</p>
+  <p>W czwartym rogu takiego kwadratu nie ma. Dzięki temu telefon wie, jak kod jest obrócony. Potem prostuje obraz w pamięci i dopiero zaczyna czytać.</p>
+  <div class="card"><canvas id="cv-corners" data-h="0.9" aria-label="Kod QR obracany wokół środka, trzy duże kwadraty w rogach są zaznaczone"></canvas></div>
+  <div class="center"><span class="readout" id="ro-corners">Obrót: 0°</span></div>
+  <input type="range" id="sl-corners" min="0" max="360" step="15" value="0" aria-label="Obrót kodu w stopniach">
+  <div class="scale"><span>0°</span><span>180°</span><span>360°</span></div>
+  <p class="sub" id="tx-corners" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-bits" hidden>
+  <h2>Ciemne i jasne pola</h2>
+  <p>Reszta kodu to siatka pól. Ciemne oznacza jedynkę, jasne oznacza zero. Osiem takich pól wystarczy, żeby zapisać jedną literę.</p>
+  <p>Kod kreskowy zapisuje dane tylko w jednym kierunku. Kod QR robi to wszerz i wzdłuż, dlatego mieści dużo więcej, na przykład cały adres strony.</p>
+  <div class="card"><canvas id="cv-bits" data-h="0.86" aria-label="Fragment kodu QR, po stuknięciu na polach pojawiają się zera i jedynki"></canvas></div>
+  <button class="chip" id="tg-bits" aria-pressed="false">Pokaż zera i jedynki</button>
+  <details><summary>Głębiej: po co przemalowuje się pola?</summary><div>
+  <p>Duża plama jednego koloru myli aparat. Dlatego program tworzący kod odwraca część pól według jednego z ośmiu wzorów. Numer wzoru zapisuje obok trójki kwadratów, więc telefon umie to cofnąć.</p>
+  </div></details>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-damage" hidden>
+  <h2>Zapas na plamy i rysy</h2>
+  <p>Obok danych w kodzie zapisany jest zapas, czyli liczby wyliczone z tych danych. Gdy czegoś brakuje, telefon wylicza to z reszty.</p>
+  <p>Podobnie działa suma na paragonie. Jeśli jedna cena się zamazała, odejmiesz pozostałe od sumy i już ją znasz.</p>
+  <p>Im większy zapas, tym więcej wolno zniszczyć. Autor kodu wybiera jeden z czterech poziomów zapasu. Pozwalają odzyskać ok. 7%, 15%, 25% albo 30% danych.</p>
+  <div class="well guess-back" hidden data-ok="Twój typ: „{typ}”. Dobrze. W kodzie jest zapas danych, z którego telefon odtwarza brakujące miejsca." data-no="Twój typ: „{typ}”. To nie to. Telefon czyta sam obrazek, bez internetu, i niczego nie zgaduje. W kodzie jest zapas danych, z którego wylicza brakujące."></div>
+  <div class="card"><canvas id="cv-damage" data-h="1.02" aria-label="Kod QR z rosnącą plamą i cztery poziomy zapasu, które kolejno przestają wystarczać"></canvas></div>
+  <div class="center"><span class="readout" id="ro-damage">Zniszczone dane: 0%</span></div>
+  <input type="range" id="sl-damage" min="0" max="40" step="1" value="0" aria-label="Ile danych w kodzie jest zniszczonych">
+  <div class="scale"><span>0%</span><span>20%</span><span>40%</span></div>
+  <p class="sub" id="tx-damage" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Rysunek jest uproszczony. Kod liczy straty w porcjach po 8 pól. Gdy plama choć trochę zahaczy o taką porcję, przepada cała. Duże kwadraty w rogach też muszą być widoczne.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-link" hidden>
+  <h2>Kod to często tylko adres</h2>
+  <p>Często w kodzie zapisany jest zwykły adres strony. Kod nie wie, czy ta strona jest bezpieczna. Oszust może nakleić swój kod na prawdziwy, na przykład na parkomacie.</p>
+  <p>Dlatego zanim otworzysz stronę, przeczytaj adres, który pokazuje telefon.</p>
+  <div class="card"><canvas id="cv-link" data-h="0.78" aria-label="Naklejka z fałszywym kodem na parkomacie i adresy, które pokazuje telefon"></canvas></div>
+  <button class="chip" id="tg-link" aria-pressed="false">Sprawdź naklejkę</button>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Sprawdź się</h2>
+  <p>5 krótkich pytań o kody QR. Zajmie to około 2 minut.</p>
+  <p class="sub">To nieobowiązkowe. Możesz od razu przejść do ciekawostki.</p>
+  <button class="btn primary" id="quiz-start">Zaczynam</button>
+  <button class="btn" id="quiz-skip">Pomiń</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pytanie 1 z 5</p>
+  <h2>Kod do góry nogami</h2>
+  <p>Kelner położył kartonik z kodem odwrotnie. Musisz go obrócić?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Nie, bo kwadraty w rogach pokazują, gdzie jest góra</button>
+    <button class="opt">Tak, bo telefon czyta kod tylko od góry do dołu</button>
+    <button class="opt">Nie, bo kod wygląda tak samo z każdej strony</button>
+  </div>
+  <div class="fb" hidden data-ok="Trzy kwadraty i jeden róg bez kwadratu mówią, jak kod leży. Telefon sam go prostuje." data-no="Kod nie jest jednakowy z każdej strony. Trzy rogi mają kwadraty, a czwarty nie, więc telefon wie, gdzie góra."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pytanie 2 z 5</p>
+  <h2>Logo w środku</h2>
+  <p>Firma wkleiła logo na środek kodu i kod dalej działa. Dlaczego?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Bo środek kodu zawsze jest pusty</button>
+    <button class="opt">Bo telefon zna logo tej firmy</button>
+    <button class="opt">Bo zakryte dane da się wyliczyć z zapasu</button>
+  </div>
+  <div class="fb" hidden data-ok="Logo zakrywa część danych tak samo jak plama. Jeśli zapas jest większy niż strata, kod działa." data-no="W środku kodu też są dane. Logo je zakrywa, a telefon odtwarza je z zapasu."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pytanie 3 z 5</p>
+  <h2>Rozmazany róg</h2>
+  <p>Plama jest mała, ale zakryła prawie cały duży kwadrat w rogu. Kod nie działa. Dlaczego?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">W kwadracie zapisany był cały adres strony</button>
+    <button class="opt">Telefon nie może znaleźć i ustawić kodu</button>
+    <button class="opt">Mała plama zawsze niszczy zapas danych</button>
+  </div>
+  <div class="fb" hidden data-ok="Kwadraty służą do znalezienia i ustawienia kodu. Bez jednego z nich telefon może nawet nie zacząć czytać." data-no="W dużych kwadratach nie ma danych. Są znakami, po których telefon znajduje i ustawia kod."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pytanie 4 z 5</p>
+  <h2>Dwa plakaty</h2>
+  <p>Jeden kod ma mały zapas, drugi duży. Oba prowadzą na tę samą stronę. Co widać na kodach?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Kod z dużym zapasem ma zwykle więcej pól</button>
+    <button class="opt">Kod z dużym zapasem ma więcej kwadratów w rogach</button>
+    <button class="opt">Oba kody muszą wyglądać dokładnie tak samo</button>
+  </div>
+  <div class="fb" hidden data-ok="Zapas też trzeba gdzieś zapisać, więc przy większym zapasie kod zwykle ma więcej pól." data-no="Duże kwadraty zawsze są trzy. Zapas zajmuje miejsce, więc kod ma zwykle więcej pól."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pytanie 5 z 5</p>
+  <h2>Kod na parkomacie</h2>
+  <p>Na parkomacie ktoś nakleił kod na inny kod. Co zrobić?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Zeskanować, bo telefon nie otworzy złej strony</button>
+    <button class="opt">Nie płacić przez niego i skorzystać z monet lub aplikacji</button>
+    <button class="opt">Zeskanować i płacić, jeśli strona wygląda znajomo</button>
+  </div>
+  <div class="fb" hidden data-ok="Naklejka na kodzie to częsty znak oszustwa. Kod sam nie sprawdza, dokąd prowadzi." data-no="Telefon otworzy też złą stronę, a fałszywa może wyglądać jak prawdziwa. Przy naklejce na kodzie lepiej zapłacić inaczej."></div>
+  <button class="btn primary next" disabled>Dalej</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Na koniec ciekawostka</h2>
+  <p>Kod QR powstał w 1994 r. w Japonii, żeby szybciej liczyć części samochodowe w fabryce. Jego twórca Masahiro Hara wpadł na pomysł siatki, gdy grał w go, grę z czarnymi i białymi kamieniami.</p>
+  <button class="btn primary next">Dalej</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Gotowe</h2>
+  <div id="end-score" data-hi="Komplet. Teraz widzisz w kodzie więcej niż kropki."></div>
+  <h3>Zapamiętaj</h3>
+  <ul class="remember">
+    <li>Trzy kwadraty w rogach mówią telefonowi, gdzie jest kod i jak leży.</li>
+    <li>Ciemne i jasne pola to jedynki i zera.</li>
+    <li>Zapas danych pozwala wyliczyć to, co zniszczone, nawet przy ok. 30% zniszczonych danych.</li>
+    <li>Zakryty duży kwadrat szkodzi bardziej niż plama w środku.</li>
+    <li>Kod nie sprawdza strony, dlatego przeczytaj adres, zanim ją otworzysz.</li>
+  </ul>
+  <details><summary>Źródła</summary><div class="note">
+    <p>Budowa kodu, kwadraty w rogach, poziomy zapasu (7, 15, 25, 30%), osiem wzorów, historia: https://en.wikipedia.org/wiki/QR_code; https://www.qrcode.com/en/about/error_correction.html; https://www.thonky.com/qr-code-tutorial/mask-patterns</p>
+    <p>Jak wylicza się brakujące dane: https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction</p>
+    <p>Początki w fabryce i gra w go: https://en.wikipedia.org/wiki/Masahiro_Hara; https://www.qrcode.com/en/history/</p>
+    <p>Naklejki z fałszywymi kodami na parkomatach: https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information</p>
+  </div></details>
+  <button class="btn primary" id="finish">Wróć do Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+// prawdziwy kod QR (wersja 1, zapas H) z napisem HOWBIT
+const QR=["111111101100001111111","100000100001001000001","101110100100101011101","101110101011101011101","101110100011001011101","100000100001001000001","111111101010101111111","000000000111100000000","001011101001010001001","011001000011010001100","001001110111011011011","010110001111001000000","101010100110110011101","000000001011011100001","111111100001010100001","100000101111111110101","101110101110010101101","101110100010111101010","101110101111110011101","100000100100011100111","111111100011100010101"];
+const N=21, inEye=(r,c)=>(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);
+function qr(ctx,x,y,s,{eyes=C.ink,hide=null}={}){ ctx.fillStyle="#FFFFFF"; ctx.fill(rr(x-s*2,y-s*2,s*(N+4),s*(N+4),6)); for(let r=0;r<N;r++) for(let c=0;c<N;c++) if(QR[r][c]=="1"){ ctx.fillStyle=inEye(r,c)?eyes:C.ink; ctx.fillRect(x+c*s,y+r*s,s+.35,s+.35); } }
+// pola z danymi od środka na zewnątrz (bez dużych kwadratów): kolejność rosnącej plamy
+const DATA=[]; for(let r=0;r<N;r++) for(let c=0;c<N;c++) if(!(r<9&&c<9)&&!(r<9&&c>12)&&!(r>12&&c<9)) DATA.push([r,c,Math.hypot(r-13.5,c-13)+.9*Math.sin(r*1.7)*Math.cos(c*2.1)]); DATA.sort((a,b)=>a[2]-b[2]);
+
+flip("s-hook","cv-hook","tg-hook",["Zniszcz kod","Od początku"],"Stuknij, żeby zniszczyć kod",900,(ctx,p)=>{ inset(ctx,8,8,344,272,16); const q=smooth(p); ctx.save(); ctx.translate(180,132); ctx.rotate(q*Math.PI*1.06); ctx.scale(.86,.86); qr(ctx,-94.5,-94.5,9); if(p>.3){ ctx.globalAlpha=clamp((p-.3)*2.5,0,1); ctx.fillStyle="#B4562F"; ctx.beginPath(); ctx.ellipse(20,24,32,22,.5,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(52,8,9,0,7); ctx.fill(); ctx.globalAlpha=1; } ctx.restore(); if(p>=1) text(ctx,"dalej działa",338,268,{size:13,weight:800,align:"right",color:C.ok}); });
+
+slide("s-corners","cv-corners","corners","Przesuń palcem w bok: obróć kod",(ctx,a)=>{ inset(ctx,8,8,344,308,16); ctx.save(); ctx.translate(180,150); ctx.rotate(a*Math.PI/180); qr(ctx,-73.5,-73.5,7,{eyes:C.accent}); ctx.strokeStyle=C.hot; ctx.lineWidth=2.5; ctx.setLineDash([5,4]); ctx.stroke(rr(24,24,50,50,6)); ctx.setLineDash([]); fat(ctx,0,-88,0,-118,C.ok,4); ctx.restore();
+  const t=a*Math.PI/180, x=180+132*Math.sin(t), y=150-132*Math.cos(t); text(ctx,"góra",x,y,{size:12.5,weight:800,align:"center",color:C.ok}); text(ctx,"tu nie ma kwadratu",338,302,{size:12,weight:700,align:"right",color:C.hot}); ctx.strokeStyle=C.hot; ctx.lineWidth=2.5; ctx.setLineDash([4,3]); ctx.stroke(rr(202,296,12,12,3)); ctx.setLineDash([]);
+},a=>{ const z=a%360==0?0:Math.round(a/90)%4; return ["Obrót: "+a+"°",a%360==0?"Kod leży prosto. Kwadratu brakuje w prawym dolnym rogu.":a==180?"Kod stoi na głowie. Róg bez kwadratu jest teraz u góry po lewej, więc telefon wie, że trzeba go odwrócić.":"Kwadraty wyglądają tak samo, a róg bez kwadratu zdradza, gdzie jest góra.",z]; });
+
+flip("s-bits","cv-bits","tg-bits",["Pokaż zera i jedynki","Schowaj cyfry"],"Stuknij, żeby zobaczyć zera i jedynki",500,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const s=30; ctx.fillStyle="#FFFFFF"; ctx.fill(rr(24,24,312,252,6)); for(let r=0;r<8;r++) for(let c=0;c<10;c++){ const b=QR[r+9][c+9]=="1", x=30+c*s, y=30+r*s; ctx.fillStyle=b?C.ink:"#F4F5F7"; ctx.fillRect(x,y,s,s); ctx.strokeStyle="#D5D9DF"; ctx.lineWidth=.7; ctx.strokeRect(x,y,s,s); if(p>0){ ctx.globalAlpha=p; text(ctx,b?"1":"0",x+15,y+15,{size:15,weight:800,align:"center",color:b?"#FFFFFF":C.sub}); ctx.globalAlpha=1; } } if(p>0){ ctx.globalAlpha=p; ctx.strokeStyle=C.hot; ctx.lineWidth=3; ctx.strokeRect(30+4*s,30+2*s,2*s,4*s); ctx.globalAlpha=1; text(ctx,"8 pól: tyle trzeba na literę",180,289,{size:12.5,weight:800,align:"center",color:C.hot}); } });
+
+const LV=[7,15,25,30];
+slide("s-damage","cv-damage","damage","Przesuń palcem w prawo: plama rośnie",(ctx,v)=>{ inset(ctx,8,8,344,351,16); const s=9.6,x=79,y=36; qr(ctx,x,y,s); const n=Math.round(DATA.length*v/100*.75); ctx.fillStyle="#B4562F"; for(let i=0;i<n;i++) ctx.fill(rr(x+DATA[i][1]*s-1,y+DATA[i][0]*s-1,s+2.4,s+2.4,3));
+  text(ctx,"ZAPAS W KODZIE",22,282,{size:12,weight:700,color:C.sub}); LV.forEach((l,i)=>{ const ok=v<=l, bx=22+i*81; emboss(ctx,rr(bx,296,73,46,8),ok?"#E3F1E8":"#F6DEDA",3); text(ctx,"ok. "+l+"%",bx+36.5,310,{size:13,weight:800,align:"center"}); text(ctx,ok?"działa":"nie działa",bx+36.5,328,{size:12,weight:700,align:"center",color:ok?C.ok:C.bad}); });
+},v=>{ const k=LV.filter(l=>v<=l).length; return ["Zniszczone dane: "+v+"%",v==0?"Cały kod jest czytelny. Zapas czeka na gorsze czasy.":k==4?"Małe straty. Poradzi sobie nawet kod z najmniejszym zapasem.":k>0?k==1?"Strat przybywa. Poradzi sobie już tylko kod z największym zapasem.":"Strat przybywa. Poradzą sobie już tylko kody z większym zapasem.":"Za dużo strat. Zapasu już nie wystarczy na żadnym poziomie.",k]; });
+
+flip("s-link","cv-link","tg-link",["Sprawdź naklejkę","Od początku"],"Stuknij, żeby sprawdzić naklejkę",700,(ctx,p)=>{ inset(ctx,8,8,344,265,16); emboss(ctx,rr(24,22,132,236,12),"#5C7A99",4); text(ctx,"PARKING",90,44,{size:14,weight:800,align:"center",color:"#FFFFFF"}); qr(ctx,53,74,3.5); const q=smooth(p); ctx.save(); ctx.translate(92+q*4,112+q*92); ctx.rotate(.09+q*.2); qr(ctx,-36.75,-36.75,3.5,{eyes:p>.5?C.bad:C.ink}); ctx.restore();
+  const box=(y,a,b,ok)=>{ emboss(ctx,rr(172,y,166,58,10),"#F4F5F7",3); text(ctx,a,184,y+19,{size:12,weight:700,color:ok?C.ok:C.bad}); text(ctx,b,184,y+39,{size:13,weight:800}); }; if(p>.5){ box(72,"prawdziwy kod","parking.example",true); box(176,"naklejka","parklng.example",false); text(ctx,"„l” zamiast „i”",184,247,{size:12.5,weight:700,color:C.bad}); } else { emboss(ctx,rr(172,100,166,58,10),"#F4F5F7",3); text(ctx,"telefon pokazuje",184,119,{size:12,color:C.sub}); text(ctx,"parklng.example",184,139,{size:13,weight:800}); } });
+
+K.start();
+</script>
+</body></html>

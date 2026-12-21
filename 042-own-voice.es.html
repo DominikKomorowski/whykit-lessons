@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>¿Por qué tu voz grabada te suena rara?</title>
+<script type="application/json" id="meta">{"number":42,"slug":"own-voice","title":{"pl":"Dlaczego własny głos z nagrania brzmi obco?","en":"Why does your recorded voice sound wrong?","es":"¿Por qué tu voz grabada te suena rara?"},"release_date":"2027-01-11","icon":"waveform","category":"Mente","tell":"Oyes tu voz de forma distinta a los demás, porque parte del sonido llega a tus oídos a través de los huesos."}</script>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <button class="round" id="close" aria-label="Cerrar la lección">✕</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="round ghost" id="back" aria-label="Pantalla anterior">‹</button>
+</div>
+
+<section id="s-hook">
+  <p class="tag">Lección #042 · Mente</p>
+  <h1>¿Por qué tu voz grabada te suena rara?</h1>
+  <p>Escuchas tu propio audio y te dan ganas de borrarlo. «¿De verdad sueno así?». Tus amigos no notan nada raro. Para ellos eres tú, sin más.</p>
+  <div class="card"><canvas id="cv-hook" data-h="0.7" aria-label="Persona con móvil y dos bocadillos: tú oyes una voz extraña y tus amigos, la de siempre"></canvas></div>
+  <button class="chip" id="tg-hook" aria-pressed="false">¿Qué oyen los demás?</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-guess" hidden>
+  <h2>¿Tú qué crees?</h2>
+  <p>¿De dónde viene esa diferencia?</p>
+  <div id="q-guess" data-correct="0">
+    <button class="opt" data-i="0">Al hablar, también te oyes desde dentro</button>
+    <button class="opt" data-i="1">El micrófono del móvil siempre agudiza la voz</button>
+    <button class="opt" data-i="2">Al grabarte hablas de forma distinta a la habitual</button>
+  </div>
+  <p class="note guess-note" hidden>Me guardo tu respuesta. Volveremos a ella enseguida.</p>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-paths" hidden>
+  <h2>Dos caminos hasta el oído</h2>
+  <p>Cuando hablas, vibran tus cuerdas vocales. El sonido sale por la boca y vuelve a tus oídos por el aire. Así te oyen también los demás.</p>
+  <p>Hay además otro camino. Las vibraciones de la garganta pasan a los huesos del cráneo, y los huesos mueven el oído interno. Es una parte escondida muy adentro que convierte las vibraciones en señales para el cerebro. Ese camino solo lo oyes tú.</p>
+  <div class="well guess-back" hidden data-ok="Tu respuesta: «{typ}». Correcto. Parte del sonido llega al oído por los huesos de la cabeza. En la grabación falta esa parte." data-no="Tu respuesta: «{typ}». No es eso. El micrófono no agudiza la voz, y la diferencia se nota aunque hables con total normalidad. La causa es el sonido que llega al oído por los huesos de la cabeza, que no está en la grabación."></div>
+  <div class="card"><canvas id="cv-paths" data-h="0.86" aria-label="Cabeza de perfil: el sonido llega al oído por el aire y por los huesos"></canvas></div>
+  <button class="chip" id="tg-paths" aria-pressed="false">Ver el camino por el hueso</button>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-mix" hidden>
+  <h2>Los huesos suman graves</h2>
+  <p>El camino por los huesos transmite mejor los tonos graves. Por eso, dentro de tu cabeza, tu voz suena más llena y grave.</p>
+  <p>La grabación solo recoge lo que viajó por el aire. Hay menos graves, así que la voz parece más aguda y fina. Las cuerdas vocales vibran igual de rápido. Solo cambia la cantidad de graves que oyes.</p>
+  <div class="card"><canvas id="cv-mix" data-h="0.86" aria-label="Barras de tonos graves, medios y agudos: cuanto más sonido por los huesos, más altas las barras de graves"></canvas></div>
+  <div class="center"><span class="readout" id="ro-mix">Extra del hueso: 100%</span></div>
+  <input type="range" id="sl-mix" min="0" max="100" step="5" value="100" aria-label="Cuánto sonido llega por los huesos">
+  <div class="scale"><span>grabación</span><span>medio extra</span><span>en directo</span></div>
+  <p class="sub" id="tx-mix" style="margin-top:12px;min-height:5em"></p>
+  <p class="note">Dibujo orientativo. En cada persona las proporciones varían un poco.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-test" hidden>
+  <h2>Pruébalo tú</h2>
+  <p>Tápate los oídos con los dedos y di algo en voz baja. El camino por el aire está casi cerrado y aun así te oyes. La voz suena grave y retumbante, porque llega sobre todo por los huesos.</p>
+  <p>Ahora pon las manos planas delante de las orejas, como dos paredes, y sigue hablando. El sonido de la boca tiene que rodearlas, así que tu voz sonará distinta que hace un momento.</p>
+  <p>Algunos auriculares también usan el camino por los huesos. Se apoyan en el hueso delante de la oreja y dejan los oídos libres.</p>
+  <div class="card"><canvas id="cv-test" data-h="0.78" aria-label="Cabeza con los oídos libres y tapados, y cuánto sonido llega por cada camino"></canvas></div>
+  <button class="chip" id="tg-test" aria-pressed="false">Tápate los oídos</button>
+  <details><summary>Más a fondo: cuando el hueso ayuda a oír</summary><div>
+  <p>Algunos audífonos funcionan de forma parecida. Se saltan el conducto auditivo y hacen vibrar el hueso de detrás de la oreja, que lo transmite al oído interno.</p>
+  </div></details>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-used" hidden>
+  <h2>Al cerebro le gusta lo conocido</h2>
+  <p>Oyes tu voz desde dentro a diario desde la infancia. La grabación no encaja con ese patrón, así que el cerebro avisa de que algo falla.</p>
+  <p>A tus amigos les pasa al revés. Solo conocen la versión que va por el aire, así que la grabación les suena normal. Quien se graba a menudo puede acostumbrarse con el tiempo.</p>
+  <div class="card"><canvas id="cv-used" data-h="0.72" aria-label="Comparación: lo que conoce tu cerebro, lo que conocen tus amigos y lo que hay en la grabación"></canvas></div>
+  <div class="center"><span class="readout" id="ro-used">Escuchas tú</span></div>
+  <input type="range" id="sl-used" min="1" max="3" step="1" value="1" aria-label="Quién escucha la grabación">
+  <div class="scale"><span>tú</span><span>amigos</span><span>tú tras muchas grabaciones</span></div>
+  <p class="sub" id="tx-used" style="margin-top:12px;min-height:5em"></p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-check" hidden>
+  <h2>Ponte a prueba</h2>
+  <p>5 preguntas cortas sobre tu propia voz. Se tarda unos 2 minutos.</p>
+  <p class="sub">Es opcional. Puedes pasar directamente a la curiosidad.</p>
+  <button class="btn primary" id="quiz-start">Empezar</button>
+  <button class="btn" id="quiz-skip">Omitir</button>
+</section>
+
+<section id="s-q1" hidden class="quiz">
+  <p class="tag">Pregunta 1 de 5</p>
+  <h2>Un audio para la abuela</h2>
+  <p>Grabas un audio. A ti te suena raro, pero tu abuela dice que suenas como siempre. ¿Quién sabe mejor cómo te oyen los demás?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Tú, porque nadie conoce tu voz mejor</button>
+    <button class="opt">Tu abuela, porque siempre te oye por el aire</button>
+    <button class="opt">Tú, porque tu abuela solo oye la versión del móvil</button>
+  </div>
+  <div class="fb" hidden data-ok="La grabación capta el sonido del aire, igual que los oídos de tu abuela. Por eso a ella le suena normal." data-no="Tu abuela solo te oye por el aire, y eso es lo que está en la grabación. Tú tienes además en la cabeza la versión de los huesos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q2" hidden class="quiz">
+  <p class="tag">Pregunta 2 de 5</p>
+  <h2>Oídos tapados</h2>
+  <p>Te tapas los oídos con los dedos y hablas. ¿Por qué te sigues oyendo?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Los dedos dejan pasar todo el sonido de la boca</button>
+    <button class="opt">El cerebro reproduce la voz de memoria</button>
+    <button class="opt">Las vibraciones llegan al oído por los huesos</button>
+  </div>
+  <div class="fb" hidden data-ok="El oído interno capta las vibraciones del cráneo, aunque el camino por el aire esté bloqueado." data-no="Los dedos amortiguan el sonido del aire. Queda el camino de los huesos, que va directo al oído interno."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q3" hidden class="quiz">
+  <p class="tag">Pregunta 3 de 5</p>
+  <h2>Una voz fina</h2>
+  <p>La grabación parece más aguda que la voz que conoces. ¿Qué ha cambiado de verdad?</p>
+  <div class="q" data-correct="0">
+    <button class="opt">Falta parte de los graves que aportan los huesos</button>
+    <button class="opt">El móvil ha acelerado la grabación</button>
+    <button class="opt">Las cuerdas vocales se tensan más al grabar</button>
+  </div>
+  <div class="fb" hidden data-ok="La altura de la voz es la misma, pero hay menos graves. Por eso el conjunto parece más fino." data-no="La grabación no va más rápida y las cuerdas vocales vibran igual. Solo faltan los graves que añaden los huesos."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q4" hidden class="quiz">
+  <p class="tag">Pregunta 4 de 5</p>
+  <h2>La voz de un amigo</h2>
+  <p>Grabas a un amigo y lo reproduces. A ti te suena normal, pero él pone mala cara. ¿Por qué?</p>
+  <div class="q" data-correct="2">
+    <button class="opt">Tu amigo oye peor que tú</button>
+    <button class="opt">El móvil graba mejor las voces ajenas</button>
+    <button class="opt">Solo él conoce su voz a través de los huesos</button>
+  </div>
+  <div class="fb" hidden data-ok="Tú siempre oyes a tu amigo por el aire. Él compara la grabación con la versión que conoce desde dentro." data-no="No es cosa del oído ni del móvil. Cada persona oye por los huesos solo su propia voz y compara la grabación con ella."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-q5" hidden class="quiz">
+  <p class="tag">Pregunta 5 de 5</p>
+  <h2>En bici</h2>
+  <p>Vas en bici y quieres oír música y coches a la vez. ¿Qué auriculares te ayudan?</p>
+  <div class="q" data-correct="1">
+    <button class="opt">Unos de botón, porque ocupan poco en el oído</button>
+    <button class="opt">Unos de conducción ósea, porque dejan el oído libre</button>
+    <button class="opt">Unos grandes de diadema, porque tienen altavoces mayores</button>
+  </div>
+  <div class="fb" hidden data-ok="El sonido va por el hueso y los oídos quedan libres. Oyes la música y los coches." data-no="Tanto unos como otros tapan el oído. Los de conducción ósea lo dejan libre."></div>
+  <button class="btn primary next" disabled>Seguir</button>
+</section>
+
+<section id="s-fact" hidden>
+  <h2>Para terminar, una curiosidad</h2>
+  <p>En un estudio de 2013, varias personas valoraron lo atractivas que eran distintas voces grabadas. Cada una oyó también la suya, sin que se lo dijeran. Puntuaron su propia voz más alto de lo que la puntuaban los demás.</p>
+  <button class="btn primary next">Seguir</button>
+</section>
+
+<section id="s-end" hidden>
+  <h2>Listo</h2>
+  <div id="end-score" data-hi="Pleno. Ya sabes por qué la grabación suena rara."></div>
+  <h3>Recuerda</h3>
+  <ul class="remember">
+    <li>Cuando hablas, el sonido llega a tu oído por dos caminos: por el aire y por los huesos.</li>
+    <li>Los huesos suman graves, así que desde dentro la voz suena más llena.</li>
+    <li>En la grabación solo está el camino del aire, es decir, lo que oyen los demás.</li>
+    <li>La grabación sorprende porque no encaja con la versión que conoces desde la infancia.</li>
+  </ul>
+  <details><summary>Fuentes</summary><div class="note">
+    <p>Por qué tu voz grabada suena distinta, dos caminos del sonido, tonos graves: https://en.wikipedia.org/wiki/Voice_confrontation; https://en.wikipedia.org/wiki/Bone_conduction</p>
+    <p>Una explicación para cualquiera: https://www.scientificamerican.com/article/why-does-my-voice-sound-different/; https://theconversation.com/why-do-we-hate-the-sound-of-our-own-voices-158376</p>
+    <p>Estudio de 2013 (Hughes y Harrison): https://pubmed.ncbi.nlm.nih.gov/24386714/</p>
+    <p>La voz con los oídos tapados: https://en.wikipedia.org/wiki/Occlusion_effect</p>
+    <p>Acostumbrarse a las grabaciones propias: https://vimeo.com/blog/post/sound-of-my-voice</p>
+  </div></details>
+  <button class="btn primary" id="finish">Volver a Howbit</button>
+</section>
+</main>
+
+<script>
+"use strict";
+const {C,rr,emboss,inset,text,callout,arrow,setup,haptic}=K;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{ t=clamp(t,0,1); return t*t*(3-2*t); };
+// gruba strzałka z wyraźnym grotem
+function fat(ctx,x1,y1,x2,y2,col,w){ const a=Math.atan2(y2-y1,x2-x1), h=w*2+5, bx=x2-h*Math.cos(a), by=y2-h*Math.sin(a), n=w*1.1+4; ctx.strokeStyle=ctx.fillStyle=col; ctx.lineWidth=w; ctx.lineCap="butt";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(bx+Math.cos(a),by+Math.sin(a)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(bx-n*Math.sin(a),by+n*Math.cos(a)); ctx.lineTo(bx+n*Math.sin(a),by-n*Math.cos(a)); ctx.closePath(); ctx.fill(); }
+// przełącznik z animacją: draw(ctx,p) dla p 0..1
+function flip(sec,cv,tg,labels,hint,ms,draw){ let p=0, raf=0; const H=360*parseFloat($(cv).dataset.h);
+  const paint=()=>{ const ctx=setup($(cv)); if(ctx) draw(ctx,p); };
+  const on=K.toggle(tg,labels,v=>{ cancelAnimationFrame(raf); const to=v?1:0; if(K.reduced()||$(sec).hidden){ p=to; paint(); return; }
+    const from=p, t0=performance.now(); haptic("light"); const step=now=>{ const f=clamp((now-t0)/ms,0,1); p=lerp(from,to,f); paint(); if(f<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); });
+  K.hot(cv,[{x:0,y:0,w:360,h:H,tap:()=>$(tg).click(),hides:[tg],hint}]);
+  K.onShow[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; paint(); }; K.onHide[sec]=()=>{ cancelAnimationFrame(raf); p=on()?1:0; }; }
+// suwak z rysunkiem: draw(ctx,v), tekst(v) → [odczyt, opis, strefa]; haptyka przy zmianie strefy
+function slide(sec,cv,id,hint,draw,info){ let last=null; const H=360*parseFloat($(cv).dataset.h), sl=$("sl-"+id);
+  const upd=()=>{ const v=+sl.value, [ro,tx,z]=info(v); $("ro-"+id).textContent=ro; $("tx-"+id).textContent=tx; if(last!==null&&z!==last) haptic("selection"); last=z; const ctx=setup($(cv)); if(ctx) draw(ctx,v); };
+  K.hot(cv,[{x:0,y:0,w:360,h:H,drag:{slider:"sl-"+id,axis:"x"},hint}]); K.bind("sl-"+id,upd); K.onShow[sec]=upd; }
+const SKIN="#E8BE9C", BONE="#F6EFDD", LOW="#D9773B", MID="#5A8BC8", HI="#7A5BA6";
+// głowa z boku, twarzą w prawo; (x,y) = środek głowy, r = promień
+function head(ctx,x,y,r,bone){ const h=new Path2D(); h.moveTo(x-r*.35,y+r*1.55); h.lineTo(x-r*.42,y+r*.86); h.bezierCurveTo(x-r*1.3,y+r*.45,x-r*1.15,y-r*1.1,x,y-r*1.05); h.bezierCurveTo(x+r*.75,y-r*1.02,x+r*.98,y-r*.5,x+r*.92,y-r*.12); h.lineTo(x+r*1.12,y+r*.22); h.lineTo(x+r*.93,y+r*.32); h.lineTo(x+r*.97,y+r*.5); h.lineTo(x+r*.86,y+r*.6); h.lineTo(x+r*.95,y+r*.72); h.bezierCurveTo(x+r*.9,y+r*1.05,x+r*.6,y+r*1.05,x+r*.3,y+r*.98); h.lineTo(x+r*.36,y+r*1.55); h.closePath(); emboss(ctx,h,SKIN,4);
+  if(bone>0){ ctx.save(); ctx.globalAlpha=bone; ctx.clip(h); ctx.strokeStyle=BONE; ctx.lineWidth=r*.17; ctx.beginPath(); ctx.arc(x-r*.04,y-r*.1,r*.8,Math.PI*.62,Math.PI*1.98); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x-r*.3,y+r*.62); ctx.lineTo(x+r*.62,y+r*.78); ctx.stroke(); ctx.restore(); }
+  ctx.beginPath(); ctx.arc(x+r*.62,y-r*.2,r*.07,0,7); ctx.fillStyle=C.ink; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+r*.7,y+r*.6); ctx.lineTo(x+r*.9,y+r*.6); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x-r*.12,y+r*.05,r*.15,r*.24,.1,0,7); ctx.fillStyle="#D79F78"; ctx.fill(); ctx.strokeStyle="#B9704A"; ctx.lineWidth=2; ctx.stroke(); }
+function wave(ctx,x,y,w,amp,n,col,lw=3){ ctx.beginPath(); for(let i=0;i<=80;i++){ const t=i/80, yy=y+Math.sin(t*n*6.283)*amp*Math.sin(t*Math.PI); i?ctx.lineTo(x+w*t,yy):ctx.moveTo(x,yy); } ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.stroke(); }
+
+flip("s-hook","cv-hook","tg-hook",["¿Qué oyen ellos?","¿Qué oyes tú?"],"Toca para ver qué oyen los demás",500,(ctx,p)=>{ inset(ctx,8,8,344,236,16); head(ctx,92,104,56,0); const o=p>.5; emboss(ctx,rr(166,60,26,46,5),"#4A535F",3); ctx.fillStyle="#BFD7F2"; ctx.fill(rr(169,65,20,34,2)); emboss(ctx,rr(208,34,132,132,14),"#F4F5F7",4); wave(ctx,222,84,104,20,o?4:7,o?C.ok:C.bad); text(ctx,o?"«pero si eres tú»":"«¡no es mi voz!»",274,132,{size:13.5,weight:800,align:"center",color:o?C.ok:C.bad}); text(ctx,o?"escuchan amigos":"escuchas tú",274,196,{size:12,weight:700,align:"center",color:C.sub}); });
+
+flip("s-paths","cv-paths","tg-paths",["Ver el camino del hueso","Ocultar el camino del hueso"],"Toca para ver el otro camino",900,(ctx,p)=>{ inset(ctx,8,8,344,293,16); const x=150,y=132,r=88; head(ctx,x,y,r,smooth(p));
+  ctx.strokeStyle=C.accent; ctx.lineWidth=3; for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(x+r*.92,y+r*.6,14+i*13,-.7,.7); ctx.stroke(); }
+  ctx.setLineDash([7,6]); ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(x+r*1.3,y+r*.35); ctx.bezierCurveTo(x+r*1.9,y-r*1.1,x+r*.4,y-r*2.1,x-r*.1,y-r*.35); ctx.stroke(); ctx.setLineDash([]); fat(ctx,x-r*.06,y-r*.5,x-r*.12,y-r*.2,C.accent,3.5);
+  if(p>0){ const gx=x+r*.12, gy=y+r*1.12, q=smooth(p); ctx.strokeStyle=LOW; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(gx,gy); ctx.quadraticCurveTo(x-r*.55,y+r*.85,lerp(gx,x-r*.24,q),lerp(gy,y+r*.38,q)); ctx.stroke(); if(p>=1) fat(ctx,x-r*.3,y+r*.5,x-r*.15,y+r*.24,LOW,4); }
+  ctx.beginPath(); ctx.arc(x+r*.12,y+r*1.14,8,0,7); ctx.fillStyle=C.bad; ctx.fill(); callout(ctx,"cuerdas vocales",250,256,x+r*.12+9,y+r*1.14); ctx.fillStyle=C.accent; ctx.fillRect(20,24,18,5); text(ctx,"por el aire",44,27,{size:12.5,weight:700}); if(p>0){ ctx.fillStyle=LOW; ctx.fillRect(20,284,18,5); text(ctx,"por el hueso",44,287,{size:12.5,weight:700}); } });
+
+slide("s-mix","cv-mix","mix","Desliza a la izquierda: menos hueso",(ctx,v)=>{ inset(ctx,8,8,344,293,16); const b=v/100, base=236; text(ctx,"VOLUMEN DE LOS TONOS",22,28,{size:12.5,weight:700,color:C.sub});
+  [["graves",70,92,LOW],["medios",96,40,MID],["agudos",64,8,HI]].forEach(([n,air,bone,col],i)=>{ const x=52+i*98; ctx.fillStyle=MID; ctx.fill(rr(x,base-air,60,air,4)); const h=bone*b; if(h>1){ ctx.fillStyle=LOW; ctx.fill(rr(x,base-air-h-2,60,h,4)); } text(ctx,n,x+30,base+17,{size:13,weight:800,align:"center"}); });
+  ctx.strokeStyle=C.sub; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(34,base); ctx.lineTo(326,base); ctx.stroke(); ctx.fillStyle=MID; ctx.fill(rr(34,274,12,12,3)); text(ctx,"del aire",52,280,{size:12}); ctx.fillStyle=LOW; ctx.fill(rr(170,274,12,12,3)); text(ctx,"del hueso",188,280,{size:12});
+},v=>{ const z=v<=10?0:v<90?1:2; return ["Extra del hueso: "+v+"%",["Así suena la grabación. Solo queda el sonido del aire y la voz parece más fina.","Cuanto menos sonido por hueso, más flojos los graves. El resto cambia menos.","Así te oyes al hablar. Los huesos añaden sobre todo graves."][z],z]; });
+
+flip("s-test","cv-test","tg-test",["Tapar oídos","Destapar oídos"],"Toca para taparte los oídos",500,(ctx,p)=>{ inset(ctx,8,8,344,265,16); const q=smooth(p); head(ctx,104,112,66,1); if(p>0){ ctx.globalAlpha=q; const hx=lerp(30,82,q); ctx.lineCap="round"; ctx.strokeStyle="#D79F78"; ctx.lineWidth=18; ctx.beginPath(); ctx.moveTo(hx-46,168); ctx.lineTo(hx+12,116); ctx.stroke(); ctx.lineCap="butt"; ctx.globalAlpha=1; }
+  text(ctx,"LO QUE OYES",212,46,{size:12,weight:700,color:C.sub}); [["del aire",lerp(112,14,q),C.accent],["del hueso",92,LOW]].forEach(([n,w,c],i)=>{ const y=72+i*58; text(ctx,n,212,y,{size:13,weight:700}); ctx.fillStyle="#C9CED6"; ctx.fill(rr(212,y+12,118,16,8)); ctx.fillStyle=c; ctx.fill(rr(212,y+12,Math.max(14,w),16,8)); }); text(ctx,p>.5?"voz grave y retumbante":"la voz de siempre",271,206,{size:12.5,weight:800,align:"center"}); });
+
+const US=[["tú","Hueso + aire",false],["amigos","solo aire",true],["tú tras muchas grabaciones","las dos versiones",true]];
+slide("s-used","cv-used","used","Desliza a la derecha: cambia de oyente",(ctx,k)=>{ inset(ctx,8,8,344,243,16); const [w,z,ok]=US[k-1]; const box=(x,t,s,bone,air)=>{ emboss(ctx,rr(x,34,146,126,12),"#F4F5F7",4); text(ctx,t,x+73,54,{size:12.5,weight:800,align:"center"}); if(air) wave(ctx,x+16,bone?88:102,114,13,7,C.accent); if(bone) wave(ctx,x+16,air?122:102,114,13,3,LOW,4); text(ctx,s,x+73,149,{size:11.5,align:"center",color:C.sub}); };
+  box(24,"la conocida",["hueso y aire","solo aire","las dos versiones"][k-1],k!=2,true); box(190,"grabación","solo aire",false,true); text(ctx,"→",180,97,{size:16,weight:800,align:"center",color:C.sub}); text(ctx,ok?"encaja":"no encaja",180,196,{size:16,weight:800,align:"center",color:ok?C.ok:C.bad}); text(ctx,["cerebro: «no es mi voz»","cerebro: «conozco esa voz»","cerebro: «sí, también soy yo»"][k-1],180,222,{size:12.5,weight:700,align:"center",color:C.sub});
+},k=>[["Escuchas tú","Escuchan tus amigos","Escuchas tú, tras muchas grabaciones"][k-1],["Te conoces con el sonido del hueso. En la grabación falta, y algo no cuadra.","Tus amigos siempre te han oído por el aire. La grabación suena como tú.","La otra versión de tu voz puede volverse familiar y sorprender menos."][k-1],k]);
+
+K.start();
+</script>
+</body></html>
