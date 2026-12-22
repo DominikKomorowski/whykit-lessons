@@ -17,7 +17,9 @@ const TX={
  tomorrow:["Jutro","Tomorrow","Morgen","Mañana"], soon:["Wkrótce","Coming soon","Demnächst","Próximamente"], nextLesson:["Następna lekcja","Next lesson","Nächste Lektion","Siguiente lección"], share:["Udostępnij lekcję","Share this lesson","Lektion teilen","Compartir la lección"],
  done:["Lekcja ukończona","Lesson completed","Lektion beendet","Lección terminada"], behind:["Ta lekcja jest za Tobą","You've finished this lesson","Diese Lektion hast du geschafft","Ya has terminado esta lección"], quizSkipped:["Quiz pominięty.","Quiz skipped.","Quiz übersprungen.","Quiz omitido."],
  yourScore2:["Twój wynik z quizu","Your quiz score","Dein Quiz-Ergebnis","Tu resultado en el quiz"], resume:["Kontynuuj od miejsca przerwy","Continue where you left off","Dort weitermachen, wo du warst","Seguir donde lo dejaste"], again:["Przejdź jeszcze raz","Go through it again","Noch einmal durchgehen","Repasarla otra vez"],
- onlyQuiz:["Tylko quiz","Quiz only","Nur das Quiz","Solo el quiz"], factSum:["Ciekawostka i podsumowanie","Fun fact and summary","Fun Fact und Zusammenfassung","Curiosidad y resumen"], back:["Wróć","Back","Zurück","Volver"], dragHint:["Przesuń palcem po rysunku","Slide your finger across the drawing","Streich mit dem Finger über die Zeichnung","Desliza el dedo por el dibujo"]};
+ onlyQuiz:["Tylko quiz","Quiz only","Nur das Quiz","Solo el quiz"], factSum:["Ciekawostka i podsumowanie","Fun fact and summary","Fun Fact und Zusammenfassung","Curiosidad y resumen"], back:["Wróć","Back","Zurück","Volver"],
+ pLearn:["Wykład, krok {n} z {t}","Explanation, step {n} of {t}","Erklärung, Schritt {n} von {t}","Explicación, paso {n} de {t}"], pTest:["Test, pytanie {n} z {t}","Quiz, question {n} of {t}","Quiz, Frage {n} von {t}","Quiz, pregunta {n} de {t}"],
+ pStep:["Krok {n} z {t}","Step {n} of {t}","Schritt {n} von {t}","Paso {n} de {t}"], pDone:["Test zakończony","Quiz finished","Quiz beendet","Quiz terminado"], pSkip:["Test pominięty","Quiz skipped","Quiz übersprungen","Quiz omitido"], dragHint:["Przesuń palcem po rysunku","Slide your finger across the drawing","Streich mit dem Finger über die Zeichnung","Desliza el dedo por el dibujo"]};
 const LI=()=>Math.max(0,["pl","en","de","es"].indexOf((document.documentElement.lang||"pl").slice(0,2).toLowerCase()));
 const tr=(k,v)=>{ let s=(TX[k]||[k,k])[LI()]; for(const x in (v||{})) s=s.replace("{"+x+"}",v[x]); return s; };
 // ---------- kolory i rysowanie ----------
@@ -52,10 +54,30 @@ const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- ekrany ----------
 const onShow={}, onHide={}; let screens=[], hist=[], cur=0, bar, back;
+// ---------- pasek postępu: wykład | test ----------
+// kinds: rodzaj każdego ekranu po kolei: "step" (wykład), "quiz" (pytanie), "after" (ciekawostka, koniec).
+// Końcowy test = ostatni ciąg pytań, po którym nie ma już wykładu. Pytania w środku wykładu to zwykłe kroki.
+function testRange(kinds){ let b=kinds.length; while(b>0&&kinds[b-1]=="after") b--; let a=b; while(a>0&&kinds[a-1]=="quiz") a--; return a<b?[a,b]:null; }
+// phase: "all" (lekcja bez testu, jeden odcinek), "learn", "test", "after"; learn i test: wypełnienie 0–1; n z t: do VoiceOver.
+function progressAt(kinds,cur){ const r=testRange(kinds);
+  if(!r) return {phase:"all", n:cur+1, t:kinds.length, learn:(cur+1)/kinds.length, test:0, sizes:[kinds.length,0]};
+  const [a,b]=r, sizes=[a,b-a];
+  if(cur<a) return {phase:"learn", n:cur+1, t:a, learn:(cur+1)/a, test:0, sizes};
+  if(cur<b) return {phase:"test", n:cur-a+1, t:b-a, learn:1, test:(cur-a+1)/(b-a), sizes};
+  return {phase:"after", n:b-a, t:b-a, learn:1, test:1, sizes}; }
+let kinds=[];
+const kindOf=s=>s.classList.contains("quiz")?"quiz":s.id=="s-fact"||s.id=="s-end"?"after":"step";
+function buildBar(){ kinds=screens.map(kindOf); const box=document.querySelector(".top .progress"), {sizes:[l,t]}=progressAt(kinds,0); box.innerHTML="";
+  const seg=(cls,n)=>{ const e=el("span","seg "+cls), i=el("i"); e.style.flexGrow=n; e.append(i); box.append(e); return i; };
+  bar={box, learn:seg("learn",l)}; if(t){ bar.mark=el("span","mark","?"); if(l) box.append(bar.mark); else box.prepend(bar.mark); bar.test=seg("test",t); }
+  if(!l) bar.learn.parentNode.remove(); box.removeAttribute("aria-hidden"); box.setAttribute("role","img"); }
+function drawBar(p,skip){ const pc=x=>Math.round(x*100)+"%"; bar.learn.style.width=pc(p.learn);
+  if(bar.test){ bar.test.style.width=pc(skip?0:p.test); bar.mark.classList.toggle("on",p.phase=="test"||(p.phase=="after"&&!skip)); }
+  bar.box.dataset.phase=p.phase; bar.box.setAttribute("aria-label", p.phase=="after"?tr(skip?"pSkip":"pDone"):tr({all:"pStep",learn:"pLearn",test:"pTest"}[p.phase],{n:p.n,t:p.t})); }
 const idx=id=>screens.findIndex(s=>s.id==id);
 function show(i,push=true){ if(push) hist.push(cur); const prev=screens[cur]; prev.hidden=true; if(onHide[prev.id]) onHide[prev.id]();
   cur=i; const s=screens[cur]; s.hidden=false; window.scrollTo(0,0);
-  bar.style.width=Math.round(cur/(screens.length-1)*100)+"%"; back.classList.toggle("ghost",!hist.length);
+  { const p=progressAt(kinds,cur); drawBar(p,p.phase=="after"&&(review?review.skipped||review.score==null:skipped)); } back.classList.toggle("ghost",!hist.length);
   s.querySelectorAll("input[type=range]").forEach(fill); guessBack(s);
   if(onShow[s.id]) onShow[s.id](); if(s.id=="s-end") finish(); saveSoon(); }
 function next(){ const id=screens[cur].id; if(id=="s-fact"){ show(idx("s-end")); return; } show(cur+1); }
@@ -163,7 +185,7 @@ function pickGuess(i){ const q=document.getElementById("q-guess"); if(!q) return
   o.forEach(x=>x.classList.toggle("sel",x===o[i])); const sec=q.closest("section"), nx=sec.querySelector(".next"), note=sec.querySelector(".guess-note");
   if(nx) nx.disabled=false; if(note) note.hidden=false; }
 function answer(sec,i){ if(sec.id in answers) return; const qq=sec.querySelector(".q"), ok=+qq.dataset.correct, fb=sec.querySelector(".fb"), nx=sec.querySelector(".next");
-  const opts=[...qq.querySelectorAll(".opt")]; if(!opts[i]) return; answers[sec.id]=i; const good=i==ok; if(good) score++;
+  const opts=[...qq.querySelectorAll(".opt")]; if(!opts[i]) return; answers[sec.id]=i; const good=i==ok; if(good&&quiz.includes(sec)) score++;
   haptic(good?"success":"warning");
   opts.forEach((o,j)=>{ o.disabled=true; if(j==ok) o.classList.add("good"); else if(j==i) o.classList.add("badc"); });
   fb.hidden=false; fb.innerHTML=""; const h=document.createElement("b"); h.textContent=good?tr("ok"):tr("no"); fb.append(h, document.createTextNode(good?fb.dataset.ok:fb.dataset.no));
@@ -264,7 +286,7 @@ function endExtras(){ const fin=document.getElementById("finish"); if(!fin) retu
 
 function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt) e.textContent=txt; return e; }
 // Ekran „Ta lekcja jest za Tobą” (window.__WK_DONE = {score,total,skipped})
-function againScreen(done,st){ again=true; screens.forEach(s=>s.hidden=true); bar.style.width="100%"; back.classList.add("ghost");
+function againScreen(done,st){ again=true; screens.forEach(s=>s.hidden=true); drawBar(progressAt(kinds,screens.length-1),done.skipped||done.score==null); back.classList.add("ghost");
   const d=el("div","again"), title=(document.querySelector("main>section h1")||{}).textContent||"";
   d.append(el("p","tag",tr("done")), el("h2",null,tr("behind")));
   if(title) d.append(el("p","sub",title));
@@ -282,7 +304,7 @@ function againScreen(done,st){ again=true; screens.forEach(s=>s.hidden=true); ba
   document.querySelector("main").append(d); window.scrollTo(0,0); }
 
 function start(){
-  screens=[...document.querySelectorAll("main>section")]; bar=document.getElementById("bar"); back=document.getElementById("back");
+  screens=[...document.querySelectorAll("main>section")]; buildBar(); back=document.getElementById("back");
   screens.forEach((s,i)=>s.hidden=i>0);
   document.querySelectorAll("main section canvas").forEach(touchCanvas);
   sliderRule();
@@ -298,8 +320,8 @@ function start(){
   const q=document.getElementById("q-guess");
   if(q){ const nx=q.closest("section").querySelector(".next"), note=q.closest("section").querySelector(".guess-note");
     q.querySelectorAll(".opt").forEach((b,i)=>b.addEventListener("click",()=>{ haptic("selection"); pickGuess(i); saveSoon(); })); }
-  quiz=[...document.querySelectorAll("section.quiz")]; total=quiz.length;
-  quiz.forEach((sec,n)=>{ const tag=sec.querySelector(".tag"); if(tag) tag.textContent=tr("qOf",{n:n+1,t:total});
+  const tr0=testRange(kinds); quiz=tr0?screens.slice(...tr0):[]; total=quiz.length; // numer i wynik mają tylko pytania końcowego testu
+  document.querySelectorAll("section.quiz").forEach(sec=>{ const n=quiz.indexOf(sec), tag=sec.querySelector(".tag"); if(tag&&n>=0) tag.textContent=tr("qOf",{n:n+1,t:total});
     sec.querySelectorAll(".q .opt").forEach((b,i)=>b.addEventListener("click",()=>{ answer(sec,i); saveSoon(); })); });
   const qs=document.getElementById("quiz-start"), sk=document.getElementById("quiz-skip");
   if(qs) qs.addEventListener("click",()=>{ haptic("light"); skipped=false; show(screens.indexOf(quiz[0])); });
@@ -313,5 +335,5 @@ function start(){
   else { restore(st); live=true; }
   send({type:"ready"});
 }
-window.K={C,rr,emboss,inset,text,callout,arrow,setup,reduced,haptic,send,bind,toggle,setToggle,fill,hot,saveNow,onShow,onHide,start,get guess(){return guess;}};
+window.K={C,rr,emboss,inset,text,callout,arrow,setup,reduced,haptic,send,bind,toggle,setToggle,fill,hot,saveNow,onShow,onHide,start,testRange,progressAt,get guess(){return guess;}};
 })();

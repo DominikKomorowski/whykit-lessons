@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-:root{--bg:#E1E3E6;--well:#DADDE1;--dark:rgba(164,169,177,.7);--accent:#5A8BC8;--ink:#2A3340;--sub:#535D6B;--accent-text:#355F96;--ok:#2E9E5B;--bad:#D9473B;
+:root{--bg:#E1E3E6;--well:#DADDE1;--dark:rgba(164,169,177,.7);--accent:#5A8BC8;--ink:#2A3340;--sub:#535D6B;--accent-text:#355F96;--quiz:#C2621B;--on-quiz:#fff;--ok:#2E9E5B;--bad:#D9473B;
 --raised:-6px -6px 12px #fff,6px 6px 12px rgba(164,169,177,.6);--raised-s:-3px -3px 6px #fff,3px 3px 6px rgba(164,169,177,.65);
 --inset:inset 3px 3px 6px rgba(164,169,177,.75),inset -3px -3px 6px #fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -10,8 +10,14 @@ main{max-width:520px;margin:0 auto}
 .round{width:44px;height:44px;border-radius:22px;border:0;background:var(--bg);box-shadow:var(--raised-s);color:var(--ink);font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
 .round:active{box-shadow:var(--inset)}
 .round.ghost{visibility:hidden}
-.progress{flex:1;height:12px;border-radius:6px;background:var(--well);box-shadow:var(--inset);overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .3s}
+/* pasek postępu: odcinek wykładu, znak testu, odcinek testu (buduje kit.js; szerokości = liczba kroków, test najmniej 32 px) */
+.progress{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.seg{flex:1 1 0;min-width:28px;height:12px;border-radius:6px;background:var(--well);box-shadow:var(--inset);overflow:hidden}
+.seg.test{min-width:32px}
+.seg i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .3s}
+.seg.test i{background:var(--quiz)}
+.mark{flex:none;width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:800 13px/1 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--sub);background:var(--bg);box-shadow:-2px -2px 4px rgba(255,255,255,.9),2px 2px 4px rgba(164,169,177,.7);transition:background .3s,color .3s}
+.mark.on{background:var(--quiz);color:var(--on-quiz)}
 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin:0 0 6px}
 h1{font-size:30px;line-height:1.15;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
 h2{font-size:24px;line-height:1.2;font-weight:800;margin:0 0 10px}
@@ -89,7 +95,7 @@ details{scroll-margin-bottom:96px}
 /* Tryb ciemny (decyzja Dominika 20.12.2026): strona ciemna, rysunki na jasnej tablicy, żeby każdy kolor rysunku był czytelny. */
 @media (prefers-color-scheme: dark){
   .rate-thanks{color:var(--ok)}
-:root{--bg:#23272E;--well:#1C1F25;--dark:rgba(0,0,0,.6);--accent:#6F9FDC;--ink:#E6E9EE;--sub:#A3ACB9;--accent-text:#8DB4E8;--ok:#45C17C;--bad:#F0685D;
+:root{--bg:#23272E;--well:#1C1F25;--dark:rgba(0,0,0,.6);--accent:#6F9FDC;--ink:#E6E9EE;--sub:#A3ACB9;--accent-text:#8DB4E8;--quiz:#F0A060;--on-quiz:#23272E;--ok:#45C17C;--bad:#F0685D;
 --raised:-5px -5px 10px rgba(255,255,255,.05),6px 6px 12px rgba(0,0,0,.55);--raised-s:-3px -3px 6px rgba(255,255,255,.05),3px 3px 6px rgba(0,0,0,.55);
 --inset:inset 3px 3px 6px rgba(0,0,0,.6),inset -2px -2px 5px rgba(255,255,255,.05);color-scheme:dark}
 main canvas{background:#D9DCE0;border-radius:14px}
@@ -101,5 +107,8 @@ main canvas{background:#D9DCE0;border-radius:14px}
 .opt.badc{background:#47282A}
 .hint{box-shadow:inset 2px 2px 4px rgba(0,0,0,.55),inset -2px -2px 4px rgba(255,255,255,.05)}
 .star{color:rgba(163,172,185,.4)}
+.mark{box-shadow:-2px -2px 4px rgba(255,255,255,.05),2px 2px 4px rgba(0,0,0,.55)}
 input[type=range]::-webkit-slider-thumb{background-color:#2B3038}
 }
+@media (prefers-reduced-motion: reduce){.seg i,.mark{transition:none}}
+@media (max-width: 350px){.top{gap:4px}.seg{min-width:22px}.seg.test{min-width:28px}}

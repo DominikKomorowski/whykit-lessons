@@ -314,8 +314,8 @@ function drawLid(cv,s,ph){ const ctx=setup(cv); if(!ctx) return; const st=lidSta
   const locked=st.g>3; emboss(ctx,rr(PC.x1+30,PC.rim-22,10,10,3),locked?C.accent:C.edge,2);
   // opisy
   callout(ctx,"Working valve",70,22,PC.vx-8,vy-26);
-  callout(ctx,"Safety valve",262,52,PC.sx+4,sy-8);
-  callout(ctx,locked?"Lock: closed":"Lock: open",262,90,PC.x1+35,PC.rim-22);
+  callout(ctx,"Safety valve",225,52,PC.sx+4,sy-8);
+  callout(ctx,locked?"Lock: closed":"Lock: open",286,90,PC.x1+35,PC.rim-22);
   callout(ctx,"Gasket",40,196,PC.x0-4,PC.rim);
   text(ctx,"Steam",(PC.x0+PC.x1)/2,PC.rim+30,{size:12.5,align:"center",color:C.sub});
   text(ctx,"Water",PC.x0+22,PC.water+14,{size:12.5,color:C.sub});

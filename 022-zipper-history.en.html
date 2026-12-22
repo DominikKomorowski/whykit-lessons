@@ -315,7 +315,7 @@ function drawJudson(cv,deg){ const ctx=setup(cv); if(!ctx) return; const a=deg*M
   if(deg<10){ arrow(ctx,64,P.y-34,22,P.y-34,C.accent); arrow(ctx,266,P.y-34,308,P.y-34,C.accent);
     text(ctx,"pulling across the fastener",165,P.y-34,{size:12.5,align:"center",color:C.sub}); }
   callout(ctx,"Eye",70,P.y+64,P.x-6,P.y+11);
-  const [hx,hy]=rot(a,26*slip+16,-22*slip); callout(ctx,"Hook",310,44,hx,hy); }
+  const [hx,hy]=rot(a,26*slip+16,-22*slip); callout(ctx,"Hook",296,P.y+64,hx,hy); }
 
 // ---------- porównanie: suwak przez haczyki i ząbki ----------
 function drawRun(cv,kind,v){ const ctx=setup(cv); if(!ctx) return;

@@ -1,5 +1,5 @@
 {
- "catalog_version": 50,
+ "catalog_version": 53,
  "lessons": [
   {
    "number": 1,
@@ -727,12 +727,12 @@
    "release_date": "2026-12-18",
    "min_schema_version": 2,
    "path": "018-pressure-cooker.html",
-   "sha256": "efb8b5a06b90a7cb2a9a60f9cb608fd66f5ff9c2734f5c8c90e174184c75daeb",
+   "sha256": "093d97d7399b98d138aa4cadeab80e0007dbd5ba384a4d971d1629a7f0e83997",
    "bytes": 31472,
    "icon": "gauge.with.needle.fill",
    "en": {
     "path": "018-pressure-cooker.en.html",
-    "sha256": "d73cd0560de4cf8293b936c7da020f8ebeffe45a9ddd426396d78592c395cab8",
+    "sha256": "59d90449005ae743fe239f516ad27361dbba4fc158697a62465b3887c3cd3156",
     "bytes": 31488
    },
    "tell": {
@@ -743,12 +743,12 @@
    },
    "de": {
     "path": "018-pressure-cooker.de.html",
-    "sha256": "2c2dec3065c2b9a5419b27b4aa5197221dc4fbcc2f4c0fed04d51e7908cba67e",
+    "sha256": "ac7e45829d3000ca41378d15bef05ec6fcf5eed1b77a3569fb71eb606010c909",
     "bytes": 31987
    },
    "es": {
     "path": "018-pressure-cooker.es.html",
-    "sha256": "5f1d0759d1e5ad7d1e33122f2c02562cc170ef70cda84498a4e16ad8968792e9",
+    "sha256": "a85a9daef6b4b6ed46a26d686f08ca12e5c139de13091fb5f1053d361a9e633f",
     "bytes": 31809
    },
    "cover": {
@@ -853,13 +853,13 @@
    "release_date": "2026-12-21",
    "min_schema_version": 2,
    "path": "024-smoke-detector.html",
-   "sha256": "fe19a817f5af79fd6370bdcd25a0acec451145b47b54081e765622e651f3fc3c",
-   "bytes": 37458,
+   "sha256": "f4c7cc8005c527440bbaec790db8519e5d8cde30ad3749b9a0c317ed5bdeff05",
+   "bytes": 37490,
    "icon": "smoke.fill",
    "en": {
     "path": "024-smoke-detector.en.html",
-    "sha256": "a0876eda7c33aa3dc539c13f8a66a4c3618848323e7dd3e0ce8d5c0c0df9a045",
-    "bytes": 37783
+    "sha256": "5dc2c8643f3ae46e1b8266a30697a4853b0a477232f8d718d4d0bc4cc5694d84",
+    "bytes": 37815
    },
    "tell": {
     "pl": "Czujka dymu potrafi zapiszczeć od pary z prysznica, a do czadu się nie nadaje.",
@@ -869,13 +869,13 @@
    },
    "de": {
     "path": "024-smoke-detector.de.html",
-    "sha256": "98fe723070e2845506b03fe91bce5429253739cb41babb4301a797e4f7af9b03",
-    "bytes": 38555
+    "sha256": "81b1f6f30554303fa37dbb954c5a75f44bf8b01af6261da2f1246e22efd78f1a",
+    "bytes": 38587
    },
    "es": {
     "path": "024-smoke-detector.es.html",
-    "sha256": "3d883706b56bcbb49d014fa3f5ac5435bbd8b673e895518c77b6938cce23845a",
-    "bytes": 38264
+    "sha256": "606b73d9130a40e3d0db480ae46fd4312d633d77f30ceb3c96e68030ae5cb055",
+    "bytes": 38296
    },
    "cover": {
     "path": "covers/024.png",
@@ -1105,13 +1105,13 @@
    "release_date": "2026-12-27",
    "min_schema_version": 2,
    "path": "022-zipper-history.html",
-   "sha256": "8ffd96ba638a51969175be75bd1fb427649213a5aaaf19d8ad5915ae38d8c3a7",
-   "bytes": 33243,
+   "sha256": "034c660c955e04c946294708b4a053885e2caac477df0ff4ceccccc2a5864d91",
+   "bytes": 33247,
    "icon": "clock.arrow.circlepath",
    "en": {
     "path": "022-zipper-history.en.html",
-    "sha256": "70925b789e0ec88bd7f9f6a78651730b76fa7db5eeb3dadf40ed692bb1002744",
-    "bytes": 32574
+    "sha256": "6f118e94d9aede2191b49c84f4ff87d70ff080d509e76a2aa29fc07e47a0059c",
+    "bytes": 32578
    },
    "tell": {
     "pl": "Angielska nazwa zamka błyskawicznego, „zipper”, wzięła się od kaloszy.",
@@ -1121,13 +1121,13 @@
    },
    "de": {
     "path": "022-zipper-history.de.html",
-    "sha256": "de3ecf3e4c5047244d518a1c3a9ba31214783cec72873e378e52e3d99f4d8ee3",
-    "bytes": 33915
+    "sha256": "36c9119ddec4ba6fa87d23d6b5d4ccfa464f8ac0797b39e1e099ecd717ad29d7",
+    "bytes": 33919
    },
    "es": {
     "path": "022-zipper-history.es.html",
-    "sha256": "8ee496d230e1d48290a61e0b000fdffc5f283092fd55ae26c813b9e71b3b851c",
-    "bytes": 33163
+    "sha256": "d460f443b0d540b5a9569226a1672437048f202d32ffaacf90c315a1433e71da",
+    "bytes": 33167
    },
    "cover": {
     "path": "covers/022.png",
@@ -2021,13 +2021,13 @@
  "assets": [
   {
    "path": "kit.js",
-   "sha256": "1f0379fcbacce8b0fbf02b545168c04501775301835777ba9224731c858bde8b",
-   "bytes": 32070
+   "sha256": "8143af8ab6f272317c4e027ec0f62698cdfb5efee475592af41aa487ec7fc8d4",
+   "bytes": 34896
   },
   {
    "path": "kit.css",
-   "sha256": "7a4639bf7147f18180da23f8ae0cd28c5282909d68d4671ee13f216fb5a600e1",
-   "bytes": 9397
+   "sha256": "c3d27473c16cab86adf36611bd9dc4443774e26104d47572deb6e27184d03774",
+   "bytes": 10356
   }
  ]
 }

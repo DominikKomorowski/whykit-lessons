@@ -375,7 +375,7 @@ function drawIon(cv,v){ const ctx=setup(cv); if(!ctx) return; const cur=ionCurre
   callout(ctx,"Ameryk",36,236,ION.L+1,(ION.T+ION.B)/2+8);
   callout(ctx,"Płytka",312,64,ION.R+10,ION.T+20);
   callout(ctx,"Miernik prądu",300,304,M.x+36,M.y+14);
-  if(nd) callout(ctx,"Drobiny dymu",312,124,dust[0].x+4,dust[0].y);
+  if(nd){ const d=dust.reduce((a,b)=>b.x>a.x?b:a); callout(ctx,"Drobiny dymu",312,124,d.x+4,d.y); }
   else callout(ctx,"Jony",312,124,IONS[3].x+4,IONS[3].y);
   return {cur,alarm}; }
 
